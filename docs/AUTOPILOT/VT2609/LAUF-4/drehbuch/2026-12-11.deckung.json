@@ -13,7 +13,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/heute/verweigert",
    "tor": "dokumentAblage.unterschreiben",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:dokumente"
+     },
+     "hinweis": "la porte écrit la clef « state:dokumente » du magasin (lib/dokument/ablage.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Zone unterschreibt nur die Person, die sie auf diesem Dokument betrifft. (src/lib/dokument/objekt.js:166, rendu par src/lib/dokument/unterschrift.js:338-351 : zone d'un autre homme, d'une autre fonction, ou déjà signée)"
@@ -25,7 +35,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie dokumentAblage.unterschreiben depuis « Heute » : refusé."
+   "text": "Mitarbeiter essaie dokumentAblage.unterschreiben depuis « Heute » : refusé.",
+   "rezept": {
+    "anker": [
+     "mitarbeiter-ln"
+    ],
+    "schirm": "ma:heute",
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-ln de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "mitarbeiter-ln"
+    ]
+   }
   },
   {
    "id": "2026-12-11|k10-verwaltung-fzversicherung#deckung",
@@ -317,7 +337,11 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie notationRepository.stellungnahmeAntworten depuis « Anträge » : refusé."
+   "text": "Mitarbeiter essaie notationRepository.stellungnahmeAntworten depuis « Anträge » : refusé.",
+   "ecran": {
+    "spielbar": false,
+    "motif": "src/modules/notation/components/StellungnahmeBereich.jsx ne porte aucun data-anker : la reponse a une Stellungnahme n a pas d ancre"
+   }
   },
   {
    "id": "2026-12-11|k10-unterkunft-fahrgemeinschaft#deckung",
@@ -613,7 +637,11 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie datencenterRepository.dokumentSetzen depuis « Datencenter » : refusé."
+   "text": "Materialwirtschaft essaie datencenterRepository.dokumentSetzen depuis « Datencenter » : refusé.",
+   "ecran": {
+    "spielbar": false,
+    "motif": "les boutons qui retirent et rendent un document ne portent aucune ancre : src/modules/datencenter/components/DatencenterView.jsx:241 et :245 (le fichier n a d ancre que sur ses zones et « datencenter.fiche.oeffnen »)"
+   }
   },
   {
    "id": "2026-12-11|k10-einsatzleiter-monat#deckung",
@@ -869,7 +897,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzliste/verweigert",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -881,7 +919,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.einstellungenSpeichern depuis « Fahrzeugliste » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.einstellungenSpeichern depuis « Fahrzeugliste » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-verbrauch-einstellungen"
+    ],
+    "schirm": "fzliste",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-verbrauch-einstellungen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-verbrauch-einstellungen"
+    ]
+   }
   },
   {
    "id": "2026-12-11|k10-einsatzleiter-fzwartung#deckung",

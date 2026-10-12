@@ -53,17 +53,19 @@ describe("n°167 · UNIT — wa.me n'accepte qu'une seule forme", () => {
   it("② le lien d'aujourd'hui ne peut plus commencer par 00 — aucune forme réelle", () => {
     for (const [nom, tel] of Object.entries(ECHT)) {
       const l = waLink(tel, "Hallo");
-      expect(l, `${nom} : ${l}`).not.toMatch(/wa\.me\/(00|\+)/);
-      expect(l, `${nom} : le numéro a disparu`).toMatch(/wa\.me\/49\d{6,}/);
+      // 12.10.2026 : le lien va droit à api.whatsapp.com/send (wa.me cassait
+      // les émoticônes) ; le numéro y est le paramètre `phone`, même forme.
+      expect(l, `${nom} : ${l}`).not.toMatch(/phone=(00|\+)/);
+      expect(l, `${nom} : le numéro a disparu`).toMatch(/phone=49\d{6,}/);
     }
   });
 
   it("③ et il donne le MÊME numéro pour les quatre écritures du même abonné", () => {
-    const ziel = "https://wa.me/491700000004";
-    expect(waLink("0170 0000004", "").split("?")[0]).toBe(ziel);
-    expect(waLink("+49 170 0000004", "").split("?")[0]).toBe(ziel);
-    expect(waLink("00491700000004", "").split("?")[0]).toBe(ziel);
-    expect(waLink("491700000004", "").split("?")[0]).toBe(ziel);
+    const ziel = "https://api.whatsapp.com/send?phone=491700000004";
+    expect(waLink("0170 0000004", "").split("&")[0]).toBe(ziel);
+    expect(waLink("+49 170 0000004", "").split("&")[0]).toBe(ziel);
+    expect(waLink("00491700000004", "").split("&")[0]).toBe(ziel);
+    expect(waLink("491700000004", "").split("&")[0]).toBe(ziel);
   });
 
   it("④ normaliser deux fois ne change rien — les appelants qui le faisaient déjà sont saufs", () => {
@@ -73,7 +75,7 @@ describe("n°167 · UNIT — wa.me n'accepte qu'une seule forme", () => {
 
   it("⑤ sans numéro, le lien reste celui « sans destinataire » — on n'invente personne", () => {
     for (const rien of ["", null, undefined, "   ", "+", "()"])
-      expect(waLink(rien, "Hallo Welt")).toBe("https://wa.me/?text=Hallo%20Welt");
+      expect(waLink(rien, "Hallo Welt")).toBe("https://api.whatsapp.com/send?text=Hallo%20Welt");
   });
 
   it("⑥ le message continue d'être encodé", () => {
@@ -106,7 +108,7 @@ describe("n°167 · KETTE — du magasin jusqu'au lien que l'écran affiche", ()
       { name: "Ohne Nummer", tel: "" },
     ];
     const liens = stammdaten.map((m) => ({ name: m.name, href: waLink(m.tel, "Erinnerung") }));
-    const kaputt = liens.filter((l) => /wa\.me\/(00|\?)/.test(l.href) && l.name !== "Ohne Nummer");
+    const kaputt = liens.filter((l) => !/phone=49\d{6,}&/.test(l.href) && l.name !== "Ohne Nummer");
     expect(kaputt.map((k) => k.name), "des salariés restent injoignables").toEqual([]);
     // et celui SANS numéro ne devient pas un destinataire inventé
     expect(liens[3].href).toBe(waLink("", "Erinnerung"));
@@ -125,9 +127,20 @@ describe("n°167 · KETTE — du magasin jusqu'au lien que l'écran affiche", ()
     expect(BOARD).toMatch(/waLink\(tel,/);
     expect(APP).toMatch(/waLink\(curTel,/);
     expect(FORMAT, "waLink doit normaliser lui-même").toMatch(/export function waLink\([^)]*\)\{const d=normTel\(tel\);/);
-    expect(FORMAT).toMatch(/wa\.me\/\$\{d\}/);
+    expect(FORMAT).toMatch(/send\?phone=\$\{d\}/);
     // le motif du défaut : interpoler le paramètre brut dans l'URL
-    expect(FORMAT).not.toMatch(/wa\.me\/\$\{tel\}/);
+    expect(FORMAT).not.toMatch(/phone=\$\{tel\}/);
+  });
+
+  // 12.10.2026 — Wilfrid : « même le texte n'a pas d'émoticône ». Mesuré :
+  // la redirection wa.me change toute émoticône en « � » ; le lien va donc
+  // droit à api.whatsapp.com/send, et l'émoticône y part entière (UTF-8 sur
+  // quatre octets, %F0…).
+  it("⑪ une émoticône part entière : pas de détour par wa.me", () => {
+    const l = waLink(ECHT.mit00, "🕒 Arbeitszeit");
+    expect(l.startsWith("https://api.whatsapp.com/send?phone=")).toBe(true);
+    expect(l).toContain("text=%F0%9F%95%92%20Arbeitszeit");
+    expect(FORMAT).not.toMatch(/https:\/\/wa\.me\//);
   });
 
   it("⑩ et le numéro affiché à l'humain garde son « + » là où il en faut un", () => {

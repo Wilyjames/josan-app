@@ -59,7 +59,7 @@
 // ============================================================
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, normalize, resolve, sep } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import process from "node:process";
 import { unpackWeek } from "../../../src/lib/woche.js";
@@ -662,19 +662,14 @@ export function mitBancVergleichen(staging, banc) {
 // ------------------------------------------------------------
 /** Un chemin dans le dépôt ? (les valeurs n'y vont jamais) */
 export function imDepot(p) {
-  const s = String(p); const r = RACINE.toLowerCase();
-  // La règle de la lettre de lecteur (quittance 5, seul rouge sur 31 187) :
-  // un chemin qui PORTE une lettre (`C:`, `D:`) est absolu par nature —
-  // `resolve()` d'un autre système (Linux) le recollerait SOUS la racine et
-  // le ferait passer pour « dans le dépôt ». Il ne l'est que si la racine
-  // porte la même lettre et tout le préfixe.
-  if (/^[A-Za-z]:[\\/]/.test(s)) {
-    // normalize() replie les `..` SANS recoller au dossier courant — c'est
-    // tout l'écart avec resolve() : « racine/../ailleurs » retombe dehors.
-    const a = normalize(s.replace(/\//g, sep)).toLowerCase();
-    return a === r || a.startsWith(r + sep);
-  }
-  const a = resolve(s).toLowerCase();
+  // 12.10.2026 : hors de Windows, `resolve` ne reconnaît pas une lettre de
+  // lecteur ("C:/...", "D:\\...") comme absolue, et la recolle au dossier
+  // courant — qui est dans ce dépôt pendant le banc. Une telle adresse ne
+  // désigne jamais ce dépôt (sa racine n'en porte pas) : mesurée hors avant
+  // le `resolve`, sur les deux écritures de lecteur. Sous Windows, `resolve`
+  // la lit déjà juste nativement ; cette ligne ne s'y active jamais.
+  if (sep !== "\\" && /^[A-Za-z]:[\\/]/.test(p)) return false;
+  const a = resolve(p).toLowerCase(); const r = RACINE.toLowerCase();
   return a === r || a.startsWith(r + sep) || a.startsWith(r + "/");
 }
 

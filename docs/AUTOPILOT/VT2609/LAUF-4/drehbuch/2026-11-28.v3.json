@@ -7097,14 +7097,14 @@
    "uhr": "2026-11-28T13:00",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/0",
    "tor": "koordinationRepository.berichtAlsGelesen",
    "torOrt": "src/modules/koordination/repository.js:1768",
    "aufruf": "src/modules/koordination/components/GfCockpit.jsx:759",
    "eingabe": {
-    "akteur": "p-rolle-gf",
+    "akteur": "p-rolle-chefin",
     "rolle": "chefin"
    },
    "erwartet": {
@@ -7812,14 +7812,14 @@
    "uhr": "2026-11-28T13:01",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/0",
    "tor": "koordinationRepository.berichtArchivieren",
    "torOrt": "src/modules/koordination/repository.js:1759",
    "aufruf": "src/modules/koordination/components/GfCockpit.jsx:808",
    "eingabe": {
-    "akteur": "p-rolle-gf",
+    "akteur": "p-rolle-chefin",
     "rolle": "chefin"
    },
    "erwartet": {
@@ -8535,7 +8535,7 @@
    "uhr": "2026-11-28T13:02",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/0",
    "tor": "koordinationRepository.berichtWiederherstellen",
@@ -8543,7 +8543,7 @@
    "aufruf": "src/modules/koordination/components/GfCockpit.jsx:823",
    "eingabe": {
     "grund": "VT2609 · Berichte › Archiv › Bericht wiederherstellen",
-    "akteur": "p-rolle-gf",
+    "akteur": "p-rolle-chefin",
     "rolle": "chefin"
    },
    "erwartet": {
@@ -9284,7 +9284,7 @@
    "uhr": "2026-11-28T13:03",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/0",
    "tor": "koordinationRepository.berichtLoeschen",
@@ -9816,7 +9816,7 @@
    "uhr": "2026-11-28T13:04",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/1",
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
@@ -10269,7 +10269,7 @@
    "uhr": "2026-11-28T13:05",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/1",
    "tor": "koordinationRepository.todoPruefungAufheben",
@@ -10744,7 +10744,7 @@
    "uhr": "2026-11-28T13:06",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/2",
    "tor": "lohnRepository.freigeben",
@@ -10754,7 +10754,7 @@
     "monat": "2026-11",
     "mitarbeiterId": "m05",
     "name": "Lukas Brandt",
-    "akteur": "p-rolle-gf",
+    "akteur": "p-rolle-chefin",
     "drole": "chefin"
    },
    "erwartet": {
@@ -11157,7 +11157,7 @@
    "uhr": "2026-11-28T13:07",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/2",
    "tor": "lohnRepository.freigabeZuruecknehmen",
@@ -11167,7 +11167,7 @@
     "monat": "2026-11",
     "mitarbeiterId": "m05",
     "grund": "VT2609 · Lohn (automatisch) › Lohn-Freigabe zurücknehmen",
-    "akteur": "p-rolle-gf",
+    "akteur": "p-rolle-chefin",
     "drole": "chefin"
    },
    "erwartet": {
@@ -11574,7 +11574,7 @@
    "uhr": "2026-11-28T13:08",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/3",
    "tor": "materialRepository.ausgabeStornieren",
@@ -11989,7 +11989,7 @@
    "uhr": "2026-11-28T13:09",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/4",
    "tor": "notationRepository.schuldEntscheiden",
@@ -12344,7 +12344,7 @@
    "uhr": "2026-11-28T13:10",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/4",
    "tor": "notationRepository.bewertungLoeschen",
@@ -12704,7 +12704,7 @@
    "uhr": "2026-11-28T13:11",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/5",
    "tor": "rechte.schreibrechtSetzen",
@@ -12978,7 +12978,7 @@
    "uhr": "2026-11-28T13:12",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/6",
    "tor": null,
@@ -13187,7 +13187,7 @@
    "uhr": "2026-11-28T13:13",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/6",
    "tor": null,
@@ -13352,7 +13352,7 @@
    "uhr": "2026-11-28T13:14",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/6",
    "tor": null,
@@ -13525,7 +13525,7 @@
    "uhr": "2026-11-28T13:15",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/6",
    "tor": "koordinationRepository.todoSpeichern",

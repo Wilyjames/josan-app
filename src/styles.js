@@ -570,6 +570,12 @@ td.r,th.r{white-space:nowrap}
 .wax-sentchip{font-size:var(--fs-xxs);font-weight:900;color:#0B6B39;background:#DCF8C6;padding:2px 8px;border-radius:20px}
 .wax-dbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .wax-phone{background:#E7DED6;padding:22px 20px;max-height:60vh;overflow:auto}
+/* 12.10.2026 : l'aperçu du plan en image (WhatsApp) et sa bascule Text / Bild. */
+.wax-vorschau{display:flex;gap:8px;padding:10px 20px 0}
+.wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
+.wax-kopiert{margin:10px 20px 0;font-weight:var(--fw-stark)}
+.wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
+button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
 .wax-time{display:block;text-align:right;font-size:var(--fs-xxs);color:#4a9c6b;font-weight:800;margin-top:3px}
 @media(max-width:760px){.wax-grid{grid-template-columns:1fr}.wax-list{max-height:none}}
@@ -1879,6 +1885,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .feed-scroll::-webkit-scrollbar-track{background:transparent}
 .feed-scroll::-webkit-scrollbar-thumb{background:rgba(120,132,150,.35);border-radius:8px}
 .feed-scroll::-webkit-scrollbar-thumb:hover{background:rgba(120,132,150,.55)}
+/* 12.10.2026 : une liste qui défile à l'écran s'imprime en entier. */
+@media print{.feed-scroll{max-height:none;overflow:visible}}
 /* Réseaux sociaux Josan (profil Mitarbeiter) */
 .soc-row{display:flex;flex-wrap:wrap;gap:10px}
 .soc{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;color:#fff;font-weight:800;font-size:var(--fs-md);text-decoration:none;box-shadow:0 4px 14px rgba(18,37,61,.12);transition:transform .12s,filter .12s,box-shadow .12s}
@@ -3088,7 +3096,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    (#D4BC85 la-bas) : le texte noir y rend 9,29, et la distinction actif /
    inactif tient de nouveau au fond, pas a la couleur du texte. Le clair cite
    le meme jeton au lieu de la couleur en dur : une de moins au plafond. */
-.td-seg button.on{background:var(--akzent);color:#221A08}
+.td-seg button.on{background:var(--akzent);color:var(--auf-akzent)}
 .td-cal{border:1px solid ${C.line};border-radius:14px;overflow:hidden;background:#fff}
 .td-cal-h{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;background:${C.shell};border-bottom:1px solid ${C.line}}
 .td-cal-h b{font-size:var(--fs-lg);min-width:150px;text-align:center;color:var(--tx-body)}
@@ -3135,7 +3143,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .td-cal-d:hover{background:#1B222D}
 [data-theme=dark] .td-cal-d.sel{background:#26221A}
 [data-theme=dark] .td-org{background:#1B222D}
-[data-theme=dark] .td-seg button.on{background:var(--akzent);color:#221A08}
+[data-theme=dark] .td-seg button.on{background:var(--akzent);color:var(--auf-akzent)}
 
 /* ---- P5 : Notation & Stellungnahme ---- */
 .k2-strip.st-banner{background:${C.redSoft};border-top:1px solid #F0C9C9;border-bottom:1px solid #F0C9C9}
@@ -9257,6 +9265,16 @@ input[type=month].inp{width:calc(15ch + 44px)}
     declaration autre qu un color: ne cite --tx-gold. L egalite des deux
     valeurs est prouvee au banc plutot que portee par un renvoi. */
  --akzent-tx:#6F5926;
+ /* 12.10.2026 · L ENCRE QUI SE LIT SUR L ACCENT. Un CONCEPT de la maison (le
+    brun-noir pose sur le dore), ecrit VINGT-HUIT fois en dur et sans jeton.
+    Il tient sur les DEUX ors, celui du clair (#B0893C, 5,32) et celui du
+    sombre (#D4BC85, 9,29) : il n a donc pas besoin de reprise, et c est
+    pourquoi un seul jeton suffit. PREMIERE POSE DANS @media print PAR ERREUR,
+    ou il n existait qu a l impression : un jeton se declare dans le :root
+    qui sert a l ecran, et le resolveur l a dit tout de suite en rendant
+    null. Je ne convertis que les occurrences deja touchees aujourd hui, pour
+    que le plafond DESCENDE ; les vingt-six autres sont un chantier a part. */
+ --auf-akzent:#221A08;
  --fokus:${C.prim};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
@@ -9510,7 +9528,19 @@ input[type=month].inp{width:calc(15ch + 44px)}
  background:none;border:none;color:var(--tx-muted);
  font-size:var(--t-mikro);font-weight:var(--fw-stark);line-height:var(--lh-eng);
  padding:6px 2px;transition:color var(--tr-fix)}
-.mobbar button.on{color:var(--akzent)}
+/* 12.10.2026 · LAUF 4, phase D (K14 : --akzent rend 3,24 sur le fond de la
+   mobbar). LE DEFAUT N EST NI LA REFERENCE NI LA VALEUR DU JETON : C EST LE
+   CHOIX DU JETON. --akzent est le jeton d ACCENT, celui des fonds, des
+   bordures et du focus (--fokus le reprend). Lui demander de porter du TEXTE
+   est ce qui rate : #B0893C sur le blanc de --flaeche rend 3,24.
+   CHANGER SA VALEUR AURAIT PORTE PARTOUT, et abime tous ses usages de fond
+   pour un contraste de texte : un dore plus fonce n est plus le dore de la
+   maison. La maison a deja le jeton de l ENCRE doree, --akzent-tx (#6F5926 en
+   clair, 6,70 sur blanc), celui que .linkbtn cite depuis ce matin. En sombre
+   les deux jetons valent la meme chose (#D4BC85) : le sombre ne bouge pas, et
+   il rendait deja 8,63 ici. Le defaut etait donc celui du mode CLAIR seul.
+   Preuve : src/__tests__/lauf4/harmonie-mobbar.test.js */
+.mobbar button.on{color:var(--akzent-tx)}
 .mobbar button .mobbar-n{min-width:16px;padding:0 4px;border-radius:var(--r-voll);
  background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
 /* 30.09.2026 · Wortlaut 270 ③ — LE LIBELLE ENTIER, PLUS DE POINTS DE
@@ -11527,10 +11557,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
    (presque-noir en clair, presque-blanc en sombre) ; c est le fond qui restait
    blanc des deux cotes. Trois declarations peignaient avec des CONSTANTES DE
    BUILD (C.card, C.line, C.ink), figees a la compilation, et aucune regle
-   [data-theme=dark] ne reprenait les .lnp-* (zero occurrence, mesure).
+   [data-theme=dark] ne reprenait ces classes lnp (zero occurrence, mesure).
    LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
    --tx-body valent exactement ces constantes en clair et portent deja leur
-   valeur sombre (#1B222D, #28323F, #A4AFBE). Poser une reprise par-dessus la
+   valeur sombre (celle des jetons de styles.js:15). Poser une reprise par-dessus la
    constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
    constante de build n est pas un theme : c est tout ce que le jeton apporte.
    .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME
@@ -17680,7 +17710,14 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .jd-knopf-stumm{color:var(--tx-muted)}
 .jd-knopf-rot{border-color:var(--st-gefahr)}
 .jd-zahl{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 6px;
- border-radius:var(--r-voll);background:var(--akzent);color:var(--flaeche);
+/* 12.10.2026 · phase D (M3 : 3,24 en CLAIR, blanc sur l or). LE BADGE
+   EMPLOYAIT --flaeche, UN JETON DE SURFACE, COMME COULEUR DE TEXTE. En
+   sombre il tombait juste par chance (--flaeche y vaut #1B222D, une encre)
+   et rendait 8,63 ; en clair il vaut BLANC, et le blanc sur l or moyen rend
+   3,24. Le badge veut une encre sombre sur son or dans les DEUX themes :
+   c est --auf-akzent, et aucun autre jeton ne tient les deux (--tinte rate
+   le sombre a 1,53, --grund rate le clair a 3,05). */
+ border-radius:var(--r-voll);background:var(--akzent);color:var(--auf-akzent);
  font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-style:normal;
  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 @media (max-width:430px){

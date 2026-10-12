@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM } from "./format.js";
+import { clean, gleicherName, parseHM, rund2 } from "./format.js";
 import { revDate, isoDay } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -504,7 +504,10 @@ export function lohnartFuerZuschlagName(sd,name,date){
  *  d'argent de l'application. Toute ligne qui part chez le Steuerberater,
  *  s'imprime sur le Nachweis ou s'affiche comme montant du mois passe par
  *  ici, et tout total se compose de lignes déjà passées par ici. */
-export const geldLinie=(eur)=>Math.round((+eur||0)*100)/100;
+// n°482 : le CALCUL est celui de la maison (`rund2`, lib/format.js) ; ce nom
+// garde le SENS — l'euro d'une ligne de paie — et reste le seul par lequel
+// une ligne d'argent passe.
+export const geldLinie=(eur)=>rund2(eur);
 /** n°230, le même défaut vu depuis L'ÉCRAN. Une ligne de détail par Einsatz
  *  peint son Grundlohn et ses Zuschläge DÉJÀ arrondis au centime, puis
  *  affichait un « Gesamt » calculé sur l'exact : mesuré en production le

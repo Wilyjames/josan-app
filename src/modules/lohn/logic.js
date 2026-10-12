@@ -44,7 +44,11 @@ import { ABZUG_LOHNARTEN, VMA_LOHNART, VMA_BEZEICHNUNG } from "../../lib/lohnart
 import { karteOder } from "../zeitbefund/leser.js";
 
 // ---------- Arrondi ----------
-export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
+// n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
+// Pour un euro de LIGNE de paie, c'est `geldLinie` (lib/lohn.js) qui porte le
+// sens métier — elle délègue au même calcul.
+import { rund2 } from "../../lib/format.js";
+export { rund2 };
 
 // ============================================================
 //  0) Konfiguration einstellbar (v2) — réglages qui ne sont PAS déjà
@@ -75,7 +79,10 @@ export function normLohnKonfig(k) {
 }
 
 const rundeBetrag = (eur, modus) => {
-  if (modus === "cent") return Math.round((+eur || 0) * 100) / 100;
+  // n°482 : septième copie, trouvée en rassemblant les autres. Le réglage de
+  // la maison choisit le PALIER (centime, euro, aucun) ; le calcul du centime,
+  // lui, est celui de la maison.
+  if (modus === "cent") return rund2(eur);
   if (modus === "euro") return Math.round(+eur || 0);
   return +eur || 0;
 };

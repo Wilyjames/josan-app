@@ -27,8 +27,14 @@ import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY,
          tabellenFotografieren } from "../../lib/backup.js";
 // 08.10.2026 · clause 480 — `archivScheiben` nomme les tranches de jour du
 // journal archivé, que la sortie d'usine doit vider comme le reste.
-import { logEreignis, archivScheiben,
-  EVENTLOG_ARCHIV_STAND_KEY, EVENTLOG_ARCHIV_TAG_PRAEFIX } from "../../lib/verlauf.js";
+// 12.10.2026 · n°484 — et `liveScheiben` nomme celles de la FENÊTRE VIVE, qui
+// est passée par le même déplacement : `state:eventlog` n'est plus que la
+// tranche du jour en cours. Les trois passes du journal archivé de ce fichier
+// (photographier, vider l'espace démo, sortie d'usine) valent mot pour mot
+// pour cette seconde famille, et le compteur de la fenêtre repart avec elle.
+import { logEreignis, archivScheiben, liveScheiben,
+  EVENTLOG_ARCHIV_STAND_KEY, EVENTLOG_ARCHIV_TAG_PRAEFIX,
+  EVENTLOG_STAND_KEY, EVENTLOG_TAG_PRAEFIX } from "../../lib/verlauf.js";
 // 12.09.2026 : la forme de reference du tiroir des finances — `kostenmodell`
 // est une LISTE, `margeZiel` vaut 20. Les replis de la sortie d usine s y
 // tiennent, au lieu d inventer une forme que le reste de l app refuse.
@@ -200,6 +206,31 @@ async function demoWeltFotografieren(akteur) {
   } catch (e) {
     console.warn("[demo] tranches du journal archivé non photographiées", e);
   }
+  // 12.10.2026 · n°484 : LES TRANCHES DE JOUR DE LA FENÊTRE VIVE. Même raison,
+  // même famille sans liste : depuis le n°484 les jours passés de la fenêtre
+  // vive dorment dans `state:eventlog_tag_<jour>` et `state:eventlog` ne porte
+  // plus que le jour en cours. Sans cette passe, la démo globale ouvrait un
+  // Verlauf qui commence ce matin.
+  try {
+    const { zeilen, abgeschnitten } = await liveScheiben();
+    if (abgeschnitten) {
+      console.warn("[demo] tranches de la fenêtre vive tronquées par le plafond du serveur : "
+        + zeilen.length + " copiées");
+    }
+    for (const z of zeilen) { await sSet("demo:" + z.key, tief(z.wert)); kopierteDateien++; }
+  } catch (e) {
+    console.warn("[demo] tranches de la fenêtre vive non photographiées", e);
+  }
+  // 12.10.2026 · n°484 : LE COMPTEUR DE LA FENÊTRE N'EST PAS PHOTOGRAPHIÉ.
+  //  `BACKUP_KEYS` le porte, donc la boucle du haut vient d'en copier la
+  //  valeur du RÉEL. Or ce chiffre décrit la fenêtre du réel, et la démo n'a
+  //  pas forcément la même : une lecture tronquée par le plafond du serveur
+  //  (le `console.warn` juste au-dessus) laisse la démo avec moins de tranches
+  //  que le réel, et elle archiverait alors une fenêtre qu'elle n'a pas.
+  //  `null` est le mot que `lib/verlauf.js` lit comme « je ne sais pas » : la
+  //  première trace écrite dans la démo le ressème en comptant ce qui est
+  //  VRAIMENT là. Un compteur ignoré se répare ; un compteur faux, non.
+  await sSet("demo:" + EVENTLOG_STAND_KEY, null);
   await logEreignis({ domaene: "system", aktion: "demo_global_an", akteur,
     details: { kopiert: kopien.length, dateien: kopierteDateien } });
   await sSet(GLOBAL_DEMO_KEY, { aktiv: true, von: akteur, ts: new Date().toISOString() });
@@ -495,6 +526,16 @@ export async function demoRaumLeeren() {
   } catch (e) {
     console.warn("[demo] tranches du journal archivé de l espace démo non vidées", e);
   }
+  // 12.10.2026 · n°484 : et les tranches de jour de la FENÊTRE VIVE, par le
+  // même chemin, celles du réel ET celles que la démo a écrites elle-même.
+  try {
+    for (const z of (await liveScheiben()).zeilen) await leer(z.key);
+    for (const z of (await sGetPraefix("demo:" + EVENTLOG_TAG_PRAEFIX)).zeilen) {
+      if (z.key.startsWith("demo:")) await leer(z.key.slice("demo:".length));
+    }
+  } catch (e) {
+    console.warn("[demo] tranches de la fenêtre vive de l espace démo non vidées", e);
+  }
   for (const k of BACKUP_KEYS) await leer(k);
   await leer("app:stammdaten"); await leer("plan:index");
   return n;
@@ -615,6 +656,23 @@ export async function werksReset(akteur, rolle, grund) {
     }
     for (const z of zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
+  }
+
+  // 2 ter) 12.10.2026 · n°484 — LES TRANCHES DE JOUR DE LA FENÊTRE VIVE. Mot
+  // pour mot le paragraphe au-dessus : `state:eventlog` est dans
+  // KOMPLETT_LEEREN et n'est plus que la tranche du JOUR EN COURS ; les jours
+  // passés de la fenêtre vive sont une famille née en cours de route. Le
+  // refus est le même aussi : une maison qui se dit neuve avec un journal est
+  // pire qu'un refus franc.
+  {
+    const { zeilen, abgeschnitten } = await liveScheiben();
+    if (abgeschnitten) {
+      throw new Error("sortie d'usine refusée : les tranches de la fenêtre vive du journal "
+        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues) ; "
+        + "en vider une partie laisserait une maison qui se dit neuve avec un journal");
+    }
+    for (const z of zeilen) await sSet(z.key, []);
+    await sSet(EVENTLOG_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
   }
 
   // 3) Les magasins MIXTES : la configuration reste, les opérations partent.

@@ -103,7 +103,13 @@ export function schirmForm(schirm, { profil = null } = {}) {
   // résolvent ensuite, et ce qui ne s'écrit pas exactement est REFUSÉ en
   // nommant ce qu'il faut écrire, jamais deviné.
   const n = kopfAufloesen(kopf, { profil });
-  if (n.fehlt) return { kopf, volet, quelle: null, fehlt: n.fehlt };
+  // L'ÉCHELLE ENRICHIT, ELLE NE REFUSE PAS. L'autorité de ce qui est
+  // adressable reste `adresseBauen` (src/lib/navigation/adresse.js) : elle
+  // connaît des vues que l'inventaire ne liste pas (`statistik`, `radar`), et
+  // elle rend « / » pour ce qu'elle ne connaît pas. Un refus de l'échelle est
+  // donc un AVIS, porté au juge pour qu'il nomme ce qu'il faut écrire, et
+  // jamais une raison d'empêcher le joueur d'arriver.
+  if (n.fehlt) return { kopf, volet, quelle: null, fehlt: n.fehlt, grund: n.grund };
   return { kopf: n.art === "ma-tab" ? `ma/${n.id}` : n.id, volet, quelle: n.quelle, art: n.art };
 }
 
@@ -125,7 +131,7 @@ export function schirmAdresse(schirm, tag, { profil = null } = {}) {
   const roh = String(schirm == null ? "" : schirm).trim();
   if (!roh) throw new Error("écran non nommé");
   if (roh.startsWith("/")) return { pfad: roh, view: null, volet: null };
-  const { kopf, volet } = schirmForm(roh, { profil });
+  const { kopf, volet, fehlt } = schirmForm(roh, { profil });
   if (!kopf) throw new Error(`écran non nommé (« ${roh} »)`);
   const ma = /^ma[/:]([a-z]+)$/.exec(kopf);
   if (ma) {
@@ -145,7 +151,10 @@ export function schirmAdresse(schirm, tag, { profil = null } = {}) {
     };
   }
   const pfad = adresseBauen({ view: kopf, montag: montagVon(tag) });
-  if (pfad === "/") throw new Error(`écran illisible : « ${roh} »`);
+  // Ce que l'app elle-même ne sait pas adresser. Si l'échelle des noms sait
+  // POURQUOI, c'est elle qui parle : « écran illisible » n'apprend rien au lot
+  // qui a écrit le geste, « Statistik est une section du menu » lui dit tout.
+  if (pfad === "/") throw new Error(fehlt || `écran illisible : « ${roh} »`);
   return { pfad, view: kopf, volet };
 }
 

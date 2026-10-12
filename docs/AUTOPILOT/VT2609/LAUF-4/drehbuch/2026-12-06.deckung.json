@@ -189,7 +189,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
    "tor": "materialRepository.bewegungBuchen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:material"
+     },
+     "hinweis": "la porte écrit la clef « state:material » du magasin (material/repository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Menge ist nicht im Lager verfügbar (src/modules/material/repository.js:720) ; Diese Baustelle existiert nicht mehr in der Einsatzplanung (:706) ; Empfänger ist auf dieser Baustelle nicht eingeplant, ein Grund ist Pflicht (:717)"
@@ -201,7 +211,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie materialRepository.bewegungBuchen depuis « Material » : refusé."
+   "text": "Mitarbeiter essaie materialRepository.bewegungBuchen depuis « Material » : refusé.",
+   "rezept": {
+    "anker": [
+     "material-ma-mitnehmen"
+    ],
+    "schirm": "ma:material",
+    "quelle": "fiche BE|material|material-ma-mitnehmen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "material-ma-mitnehmen"
+    ]
+   }
   },
   {
    "id": "2026-12-06|k10-unterkunft-postfach#deckung",
@@ -450,7 +470,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
    "tor": "notificationsRepository.savePushSubscription",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:notifstatus"
+     },
+     "hinweis": "la porte écrit la clef « state:notifstatus » du magasin (notifications/repository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Vue empruntée : la section BENACHRICHTIGUNGEN et la section Passwort ne sont pas rendues du tout, `{!viewAs&&<Sec …>}` (src/legacy/App.jsx:21238 et :21240), la permission demandée serait celle du navigateur du visiteur"
@@ -462,7 +492,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie notificationsRepository.savePushSubscription depuis « Profil » : refusé."
+   "text": "Mitarbeiter essaie notificationsRepository.savePushSubscription depuis « Profil » : refusé.",
+   "rezept": {
+    "anker": [
+     "mitarbeiter-push"
+    ],
+    "schirm": "ma:profil",
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-push de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "mitarbeiter-push"
+    ]
+   }
   },
   {
    "id": "2026-12-06|k10-fahrgemeinschaft-unterkunft#deckung",
@@ -535,7 +575,17 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/postfach/verweigert",
    "tor": "lnPostfachRepository.kwSchliessen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:ln_postfach"
+     },
+     "hinweis": "la porte écrit la clef « state:ln_postfach » du magasin (ln/postfachRepository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
@@ -547,7 +597,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie lnPostfachRepository.kwSchliessen depuis « Baustellen-Postfach » : refusé."
+   "text": "Materialwirtschaft essaie lnPostfachRepository.kwSchliessen depuis « Baustellen-Postfach » : refusé.",
+   "rezept": {
+    "anker": [
+     "ln-postfach.kw-schliessen"
+    ],
+    "schirm": "postfach",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "ln-postfach.kw-schliessen"
+    ]
+   }
   },
   {
    "id": "2026-12-06|k10-teamleiter-konto#deckung",
@@ -800,7 +860,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/quartal/verweigert",
    "tor": "planungRepository.writeIndex",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:index"
+     },
+     "hinweis": "la porte écrit la clef « plan:index » du magasin (data/repositories/planung.js) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Einsatztabelle“ nicht schreiben"
@@ -812,7 +882,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie planungRepository.writeIndex depuis « Wochen-Übersicht » : refusé."
+   "text": "Kraftstoff essaie planungRepository.writeIndex depuis « Wochen-Übersicht » : refusé.",
+   "rezept": {
+    "anker": [
+     "einsatzleiter-plan-semaine-copier"
+    ],
+    "schirm": "quartal",
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-semaine-copier de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-semaine-copier"
+    ]
+   }
   },
   {
    "id": "2026-12-06|k10-einsatzleiter-fzzuord#deckung",
@@ -1033,7 +1113,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzkosten/verweigert",
    "tor": "fuhrparkRepository.kfzKostenSpeichern",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -1045,7 +1135,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.kfzKostenSpeichern depuis « Kfz-Kosten » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.kfzKostenSpeichern depuis « Kfz-Kosten » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schirm": "fzkosten",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "id": "2026-12-06|k10-verwaltung-msgs#deckung",

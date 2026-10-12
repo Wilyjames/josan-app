@@ -47,7 +47,10 @@ import { activeLocale, tt } from "../../i18n.js";
 // pas un nombre fini ne vaut aucun centime.
 export const ct = (x) => (Number.isFinite(+x) ? Math.round(+x * 100) : 0);
 export const eur2 = (cents) => cents / 100;
-export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
+// n°482 : l'arithmétique des deux décimales vit dans `lib/format.js` ; ce
+// nom-ci reste, parce que seize appelants du module le lisent.
+import { rund2 } from "../../lib/format.js";
+export { rund2 };
 
 // ============================================================
 //  1) PeriodSwitch — Tag / Woche / Monat / Jahr (PLAN-V2 §1.6)
@@ -1504,7 +1507,8 @@ export function defizitAnalyse(row, alle = []) {
 }
 
 function eurStr(x) {
-  return (Math.round((+x || 0) * 100) / 100).toLocaleString(activeLocale(), {
+  // n°482 : sixième copie de l'arrondi, trouvée en le rassemblant.
+  return rund2(x).toLocaleString(activeLocale(), {
     minimumFractionDigits: 2, maximumFractionDigits: 2,
   }) + " €";
 }

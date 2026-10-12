@@ -20,4 +20,8 @@ export {
   // 06.09.2026 · decision 37 — « la Schicht est-elle nommee ? », lue par le
   // depot ET par l'execution : une seule autorite, jamais deux copies.
   schichtBenannt,
+  // 12.10.2026 · n°475 (constat VT2609 n°10) — le type d'un Urlaubsantrag se
+  // GARDE en allemand et se MONTRE traduit : le decoupage sort ici, les deux
+  // ecrans de l'hote le lisent.
+  URLAUB_ARTEN, antragDetailTeile,
 } from "./logic.js";

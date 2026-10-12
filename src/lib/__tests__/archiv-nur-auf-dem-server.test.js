@@ -100,6 +100,27 @@ afterEach(() => {
 const serveur = (key, wert) => daten.set(key, { value: JSON.stringify(wert), version: 7 });
 const lire = (key) => JSON.parse(daten.get(key).value);
 const eintraege = (n, von = 0) => Array.from({ length: n }, (_, i) => ({ id: "e" + (von + i), aktion: "probe", ts: "2026-10-07T08:00:00.000Z" }));
+// ============================================================
+//  12.10.2026 · n°484 — LA FENÊTRE VIVE, ELLE AUSSI, EST EN TRANCHES DE JOUR.
+//
+//  Même remède que la clause 480, sur l'autre moitié du constat VT2609 n°28 :
+//  `state:eventlog` portait cinq cents entrées dans UNE valeur et `sSet`
+//  envoie la valeur entière au serveur, donc 250 Ko par acte. Elle est
+//  désormais la tranche du JOUR EN COURS, et les jours précédents de la
+//  fenêtre vivent dans `state:eventlog_tag_<date>`.
+//
+//  CE QUE CE BANC GARDE NE CHANGE PAS D'UN POUCE : pas de copie locale de
+//  l'archive, et jamais d'écriture par-dessus un repli. Mais « ce que la
+//  fenêtre garde » ne se compte plus sur UNE clef : il se compte sur la
+//  FAMILLE, exactement comme l'archive depuis le 08.10.
+// ============================================================
+const LIVE_PRAEFIX = "state:eventlog_tag_";
+/** Tout ce que la fenêtre vive porte : la tranche du jour et celles d'avant. */
+const fensterGesamt = () => {
+  let n = daten.has(EVENTLOG_KEY) ? JSON.parse(daten.get(EVENTLOG_KEY).value).length : 0;
+  for (const [k, v] of daten) if (k.startsWith(LIVE_PRAEFIX)) n += JSON.parse(v.value).length;
+  return n;
+};
 
 describe("le miroir local", () => {
   it("l'archive n'y est plus recopiée, et une vieille copie est effacée à la lecture suivante", async () => {
@@ -169,15 +190,22 @@ describe("KETTE · logEreignis ne réécrit jamais l'archive sur un repli", () =
     lectureCoupee.add(TAG_KEY);
     await logEreignis({ aktion: "probe_neu", akteur: "Banc", domaene: "system" });
     expect(lire(TAG_KEY), "les 1 200 entrées réelles du jour sont toujours là").toHaveLength(1200);
-    expect(lire(EVENTLOG_KEY), "la fenêtre garde tout, débordement compris").toHaveLength(EVENTLOG_MAX + 1);
+    // n°484 : la fenêtre garde tout — et « tout » se compte sur sa famille.
+    expect(fensterGesamt(), "la fenêtre garde tout, débordement compris").toBe(EVENTLOG_MAX + 1);
   });
 
   it("tranche relue au serveur : le débordement la rejoint", async () => {
     serveur(EVENTLOG_KEY, eintraege(EVENTLOG_MAX));
     serveur(TAG_KEY, eintraege(1200, 10000));
     await logEreignis({ aktion: "probe_neu", akteur: "Banc", domaene: "system" });
-    expect(lire(TAG_KEY)).toHaveLength(1201);
-    expect(lire(EVENTLOG_KEY)).toHaveLength(EVENTLOG_MAX);
+    // n°484 : la fenêtre se vide par PAQUETS de cinquante (sans cela, la
+    // tranche la plus ancienne se réécrirait à chaque acte, ce qui est le
+    // défaut qu'on corrige). Ce qui sort part aux archives dans la même passe,
+    // entrée par entrée, dans la tranche de son propre jour.
+    expect(lire(TAG_KEY).length, "le paquet a rejoint la tranche du jour").toBeGreaterThan(1200);
+    expect(fensterGesamt(), "et la fenêtre ne dépasse jamais sa borne").toBeLessThanOrEqual(EVENTLOG_MAX);
+    expect(lire(TAG_KEY).length + fensterGesamt(), "rien ne tombe entre les deux")
+      .toBe(1200 + EVENTLOG_MAX + 1);
   });
 
   it("témoin de la clause 480 : l'ancienne clef unique n'est PLUS JAMAIS écrite", async () => {
@@ -190,6 +218,7 @@ describe("KETTE · logEreignis ne réécrit jamais l'archive sur un repli", () =
     await logEreignis({ aktion: "probe_neu", akteur: "Banc", domaene: "system" });
     expect(lire(EVENTLOG_ARCHIV_KEY), "intacte").toHaveLength(1200);
     expect(daten.get(EVENTLOG_ARCHIV_KEY).version, "et pas une écriture dessus").toBe(version);
-    expect(lire(TAG_KEY), "le débordement est allé dans la tranche du jour").toHaveLength(1);
+    // n°484 : par paquets de cinquante, et dans la tranche du JOUR de l'entrée.
+    expect(lire(TAG_KEY).length, "le débordement est allé dans la tranche du jour").toBeGreaterThan(1);
   });
 });

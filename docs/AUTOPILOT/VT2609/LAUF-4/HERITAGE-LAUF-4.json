@@ -178,7 +178,8 @@
     "defaut|ecarte|question": 4,
     "defaut|ecarte|doublon": 2,
     "defaut|geste": 9,
-    "defaut|ecarte|retire": 5
+    "defaut|ecarte|retire": 1,
+    "defaut|ecarte": 4
   },
   "zeilen": [
     {
@@ -346,7 +347,14 @@
         "note": "Lu dans le code et les migrations, pas joué sur une base : le contenu du fichier passe par getFile, dont la serrure n'a pas été relue ici. Aucun banc ne joue le bouton Ganzes Haus (les deux bancs cités ne testent que le filtre par défaut). La migration du 09.10 qui retire lohn.select au statistiker est annoncée comme à appliquer en production à la main de Wilfrid."
       },
       "methode": "code+fonction",
-      "score": 0.096
+      "score": 0.096,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n468",
+        "banc": "src/__tests__/n468-ganzes-haus-hob-den-schleier.test.js",
+        "was": "« Ganzes Haus » élargit la vue à ce que le profil a le DROIT de voir (`sichtbareKategorien`), jamais au delà : la santé et la paie d'autrui restent fermées. Reste hors correctif, car migration RLS : `state:antraege` lisible en REST par tout compte connecté.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "SZ:D6",
@@ -14189,7 +14197,14 @@
         "note": "Le banc src/modules/lohn/__tests__/n225-der-verlauf-ignorierte-die-bezahlten-kategorien.test.js (l.112, katStunden 16 pour deux jours de Schulung) garde le calcul dérivé de la période, pas une saisie d'heures."
       },
       "methode": "code+fonction",
-      "score": 0.127
+      "score": 0.127,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n469",
+        "banc": "src/__tests__/n469-die-schulung-war-eine-dauer-ohne-stunden.test.js",
+        "was": "La durée d'une journée de formation se saisit, la porte la garde, la règle refuse hors 0 à 24, la paie la lit ; le vide garde la journée du contrat, donc aucune Schulung déjà saisie ne change de valeur.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#6",
@@ -14332,7 +14347,14 @@
         "note": "Aucun banc ne garde la traduction du mot Art dans la liste. Même défaut pour les autres types composés dans detail (Krank, Tausch), qui restent allemands."
       },
       "methode": "code+fonction",
-      "score": 0.203
+      "score": 0.203,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n475",
+        "banc": "src/modules/antraege/__tests__/n475-die-art-des-antrags-blieb-deutsch.test.js",
+        "was": "Le type reste allemand au MAGASIN (c'est la langue du magasin) et se montre traduit : `antragDetailTeile` découpe la clef à traduire du texte de l'homme. Deux des quatre types n'avaient aucune traduction, elles sont posées.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#11",
@@ -14407,7 +14429,14 @@
         "note": "Le constat disait « aucun écran n'offre ce geste » : c'est inexact, le Datencenter l'offre depuis le 04.09 (S68). Le banc S68 garde ce geste du Datencenter, pas l'emplacement demandé dans la Verwaltung."
       },
       "methode": "code",
-      "score": 0.388
+      "score": 0.388,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n483",
+        "banc": "src/modules/verwaltung/__tests__/n483-das-fehlende-papier-liess-sich-nicht-verlangen.test.js",
+        "was": "Une porte de la Verwaltung (`dokumentAnfordern`), et le bouton aux TROIS endroits où elle voit le trou : les deux radars et l'Unterlagenkasten. Pas un appel à la porte du Datencenter, qui exige un document du centre alors que le radar réclame un TYPE. Un manque trouvé en le faisant : le motif de blocage ne portait que le libellé du type, il porte son id. Art. 9 DSGVO : la cloche ne nomme pas le type, l'écran de l'homme montre laquelle.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les 3 défauts restants aussi »"
+      }
     },
     {
       "id": "DEF:VT2609#13",
@@ -14613,7 +14642,14 @@
         "note": "La source laissait le choix au pupitre (garder le bouton ou afficher la phrase) ; aucune des deux pistes n'est faite sur la carte. Le banc ne garde que la cloche, pas les boutons."
       },
       "methode": "code+fonction",
-      "score": 0.101
+      "score": 0.101,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n481",
+        "banc": "src/__tests__/n481-das-problem-nahm-den-anderen-das-wort.test.js",
+        "was": "Les deux boutons de l'engagement vivent aussi en « Problem » : les portes n'ont jamais regardé le statut, c'était l'écran qui fermait. Et la carte nomme celui qui s'est décommandé, avec son motif.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#24",
@@ -14681,7 +14717,14 @@
         "note": "Le banc agenten-bauB-bett-und-zuordnung-rueckweg.test.js (l.57 et l.64) ne garde que la règle de bettenListe telle quelle, pas la correction demandée. Le conflit de lit (bettKonflikte, logic.js) existe et marche pour les noms du catalogue."
       },
       "methode": "code",
-      "score": 0.183
+      "score": 0.183,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n480",
+        "banc": "src/__tests__/n480-das-bett-das-niemand-waehlen-konnte.test.js",
+        "was": "`bettenNamen` rend les noms de lit que la maison CONNAÎT (catalogue plus ce que les séjours écrivent), donc un lit occupé se vise et l'avertissement de la règle 15 devient atteignable. La règle 15 n'est pas touchée.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#26",
@@ -14757,7 +14800,14 @@
         "note": "Le Kasten reste la bonne unité pour la paie ; seule l'identité du fil de chat est en cause. Une correction demande de décider aussi du sort des fils existants clés b_<semaine>_b<index>."
       },
       "methode": "texte",
-      "score": 0.49
+      "score": 0.49,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n485",
+        "banc": "src/modules/chat/__tests__/n485-ein-faden-pro-baustelle.test.js",
+        "was": "Un fil par (semaine, CHANTIER) : les Kästen d'un même nom partagent le fil du plus petit index, l'équipe est l'union, le jeton des heures les dit toutes. AUCUNE MIGRATION : les messages écrits sous les autres index sont LUS avec les autres, dans les deux sens (une cloche visant un ancien fil ouvre la conversation entière) ; en mode tables les deux index résolvaient déjà la même ligne de konversationen, d'où le dédoublonnage par id. Un Kasten sans nom ne fusionne avec personne.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les 3 défauts restants aussi »"
+      }
     },
     {
       "id": "DEF:VT2609#28",
@@ -14791,7 +14841,14 @@
         "note": "Le constat mêlait une cause d'app (réécriture totale du journal) et des effets de recette (rechargement 1,9 s après le clic). La part archive est faite et gardée ; la part fenêtre vive est un chantier que la source elle-même classait hors campagne. Le trafic par acte tombe de ~600 Ko à ~200 Ko environ, pas à quelques Ko."
       },
       "methode": "code+fonction",
-      "score": 0.086
+      "score": 0.086,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n484",
+        "banc": "src/lib/__tests__/n484-die-schreiblast-des-lebenden-fensters.test.js",
+        "was": "Même remède que la clause 480, sur l'autre moitié du constat : `state:eventlog` devient la tranche du JOUR EN COURS (même nom, même forme, même rôle, donc aucun lecteur ni banc semeur ne bouge), les jours d'avant vivent sous `state:eventlog_tag_<jour>`, et `verlaufListe()` rassemble. Mesuré sur cent actes avec le harnais de la clause 480 et un témoin gelé tiré de git : 21 004 995 octets avant, 1 540 395 après, 13,6 fois moins. La fenêtre se vide par paquets de cinquante avant de dépasser sa borne, parce que la retirer à l'entrée près réécrivait la tranche la plus ancienne à chaque acte — le défaut déplacé, mesuré et jeté.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les 3 défauts restants aussi »"
+      }
     },
     {
       "id": "DEF:VT2609#29",
@@ -14825,7 +14882,14 @@
         "note": "La porte de réouverture de la Prüfung existe depuis la ronde du 04.09 (commit 08ee83f21), donc avant la mesure du 11.09 : le constat disait « ni Wieder öffnen » à tort sur ce point, ou la mesure portait sur une carte sans a.beleg. Ce qui manque est la correction du montant libéré une fois le Beleg contrôlé."
       },
       "methode": "texte+fonction",
-      "score": 0.498
+      "score": 0.498,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n470",
+        "banc": "src/__tests__/n470-der-verbuchte-betrag-nannte-seinen-ausweg-nicht.test.js",
+        "was": "Le verrou reste et la correction passe toujours par le Beleg ; seul le refus nomme la sortie, et le garde mort est nommé pour ce qu'il est, une seconde barrière.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#30",
@@ -14869,7 +14933,14 @@
         "note": "En mode KV, direktOeffnen ne fait que calculer un identifiant (repository.js:320), donc l'échec n'y est possible que dans le backend tables. L'intermittence du constat (collision d'écriture) n'a pas été rejouée."
       },
       "methode": "texte+fonction",
-      "score": 0.313
+      "score": 0.313,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n479",
+        "banc": "src/modules/chat/__tests__/n479-die-pastille-schwieg-wenn-sie-nicht-oeffnete.test.js",
+        "was": "Le geste qui n'aboutit pas le dit à l'écran, là où le doigt a appuyé, et s'efface à l'essai suivant ; la ligne du journal technique reste et le motif voyage dans le `title`.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#31",
@@ -14938,7 +15009,14 @@
         "note": "La mesure du 11.09 (plus de 46 s) venait de la journalisation lourde ; aujourd'hui le délai doit être bien plus court mais le couplage est inchangé. Pas de correction du chemin critique (journaliser après le retour) ni d'indicateur d'attente. Non rejoué sur un navigateur."
       },
       "methode": "code-faible+fonction",
-      "score": 0.044
+      "score": 0.044,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n478",
+        "banc": "src/modules/kraftstoff/__tests__/n478-die-karte-sagte-nicht-dass-sie-sendet.test.js",
+        "was": "Un jeton nomme l'instant à côté du statut qu'il explique, et les trois boutons de décision disent ce qu'ils font. Aucune règle d'argent touchée, la porte n'est pas devancée ; la double décision était déjà impossible à la porte.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#34",
@@ -15464,7 +15542,14 @@
         "note": "Latent : tant que le miroir ne reçoit que des graphies officielles (« 375 HIB »), rien ne diverge. Seul un test en base, ou un banc de parité SQL/JS sur les ALTE_SCHREIBWEISEN, le montrerait."
       },
       "methode": "code+fonction",
-      "score": 0.081
+      "score": 0.081,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n473",
+        "banc": "src/modules/verwaltung/__tests__/n473-der-spiegel-kannte-die-alten-schreibweisen-nicht.test.js",
+        "was": "Les deux portes qui écrivent ce que le miroir compare normalisent par `normCodes` : la phrase sur laquelle le serveur compte devient vraie. Aucune migration, le choix écrit du serveur est respecté.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#57",
@@ -15671,7 +15756,14 @@
         "note": "La porte reste la seule autorité et refuse toujours : aucun argent ne part, c'est un acte promis par l'écran puis refusé au clic (la Lohnbuchhaltung reclique ligne par ligne)."
       },
       "methode": "code",
-      "score": 0.25
+      "score": 0.25,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n472",
+        "banc": "src/modules/lohn/__tests__/n472-der-knopf-stand-offen-neben-dem-schloss.test.js",
+        "was": "Le bouton reste visible mais `disabled`, avec la phrase de la porte en `title` (règle n°54) ; les verrous que l'écran ne lit pas gardent leur chemin.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#67",
@@ -15703,7 +15795,14 @@
         "note": "Le champ enregistré (pruefung.wer, et le Verlauf via spure akteur) porte l'adresse, donc ce n'est pas seulement l'affichage. Le prénom seul (premier mot de profil.name) est de toute façon ce que dispoVorname rend, jamais le nom complet."
       },
       "methode": "code",
-      "score": 0.22
+      "score": 0.22,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n471",
+        "banc": "src/__tests__/n471-die-kontrolle-eines-dokuments-trug-keinen-namen.test.js",
+        "was": "L'hôte bâtit le signataire avec `unterzeichnerName` (Wortlaut 260) : le nom entier du profil, sinon l'adresse, jamais un rôle ; sans nom le contrôle reste non signé et la date ne part plus avec le nom.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#68",
@@ -15826,7 +15925,14 @@
         "note": "La durée de 44 s dépend du staging (journalisation et cloches), à rejouer en base pour la chiffrer ; l'absence d'attente à l'écran, elle, se lit dans le code."
       },
       "methode": "code+fonction",
-      "score": 0.097
+      "score": 0.097,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n476",
+        "banc": "src/__tests__/n476-das-melden-sagte-nichts-waehrend-es-flog.test.js",
+        "was": "Deux gardes : `sendetRef` tient le geste entier, `sendet` tient l'écriture seule et c'est elle que le bouton dit. Le bouton est écrit une fois pour les deux cas de l'écran.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#76",
@@ -15918,7 +16024,14 @@
         "note": "aendern(id, patch) du repository fusionne un patch quelconque (repository.js:808) et pourrait techniquement porter mitfahrer, mais aucun écran ne l'appelle ainsi et il n'a pas les gardes de einsteigen (déjà assis, plus de place). Après un nouvel appel de l'analyse, l'homme planifié apparaît dans « Nicht vorgeschlagen - und warum » (FgVorschlaege.jsx:362-383) mais sans lien avec la carte qui lui manque."
       },
       "methode": "code",
-      "score": 0.129
+      "score": 0.129,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n477",
+        "banc": "src/modules/fahrgemeinschaft/__tests__/n477-der-wagen-sagte-nicht-dass-einer-fehlt.test.jsx",
+        "was": "La carte nomme les hommes planifiés que personne n'emmène (`fgNichtDabei`, une lecture à part, qui ne décide rien). La porte d'embarquement que le constat demandait aussi reste une demande, pas une dette : c'est une fonction neuve.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#81",
@@ -15950,7 +16063,14 @@
         "note": "tsLabel est partagé par bien d'autres écrans, où l'heure seule est voulue (une liste de messages du jour) : le correctif est à l'appelant, pas dans format.js"
       },
       "methode": "code-faible",
-      "score": 0.045
+      "score": 0.045,
+      "korrektur": {
+        "am": "2026-10-12",
+        "nummer": "n474",
+        "banc": "src/__tests__/n474-das-erzeugt-am-zeigte-nur-die-uhrzeit.test.js",
+        "was": "Les deux cartouches passent par `berlinZeit`, l'autorité d'un horodatage entier ; la copie à la main de la Statistik disparaît. `tsLabel` ne change pas, son raccourci est juste là où il vit.",
+        "ordre": "Wilfrid, 12.10.2026 : « corrige les deux relevés dans l app » puis « continue avec les autres défauts encore présents »"
+      }
     },
     {
       "id": "DEF:VT2609#82",
@@ -27669,117 +27789,6 @@
       }
     },
     {
-      "id": "DEF:VT2609#100",
-      "art": "defaut",
-      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
-      "ort": "ligne 100",
-      "titel": "APRES UNE DERIVATION REELLE, DEUX SCHICHTEN SUR ONZE GRAPPES RESTENT « ANGEFORDERT » ALORS QUE LEUR DOCUMENT EXISTE, AVEC DES SIDS NON VIDES.",
-      "entscheidung": "ecarte",
-      "motif": {
-        "code": "retire",
-        "texte": "Constat posé par K0 (suite, 12.10.2026) sur un écart mesuré dans management.js/abgeleitet.js, SUSPENDU à la pose (piste non tranchée par économie) et LEVÉ par la ligne 102 du même fichier : une session sœur a trouvé la vraie cause en amont, dans demoData.js (des constantes ausfallRegel périmées), et une fois corrigée, plus le banc recadré sur ce que le Wortlaut 516 couvre réellement, les deux Schichten en cause rentrent dans la bonne case. Il n'accusait rien de vrai dans management.js ni abgeleitet.js.",
-        "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:102 — la levée, avec la vraie cause"
-      }
-    },
-    {
-      "id": "DEF:VT2609#102",
-      "art": "defaut",
-      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
-      "ort": "ligne 102",
-      "titel": "LE CONSTAT PRECEDENT SUR L'APPARIEMENT PAR SID EST LEVE, ET IL N'ACCUSAIT RIEN DE VRAI DANS management.js NI abgeleitet.js.",
-      "entscheidung": "ecarte",
-      "motif": {
-        "code": "retire",
-        "texte": "Levée du constat de la ligne 100 : la vraie cause (demoData.js, constantes ausfallRegel périmées) était en amont de ce qui avait été mesuré, trouvée par une session sœur (commit 7d81c81ff sur v2-socle) ; le banc recadré sur ce que 516 couvre réellement passe 14/14, sans toucher management.js ni abgeleitet.js.",
-        "preuve": "commit 7d81c81ff ; src/lib/dokument/__tests__/wortlaut-516-ln-aus-echten-daten.test.js, 14/14 vert"
-      }
-    },
-    {
-      "id": "DEF:VT2609#103",
-      "art": "defaut",
-      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
-      "ort": "ligne 103",
-      "titel": "UN mot ANGLAIS LITTERAL « undefined » PEINT DANS UN ECRAN DE DIAGNOSE, PAR UNE PREUVE GELEE, PAS PAR UN DEFAUT ENCORE VIVANT.",
-      "entscheidung": "ecarte",
-      "motif": {
-        "code": "retire",
-        "texte": "Constat posé par K0 sur scripts/v10/lauf4/banc/aufrufer.mjs (le mot « undefined » peint dans diagnose/GateSweepTafel par une preuve gelée du banc), corrigé à la source puis LEVÉ par la ligne 104 du même fichier : une session sœur a repris le même défaut, corrigé aufrufer.mjs plus précisément et régénéré les preuves gelées que je n'avais pas touchées.",
-        "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:104 — la levée, avec audit-schirm-rendu.test.js 183/183"
-      }
-    },
-    {
-      "id": "DEF:VT2609#104",
-      "art": "defaut",
-      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
-      "ort": "ligne 104",
-      "titel": "LE CONSTAT DE LA LIGNE 103 EST LEVE.",
-      "entscheidung": "ecarte",
-      "motif": {
-        "code": "retire",
-        "texte": "Levée du constat de la ligne 103 : le défaut (le mot undefined dans les preuves du banc) est corrigé à la source (aufrufer.mjs) et les preuves gelées (BEWEIS-BANC-2026-11-26.jsonl et 27) régénérées par une session sœur (commit 40da4bbda sur v2-socle) ; audit-schirm-rendu.test.js passe 183/183.",
-        "preuve": "commit 40da4bbda ; src/__tests__/audit-schirm-rendu.test.js, 183/183 vert"
-      }
-    },
-    {
-      "id": "DEF:VT2609#99",
-      "art": "defaut",
-      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
-      "ort": "ligne 99",
-      "titel": "UN IMPORT FAIT POUR LIRE UN DRAPEAU DE MIGRATION REMPLACE EN SILENCE LE window.storage QU UN APPELANT AVAIT POSE.",
-      "entscheidung": "element",
-      "rattache": "funktion:BE|master|master-backup-restaurer",
-      "tag": "2026-12-06",
-      "profil": "master",
-      "pruefen": "Au banc : en mode équipe avec un window.storage posé par l'appelant, la première clé lue hors DEMO déclenche ladeKonfig() → import de supabase.js, qui REPOSE window.storage sans garde et remplace la doublure. Mesuré : S94 à 21,4 s au lieu de quelques centaines de ms, et plus d'effet au second passage (l'import est en cache). La garde attendue : supabase.js ne pose pas window.storage par-dessus un storage déjà posé.",
-      "code": [
-        "src/data/backendFlag.js:51",
-        "src/supabase.js:174",
-        "src/supabase.js:182"
-      ],
-      "symbole": [
-        {
-          "datei": "src/data/backendFlag.js",
-          "symbol": "ladeKonfig"
-        }
-      ],
-      "kontrolle": {
-        "am": "2026-10-12",
-        "verdict": "defaut-a-jouer",
-        "explication": "Constat du contrôle vitest de la nuit (K0/phase A) : un import fait pour lire un drapeau de migration écrase en silence le window.storage d'un appelant. Classe B : le banc et l'écran ne lisent plus le même magasin. Traité avec les correctifs d'après test si la garde n'est pas posée avant."
-      }
-    },
-    {
-      "id": "DEF:VT2609#101",
-      "art": "defaut",
-      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
-      "ort": "ligne 101",
-      "titel": "PENDANT UNE A DEUX HEURES AU DEBUT DE CHAQUE JOUR LOCAL, LA SEMAINE D AUJOURD HUI N EST PAS CELLE QUE L ECRAN DU MITARBEITER TROUVE.",
-      "entscheidung": "element",
-      "rattache": "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
-      "tag": "2026-11-26",
-      "profil": "mitarbeiter",
-      "pruefen": "Au banc : depuis 8a812b0ef, weekIndexForDate compare les jours de BERLIN (berlinTag), l index du matin est juste — le banc befunde-07 de K14 se retourne en temoin du correctif. Restent LATENTES et a jouer : la colonne du Cockpit (App.jsx:6173) et les treize paires isoDay/revDate de BEFUNDE-101-PAARE.jsonl, qui mordent des qu un jour SANS heure les atteint.",
-      "code": [
-        "src/lib/woche.js:991",
-        "src/lib/dates.js:15",
-        "src/lib/dates.js:59",
-        "src/legacy/App.jsx:6173"
-      ],
-      "symbole": [
-        {
-          "datei": "src/lib/woche.js",
-          "symbol": "weekIndexForDate"
-        }
-      ],
-      "kontrolle": {
-        "am": "2026-10-12",
-        "verdict": "partiel",
-        "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test.",
-        "gravite": "moyenne : latent aujourd hui (aucun ecrivain de l app ne pose un lundi en date seule), mord des qu un outil, un import a la main ou un magasin ecrit hors chemin pose un jour sans heure — et c est deja arrive aux instruments.",
-        "lire_a_l_ecran": "Cockpit HEUTE IM EINSATZ : sur un lundi en date seule, la colonne designee est celle de la VEILLE toute la semaine (App.jsx:6173) ; au portail Mitarbeiter, la semaine chargee peut etre la precedente, sans un mot."
-      }
-    },
-    {
       "id": "DEF:VT2609#105",
       "art": "defaut",
       "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
@@ -28002,6 +28011,117 @@
         "lire_a_l_ecran": "Rien ne distingue cette porte des autres a l ecran, et c est le defaut : le bouton « Verwaiste Baustellendaten loeschen » fonctionne identiquement quel que soit le profil qui l ouvrirait, puisque le seul frein reel est le ROUTAGE (la vue « diagnose », exclusive au master) et non la porte elle-meme.",
         "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
       }
+    },
+    {
+      "id": "DEF:VT2609#100",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 100",
+      "titel": "APRES UNE DERIVATION REELLE, DEUX SCHICHTEN SUR ONZE GRAPPES RESTENT « ANGEFORDERT » ALORS QUE LEUR DOCUMENT EXISTE, AVEC DES SIDS NON VIDES.",
+      "entscheidung": "ecarte",
+      "motif": {
+        "code": "retire",
+        "texte": "Constat posé par K0 (suite, 12.10.2026) sur un écart mesuré dans management.js/abgeleitet.js, SUSPENDU à la pose (piste non tranchée par économie) et LEVÉ par la ligne 102 du même fichier : une session sœur a trouvé la vraie cause en amont, dans demoData.js (des constantes ausfallRegel périmées), et une fois corrigée, plus le banc recadré sur ce que le Wortlaut 516 couvre réellement, les deux Schichten en cause rentrent dans la bonne case. Il n'accusait rien de vrai dans management.js ni abgeleitet.js.",
+        "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:102 — la levée, avec la vraie cause"
+      }
+    },
+    {
+      "id": "DEF:VT2609#102",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 102",
+      "titel": "LE CONSTAT PRECEDENT SUR L'APPARIEMENT PAR SID EST LEVE, ET IL N'ACCUSAIT RIEN DE VRAI DANS management.js NI abgeleitet.js.",
+      "entscheidung": "ecarte",
+      "motif": {
+        "code": "retire",
+        "texte": "Levée du constat de la ligne 100 : la vraie cause (demoData.js, constantes ausfallRegel périmées) était en amont de ce qui avait été mesuré, trouvée par une session sœur (commit 7d81c81ff sur v2-socle) ; le banc recadré sur ce que 516 couvre réellement passe 14/14, sans toucher management.js ni abgeleitet.js.",
+        "preuve": "commit 7d81c81ff ; src/lib/dokument/__tests__/wortlaut-516-ln-aus-echten-daten.test.js, 14/14 vert"
+      }
+    },
+    {
+      "id": "DEF:VT2609#103",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 103",
+      "titel": "UN mot ANGLAIS LITTERAL « undefined » PEINT DANS UN ECRAN DE DIAGNOSE, PAR UNE PREUVE GELEE, PAS PAR UN DEFAUT ENCORE VIVANT.",
+      "entscheidung": "ecarte",
+      "motif": {
+        "code": "retire",
+        "texte": "Constat posé par K0 sur scripts/v10/lauf4/banc/aufrufer.mjs (le mot « undefined » peint dans diagnose/GateSweepTafel par une preuve gelée du banc), corrigé à la source puis LEVÉ par la ligne 104 du même fichier : une session sœur a repris le même défaut, corrigé aufrufer.mjs plus précisément et régénéré les preuves gelées que je n'avais pas touchées.",
+        "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:104 — la levée, avec audit-schirm-rendu.test.js 183/183"
+      }
+    },
+    {
+      "id": "DEF:VT2609#104",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 104",
+      "titel": "LE CONSTAT DE LA LIGNE 103 EST LEVE.",
+      "entscheidung": "ecarte",
+      "motif": {
+        "code": "retire",
+        "texte": "Levée du constat de la ligne 103 : le défaut (le mot undefined dans les preuves du banc) est corrigé à la source (aufrufer.mjs) et les preuves gelées (BEWEIS-BANC-2026-11-26.jsonl et 27) régénérées par une session sœur (commit 40da4bbda sur v2-socle) ; audit-schirm-rendu.test.js passe 183/183.",
+        "preuve": "commit 40da4bbda ; src/__tests__/audit-schirm-rendu.test.js, 183/183 vert"
+      }
+    },
+    {
+      "id": "DEF:VT2609#99",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 99",
+      "titel": "UN IMPORT FAIT POUR LIRE UN DRAPEAU DE MIGRATION REMPLACE EN SILENCE LE window.storage QU UN APPELANT AVAIT POSE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-backup-restaurer",
+      "tag": "2026-12-06",
+      "profil": "master",
+      "pruefen": "Au banc : en mode équipe avec un window.storage posé par l'appelant, la première clé lue hors DEMO déclenche ladeKonfig() → import de supabase.js, qui REPOSE window.storage sans garde et remplace la doublure. Mesuré : S94 à 21,4 s au lieu de quelques centaines de ms, et plus d'effet au second passage (l'import est en cache). La garde attendue : supabase.js ne pose pas window.storage par-dessus un storage déjà posé.",
+      "code": [
+        "src/data/backendFlag.js:51",
+        "src/supabase.js:174",
+        "src/supabase.js:182"
+      ],
+      "symbole": [
+        {
+          "datei": "src/data/backendFlag.js",
+          "symbol": "ladeKonfig"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "explication": "Constat du contrôle vitest de la nuit (K0/phase A) : un import fait pour lire un drapeau de migration écrase en silence le window.storage d'un appelant. Classe B : le banc et l'écran ne lisent plus le même magasin. Traité avec les correctifs d'après test si la garde n'est pas posée avant."
+      }
+    },
+    {
+      "id": "DEF:VT2609#101",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 101",
+      "titel": "PENDANT UNE A DEUX HEURES AU DEBUT DE CHAQUE JOUR LOCAL, LA SEMAINE D AUJOURD HUI N EST PAS CELLE QUE L ECRAN DU MITARBEITER TROUVE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "pruefen": "Au banc : depuis 8a812b0ef, weekIndexForDate compare les jours de BERLIN (berlinTag), l index du matin est juste — le banc befunde-07 de K14 se retourne en temoin du correctif. Restent LATENTES et a jouer : la colonne du Cockpit (App.jsx:6173) et les treize paires isoDay/revDate de BEFUNDE-101-PAARE.jsonl, qui mordent des qu un jour SANS heure les atteint.",
+      "code": [
+        "src/lib/woche.js:991",
+        "src/lib/dates.js:15",
+        "src/lib/dates.js:59",
+        "src/legacy/App.jsx:6173"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/woche.js",
+          "symbol": "weekIndexForDate"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "partiel",
+        "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test.",
+        "gravite": "moyenne : latent aujourd hui (aucun ecrivain de l app ne pose un lundi en date seule), mord des qu un outil, un import a la main ou un magasin ecrit hors chemin pose un jour sans heure — et c est deja arrive aux instruments.",
+        "lire_a_l_ecran": "Cockpit HEUTE IM EINSATZ : sur un lundi en date seule, la colonne designee est celle de la VEILLE toute la semaine (App.jsx:6173) ; au portail Mitarbeiter, la semaine chargee peut etre la precedente, sans un mot."
+      }
     }
   ],
   "kontrolle": {
@@ -28016,6 +28136,15 @@
       "pas-un-defaut-de-l-app": 7,
       "present": 12,
       "defaut-a-jouer": 4
+    },
+    "korrekturen": {
+      "_": "Les défauts du contrôle du 11.10 corrigés DANS l'app le 12.10, sur ordre de Wilfrid. Le verdict du 11.10 n'est pas réécrit : il reste le constat de ce jour-là, et le champ `korrektur` de chaque ligne dit ce qui a été fait, par quel numéro de la série n et avec quel banc.",
+      "am": "2026-10-12",
+      "anzahl": 17,
+      "offen": [
+        "DEF:VT2609#101 — le coeur (weekIndexForDate, fenêtre du petit matin) est corrigé par 8a812b0ef hors série n (befunde-07 a basculé seul, 18 clauses) ; RESTE OUVERT le latent du verdict partiel : les paires isoDay/revDate recensées (BEFUNDE-101-PAARE.jsonl) dont le jour de semaine du Cockpit, gardées par gardien-cockpit-jour-semaine ; vague d'après-test, famille 7 de APRES-TEST-WELLE.md."
+      ],
+      "bericht": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/K8.md §8 à §10.3"
     },
     "mains": "les 44 du lot K8 le 11.10 (quatre sous-agents Sonnet, deux cas tranchés par le lot), les quatre constats de la nuit instruits par l’intégration le 12.10"
   },

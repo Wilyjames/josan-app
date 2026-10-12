@@ -105,13 +105,24 @@ describe("décision 42 ③ mesuré sur un journal qui déborde vraiment", () => 
 
     const live = await verlaufListe();
     const arch = await verlaufArchiv();
-    // La fenêtre s'est figée : c'est le fait, et c'est là que le chiffre mentait.
-    expect(live).toHaveLength(VERLAUF_FENSTER_MAX);
-    expect(arch, "les entrées sorties de la fenêtre ont été jetées").toHaveLength(3);
+    // 12.10.2026 · n°484 — LA FENÊTRE NE SE FIGE PLUS À 500 PILE, et c'est le
+    // prix nommé du correctif : elle s'écrit par tranches de jour et se vide
+    // par PAQUETS de cinquante, pour cesser de réécrire cinq cents entrées à
+    // chaque acte (mesuré : 19 Mo pour cent actes, avant). Elle flotte donc
+    // entre 450 et 500, et ne dépasse JAMAIS sa borne.
+    //
+    // CE QUE CE CAS GARDE EST INTACT, et c'est le cœur de la décision 42 : ce
+    // que la tuile montre est un PLANCHER dès qu'il y a quelque chose derrière,
+    // et la valeur exacte reste lisible dans le journal complet.
+    expect(live.length, "la fenêtre ne dépasse jamais sa borne").toBeLessThanOrEqual(VERLAUF_FENSTER_MAX);
+    expect(live.length, "et pas moins que sa borne moins un paquet").toBeGreaterThan(VERLAUF_FENSTER_MAX - 60);
+    expect(arch.length, "ce qui est sorti de la fenêtre est aux archives, pas au néant")
+      .toBe(VERLAUF_FENSTER_MAX + 3 - live.length);
 
-    expect(fensterVoll(live)).toBe(true);
-    expect(eintraegeAnzeige(live.length, fensterVoll(live)),
-      "le compteur affiche un nombre figé qui ment").toBe("500+");
+    const voll = fensterVoll(live, undefined, arch.length > 0);
+    expect(voll, "il y a davantage derrière : le « + » est dû").toBe(true);
+    expect(eintraegeAnzeige(live.length, voll),
+      "le compteur affiche un plancher, jamais un total").toBe(live.length + "+");
 
     // « La valeur exacte reste lisible dans le journal complet » : elle est
     // là, entière, dès qu'on déplie les archives — 503, pas 500.
@@ -156,7 +167,11 @@ describe("décision 42 ④ la tuile passe par cette porte", () => {
 
   it("le drapeau se prend sur la liste BRUTE, avant le filtre de domaine", () => {
     // `nur(live)` est le filtre de domaine ; le drapeau doit voir `live`.
-    expect(VUE).toContain("setVoll(fensterVoll(live));");
+    // 12.10.2026 · n°484 : il voit AUSSI l'archive, parce que le « + » dit
+    // « il y en a davantage derrière » et que la fenêtre, qui se vide par
+    // paquets, n'est plus toujours pleine à l'entrée près. La liste qu'il lit
+    // reste la BRUTE, et c'est ce que ce cas garde.
+    expect(VUE).toContain("setVoll(fensterVoll(live, undefined, (arch || []).length > 0));");
     expect(VUE, "le drapeau lit la liste déjà filtrée — il rate le plafond")
       .not.toContain("fensterVoll(nur(live))");
   });
@@ -167,7 +182,7 @@ describe("décision 42 ④ la tuile passe par cette porte", () => {
     const bloc = VUE.slice(VUE.indexOf("const korrigieren"), VUE.indexOf("// Les domaines viennent"));
     expect(bloc).toContain("const frisch = await verlaufListe();");
     expect(bloc, "la tuile repasserait à « 500 » nu après une correction")
-      .toContain("setVoll(fensterVoll(frisch));");
+      .toContain("setVoll(fensterVoll(frisch, undefined, archiv.length > 0));");
   });
 
   it("le second compte du même écran ne ment pas non plus", () => {

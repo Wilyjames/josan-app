@@ -908,7 +908,16 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // jour ou les cinq modifiers citent les jetons --st-*. Celle qui porte
     // !important reste : elle traite un style pose EN LIGNE (K-1946), pas la
     // feuille. Mesure du jour sur la tete cb9541f81 : 1749.
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1749);
+    // 12.10.2026, ENCORE PLUS TARD · DE 1749 A 1748, et par une voie neuve : un
+    // JETON CREE. L encre qui se lit sur l accent (le brun-noir pose sur le
+    // dore) etait ecrite VINGT-HUIT fois en dur sans avoir de nom. Elle devient
+    // --auf-akzent, declaree une fois (le document le dit : une declaration de
+    // jeton a le droit d ecrire une couleur, c est son travail), et je n ai
+    // converti que les TROIS occurrences que j avais deja touchees aujourd hui :
+    // +1 pour la declaration, -2 pour le segment de date, soit -1 net. Les
+    // vingt-six autres sont un chantier a part, propose et non pris de mon
+    // propre chef. Mesure du jour sur la tete 09568e50a : 1748.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1748);
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui

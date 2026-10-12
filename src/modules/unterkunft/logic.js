@@ -65,6 +65,41 @@ export function bettenListe(u) {
   return Array.from({ length: n }, (_, i) => `B${i + 1}`);
 }
 
+// ============================================================
+//  12.10.2026 · n°480 (constat VT2609 n°25) — LE SÉLECTEUR NE PROPOSAIT JAMAIS
+//  LES LITS QUE LA MAISON PORTE DÉJÀ.
+//
+//  `bettenListe` est le CATALOGUE : les noms que la maison s'est donnés
+//  (`u.betten`), sinon B1…B{plaetze}. Mais le parc réel, semé par l'import,
+//  porte des Belegungen dont le lit s'appelle « M06 », « M09 », « M10 » —
+//  nommés d'après l'homme qui y dort — et aucun écran ne remplit `u.betten`.
+//  Le sélecteur de « + einquartieren » ne proposait donc QUE B1…B8 : impossible
+//  de viser le lit « M06 », donc impossible de voir l'avertissement de la
+//  règle 15 (« B3 belegt 14.–18.09 »), qui est pourtant toute la raison du
+//  champ. Un avertissement qu'aucun geste ne peut déclencher n'existe pas.
+//
+//  LE CATALOGUE NE CHANGE PAS, et c'est important : `bettenListe` reste la
+//  réponse à « quels lits cette maison a-t-elle ? ». Ce qui s'ajoute est la
+//  réponse à « quels noms de lit cette maison connaît-elle ? », catalogue PLUS
+//  ce que les séjours écrivent. Le second usage est celui d'un sélecteur, le
+//  premier celui d'un compte de places.
+// ============================================================
+/** Les noms de lit qu'une maison CONNAÎT : son catalogue d'abord, dans son
+ *  ordre, puis les noms que portent ses Belegungen et que le catalogue ignore.
+ *  Les séjours viennent de `u.belegungen` quand on ne passe rien. */
+export function bettenNamen(u, belegungen = null) {
+  const katalog = bettenListe(u);
+  const gesehen = new Set(katalog.map((b) => clean(b).toLowerCase()));
+  const dazu = [];
+  for (const b of (Array.isArray(belegungen) ? belegungen : ((u && u.belegungen) || []))) {
+    const name = clean(b && b.bett);
+    if (!name || gesehen.has(name.toLowerCase())) continue;
+    gesehen.add(name.toLowerCase());
+    dazu.push(name);
+  }
+  return [...katalog, ...dazu.sort((a, b) => a.localeCompare(b))];
+}
+
 /** Deux SÉJOURS se chevauchent-ils ? Une seule autorité du chevauchement dans
  *  ce module : `zeitraumUeberlappt` (plus bas, elle prend quatre bornes) — on
  *  ne réécrit pas la comparaison, on lui donne les bornes de deux objets. */

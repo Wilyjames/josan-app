@@ -97,8 +97,12 @@ describe("R08 K-1690 — la suppression ne demande plus la permission d'ecrire c
     expect(APPELE, "le magasin REELLEMENT change part, lui").toContain("state:material");
     expect(eintrag.geschrieben, "moins de magasins partis que traverses")
       .toBeLessThan(eintrag.bereiche);
+    // 12.10.2026 · n°484 : le journal n'est plus UNE clef mais une famille (la
+    // fenêtre vive s'écrit par tranches de jour avec son compteur). Ce que ce
+    // cas compte est inchangé — les MAGASINS métier réellement partis — et la
+    // trace n'en a jamais fait partie.
     expect(eintrag.geschrieben).toBe(APPELE.filter((k) => k !== BAUSTELLE_DELETE_AUDIT_KEY
-      && k !== EVENTLOG_KEY && k !== KASKADE_JOURNAL_KEY && !k.startsWith("file:")).length);
+      && !k.startsWith(EVENTLOG_KEY) && k !== KASKADE_JOURNAL_KEY && !k.startsWith("file:")).length);
   });
 
   it("③ le journal dit « geloescht », plus « teilweise » — garde n158 sur l'acte complet", async () => {

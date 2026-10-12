@@ -13,7 +13,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/abweichungen/verweigert",
    "tor": "nichtkonformitaetenRepository.sofortmassnahme",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:nichtkonformitaeten"
+     },
+     "hinweis": "la porte écrit la clef « state:nichtkonformitaeten » du magasin (lib/audit/nichtkonformitaeten.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
@@ -25,7 +35,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie nichtkonformitaetenRepository.sofortmassnahme depuis « Abweichungen & Maßnahmen » : refusé."
+   "text": "Kraftstoff essaie nichtkonformitaetenRepository.sofortmassnahme depuis « Abweichungen & Maßnahmen » : refusé.",
+   "rezept": {
+    "anker": [
+     "nk.geste.sofort"
+    ],
+    "schirm": "abweichungen",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "nk.geste.sofort"
+    ]
+   }
   },
   {
    "id": "2026-12-10|k10-verwaltung-unterkunft#deckung",
@@ -305,7 +325,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:sonstige_antraege"
+     },
+     "hinweis": "la porte écrit la clef « state:sonstige_antraege » du magasin (antraege/repository.js:95) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück (src/modules/antraege/repository.js:1000) ; dieser Antrag lässt sich nicht mehr zurückziehen, die Entscheidung läuft bereits (:1002)"
@@ -317,7 +347,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie sonstigeAntraegeRepository.tauschZurueckziehen depuis « Anträge » : refusé."
+   "text": "Mitarbeiter essaie sonstigeAntraegeRepository.tauschZurueckziehen depuis « Anträge » : refusé.",
+   "rezept": {
+    "anker": [
+     "mitarbeiter-tausch"
+    ],
+    "schirm": "ma:antr",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "mitarbeiter-tausch"
+    ]
+   }
   },
   {
    "id": "2026-12-10|k10-unterkunft-todos#deckung",
@@ -601,7 +641,17 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/postfach/verweigert",
    "tor": "dokumentAblage.papierLnAnlegen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:dokumente"
+     },
+     "hinweis": "la porte écrit la clef « state:dokumente » du magasin (lib/dokument/ablage.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
@@ -613,7 +663,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie dokumentAblage.papierLnAnlegen depuis « Baustellen-Postfach » : refusé."
+   "text": "Materialwirtschaft essaie dokumentAblage.papierLnAnlegen depuis « Baustellen-Postfach » : refusé.",
+   "rezept": {
+    "anker": [
+     "ln-postfach.papier-anlegen"
+    ],
+    "schirm": "postfach",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "ln-postfach.papier-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|k10-einsatzleiter-cockpit#deckung",
@@ -869,7 +929,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzliste/verweigert",
    "tor": "fuhrparkRepository.loeschen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -881,7 +951,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.loeschen depuis « Fahrzeugliste » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.loeschen depuis « Fahrzeugliste » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-fahrzeug-loeschen"
+    ],
+    "schirm": "fzliste",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-fahrzeug-loeschen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-fahrzeug-loeschen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|k10-einsatzleiter-fzadac#deckung",

@@ -678,9 +678,263 @@
    ]
   },
   {
-   "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "id": "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T18:08",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3182)",
+   "tor": "verwaltungRepository.dokumentAnfordern",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
+    "dokumentId": "null sur le radar « nicht planbar » (le type manque, aucun document n'existe) ; l'id réel sur le radar des échéances et dans l'Unterlagenkasten (une pièce existe, on en réclame le renouvellement)",
+    "akteur": "le nom de qui réclame, pour la ligne de Verlauf",
+    "notiz": "optionnel ; la note voyage telle quelle dans la cloche, et sans elle la maison dit sa phrase par défaut"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "anker": "verwaltung.dokument-anfordern"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "dokument_angefordert"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "dokument_angefordert"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3277",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1233",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "deux appels avec le même mitarbeiterId, typId et texte de cloche (même notiz, ou l'absence des deux) tombent sur la MÊME recherche (meldungenVomTyp) et la MÊME comparaison avant d'écrire quoi que ce soit : le second trouve la cloche déjà posée, mot pour mot, et rend {unveraendert:true} SANS rappeler melde() ni spure(). verwaltungRepository est de plus un seriellesRepository (l.3288 à l'export) : deux appels à cette porte ne se chevauchent jamais en vol, le second relit toujours ce que le premier a écrit avant de décider."
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1230",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "ok, et c'est le MÊME mécanisme que le double clic, pas un second garde-fou : l'id de cloche est déterministe (dokument-angefordert:{maId}:{tId}), donc redemander la MÊME pièce une heure, un jour ou une semaine plus tard retombe sur la cloche déjà posée si son texte n'a pas changé, et ne pose ni cloche ni ligne de Verlauf de plus (test n483 ④, rejoué trois fois dans le même banc). Une note DIFFÉRENTE, elle, est une NOUVELLE demande : elle pose une nouvelle cloche (même id, texte différent, donc gestellt.text ne correspond plus) et une nouvelle ligne de Verlauf.",
+     "quelle": "src/modules/verwaltung/repository.js:1242"
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1247",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "dokument_angefordert",
+     "quelle": "src/modules/verwaltung/repository.js:1247"
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:1235",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "ma:{mitarbeiterId}"
+     ]
+    },
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "G0 : la porte n'a aucun champ de motif obligatoire ; notiz est optionnel (valeur par défaut \"\"), et sans lui la cloche porte la phrase de la maison (« Die Verwaltung erwartet ein Dokument, bitte in deiner Personalakte hochladen. »), jamais un refus. L'écran, lui, demande une confirmation avant d'envoyer (frage({titel:...}), VerwaltungBereich.jsx:134), ce qui n'est pas un motif."
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.dokumentAnfordern|GOOD ACTOR",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|DOUBLE CLICK",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|IDEMPOTENCE",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|AUDIT",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|NOTIFICATION",
+    "kontrolle:verwaltungRepository.dokumentAnfordern|MISSING REASON",
+    "tor:verwaltungRepository.dokumentAnfordern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : une cloche « Dokument angefordert » envoyée au porteur d'une pièce manquante ou expirante (ma:{mitarbeiterId}), pour un Dokumenttyp nommé par son id (pas par un document : le radar réclame un type avant même qu'une pièce existe) ; une ligne de Verlauf trace la demande (vorher vorhanden/fehlt, nachher angefordert) ; rien n'est écrit dans state:verwaltung, cette porte ne lit ce magasin qu'UNE fois, pour vérifier que le type existe encore (verwaltungRepository.dokumentAnfordern), passage du geste"
+  },
+  {
+   "id": "2026-12-01|statistiker|falscher-akteur|verwaltungRepository.dokumentAnfordern#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:09",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3182)",
+   "tor": "verwaltungRepository.dokumentAnfordern",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
+    "dokumentId": "null sur le radar « nicht planbar » (le type manque, aucun document n'existe) ; l'id réel sur le radar des échéances et dans l'Unterlagenkasten (une pièce existe, on en réclame le renouvellement)",
+    "akteur": "le nom de qui réclame, pour la ligne de Verlauf",
+    "notiz": "optionnel ; la note voyage telle quelle dans la cloche, et sans elle la maison dit sa phrase par défaut"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "anker": "verwaltung.dokument-anfordern"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/verwaltung/repository.js:3277",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "verwaltung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.dokumentAnfordern|WRONG ACTOR",
+    "tor:verwaltungRepository.dokumentAnfordern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.dokumentAnfordern : refus, l'action est absente de son écran",
+   "nach": [
+    "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:10",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3182)",
+   "tor": "verwaltungRepository.dokumentAnfordern",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
+    "dokumentId": "null sur le radar « nicht planbar » (le type manque, aucun document n'existe) ; l'id réel sur le radar des échéances et dans l'Unterlagenkasten (une pièce existe, on en réclame le renouvellement)",
+    "akteur": "le nom de qui réclame, pour la ligne de Verlauf",
+    "notiz": "optionnel ; la note voyage telle quelle dans la cloche, et sans elle la maison dit sa phrase par défaut"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "anker": "verwaltung.dokument-anfordern"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "ohne",
+     "grund": "S3",
+     "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
+     "ergebnis": "ok",
+     "erwartung": "voir cas ci-dessus : aucune écriture ne réutilise une lecture périmée, par construction (la porte ne réécrit jamais state:verwaltung)."
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.dokumentAnfordern|STALE VERSION/CAS",
+    "tor:verwaltungRepository.dokumentAnfordern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "STALE VERSION/CAS (S3) de verwaltungRepository.dokumentAnfordern : voir cas ci-dessus : aucune écriture ne réutilise une lecture périmée, par construction (la porte ne réécrit jamais state:verwaltung).",
+   "nach": [
+    "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:11",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -819,7 +1073,7 @@
   {
    "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:09",
+   "uhr": "2026-12-01T18:12",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -887,7 +1141,7 @@
   {
    "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:10",
+   "uhr": "2026-12-01T18:13",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -974,7 +1228,7 @@
   {
    "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:11",
+   "uhr": "2026-12-01T18:14",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1029,7 +1283,7 @@
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:12",
+   "uhr": "2026-12-01T18:15",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1178,7 +1432,7 @@
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:13",
+   "uhr": "2026-12-01T18:16",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -1238,7 +1492,7 @@
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:14",
+   "uhr": "2026-12-01T18:17",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1321,7 +1575,7 @@
   {
    "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:15",
+   "uhr": "2026-12-01T18:18",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1471,7 +1725,7 @@
   {
    "id": "2026-12-01|unterkunft|ohne-r2|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:16",
+   "uhr": "2026-12-01T18:19",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1522,6 +1776,63 @@
    "text": "RÜCKWEG (R2) de unterkunftEntscheidungRepository.schrittSetzen : R2 : poser gebucht, reposer l'ancienne étape gewaehlt par la même porte avec un motif, relire ; l'étape précédente revient et gebucht retombe (gebucht null)",
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|verwaltung|ohne-r2|verwaltungRepository.dokumentAnfordern#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:20",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3182)",
+   "tor": "verwaltungRepository.dokumentAnfordern",
+   "eingabe": {
+    "mitarbeiterId": "m01",
+    "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
+    "dokumentId": "null sur le radar « nicht planbar » (le type manque, aucun document n'existe) ; l'id réel sur le radar des échéances et dans l'Unterlagenkasten (une pièce existe, on en réclame le renouvellement)",
+    "akteur": "le nom de qui réclame, pour la ligne de Verlauf",
+    "notiz": "optionnel ; la note voyage telle quelle dans la cloche, et sans elle la maison dit sa phrase par défaut"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "anker": "verwaltung.dokument-anfordern"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "verwaltungRepository.dokumentAnfordern",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "R2 : voir hin ci-dessus, aucun chemin de retour n'est nommé, vérifié par grep sur tout src/ (deux occurrences du type de cloche, les deux à l'émission). Ce n'est pas un défaut au sens d'un geste cassé : c'est une absence, et elle se motive comme telle plutôt que de se deviner un retour qui n'existe pas."
+    }
+   ],
+   "deckt": [
+    "kontrolle:verwaltungRepository.dokumentAnfordern|RÜCKWEG",
+    "tor:verwaltungRepository.dokumentAnfordern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de verwaltungRepository.dokumentAnfordern : R2 : voir hin ci-dessus, aucun chemin de retour n'est nommé, vérifié par grep sur tout src/ (deux occurrences du type de cloche, les deux à l'émission). Ce n'est pas un défaut au sens d'un geste cassé : c'est une absence, et elle se motive comme telle plutôt que de se deviner un retour qui n'existe pas.",
+   "nach": [
+    "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
    ]
   }
  ]

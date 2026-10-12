@@ -34,6 +34,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { alleKapitel, PROFILE } from "../kapitel/index.js";
 import { PROFIL_MITARBEITER } from "../welt.js";
 import { INTEGRIERT_KEY, integriertAktiv, sichtKapitel, sichtRegister, modulRegister } from "../sichtRegister.js";
+import { FORTSCHRITT_KEY } from "../lauf.js";
 import TutorialAnstoss from "../../../modules/tutorial-integriert/TutorialAnstoss.jsx";
 import { ansichtenVon } from "../../roles.js";
 import { ttFor, uebersetzungenEinmischen } from "../../../i18n.js";
@@ -147,6 +148,16 @@ describe("K16 ④ · drapeau fermé, rendu inchangé ; ouvert, l'amorce rend son
     expect(html).toContain('data-sicht="stamm"');
     // Le progrès se lit (vide) : le compte « 0 / n » se montre, mesuré, pas inventé.
     expect(html).toContain("tut-anstoss-stand");
+  });
+  it("ouvert et TOUT VU : le compte disparaît, le bouton reste (décisions ③ et ④ du 12.10)", () => {
+    // Un tutoriel fini ne décore pas ; mais il s'ouvre encore à tout moment.
+    const ids = sichtKapitel("master", "stamm").map((k) => k.id);
+    expect(ids.length, "la vue stamm du master n'a plus de chapitre").toBeGreaterThan(0);
+    const fortschritt = Object.fromEntries(ids.map((id) => [id, { gesehen: 2, zuletzt: "2026-10-12T00:00:00.000Z" }]));
+    const lager = speicher({ inhalt: { [INTEGRIERT_KEY]: "1", [FORTSCHRITT_KEY]: JSON.stringify(fortschritt) } });
+    const html = renderToStaticMarkup(createElement(TutorialAnstoss, { ...stammMaster(), speicher: lager }));
+    expect(html).toContain('data-anker="tutorial.anstoss"');
+    expect(html, "le compte reste alors que tout est vu").not.toContain("tut-anstoss-stand");
   });
   it("ouvert sur une vue sans chapitre : rien (un déclencheur qui n'ouvre rien est mort)", () => {
     const lager = speicher({ inhalt: { [INTEGRIERT_KEY]: "1" } });

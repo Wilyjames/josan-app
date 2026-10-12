@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-10-12T13:47:33.910Z",
+ "erzeugtAm": "2026-10-12T19:00:29.723Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 85,
    "jours": 28,
-   "gestes": 7280
+   "gestes": 7236
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -16,24 +16,24 @@
    "la table ne nomme que des liens du registre et des gestes qui existent dans les fichiers de jour lus : rien n'y est inventé",
    "la fermeture par l'ANCRE d'une lecture a été mesurée puis écartée : l'ancre tombe le plus souvent dans une grande unité d'écran qui relit beaucoup, et rattachait 137 liens par lecture en moyenne (196 504 rattachements pour 1 435 lectures), ce qui ne prouve rien d'un lien en particulier ; la preuve d'aval se mesure en jouant, par la valeur que l'écran affiche",
    "les ancres qu'un geste relit et que le code d'aujourd'hui ne porte plus sont nommées dans ancresIntrouvables, avec les gestes qui les citent : une recette d'écran ne les trouvera pas (clause 546)",
-   "un nom de porte cité par un geste qui n'est ni une porte d'écriture ni une porte de lecture est rendu dans portesCiteesInconnues, avec ce qu'il écrit hors de toute porte quand c'est un setter de l'écran legacy"
+   "un nom de porte cité par un geste qui n'est ni une porte d'écriture ni une porte de lecture est rendu dans portesCiteesInconnues, avec ce qu'il écrit hors de toute porte quand c'est un setter de l'écran legacy, et avec le nom signé par la coordination (TORE-AUSSER-REGISTER.json) qui le remplace"
   ]
  },
  "summe": {
-  "liens": 1667,
+  "liens": 1670,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7280,
-  "gestesPorteurs": 5401,
-  "liensOuverts": 1667,
+  "gestes": 7236,
+  "gestesPorteurs": 5365,
+  "liensOuverts": 1670,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 512,
+  "portesEcriture": 513,
   "chaines": 17,
-  "portesCiteesInconnues": 42,
-  "lectures": 13671,
-  "ancresIntrouvables": 781
+  "portesCiteesInconnues": 40,
+  "lectures": 13516,
+  "ancresIntrouvables": 780
  },
  "parJour": {
   "2026-11-26": {
@@ -35488,6 +35488,16 @@
      ]
     },
     {
+     "id": "2026-12-01|statistiker|falscher-akteur|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
      "tor": "zeitbefundRepository.abwesenheitEintragen",
      "akteur": "statistiker",
@@ -35558,6 +35568,36 @@
      "deckt": [
       "lien:unterkunftEntscheidungRepository.schrittSetzen>kv:state:eventlog",
       "lien:unterkunftEntscheidungRepository.schrittSetzen>kv:state:unterkunft_entscheidungen"
+     ]
+    },
+    {
+     "id": "2026-12-01|verwaltung|ohne-r2|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
      ]
     },
     {
@@ -36859,6 +36899,9 @@
     "verlaufRepository.richtigstellen>tabelle:notifications",
     "verwaltungRepository.dokumentAblaufMelden>kv:state:notifv2",
     "verwaltungRepository.dokumentAblaufMelden>tabelle:notifications",
+    "verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+    "verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+    "verwaltungRepository.dokumentAnfordern>tabelle:notifications",
     "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:eventlog",
     "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:notifv2",
     "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung",
@@ -47870,6 +47913,16 @@
      ]
     },
     {
+     "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentLoeschen#kontrolle",
      "tor": "verwaltungRepository.dokumentLoeschen",
      "akteur": "verwaltung",
@@ -49780,6 +49833,9 @@
     "verwaltung.dokumentRegelSetzen>tabelle:notifications",
     "verwaltungRepository.dokumentAblaufMelden>kv:state:notifv2",
     "verwaltungRepository.dokumentAblaufMelden>tabelle:notifications",
+    "verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+    "verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+    "verwaltungRepository.dokumentAnfordern>tabelle:notifications",
     "verwaltungRepository.dokumentLoeschen>kv:state:eventlog",
     "verwaltungRepository.dokumentLoeschen>kv:state:notifv2",
     "verwaltungRepository.dokumentLoeschen>kv:state:verwaltung",
@@ -55112,6 +55168,16 @@
      ]
     },
     {
+     "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "akteur": "verwaltung",
@@ -56417,6 +56483,9 @@
     "verwaltung.dokumentRegelSetzen>kv:state:eventlog",
     "verwaltung.dokumentRegelSetzen>kv:state:notifv2",
     "verwaltung.dokumentRegelSetzen>tabelle:notifications",
+    "verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+    "verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+    "verwaltungRepository.dokumentAnfordern>tabelle:notifications",
     "verwaltungRepository.dokumentEndgueltigLoeschen>kv:file:*",
     "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:eventlog",
     "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:fileindex",
@@ -60303,7 +60372,7 @@
      ]
     },
     {
-     "id": "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-abbau-M10#stoerung",
+     "id": "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-1012-M10#stoerung",
      "tor": "bestaetigungRepository.zeileEntfernt",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -60312,7 +60381,7 @@
      ]
     },
     {
-     "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-abbau-M10#stoerung",
+     "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-1012-M10#stoerung",
      "tor": "bestaetigungRepository.zeileEntfernt",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -60321,7 +60390,7 @@
      ]
     },
     {
-     "id": "2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-abbau-M10#stoerung",
+     "id": "2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-1012-M10#stoerung",
      "tor": "planungRepository.writeWeek",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -60337,7 +60406,7 @@
      ]
     },
     {
-     "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-abbau-M10#stoerung",
+     "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-1012-M10#stoerung",
      "tor": "bestaetigungRepository.antwort",
      "akteur": "mitarbeiter",
      "deckt": [
@@ -60349,93 +60418,14 @@
      ]
     },
     {
-     "id": "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
-     "tor": "durchfuehrungRepository.setzen",
-     "akteur": "einsatzleiter",
-     "kette": "T15",
-     "glied": 4,
-     "deckt": [
-      "lien:durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-      "lien:durchfuehrungRepository.setzen>kv:state:eventlog",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-      "lien:durchfuehrungRepository.setzen>kv:state:notation",
-      "lien:durchfuehrungRepository.setzen>kv:state:notifv2",
-      "lien:durchfuehrungRepository.setzen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3",
-     "tor": "planungRepository.writeWeek",
-     "akteur": "einsatzleiter",
-     "kette": "T15",
-     "glied": 2,
-     "deckt": [
-      "lien:planungRepository.writeWeek>kv:plan:week:*",
-      "lien:planungRepository.writeWeek>tabelle:konversationen",
-      "lien:planungRepository.writeWeek>tabelle:notifications",
-      "lien:planungRepository.writeWeek>tabelle:plan_bloecke",
-      "lien:planungRepository.writeWeek>tabelle:plan_wochen",
-      "lien:planungRepository.writeWeek>tabelle:schicht_zeilen",
-      "lien:planungRepository.writeWeek>tabelle:schichten",
-      "lien:planungRepository.writeWeek>tabelle:tankbelege",
-      "lien:planungRepository.writeWeek>tabelle:zuweisungen"
-     ]
-    },
-    {
-     "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3",
-     "tor": "zeitbefundRepository.istSetzen",
-     "akteur": "einsatzleiter",
-     "kette": "T1",
-     "glied": 15,
-     "deckt": [
-      "lien:zeitbefundRepository.istSetzen>kv:state:anwesen",
-      "lien:zeitbefundRepository.istSetzen>kv:state:eventlog",
-      "lien:zeitbefundRepository.istSetzen>kv:state:ist",
-      "lien:zeitbefundRepository.istSetzen>kv:state:zeitbefunde"
-     ]
-    },
-    {
-     "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M11#woche3",
-     "tor": "zeitbefundRepository.istSetzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zeitbefundRepository.istSetzen>kv:state:anwesen",
-      "lien:zeitbefundRepository.istSetzen>kv:state:eventlog",
-      "lien:zeitbefundRepository.istSetzen>kv:state:ist",
-      "lien:zeitbefundRepository.istSetzen>kv:state:zeitbefunde"
-     ]
-    },
-    {
      "id": "2026-12-10|fahrgemeinschaft|fg-aufloesen|B03#woche3",
      "tor": "fahrgemeinschaftenRepository.statusSetzen",
      "akteur": "fahrgemeinschaft",
      "kette": "T15",
-     "glied": 9,
+     "glied": 6,
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften"
-     ]
-    },
-    {
-     "id": "2026-12-10|fahrgemeinschaft|fg-bestaetigen|B03-restabbau#woche3",
-     "tor": "fahrgemeinschaftenRepository.bestaetigen",
-     "akteur": "fahrgemeinschaft",
-     "deckt": [
-      "lien:fahrgemeinschaftenRepository.bestaetigen>kv:state:eventlog",
-      "lien:fahrgemeinschaftenRepository.bestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
-      "lien:fahrgemeinschaftenRepository.bestaetigen>kv:state:fahrgemeinschaften",
-      "lien:fahrgemeinschaftenRepository.bestaetigen>kv:state:notifv2",
-      "lien:fahrgemeinschaftenRepository.bestaetigen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-10|fahrgemeinschaft|fg-durchgefuehrt|B03-restabbau#woche3",
-     "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
-     "akteur": "fahrgemeinschaft",
-     "deckt": [
-      "lien:fahrgemeinschaftenRepository.durchgefuehrtSetzen>kv:state:eventlog",
-      "lien:fahrgemeinschaftenRepository.durchgefuehrtSetzen>kv:state:fahrgemeinschaften"
      ]
     },
     {
@@ -60443,7 +60433,7 @@
      "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
      "akteur": "fuhrpark",
      "kette": "T15",
-     "glied": 7,
+     "glied": 4,
      "deckt": [
       "lien:fuhrparkRepository.zuordnungPeriodeBearbeiten>kv:state:fuhrpark"
      ]
@@ -60478,7 +60468,7 @@
      "tor": "projekteRepository.varianteAnnehmen",
      "akteur": "gf",
      "kette": "T16",
-     "glied": 4,
+     "glied": 3,
      "deckt": [
       "lien:projekteRepository.varianteAnnehmen>kv:state:eventlog",
       "lien:projekteRepository.varianteAnnehmen>kv:state:notifv2",
@@ -60566,7 +60556,7 @@
      "tor": "lohnRepository.konditionenSetzen",
      "akteur": "lohn",
      "kette": "T17",
-     "glied": 2,
+     "glied": 1,
      "deckt": [
       "lien:lohnRepository.konditionenSetzen>kv:state:eventlog",
       "lien:lohnRepository.konditionenSetzen>kv:state:lohnkonditionen",
@@ -60586,24 +60576,11 @@
      ]
     },
     {
-     "id": "2026-12-10|material|ausgabe-funk-abbau|B03-M11#woche3",
-     "tor": "materialRepository.bewegungBuchen",
-     "akteur": "material",
-     "kette": "T4",
-     "glied": 8,
-     "deckt": [
-      "lien:materialRepository.bewegungBuchen>kv:state:eventlog",
-      "lien:materialRepository.bewegungBuchen>kv:state:material",
-      "lien:materialRepository.bewegungBuchen>kv:state:notifv2",
-      "lien:materialRepository.bewegungBuchen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-10|material|rueckgabe-entscheiden|B03-funk#woche3",
      "tor": "materialRepository.rueckgabeEntscheiden",
      "akteur": "material",
      "kette": "T15",
-     "glied": 6,
+     "glied": 3,
      "deckt": [
       "lien:materialRepository.rueckgabeEntscheiden>kv:state:eventlog",
       "lien:materialRepository.rueckgabeEntscheiden>kv:state:material",
@@ -60623,55 +60600,16 @@
      ]
     },
     {
-     "id": "2026-12-10|mitarbeiter|fg-ich-komme|B03-M08#woche3",
-     "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
-      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
-      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
-      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3",
      "tor": "materialRepository.rueckgabeEinreichen",
      "akteur": "mitarbeiter",
      "kette": "T15",
-     "glied": 5,
+     "glied": 2,
      "deckt": [
       "lien:materialRepository.rueckgabeEinreichen>kv:state:eventlog",
       "lien:materialRepository.rueckgabeEinreichen>kv:state:material",
       "lien:materialRepository.rueckgabeEinreichen>kv:state:notifv2",
       "lien:materialRepository.rueckgabeEinreichen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
-     "tor": "bestaetigungRepository.antwort",
-     "akteur": "mitarbeiter",
-     "kette": "T15",
-     "glied": 3,
-     "deckt": [
-      "lien:bestaetigungRepository.antwort>kv:state:conf2",
-      "lien:bestaetigungRepository.antwort>kv:state:eventlog",
-      "lien:bestaetigungRepository.antwort>kv:state:notifv2",
-      "lien:bestaetigungRepository.antwort>tabelle:notifications",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
-     ]
-    },
-    {
-     "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
-     "tor": "bestaetigungRepository.antwort",
-     "akteur": "mitarbeiter",
-     "kette": "T15",
-     "glied": 3,
-     "deckt": [
-      "lien:bestaetigungRepository.antwort>kv:state:conf2",
-      "lien:bestaetigungRepository.antwort>kv:state:eventlog",
-      "lien:bestaetigungRepository.antwort>kv:state:notifv2",
-      "lien:bestaetigungRepository.antwort>tabelle:notifications",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
      ]
     },
     {
@@ -60711,7 +60649,7 @@
      ]
     },
     {
-     "id": "2026-12-10|projektmanager|katalog-preis|FSG-150#woche3",
+     "id": "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
      "tor": "projekteRepository.katalogSetzen",
      "akteur": "projektmanager",
      "deckt": [
@@ -60720,7 +60658,7 @@
      ]
     },
     {
-     "id": "2026-12-10|projektmanager|katalog-preis|FSG-175#woche3",
+     "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
      "tor": "projekteRepository.katalogSetzen",
      "akteur": "projektmanager",
      "deckt": [
@@ -60729,7 +60667,7 @@
      ]
     },
     {
-     "id": "2026-12-10|projektmanager|katalog-preis|FSG-200#woche3",
+     "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
      "tor": "projekteRepository.katalogSetzen",
      "akteur": "projektmanager",
      "deckt": [
@@ -60757,17 +60695,6 @@
      "deckt": [
       "lien:projekteRepository.anlegen>kv:state:eventlog",
       "lien:projekteRepository.anlegen>kv:state:projekte"
-     ]
-    },
-    {
-     "id": "2026-12-10|projektmanager|projekt-zeitraum-verlaengern|B03#woche3",
-     "tor": "projekteRepository.aendern",
-     "akteur": "projektmanager",
-     "kette": "T15",
-     "glied": 1,
-     "deckt": [
-      "lien:projekteRepository.aendern>kv:state:eventlog",
-      "lien:projekteRepository.aendern>kv:state:projekte"
      ]
     },
     {
@@ -60799,6 +60726,19 @@
      "deckt": [
       "lien:statistikRepository.zuordnungSetzen>kv:state:eventlog",
       "lien:statistikRepository.zuordnungSetzen>kv:state:statistik"
+     ]
+    },
+    {
+     "id": "2026-12-10|teamleiter|abnahme-aufgaben|sieben#woche3",
+     "tor": "koordinationRepository.todoSpeichern",
+     "akteur": "teamleiter",
+     "kette": "T15",
+     "glied": 1,
+     "deckt": [
+      "lien:koordinationRepository.todoSpeichern>kv:state:eventlog",
+      "lien:koordinationRepository.todoSpeichern>kv:state:koordination",
+      "lien:koordinationRepository.todoSpeichern>kv:state:notifv2",
+      "lien:koordinationRepository.todoSpeichern>tabelle:notifications"
      ]
     },
     {
@@ -60874,7 +60814,7 @@
      "tor": "unterkunftRepository.freigeben",
      "akteur": "unterkunft",
      "kette": "T15",
-     "glied": 8,
+     "glied": 5,
      "deckt": [
       "lien:unterkunftRepository.freigeben>kv:state:eventlog",
       "lien:unterkunftRepository.freigeben>kv:state:notifv2",
@@ -60887,7 +60827,7 @@
      "tor": "unterkunftZuordnungRepository.beenden",
      "akteur": "unterkunft",
      "kette": "T15",
-     "glied": 8,
+     "glied": 5,
      "deckt": [
       "lien:unterkunftZuordnungRepository.beenden>kv:state:eventlog",
       "lien:unterkunftZuordnungRepository.beenden>kv:state:notifv2",
@@ -60952,24 +60892,6 @@
     "dokumentAblage.papierLnAnlegen>kv:state:dokumente",
     "dokumentAblage.papierLnAnlegen>kv:state:eventlog",
     "dokumentAblage.papierLnAnlegen>kv:state:fileindex",
-    "durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-    "durchfuehrungRepository.setzen>kv:state:eventlog",
-    "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-    "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-    "durchfuehrungRepository.setzen>kv:state:notation",
-    "durchfuehrungRepository.setzen>kv:state:notifv2",
-    "durchfuehrungRepository.setzen>tabelle:notifications",
-    "fahrgemeinschaftenRepository.bestaetigen>kv:state:eventlog",
-    "fahrgemeinschaftenRepository.bestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
-    "fahrgemeinschaftenRepository.bestaetigen>kv:state:fahrgemeinschaften",
-    "fahrgemeinschaftenRepository.bestaetigen>kv:state:notifv2",
-    "fahrgemeinschaftenRepository.bestaetigen>tabelle:notifications",
-    "fahrgemeinschaftenRepository.durchgefuehrtSetzen>kv:state:eventlog",
-    "fahrgemeinschaftenRepository.durchgefuehrtSetzen>kv:state:fahrgemeinschaften",
-    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
-    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
-    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
-    "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:notifications",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
@@ -61013,10 +60935,6 @@
     "lohnRepository.konditionenSetzen>kv:state:lohnkonditionen",
     "lohnRepository.konditionenSetzen>kv:state:notifv2",
     "lohnRepository.konditionenSetzen>tabelle:notifications",
-    "materialRepository.bewegungBuchen>kv:state:eventlog",
-    "materialRepository.bewegungBuchen>kv:state:material",
-    "materialRepository.bewegungBuchen>kv:state:notifv2",
-    "materialRepository.bewegungBuchen>tabelle:notifications",
     "materialRepository.rueckgabeEinreichen>kv:state:eventlog",
     "materialRepository.rueckgabeEinreichen>kv:state:material",
     "materialRepository.rueckgabeEinreichen>kv:state:notifv2",
@@ -61044,8 +60962,6 @@
     "planungRepository.writeWeek>tabelle:schichten",
     "planungRepository.writeWeek>tabelle:tankbelege",
     "planungRepository.writeWeek>tabelle:zuweisungen",
-    "projekteRepository.aendern>kv:state:eventlog",
-    "projekteRepository.aendern>kv:state:projekte",
     "projekteRepository.anlegen>kv:state:eventlog",
     "projekteRepository.anlegen>kv:state:projekte",
     "projekteRepository.katalogSetzen>kv:state:eventlog",
@@ -61092,11 +61008,7 @@
     "zeitbefundRepository.abrechnungNachtragen>kv:state:zeitbefunde",
     "zeitbefundRepository.abrechnungNachtragen>tabelle:notifications",
     "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege",
-    "zeitbefundRepository.istSetzen>kv:state:anwesen",
-    "zeitbefundRepository.istSetzen>kv:state:eventlog",
-    "zeitbefundRepository.istSetzen>kv:state:ist",
-    "zeitbefundRepository.istSetzen>kv:state:zeitbefunde"
+    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
    ],
    "relit": []
   },
@@ -61331,7 +61243,7 @@
      "tor": "planungRepository.writeWeekZusammengefuehrt",
      "akteur": "einsatzleiter",
      "kette": "T16",
-     "glied": 5,
+     "glied": 4,
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog"
      ]
@@ -61348,7 +61260,7 @@
      ]
     },
     {
-     "id": "2026-12-11|einsatzleiter|klaerung-antworten|B03-2026-12-10#woche3",
+     "id": "2026-12-11|einsatzleiter|klaerung-antworten|B03-2026-12-09#woche3",
      "tor": "klaerungRepository.antworten",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -61385,13 +61297,13 @@
      "tor": "planungRepository.writeWeekZusammengefuehrt",
      "akteur": "einsatzleiter",
      "kette": "T16",
-     "glied": 9,
+     "glied": 8,
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog"
      ]
     },
     {
-     "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-10#woche3",
+     "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3",
      "tor": "kontrolleRepository.setzen",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -61410,17 +61322,17 @@
      ]
     },
     {
-     "id": "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3",
+     "id": "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3",
      "tor": "planungRepository.writeWeekZusammengefuehrt",
      "akteur": "einsatzleiter",
      "kette": "T16",
-     "glied": 6,
+     "glied": 5,
      "deckt": [
       "lien:planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog"
      ]
     },
     {
-     "id": "2026-12-11|fahrgemeinschaft|analyse|B08-2026-12-14#woche3",
+     "id": "2026-12-11|fahrgemeinschaft|analyse|B08-2027-01-04#woche3",
      "tor": "fgVorschlagRepository.speichern",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -61431,7 +61343,7 @@
      ]
     },
     {
-     "id": "2026-12-11|fahrgemeinschaft|fahrzeug-refus|KA-VT2603#woche3",
+     "id": "2026-12-11|fahrgemeinschaft|fahrzeug-refus|MA-VT2602#woche3",
      "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -61441,15 +61353,27 @@
      ]
     },
     {
-     "id": "2026-12-11|fuhrpark|fahrzeug-zuordnen|KA-VT2603-B08#woche3",
+     "id": "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3",
      "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
      "akteur": "fuhrpark",
      "kette": "T16",
-     "glied": 8,
+     "glied": 7,
      "deckt": [
       "lien:fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:fuhrpark",
       "lien:fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:notifv2",
       "lien:fuhrparkRepository.zuordnungPeriodeSpeichern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-11|fuhrpark|fahrzeuge-freigeben|flotte#woche3",
+     "tor": "fuhrparkRepository.zuordnen",
+     "akteur": "fuhrpark",
+     "kette": "T15",
+     "glied": 8,
+     "deckt": [
+      "lien:fuhrparkRepository.zuordnen>kv:state:fuhrpark",
+      "lien:fuhrparkRepository.zuordnen>kv:state:notifv2",
+      "lien:fuhrparkRepository.zuordnen>tabelle:notifications"
      ]
     },
     {
@@ -61520,7 +61444,7 @@
      ]
     },
     {
-     "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-10#woche3",
+     "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3",
      "tor": "klaerungRepository.abschliessen",
      "akteur": "lnb",
      "deckt": [
@@ -61531,7 +61455,7 @@
      ]
     },
     {
-     "id": "2026-12-11|lnb|klaerung-fragen|B03-2026-12-10#woche3",
+     "id": "2026-12-11|lnb|klaerung-fragen|B03-2026-12-09#woche3",
      "tor": "klaerungRepository.fragen",
      "akteur": "lnb",
      "deckt": [
@@ -61546,7 +61470,7 @@
      "tor": "lnManagementRepository.akzeptieren",
      "akteur": "lnb",
      "kette": "T15",
-     "glied": 12,
+     "glied": 7,
      "deckt": [
       "lien:lnManagementRepository.akzeptieren>kv:state:eventlog",
       "lien:lnManagementRepository.akzeptieren>kv:state:ln",
@@ -61591,7 +61515,7 @@
      ]
     },
     {
-     "id": "2026-12-11|material|team-mitteilung|B08-2026-12-14#woche3",
+     "id": "2026-12-11|material|team-mitteilung|B08-2027-01-04#woche3",
      "tor": "notificationsRepository.sendeAlle",
      "akteur": "material",
      "deckt": [
@@ -61604,7 +61528,7 @@
      "tor": "dokumentAblage.unterschreiben",
      "akteur": "mitarbeiter",
      "kette": "T15",
-     "glied": 11,
+     "glied": 7,
      "deckt": [
       "lien:dokumentAblage.unterschreiben>kv:file:*",
       "lien:dokumentAblage.unterschreiben>kv:state:dokumente",
@@ -61656,11 +61580,24 @@
      ]
     },
     {
+     "id": "2026-12-11|qm|abnahme-geprueft|sieben#woche3",
+     "tor": "koordinationRepository.todoStatus",
+     "akteur": "qm",
+     "kette": "T15",
+     "glied": 11,
+     "deckt": [
+      "lien:koordinationRepository.todoStatus>kv:state:eventlog",
+      "lien:koordinationRepository.todoStatus>kv:state:koordination",
+      "lien:koordinationRepository.todoStatus>kv:state:notifv2",
+      "lien:koordinationRepository.todoStatus>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-11|qm|abnahme-kontrolle|B03#woche3",
      "tor": "dokumentAblage.unterschreiben",
      "akteur": "qm",
      "kette": "T15",
-     "glied": 14,
+     "glied": 10,
      "deckt": [
       "lien:dokumentAblage.unterschreiben>kv:file:*",
       "lien:dokumentAblage.unterschreiben>kv:state:dokumente",
@@ -61683,7 +61620,7 @@
      "tor": "qmFreigabeRepository.freigabeErteilen",
      "akteur": "qm",
      "kette": "T15",
-     "glied": 15,
+     "glied": 10,
      "deckt": [
       "lien:qmFreigabeRepository.freigabeErteilen>kv:state:eventlog",
       "lien:qmFreigabeRepository.freigabeErteilen>kv:state:notifv2",
@@ -61692,7 +61629,7 @@
      ]
     },
     {
-     "id": "2026-12-11|statistiker|kostenzuordnung|KA-VT2603-B08#woche3",
+     "id": "2026-12-11|statistiker|kostenzuordnung|KA-VT2603-ohne-baustelle#woche3",
      "tor": "statistikRepository.zuordnungSetzen",
      "akteur": "statistiker",
      "deckt": [
@@ -61741,20 +61678,7 @@
      ]
     },
     {
-     "id": "2026-12-11|unterkunft|belegen|U01-M16#woche3",
-     "tor": "unterkunftRepository.belegen",
-     "akteur": "unterkunft",
-     "kette": "T16",
-     "glied": 7,
-     "deckt": [
-      "lien:unterkunftRepository.belegen>kv:state:eventlog",
-      "lien:unterkunftRepository.belegen>kv:state:notifv2",
-      "lien:unterkunftRepository.belegen>kv:state:unterkunft",
-      "lien:unterkunftRepository.belegen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-11|unterkunft|kandidat|M16-B08#woche3",
+     "id": "2026-12-11|unterkunft|kandidat|M04-B08#woche3",
      "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "akteur": "unterkunft",
      "deckt": [
@@ -61763,11 +61687,11 @@
      ]
     },
     {
-     "id": "2026-12-11|unterkunft|unterkunft-entscheidung|M16-B08#woche3",
+     "id": "2026-12-11|unterkunft|unterkunft-entscheidung|team-B08#woche3",
      "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
      "akteur": "unterkunft",
      "kette": "T16",
-     "glied": 7,
+     "glied": 6,
      "deckt": [
       "lien:unterkunftEntscheidungRepository.entscheidungFesthalten>kv:state:eventlog",
       "lien:unterkunftEntscheidungRepository.entscheidungFesthalten>kv:state:notifv2",
@@ -61811,7 +61735,7 @@
      "tor": "verwaltungRepository.dokumentSpeichern",
      "akteur": "verwaltung",
      "kette": "T17",
-     "glied": 3,
+     "glied": 2,
      "deckt": [
       "lien:verwaltungRepository.dokumentSpeichern>kv:state:eventlog",
       "lien:verwaltungRepository.dokumentSpeichern>kv:state:personalakte",
@@ -61866,6 +61790,9 @@
     "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.einstellungenSpeichern>tabelle:app_config",
     "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnen>kv:state:notifv2",
+    "fuhrparkRepository.zuordnen>tabelle:notifications",
     "fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:notifv2",
     "fuhrparkRepository.zuordnungPeriodeSpeichern>tabelle:notifications",
@@ -62201,7 +62128,7 @@
      ]
     },
     {
-     "id": "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3",
+     "id": "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
      "tor": "planungRepository.praesenzSetzen",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -62210,7 +62137,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-14-M08#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-04-M06#woche3",
      "tor": "fahrgemeinschaftRepository.einsteigen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62219,7 +62146,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-15-M08#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-05-M06#woche3",
      "tor": "fahrgemeinschaftRepository.einsteigen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62228,7 +62155,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-16-M08#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-06-M06#woche3",
      "tor": "fahrgemeinschaftRepository.einsteigen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62237,7 +62164,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-17-M08#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-07-M06#woche3",
      "tor": "fahrgemeinschaftRepository.einsteigen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62246,7 +62173,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-08-M06#woche3",
      "tor": "fahrgemeinschaftRepository.einsteigen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62255,7 +62182,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-15#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-05#woche3",
      "tor": "fahrgemeinschaftRepository.anlegen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62264,7 +62191,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-16#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-06#woche3",
      "tor": "fahrgemeinschaftRepository.anlegen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62273,7 +62200,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-17#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-07#woche3",
      "tor": "fahrgemeinschaftRepository.anlegen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62282,7 +62209,7 @@
      ]
     },
     {
-     "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-18#woche3",
+     "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-08#woche3",
      "tor": "fahrgemeinschaftRepository.anlegen",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -62295,14 +62222,14 @@
      "tor": "fahrgemeinschaftRepository.anlegen",
      "akteur": "fahrgemeinschaft",
      "kette": "T16",
-     "glied": 11,
+     "glied": 10,
      "deckt": [
       "lien:fahrgemeinschaftRepository.anlegen>kv:state:eventlog",
       "lien:fahrgemeinschaftRepository.anlegen>kv:state:fahrgemeinschaft"
      ]
     },
     {
-     "id": "2026-12-12|mitarbeiter|chat|B08-M11#woche3",
+     "id": "2026-12-12|mitarbeiter|chat|B08-M09#woche3",
      "tor": "chatRepository.senden",
      "akteur": "mitarbeiter",
      "deckt": [
@@ -62641,7 +62568,7 @@
      ]
     },
     {
-     "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-1512-M16#stoerung",
+     "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
      "tor": "planungRepository.writeWeek",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -62657,7 +62584,7 @@
      ]
     },
     {
-     "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-1512-M16#stoerung",
+     "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung",
      "tor": "planungRepository.writeWeek",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -62702,7 +62629,7 @@
      ]
     },
     {
-     "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW51-M10#woche3",
+     "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
      "tor": "rueckRepository.erinnern",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -62735,6 +62662,8 @@
      "id": "2026-12-13|mitarbeiter|kraftstoff-vor-bestaetigung|B08-M10#woche3",
      "tor": "kraftstoffRepository.einreichen",
      "akteur": "mitarbeiter",
+     "kette": "T3",
+     "glied": 12,
      "deckt": [
       "lien:kraftstoffRepository.einreichen>kv:state:eventlog",
       "lien:kraftstoffRepository.einreichen>kv:state:fuelreq",
@@ -62744,7 +62673,7 @@
      ]
     },
     {
-     "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2026-12-14-M08#woche3",
+     "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2027-01-04-M06#woche3",
      "tor": "bestaetigungRepository.antwort",
      "akteur": "mitarbeiter",
      "deckt": [
@@ -62756,7 +62685,7 @@
      ]
     },
     {
-     "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M08#woche3",
+     "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M04#woche3",
      "tor": "bestaetigungRepository.wocheBestaetigen",
      "akteur": "mitarbeiter",
      "deckt": [
@@ -62768,7 +62697,7 @@
      ]
     },
     {
-     "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M10#woche3",
+     "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M06#woche3",
      "tor": "bestaetigungRepository.wocheBestaetigen",
      "akteur": "mitarbeiter",
      "deckt": [
@@ -62780,7 +62709,19 @@
      ]
     },
     {
-     "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M11#woche3",
+     "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M09#woche3",
+     "tor": "bestaetigungRepository.wocheBestaetigen",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:bestaetigungRepository.wocheBestaetigen>kv:state:conf2",
+      "lien:bestaetigungRepository.wocheBestaetigen>kv:state:eventlog",
+      "lien:bestaetigungRepository.wocheBestaetigen>kv:state:notifv2",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:notifications",
+      "lien:bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege"
+     ]
+    },
+    {
+     "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M10#woche3",
      "tor": "bestaetigungRepository.wocheBestaetigen",
      "akteur": "mitarbeiter",
      "deckt": [
@@ -63073,14 +63014,6 @@
      ]
     },
     {
-     "id": "2026-12-14|fuhrpark|kfzkosten-reparatur|KA-VT2603#stoerung",
-     "tor": "fuhrparkRepository.kfzKostenSpeichern",
-     "akteur": "fuhrpark",
-     "deckt": [
-      "lien:fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark"
-     ]
-    },
-    {
      "id": "2026-12-14|fuhrpark|panne-erledigt|KA-VT2603#stoerung",
      "tor": "fuhrparkRepository.panneStatusSetzen",
      "akteur": "fuhrpark",
@@ -63091,7 +63024,7 @@
      ]
     },
     {
-     "id": "2026-12-14|lnb|schlussrechnung-refus-wiederholt|RE-9003-S#stoerung",
+     "id": "2026-12-14|lnb|zeitraum-refus-wiederholt|RE-9003#stoerung",
      "tor": "rechnungRepository.zeitraumZuordnen",
      "akteur": "lnb",
      "deckt": [
@@ -63102,7 +63035,7 @@
      ]
     },
     {
-     "id": "2026-12-14|lnb|schlussrechnung-refus|RE-9003-S#stoerung",
+     "id": "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung",
      "tor": "rechnungRepository.zeitraumZuordnen",
      "akteur": "lnb",
      "deckt": [
@@ -63110,15 +63043,6 @@
       "lien:rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
       "lien:rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
       "lien:rechnungRepository.zeitraumZuordnen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-14|statistiker|kosten-zuordnen|reparatur-KA-VT2603#stoerung",
-     "tor": "statistikRepository.zuordnungSetzen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:statistikRepository.zuordnungSetzen>kv:state:eventlog",
-      "lien:statistikRepository.zuordnungSetzen>kv:state:statistik"
      ]
     },
     {
@@ -63133,34 +63057,11 @@
      ]
     },
     {
-     "id": "2026-12-14|einsatzleiter|durchfuehrung-alle|B08#woche3",
-     "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:durchfuehrung",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:eventlog",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaft",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaften",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:notifv2",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-14|einsatzleiter|erinnern|B08-M16#woche3",
-     "tor": "rueckRepository.erinnern",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:rueckRepository.erinnern>kv:state:erinner",
-      "lien:rueckRepository.erinnern>kv:state:eventlog"
-     ]
-    },
-    {
-     "id": "2026-12-14|einsatzleiter|erste-schicht-setzen|B08-M16#woche3",
+     "id": "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
      "tor": "planungRepository.writeWeek",
      "akteur": "einsatzleiter",
-     "kette": "T17",
-     "glied": 7,
+     "kette": "T16",
+     "glied": 11,
      "deckt": [
       "lien:planungRepository.writeWeek>kv:plan:week:*",
       "lien:planungRepository.writeWeek>tabelle:konversationen",
@@ -63174,29 +63075,7 @@
      ]
     },
     {
-     "id": "2026-12-14|einsatzleiter|praesenz-kontrolle|B08#woche3",
-     "tor": "zeitbefundRepository.qualifizieren",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zeitbefundRepository.qualifizieren>kv:state:anwesen",
-      "lien:zeitbefundRepository.qualifizieren>kv:state:eventlog",
-      "lien:zeitbefundRepository.qualifizieren>kv:state:ist",
-      "lien:zeitbefundRepository.qualifizieren>kv:state:zeitbefunde"
-     ]
-    },
-    {
-     "id": "2026-12-14|einsatzleiter|zeiterfassung|B08#woche3",
-     "tor": "zeitbefundRepository.istSetzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zeitbefundRepository.istSetzen>kv:state:anwesen",
-      "lien:zeitbefundRepository.istSetzen>kv:state:eventlog",
-      "lien:zeitbefundRepository.istSetzen>kv:state:ist",
-      "lien:zeitbefundRepository.istSetzen>kv:state:zeitbefunde"
-     ]
-    },
-    {
-     "id": "2026-12-14|fahrgemeinschaft|analyse|B08-2026-12-15#woche3",
+     "id": "2026-12-14|fahrgemeinschaft|analyse|B08-2027-01-05#woche3",
      "tor": "fgVorschlagRepository.speichern",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -63207,7 +63086,7 @@
      ]
     },
     {
-     "id": "2026-12-14|fuhrpark|uebergabe-protokoll|KA-VT2603-M11#woche3",
+     "id": "2026-12-14|fuhrpark|uebergabe-protokoll|MA-VT2602-M09#woche3",
      "tor": "fuhrparkRepository.protokollAnlegen",
      "akteur": "fuhrpark",
      "kette": "T10",
@@ -63243,22 +63122,6 @@
      "voie": "par le fait, la porte déléguant son écriture à l'appelant"
     },
     {
-     "id": "2026-12-14|kraftstoff|anfrage-freigeben|B08-M10#woche3",
-     "tor": "kraftstoffRepository.annehmen",
-     "akteur": "kraftstoff",
-     "kette": "T3",
-     "glied": 13,
-     "deckt": [
-      "lien:kraftstoffRepository.annehmen>kv:state:eventlog",
-      "lien:kraftstoffRepository.annehmen>kv:state:fuelreq",
-      "lien:kraftstoffRepository.annehmen>kv:state:notifv2",
-      "lien:kraftstoffRepository.annehmen>tabelle:kraftstoff_anfragen",
-      "lien:kraftstoffRepository.annehmen>tabelle:kraftstoff_transaktionen",
-      "lien:kraftstoffRepository.annehmen>tabelle:notifications",
-      "lien:kraftstoffRepository.annehmen>tabelle:tankbelege"
-     ]
-    },
-    {
      "id": "2026-12-14|kraftstoff|kfz-kosten-refus|KA-VT2603#woche3",
      "tor": "fuhrparkRepository.kfzKostenSpeichern",
      "akteur": "kraftstoff",
@@ -63267,25 +63130,12 @@
      ]
     },
     {
-     "id": "2026-12-14|lnb|sakra-kanal|B08-KW51#woche3",
+     "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
      "tor": "kanalRepository.senden",
      "akteur": "lnb",
      "deckt": [
       "lien:kanalRepository.senden>kv:state:eventlog",
       "lien:kanalRepository.senden>kv:state:sakrakanal"
-     ]
-    },
-    {
-     "id": "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
-     "tor": "rechnungRepository.zeitraumZuordnen",
-     "akteur": "lnb",
-     "kette": "T15",
-     "glied": 16,
-     "deckt": [
-      "lien:rechnungRepository.zeitraumZuordnen>kv:state:eventlog",
-      "lien:rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
-      "lien:rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
-      "lien:rechnungRepository.zeitraumZuordnen>tabelle:notifications"
      ]
     },
     {
@@ -63313,82 +63163,6 @@
       "lien:chatRepository.senden>kv:state:eventlog",
       "lien:chatRepository.senden>kv:state:notifv2",
       "lien:chatRepository.senden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-14|mitarbeiter|checkin|B08-M08#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-14|mitarbeiter|checkin|B08-M10#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-14|mitarbeiter|checkin|B08-M11#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-14|mitarbeiter|kraftstoff-anfrage|B08-M10#woche3",
-     "tor": "kraftstoffRepository.einreichen",
-     "akteur": "mitarbeiter",
-     "kette": "T3",
-     "glied": 12,
-     "deckt": [
-      "lien:kraftstoffRepository.einreichen>kv:state:eventlog",
-      "lien:kraftstoffRepository.einreichen>kv:state:fuelreq",
-      "lien:kraftstoffRepository.einreichen>kv:state:notifv2",
-      "lien:kraftstoffRepository.einreichen>tabelle:kraftstoff_anfragen",
-      "lien:kraftstoffRepository.einreichen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-14|mitarbeiter|material-ausgabe|B08-M11#woche3",
-     "tor": "materialRepository.bewegungBuchen",
-     "akteur": "mitarbeiter",
-     "kette": "T16",
-     "glied": 12,
-     "deckt": [
-      "lien:materialRepository.bewegungBuchen>kv:state:eventlog",
-      "lien:materialRepository.bewegungBuchen>kv:state:material",
-      "lien:materialRepository.bewegungBuchen>kv:state:notifv2",
-      "lien:materialRepository.bewegungBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-14|mitarbeiter|sakra-team-melden|B08-M08#woche3",
-     "tor": "zeitbefundRepository.melden",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:zeitbefundRepository.melden>kv:state:anwesen",
-      "lien:zeitbefundRepository.melden>kv:state:eventlog",
-      "lien:zeitbefundRepository.melden>kv:state:ist",
-      "lien:zeitbefundRepository.melden>kv:state:notifv2",
-      "lien:zeitbefundRepository.melden>kv:state:zeitbefunde",
-      "lien:zeitbefundRepository.melden>tabelle:notifications"
      ]
     },
     {
@@ -63461,7 +63235,7 @@
      "tor": "verwaltungRepository.schulungSpeichern",
      "akteur": "verwaltung",
      "kette": "T17",
-     "glied": 5,
+     "glied": 4,
      "deckt": [
       "lien:verwaltungRepository.schulungSpeichern>kv:state:eventlog",
       "lien:verwaltungRepository.schulungSpeichern>kv:state:notifv2",
@@ -63488,13 +63262,6 @@
     "datencenterRepository.unterlageAnfordern>kv:state:eventlog",
     "datencenterRepository.unterlageAnfordern>kv:state:notifv2",
     "datencenterRepository.unterlageAnfordern>tabelle:notifications",
-    "durchfuehrungRepository.alleDurchgefuehrt>kv:state:durchfuehrung",
-    "durchfuehrungRepository.alleDurchgefuehrt>kv:state:eventlog",
-    "durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaft",
-    "durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaften",
-    "durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
-    "durchfuehrungRepository.alleDurchgefuehrt>kv:state:notifv2",
-    "durchfuehrungRepository.alleDurchgefuehrt>tabelle:notifications",
     "entscheidungRepository.korrigieren>kv:state:eventlog",
     "entscheidungRepository.korrigieren>kv:state:notifv2",
     "entscheidungRepository.korrigieren>kv:state:statistik_entscheidungen",
@@ -63528,18 +63295,6 @@
     "koordinationRepository.zielLoeschen>kv:state:koordination",
     "koordinationRepository.zielLoeschen>kv:state:notifv2",
     "koordinationRepository.zielLoeschen>tabelle:notifications",
-    "kraftstoffRepository.annehmen>kv:state:eventlog",
-    "kraftstoffRepository.annehmen>kv:state:fuelreq",
-    "kraftstoffRepository.annehmen>kv:state:notifv2",
-    "kraftstoffRepository.annehmen>tabelle:kraftstoff_anfragen",
-    "kraftstoffRepository.annehmen>tabelle:kraftstoff_transaktionen",
-    "kraftstoffRepository.annehmen>tabelle:notifications",
-    "kraftstoffRepository.annehmen>tabelle:tankbelege",
-    "kraftstoffRepository.einreichen>kv:state:eventlog",
-    "kraftstoffRepository.einreichen>kv:state:fuelreq",
-    "kraftstoffRepository.einreichen>kv:state:notifv2",
-    "kraftstoffRepository.einreichen>tabelle:kraftstoff_anfragen",
-    "kraftstoffRepository.einreichen>tabelle:notifications",
     "lnRepository.entfernen>kv:state:eventlog",
     "lnRepository.entfernen>kv:state:ln",
     "lohnRepository.freigeben>kv:state:eventlog",
@@ -63548,10 +63303,6 @@
     "lohnRepository.freigeben>tabelle:notifications",
     "materialRepository.ausgabeStornieren>kv:state:eventlog",
     "materialRepository.ausgabeStornieren>kv:state:material",
-    "materialRepository.bewegungBuchen>kv:state:eventlog",
-    "materialRepository.bewegungBuchen>kv:state:material",
-    "materialRepository.bewegungBuchen>kv:state:notifv2",
-    "materialRepository.bewegungBuchen>tabelle:notifications",
     "materialRepository.nichtErhaltenMelden>kv:state:eventlog",
     "materialRepository.nichtErhaltenMelden>kv:state:material",
     "materialRepository.nichtErhaltenMelden>kv:state:notifv2",
@@ -63571,15 +63322,6 @@
     "rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
     "rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
     "rechnungRepository.zeitraumZuordnen>tabelle:notifications",
-    "rueckRepository.erinnern>kv:state:erinner",
-    "rueckRepository.erinnern>kv:state:eventlog",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-    "sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications",
-    "statistikRepository.zuordnungSetzen>kv:state:eventlog",
-    "statistikRepository.zuordnungSetzen>kv:state:statistik",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:unterkunft_entscheidung_regeln",
     "unterkunftZahlungRepository.erfassen>kv:state:eventlog",
@@ -63594,21 +63336,7 @@
     "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
     "verwaltungRepository.schulungSpeichern>tabelle:notifications",
     "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege",
-    "zeitbefundRepository.istSetzen>kv:state:anwesen",
-    "zeitbefundRepository.istSetzen>kv:state:eventlog",
-    "zeitbefundRepository.istSetzen>kv:state:ist",
-    "zeitbefundRepository.istSetzen>kv:state:zeitbefunde",
-    "zeitbefundRepository.melden>kv:state:anwesen",
-    "zeitbefundRepository.melden>kv:state:eventlog",
-    "zeitbefundRepository.melden>kv:state:ist",
-    "zeitbefundRepository.melden>kv:state:notifv2",
-    "zeitbefundRepository.melden>kv:state:zeitbefunde",
-    "zeitbefundRepository.melden>tabelle:notifications",
-    "zeitbefundRepository.qualifizieren>kv:state:anwesen",
-    "zeitbefundRepository.qualifizieren>kv:state:eventlog",
-    "zeitbefundRepository.qualifizieren>kv:state:ist",
-    "zeitbefundRepository.qualifizieren>kv:state:zeitbefunde"
+    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
    ],
    "relit": []
   },
@@ -63932,18 +63660,7 @@
      ]
     },
     {
-     "id": "2026-12-15|einsatzleiter|einsatz-freigabe|M10-B08-1512#stoerung",
-     "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:eventlog",
-      "lien:verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:notifv2",
-      "lien:verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung",
-      "lien:verwaltungRepository.einsatzFreigabeEntscheiden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M10-1512#stoerung",
+     "id": "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M02-1415#stoerung",
      "tor": "abwesenheitTor.entscheiden",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -63955,7 +63672,7 @@
      "voie": "par le fait, la porte déléguant son écriture à l'appelant"
     },
     {
-     "id": "2026-12-15|mitarbeiter|krankmeldung|1512-M10#stoerung",
+     "id": "2026-12-15|mitarbeiter|krankmeldung|1415-M02#stoerung",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
      "deckt": [
@@ -63989,70 +63706,7 @@
      ]
     },
     {
-     "id": "2026-12-15|einsatzleiter|durchfuehrung-feststellen|B08-M08-M11#woche3",
-     "tor": "durchfuehrungRepository.setzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-      "lien:durchfuehrungRepository.setzen>kv:state:eventlog",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-      "lien:durchfuehrungRepository.setzen>kv:state:notation",
-      "lien:durchfuehrungRepository.setzen>kv:state:notifv2",
-      "lien:durchfuehrungRepository.setzen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-15|einsatzleiter|durchfuehrung-feststellen|B08-M16#woche3",
-     "tor": "durchfuehrungRepository.setzen",
-     "akteur": "einsatzleiter",
-     "kette": "T17",
-     "glied": 13,
-     "deckt": [
-      "lien:durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-      "lien:durchfuehrungRepository.setzen>kv:state:eventlog",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-      "lien:durchfuehrungRepository.setzen>kv:state:notation",
-      "lien:durchfuehrungRepository.setzen>kv:state:notifv2",
-      "lien:durchfuehrungRepository.setzen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M08-M11#woche3",
-     "tor": "zeitbefundRepository.istSetzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zeitbefundRepository.istSetzen>kv:state:anwesen",
-      "lien:zeitbefundRepository.istSetzen>kv:state:eventlog",
-      "lien:zeitbefundRepository.istSetzen>kv:state:ist",
-      "lien:zeitbefundRepository.istSetzen>kv:state:zeitbefunde"
-     ]
-    },
-    {
-     "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M16#woche3",
-     "tor": "zeitbefundRepository.istSetzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zeitbefundRepository.istSetzen>kv:state:anwesen",
-      "lien:zeitbefundRepository.istSetzen>kv:state:eventlog",
-      "lien:zeitbefundRepository.istSetzen>kv:state:ist",
-      "lien:zeitbefundRepository.istSetzen>kv:state:zeitbefunde"
-     ]
-    },
-    {
-     "id": "2026-12-15|einsatzleiter|kasten-nach-plan|B08-2026-12-14#woche3",
-     "tor": "zeitbefundRepository.kastenNachPlan",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:zeitbefundRepository.kastenNachPlan>kv:state:anwesen",
-      "lien:zeitbefundRepository.kastenNachPlan>kv:state:eventlog",
-      "lien:zeitbefundRepository.kastenNachPlan>kv:state:ist",
-      "lien:zeitbefundRepository.kastenNachPlan>kv:state:zeitbefunde"
-     ]
-    },
-    {
-     "id": "2026-12-15|einsatzleiter|klaerung-antworten|M11-2026-12-14#woche3",
+     "id": "2026-12-15|einsatzleiter|klaerung-antworten|M09-2026-12-14#woche3",
      "tor": "lohnKlaerungRepository.antworten",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -64063,7 +63717,7 @@
      ]
     },
     {
-     "id": "2026-12-15|einsatzleiter|sofortmassnahme|B08#woche3",
+     "id": "2026-12-15|einsatzleiter|sofortmassnahme|B03#woche3",
      "tor": "nichtkonformitaetenRepository.sofortmassnahme",
      "akteur": "einsatzleiter",
      "deckt": [
@@ -64074,7 +63728,7 @@
      ]
     },
     {
-     "id": "2026-12-15|fahrgemeinschaft|zuordnung-refus|KA-VT2603#woche3",
+     "id": "2026-12-15|fahrgemeinschaft|zuordnung-refus|MA-VT2602#woche3",
      "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -64122,20 +63776,6 @@
      ]
     },
     {
-     "id": "2026-12-15|lnb|durchfuehrung-refus|B08-M16#woche3",
-     "tor": "durchfuehrungRepository.setzen",
-     "akteur": "lnb",
-     "deckt": [
-      "lien:durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-      "lien:durchfuehrungRepository.setzen>kv:state:eventlog",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-      "lien:durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-      "lien:durchfuehrungRepository.setzen>kv:state:notation",
-      "lien:durchfuehrungRepository.setzen>kv:state:notifv2",
-      "lien:durchfuehrungRepository.setzen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-15|lnb|sakra-kanal|B08#woche3",
      "tor": "kanalRepository.senden",
      "akteur": "lnb",
@@ -64156,7 +63796,7 @@
      ]
     },
     {
-     "id": "2026-12-15|lohn|klaerung-anlegen|M11-2026-12-14#woche3",
+     "id": "2026-12-15|lohn|klaerung-anlegen|M09-2026-12-14#woche3",
      "tor": "lohnKlaerungRepository.anlegen",
      "akteur": "lohn",
      "deckt": [
@@ -64165,7 +63805,7 @@
      ]
     },
     {
-     "id": "2026-12-15|lohn|klaerung-fragen|M11-2026-12-14#woche3",
+     "id": "2026-12-15|lohn|klaerung-fragen|M09-2026-12-14#woche3",
      "tor": "lohnKlaerungRepository.fragen",
      "akteur": "lohn",
      "deckt": [
@@ -64176,7 +63816,7 @@
      ]
     },
     {
-     "id": "2026-12-15|lohn|klaerung-freigeben|M11-2026-12-14#woche3",
+     "id": "2026-12-15|lohn|klaerung-freigeben|M09-2026-12-14#woche3",
      "tor": "lohnKlaerungRepository.freigeben",
      "akteur": "lohn",
      "deckt": [
@@ -64187,7 +63827,7 @@
      ]
     },
     {
-     "id": "2026-12-15|lohn|klaerung-geklaert|M11-2026-12-14#woche3",
+     "id": "2026-12-15|lohn|klaerung-geklaert|M09-2026-12-14#woche3",
      "tor": "lohnKlaerungRepository.geklaert",
      "akteur": "lohn",
      "deckt": [
@@ -64205,7 +63845,7 @@
      ]
     },
     {
-     "id": "2026-12-15|material|position-status|B08-2026-12-15#woche3",
+     "id": "2026-12-15|material|position-status|B08-2027-01-05#woche3",
      "tor": "planungRepository.writeWeek",
      "akteur": "material",
      "deckt": [
@@ -64221,7 +63861,7 @@
      ]
     },
     {
-     "id": "2026-12-15|mitarbeiter|abweichung-melden|B08-M16#woche3",
+     "id": "2026-12-15|mitarbeiter|abweichung-melden|B03-M11#woche3",
      "tor": "nichtkonformitaetenRepository.erfassen",
      "akteur": "mitarbeiter",
      "kette": "T7",
@@ -64250,42 +63890,6 @@
      ]
     },
     {
-     "id": "2026-12-15|mitarbeiter|checkin|B08-M08#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-15|mitarbeiter|checkin|B08-M11#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-15|mitarbeiter|checkin|B08-M16#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
      "id": "2026-12-15|mitarbeiter|lohn-frage|M03#woche3",
      "tor": "chatRepository.senden",
      "akteur": "mitarbeiter",
@@ -64294,33 +63898,6 @@
       "lien:chatRepository.senden>kv:state:eventlog",
       "lien:chatRepository.senden>kv:state:notifv2",
       "lien:chatRepository.senden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-15|mitarbeiter|sakra-team-melden|B08#woche3",
-     "tor": "zeitbefundRepository.melden",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:zeitbefundRepository.melden>kv:state:anwesen",
-      "lien:zeitbefundRepository.melden>kv:state:eventlog",
-      "lien:zeitbefundRepository.melden>kv:state:ist",
-      "lien:zeitbefundRepository.melden>kv:state:notifv2",
-      "lien:zeitbefundRepository.melden>kv:state:zeitbefunde",
-      "lien:zeitbefundRepository.melden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-15|mitarbeiter|schicht-bestaetigen|B08-M16#woche3",
-     "tor": "bestaetigungRepository.antwort",
-     "akteur": "mitarbeiter",
-     "kette": "T17",
-     "glied": 10,
-     "deckt": [
-      "lien:bestaetigungRepository.antwort>kv:state:conf2",
-      "lien:bestaetigungRepository.antwort>kv:state:eventlog",
-      "lien:bestaetigungRepository.antwort>kv:state:notifv2",
-      "lien:bestaetigungRepository.antwort>tabelle:notifications",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
      ]
     },
     {
@@ -64358,7 +63935,7 @@
      ]
     },
     {
-     "id": "2026-12-15|qm|nk-bewerten|B08#woche3",
+     "id": "2026-12-15|qm|nk-bewerten|B03#woche3",
      "tor": "nichtkonformitaetenRepository.bewerten",
      "akteur": "qm",
      "deckt": [
@@ -64369,7 +63946,7 @@
      ]
     },
     {
-     "id": "2026-12-15|qm|schliessen-refus|B08#woche3",
+     "id": "2026-12-15|qm|schliessen-refus|B03#woche3",
      "tor": "nichtkonformitaetenRepository.schliessen",
      "akteur": "qm",
      "deckt": [
@@ -64390,9 +63967,11 @@
      ]
     },
     {
-     "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-S#woche3",
+     "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3",
      "tor": "statistikRepository.rechnungZeitraumSetzen",
      "akteur": "statistiker",
+     "kette": "T15",
+     "glied": 12,
      "deckt": [
       "lien:statistikRepository.rechnungZeitraumSetzen>kv:state:eventlog",
       "lien:statistikRepository.rechnungZeitraumSetzen>kv:state:notifv2",
@@ -64411,7 +63990,7 @@
      ]
     },
     {
-     "id": "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-S#woche3",
+     "id": "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-N1#woche3",
      "tor": "statistikRepository.rechnungZeitraumSetzen",
      "akteur": "teamleiter",
      "deckt": [
@@ -64430,6 +64009,18 @@
       "lien:chatRepository.senden>kv:state:notifv2",
       "lien:chatRepository.senden>tabelle:notifications"
      ]
+    },
+    {
+     "id": "2026-12-15|verwaltung|unterweisung-team|B08#woche3",
+     "tor": "abwesenheitTor.erfassen",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:backup.dashboardsZuruecksetzen>kv:state:antraege",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+      "lien:zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
+      "lien:zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
+     ],
+     "voie": "par le fait, la porte déléguant son écriture à l'appelant"
     }
    ],
    "liens": [
@@ -64457,13 +64048,6 @@
     "dokumentregisterZeigerRepository.vorschlagBestaetigen>kv:state:eventlog",
     "dokumentregisterZeigerRepository.vorschlagBestaetigen>kv:state:notifv2",
     "dokumentregisterZeigerRepository.vorschlagBestaetigen>tabelle:notifications",
-    "durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-    "durchfuehrungRepository.setzen>kv:state:eventlog",
-    "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-    "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-    "durchfuehrungRepository.setzen>kv:state:notation",
-    "durchfuehrungRepository.setzen>kv:state:notifv2",
-    "durchfuehrungRepository.setzen>tabelle:notifications",
     "entscheidungRepository.statusSetzen>kv:state:eventlog",
     "entscheidungRepository.statusSetzen>kv:state:statistik_entscheidungen",
     "fahrgemeinschaftRepository.mitarbeiterEntfernt>kv:state:eventlog",
@@ -64552,11 +64136,6 @@
     "sonstigeAntraegeRepository.abzugStornieren>kv:state:notifv2",
     "sonstigeAntraegeRepository.abzugStornieren>kv:state:sonstige_antraege",
     "sonstigeAntraegeRepository.abzugStornieren>tabelle:notifications",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-    "sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications",
     "statistikRepository.rechnungZeitraumSetzen>kv:state:eventlog",
     "statistikRepository.rechnungZeitraumSetzen>kv:state:notifv2",
     "statistikRepository.rechnungZeitraumSetzen>tabelle:notifications",
@@ -64565,10 +64144,6 @@
     "verlaufRepository.richtigstellen>kv:state:eventlog",
     "verlaufRepository.richtigstellen>kv:state:notifv2",
     "verlaufRepository.richtigstellen>tabelle:notifications",
-    "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:eventlog",
-    "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:notifv2",
-    "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung",
-    "verwaltungRepository.einsatzFreigabeEntscheiden>tabelle:notifications",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
@@ -64583,21 +64158,7 @@
     "verwaltungRepository.urlaubSpeichern>kv:state:eventlog",
     "verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
     "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
-    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege",
-    "zeitbefundRepository.istSetzen>kv:state:anwesen",
-    "zeitbefundRepository.istSetzen>kv:state:eventlog",
-    "zeitbefundRepository.istSetzen>kv:state:ist",
-    "zeitbefundRepository.istSetzen>kv:state:zeitbefunde",
-    "zeitbefundRepository.kastenNachPlan>kv:state:anwesen",
-    "zeitbefundRepository.kastenNachPlan>kv:state:eventlog",
-    "zeitbefundRepository.kastenNachPlan>kv:state:ist",
-    "zeitbefundRepository.kastenNachPlan>kv:state:zeitbefunde",
-    "zeitbefundRepository.melden>kv:state:anwesen",
-    "zeitbefundRepository.melden>kv:state:eventlog",
-    "zeitbefundRepository.melden>kv:state:ist",
-    "zeitbefundRepository.melden>kv:state:notifv2",
-    "zeitbefundRepository.melden>kv:state:zeitbefunde",
-    "zeitbefundRepository.melden>tabelle:notifications"
+    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
    ],
    "relit": []
   },
@@ -64799,7 +64360,7 @@
      ]
     },
     {
-     "id": "2026-12-16|statistiker|zuordnung-refus|reparatur-KA-VT2603#stoerung",
+     "id": "2026-12-16|statistiker|zuordnung-refus|leasing-KA-VT2603#stoerung",
      "tor": "statistikRepository.zuordnungSetzen",
      "akteur": "statistiker",
      "deckt": [
@@ -64808,7 +64369,7 @@
      ]
     },
     {
-     "id": "2026-12-16|statistiker|zuordnung-wiederholt|reparatur-KA-VT2603#stoerung",
+     "id": "2026-12-16|statistiker|zuordnung-wiederholt|leasing-KA-VT2603#stoerung",
      "tor": "statistikRepository.zuordnungSetzen",
      "akteur": "statistiker",
      "deckt": [
@@ -64827,21 +64388,7 @@
      ]
     },
     {
-     "id": "2026-12-16|einsatzleiter|durchfuehrung-alle|B08-16-12#woche3",
-     "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:durchfuehrung",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:eventlog",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaft",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:fahrgemeinschaften",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>kv:state:notifv2",
-      "lien:durchfuehrungRepository.alleDurchgefuehrt>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-16|fahrgemeinschaft|analyse|B08-17-12#woche3",
+     "id": "2026-12-16|fahrgemeinschaft|analyse|B08-2027-01-07#woche3",
      "tor": "fgVorschlagRepository.speichern",
      "akteur": "fahrgemeinschaft",
      "deckt": [
@@ -64884,36 +64431,11 @@
      "voie": "par le fait, la porte déléguant son écriture à l'appelant"
     },
     {
-     "id": "2026-12-16|kraftstoff|beleg-pruefen|B08-M10#woche3",
-     "tor": "kraftstoffRepository.belegPruefen",
-     "akteur": "kraftstoff",
-     "deckt": [
-      "lien:kraftstoffRepository.belegPruefen>kv:state:eventlog",
-      "lien:kraftstoffRepository.belegPruefen>kv:state:fuelreq",
-      "lien:kraftstoffRepository.belegPruefen>kv:state:notifv2",
-      "lien:kraftstoffRepository.belegPruefen>kv:state:tankbelegzuordnung",
-      "lien:kraftstoffRepository.belegPruefen>tabelle:kraftstoff_anfragen",
-      "lien:kraftstoffRepository.belegPruefen>tabelle:kraftstoff_transaktionen",
-      "lien:kraftstoffRepository.belegPruefen>tabelle:notifications",
-      "lien:kraftstoffRepository.belegPruefen>tabelle:tankbelege"
-     ]
-    },
-    {
      "id": "2026-12-16|kraftstoff|fahrzeugpostfach-refus|KA-VT2603#woche3",
      "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
      "akteur": "kraftstoff",
      "deckt": [
       "lien:fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark"
-     ]
-    },
-    {
-     "id": "2026-12-16|lnb|ln-erwartung|B08-15-12-M16#woche3",
-     "tor": "lnPostfachRepository.erwartungBestaetigen",
-     "akteur": "lnb",
-     "deckt": [
-      "lien:lnPostfachRepository.erwartungBestaetigen>kv:state:ln_postfach",
-      "lien:lnPostfachRepository.erwartungBestaetigen>kv:state:notifv2",
-      "lien:lnPostfachRepository.erwartungBestaetigen>tabelle:notifications"
      ]
     },
     {
@@ -64954,7 +64476,7 @@
      ]
     },
     {
-     "id": "2026-12-16|lnb|sakra-kanal|B08-M11#woche3",
+     "id": "2026-12-16|lnb|sakra-kanal|B08-M09#woche3",
      "tor": "kanalRepository.senden",
      "akteur": "lnb",
      "deckt": [
@@ -64974,11 +64496,11 @@
      ]
     },
     {
-     "id": "2026-12-16|lohn|datev-dezember|B03-abbau#woche3",
+     "id": "2026-12-16|lohn|datev-dezember|B03#woche3",
      "tor": "lohnExportRepository.hinterlegen",
      "akteur": "lohn",
      "kette": "T15",
-     "glied": 18,
+     "glied": 14,
      "deckt": [
       "lien:lohnExportRepository.hinterlegen>kv:state:eventlog",
       "lien:lohnExportRepository.hinterlegen>kv:state:lohnexporte"
@@ -65034,7 +64556,7 @@
      ]
     },
     {
-     "id": "2026-12-16|material|team-mitteilung|B08-18-12#woche3",
+     "id": "2026-12-16|material|team-mitteilung|B08-2027-01-08#woche3",
      "tor": "notificationsRepository.sendeAlle",
      "akteur": "material",
      "deckt": [
@@ -65062,80 +64584,6 @@
      ]
     },
     {
-     "id": "2026-12-16|mitarbeiter|checkin|B08-M08#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-16|mitarbeiter|checkin|B08-M10#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-16|mitarbeiter|checkin|B08-M11#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-16|mitarbeiter|checkin|B08-M16#woche3",
-     "tor": "sonstigeAntraegeRepository.checkinBuchen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-      "lien:sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-12-16|mitarbeiter|schicht-bestaetigen|B08-16-12-M16#woche3",
-     "tor": "bestaetigungRepository.antwort",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:bestaetigungRepository.antwort>kv:state:conf2",
-      "lien:bestaetigungRepository.antwort>kv:state:eventlog",
-      "lien:bestaetigungRepository.antwort>kv:state:notifv2",
-      "lien:bestaetigungRepository.antwort>tabelle:notifications",
-      "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
-     ]
-    },
-    {
-     "id": "2026-12-16|mitarbeiter|tankbeleg|B08-M10#woche3",
-     "tor": "kraftstoffRepository.belegEinreichen",
-     "akteur": "mitarbeiter",
-     "deckt": [
-      "lien:kraftstoffRepository.belegEinreichen>kv:state:eventlog",
-      "lien:kraftstoffRepository.belegEinreichen>kv:state:fuelreq",
-      "lien:kraftstoffRepository.belegEinreichen>kv:state:notifv2",
-      "lien:kraftstoffRepository.belegEinreichen>kv:state:tankbelegzuordnung",
-      "lien:kraftstoffRepository.belegEinreichen>tabelle:kraftstoff_anfragen",
-      "lien:kraftstoffRepository.belegEinreichen>tabelle:notifications",
-      "lien:kraftstoffRepository.belegEinreichen>tabelle:tankbelege"
-     ]
-    },
-    {
      "id": "2026-12-16|mitarbeiter|urlaub-antrag|M14#woche3",
      "tor": "abwesenheitTor.erfassen",
      "akteur": "mitarbeiter",
@@ -65157,7 +64605,7 @@
      ]
     },
     {
-     "id": "2026-12-16|qm|massnahme|B08#woche3",
+     "id": "2026-12-16|qm|massnahme|B03#woche3",
      "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
      "akteur": "qm",
      "kette": "T7",
@@ -65170,7 +64618,7 @@
      ]
     },
     {
-     "id": "2026-12-16|qm|nk-schliessen-refus|B08#woche3",
+     "id": "2026-12-16|qm|nk-schliessen-refus|B03#woche3",
      "tor": "nichtkonformitaetenRepository.schliessen",
      "akteur": "qm",
      "deckt": [
@@ -65312,21 +64760,6 @@
     "koordinationRepository.zielLoeschen>kv:state:koordination",
     "koordinationRepository.zielLoeschen>kv:state:notifv2",
     "koordinationRepository.zielLoeschen>tabelle:notifications",
-    "kraftstoffRepository.belegEinreichen>kv:state:eventlog",
-    "kraftstoffRepository.belegEinreichen>kv:state:fuelreq",
-    "kraftstoffRepository.belegEinreichen>kv:state:notifv2",
-    "kraftstoffRepository.belegEinreichen>kv:state:tankbelegzuordnung",
-    "kraftstoffRepository.belegEinreichen>tabelle:kraftstoff_anfragen",
-    "kraftstoffRepository.belegEinreichen>tabelle:notifications",
-    "kraftstoffRepository.belegEinreichen>tabelle:tankbelege",
-    "kraftstoffRepository.belegPruefen>kv:state:eventlog",
-    "kraftstoffRepository.belegPruefen>kv:state:fuelreq",
-    "kraftstoffRepository.belegPruefen>kv:state:notifv2",
-    "kraftstoffRepository.belegPruefen>kv:state:tankbelegzuordnung",
-    "kraftstoffRepository.belegPruefen>tabelle:kraftstoff_anfragen",
-    "kraftstoffRepository.belegPruefen>tabelle:kraftstoff_transaktionen",
-    "kraftstoffRepository.belegPruefen>tabelle:notifications",
-    "kraftstoffRepository.belegPruefen>tabelle:tankbelege",
     "kraftstoffRepository.lohnabzugAblehnen>kv:state:eventlog",
     "kraftstoffRepository.lohnabzugAblehnen>kv:state:fuelreq",
     "kraftstoffRepository.lohnabzugAblehnen>kv:state:notifv2",
@@ -65334,9 +64767,6 @@
     "lnAnfrageRepository.anfordern>kv:state:lnanfragen",
     "lnAnfrageRepository.anfordern>kv:state:notifv2",
     "lnAnfrageRepository.anfordern>tabelle:notifications",
-    "lnPostfachRepository.erwartungBestaetigen>kv:state:ln_postfach",
-    "lnPostfachRepository.erwartungBestaetigen>kv:state:notifv2",
-    "lnPostfachRepository.erwartungBestaetigen>tabelle:notifications",
     "lohnExportRepository.hinterlegen>kv:state:eventlog",
     "lohnExportRepository.hinterlegen>kv:state:lohnexporte",
     "lohnRepository.nachweisErzeugt>kv:state:eventlog",
@@ -65378,11 +64808,6 @@
     "sonstigeAntraegeRepository.antragStellen>kv:state:notifv2",
     "sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
     "sonstigeAntraegeRepository.antragStellen>tabelle:notifications",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
-    "sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
-    "sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications",
     "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:eventlog",
     "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:notifv2",
     "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:sonstige_antraege",
@@ -65539,11 +64964,7 @@
     "durchfuehrungRepository.setzen>kv:state:notation",
     "durchfuehrungRepository.setzen>kv:state:notifv2",
     "durchfuehrungRepository.setzen>tabelle:notifications",
-    "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
-    "zeitbefundRepository.istSetzen>kv:state:anwesen",
-    "zeitbefundRepository.istSetzen>kv:state:eventlog",
-    "zeitbefundRepository.istSetzen>kv:state:ist",
-    "zeitbefundRepository.istSetzen>kv:state:zeitbefunde"
+    "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog"
    ],
    "jours": [
     "2026-11-26",
@@ -65552,8 +64973,7 @@
     "2026-11-29",
     "2026-11-30",
     "2026-12-01",
-    "2026-12-02",
-    "2026-12-10"
+    "2026-12-02"
    ]
   },
   "T10": {
@@ -65665,27 +65085,26 @@
   },
   "T15": {
    "liens": [
-    "bestaetigungRepository.antwort>kv:state:conf2",
-    "bestaetigungRepository.antwort>kv:state:eventlog",
-    "bestaetigungRepository.antwort>kv:state:notifv2",
-    "bestaetigungRepository.antwort>tabelle:notifications",
-    "bestaetigungRepository.antwort>tabelle:tankbelege",
     "dokumentAblage.unterschreiben>kv:file:*",
     "dokumentAblage.unterschreiben>kv:state:dokumente",
     "dokumentAblage.unterschreiben>kv:state:eventlog",
     "dokumentAblage.unterschreiben>kv:state:fileindex",
     "dokumentAblage.unterschreiben>kv:state:notifv2",
     "dokumentAblage.unterschreiben>tabelle:notifications",
-    "durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-    "durchfuehrungRepository.setzen>kv:state:eventlog",
-    "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-    "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-    "durchfuehrungRepository.setzen>kv:state:notation",
-    "durchfuehrungRepository.setzen>kv:state:notifv2",
-    "durchfuehrungRepository.setzen>tabelle:notifications",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
+    "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnen>kv:state:notifv2",
+    "fuhrparkRepository.zuordnen>tabelle:notifications",
     "fuhrparkRepository.zuordnungPeriodeBearbeiten>kv:state:fuhrpark",
+    "koordinationRepository.todoSpeichern>kv:state:eventlog",
+    "koordinationRepository.todoSpeichern>kv:state:koordination",
+    "koordinationRepository.todoSpeichern>kv:state:notifv2",
+    "koordinationRepository.todoSpeichern>tabelle:notifications",
+    "koordinationRepository.todoStatus>kv:state:eventlog",
+    "koordinationRepository.todoStatus>kv:state:koordination",
+    "koordinationRepository.todoStatus>kv:state:notifv2",
+    "koordinationRepository.todoStatus>tabelle:notifications",
     "lnManagementRepository.akzeptieren>kv:state:eventlog",
     "lnManagementRepository.akzeptieren>kv:state:ln",
     "lnManagementRepository.akzeptieren>tabelle:konversationen",
@@ -65703,25 +65122,13 @@
     "materialRepository.rueckgabeEntscheiden>kv:state:material",
     "materialRepository.rueckgabeEntscheiden>kv:state:notifv2",
     "materialRepository.rueckgabeEntscheiden>tabelle:notifications",
-    "planungRepository.writeWeek>kv:plan:week:*",
-    "planungRepository.writeWeek>tabelle:konversationen",
-    "planungRepository.writeWeek>tabelle:notifications",
-    "planungRepository.writeWeek>tabelle:plan_bloecke",
-    "planungRepository.writeWeek>tabelle:plan_wochen",
-    "planungRepository.writeWeek>tabelle:schicht_zeilen",
-    "planungRepository.writeWeek>tabelle:schichten",
-    "planungRepository.writeWeek>tabelle:tankbelege",
-    "planungRepository.writeWeek>tabelle:zuweisungen",
-    "projekteRepository.aendern>kv:state:eventlog",
-    "projekteRepository.aendern>kv:state:projekte",
     "qmFreigabeRepository.freigabeErteilen>kv:state:eventlog",
     "qmFreigabeRepository.freigabeErteilen>kv:state:notifv2",
     "qmFreigabeRepository.freigabeErteilen>kv:state:qm_freigaben",
     "qmFreigabeRepository.freigabeErteilen>tabelle:notifications",
-    "rechnungRepository.zeitraumZuordnen>kv:state:eventlog",
-    "rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
-    "rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
-    "rechnungRepository.zeitraumZuordnen>tabelle:notifications",
+    "statistikRepository.rechnungZeitraumSetzen>kv:state:eventlog",
+    "statistikRepository.rechnungZeitraumSetzen>kv:state:notifv2",
+    "statistikRepository.rechnungZeitraumSetzen>tabelle:notifications",
     "unterkunftRepository.freigeben>kv:state:eventlog",
     "unterkunftRepository.freigeben>kv:state:notifv2",
     "unterkunftRepository.freigeben>kv:state:unterkunft",
@@ -65734,7 +65141,7 @@
    "jours": [
     "2026-12-10",
     "2026-12-11",
-    "2026-12-14",
+    "2026-12-15",
     "2026-12-16"
    ]
   },
@@ -65745,10 +65152,15 @@
     "fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:fuhrpark",
     "fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:notifv2",
     "fuhrparkRepository.zuordnungPeriodeSpeichern>tabelle:notifications",
-    "materialRepository.bewegungBuchen>kv:state:eventlog",
-    "materialRepository.bewegungBuchen>kv:state:material",
-    "materialRepository.bewegungBuchen>kv:state:notifv2",
-    "materialRepository.bewegungBuchen>tabelle:notifications",
+    "planungRepository.writeWeek>kv:plan:week:*",
+    "planungRepository.writeWeek>tabelle:konversationen",
+    "planungRepository.writeWeek>tabelle:notifications",
+    "planungRepository.writeWeek>tabelle:plan_bloecke",
+    "planungRepository.writeWeek>tabelle:plan_wochen",
+    "planungRepository.writeWeek>tabelle:schicht_zeilen",
+    "planungRepository.writeWeek>tabelle:schichten",
+    "planungRepository.writeWeek>tabelle:tankbelege",
+    "planungRepository.writeWeek>tabelle:zuweisungen",
     "planungRepository.writeWeekZusammengefuehrt>kv:state:eventlog",
     "projekteRepository.anlegen>kv:state:eventlog",
     "projekteRepository.anlegen>kv:state:projekte",
@@ -65761,11 +65173,7 @@
     "unterkunftEntscheidungRepository.entscheidungFesthalten>kv:state:eventlog",
     "unterkunftEntscheidungRepository.entscheidungFesthalten>kv:state:notifv2",
     "unterkunftEntscheidungRepository.entscheidungFesthalten>kv:state:unterkunft_entscheidungen",
-    "unterkunftEntscheidungRepository.entscheidungFesthalten>tabelle:notifications",
-    "unterkunftRepository.belegen>kv:state:eventlog",
-    "unterkunftRepository.belegen>kv:state:notifv2",
-    "unterkunftRepository.belegen>kv:state:unterkunft",
-    "unterkunftRepository.belegen>tabelle:notifications"
+    "unterkunftEntscheidungRepository.entscheidungFesthalten>tabelle:notifications"
    ],
    "jours": [
     "2026-12-10",
@@ -65776,31 +65184,10 @@
   },
   "T17": {
    "liens": [
-    "bestaetigungRepository.antwort>kv:state:conf2",
-    "bestaetigungRepository.antwort>kv:state:eventlog",
-    "bestaetigungRepository.antwort>kv:state:notifv2",
-    "bestaetigungRepository.antwort>tabelle:notifications",
-    "bestaetigungRepository.antwort>tabelle:tankbelege",
-    "durchfuehrungRepository.setzen>kv:state:durchfuehrung",
-    "durchfuehrungRepository.setzen>kv:state:eventlog",
-    "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaft",
-    "durchfuehrungRepository.setzen>kv:state:fahrgemeinschaften",
-    "durchfuehrungRepository.setzen>kv:state:notation",
-    "durchfuehrungRepository.setzen>kv:state:notifv2",
-    "durchfuehrungRepository.setzen>tabelle:notifications",
     "lohnRepository.konditionenSetzen>kv:state:eventlog",
     "lohnRepository.konditionenSetzen>kv:state:lohnkonditionen",
     "lohnRepository.konditionenSetzen>kv:state:notifv2",
     "lohnRepository.konditionenSetzen>tabelle:notifications",
-    "planungRepository.writeWeek>kv:plan:week:*",
-    "planungRepository.writeWeek>tabelle:konversationen",
-    "planungRepository.writeWeek>tabelle:notifications",
-    "planungRepository.writeWeek>tabelle:plan_bloecke",
-    "planungRepository.writeWeek>tabelle:plan_wochen",
-    "planungRepository.writeWeek>tabelle:schicht_zeilen",
-    "planungRepository.writeWeek>tabelle:schichten",
-    "planungRepository.writeWeek>tabelle:tankbelege",
-    "planungRepository.writeWeek>tabelle:zuweisungen",
     "verwaltungRepository.dokumentSpeichern>kv:state:eventlog",
     "verwaltungRepository.dokumentSpeichern>kv:state:personalakte",
     "verwaltungRepository.dokumentSpeichern>kv:state:verwaltung",
@@ -65812,8 +65199,7 @@
    "jours": [
     "2026-12-10",
     "2026-12-11",
-    "2026-12-14",
-    "2026-12-15"
+    "2026-12-14"
    ]
   },
   "T2": {
@@ -65881,7 +65267,7 @@
     "2026-11-30",
     "2026-12-01",
     "2026-12-02",
-    "2026-12-14"
+    "2026-12-13"
    ]
   },
   "T4": {
@@ -65908,8 +65294,7 @@
     "2026-11-29",
     "2026-11-30",
     "2026-12-01",
-    "2026-12-02",
-    "2026-12-10"
+    "2026-12-02"
    ]
   },
   "T5": {
@@ -66086,7 +65471,7 @@
    ],
    "gestesCompte": 1,
    "definiEn": [
-    "src/legacy/App.jsx:21013"
+    "src/legacy/App.jsx:21182"
    ],
    "parCeQuElleAppelle": [
     "setVerf",
@@ -66096,31 +65481,6 @@
     "backup.dashboardsZuruecksetzen>kv:state:verf"
    ],
    "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
-  },
-  "App.mutiereAnwesen": {
-   "gestes": [
-    "2026-12-14|mitarbeiter|feierabend|B08-M08#woche3",
-    "2026-12-14|mitarbeiter|feierabend|B08-M10#woche3",
-    "2026-12-14|mitarbeiter|feierabend|B08-M11#woche3"
-   ],
-   "gestesCompte": 3,
-   "ecritHorsPorte": [
-    "kv:state:anwesen"
-   ],
-   "orte": [
-    "src/legacy/App.jsx:2116",
-    "src/legacy/App.jsx:2143"
-   ],
-   "liensDuMemeFait": [
-    "backup.dashboardsZuruecksetzen>kv:state:anwesen",
-    "zeitbefundRepository.istSetzen>kv:state:anwesen",
-    "zeitbefundRepository.kastenNachPlan>kv:state:anwesen",
-    "zeitbefundRepository.kastenNachPlanZuruecknehmen>kv:state:anwesen",
-    "zeitbefundRepository.melden>kv:state:anwesen",
-    "zeitbefundRepository.qualifizieren>kv:state:anwesen",
-    "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:anwesen"
-   ],
-   "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, mais une vraie porte écrit le même fait ailleurs, d'où les liens nommés"
   },
   "admin-accounts.invite": {
    "gestes": [
@@ -66208,7 +65568,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/lib/backup.js:838"
+    "src/lib/backup.js:858"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66219,6 +65579,7 @@
     "backupDateiname",
     "backupSpur",
     "dpAvatarId",
+    "liveScheiben",
     "sGet",
     "sammleBackup"
    ],
@@ -66591,7 +65952,7 @@
    ],
    "gestesCompte": 1,
    "definiEn": [
-    "src/modules/einsatzsteuerung/logic.js:417"
+    "src/modules/einsatzsteuerung/logic.js:418"
    ],
    "parCeQuElleAppelle": [
     "abwesenheitAm",
@@ -66765,31 +66126,6 @@
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
-  "mutiereAnwesen": {
-   "gestes": [
-    "2026-12-15|mitarbeiter|feierabend|B08-M08#woche3",
-    "2026-12-15|mitarbeiter|feierabend|B08-M11#woche3",
-    "2026-12-15|mitarbeiter|feierabend|B08-M16#woche3"
-   ],
-   "gestesCompte": 3,
-   "ecritHorsPorte": [
-    "kv:state:anwesen"
-   ],
-   "orte": [
-    "src/legacy/App.jsx:2116",
-    "src/legacy/App.jsx:2143"
-   ],
-   "liensDuMemeFait": [
-    "backup.dashboardsZuruecksetzen>kv:state:anwesen",
-    "zeitbefundRepository.istSetzen>kv:state:anwesen",
-    "zeitbefundRepository.kastenNachPlan>kv:state:anwesen",
-    "zeitbefundRepository.kastenNachPlanZuruecknehmen>kv:state:anwesen",
-    "zeitbefundRepository.melden>kv:state:anwesen",
-    "zeitbefundRepository.qualifizieren>kv:state:anwesen",
-    "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:anwesen"
-   ],
-   "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, mais une vraie porte écrit le même fait ailleurs, d'où les liens nommés"
-  },
   "profil.fotoAendern": {
    "gestes": [
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-foto#v3"
@@ -66823,15 +66159,14 @@
     "2026-11-26|master|rechte-rueckgabe|abwesenheit|fahrgemeinschaft#kontrolle",
     "2026-11-26|master|rechte-rueckgabe|anschlaege|projektmanager#kontrolle"
    ],
-   "gestesCompte": 100,
+   "gestesCompte": 99,
    "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
   },
   "rechte.schreibrechtZuruecksetzen": {
    "gestes": [
-    "2026-11-27|master|funktion|master-schreibrecht-standard#v3",
-    "2026-12-16|master|schreibrecht-standard|kosten#stoerung"
+    "2026-11-27|master|funktion|master-schreibrecht-standard#v3"
    ],
-   "gestesCompte": 2,
+   "gestesCompte": 1,
    "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
   },
   "stammdaten.erstloginAbschliessen": {
@@ -66887,29 +66222,33 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/legacy/App.jsx:18100"
+    "src/legacy/App.jsx:18198"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
-    "archivStandLesen",
     "archivTagKey",
     "frischGelesen",
-    "logEreignis",
-    "queryClient.invalidateQueries",
-    "rid",
-    "sGet",
-    "sSeriell",
-    "sSet"
+    "key.endsWith",
+    "key.localeCompare",
+    "liveScheiben",
+    "liveStandLesen",
+    "liveStandSchreiben",
+    "liveTag",
+    "liveTagKey"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "stammdaten.rechtUmschalten": {
    "gestes": [
-    "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung"
+    "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung",
+    "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung"
    ],
-   "gestesCompte": 1,
+   "gestesCompte": 2,
+   "nomSigne": [
+    "rechte.schreibrechtSetzen"
+   ],
    "definiEn": [
-    "src/legacy/App.jsx:18016"
+    "src/legacy/App.jsx:18114"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66929,11 +66268,15 @@
   },
   "stammdaten.rechteStandard": {
    "gestes": [
-    "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung"
+    "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung",
+    "2026-12-16|master|schreibrecht-standard|kosten#stoerung"
    ],
-   "gestesCompte": 1,
+   "gestesCompte": 2,
+   "nomSigne": [
+    "rechte.schreibrechtZuruecksetzen"
+   ],
    "definiEn": [
-    "src/legacy/App.jsx:18019"
+    "src/legacy/App.jsx:18117"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66994,8 +66337,7 @@
   "U-ZE-01": [
    "2026-11-26|einsatzleiter|zeiterfassung-lesen|M04#v3",
    "2026-11-27|einsatzleiter|nachweis-panel-lesen|M04#v3",
-   "2026-11-30|einsatzleiter|funktion|U-ZE-01#v3",
-   "2026-12-14|einsatzleiter|zeiterfassung|B08#woche3"
+   "2026-11-30|einsatzleiter|funktion|U-ZE-01#v3"
   ],
   "U-ZE-06": [
    "2026-11-30|einsatzleiter|funktion|U-ZE-06#v3"
@@ -67019,8 +66361,7 @@
    "2026-11-28|einsatzleiter|funktion|U-ZE-12#v3"
   ],
   "U-ZE-13": [
-   "2026-12-16|einsatzleiter|zeiterfassung|B08-16-12#woche3",
-   "2026-12-16|lohn|lohnmonat-abbau|B03-M08#woche3"
+   "2026-12-16|lohn|lohnmonat-dezember|B03-M08#woche3"
   ],
   "abwesenheiten": [
    "2026-11-28|k10-teamleiter-abwesenheiten#deckung",
@@ -67155,10 +66496,10 @@
   "chefin-aufgabe-pruefen": [
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-todos-meine-aufgaben#v3",
    "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-pruefung#v3",
+   "2026-12-11|qm|abnahme-geprueft|sieben#woche3",
    "2026-12-14|teamleiter|aufgabe-pruefen|M16-unterweisung#woche3",
    "2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3",
-   "2026-12-16|teamleiter|ueberwachung|M16#woche3",
-   "2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3"
+   "2026-12-16|teamleiter|ueberwachung|M16#woche3"
   ],
   "chefin-bericht-archivieren": [
    "2026-11-28|gf|funktion|chefin-bericht-lesen#v3",
@@ -67211,8 +66552,7 @@
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-zuruecknehmen#v3"
   ],
   "chefin-fuel-annehmen": [
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-kraftstoff-anfrage#v3",
-   "2026-12-14|kraftstoff|anfrage-freigeben|B08-M10#woche3"
+   "2026-11-27|mitarbeiter|funktion|mitarbeiter-kraftstoff-anfrage#v3"
   ],
   "chefin-kacheln": [
    "2026-11-28|gf|funktion|chefin-kacheln#v3",
@@ -67243,7 +66583,7 @@
   "chefin-lohn-freigeben": [
    "2026-11-26|lohn|funktion|lohn-monat-ouvrir#v3",
    "2026-11-28|gf|funktion|chefin-lohn-freigabe-zurueck#v3",
-   "2026-12-15|lohn|klaerung-freigeben|M11-2026-12-14#woche3",
+   "2026-12-15|lohn|klaerung-freigeben|M09-2026-12-14#woche3",
    "2026-12-15|lohn|lohnmonat-dezember|2026-12#woche3"
   ],
   "chefin-ma-ansicht": [
@@ -67571,7 +66911,7 @@
    "2026-11-30|fahrgemeinschaft|funktion|fg-ablehnen#v3",
    "2026-11-30|fahrgemeinschaft|funktion|fg-ablehnung-aufheben#v3",
    "2026-11-30|fahrgemeinschaft|funktion|fg-analyse#v3",
-   "2026-12-16|fahrgemeinschaft|analyse|B08-17-12#woche3"
+   "2026-12-16|fahrgemeinschaft|analyse|B08-2027-01-07#woche3"
   ],
   "einsatzleiter-freigabe-decider": [
    "2026-11-26|verwaltung|funktion|verwaltung-abwesenheit-telefonisch#v3",
@@ -67708,9 +67048,7 @@
    "2026-11-27|einsatzleiter|passage|koordinationRepository.zielRueckmelden#kontrolle"
   ],
   "einsatzleiter-uk-bett-zuweisen": [
-   "2026-11-27|mitarbeiter|funktion|mitarbeiter-unterkunft#v3",
-   "2026-12-11|unterkunft|belegen|U01-M16#woche3",
-   "2026-12-14|unterkunft|einzug|U01-M16#woche3"
+   "2026-11-27|mitarbeiter|funktion|mitarbeiter-unterkunft#v3"
   ],
   "einsatzleiter-uk-vertraege": [
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-uk-vertraege#v3",
@@ -67906,8 +67244,8 @@
   "fg-nicht-optimiert": [
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-durch-nicht-durchgefuehrt#v3",
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-fg-fahrer-fehlt#v3",
-   "2026-12-11|fahrgemeinschaft|nicht-optimiert|KW51#woche3",
-   "2026-12-11|fahrgemeinschaft|nicht-optimiert|KW51#woche3",
+   "2026-12-11|fahrgemeinschaft|nicht-optimiert|KW01-2027#woche3",
+   "2026-12-11|fahrgemeinschaft|nicht-optimiert|KW01-2027#woche3",
    "2026-12-15|fahrgemeinschaft|nicht-optimiert|B08#woche3"
   ],
   "fg-problem-klaeren": [
@@ -68689,7 +68027,6 @@
    "2026-12-15|einsatzleiter|nicht-planbar|U310-B#woche3",
    "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
    "2026-12-15|gf|urlaub-entscheiden|M12#woche3",
-   "2026-12-15|mitarbeiter|schicht-bestaetigen|B08-M16#woche3",
    "2026-12-15|verwaltung|radar|nicht-planbar#woche3"
   ],
   "kette.kandidat-1": [
@@ -68710,7 +68047,7 @@
   ],
   "kfm-r1": [
    "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
-   "2026-12-14|kraftstoff|verbrauch-woche|KW51-B08#woche3"
+   "2026-12-14|kraftstoff|verbrauch-woche|KW01-2027-B08#woche3"
   ],
   "kfv-mein-z": [
    "2026-11-30|kraftstoff|funktion|kfv-r2#v3"
@@ -68863,7 +68200,7 @@
    "2026-11-28|fuhrpark|funktion|fuhrpark-postfach-oeffnen#v3",
    "2026-11-28|kraftstoff|funktion|kraftstoff-fuhrpark-lecture#v3",
    "2026-11-29|fuhrpark|funktion|fuhrpark-adac-bearbeiten#v3",
-   "2026-12-11|fuhrpark|fahrzeug-zuordnen|KA-VT2603-B08#woche3",
+   "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3",
    "2026-12-11|kraftstoff|kfz-kosten-refus|KA-VT2603#woche3"
   ],
   "kraftstoff-lohnabzug-vorschlagen": [
@@ -69196,8 +68533,7 @@
   "lnp-r1": [
    "2026-11-28|lnb|funktion|lnp-r1#v3",
    "2026-11-28|lnb|ln-zuordnen|B01-M04#v3",
-   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r20#v3",
-   "2026-12-14|lnb|ln-postfach-erwartung|B08#woche3"
+   "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r20#v3"
   ],
   "lnp-r2": [
    "2026-11-28|lnb|funktion|lnp-r2#v3",
@@ -69472,7 +68808,7 @@
    "2026-12-01|lohn|pruefassistent-lesen|tankgeld#v3",
    "2026-12-04|lohn|kraftstoff-blick|M07#stoerung",
    "2026-12-14|lohn|letzte-lohn|U310-B#woche3",
-   "2026-12-14|lohn|lohnmonat-dezember|B08#woche3"
+   "2026-12-15|lohn|lohnmonat-lesen|M02-1415#stoerung"
   ],
   "lohn-stundenloehne": [
    "2026-11-27|gf|stundenloehne-lesen|M13#stoerung",
@@ -69530,8 +68866,8 @@
    "2026-12-01|master|funktion|nk-r4#v3",
    "2026-12-01|mitarbeiter|abweichung-melden|M08#v3",
    "2026-12-01|mitarbeiter|funktion|ma-abw-r4#v3",
-   "2026-12-16|qm|massnahme|B08#woche3",
-   "2026-12-16|qm|nk-register|B08-matin#woche3"
+   "2026-12-16|qm|massnahme|B03#woche3",
+   "2026-12-16|qm|nk-register|B03-matin#woche3"
   ],
   "ma-abw-r5": [
    "2026-12-01|mitarbeiter|funktion|ma-abw-r5#v3"
@@ -69661,7 +68997,7 @@
    "2026-11-26|master|funktion|master-lupe-sentinelle#v3",
    "2026-12-09|master|gate-sweep-ecran|fin#v3",
    "2026-12-09|master|t14-6-gatesweep-couverture-ecran|fin#v3",
-   "2026-12-13|master|diagnose-sonntag|KW51#woche3",
+   "2026-12-13|master|diagnose-sonntag|KW01-2027#woche3",
    "2026-12-16|master|seitenabdeckung|diagnose#woche3"
   ],
   "master-lupe-warteschlange": [
@@ -69812,7 +69148,7 @@
    "2026-11-28|gf|funktion|chefin-kacheln#v3",
    "2026-11-30|material|funktion|material-artikel-modifier#v3",
    "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
-   "2026-12-14|mitarbeiter|material-ausgabe|B08-M11#woche3"
+   "2026-12-14|material|materiallage|B08#woche3"
   ],
   "material-lage-cout-pour-rien": [
    "2026-11-26|material|funktion|material-lage-bestandslage#v3",
@@ -69954,8 +69290,7 @@
    "2026-11-28|gf|funktion|chefin-material-admin#v3",
    "2026-11-28|mitarbeiter|funktion|material-ma-mein-verlauf#v3",
    "2026-11-30|material|funktion|material-verlauf-filtrable#v3",
-   "2026-12-14|material|rueckgabe-radar|B03-B08#woche3",
-   "2026-12-14|mitarbeiter|material-ausgabe|B08-M11#woche3"
+   "2026-12-14|material|rueckgabe-radar|B03-B08#woche3"
   ],
   "material-verlust-melden": [
    "2026-11-26|gf|veraltet|materialRepository.verlustBuchen#kontrolle",
@@ -70047,8 +69382,8 @@
    "2026-11-26|mitarbeiter|cloche-lesen|M04#v3",
    "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r14#v3",
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-freigabe-decider#v3",
-   "2026-12-16|material|team-mitteilung|B08-18-12#woche3",
-   "2026-12-16|material|team-mitteilung|B08-18-12#woche3"
+   "2026-12-16|material|team-mitteilung|B08-2027-01-08#woche3",
+   "2026-12-16|material|team-mitteilung|B08-2027-01-08#woche3"
   ],
   "mitarbeiter-connexion": [
    "2026-11-26|mitarbeiter|funktion|mitarbeiter-passwort#v3",
@@ -70608,9 +69943,9 @@
   "sm-r1": [
    "2026-11-27|mitarbeiter|telefon-scroll|M04#v3",
    "2026-11-28|mitarbeiter|funktion|sm-r1#v3",
-   "2026-12-14|lnb|sakra-kanal|B08-KW51#woche3",
-   "2026-12-14|lnb|sakra-kanal|B08-KW51#woche3",
-   "2026-12-14|lnb|sakra-kanal|B08-KW51#woche3",
+   "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
+   "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
+   "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
    "2026-12-15|lnb|sakra-kanal|B08#woche3"
   ],
   "sm-r2": [
@@ -70622,7 +69957,7 @@
   ],
   "sm-r4": [
    "2026-11-28|mitarbeiter|funktion|sm-r4#v3",
-   "2026-12-16|lnb|sakra-kanal|B08-M11#woche3"
+   "2026-12-16|lnb|sakra-kanal|B08-M09#woche3"
   ],
   "speicher": [
    "2026-11-29|k10-lnb-speicher#deckung",
@@ -70780,7 +70115,7 @@
    "2026-11-27|projektmanager|funktion|pm-projekt-loeschen#v3",
    "2026-11-27|projektmanager|soll-lesen|7-projekte#v3",
    "2026-11-28|statistiker|funktion|statistiker-projekte-lecture#v3",
-   "2026-12-10|projektmanager|katalog-preis|FSG-150#woche3"
+   "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3"
   ],
   "statistiker-remontees": [
    "2026-11-26|statistiker|funktion|statistiker-remontees#v3",
@@ -70953,9 +70288,6 @@
    "2026-11-29|teamleiter|funktion|teamleiter-koord-cockpit#v3",
    "2026-12-10|einsatzleiter|cockpit-lesen|heute#woche3"
   ],
-  "teamleiter-ln-anfordern": [
-   "2026-12-16|lnb|ln-erwartung|B08-15-12-M16#woche3"
-  ],
   "teamleiter-plan-kasten": [
    "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-kasten-poser#v3"
   ],
@@ -71018,7 +70350,7 @@
    "2026-11-29|einsatzleiter|bestaetigung-validieren|M15-B06-0600#v3",
    "2026-11-29|mitarbeiter|funktion|mitarbeiter-schicht-bestaetigen#v3",
    "2026-11-30|teamleiter|funktion|teamleiter-unbest-board#v3",
-   "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3"
+   "2026-12-12|gf|digest|morgen#woche3"
   ],
   "teamleiter-verlauf-lire": [
    "2026-11-26|teamleiter|verlauf-lesen|M10-B02#stoerung",
@@ -71338,7 +70670,7 @@
    "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-telephonique#v3",
    "2026-11-30|mitarbeiter|au-nachreichen|M10#v3",
    "2026-12-01|verwaltung|au-m10-lesen|M10#v3",
-   "2026-12-15|mitarbeiter|krankmeldung|1512-M10#stoerung"
+   "2026-12-14|lohn|lohnmonat-dezember|absenzen#woche3"
   ],
   "verwaltung-bestaetigungen": [
    "2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3",

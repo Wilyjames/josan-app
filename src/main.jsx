@@ -10,6 +10,15 @@
 // ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
 import { IST_STAGING, UMGEBUNG } from "./supabase.js";
+// LAUF 4 · M3-HARMONIE, chantier D (12.10.2026) : le badge ci-dessous posait
+// `rgba(138,81,25,.88)` en dur — exactement C.amber (styles.js), décomposé à
+// la main. `styles.js` n'a aucun effet de bord à l'import (lu : aucun
+// `document`/`window`/`appendChild` au niveau module) ; l'importer ici ne
+// déclenche donc pas d'injection de feuille de style avant l'heure. Rester
+// en style INLINE, et ne pas en faire une classe du gabarit : ce badge doit
+// s'afficher juste avant même que la feuille principale soit posée.
+import { C } from "./styles.js";
+const AMBER_RGB = [1, 3, 5].map((i) => parseInt(C.amber.slice(i, i + 2), 16));
 
 // ------------------------------------------------------------
 //  LE BANDEAU DU MONDE DE TEST (08.08.2026).
@@ -32,7 +41,7 @@ if (IST_STAGING && typeof document !== "undefined") {
   b.setAttribute("style", [
     "position:fixed", "right:8px", "bottom:8px", "z-index:30",
     "max-width:calc(100vw - 16px)", "box-sizing:border-box",
-    "background:rgba(138,81,25,.88)", "border:1px solid rgba(255,255,255,.38)",
+    `background:rgba(${AMBER_RGB.join(",")},.88)`, "border:1px solid rgba(255,255,255,.38)",
     "border-radius:999px", "box-shadow:0 2px 8px rgba(19,26,38,.16)",
     "color:#fff", "font:700 10px/16px system-ui,sans-serif", "padding:2px 7px",
     "letter-spacing:.04em", "pointer-events:none", "user-select:none", "opacity:.78",

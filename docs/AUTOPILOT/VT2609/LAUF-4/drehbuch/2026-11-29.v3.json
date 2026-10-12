@@ -5599,7 +5599,7 @@
    "uhr": "2026-11-29T07:33",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
@@ -8455,7 +8455,7 @@
    "uhr": "2026-11-29T13:00",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/gf/0",
    "tor": "koordinationRepository.todoStatus",
@@ -9289,7 +9289,7 @@
    "uhr": "2026-11-29T13:01",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/gf/1",
    "tor": "rueckRepository.erfassen",
@@ -9993,7 +9993,7 @@
    "uhr": "2026-11-29T13:02",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/gf/2",
    "tor": "statistikRepository.zuordnungSetzen",
@@ -10696,7 +10696,7 @@
    "uhr": "2026-11-29T13:03",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/gf/3",
    "tor": "lohnExportRepository.hinterlegen",
@@ -11295,7 +11295,7 @@
    "uhr": "2026-11-29T13:04",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/gf/4",
    "tor": null,
@@ -11865,7 +11865,7 @@
    "uhr": "2026-11-29T13:05",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/gf/5",
    "tor": "projekteRepository.nachtragStatus",
@@ -12458,7 +12458,7 @@
    "uhr": "2026-11-29T13:06",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/gf/6",
    "tor": null,
@@ -12907,7 +12907,7 @@
    "uhr": "2026-11-29T13:07",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/gf/7",
    "tor": "koordinationRepository.zielStatus",
@@ -14801,7 +14801,7 @@
    "uhr": "2026-11-29T13:25",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/0",

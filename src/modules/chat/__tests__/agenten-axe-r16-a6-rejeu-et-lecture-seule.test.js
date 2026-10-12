@@ -99,8 +99,17 @@ describe("R16 · A6+A7 — l'envoi rejoue apres coupure ne fabrique pas un secon
     const src = readFileSync(SCHIRM, "utf8");
     const bloc = src.slice(src.indexOf("const oeffneDirekt"), src.indexOf("if (aktiv)"));
     expect(bloc).toContain("chatRepository.direktOeffnen(");
-    expect(bloc).toContain("catch (e) { console.warn(\"[chat] direktOeffnen\", e); return; }");
-    expect(bloc).toContain("if (!konvId) return;");
+    // 12.10.2026 · n°479 — CE QUE CE CAS GARDE EST INTACT : le rejet est
+    // CAPTURÉ (pas de rejet non capturé depuis un onClick), il va au journal
+    // technique, et un `konvId` nul n'ouvre PAS un fil fantôme. Ce qui
+    // s'ajoute est la phrase à l'écran : le geste qui n'aboutit pas le dit
+    // désormais à l'homme, au lieu de ne le dire qu'à la console.
+    expect(bloc).toContain("catch (e) {");
+    expect(bloc).toContain("console.warn(\"[chat] direktOeffnen\", e);");
+    expect(bloc, "le rejet ne traverse pas").toMatch(/catch \(e\) \{[\s\S]{0,200}?return;\s*\}/);
+    expect(bloc, "un fil introuvable ne s'ouvre pas")
+      .toMatch(/if \(!konvId\) \{ setOeffnenFehler\([^)]*\); return; \}/);
+    expect(bloc, "et il le dit à l'écran (n°479)").toContain("setOeffnenFehler(");
   });
 });
 

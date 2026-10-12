@@ -2,7 +2,7 @@
 //  LAUF 4 · K9 · LES NOMS D'ÉCRAN DU DREHBUCH (Wortlaut 540, Wortlaut 541).
 //
 //  Mesure du 12.10, après la pose des neuf faits de K4 : sur les 13 942 noms
-//  d'écran du Drehbuch, 3 554 ne se résolvaient pas, et ce n'était pas la
+//  d'écran du Drehbuch, 4 365 ne se résolvaient pas, et ce n'était pas la
 //  faute des lots de gestes : ils écrivent l'écran comme le menu de l'app
 //  l'écrit (« Leistungsnachweise », « Lohn »), pendant que l'exécuteur ne
 //  connaissait que l'id (« ln », « lohn »).
@@ -17,6 +17,7 @@ import { kopfAufloesen, namenTabelle, falten, SCHALE_NAMEN } from "../../../scri
 import { schirmForm, schirmAdresse } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { inventarLesen, istP5, p5Tuer } from "../../../scripts/v10/lauf4/ecran/p5.mjs";
 import { liesDrehbuch, DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { pruefeGesteAmSchirm, pruefeFenster } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 
 const t = namenTabelle();
 
@@ -105,15 +106,52 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
               : "inconnu de l'app";
       warum.set(k, (warum.get(k) || 0) + 1);
     }
-    // MESURÉ le 12.10 (après-midi, tête 048ddd50e, jours K5/K6A/K3 fondus) : 14 328 noms,
-    // 13 619 résolus (95,1 %), 709 refusés, chacun avec sa raison nommée.
-    expect(namen.length).toBe(14328);
-    expect(ok).toBe(13619);
-    expect(refus).toBe(709);
+    // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
+    // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
+    // suivent la même mesure, le garde-fou reste ok + refus = tout.
+    expect(namen.length).toBe(14550);
+    expect(ok).toBe(13829);
+    expect(refus).toBe(721);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
     expect([...warum.keys()].sort()).toEqual(["debut-de-titre", "inconnu de l'app", "onglet-sous-un-autre-profil", "section-du-menu", "titre-ambigu"]);
     expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("titre-ambigu"));
+  });
+
+  it("⑤ le refus nommé arrive jusqu'au lot de gestes : le juge le dit, et plus « écran illisible »", () => {
+    // La faute du 12.10 au soir : l'échelle savait pourquoi « Statistik » n'est
+    // pas un écran, et `schirmAdresse` jetait quand même « écran illisible :
+    // « Statistik » ». Le lot de gestes n'apprenait donc rien, et le refus
+    // nommé ne servait à personne.
+    const g = (schirm) => ({
+      id: "2026-11-26|g1", tag: "2026-11-26", uhr: "2026-11-26T06:00", quelle: "v3",
+      akteur: { profil: "gf", konto: "p-rolle-chefin" }, tor: null, erwartet: { ergebnis: "ok" },
+      deckt: ["tor:x"], text: "t", rezept: {}, lesen: [{ profil: "gf", schirm, anker: "a" }],
+    });
+    expect(pruefeGesteAmSchirm(g("Statistik")).join()).toMatch(/SECTION du menu, pas un écran.*statkosten/s);
+    expect(pruefeGesteAmSchirm(g("Rentabilität")).join()).toMatch(/DÉBUT du titre.*Rentabilität je Baustelle.*rentab/s);
+    expect(pruefeGesteAmSchirm(g("Bestätigungen")).join()).toMatch(/titre de 2 vues/);
+    expect(pruefeGesteAmSchirm(g("QR-Verfolgung")).join()).toMatch(/ni un id de vue, ni un titre de vue/);
+    for (const x of ["Statistik", "Rentabilität", "Bestätigungen", "QR-Verfolgung"]) {
+      expect(pruefeGesteAmSchirm(g(x)).join(), x).not.toContain("écran illisible");
+    }
+    // ET SUR TOUTE LA FENÊTRE : plus une seule faute d'écran qui ne dise pas
+    // sa raison. Mesuré le 12.10 au soir (513e porte fondue, citations
+    // recalibrées) : 715 causes d'écran, toutes nommées (728 l'après-midi,
+    // 4 334 avant l'échelle des noms).
+    const r = pruefeFenster();
+    const nomme = /SECTION du menu|DÉBUT du titre|titre de \d+ vues|onglet du Mitarbeiter, et le lecteur|ni un id de vue, ni un titre de vue|n'est pas un id de vue de l'app \(l'inventaire|qui n'est ni une vue ni un onglet/;
+    const vague = /écran illisible|écran non nommé|onglet du Mitarbeiter sans adresse/;
+    let gezaehlt = 0;
+    for (const t of r.tage) for (const e of t.fehler) for (const m of e.fehler) {
+      if (vague.test(m)) throw new Error(`faute d'écran sans raison nommée, ${e.id} : ${m}`);
+      if (nomme.test(m)) gezaehlt++;
+    }
+    expect(gezaehlt).toBe(715);
+    // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
+    // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
+    expect(r.spielbar).toBe(2246); // 12.10 soir : la 513e porte et les recalibrages rendent 524 gestes de plus au joueur
+    expect(r.nurTrocken).toBe(101); // 12.10 soir : les 101 à blanc de joubar, le même compte
   });
 });

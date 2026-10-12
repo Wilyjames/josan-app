@@ -37,8 +37,16 @@ import { notificationsRepository, _resetDemo } from "../../../../src/modules/not
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
 import { torenNeuSetzen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
 
-/** Les clefs de journal : elles grandissent à chaque essai, refus compris. */
-export const JOURNAL = /^state:(eventlog|eventlog_archiv.*|kaskade_journal|notifv2|notifstatus)$/;
+/** Les clefs de journal : elles grandissent à chaque essai, refus compris.
+ *  12.10.2026 · n°484 — `eventlog.*` plutôt que les deux noms qu'on
+ *  connaissait. Le journal est devenu une FAMILLE de clefs des deux côtés :
+ *  l'archive par tranches de jour depuis la clause 480, et maintenant la
+ *  fenêtre vive aussi (`state:eventlog_tag_<jour>`), plus son compteur
+ *  (`state:eventlog_stand`). Mesuré : trente-six gestes du 26.11 passaient en
+ *  FAIL « refusé, mais le monde a bougé : state:eventlog_stand.anzahl
+ *  341 → 342 » — le monde n'avait pas bougé, c'est le journal qui comptait
+ *  sa trace de refus, ce que cette ligne existe précisément pour ignorer. */
+export const JOURNAL = /^state:eventlog.*$|^state:(kaskade_journal|notifv2|notifstatus)$/;
 
 const kopie = (x) => (x === undefined ? undefined : structuredClone(x));
 

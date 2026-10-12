@@ -303,7 +303,12 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
   // exemplaire valable mais non contrôlé se juge sur son contrôle.
   const gruende = [...jeTyp.values()]
     .filter((x) => !x.zaehlt)
-    .map((x) => ({ dokumentId: x.dok.id, typName: x.typName, funktionen: x.funktionen,
+    // 12.10.2026 · n°483 — UN MOTIF QUI NOMME UN TYPE PORTE SON ID. Le motif
+    // ne donnait que le LIBELLÉ (`typName`), donc rien ne pouvait agir dessus :
+    // réclamer la pièce depuis le radar demande l'identité du type, pas son nom
+    // d'affichage (doctrine n°129, « le journal doit nommer LA pièce »). Deux
+    // types renommés pareil, ou un type renommé, et un nom ne désigne plus rien.
+    .map((x) => ({ dokumentId: x.dok.id, typId: x.dok.typId, typName: x.typName, funktionen: x.funktionen,
       ...(x.gueltig ? { pruef: x.pruef } : {}),
       ...(!x.gueltig && x.dok.ablaufAm ? { ablaufAm: x.dok.ablaufAm } : {}) }));
   // Régime strict : un type EXIGÉ pour ses fonctions dont aucun exemplaire
@@ -311,7 +316,7 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
   if (dokumentRegel(einstellungen) === "auch_fehlend") {
     for (const t of dokumentTypen || []) {
       if (!istVoraussetzung(t, funktionen) || jeTyp.has(t.id)) continue;
-      gruende.push({ dokumentId: null, typName: t.name, fehlt: true,
+      gruende.push({ dokumentId: null, typId: t.id, typName: t.name, fehlt: true,
         funktionen: betroffeneFunktionen(t, funktionen) });
     }
   }
@@ -362,7 +367,9 @@ export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
   const gruende = [];
   for (const { fn, d } of paare.values()) {
     for (const g of maPlanbar(maDokumente, dokumentTypen, [fn], d, einstellungen).gruende) {
-      const k = [g.typName, g.ablaufAm || "", g.pruef || "", g.fehlt ? 1 : 0,
+      // n°483 : la clef de dédoublonnage suit l'ID du type quand il est là —
+      // deux types portant le même nom sont deux papiers.
+      const k = [g.typId || g.typName, g.ablaufAm || "", g.pruef || "", g.fehlt ? 1 : 0,
         (g.funktionen || []).join("|")].join("§");
       if (gesehen.has(k)) continue;
       gesehen.add(k);

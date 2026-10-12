@@ -125,9 +125,9 @@ Les cinq chemins d'écriture que M3 avait mesurés sont donc fermés, mais ce n'
 
 ## 2 quater. Le nom que le Drehbuch écrit, et l'écran que l'app connaît
 
-Ce n'était pas demandé, et c'était pourtant la faute la plus lourde du 12.10 au soir : **3 554 des 13 942 noms d'écran du Drehbuch ne se résolvaient pas**, et ce n'était pas la faute des lots de gestes. Ils écrivent l'écran comme le menu de l'app l'écrit (« Leistungsnachweise », « Unterkunft », « Lohn »), c'est-à-dire par son **titre allemand**, pendant que l'exécuteur ne connaissait que l'**id** (`ln`, `unterkunft`, `lohn`). Demander 3 554 réécritures pour une table que l'app porte elle-même aurait été du travail pour rien, et une occasion de se tromper 3 554 fois.
+Ce n'était pas demandé, et c'était pourtant la faute la plus lourde du 12.10 au soir : **4 365 des 13 942 noms d'écran du Drehbuch ne se résolvaient pas**, et ce n'était pas la faute des lots de gestes. Ils écrivent l'écran comme le menu de l'app l'écrit (« Leistungsnachweise », « Unterkunft », « Lohn »), c'est-à-dire par son **titre allemand**, pendant que l'exécuteur ne connaissait que l'**id** (`ln`, `unterkunft`, `lohn`). Demander 4 365 réécritures pour une table que l'app porte elle-même aurait été du travail pour rien, et une occasion de se tromper 4 365 fois.
 
-**La règle.** `schirmnamen.mjs` lit cette table dans l'inventaire de l'app (`APP-STRUKTUR-LAUF-4.json`) et résout le nom par une échelle **exacte à chaque barreau**, l'id d'abord, donc rien de ce qui se résolvait hier ne change :
+**La règle.** `schirmnamen.mjs` lit cette table dans l'inventaire de l'app (`APP-STRUKTUR-LAUF-4.json`) et résout le nom par une échelle **exacte à chaque barreau**, l'id d'abord, donc rien de ce qui se résolvait hier ne change. Et elle **enrichit sans refuser** : l'autorité de ce qui est adressable reste `adresseBauen`, qui connaît des vues absentes de l'inventaire (`statistik`, `radar`) ; un refus de l'échelle est un avis porté au juge, jamais une barrière devant le joueur.
 
 | Le nom écrit | Résolu en |
 |---|---|
@@ -140,12 +140,12 @@ Ce n'était pas demandé, et c'était pourtant la faute la plus lourde du 12.10 
 
 **Et ce qui ne se devine pas est refusé en nommant ce qu'il faut écrire**, parce qu'un à-peu-près nous ferait arriver sur le mauvais écran et appeler ça un vert : un nom qui n'est que le DÉBUT d'un titre (« Rentabilität » pour « Rentabilität je Baustelle ») ; une SECTION du menu (« Statistik », « Qualität ») qui n'est pas un écran ; un titre que deux vues portent (« Bestätigungen ») ; un onglet du Mitarbeiter nommé par un autre profil. Chaque refus tient en une ligne et se corrige en une ligne.
 
-**Mesuré : 13 218 noms sur 13 942 se résolvent (94,8 %).** La cause « écran ni vue, ni onglet, ni P5 » est passée de **4 324 occurrences à 697** chez le juge. Les 724 noms qui restent tiennent sur cinq raisons et une vingtaine de noms distincts :
+**Mesuré avant et après, dans la même mesure : 9 577 noms résolus sur 13 942 (68,7 %) avant, 13 218 après (94,8 %)** — 3 641 noms gagnés et **aucun perdu**, l'id passant en premier. Chez le juge, les causes d'écran sont passées de **4 334 occurrences à 728**, et les 728 **disent toutes leur raison** : plus un seul « écran illisible : « Statistik » » (c'était une faute de la première passe, `schirmAdresse` jetant son propre message au lieu de celui de l'échelle ; corrigé, et gardé par le banc). Les 724 refus qui restent tiennent sur **cinq raisons** : 192 occurrences où le geste dit lui-même qu'il n'y a pas d'écran (24 formulations différentes), et 532 sur **25 noms distincts**. Le premier refus couvre ces deux cas, d'où six lignes pour cinq raisons :
 
 | Occurrences | Ce qui manque | Pour qui |
 |---|---|---|
 | 192 | le geste dit lui-même qu'il n'y a pas d'écran (« aucun écran : cascade de Durchführung », « Démarrage de l'app, sans écran ») | les lots de gestes : porter `ecran.spielbar: false` et son motif, au lieu de l'écrire dans le nom de l'écran |
-| 316, sur **18 noms distincts** | un nom que l'app ne connaît pas : `QR-Verfolgung` (94), `Mitarbeiter-App` (62), `Urlaub-Verwaltung` (43), `Mitarbeiter` (39), `Zuordnung` (35), `ma` (9), `WhatsApp-Rückmeldung` (7), `App Mitarbeiter` (7) et dix autres | les lots de gestes : dix-huit lignes, et c'est tout |
+| 316, sur **18 noms distincts** | un nom que l'app ne connaît pas : `QR-Verfolgung` (94), `Mitarbeiter-App` (62), `Urlaub-Verwaltung` (43), `Mitarbeiter` (39), `Zuordnung` (35), `ma` (9), `WhatsApp-Rückmeldung` (7), `App Mitarbeiter` (7), puis `Mappe`, `Medizinische Unterlagen`, `anmeldung`, `baustellen`, `bericht`, `daten`, `dispo`, `renta`, `session`, `zeit` | les lots de gestes : dix-huit lignes, et c'est tout |
 | 118 | une section du menu (`Statistik` 70, `Qualität` 41, `Verwaltung` 7) | les lots de gestes : nommer la vue, le refus les énumère |
 | 43 | le début d'un titre (`Rentabilität`) | les lots de gestes : le titre entier, ou l'id |
 | 34 | un titre ambigu (`Bestätigungen`) | les lots de gestes : l'id de la vue voulue |
@@ -159,7 +159,7 @@ Ce n'était pas demandé, et c'était pourtant la faute la plus lourde du 12.10 
 
 | Occurrences | Cause | Pour qui |
 |---|---|---|
-| 697 (4 324 avant l'échelle des noms) | un écran dont le nom ne se résout pas | **fait par K9** pour 3 627 des 4 324 (§2 quater) ; les 697 restants tiennent sur cinq raisons nommées et une vingtaine de noms, et reviennent aux lots de gestes |
+| 728 (4 334 avant l'échelle des noms) | un écran dont le nom ne se résout pas | **fait par K9** pour 3 606 des 4 334 (§2 quater) ; les 728 restantes tiennent sur cinq raisons nommées et une vingtaine de noms, et reviennent aux lots de gestes |
 | 1 930 | une porte sans un seul pas et sans aucune ancre nommée | les lots de gestes : poser `rezept.familie`, puis un gabarit par famille (§1) |
 | 1 851 | un essai interdit sans ancre d'action | les lots de gestes : `rezept.anker`, ou ses pas |
 | 1 331 | une porte sans pas mais avec ses ancres : ces gestes passent déjà à blanc | un gabarit de famille les joue pour de bon (§1) |

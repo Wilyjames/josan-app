@@ -220,10 +220,11 @@ describe("UNITÉ · le message, le lien, la règle, les concernés", () => {
       .toContain("wird separat gesendet");
   });
 
-  it("le lien wa.me vise la personne quand son numéro se lit, sinon fait choisir", async () => {
+  // 12.10.2026 : le lien direct api.whatsapp.com/send (wa.me cassait les émoticônes)
+  it("le lien WhatsApp vise la personne quand son numéro se lit, sinon fait choisir", async () => {
     const T = await import("../../../lib/dokument/teilen.js");
-    expect(T.whatsappLink("Hallo", "0170 1234567")).toMatch(/^https:\/\/wa\.me\/\d+\?text=Hallo$/);
-    expect(T.whatsappLink("Hallo Welt", "")).toBe("https://wa.me/?text=Hallo%20Welt");
+    expect(T.whatsappLink("Hallo", "0170 1234567")).toMatch(/^https:\/\/api\.whatsapp\.com\/send\?phone=\d+&text=Hallo$/);
+    expect(T.whatsappLink("Hallo Welt", "")).toBe("https://api.whatsapp.com/send?text=Hallo%20Welt");
   });
 
   it("un document qui doit encore être complété NE PART PAS, et le refus nomme les cases", async () => {
@@ -442,7 +443,7 @@ describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il d
     expect(r.art).toBe("wa_link");
     expect(U.heruntergeladen).toHaveLength(1);
     expect(U.geoeffnet).toHaveLength(1);
-    expect(U.geoeffnet[0]).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+    expect(U.geoeffnet[0]).toMatch(/^https:\/\/api\.whatsapp\.com\/send\?phone=\d+&text=/);
     expect(decodeURIComponent(U.geoeffnet[0]), "le message dit que la pièce suit").toContain("wird separat gesendet");
     expect(U.lies(DOKUMENTE).find((x) => x.id === dok.id).zustand, "rien ne prouve l'envoi : rien n'est marqué")
       .not.toBe("gesendet");
