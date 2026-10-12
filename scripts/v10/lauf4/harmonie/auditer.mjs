@@ -131,6 +131,17 @@ try {
     const noter = (t) => (DE_MA_GARDE.test(t) ? ignorees.push(t) : rouges.push(t));
     page.on("pageerror", (e) => noter("pageerror: " + String(e.message).slice(0, 180)));
     page.on("console", (m) => { if (m.type() === "error") noter(m.text().slice(0, 180)); });
+    // « Failed to load resource: 500 » ne dit pas QUELLE requête : la console
+    // tait l'adresse. Sans elle, le défaut n'est pas corrigeable — on relève
+    // donc la réponse elle-même, méthode et chemin, jamais la query (elle
+    // porte des filtres, parfois des identifiants).
+    const reponsesEnEchec = [];
+    page.on("response", (r) => {
+      const c = r.status();
+      if (c < 400) return;
+      const u = r.url().replace(/\?.*/, "");
+      reponsesEnEchec.push(`${c} ${r.request().method()} ${u.replace(/^https?:\/\/[^/]+/, (m) => (/\.supabase\.co/.test(m) ? "<supabase>" : m))}`);
+    });
 
     const pose = await seite.ankommen(page, BASE, "/", { timeoutMs: 90000 });
     if (!pose.ok) { console.log(`  !! ${largeur}px : maison ${pose.ursache} — ${pose.grund}`); await ctx.close(); continue; }
@@ -157,6 +168,7 @@ try {
       }
       rouges.length = 0;
       ignorees.length = 0;
+      reponsesEnEchec.length = 0;
       await seite.navigieren(page, adr.pfad).catch(() => {});
       await attendreStable(page);
       // Le chargement se paie avant la montre : si l'app dit encore « wird
@@ -199,7 +211,7 @@ try {
         for (const t of m.tronques) trouves.push({ art: "texte_tronque", ...t });
         for (const v of m.vides) trouves.push({ art: "libelle_vide", ...v });
         for (const [k, v] of Object.entries(m.mots)) trouves.push({ art: "mot_suspect", motif: k, autour: v });
-        for (const r of [...new Set(rouges)]) trouves.push({ art: "console_erreur", texte: r });
+        for (const r of [...new Set(rouges)]) trouves.push({ art: "console_erreur", texte: r, requetes_en_echec: [...new Set(reponsesEnEchec)].slice(0, 6) });
         if (m.laedt) trouves.push({ art: "encore_en_chargement", note: "mesure prise sur un ecran qui dit encore se charger" });
 
         let capture = null;

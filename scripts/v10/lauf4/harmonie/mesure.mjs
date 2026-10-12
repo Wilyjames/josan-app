@@ -135,8 +135,13 @@ export function mesurerDansLaPage() {
   }
   // Une clé i18n brute : un mot à points, sans espace, qui n'est ni un nombre,
   // ni un fichier, ni une adresse.
+  // Une clé i18n brute : un mot à points, sans espace. Trois familles ne le
+  // sont pas, et l'écran `diagnose` a produit la deuxième (« window.onerror »,
+  // pris pour une clé) : un fichier, un domaine, et un identifiant JS ou DOM
+  // qu'un écran technique montre exprès.
+  const PAS_UNE_CLE = /^(window|document|navigator|location|performance|console|globalThis|self|screen|history|localStorage|sessionStorage|indexedDB|crypto|process|module|exports|require|import|export|node|npm|vite|react)\./i;
   const cle = (txt.match(/(^|\s)([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){1,4})(\s|$)/m) || [])[2] || null;
-  if (cle && !/\.(js|json|md|png|jpg|svg|de|com|org)$/.test(cle)) mots.cleI18n = cle;
+  if (cle && !/\.(js|json|md|png|jpg|svg|mjs|css|html|de|com|org|net|io)$/.test(cle) && !PAS_UNE_CLE.test(cle)) mots.cleI18n = cle;
 
   // Le sol n'est pas vide mais « en cours de chargement » ?
   const laedt = /wird geladen|lädt|loading/i.test(txt.slice(0, 400));
