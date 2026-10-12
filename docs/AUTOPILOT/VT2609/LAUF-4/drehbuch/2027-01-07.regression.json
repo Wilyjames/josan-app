@@ -1,7 +1,7 @@
 {
   "tag": "2027-01-07",
   "quelle": "regression",
-  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Voir HERITAGE-LAUF-4.json.",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres « be » sont celles du canal de la Seitenabdeckung : les écrans de la paie, du Monatsabschluss, de l'Urlaub et de la Rentabilität ne portent pas de data-anker (relevé au compte rendu K8). Voir HERITAGE-LAUF-4.json.",
   "gesten": [
     {
       "quelle": "regression",
@@ -32,6 +32,28 @@
         "monat": "2026-12",
         "grund": "correction après coup"
       },
+      "rezept": {
+        "schirm": "lohnauto",
+        "ankerArt": "be",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-monat-ouvrir"
+          },
+          {
+            "klick": "lohn-freigabe-zurueck"
+          },
+          {
+            "fuelle": "lohn-freigabe-zurueck-grund",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "bestaetige": true
+          }
+        ]
+      },
       "erwartet": {
         "ergebnis": "refus",
         "motif": "Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441)"
@@ -39,8 +61,9 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn-monat",
+          "schirm": "lohnauto",
           "anker": "lohn-freigabe-zurueck",
+          "ankerArt": "be",
           "zustand": "refus affiché avec son motif ; la Freigabe de M01 reste en place"
         }
       ],
