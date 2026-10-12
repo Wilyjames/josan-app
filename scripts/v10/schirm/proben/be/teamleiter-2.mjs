@@ -117,6 +117,34 @@ import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// 09.10.2026, audit lot 1 : les listes de Teamleiter-Bereich sont des
+// JosanWahl (clause 459) : Periode et Abteilung du formulaire de Ziel
+// (TeamleiterBereich.jsx l.1293, l.1299), Abteilung et Priorität de
+// l Aufgabe (l.531, l.536). Leurs valeurs ne sont plus dans le DOM : le
+// RANG les porte, dans l ordre des catalogues de koordination/logic.js
+// (KOORD_ROLLEN l.33, TODO_PRIO l.78), derriere l option vide quand il y
+// en a une.
+const TL2_KOORD_ROLLEN = ["einsatzleiter", "statistiker", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "teamleiter", "chefin", "master"];
+const TL2_PERIODE = ["tag", "woche"];
+/** Pose un champ texte, date ou zone de texte de `wurzel`, dans son propre
+ *  appel : le formulaire de Ziel ecrit `setForm({ ...form, x })`, la forme
+ *  que be/projektmanager-1 (en-tete, point 4) a mesuree comme piege quand
+ *  plusieurs champs partent du meme bloc synchrone. Un appel par champ
+ *  laisse React rendre entre deux, comme un doigt. */
+const tl2FeldSetzen = (page, wurzel, sel, wert) => page.evaluate(({ wurzel, sel, wert }) => {
+  const f = document.querySelector(wurzel);
+  const el = f && f.querySelector(sel);
+  if (!el) return false;
+  const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  el.scrollIntoView({ block: "center", behavior: "instant" });
+  el.focus();
+  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return el.value === String(wert);
+}, { wurzel, sel, wert });
 // 24.09.2026 — la fenetre de la sequence finale : Präsenz-Kontrolle et
 // Durchführung s y jouent pour de vrai, la restauration de la photo A est
 // leur retour.
@@ -513,7 +541,34 @@ async function zielAnlegen(page, o, titel, { periode = "tag", datum = null, roll
   if (!geoeffnet.ok) return { ok: false, grund: geoeffnet.grund };
   await warten(500);
 
-  const gefuellt = await page.evaluate(({ titel, periode, datum, rolle, beschreibung }) => {
+  // 09.10.2026, audit lot 1 : les deux listes sont des JosanWahl (aucun
+  // `select` : le geste sortait « 0 liste(s) deroulante(s) »). Puisque les
+  // listes se posent hors de l evaluate, chaque champ part dans son propre
+  // geste avec une respiration, la regle de be/projektmanager-1 pour les
+  // formulaires qui ecrivent `setForm({ ...form, x })`.
+  const jwForm = await page.evaluate(() => {
+    const form = document.querySelector(".koo-form .fp-form");
+    return !!(form && !form.querySelector("select") && form.querySelector(".jw-knopf"));
+  });
+  const gefuellt = jwForm ? await (async () => {
+    const W = ".koo-form .fp-form";
+    const pi = TL2_PERIODE.indexOf(periode);
+    if (pi < 0) return { ok: false, grund: `la liste « Periode » n offre pas la valeur « ${periode} »` };
+    const p = await waehlen(page, null, { innerhalb: W, index: 0 }, pi, { marke: "tl2-ziel-periode" });
+    if (!p.ok) return { ok: false, grund: `la liste « Periode » ne se pose pas : ${p.grund}` };
+    await warten(300);
+    const ri = TL2_KOORD_ROLLEN.indexOf(rolle);
+    if (ri < 0) return { ok: false, grund: `la liste « Abteilung » n offre pas la valeur « ${rolle} »` };
+    const a = await waehlen(page, null, { innerhalb: W, index: 1 }, ri + 1, { marke: "tl2-ziel-abteilung" });
+    if (!a.ok) return { ok: false, grund: `la liste « Abteilung » ne se pose pas : ${a.grund}` };
+    await warten(300);
+    if (!(await tl2FeldSetzen(page, W, 'input[type="date"]', tag))) return { ok: false, grund: "le champ « Datum » (input[type=date]) est absent ou refuse la date" };
+    await warten(300);
+    if (!(await tl2FeldSetzen(page, W, "label.taa-breit > input.inp", titel))) return { ok: false, grund: "le champ « Titel » est absent du formulaire" };
+    await warten(300);
+    if (beschreibung) { await tl2FeldSetzen(page, W, "textarea", beschreibung); await warten(300); }
+    return { ok: true, periode, rolle, datum: tag, titel };
+  })() : await page.evaluate(({ titel, periode, datum, rolle, beschreibung }) => {
     const setze = (el, w) => {
       // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
       // HTMLInputElement y poserait une propriete "value" que personne ne lit,
@@ -1349,6 +1404,14 @@ async function durchfuehrungImFenster(page, o, fenster) {
         const kk = sek && [...sek.querySelectorAll(".sec-b > .kf-item")].find((x) => n((x.querySelector(".kf-item-t") || {}).innerText) === na && n((x.querySelector(".kf-item-h .kf-item-g") || {}).innerText) === wo);
         const form = kk && kk.querySelector(".kf-lt-form");
         const sel = form && form.querySelector("select");
+        // 09.10.2026, audit lot 1 : le motif est une JosanWahl
+        // (DurchfuehrungBoard.jsx l.569) ; la forme recoit son repere et le
+        // choix se fait hors de cet appel, par le rang.
+        if (!sel && form && form.querySelector(".jw-knopf")) {
+          document.querySelectorAll("[data-be-ziel=\"tl2-grund\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+          form.setAttribute("data-be-ziel", "tl2-grund");
+          return { ok: true, hauswahl: true };
+        }
         if (!sel) return { ok: false, grund: "le formulaire du motif ne s ouvre pas" };
         // Le motif le plus NEUTRE du catalogue : nommer n est pas condamner.
         const opt = [...sel.options].find((x) => x.value === "sonstiges");
@@ -1357,6 +1420,12 @@ async function durchfuehrungImFenster(page, o, fenster) {
         sel.dispatchEvent(new Event("change", { bubbles: true }));
         return { ok: true };
       }, { na: ziel.name, wo: ziel.wo });
+      if (f.ok && f.hauswahl) {
+        // « Sonstiges » : 6e de AUSFALL_GRUENDE (durchfuehrung/logic.js
+        // l.54), derriere « — Grund wählen — » : le rang 6.
+        const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"tl2-grund\"]", index: 0 }, 6, { marke: "tl2-grund" });
+        if (!w.ok) return { ok: false, grund: `« ✗ » : le motif « Sonstiges » ne se pose pas : ${w.grund}` };
+      }
       if (!f.ok) return { ok: false, grund: `« ✗ » : ${f.grund}` };
       await warten(500);
       const sp = await page.evaluate(({ na, wo }) => {
@@ -1899,7 +1968,15 @@ export const GESTE = {
     const filter = await bisWahr(() => page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sel = document.querySelector(".taa-filter .taa-f select");
-      if (!sel) return null;
+      // 09.10.2026, audit lot 1 : le filtre est une JosanWahl
+      // (TeamleiterBereich.jsx l.992) ; sa valeur n est plus dans le DOM. Le
+      // libelle du bouton tient lieu de valeur : « alle Abteilungen » (aucun
+      // filtre) ne vaudra jamais le nom de la ligne cliquee, et le verdict
+      // plus bas le dit.
+      if (!sel) {
+        const k = document.querySelector(".taa-filter .taa-f .jw-knopf .jw-wert");
+        return k ? { wert: n(k.textContent), label: n(k.textContent), art: "hauswahl" } : null;
+      }
       const opt = sel.options[sel.selectedIndex];
       return { wert: sel.value, label: opt ? n(opt.text) : null };
     }), (f) => f && !!f.wert, 20);
@@ -2498,14 +2575,31 @@ export const GESTE = {
         if (!form) return null;
         const sel = form.querySelector("select");
         const speichern = form.querySelector(".kf-lt-akt button");
+        // 09.10.2026, audit lot 1 : le motif est une JosanWahl
+        // (DurchfuehrungBoard.jsx l.569). Sa valeur n est pas dans le DOM ;
+        // l option vide est « — Grund wählen — », la seule qui COMMENCE par
+        // un tiret long (aucun libelle d AUSFALL_GRUENDE ne le fait), et un
+        // bouton sans option reconnue porte `.jw-leer`. Sans cette lecture,
+        // la garde S-072 se lisait fausse a chaque tour.
+        const jw = sel ? null : form.querySelector(".jw-knopf .jw-wert");
+        if (jw) {
+          document.querySelectorAll("[data-be-ziel=\"tl2-grund\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+          form.setAttribute("data-be-ziel", "tl2-grund");
+        }
+        const jwLeer = jw ? (jw.classList.contains("jw-leer") || /^—/.test(n(jw.textContent))) : null;
         return {
           label: n((form.querySelector(".kf-k") || {}).innerText),
+          hauswahl: !!jw,
           gruende: sel ? [...sel.options].map((x) => ({ wert: x.value, text: n(x.text) })) : [],
-          gewaehlt: sel ? sel.value : null,
+          gewaehlt: sel ? sel.value : (jw ? (jwLeer ? "" : n(jw.textContent)) : null),
           speichern: speichern ? { text: n(speichern.innerText), zu: !!speichern.disabled,
             titel: speichern.getAttribute("title") || "" } : null,
         };
       }, { na: ziel.name, wo: ziel.wo });
+      if (f && f.hauswahl) {
+        const og = await wahlOptionenLesen(page, { innerhalb: "[data-be-ziel=\"tl2-grund\"]", index: 0 });
+        f.gruende = og.ok ? (og.optionen || []).map((x) => ({ wert: null, text: String(x.text || "").replace(/\s+/g, " ").trim() })) : [];
+      }
       if (f) {
         // La regle S-072 : sans motif, le bouton est ferme et DIT ce qui manque.
         const gardeOk = !!f.speichern && f.speichern.zu && f.gewaehlt === "";

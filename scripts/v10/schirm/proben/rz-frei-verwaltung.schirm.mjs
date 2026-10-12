@@ -46,7 +46,7 @@
 //  l'écran, qui ne déplace pas un centime du mois de septembre ni
 //  d'octobre. Son Thema porte la marque VT2609 pour le nettoyage.
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, feld, klick, DATENSATZ } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, DATENSATZ } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { sektionsTitel, toasts, frageLesen, frageMitGrund, aufFaktWarten } from "./rz-frei-f1-gemeinsam.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
@@ -59,6 +59,7 @@ import { PERIODE, eindeutig, maVonCode, codesAusText, SOUS_FAITS } from "./_vt26
 // Clause 459 : toute liste de choix de l'app est une JosanWahl, jamais un
 // <select> natif — et ses options n'existent dans le DOM que feuille ouverte.
 import { wahlSetzen } from "./_josan-wahl.mjs";
+import { waehlen } from "./_hauswahl.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 const NAMEN = (DATENSATZ.mitarbeiter || []).map((m) => m.name);
@@ -140,7 +141,15 @@ const formularLabels = (page, titel) => page.evaluate((titel) => {
 
 /** Pose une valeur dans le champ du formulaire bleu de la section `titel`,
  *  repéré par le DÉBUT de son libellé. Gère input, textarea et select. */
-const sektionsFeld = (page, titel, label, wert) => page.evaluate(({ titel, label, wert }) => {
+// 09.10.2026, AUDIT 4 DU LAUF 3 : « Artikel » et « Status » du formulaire de
+// commande sont des JosanWahl (VerwaltungBereich.jsx, PsaKleidungTab). Le
+// poseur cherchait `input, textarea, select` dans le label, n'y trouvait rien
+// (une JosanWahl est un BOUTON), et la commande sortait « n'a pas reçu :
+// artikel, status » sans avoir rien tenté. Le poseur reconnaît maintenant le
+// bouton de la maison, le MARQUE (`data-sonde`, repère de l'instrument que
+// l'app ne lit pas) et rend la main : `sektionsFeld` choisit alors l'option
+// par le sélecteur de la maison, en égalité stricte du texte affiché.
+const sektionsFeldRoh = (page, titel, label, wert) => page.evaluate(({ titel, label, wert }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
   const sec = [...document.querySelectorAll("section.sec")]
     .find((x) => n((x.querySelector(".sec-t") || {}).innerText).includes(n(titel)));
@@ -148,17 +157,13 @@ const sektionsFeld = (page, titel, label, wert) => page.evaluate(({ titel, label
   const box = sec.querySelector(".kf-item.blau");
   if (!box) return { ok: false, grund: `aucun formulaire ouvert dans « ${titel} »` };
   const lab = [...box.querySelectorAll("label")].find((l) => n(l.innerText).startsWith(n(label)));
-  const el = lab ? lab.querySelector("input, textarea, select") : null;
+  const el = lab ? lab.querySelector("input, textarea, select, .jw-knopf") : null;
   if (!el) return { ok: false, grund: `champ « ${label} » absent`, labels: [...box.querySelectorAll("label")].map((l) => n(l.innerText).slice(0, 40)) };
   el.scrollIntoView({ block: "center" });
-  // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
-  // HTMLInputElement y poserait une propriete "value" que personne ne lit,
-  // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
-  // avec le motif et le bon outil (_hauswahl.mjs).
-  if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
-    throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
-      + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
-      + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+  if (el.classList && el.classList.contains("jw-knopf")) {
+    const marke = "vw-" + n(label).replace(/[^a-z0-9]+/g, "-");
+    el.setAttribute("data-sonde", marke);
+    return { code: "hauswahl", ok: false, jw: true, marke };
   }
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((x) => String(x.text || "").trim() === String(wert))
@@ -176,6 +181,52 @@ const sektionsFeld = (page, titel, label, wert) => page.evaluate(({ titel, label
   el.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, gelesen: el.value };
 }, { titel, label, wert });
+const sektionsFeld = async (page, titel, label, wert) => {
+  const r = await sektionsFeldRoh(page, titel, label, wert);
+  if (!r.jw) return r;
+  const w = await waehlen(page, null, `[data-sonde="${r.marke}"]`, String(wert), { genau: true });
+  return w.ok ? { ok: true, art: w.art, gewaehlt: w.text } : { ok: false, art: w.art || null, grund: w.grund };
+};
+
+// ------------------------------------------------------------------
+//  09.10.2026, audit 4 : UN FORMULAIRE SE DÉSIGNE PAR SES LIBELLÉS PROPRES.
+//  `feld()` cherchait « Von » ou « Mitarbeiter » par sous-chaîne dans toute
+//  la page ; le formulaire de Schulung porte en outre sa liste de
+//  Mitarbeiter en JosanWahl, que `feld()` ne sait pas poser. On marque LE
+//  formulaire ouvert qui porte le libellé attendu, puis chaque champ se
+//  cherche par le texte PROPRE de son label (sans l'astérisque), dedans.
+// ------------------------------------------------------------------
+const formMarquer = (page, labelPropre, marke) => page.evaluate(({ labelPropre, marke }) => {
+  const propre = (l) => [...l.childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join("").replace(/\s+/g, " ").trim().replace(/\s*\*$/, "");
+  const forms = [...document.querySelectorAll(".kf-item.blau")].filter((f) => f.getBoundingClientRect().height > 0
+    && [...f.querySelectorAll("label")].some((l) => propre(l) === labelPropre));
+  if (forms.length !== 1) return { ok: false, grund: `${forms.length} formulaire(s) ouvert(s) portant « ${labelPropre} »` };
+  forms[0].setAttribute("data-sonde", marke);
+  return { ok: true };
+}, { labelPropre, marke });
+const formFeld = async (page, marke, label, wert) => {
+  const r = await page.evaluate(({ marke, label, wert }) => {
+    const propre = (l) => [...l.childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join("").replace(/\s+/g, " ").trim().replace(/\s*\*$/, "");
+    const f = document.querySelector(`[data-sonde="${marke}"]`);
+    if (!f) return { ok: false, grund: "formulaire marqué disparu" };
+    const l = [...f.querySelectorAll("label")].find((x) => propre(x) === label);
+    const el = l && l.querySelector("input, textarea, .jw-knopf");
+    if (!el) return { ok: false, grund: `champ « ${label} » absent du formulaire` };
+    if (el.classList.contains("jw-knopf")) { el.setAttribute("data-sonde", `${marke}-wahl`); return { ok: false, jw: true }; }
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    el.focus(); Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, gelesen: el.value };
+  }, { marke, label, wert });
+  if (!r.jw) return r;
+  const w = await waehlen(page, null, `[data-sonde="${marke}-wahl"]`, String(wert), { genau: true });
+  return w.ok ? { ok: true, gewaehlt: w.text } : { ok: false, grund: w.grund };
+};
+const formSpeichern = (page, marke) => page.evaluate((marke) => {
+  const f = document.querySelector(`[data-sonde="${marke}"]`);
+  const b = f && [...f.querySelectorAll("button.btn-prim")].find((x) => /Speichern/.test(x.innerText || ""));
+  if (!b || b.disabled) return false; b.click(); return true;
+}, marke);
 
 /** Clique, DANS la section `titel`, le bouton actif dont le texte contient
  *  `motif` : la feuille, jamais son emballage (REZEPTE §7.12). */
@@ -406,17 +457,12 @@ async function gesteRadarNachErneuerung(page, o, g) {
   });
   lu.hommes = {};
   for (const nom of noms) {
-    const choisi = await page.evaluate((nom) => {
-      const sel = [...document.querySelectorAll("select.inp.w-text")]
-        .find((s) => [...s.options].some((o) => /Mitarbeiter wählen/.test(o.textContent || "")));
-      if (!sel) return false;
-      const opt = [...sel.options].find((o) => (o.textContent || "").trim() === nom);
-      if (!opt) return false;
-      Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, nom);
-    if (!choisi) { lu.hommes[nom] = "absent du sélecteur de l'Unterlagenkasten"; continue; }
+    // 09.10.2026, audit 4 : le choix de l'homme est une JosanWahl ancrée
+    // `verwaltung.ma-wahl` (VerwaltungBereich.jsx, UNTERLAGENKASTEN) ; le
+    // `select.inp.w-text` cherché ici n'existe plus, et chaque homme sortait
+    // « absent du sélecteur », donc FAIL, sur un écran qui l'offre.
+    const w = await waehlen(page, null, "verwaltung.ma-wahl", nom, { genau: true });
+    if (!w.ok) { lu.hommes[nom] = `absent du sélecteur de l'Unterlagenkasten : ${w.grund}`; continue; }
     await warten(1600);
     lu.hommes[nom] = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1011,12 +1057,27 @@ export const probe = {
         if (!radar1) fehlt.push("le radar « WER IST NICHT PLANBAR » est absent de l'écran");
         if (!radar2) fehlt.push("le radar « LÄUFT DEMNÄCHST AB » (J-30/J-7) est absent de l'écran");
 
-        // La ligne du registre sur laquelle poser l'escalier : la première qui
-        // offre son crayon (les types médicaux n'en ont pas, l.758).
-        const ziel = await page.evaluate(() => {
+        // 09.10.2026, AUDIT 4 : LU AVANT D'ÉCRIRE. La recette ouvrait le crayon
+        // de la PREMIÈRE ligne modifiable et y écrivait « 60, 30, 7 », quel que
+        // fût l'escalier qu'elle portait : un escalier posé par la Verwaltung
+        // elle-même aurait été écrasé sans un mot. Désormais : ① si un type
+        // porte DÉJÀ « J-60 · J-30 · J-7 », le fait est là, on le relit et on
+        // n'écrit rien ; ② sinon on n'écrit que sur un type resté au standard
+        // de la maison (« J-30 · J-7 », VerwaltungBereich.jsx), jamais sur un
+        // escalier qu'une main a déjà réglé autrement.
+        const dejaPose = await page.evaluate(() => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const td = [...document.querySelectorAll('[data-testid^="dokumenttyp-stufen-"]')]
+            .find((x) => n(x.innerText) === "J-60 J-30 J-7");
+          if (!td) return null;
+          const tr = td.closest("tr");
+          return { testid: td.getAttribute("data-testid"), name: tr ? n(tr.querySelector("td").innerText) : null, stufen: n(td.innerText) };
+        });
+        if (dejaPose) lu.warnstufen = { typ: dejaPose.name, vorher: dejaPose.stufen, nachher: dejaPose.stufen, schonDa: true };
+        const ziel = dejaPose ? null : await page.evaluate(() => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           const tr = [...document.querySelectorAll(".tbl.vw-tbl tbody tr")]
-            .find((r) => [...r.querySelectorAll("td")].some((td) => (td.dataset || {}).testid && String(td.dataset.testid).startsWith("dokumenttyp-stufen-"))
+            .find((r) => [...r.querySelectorAll("td")].some((td) => String((td.dataset || {}).testid || "").startsWith("dokumenttyp-stufen-") && n(td.innerText) === "J-30 J-7")
               && [...r.querySelectorAll("button.linkbtn")].some((b) => n(b.innerText) === "✎"));
           if (!tr) return null;
           const td = [...tr.querySelectorAll("td")].find((x) => String((x.dataset || {}).testid || "").startsWith("dokumenttyp-stufen-"));
@@ -1024,8 +1085,10 @@ export const probe = {
           stift.scrollIntoView({ block: "center" }); stift.click();
           return { testid: td.dataset.testid, name: n(tr.querySelector("td").innerText), stufen_vorher: n(td.innerText) };
         });
-        if (!ziel) {
-          fehlt.push("le registre des Dokumenttypen n'offre aucune ligne modifiable (crayon ✎) pour poser l'escalier d'avertissement");
+        if (dejaPose) {
+          // le fait est déjà là et relu : rien à écrire.
+        } else if (!ziel) {
+          fehlt.push("le registre des Dokumenttypen n'offre aucune ligne modifiable (crayon ✎) restée au standard « J-30 · J-7 » pour poser l'escalier d'avertissement, et aucun type ne porte déjà « J-60 · J-30 · J-7 » : rien n'a été écrasé");
         } else {
           await warten(800);
           const pose = await page.evaluate(() => {
@@ -1040,7 +1103,14 @@ export const probe = {
           if (!pose) fehlt.push("le champ « Warnung (Tage vor Ablauf) » (data-testid=dokumenttyp-warnstufen) est absent du formulaire du type");
           else {
             await warten(400);
-            const gespeichert = await klick(page, "Speichern", { tag: "button" });
+            // Le « Speichern » DU formulaire du type (celui qui porte le champ
+            // des marches), jamais le premier « Speichern » de la page.
+            const gespeichert = await page.evaluate(() => {
+              const el = document.querySelector('[data-testid="dokumenttyp-warnstufen"]');
+              const f = el && el.closest(".kf-item.blau");
+              const b = f && [...f.querySelectorAll("button.btn-prim")].find((x) => /Speichern/.test(x.innerText || ""));
+              if (!b || b.disabled) return false; b.click(); return true;
+            });
             if (!gespeichert) fehlt.push("le bouton « Speichern » du Dokumenttyp est introuvable");
             // L'écriture journalise (state:eventlog) : on attend le FAIT, pas un délai.
             const fin = Date.now() + 60000;
@@ -1080,18 +1150,20 @@ export const probe = {
             if (!ouvert) fehlt.push("le bouton « ＋ Schulung » est absent de l'écran Schulungen");
             else {
               await warten(700);
-              const champs = {
-                Thema: await feld(page, "Thema", THEMA_PLAN),
-                Mitarbeiter: await feld(page, "Mitarbeiter", ma),
-                Von: await feld(page, "Von", SCHULUNG_VON),
-                Bis: await feld(page, "Bis", SCHULUNG_BIS),
-              };
+              const MARKE = "vw-schulung-form";
+              const form = await formMarquer(page, "Thema", MARKE);
+              const champs = form.ok ? {
+                Thema: await formFeld(page, MARKE, "Thema", THEMA_PLAN),
+                Mitarbeiter: await formFeld(page, MARKE, "Mitarbeiter (leer = alle)", ma),
+                Von: await formFeld(page, MARKE, "Von", SCHULUNG_VON),
+                Bis: await formFeld(page, MARKE, "Bis", SCHULUNG_BIS),
+              } : { Formular: { ok: false, grund: form.grund } };
               lu.schulung_felder = champs;
-              const manque = Object.entries(champs).filter(([, v]) => !v).map(([k]) => k);
+              const manque = Object.entries(champs).filter(([, v]) => !v.ok).map(([k, v]) => `${k} (${v.grund || "refus"})`);
               if (manque.length) fehlt.push(`le formulaire de Schulung n'a pas accepté : ${manque.join(", ")}`);
               else {
                 await warten(300);
-                await klick(page, "Speichern", { tag: "button" });
+                await formSpeichern(page, MARKE);
                 const fin = Date.now() + 60000;
                 for (;;) { schon = await ligne(); if (schon || Date.now() > fin) break; await warten(1000); }
               }

@@ -276,6 +276,31 @@ import {
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// 09.10.2026, audit lot 1 : LES LISTES DU WIRTSCHAFTS-COCKPIT SONT DES
+// JOSANWAHL (WirtschaftCockpit.jsx l.447, l.811, l.825, l.860, l.865).
+// `f.querySelectorAll("select")` rendait une liste vide : chaque
+// formulaire sortait « fehlt bereich, vertrauen » et le geste BLOCKED. Le
+// formulaire vise recoit un repere (`data-be-ziel`) dans l evaluate qui le
+// trouve, puis chaque liste se pose ici par son rang (libelles traduits) ou
+// par son texte quand l option ecrit sa valeur telle quelle (le Bereich,
+// l.812).
+const ST2_VERTRAUEN = ["hoch", "mittel", "niedrig"];
+const ST2_METHODE = ["keine", "prozent_erloes", "je_schicht", "je_monat"];
+const ST2_SIM_ART = ["kosten", "erloes"];
+/** Pose la liste n° `index` du conteneur repere `ziel` : `wahl` est un rang
+ *  (nombre) ou un texte exact. Rend vrai quand le choix a pris. */
+async function st2Liste(page, ziel, index, wahl) {
+  const r = await waehlen(page, null, { innerhalb: `[data-be-ziel="${ziel}"]`, index }, wahl,
+    { genau: typeof wahl === "string", marke: `${ziel}-${index}` });
+  return !!r.ok;
+}
+/** Les libelles de la liste n° `index` du conteneur repere `ziel`. */
+async function st2Optionen(page, ziel, index) {
+  const r = await wahlOptionenLesen(page, { innerhalb: `[data-be-ziel="${ziel}"]`, index });
+  return r.ok ? (r.optionen || []).map((x) => String(x.text || "").replace(/\s+/g, " ").trim()) : [];
+}
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -940,13 +965,24 @@ const vorschlagFormOeffnen = (page) => page.evaluate(() => {
  *  textes [0] Problem · [1] Maßnahme · [2] Verantwortlich, nombres [0]
  *  Ersparnis-Potenzial · [1] Mehrerlös-Potenzial · [2] Aktuelle Kosten,
  *  listes [0] Bereich · [1] Vertrauen, et la date de la Frist. */
-const vorschlagFuellen = (page, d) => page.evaluate((v) => {
+const vorschlagFuellen = async (page, d) => {
+  const r = await vorschlagFuellenRoh(page, d);
+  if (!r.hauswahl) return r;
+  if (d.bereich != null) { r.getan.bereich = await st2Liste(page, "st2-vorschlag", 0, String(d.bereich)); await warten(250); }
+  if (d.vertrauen != null) { r.getan.vertrauen = ST2_VERTRAUEN.includes(d.vertrauen) && await st2Liste(page, "st2-vorschlag", 1, ST2_VERTRAUEN.indexOf(d.vertrauen)); await warten(250); }
+  r.bereiche = await st2Optionen(page, "st2-vorschlag", 0);
+  const fehlt = Object.entries(r.getan).filter(([, x]) => !x).map(([k]) => k);
+  return { ...r, ok: !fehlt.length, fehlt };
+};
+const vorschlagFuellenRoh = (page, d) => page.evaluate((v) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ohne = (s) => nu(s).replace(/️/g, "");
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === "✅");
   const f = s && s.querySelector(".sec-b > .fgrid");
   if (!f) return { ok: false, grund: "le formulaire de proposition n est pas ouvert (.fgrid absent du corps de la section ✅)" };
+  document.querySelectorAll("[data-be-ziel=\"st2-vorschlag\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+  f.setAttribute("data-be-ziel", "st2-vorschlag");
   // Poser une valeur ne prouve PAS qu elle est entree. Un `input[type=date]`
   // rejette en silence une date qui n existe pas (« 2026-09-31 ») et garde
   // une chaine vide ; un `select` ignore une option absente. On relit donc le
@@ -976,18 +1012,18 @@ const vorschlagFuellen = (page, d) => page.evaluate((v) => {
   const texte = [...f.querySelectorAll("input")].filter((i) => !i.type || i.type === "text");
   const zahlen = [...f.querySelectorAll("input[type=number]")];
   const listen = [...f.querySelectorAll("select")];
+  const hauswahl = !listen.length && !!f.querySelector(".jw-knopf");
   const datum = f.querySelector("input[type=date]");
   const getan = {
     problem: setzen(texte[0], v.problem),
     massnahme: setzen(texte[1], v.massnahme),
     verantwortlich: setzen(texte[2], v.verantwortlich),
-    bereich: setzen(listen[0], v.bereich),
     potenzialKosten: setzen(zahlen[0], v.potenzialKosten),
-    vertrauen: setzen(listen[1], v.vertrauen),
     frist: v.frist == null ? true : setzen(datum, v.frist),
   };
+  if (!hauswahl) { getan.bereich = setzen(listen[0], v.bereich); getan.vertrauen = setzen(listen[1], v.vertrauen); }
   const fehlt = Object.entries(getan).filter(([, x]) => !x).map(([k]) => k);
-  return { ok: !fehlt.length, getan, fehlt,
+  return { ok: !fehlt.length, getan, fehlt, hauswahl,
     // Ce que les champs PORTENT vraiment apres la saisie : c est cela que le
     // rapport imprimera, jamais la valeur qu on a voulu poser.
     gelesen: { massnahme: texte[1] ? texte[1].value : null, frist: datum ? datum.value : null },
@@ -1045,9 +1081,27 @@ const regelnLesen = (page) => page.evaluate(() => {
     formWerte: form ? {
       zahlen: [...form.querySelectorAll("input")].map((i) => i.value),
       methode: (form.querySelector("select") || {}).value || null,
+      // 09.10.2026 : sous la JosanWahl, le libelle du bouton ; la valeur se
+      // retrouve par son rang (voir `methodeVonText`). Le formulaire recoit
+      // son repere pour que la feuille se lise.
+      methodeText: (() => {
+        if (form.querySelector("select")) return null;
+        const k = form.querySelector(".jw-knopf .jw-wert");
+        if (!k) return null;
+        document.querySelectorAll("[data-be-ziel=\"st2-regel\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+        form.setAttribute("data-be-ziel", "st2-regel");
+        return nu(k.textContent);
+      })(),
     } : null,
   };
 });
+/** La Verwaltungs-Methode d un libelle de la feuille : son rang dans
+ *  ST2_METHODE (WirtschaftCockpit.jsx l.449 a l.452). */
+async function methodeVonText(page, text) {
+  const libelle = await st2Optionen(page, "st2-regel", 0);
+  const i = libelle.indexOf(String(text || "").replace(/\s+/g, " ").trim());
+  return i >= 0 && libelle.length === ST2_METHODE.length ? ST2_METHODE[i] : null;
+}
 
 /** Clique un des deux boutons de la section ⚙, par son SIGNE. */
 const regelKnopf = (page, zeichen) => page.evaluate((z) => {
@@ -1075,7 +1129,15 @@ const regelKnopf = (page, zeichen) => page.evaluate((z) => {
  *  inputs [0] Grün · [1] Orange · [2] Qualität · [3] Verwaltungs-Wert,
  *  select [0] Verwaltungs-Methode. Un champ laisse a `null` n est pas
  *  touche : on ne reecrit jamais un reglage qu on n a pas decide de changer. */
-const regelFormFuellen = (page, w) => page.evaluate((v) => {
+const regelFormFuellen = async (page, w) => {
+  const r = await regelFormFuellenRoh(page, w);
+  if (!r.hauswahl || w.verwaltungMethode == null) return r;
+  const i = ST2_METHODE.indexOf(w.verwaltungMethode);
+  r.getan.verwaltungMethode = i >= 0 && await st2Liste(page, "st2-regel", 0, i);
+  const fehlt = Object.entries(r.getan).filter(([, x]) => !x).map(([k]) => k);
+  return { ...r, ok: !fehlt.length, fehlt };
+};
+const regelFormFuellenRoh = (page, w) => page.evaluate((v) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ohne = (s) => nu(s).replace(/️/g, "");
   const s = [...document.querySelectorAll("section.sec")]
@@ -1107,14 +1169,19 @@ const regelFormFuellen = (page, w) => page.evaluate((v) => {
   };
   const inp = [...f.querySelectorAll("input")];
   const sel = f.querySelector("select");
+  const hauswahl = !sel && !!f.querySelector(".jw-knopf");
+  if (hauswahl) {
+    document.querySelectorAll("[data-be-ziel=\"st2-regel\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    f.setAttribute("data-be-ziel", "st2-regel");
+  }
   const getan = {};
   if (v.margeGruen != null) getan.margeGruen = setzen(inp[0], v.margeGruen);
   if (v.margeOrange != null) getan.margeOrange = setzen(inp[1], v.margeOrange);
   if (v.qualitaetMin != null) getan.qualitaetMin = setzen(inp[2], v.qualitaetMin);
   if (v.verwaltungWert != null) getan.verwaltungWert = setzen(inp[3], v.verwaltungWert);
-  if (v.verwaltungMethode != null) getan.verwaltungMethode = setzen(sel, v.verwaltungMethode);
+  if (!hauswahl && v.verwaltungMethode != null) getan.verwaltungMethode = setzen(sel, v.verwaltungMethode);
   const fehlt = Object.entries(getan).filter(([, x]) => !x).map(([k]) => k);
-  return { ok: !fehlt.length, getan, fehlt, felder: { inputs: inp.length, select: !!sel } };
+  return { ok: !fehlt.length, getan, fehlt, hauswahl, felder: { inputs: inp.length, select: !!sel || hauswahl } };
 }, w);
 
 /** Enregistre le formulaire des Regeln (`.fakt .btn-prim`). */
@@ -1202,6 +1269,7 @@ async function regelnFotografieren(page, { sekunden = 15 } = {}) {
   }
   const mit = await regelnLesen(page);
   const w = (mit && mit.formWerte) || null;
+  if (w && !w.methode && w.methodeText) w.methode = await methodeVonText(page, w.methodeText);
   // 23.09 — LE DRAPEAU DIT L ECRAN, PLUS LE CLIC. Il valait `!!zu.ok`, c est
   // a dire « le clic sur Abbrechen est parti » : un clic peut partir sans que
   // le formulaire se referme. On MESURE donc l etat du formulaire, et on
@@ -1302,11 +1370,11 @@ const simLesen = (page) => page.evaluate(() => {
     statusWort: chip ? nu(chip.innerText) : null,
     schritte: [...s.querySelectorAll(".sec-b > .drow")].map((d) => nu(d.innerText)),
     module: bloecke[1] ? nu(bloecke[1].innerText) : null,
-    knoepfe: akt ? [...akt.querySelectorAll("button")].map((b) => ({ text: nu(b.innerText), aus: !!b.disabled })) : [],
+    knoepfe: akt ? [...akt.querySelectorAll("button:not(.jw-knopf)")].map((b) => ({ text: nu(b.innerText), aus: !!b.disabled })) : [],
     felder: akt ? {
       texte: [...akt.querySelectorAll("input")].filter((i) => !i.type || i.type === "text").length,
       zahlen: [...akt.querySelectorAll("input[type=number]")].length,
-      listen: [...akt.querySelectorAll("select")].length,
+      listen: [...akt.querySelectorAll("select, .jw-knopf")].length,
     } : null,
   };
 });
@@ -1316,13 +1384,28 @@ const simLesen = (page) => page.evaluate(() => {
  *  select [0] Ersparnis/Mehrerlös, select [1] Bereich ; les boutons du
  *  `.uk-akt` dans l ordre du JSX : [0] « + hinzufügen », [1]
  *  « zurücksetzen » (rendu seulement quand une mesure existe). */
-const simFuellen = (page, d) => page.evaluate((v) => {
+// 09.10.2026 : les deux listes de la barre sont des JosanWahl
+// (WirtschaftCockpit.jsx l.860 et l.865) ; et leurs boutons `.jw-knopf`
+// passaient AVANT « + hinzufügen » dans `akt.querySelectorAll("button")`,
+// si bien que `simKnopf(0)` ouvrait la liste de l Art au lieu d ajouter. Les
+// deux lectures excluent desormais `.jw-knopf`.
+const simFuellen = async (page, d) => {
+  const r = await simFuellenRoh(page, d);
+  if (!r.hauswahl) return r;
+  if (d.art != null) { r.getan.art = ST2_SIM_ART.includes(d.art) && await st2Liste(page, "st2-sim", 0, ST2_SIM_ART.indexOf(d.art)); await warten(250); }
+  if (d.bereich != null) { r.getan.bereich = await st2Liste(page, "st2-sim", 1, String(d.bereich)); await warten(250); }
+  const fehlt = Object.entries(r.getan).filter(([, x]) => !x).map(([k]) => k);
+  return { ...r, ok: !fehlt.length, fehlt };
+};
+const simFuellenRoh = (page, d) => page.evaluate((v) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ohne = (s) => nu(s).replace(/️/g, "");
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === "🧪");
   const akt = s && s.querySelector(".uk-akt");
   if (!akt) return { ok: false, grund: "la barre de saisie de la simulation (.uk-akt) n est pas rendue" };
+  document.querySelectorAll("[data-be-ziel=\"st2-sim\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+  akt.setAttribute("data-be-ziel", "st2-sim");
   const setzen = (el, wert) => {
     if (!el) return false;
     el.scrollIntoView({ block: "center", behavior: "instant" });
@@ -1346,14 +1429,14 @@ const simFuellen = (page, d) => page.evaluate((v) => {
   const texte = [...akt.querySelectorAll("input")].filter((i) => !i.type || i.type === "text");
   const zahlen = [...akt.querySelectorAll("input[type=number]")];
   const listen = [...akt.querySelectorAll("select")];
+  const hauswahl = !listen.length && !!akt.querySelector(".jw-knopf");
   const getan = {
     label: setzen(texte[0], v.label),
     betrag: setzen(zahlen[0], v.betrag),
-    art: setzen(listen[0], v.art),
-    bereich: setzen(listen[1], v.bereich),
   };
+  if (!hauswahl) { getan.art = setzen(listen[0], v.art); getan.bereich = setzen(listen[1], v.bereich); }
   const fehlt = Object.entries(getan).filter(([, x]) => !x).map(([k]) => k);
-  return { ok: !fehlt.length, getan, fehlt,
+  return { ok: !fehlt.length, getan, fehlt, hauswahl,
     felder: { texte: texte.length, zahlen: zahlen.length, listen: listen.length } };
 }, d);
 
@@ -1364,7 +1447,7 @@ const simKnopf = (page, nth) => page.evaluate((n) => {
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === "🧪");
   const akt = s && s.querySelector(".uk-akt");
-  const b = akt && [...akt.querySelectorAll("button")][n];
+  const b = akt && [...akt.querySelectorAll("button:not(.jw-knopf)")][n];
   if (!b) return { ok: false, grund: `le bouton n° ${n} de la barre de la simulation est absent` };
   if (b.disabled) return { ok: false, grund: `le bouton n° ${n} de la barre de la simulation est ferme` };
   b.scrollIntoView({ block: "center", behavior: "instant" });
@@ -1439,9 +1522,15 @@ const defizitLesen = (page) => page.evaluate(() => {
     .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === "🔎");
   if (!s) return null;
   const sel = s.querySelector("select.inp");
+  // 09.10.2026, audit lot 1 : le selecteur est une JosanWahl
+  // (StatistikBereich.jsx l.1713) ; sa valeur (la Baustelle nue) n est plus
+  // dans le DOM. Le bouton montre « <▼|◻|▲> <Baustelle> (<eur>) » (l.1718) :
+  // le signe de tete et la DERNIERE parenthese retires, reste la valeur.
+  const jw = sel ? null : s.querySelector(".jw-knopf .jw-wert");
+  const jwText = jw ? nu(jw.textContent) : null;
   return {
     titel: nu((s.querySelector(".sec-t") || {}).innerText),
-    auswahl: sel ? sel.value : null,
+    auswahl: sel ? sel.value : (jwText ? jwText.replace(/^[▼◻▲]\s*/u, "").replace(/\s*\([^()]*\)$/, "").trim() : null),
     optionen: sel ? [...sel.options].map((x) => x.value) : [],
     verdikt: nu((s.querySelector(".st-verdict") || {}).innerText) || null,
     text: nu(s.innerText).slice(0, 700),
@@ -1532,7 +1621,30 @@ const formVerlassen = (page) => page.evaluate(() => {
 
 /** Pose la categorie d abord : avec « frei » l ecran ajoute un champ, et
  *  l ordre des inputs change. On laisse React repeindre avant le reste. */
-const formKategorie = (page, kategorie) => page.evaluate((kat) => {
+// 09.10.2026, audit lot 1 : les listes de `.st-form` sont des JosanWahl
+// (StatistikBereich.jsx l.1360 a l.1480) : meme conversion que
+// be/statistiker-1. Kategorie par son rang dans EIGEN_KATEGORIEN
+// (statistik/logic.js l.1520), Baustelle par son nom exact, Verteilung par
+// le rang de sa Wirkung (KOSTEN_WIRKUNG, l.186) relue au pictogramme.
+const ST2_EIGEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "material", "fremdleistung", "verwaltung", "frei"];
+const ST2_WIRKUNG = ["pauschal_tage", "pauschal_umsatz", "pauschal_schichten", "pauschal_gleich", "direkt", "aufteilen", "nicht_umlegen"];
+const ST2_WIRKUNG_REGEL = ["pro_kopf_tag", "umsatzanteil", "schichtenanteil", "gleichverteilung", "direkt", "aufteilen", "nicht_umlegen"];
+const ST2_WIRKUNG_IC = ["⚖", "📊", "🔢", "🟰", "🎯", "✂", "∅"];
+const stFormMarkieren = (page) => page.evaluate(() => {
+  const f = document.querySelector(".st-form");
+  if (!f || f.querySelector("select") || !f.querySelector(".jw-knopf")) return false;
+  document.querySelectorAll("[data-be-ziel=\"st2-form\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+  f.setAttribute("data-be-ziel", "st2-form");
+  return true;
+});
+const formKategorie = async (page, kategorie) => {
+  if (!(await stFormMarkieren(page))) return formKategorieNativ(page, kategorie);
+  const i = ST2_EIGEN_KATEGORIEN.indexOf(kategorie);
+  if (i < 0) return { ok: false, grund: `la categorie « ${kategorie} » n est pas dans EIGEN_KATEGORIEN` };
+  return (await st2Liste(page, "st2-form", 0, i)) ? { ok: true, art: "hauswahl" }
+    : { ok: false, grund: `la categorie « ${kategorie} » ne se pose pas dans la liste de la maison` };
+};
+const formKategorieNativ = (page, kategorie) => page.evaluate((kat) => {
   const f = document.querySelector(".st-form");
   if (!f) return { ok: false, grund: "le formulaire ➕ EIGENE KOSTEN ERFASSEN n est pas rendu (.st-form absent)" };
   const sel = f.querySelector("select");
@@ -1548,7 +1660,25 @@ const formKategorie = (page, kategorie) => page.evaluate((kat) => {
 /** Remplit le formulaire. Avec une categorie autre que « frei » :
  *  textes [0] Bezeichnung · [1] Betrag ; listes [0] Kategorie ·
  *  [1] Kostenart · [2] Baustelle · [3] Verteilung · [4] Rhythmus. */
-const formFuellen = (page, d) => page.evaluate((v) => {
+const formFuellen = async (page, d) => {
+  const r = await formFuellenRoh(page, d);
+  if (!r.hauswahl || !(await stFormMarkieren(page))) return r;
+  if (d.baustelle != null) { r.getan.baustelle = await st2Liste(page, "st2-form", 2, String(d.baustelle)); await warten(250); }
+  if (d.verteilung != null) {
+    const i = ST2_WIRKUNG_REGEL.indexOf(String(d.verteilung));
+    let ok = false;
+    if (i >= 0) {
+      const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"st2-form\"]", index: 3 }, i, { marke: "st2-form-verteilung" });
+      ok = !!(w.ok && String(w.text || "").trim().startsWith(ST2_WIRKUNG_IC[i] + " "));
+    }
+    r.getan.verteilung = ok;
+    await warten(250);
+  }
+  r.baustellen = (await st2Optionen(page, "st2-form", 2)).slice(0, 15);
+  const fehlt = Object.entries(r.getan).filter(([, x]) => !x).map(([k]) => k);
+  return { ...r, ok: !fehlt.length, fehlt };
+};
+const formFuellenRoh = (page, d) => page.evaluate((v) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const f = document.querySelector(".st-form");
   if (!f) return { ok: false, grund: "le formulaire ➕ EIGENE KOSTEN ERFASSEN n est pas rendu (.st-form absent)" };
@@ -1574,14 +1704,15 @@ const formFuellen = (page, d) => page.evaluate((v) => {
   const texte = [...f.querySelectorAll("input")].filter((i) => !i.type || i.type === "text");
   const datum = f.querySelector("input[type=date]");
   const listen = [...f.querySelectorAll("select")];
+  const hauswahl = !listen.length && !!f.querySelector(".jw-knopf");
   const getan = {};
   if (v.bezeichnung != null) getan.bezeichnung = setzen(texte[0], v.bezeichnung);
   if (v.betrag != null) getan.betrag = setzen(texte[1], v.betrag);
   if (v.datum != null) getan.datum = setzen(datum, v.datum);
-  if (v.baustelle != null) getan.baustelle = setzen(listen[2], v.baustelle, true);
-  if (v.verteilung != null) getan.verteilung = setzen(listen[3], v.verteilung, true);
+  if (!hauswahl && v.baustelle != null) getan.baustelle = setzen(listen[2], v.baustelle, true);
+  if (!hauswahl && v.verteilung != null) getan.verteilung = setzen(listen[3], v.verteilung, true);
   const fehlt = Object.entries(getan).filter(([, x]) => !x).map(([k]) => k);
-  return { ok: !fehlt.length, getan, fehlt,
+  return { ok: !fehlt.length, getan, fehlt, hauswahl,
     baustellen: listen[2] ? [...listen[2].options].map((x) => x.value).slice(0, 15) : [],
     felder: { texte: texte.length, datum: !!datum, listen: listen.length } };
 }, d);
