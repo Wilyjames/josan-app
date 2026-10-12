@@ -27758,12 +27758,12 @@
       "rattache": "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
       "tag": "2026-11-26",
       "profil": "mitarbeiter",
-      "pruefen": "Au banc, horloge posée entre minuit et 2 h, heure de Berlin : weekIndexForDate compare isoDay (accesseurs LOCAUX) à revDate (relecture d'une date seule en minuit UTC) et rend -1 — l'écran du Mitarbeiter ne trouve pas la semaine d'aujourd'hui pendant une à deux heures au début de chaque jour local. Mesuré : S29 rouge le 11.10 à 2 h de Berlin, vert le 12.10 à la même heure sans qu'une ligne ait changé.",
+      "pruefen": "Au banc : depuis 8a812b0ef, weekIndexForDate compare les jours de BERLIN (berlinTag), l index du matin est juste — le banc befunde-07 de K14 se retourne en temoin du correctif. Restent LATENTES et a jouer : la colonne du Cockpit (App.jsx:6173) et les treize paires isoDay/revDate de BEFUNDE-101-PAARE.jsonl, qui mordent des qu un jour SANS heure les atteint.",
       "code": [
+        "src/lib/woche.js:991",
         "src/lib/dates.js:15",
         "src/lib/dates.js:59",
-        "src/lib/woche.js:991",
-        "src/legacy/App.jsx:13432"
+        "src/legacy/App.jsx:6173"
       ],
       "symbole": [
         {
@@ -27773,8 +27773,8 @@
       ],
       "kontrolle": {
         "am": "2026-10-12",
-        "verdict": "defaut-a-jouer",
-        "explication": "Même famille que W532-K14 (un jour lu comme un instant) mais côté CLIENT : isoDay écrit en heure locale, revDate relit en UTC, et la comparaison ment au petit matin. Le LAUF 4 doit le JOUER (un geste du Mitarbeiter entre minuit et 2 h) ; la correction suit la règle de la maison, une heure de Berlin ne s'écrit pas en dur."
+        "verdict": "coeur-corrige-paires-latentes",
+        "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test."
       }
     }
   ],
