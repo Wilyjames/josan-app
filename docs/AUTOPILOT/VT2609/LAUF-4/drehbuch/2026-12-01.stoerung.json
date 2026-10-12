@@ -216,7 +216,13 @@
           "assistent"
         ]
       },
-      "text": "Essai de faire remonter la hausse de M03 au 01.10 : octobre est clos, refus"
+      "text": "Essai de faire remonter la hausse de M03 au 01.10 : octobre est clos, refus",
+      "rezept": {
+        "familie": "kondition-oktober",
+        "anker": [
+          "kondition.serie"
+        ]
+      }
     },
     {
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
@@ -236,7 +242,11 @@
         "art": "grundlohn",
         "wert": "44,40",
         "gueltigAb": "2026-11-26",
-        "weg": "Basis, Sitzung des Statistikers"
+        "weg": "Basis, Sitzung des Statistikers",
+        "basis": {
+          "art": "rpc",
+          "rpc": "lohnsatz_schreiben"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -282,7 +292,15 @@
           "assistent"
         ]
       },
-      "text": "Le Statistiker, qui voit baisser le coût de M08, tente de poser 44,40 € dès le 26.11 : il n'a pas l'écran, et la base refuse"
+      "text": "Le Statistiker, qui voit baisser le coût de M08, tente de poser 44,40 € dès le 26.11 : il n'a pas l'écran, et la base refuse",
+      "rezept": {
+        "familie": "kondition-november-falscher-akteur",
+        "schirm": "loehne",
+        "anker": [
+          "kondition.speichern"
+        ],
+        "ankerQuelle": "KonditionenGueltigAb.jsx:271"
+      }
     },
     {
       "id": "2026-12-01|statistiker|rentabilitaet-lesen|B03-B01#stoerung",
@@ -376,13 +394,13 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "zeiterfassung",
+          "schirm": "durchfuehrung › zeiterfassung",
           "anker": "ze-zeile",
           "wert": "Léa Martin · 01.12 · 11 h"
         },
         {
           "profil": "lohn",
-          "schirm": "zeiterfassung",
+          "schirm": "durchfuehrung › zeiterfassung",
           "anker": "ze-detail-quelle",
           "wert": "Kondition ab 01.12.2026"
         }
