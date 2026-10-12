@@ -71,6 +71,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -149,6 +161,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -227,6 +251,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -305,6 +341,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -383,6 +431,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -461,6 +521,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -539,6 +611,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -617,6 +701,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -695,6 +791,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -773,6 +881,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -851,6 +971,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -929,6 +1061,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -1007,6 +1151,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -1092,6 +1248,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1172,6 +1339,18 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
         ]
       },
       "banc": {
@@ -1257,6 +1436,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1344,6 +1534,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1431,6 +1632,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1518,6 +1730,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1605,6 +1828,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1692,6 +1926,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1779,6 +2024,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1866,6 +2122,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1953,6 +2220,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2040,6 +2318,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2127,6 +2416,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2214,6 +2514,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2301,6 +2612,17 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2393,6 +2715,17 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -2482,6 +2815,17 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -2550,6 +2894,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -2621,6 +2973,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -2712,6 +3072,17 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -2780,6 +3151,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -2851,6 +3230,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -2922,6 +3309,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -3013,6 +3408,17 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -3081,6 +3487,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -3152,6 +3566,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -3223,6 +3645,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -3314,6 +3744,17 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -3382,6 +3823,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -3453,6 +3902,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -3524,6 +3981,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -3604,6 +4069,14 @@
         "anker": [
           "fg.reiter-probleme",
           "wochenplan.besetzung"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -3684,6 +4157,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -3764,6 +4248,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -3844,6 +4339,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -3924,6 +4430,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4004,6 +4521,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4084,6 +4612,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4164,6 +4703,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4244,6 +4794,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4324,6 +4885,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4404,6 +4976,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4484,6 +5067,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4564,6 +5158,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4644,6 +5249,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4724,6 +5340,17 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -4847,6 +5474,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Jonas Weber\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -4918,6 +5555,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Oliver Grant\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -4986,7 +5633,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M10#v3"
@@ -5060,6 +5718,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Kamil Nowak\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -5131,6 +5799,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Ioana Dumitru\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -5202,6 +5880,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Stefan Huber\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -5286,6 +5974,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -5451,6 +6154,31 @@
           "teamleiter-postfach",
           "chefin-lohn-export",
           "master-lupe-datei"
+        ],
+        "schirm": "dokumentation",
+        "schritte": [
+          {
+            "waehle": "label:has-text(\"Abteilung\") button.jw-knopf",
+            "text": "Lohnbuchhaltung"
+          },
+          {
+            "waehle": "label:has-text(\"Zeitraum\") button.jw-knopf",
+            "text": "Monat"
+          },
+          {
+            "fuelle": "label:has-text(\"Datum\") input[type=\"date\"]",
+            "wert": "2026-11-01"
+          },
+          {
+            "klick": "dokumentation.anzeigen"
+          },
+          {
+            "waehle": "label:has-text(\"Senden an\") button.jw-knopf",
+            "text": "Teamleiter"
+          },
+          {
+            "klick": "label:has-text(\"Senden an\") + button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -5463,7 +6191,8 @@
       "glied": 6,
       "ankerProsa": [
         "dokumentation"
-      ]
+      ],
+      "notiz": "Un seul des trois envois (teamleiter/chefin/master) : le pas générique répété avec un autre choix de « Senden an » couvre les deux autres (DokumentationBereich.jsx:390-397, un envoi par destinataire)."
     },
     {
       "id": "2026-12-09|lohn|t5-9-vorschuesse-retenus|2026-12#v3",
@@ -5642,8 +6371,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-09/verwaltung/2",
       "prosa": "COMPTES · la Verwaltung INVITE un Mitarbeiter, et elle seule : `list`, `invite` et `reinvite` lui sont ouverts, `setRole`, `resetPassword`, `setActive` et `delete` lui sont REFUSÉS avec leur motif ; après un envoi groupé qui atteint la limite d'Auth, l'invitation redevient disponible au lieu de disparaître, et un bouton invite d'un coup tous les invitables. Si la fonction serveur admin-accounts n'est pas en ligne sur le staging (clause 409), le geste sort BLOCKED en la nommant",
       "text": "La Verwaltung invite M09, et elle seule",
-      "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "torOrt": "src/modules/verwaltung/repository.js:3157",
+      "tor": null,
       "eingabe": {
         "action": "invite",
         "maId": "m09"
@@ -5665,17 +6393,11 @@
           "ankerArt": "be"
         }
       ],
-      "kontrollen": [
-        "GOOD ACTOR",
-        "DOUBLE CLICK",
-        "AUDIT"
-      ],
+      "kontrollen": [],
       "deckt": [
-        "tor:verwaltungRepository.mitarbeiterEntfernt",
         "ansicht:konto"
       ],
       "rezept": {
-        "familie": "rz-...",
         "anker": [
           "master-einladen"
         ]
@@ -6031,7 +6753,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M04#v3"
@@ -6118,6 +6851,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -6237,7 +6985,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M14#v3"
@@ -6308,7 +7067,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M07#v3"
@@ -6395,6 +7165,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -6481,6 +7266,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -6551,7 +7351,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M13#v3"
@@ -6622,7 +7433,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M09#v3"
@@ -6693,7 +7515,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M11#v3"
@@ -6817,8 +7650,21 @@
         "anker": [
           "lnb-akzeptieren",
           "statistik.wirtschaft"
+        ],
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": ".ln-card-z .linkbtn"
+          },
+          {
+            "klick": ".ln-card-actions .btn-mini.green"
+          },
+          {
+            "bestaetige": true
+          }
         ]
-      }
+      },
+      "notiz": "Modèle d'un des sept cycles de l'Abschnitt 3 (eingabe ne nomme aucune Baustelle) : le pas générique joue la première carte « eingereicht » éligible, répété pour les six autres."
     },
     {
       "id": "2026-12-09|einsatzleiter|durchfuehrung|M09#v3",
@@ -6894,6 +7740,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -6980,6 +7841,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -7112,6 +7988,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -7182,7 +8073,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M03#v3"
@@ -7253,7 +8155,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M05#v3"
@@ -7324,7 +8237,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M01#v3"
@@ -7395,7 +8319,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M02#v3"
@@ -7482,6 +8417,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -7568,6 +8518,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -7654,6 +8619,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -7740,6 +8720,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -7810,7 +8805,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M08#v3"
@@ -7881,7 +8887,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M12#v3"
@@ -8342,7 +9359,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|check-in|M06#v3"
@@ -8429,6 +9457,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -9178,6 +10221,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -9264,6 +10322,21 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -9337,6 +10410,14 @@
         "familie": "rz-ma-rueckgabe",
         "anker": [
           "material.journal.liste"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:material"
+          },
+          {
+            "klick": ".ma-mat-return"
+          }
         ]
       },
       "banc": {
@@ -9407,6 +10488,14 @@
         "familie": "rz-ma-rueckgabe",
         "anker": [
           "material.journal.liste"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:material"
+          },
+          {
+            "klick": ".ma-mat-return"
+          }
         ]
       },
       "banc": {
@@ -9477,6 +10566,14 @@
         "familie": "rz-ma-rueckgabe",
         "anker": [
           "material.journal.liste"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:material"
+          },
+          {
+            "klick": ".ma-mat-return"
+          }
         ]
       },
       "banc": {
@@ -9621,6 +10718,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -9681,6 +10790,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -9746,6 +10867,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -9811,6 +10944,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -9876,6 +11021,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -9941,6 +11098,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -10006,6 +11175,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -10071,6 +11252,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -10136,6 +11329,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -10290,6 +11495,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -10347,6 +11564,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -10409,6 +11638,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -10471,6 +11712,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },
@@ -10553,6 +11806,14 @@
         "familie": "rz-mat-rueckgabe-annehmen",
         "anker": [
           "mat.inventar"
+        ],
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "klick": ".btn-mini.green"
+          }
         ]
       },
       "nach": [
@@ -10688,6 +11949,14 @@
         "familie": "rz-mat-rueckgabe-annehmen",
         "anker": [
           "mat.inventar"
+        ],
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "klick": ".btn-mini.green"
+          }
         ]
       },
       "nach": [
@@ -10838,6 +12107,14 @@
         "familie": "rz-mat-rueckgabe-annehmen",
         "anker": [
           "mat.inventar"
+        ],
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "klick": ".btn-mini.green"
+          }
         ]
       },
       "nach": [
@@ -10901,6 +12178,18 @@
       "rezept": {
         "anker": [
           "schale-glocke"
+        ],
+        "schritte": [
+          {
+            "klick": "schale-glocke-knopf",
+            "nav": true
+          },
+          {
+            "warte": "schale-glocke-panel"
+          },
+          {
+            "klick": ".nc-item"
+          }
         ]
       }
     },

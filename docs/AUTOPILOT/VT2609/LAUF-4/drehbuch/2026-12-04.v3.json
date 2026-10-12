@@ -1559,7 +1559,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-03|mitarbeiter|check-in|M03#v3"
@@ -1630,7 +1641,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-03|mitarbeiter|check-in|M14#v3"
@@ -5063,13 +5085,22 @@
             "nav": true
           },
           {
+            "klick": "kraftstoff.reiter-belege",
+            "nav": true
+          },
+          {
             "warte": "kraftstoff.belege-phase"
           },
           {
-            "klick": ".kf-lt-akt button"
+            "klick": ".kf-papierkorb .kf-lt-akt button.btn-ghost.sm",
+            "nav": true
           },
           {
-            "bestaetige": true
+            "fuelle": ".kf-papierkorb .kf-revision textarea",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "klick": ".kf-papierkorb .kf-revision button.bst-ok"
           }
         ]
       }
@@ -5769,7 +5800,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|check-in|M15#v3"
@@ -5943,7 +5985,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|check-in|M11#v3"
@@ -6655,7 +6708,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|check-in|M02#v3"
@@ -6726,7 +6790,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|check-in|M06#v3"
@@ -6797,7 +6872,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|check-in|M12#v3"
@@ -7229,7 +7315,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|check-in|M09#v3"

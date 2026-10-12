@@ -1,23 +1,28 @@
 {
   "tag": "2027-01-07",
-  "kopf": "e3ae3658c",
+  "kopf": "2fc36a669",
   "gemessenAm": "2027-01-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-06.json (veille nommée : le calendrier n'en a pas)",
-  "joubar": {
+  "banc": {
     "gesamt": 1,
     "spielbar": 1,
     "ausgeschlossen": 0,
-    "fehlerhaft": 0,
     "ordnung": 0
+  },
+  "schirm": {
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
   "gespielt": 1,
   "summe": {
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 87,
-    "gesten_ms": 3361,
-    "gesamt_ms": 3447
+    "aufbau_ms": 127,
+    "gesten_ms": 3414,
+    "gesamt_ms": 3542
   },
   "klassen": {
     "FAIL": 1
@@ -33,7 +38,6 @@
   ],
   "injouables": {
     "ausgeschlossen": 0,
-    "fehlerhaft": {},
     "beispiele": []
   },
   "vergleich": {

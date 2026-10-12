@@ -86,7 +86,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/durchfuehrung",
    "tor": "durchfuehrungRepository.alleDurchgefuehrt",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:durchfuehrung"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Durchführung“ nicht schreiben"
@@ -105,7 +115,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Projektmanager essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé."
+   "text": "Projektmanager essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé.",
+   "rezept": {
+    "anker": [
+     "einsatzleiter-durch-alle-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-kraftstoff-tache-kraftstoff-monat-abschluss-vorbereiten#deckung",
@@ -177,7 +192,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/entscheidung_vorschlag",
    "tor": "entscheidungRepository.korrigieren",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_entscheidungen"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben"
@@ -196,7 +221,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Fahrgemeinschaft essaie entscheidungRepository.korrigieren (domaine entscheidung_vorschlag) depuis « lage » : refusé."
+   "text": "Fahrgemeinschaft essaie entscheidungRepository.korrigieren (domaine entscheidung_vorschlag) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "statistiker-entscheidung-korrigieren"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-lohn-plan#deckung",
@@ -265,7 +295,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/nichtkonformitaet",
    "tor": "nichtkonformitaetenRepository.bewerten",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
@@ -284,7 +324,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Verwaltung essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé."
+   "text": "Verwaltung essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé.",
+   "rezept": {
+    "anker": [
+     "nk-r2"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-qm-durchfuehrung#deckung",
@@ -398,7 +443,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/kosten",
    "tor": "befundRepository.aufgabeTrennen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
@@ -417,7 +472,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Projektmanager essaie befundRepository.aufgabeTrennen (domaine kosten) depuis « lage » : refusé."
+   "text": "Projektmanager essaie befundRepository.aufgabeTrennen (domaine kosten) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "lage"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-teamleiter-ln#deckung",
@@ -458,7 +518,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/lohn_abzuege",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohnabzüge“ nicht schreiben"
@@ -477,7 +547,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Statistiker essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé."
+   "text": "Statistiker essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "lage"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-lohn-tache-lohn-woche-wochenbilanz#deckung",
@@ -549,7 +624,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/audit_mappe",
    "tor": "auditMappeRepository.anlegen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben"
@@ -568,7 +653,47 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Unterkunft essaie auditMappeRepository.anlegen (domaine audit_mappe) depuis « lage » : refusé."
+   "text": "Unterkunft essaie auditMappeRepository.anlegen (domaine audit_mappe) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "lage"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-12|k10-mitarbeiter-nichtgetragen-menue-r1#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:48",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#mitarbeiter/aufgaben/mitarbeiter:tag:menue-r1",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "heute",
+     "anker": "heute"
+    }
+   ],
+   "deckt": [
+    "ansicht:heute",
+    "funktion:menue-r1",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/27",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/35",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:tag:menue-r1"
+   ],
+   "text": "Mitarbeiter fait : Le menu en tiroir (☰) avec groupes repliés, ordre par l'usage et chiffres de la file, et la barre mobile à quatre entrées et « Mehr », pour le Mitarbeiter"
   },
   {
    "id": "2026-12-12|k10-fahrgemeinschaft-showroom#deckung",
@@ -609,7 +734,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/lohn_abzuege",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben"
@@ -628,7 +763,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Qualitätsmanagement essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lohnauto » : refusé."
+   "text": "Qualitätsmanagement essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lohnauto » : refusé.",
+   "rezept": {
+    "anker": [
+     "lohnauto"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-material-refus-datencenter-datencenterrepository-bearbstatussetzen#deckung",
@@ -714,7 +854,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/zeitbefund",
    "tor": "zeitbefundRepository.abrechnungNachtragen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben"
@@ -733,7 +883,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Statistiker essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé."
+   "text": "Statistiker essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé.",
+   "rezept": {
+    "anker": [
+     "U-ZE-06"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-material-tache-material-woche-wochenbericht#deckung",
@@ -765,6 +920,39 @@
     "material:woche:wochenbericht"
    ],
    "text": "Materialwirtschaft fait : Wochenbericht de l'Abteilung Materialwirtschaft envoyer à la direction (KW, date ancrée sur le lundi) (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-qm-nichtgetragen-nichtkonformitaetenrepository-massnahmehinzu#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:36",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/aufgaben/qm:tag:nichtkonformitaetenrepository-massnahmehinzu",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:qmcockpit",
+    "tor:nichtkonformitaetenRepository.massnahmeHinzufuegen",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-02/qm/0"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "qm:tag:nichtkonformitaetenrepository-massnahmehinzu"
+   ],
+   "text": "Qualitätsmanagement fait : T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif"
   },
   {
    "id": "2026-12-12|k10-gf-quartal#deckung",
@@ -805,7 +993,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/lohn",
    "tor": "lohnKlaerungRepository.anlegen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnklaerung"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
@@ -824,7 +1022,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Unterkunft essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lage » : refusé."
+   "text": "Unterkunft essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "lohn-klaerung-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-teamleiter-refus-unterkunft#deckung",
@@ -837,7 +1040,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/unterkunft",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidung_regeln"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Unterkunft“ nicht schreiben"
@@ -856,7 +1069,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Teamleiter essaie unterkunftEntscheidungRegelnRepository.parameterSetzen (domaine unterkunft) depuis « unterkunft » : refusé."
+   "text": "Teamleiter essaie unterkunftEntscheidungRegelnRepository.parameterSetzen (domaine unterkunft) depuis « unterkunft » : refusé.",
+   "rezept": {
+    "anker": [
+     "unterkunft"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-lnb-monat#deckung",
@@ -897,7 +1115,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/zeitbefund",
    "tor": "zeitbefundRepository.abrechnungNachtragen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:zeitbefunde"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben"
@@ -916,7 +1144,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Qualitätsmanagement essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé."
+   "text": "Qualitätsmanagement essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé.",
+   "rezept": {
+    "anker": [
+     "U-ZE-06"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-zuordnen#deckung",
@@ -1002,7 +1235,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/buero",
    "tor": "bueroRepository.bearbeiten",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:buero"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Büro-Stunden“ nicht schreiben"
@@ -1021,7 +1264,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "LN-Management essaie bueroRepository.bearbeiten (domaine buero) depuis « lage » : refusé."
+   "text": "LN-Management essaie bueroRepository.bearbeiten (domaine buero) depuis « lage » : refusé.",
+   "rezept": {
+    "anker": [
+     "lohn-buero-eintragen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-fuhrpark-tache-fuhrpark-tag-meine-aufgaben#deckung",
@@ -1093,7 +1341,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/fuhrpark",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -1112,7 +1370,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Fahrgemeinschaft essaie fuhrparkRepository.einstellungenSpeichern (domaine fuhrpark) depuis « fzliste » : refusé."
+   "text": "Fahrgemeinschaft essaie fuhrparkRepository.einstellungenSpeichern (domaine fuhrpark) depuis « fzliste » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-verbrauch-einstellungen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-einsatzleiter-refus-qm-freigabe#deckung",
@@ -1125,7 +1388,17 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/qm_freigabe",
    "tor": "qmFreigabeRepository.freigabeErteilen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     },
+     "body": {}
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben"
@@ -1144,7 +1417,12 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Einsatzleitung essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé."
+   "text": "Einsatzleitung essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé.",
+   "rezept": {
+    "anker": [
+     "kontrolle-vorbereiten-r8"
+    ]
+   }
   },
   {
    "id": "2026-12-12|k10-projektmanager-datencenter#deckung",

@@ -1,186 +1,199 @@
 {
   "tag": "2026-12-08",
-  "kopf": "e3ae3658c",
+  "kopf": "2fc36a669",
   "gemessenAm": "2026-12-08T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-07.json",
-  "joubar": {
+  "banc": {
     "gesamt": 219,
-    "spielbar": 144,
-    "ausgeschlossen": 5,
-    "fehlerhaft": 70,
+    "spielbar": 204,
+    "ausgeschlossen": 15,
     "ordnung": 0
   },
-  "gespielt": 144,
+  "schirm": {
+    "spielbar": 148,
+    "ausgeschlossen": 5,
+    "fehlerhaft": 66,
+    "ursachen": {
+      "essai interdit sans ancre": 50,
+      "basis fautif": 19,
+      "WRONG ACTOR sans basis": 19,
+      "aucune recette": 16,
+      "autre": 1
+    }
+  },
+  "gespielt": 204,
   "summe": {
-    "FAIL": 61,
-    "PASS": 56,
-    "NICHT_SPIELBAR": 19,
-    "MONDE": 8
+    "FEHLER": 14,
+    "MONDE": 45,
+    "FAIL": 72,
+    "PASS": 66,
+    "NICHT_SPIELBAR": 7
   },
   "dauer": {
-    "aufbau_ms": 156,
-    "gesten_ms": 92423,
-    "gesamt_ms": 92579
+    "aufbau_ms": 367,
+    "gesten_ms": 153538,
+    "gesamt_ms": 153905
   },
   "klassen": {
-    "FAIL": 61,
-    "NICHT_SPIELBAR": 19,
-    "MONDE": 8
+    "FEHLER": 14,
+    "MONDE": 45,
+    "FAIL": 72,
+    "NICHT_SPIELBAR": 7
   },
   "ecarts": [
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M02#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M06#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M08#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M11#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M12#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M13#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M02#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 464 → 465 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 464 → 465 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M06#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 465 → 466 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 465 → 466 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M08#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 466 → 467 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 466 → 467 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M11#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 467 → 468 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 467 → 468 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M12#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 468 → 469 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 468 → 469 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M13#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 469 → 470 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 469 → 470 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M02#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 470 → 471 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 470 → 471 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 777 → 778 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 777 → 778 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M06#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 471 → 472 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 471 → 472 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 778 → 779 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 778 → 779 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M08#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 472 → 473 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 472 → 473 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 779 → 780 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 779 → 780 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M11#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 473 → 474 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 473 → 474 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 780 → 781 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 780 → 781 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M12#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 474 → 475 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 474 → 475 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 781 → 782 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 781 → 782 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M13#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 475 → 476 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 475 → 476 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 782 → 783 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 782 → 783 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M01#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M07#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M09#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M10#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|mitarbeiter|chat-gruppe-schreiben|M12#v3",
@@ -206,135 +219,135 @@
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M01#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 476 → 477 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 476 → 477 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M07#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 477 → 478 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 477 → 478 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|chat-bearbeiten|M12#v3",
       "tor": "chatRepository.nachrichtBearbeiten",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "Chat : « undefined » ne nomme ni le fil de groupe ni un privé"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M09#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 478 → 479 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 478 → 479 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|chat-loeschen|M12#v3",
       "tor": "chatRepository.nachrichtZuruecknehmen",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "Chat : « undefined » ne nomme ni le fil de groupe ni un privé"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M14#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M10#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 479 → 480 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 479 → 480 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M14#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 480 → 481 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 480 → 481 avis)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|chat-bearbeiten-zu-spaet|M12#v3",
       "tor": "chatRepository.nachrichtBearbeiten",
-      "verdict": "NICHT_SPIELBAR",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "Chat : « undefined » ne nomme ni le fil de groupe ni un privé"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M01#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 481 → 482 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 481 → 482 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 783 → 784 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 783 → 784 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M07#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 482 → 483 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 482 → 483 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 784 → 785 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 784 → 785 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M09#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 483 → 484 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 483 → 484 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M10#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 484 → 485 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 484 → 485 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M03-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Camille Perrin au registre des absences (37 en tout)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M04-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Oliver Grant au registre des absences (37 en tout)"
     },
     {
       "id": "2026-12-08|kraftstoff|beleg-pruefen|nr12#v3",
       "tor": "kraftstoffRepository.belegPruefen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Tankbeleg nicht gefunden"
+      "zitat": "aucune Anfrage « nr 12 » de Sarah Collins au monde (3 au Leitstand)"
     },
     {
       "id": "2026-12-08|teamleiter|aufgabe-unzureichend|aufgabe#v3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M05-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Lukas Brandt au registre des absences (37 en tout)"
     },
     {
       "id": "2026-12-08|fuhrpark|kfz-kosten|AB-VT2608#v3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":2200,\"bezeichnung\":\"Reparatur nach Panne — Getriebe → [{\"art\":\"reparatur\",\"betrag\":2200,\"bezeichnung\":\"Reparatur nach Panne — Getriebe) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":2200,\"bezeichnung\":\"Reparatur nach Panne — Getriebe → [{\"art\":\"reparatur\",\"betrag\":2200,\"bezeichnung\":\"Reparatur nach Panne — Getriebe)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
     },
     {
       "id": "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
@@ -353,9 +366,9 @@
     {
       "id": "2026-12-08|statistiker|kosten-zuordnen|innenreinigung#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kosten-ID fehlt"
+      "zitat": "aucune position de coûts « Innenreinigung » au registre (14 en tout)"
     },
     {
       "id": "2026-12-08|verwaltung|psa-liefern|bestellung#v3",
@@ -372,11 +385,18 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht gefunden"
     },
     {
+      "id": "2026-12-08|k10-mitarbeiter-refus-material-materialrepository-uebergabebestaetigen#deckung",
+      "tor": "materialRepository.uebergabeBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : boutons Übergabe `disabled={nurLesen}` et `if(nurLesen)return` src/modules/material/components/MaterialMaBereich.jsx:290-292, :299-301, :339-342 », obtenu « Übergabe nicht gefunden »"
+    },
+    {
       "id": "2026-12-08|teamleiter|aufgabe-erledigt|aufgabe#v3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|verwaltung|psa-liefern-erneut|bestellung#v3",
@@ -386,11 +406,18 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht gefunden"
     },
     {
+      "id": "2026-12-08|k10-projektmanager-refus-lohn#deckung",
+      "tor": "lohnKlaerungRepository.anlegen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
+    },
+    {
       "id": "2026-12-08|teamleiter|aufgabe-geprueft|aufgabe#v3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (0 au registre)"
+      "zitat": "aucune Aufgabe « PSA-Kontrolle B04 » au monde (5 au registre)"
     },
     {
       "id": "2026-12-08|teamleiter|bericht-entwurf|entwurf#v3",
@@ -414,11 +441,18 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M01#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
       "id": "2026-12-08|unterkunft|t9-9-teilzahlung|U02#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
     },
     {
       "id": "2026-12-08|lohn|buero-erfassen|M14#v3",
@@ -430,9 +464,9 @@
     {
       "id": "2026-12-08|unterkunft|t9-9-restbetrag|U02#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-korrigieren|U02#v3",
@@ -442,137 +476,81 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zahlung nicht gefunden."
     },
     {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M07#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
       "id": "2026-12-08|unterkunft|t9-9-doppelt|U02#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+      "zitat": "aucune Zahlung de VT2609-U02 Karlsruhe pour 2026-12 au registre (0 en tout)"
     },
     {
       "id": "2026-12-08|lohn|buero-pruefen|M14#v3",
       "tor": "bueroRepository.pruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto › Büro (0 ligne(s) au registre des Abzüge, aucune ne porte « geprüft »)"
+      "zitat": "relecture en échec : lohnauto › Büro (2 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff))"
+    },
+    {
+      "id": "2026-12-08|k10-statistiker-refus-verlauf#deckung",
+      "tor": "verlaufRepository.richtigstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben) », obtenu « Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen. »"
     },
     {
       "id": "2026-12-08|mitarbeiter|check-in|M14#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 488 → 489 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 488 → 489 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-08|unterkunft|zahlung|U03#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+      "zitat": "aucune Zahlung de VT2609-U03 Saarbrücken pour 2026-12 au registre (0 en tout)"
     },
     {
       "id": "2026-12-08|unterkunft|monat-zu|U01#v3",
       "tor": "unterkunftZahlungRepository.erfassen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Zahlung de VT2609-U01 Mannheim pour 2026-11 au registre (0 en tout)"
+    },
+    {
+      "id": "2026-12-08|k10-qm-refus-verlauf#deckung",
+      "tor": "verlaufRepository.richtigstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat 2026-11 ist geschlossen — Zahlung erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Cannot destructure property 'betrag' of 'undefined' as it is undefined. »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben) », obtenu « Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen. »"
     },
     {
-      "id": "2026-12-08|teamleiter|erfahrung-375|teamleiter#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M09#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|material|erfahrung-375|material#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|fahrgemeinschaft|erfahrung-375|fahrgemeinschaft#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|qm|erfahrung-375|qm#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|material|erfahrung-dunkel|material#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|fahrgemeinschaft|erfahrung-dunkel|fahrgemeinschaft#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|qm|erfahrung-dunkel|qm#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|material|erfahrung-140|material#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|fahrgemeinschaft|erfahrung-140|fahrgemeinschaft#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-08|qm|erfahrung-140|qm#v3",
-      "tor": null,
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
       "tor": "rechnungRepository.zeitraumZuordnen",
-      "verdict": "FAIL",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "relecture en échec : postfach (0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 · 2 600,00 € ») ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « RE-VT2609-9003-N1 » (états vus : summe))"
+      "zitat": "le banc ne sait pas relire : le lecteur « finanzen » a levé : (index || []) is not iterable"
     },
     {
       "id": "2026-12-08|lnb|rechnung-abgleich-lesen|B03#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 »"
+      "zitat": "23 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 » (états vus : offen)"
     },
     {
       "id": "2026-12-08|gf|glocke-lesen|RE-9003-N1#stoerung",
@@ -593,21 +571,21 @@
       "tor": "materialRepository.rueckgabeEinreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Artikel nicht gefunden"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
     },
     {
       "id": "2026-12-08|mitarbeiter|material-rueckgabe|M14-warnmittel#v3",
       "tor": "materialRepository.rueckgabeEinreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Artikel nicht gefunden"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
     },
     {
       "id": "2026-12-08|statistiker|erloes-lesen|B03#stoerung",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (états vus : Gewinn)"
+      "zitat": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable"
     },
     {
       "id": "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung",
@@ -619,71 +597,454 @@
     {
       "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FEHLER",
       "klasse": null,
-      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (états vus : summe)"
+      "zitat": "le banc ne sait pas relire : le lecteur « finanzen » a levé : (index || []) is not iterable"
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M09-funkgeraet#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ungültige Entscheidung"
+      "zitat": "aucune Rückgabe de « VT2609 Funkgerät » de Mehmet Yıldız au registre (3 en tout)"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M10#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M14-warnmittel#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ungültige Entscheidung"
+      "zitat": "aucune Rückgabe de « VT2609 Warnmittel » de Stefan Huber au registre (3 en tout)"
     },
     {
-      "id": "2026-12-08|mitarbeiter|kraftstoff-entwurf|nr32#v3",
-      "tor": null,
+      "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht. · ohne_grund)"
+    },
+    {
+      "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+    },
+    {
+      "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Diese Lehre ist schon geschlossen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+    },
+    {
+      "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+      "tor": "lehrenRepository.lehreSchreiben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Teamleiter · Marco Lenz » (vus : Marco Lenz))"
+    },
+    {
+      "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+      "tor": "todoRepository.aufgabeErinnerungenSenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Teamleiter · Marco Lenz » (vus : Marco Lenz))"
+    },
+    {
+      "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+      "tor": "todoRepository.aufgabeErinnerungenSenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
+      "tor": "rechte.schreibrechtSetzen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "le brouillon vit dans le stockage de l'appareil et survit à la fermeture de l'app : le banc n'est pas un navigateur"
+      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+    },
+    {
+      "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
+      "tor": "lehrenRepository.lehreSchreiben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
+      "tor": "lehrenRepository.lehreWiederoeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+    },
+    {
+      "id": "2026-12-08|master|rechte-rueckgabe|erfahrung|gf#kontrolle",
+      "tor": "rechte.schreibrechtSetzen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle",
+      "tor": "rechte.schreibrechtSetzen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
+      "tor": "koordinationRepository.berichtAnlageEntfernen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Bericht nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
+      "tor": "koordinationRepository.berichtArchivieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Berechtigung »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
+      "tor": "koordinationRepository.berichtGelesen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Berechtigung »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M02#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
+      "tor": "koordinationRepository.berichtLoeschen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M06#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
+      "tor": "koordinationRepository.berichtSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M08#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M11#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
+      "tor": "koordinationRepository.berichtStatusSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Berechtigung »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
+      "tor": "koordinationRepository.berichtWiederherstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Keine Berechtigung »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M12#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
+      "tor": "koordinationRepository.entscheidungAblehnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M13#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
+      "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
+      "tor": "koordinationRepository.entscheidungSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
+      "tor": "koordinationRepository.entscheidungVertagen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+      "tor": "koordinationRepository.entscheidungZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+      "tor": "koordinationRepository.todoLoeschen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
+      "tor": "koordinationRepository.todoNachricht",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
+      "tor": "koordinationRepository.todoOrganisation",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+      "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+      "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
+      "tor": "koordinationRepository.todoPruefungAufheben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Aufgabe nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
+      "tor": "koordinationRepository.todoSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
+      "tor": "koordinationRepository.todoStatus",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (5 au registre)"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
+      "tor": "koordinationRepository.zielRueckmelden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Ziel nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
+      "tor": "koordinationRepository.zielStatus",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Ziel nicht gefunden »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+      "tor": "todoRepository.aufgabeErinnerungenSenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+      "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben », obtenu « Für diese Aufgabe steht keine Erinnerung offen »"
+    },
+    {
+      "id": "2026-12-08|master|rechte-rueckgabe|koordination|einsatzleiter#kontrolle",
+      "tor": "rechte.schreibrechtSetzen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+    },
+    {
+      "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreWiederoeffnen#kontrolle",
+      "tor": "lehrenRepository.lehreWiederoeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+    },
+    {
+      "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+      "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Aufgabe steht keine Erinnerung offen"
+    },
+    {
+      "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle",
+      "tor": "lehrenRepository.lehreWiederoeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht. · ohne_grund)"
+    },
+    {
+      "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
+      "tor": "lehrenRepository.lehreWiederoeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+    },
+    {
+      "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreWiederoeffnen#kontrolle",
+      "tor": "lehrenRepository.lehreWiederoeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+    },
+    {
+      "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+      "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Aufgabe steht keine Erinnerung offen"
+    },
+    {
+      "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+      "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Kollision: {k} », obtenu « Für diese Aufgabe steht keine Erinnerung offen »"
+    },
+    {
+      "id": "2026-12-08|teamleiter|ohne-r2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+      "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für diese Aufgabe steht keine Erinnerung offen"
+    },
+    {
+      "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+    },
+    {
+      "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",
+      "tor": "lehrenRepository.lehreSchliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+    },
+    {
+      "id": "2026-12-08|einsatzleiter|durchfuehrung|M14#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     }
   ],
   "injouables": {
-    "ausgeschlossen": 5,
-    "fehlerhaft": {
-      "essai interdit sans ancre": 54,
-      "basis fautif": 23,
-      "WRONG ACTOR sans basis": 23,
-      "aucune recette": 16,
-      "schirm illisible": 1
-    },
+    "ausgeschlossen": 15,
     "beispiele": [
       {
-        "id": "2026-12-08|k10-projektmanager-refus-audit-mappe#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+        "id": "2026-12-08|teamleiter|erfahrung-375|teamleiter#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
       },
       {
-        "id": "2026-12-08|k10-fahrgemeinschaft-refus-notation#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+        "id": "2026-12-08|material|erfahrung-375|material#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
       },
       {
-        "id": "2026-12-08|k10-verwaltung-refus-lohn-abzuege#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+        "id": "2026-12-08|fahrgemeinschaft|erfahrung-375|fahrgemeinschaft#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
       },
       {
-        "id": "2026-12-08|k10-mitarbeiter-refus-material-materialrepository-uebergabebestaetigen#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+        "id": "2026-12-08|qm|erfahrung-375|qm#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
       },
       {
-        "id": "2026-12-08|k10-projektmanager-refus-lohn#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+        "id": "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
       }
     ]
   },
   "vergleich": {
     "PASS": 0,
-    "A": 99,
+    "A": 72,
     "B": 0,
     "C": 0,
-    "I": 0,
-    "M": 8,
-    "OFFEN": 112
+    "I": 14,
+    "M": 45,
+    "OFFEN": 88
   }
 }

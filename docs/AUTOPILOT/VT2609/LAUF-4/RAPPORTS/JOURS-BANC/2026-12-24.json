@@ -1,23 +1,28 @@
 {
   "tag": "2026-12-24",
-  "kopf": "e3ae3658c",
+  "kopf": "2fc36a669",
   "gemessenAm": "2026-12-24T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-16.json (veille nommée : le calendrier n'en a pas)",
-  "joubar": {
+  "banc": {
     "gesamt": 1,
     "spielbar": 1,
     "ausgeschlossen": 0,
-    "fehlerhaft": 0,
     "ordnung": 0
+  },
+  "schirm": {
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
   "gespielt": 1,
   "summe": {
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 75,
-    "gesten_ms": 62,
-    "gesamt_ms": 137
+    "aufbau_ms": 135,
+    "gesten_ms": 80,
+    "gesamt_ms": 215
   },
   "klassen": {
     "MONDE": 1
@@ -33,7 +38,6 @@
   ],
   "injouables": {
     "ausgeschlossen": 0,
-    "fehlerhaft": {},
     "beispiele": []
   },
   "vergleich": {

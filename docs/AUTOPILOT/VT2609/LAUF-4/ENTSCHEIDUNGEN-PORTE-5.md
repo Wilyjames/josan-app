@@ -54,3 +54,19 @@ restent ouvertes et ne bloquent pas le jeu.
 — Coordination du LAUF 4, 12.10.2026 au soir. Délégation et confirmation de
 Wilfrid citées mot pour mot ci-dessus ; le geste K7 est le seul tranché par
 lui directement.
+
+## 5. Les 95 fiches FIT sans pièce (question K3 du 12.10 au soir) : OPTION 3, LE RELEVÉ DE LA FENÊTRE
+
+Mesuré par K3 : 120 fiches au staging, 102 FIT, sept échéances seulement dans
+le monde du test (J0-WELT.json#echeances_fiches_etrangeres, anonymisées) ; les
+95 autres fiches FIT ne portent aucune pièce dans le monde, l'app ne lève
+aucun avis pour une fiche sans pièce, l'oracle n'attend que dix avis. Décision
+(coordination, sur la délégation de Wilfrid du 12.10 « le reste tu decides
+selon ton vorschlag », conforme à la recommandation de K3) : OPTION 3 — au J0,
+relever au staging, anonymisées à la source comme les sept le sont déjà, les
+SEULES pièces de ces fiches qui expirent dans la fenêtre élargie du 26.11 au
+07.01 (jours d'hiver compris) ; K3 dérive les avis attendus sur ce relevé. Ni
+le monde tel quel (la porte des documents rougirait sans faute de personne si
+le staging porte des pièces), ni le relevé complet des 102 (un coût que le
+test ne regarde pas). Exécutant : la coordination au J0 (relevé, lecture
+seule), K3 (dérivation). Wilfrid peut casser cette décision d'un mot.

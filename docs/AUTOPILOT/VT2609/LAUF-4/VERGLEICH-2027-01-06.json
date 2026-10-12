@@ -20,8 +20,8 @@
     "A": 2,
     "B": 0,
     "C": 0,
-    "I": 0,
-    "M": 1,
+    "I": 1,
+    "M": 0,
     "OFFEN": 0
   },
   "offen": 3,
@@ -31,11 +31,11 @@
       "id": "2027-01-06|lohn|freigabe-dezember|M01#regression",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben » (états vus : kraftstoff)) ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)"
+        "motif": "relecture en échec : lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben » (états vus : kraftstoff)) ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)"
       },
       "ecran": null,
       "orakel": {
@@ -45,6 +45,7 @@
             "was": "Lohn de décembre de M01",
             "wert": null,
             "orakel": null,
+            "orakelDokument": null,
             "soll": null
           }
         ]
@@ -54,11 +55,11 @@
       "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1r3qeqk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-4v4ak51 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5t1jb8i : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-33fsaau : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-6ndoyum : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-6ooedyr : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1r3qeqk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-4v4ak51 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5t1jb8i : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-33fsaau : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-6ndoyum : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-6ooedyr : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
       },
       "ecran": null,
       "orakel": {
@@ -68,6 +69,7 @@
             "was": "Statut de décembre 2026",
             "wert": null,
             "orakel": null,
+            "orakelDokument": null,
             "soll": null
           }
         ]
@@ -75,13 +77,13 @@
     },
     {
       "id": "2027-01-06|lohn|datev-dezember|export#regression",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable",
       "banc": {
-        "verdict": "MONDE",
+        "verdict": "FEHLER",
         "ergebnis": null,
-        "motif": "0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »"
+        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
       },
       "ecran": null,
       "orakel": {
@@ -91,6 +93,7 @@
             "was": "DATEV de décembre",
             "wert": null,
             "orakel": null,
+            "orakelDokument": null,
             "soll": null
           }
         ]

@@ -1617,6 +1617,38 @@
         "familie": "rz-ma-kraftstoff-anfrage",
         "anker": [
           "kraftstoff.meine-anfragen"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs .btn-prim:not(.kfs-weiter)"
+          }
         ]
       },
       "banc": {
@@ -6466,6 +6498,22 @@
         "familie": "rz-ma-chat-team",
         "anker": [
           "mitarbeiter-chat-schicht"
+        ],
+        "schritte": [
+          {
+            "geh": "ma:chat"
+          },
+          {
+            "klick": ".chat-schicht-karte",
+            "nav": true
+          },
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "taste": "Enter"
+          }
         ]
       },
       "nach": [
@@ -8107,7 +8155,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M01#v3"
@@ -8178,7 +8237,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M02#v3"
@@ -8249,7 +8319,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M03#v3"
@@ -8320,7 +8401,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M04#v3"
@@ -8391,7 +8483,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M05#v3"
@@ -8462,7 +8565,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M06#v3"
@@ -8533,7 +8647,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M07#v3"
@@ -8604,7 +8729,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M08#v3"
@@ -8675,7 +8811,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M09#v3"
@@ -8746,7 +8893,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M10#v3"
@@ -8817,7 +8975,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M11#v3"
@@ -8888,7 +9057,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M12#v3"
@@ -8959,7 +9139,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M13#v3"
@@ -9030,7 +9221,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M14#v3"
@@ -9101,7 +9303,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-05|mitarbeiter|check-in|M15#v3"

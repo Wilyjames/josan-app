@@ -4,65 +4,113 @@ Tête `77c7f4acf`, thermomètre d'entrée `JOUBAR-TABELLE.json` (mesuré le 12.1
 
 Les classes sont celles du comparateur. Sans témoin d'écran un écart ne peut valoir que **A** (la logique) ou **M** (le monde) ; mon joueur y ajoute ses propres verdicts quand le geste n'arrive pas jusqu'à l'oracle (FAIL, MONDE, NICHT_SPIELBAR, FEHLER), et c'est ce mot-là que le tableau porte.
 
-## Les 28 jours, joués dans l'ordre du calendrier (tête `e3ae3658c`)
+## La porte 1 de la phase F : la classe A instruite (tête `2fc36a669`)
 
-Modèle : **Opus 5** (clause 548 : le joueur du banc, le comparateur et le classement de chaque rouge). Thermomètre régénéré sur `4e45328b3` : 2 226 jouables sur 7 275 (30,6 %). La chaîne entière est rejouée d'un seul tenant après chaque correction du joueur, pour que les 28 preuves soient d'un même âge.
+Modèle : **Opus 5** (clause 548). Socle fusionné, pas rebasé, comme l'état du test l'a demandé. La cible annoncée était « aucune classe A ». Elle n'est pas atteinte, et ce document dit exactement ce qui la retient, mesure par mesure.
 
-| jour | joués | verts | écarts | injouables | ms |
-|---|---|---|---|---|---|
-| 2026-11-26 | 113 | 83 | 30 | 870 | 4269 |
-| 2026-11-27 | 82 | 42 | 40 | 458 | 1148 |
-| 2026-11-28 | 97 | 55 | 42 | 718 | 1192 |
-| 2026-11-29 | 120 | 63 | 57 | 697 | 1087 |
-| 2026-11-30 | 82 | 46 | 36 | 645 | 1009 |
-| 2026-12-01 | 54 | 23 | 31 | 158 | 2707 |
-| 2026-12-02 | 56 | 23 | 33 | 149 | 626 |
-| 2026-12-03 | 194 | 75 | 119 | 249 | 30086 |
-| 2026-12-04 | 120 | 63 | 57 | 453 | 26014 |
-| 2026-12-05 | 153 | 69 | 84 | 55 | 44272 |
-| 2026-12-06 | 166 | 72 | 94 | 98 | 81822 |
-| 2026-12-07 | 105 | 46 | 59 | 128 | 27749 |
-| 2026-12-08 | 144 | 56 | 88 | 75 | 92579 |
-| 2026-12-09 | 75 | 55 | 20 | 158 | 7407 |
-| 2026-12-10 | 105 | 29 | 76 | 20 | 30355 |
-| 2026-12-11 | 106 | 21 | 85 | 20 | 25126 |
-| 2026-12-12 | 59 | 19 | 40 | 19 | 7695 |
-| 2026-12-13 | 53 | 19 | 34 | 17 | 3478 |
-| 2026-12-14 | 109 | 24 | 85 | 18 | 30612 |
-| 2026-12-15 | 102 | 19 | 83 | 27 | 28417 |
-| 2026-12-16 | 121 | 19 | 102 | 22 | 31999 |
-| 2026-12-24 | 1 | 0 | 1 | 0 | 137 |
-| 2026-12-25 | 1 | 0 | 1 | 0 | 133 |
-| 2026-12-26 | 1 | 0 | 1 | 0 | 147 |
-| 2026-12-31 | 1 | 0 | 1 | 0 | 145 |
-| 2027-01-04 | 2 | 0 | 2 | 0 | 1584 |
-| 2027-01-06 | 3 | 0 | 3 | 0 | 7327 |
-| 2027-01-07 | 1 | 0 | 1 | 0 | 3447 |
-| **total** | **2 226** | **921** | **1 305** | **5 054** | **492 569** |
+### Le fait qui change tout : je ne jouais qu'un tiers du banc
 
-Les 2 226 joués sont exactement les 2 226 jouables du thermomètre : aucun geste jouable n'a été sauté, aucun non jouable n'a été joué. Écarts par classe : **FAIL 648, MONDE 534, NICHT_SPIELBAR 121, FEHLER 2**.
+**Mon joueur filtrait avec le juge de l'ÉCRAN.** Le thermomètre de F2 compte les gestes jouables À L'ÉCRAN, et j'avais pris ce compte pour mon filtre. Or les causes de ce juge parlent de l'écran : « aucune recette », « essai interdit sans ancre », « schirm illisible ». Le banc, lui, n'a besoin ni de recette ni d'ancre : il a besoin d'une porte et d'un monde, et sa propre déclaration est `banc.spielbar`. Mesure : **6 752 gestes sont jouables au banc** (les 484 autres sont ceux que le Drehbuch déclare lui-même injouables ici), contre 2 256 à l'écran. K3 l'a vu de son côté en comptant 5 175 gestes sans aucune ligne au banc. C'était une faute de raisonnement de ma part, et le compte rendu de la première tentative portait déjà la question sans que je tire la conclusion.
 
-## « Corrige tout » : ce qui était à moi est corrigé, FEHLER 335 à 2
+| jour | joués | verts | écarts | ms |
+|---|---|---|---|---|
+| 2026-11-26 | 900 | 385 | 515 | 51019 |
+| 2026-11-27 | 495 | 186 | 309 | 28170 |
+| 2026-11-28 | 726 | 289 | 437 | 48785 |
+| 2026-11-29 | 700 | 303 | 397 | 54636 |
+| 2026-11-30 | 661 | 209 | 452 | 59663 |
+| 2026-12-01 | 211 | 72 | 139 | 21225 |
+| 2026-12-02 | 193 | 63 | 130 | 18196 |
+| 2026-12-03 | 443 | 134 | 309 | 231042 |
+| 2026-12-04 | 573 | 246 | 327 | 492110 |
+| 2026-12-05 | 205 | 82 | 123 | 70144 |
+| 2026-12-06 | 247 | 100 | 147 | 155415 |
+| 2026-12-07 | 219 | 69 | 150 | 166647 |
+| 2026-12-08 | 204 | 66 | 138 | 153905 |
+| 2026-12-09 | 218 | 106 | 112 | 194687 |
+| 2026-12-10 | 115 | 44 | 71 | 79339 |
+| 2026-12-11 | 127 | 34 | 93 | 67272 |
+| 2026-12-12 | 78 | 32 | 46 | 49391 |
+| 2026-12-13 | 72 | 34 | 38 | 25145 |
+| 2026-12-14 | 109 | 38 | 71 | 47726 |
+| 2026-12-15 | 115 | 37 | 78 | 58751 |
+| 2026-12-16 | 131 | 31 | 100 | 49328 |
+| 2026-12-24 | 1 | 0 | 1 | 215 |
+| 2026-12-25 | 1 | 0 | 1 | 197 |
+| 2026-12-26 | 1 | 0 | 1 | 192 |
+| 2026-12-31 | 1 | 0 | 1 | 188 |
+| 2027-01-04 | 2 | 0 | 2 | 2354 |
+| 2027-01-06 | 3 | 0 | 3 | 6813 |
+| 2027-01-07 | 1 | 0 | 1 | 3542 |
+| **total** | **6752** | **2560** | **4192** | **2136097** |
 
-La première tentative imputait 433 écarts (40 %) à mon banc, presque tous d'une seule cause : 72 écrans sans lecteur. Il en reste **deux**, et ce sont deux gestes qui nomment une porte que le dépôt ne porte nulle part (`konto-einladen`, le registre des comptes d'accès vit dans l'authentification) : une faute de conversion par la définition même de mon banc, pas une faute d'outil.
+Verdicts du banc : PASS 2 560, FAIL 2 488, MONDE 930, FEHLER 575, NICHT_SPIELBAR 199. Le banc joue donc trois fois plus de gestes qu'avant, et rend trois fois plus de verts (830 → 2 560).
 
-**Les lecteurs.** Quatre règles de nom d'abord, qui valent pour tous les écrans et n'en recopient aucun : « lohnauto › Büro » est l'écran et sa sous-vue, « ma:plan » et « ma-heute » sont l'onglet du Mitarbeiter, « plan (Kasten) » est la vue avec ce qu'elle montre, « Glocke » est la cloche en allemand (798 lectures des huit jours à elle seule). Puis vingt-six lecteurs nouveaux, chacun par la porte de LECTURE de son module, sans refaire un seul calcul : les sept écrans du parc par `fuhrparkRepository.uebersicht`, le matériel et son suivi QR, le chat et les deux boîtes, les absences, les congés et les formations, les Leistungsnachweise et la boîte du LNB, les logements, les projets, les trois écrans de la coordination, les données de base, et la **Rentabilität** par `buildGeld` (`src/lib/geld.js:175`) puis `rentabilitaetJeBaustelle` (`statistik/logic.js:1090`), les deux fonctions pures que l'écran du Statistiker appelle lui-même.
+### Les trois fautes de mon outil que l'instruction a trouvées
 
-**Et deux refus de tricher.** 1 107 des 1 918 lectures ne demandaient AUCUNE valeur : elles nomment une ancre, et le banc n'a rien à y chiffrer ; la règle existait déjà et c'est la bonne. Pour les deux écrans qui chiffrent une valeur qu'aucun magasin ne porte (`assistent`, dont la réponse se calcule à la question ; `konto`, dont le registre vit dans l'authentification), la liste est NOMMÉE et courte à dessein : sans elle, il suffirait de ne pas écrire un lecteur pour qu'une lecture se déclare « affaire de l'écran », et les 811 lectures qui chiffraient se seraient évaporées sans qu'un seul lecteur soit écrit.
+1. **La citation d'oracle n'était pas découpée** (`vergleich.mjs`). Le comparateur passait « orakel.json#lohnJeMonat.2026-11 » entière à `pfadLesen`, qui découpe sur `[./]` : il cherchait `orakel.orakel`. Mesure refaite ici : la citation entière rend `{ gefunden: false }`, le chemin seul rend `{ gefunden: true, wert: 43605.48 }`, le soll exact. **La prudence que le correctif d'une ligne n'avait pas** : sur les 65 citations du Drehbuch, 64 nomment `orakel.json` mais UNE nomme `src/diagnose/gate-sweep.json`. Couper aveuglément avant le `#` ferait lire « summe.rot » DANS l'oracle et l'accuserait d'un manque une seconde fois. On lit donc le document, puis le chemin, et une citation vers un autre document laisse l'attendu à la valeur écrite.
 
-**Trois bogues de mon joueur, trouvés par la MESURE et non par relecture.**
-1. Mon lecteur `stamm` lisait la mauvaise FORME : `stammdatenLesenNorm()` rend `{ mitarbeiter: [...], kunden: [...], loehne: { <maId>: … } }`, pas une table par homme. Il itérait les clefs de tête et fabriquait douze lignes qui ne voulaient rien dire. **Un lecteur qui lit la mauvaise forme est pire qu'un lecteur absent : il rougit au nom d'un chiffre qu'il n'a jamais lu.** C'est le rouge le plus utile de la journée, et je ne l'ai vu qu'en vérifiant mes propres verts.
-2. « Le banc ne sait pas relire » se disait d'un lecteur qui avait TOURNÉ sans trouver sa ligne. C'est le monde qui manque, pas l'outil, et le comparateur a une classe pour cela : 50 rouges d'outil étaient des lectures bel et bien faites.
-3. Trois imports manquants (`isoDay`, `weekEinsaetze`, `baustelleName`) et le dossier `legacy` écarté de la recherche des composants, alors que c'est justement là que vit `mutiereAnwesen` (`App.jsx:2116`) : le geste dont on voulait dire qu'il se joue à l'écran recevait « porte introuvable ».
+2. **Mes deux outils se contredisaient sur les valeurs, et c'est la faute la plus lourde.** Le joueur écrit `fuerEcran: true` quand le geste cite une valeur sans nommer l'écran qui la montre, et laisse le geste PASS : « je n'ai rien à chiffrer ici ». Le comparateur lisait `wert: null` et prononçait une classe A, « la logique, le banc diffère de l'oracle ». **1 307 lignes accusaient une divergence là où aucune valeur n'avait été lue.** La classe de ce qui attend un témoin est OFFEN, et c'est écrit dans ma propre table. Résultat mesuré : la famille « la valeur diffère » tombe de **1 307 à 8**, ce qui confirme au passage la mesure de K3 (zéro ligne où l'oracle et le banc portent tous deux une valeur, et différente).
 
-**Deux adaptateurs et une table d'identité.** `empfangBestaetigen` (le geste DÉCRIT la pièce entre accolades : on y lit la date et le chantier, les deux identifiants que le monde connaît, et rien d'autre) et `todoStatus` (par titre). Puis 76 gestes se faisaient refuser par une porte qui dit « un champ manque » alors que le geste le nomme sous l'autre nom de la maison : une table d'identité nommée, **additions seulement**, dont chaque paire a été VUE en manque. Au passage, une règle resserrée : pour `xxxRepository.yyy`, un `.jsx` qui définit un `yyy` quelconque ne prouve rien ; seul le PRÉFIXE compte, sinon toute porte inconnue au verbe commun aurait été attribuée à un composant au hasard.
+3. **Un refus porte son libellé ET sa raison, et je jetais la raison.** Deux modules enveloppent le refus de la garde de matrice dans leur vocabulaire (`nichtkonformitaeten.js:896`, `dokument/ablage.js:1986`) : le libellé devient générique, mais la phrase précise de `torWache` voyage sous `grund`. Mon lecteur d'issue ne prenait que le libellé. J'ai vérifié que la matrice refuse bien (`darfSchreiben` faux pour les quatre cas testés), donc que la phrase attendue par K10 est celle que la maison dit. Le motif porte maintenant les deux formulations. Et un **gabarit dans une citation est un trou** : un geste qui cite « Büro-Monat {monat} ist bereits geschlossen. » cite JUSTE, et le reste de la phrase est pris au mot (« bereits » manquant reste un rouge).
 
-## Ce qui reste, et à qui
+Les quatre corrections sont tenues par neuf témoins neufs dans `banc-vergleich.test.js` (69 cas), dont un qui vérifie qu'une valeur `fuerEcran` sur un geste NON vert ne masque rien.
 
-**À L'APP (97 écarts, 5 causes), mesurés, aucun corrigé.** La cloche de la confirmation sans identité stable (36 ; `notifications/ereignisse.js:328-338` contre `:341-353`) ; `sonstigeAntraegeRepository.checkinBuchen` qui double au second appel en vol (28) ; `planungRepository.writeWeekZusammengefuehrt` sans ligne d'acte au journal (20, sur des poses RÉELLES) ; `bueroRepository.eintragen` sans garde de doublon (13, mesuré jusqu'à la paie dans `banc-doublon.test.js`) ; et `fahrgemeinschaftRepository.empfangBestaetigen` (`fahrgemeinschaft/repository.js:1141`) qui déstructure son second argument sans objet par défaut, si bien qu'un appelant qui ne le passe pas obtient un `TypeError` AVANT la garde « Wer bestätigt? » de la ligne 1146. 135 portes des repositories écrivent `} = {})` ; celle-ci est la seule de son module à ne pas le faire.
+### Ce qui retient encore la porte : la classe A en 2 495 lignes, par cause
 
-**AU GESTE, le reste.** Le fait qui commande encore les cinq premiers jours n'a pas bougé : du 26.11 au 30.11, aucun des 115 gestes qui POSENT le plan n'est jouable, rien ne pose les Schichten du jour, et les gestes qui les suivent ne trouvent rien. S'y ajoute le même mécanisme en semaine 3 : M16 est embauché par ses propres gestes, et quand ils ne sont pas jouables le monde n'a pas de M16 (ses quatorze gestes du 14 au 16.12 sont désormais classés MONDE, et non plus FEHLER : le banc n'y est pour rien). **Le sous-ensemble jouable n'est pas clos par la causalité du monde**, et c'est la seule chose qui retient maintenant les verts.
+| sous-motif de la classe A | lignes | à qui |
+|---|---|---|
+| ① l'oracle attend un résultat, la porte en rend un autre | 1 273 | le geste et K3 |
+| ⑤ fourre-tout : le banc juge le geste FAIL | 1 213 | partagé, détail ci-dessous |
+| ④ la valeur diffère : oracle contre banc | **2** | à moi, nommées ci-dessous |
 
-## Les deux points du dernier message de l'état du test
-1. **Le nom de la porte du 16.12 est bon.** Ma preuve `BEWEIS-BANC-2026-12-16.jsonl` porte désormais `rechnungRepository.zeitraumZuordnen`, le nom du registre, et plus `rechnung_zeitraum_zuordnen`. Rejoué sur `e3ae3658c`.
-2. **La 512e porte n'est PAS jouée, et ce n'est pas mon rejeu qui y changera quelque chose.** Ses cinq gestes engendrés existent bien (`2026-11-29.kontrolle.json`, `2026-12-04.kontrolle.json`), mais le juge de K9 les déclare tous les cinq FAUTIFS : « aucune recette » ou « essai interdit sans ancre », plus « schirm illisible » pour les cinq. Ils ne sont donc pas dans le sous-ensemble jouable, et mon joueur ne les prend pas. Il faut d'abord leur recette et leur ancre.
+Le fourre-tout ⑤ se décompose, et il mélange trois choses qui ne se confondent pas : **505** refus au mauvais motif (le geste cite une phrase que l'app ne dit pas, ou la porte refuse plus tôt pour une autre raison), **518** contrôles du paragraphe 5 en échec (dont 161 DOUBLE CLICK, 75 AUDIT, 50 MISSING REASON, 42 STALE VERSION, 35 NOTIFICATION, 14 WRONG ACTOR : ce sont les défauts de l'app, déjà consignés pour les plus lourds), et **191** relectures qui ne retrouvent pas leur valeur.
+
+**Une remarque de méthode, et elle est à l'état du test.** La classe A dit « la logique : le banc diffère de l'oracle » (table `KLASSEN`). Son cinquième sous-motif est un fourre-tout qui y range TOUT verdict non vert du banc, y compris un DOUBLE CLICK qui double une cloche ou un AUDIT muet. Ces 518 lignes sont des défauts de l'app, mais elles ne sont pas « le banc diffère de l'oracle » : elles sont ce que les onze contrôles ont trouvé. Tant qu'elles comptent en A, « aucune classe A » signifie « aucun défaut de l'app », ce qu'aucun lot ne peut livrer en jouant des gestes. Je ne change pas la table des classes de ma seule initiative : je mesure, je sépare dans ce tableau, et l'arbitrage est au test.
+
+### Les lignes où l'oracle et le banc portent vraiment deux valeurs : 8, puis 2
+
+Elles étaient huit, et **six étaient un défaut net de mon lecteur du carburant** : l'oracle cite le montant du BELEG (le ticket : 250, 300, 200 €) et je rendais celui de la DEMANDE (300, 400, 230 €). Les deux chiffres sont justes, ce sont deux choses, et leur différence est tout le sujet du module (elle fait le Lohnabzug). Le Leitstand affiche les deux lignes ; mon lecteur en rend donc deux désormais, chacune avec son montant. Une subtilité a demandé une seconde mesure : tant que la ligne de la DEMANDE gardait le montant du ticket dans ses champs, les deux se concurrençaient et la mauvaise gagnait. Les sept Tankbelege du 27.11 passent maintenant au centime.
+
+**Il en reste DEUX, et elles sont à moi** : `2026-11-27|mitarbeiter|vorschuss-antrag|M07` (oracle 250,00 €) et `2026-11-30|mitarbeiter|vorschuss-antrag|M12` (oracle 150,00 €). La porte accepte (« ok »), mais l'écran des Anträge ne montre qu'UNE ligne pour cet homme et elle ne porte pas le montant. Mon lecteur `antr` lit les deux registres (les absences et les autres demandes) : il faut mesurer lequel des deux porte cette ligne, et pourquoi le Vorschuss déposé n'y est pas. C'est la prochaine mesure, et je ne l'avance pas sans l'avoir faite.
+
+### Les deux dernières : mesurées, et c'était l'argent qui ne se rencontrait pas (13.10.2026)
+
+La mesure est faite, et M4 avait visé juste dans ses pistes sans trancher : c'est bien un écart de forme sur le montant, et il est dans MON lecteur. La porte reçoit le montant (mon adaptateur passe `betrag: eingabe.betrag`, et `antragFehler` (logic.js:346) refuserait sans lui, « Betrag angeben »). La demande est donc écrite, avec ses 250 €. Ce qui échouait est la RENCONTRE des deux écritures de l'argent.
+
+Le Drehbuch écrit l'argent comme l'écran l'écrit, par `euro()` (src/lib/format.js:145) : « 250,00 € ». La maison le garde en nombre : `betrag: 250`. Et mon chercheur de ligne (`zeileSuchen`) découpait l'attendu en morceaux de texte sur la virgule : « 250,00 € » devenait « 250 » ET « 00 € », morceau que rien ne porte, donc aucune ligne ne gagnait jamais. L'app affichait bien le montant (`MaSonstigeAntraege.jsx:425` le rend dès que `a.betrag != null`, sans condition de statut, comme M4 l'avait lu) : c'est moi qui ne savais pas le lire.
+
+La correction n'est pas un emplâtre sur ces deux gestes, parce que le défaut ne l'était pas : **le Drehbuch porte 213 valeurs de la forme « 1,00 € » contre 1 001 nombres bruts**, et les deux formes doivent se rencontrer. Un montant se compare donc maintenant AU CENTIME et non par sous-chaîne (« 25 » vit dans « 250 », et un texte ne le sait pas) : `alsGeld` reconnaît la forme monnaie (« 250,00 € », « 1.250,50 € », « 250 € ») et seulement elle, un nombre nu n'étant PAS un montant ici, faute de quoi le « 3 » d'un compte de lignes se comparerait au centime contre un prix. Quand aucune ligne ne porte la somme attendue, le lecteur dit maintenant les montants qu'il a VUS, comme il disait déjà les états vus.
+
+Deux témoins neufs dans `banc-spielen.test.js` le tiennent : les formes que `alsGeld` accepte et celles qu'il refuse, puis un Vorschuss de 250 déposé par la porte et relu sous « 250,00 € », avec le rouge instruit quand on lui demande 999,00 €.
+
+### Ce que la famille triée par M4 est devenue, mesuré ligne à ligne (13.10.2026)
+
+M4 a instruit 787 écarts de classe A (755 « oracle X, banc null » et 32 « chemin d'oracle mal cité ») sur le socle `3b96d032b`, et a conclu que 785 des 787 étaient mon comparateur, « zéro vraie absence de l'app prouvée à ce stade ». J'ai rejoué sa question sur mes 28 jours d'aujourd'hui, en reprenant ses 285 groupes et les 221 familles de gestes qu'ils nomment.
+
+Sur le LIBELLÉ, M4 a raison et sa mesure est juste : la famille « banc null » de ces groupes tombe à 2 occurrences (celles ci-dessus), et son diagnostic des deux bugs de `vergleich.mjs` était exact. Deux précisions de méthode, que je dois à la table.
+
+D'abord, son dénombrement et le mien ne portent pas sur le même ensemble, et l'écart n'est pas une erreur de l'un des deux : M4 a lu des VERGLEICH où le banc ne jouait que 2 256 gestes (je filtrais avec le juge de l'écran), les miens en portent 6 752. En rejouant l'ANCIEN comparateur sur mes preuves d'aujourd'hui, je compte 1 271 « banc null », dont 587 tombent en OFFEN par la règle `fuerEcran` et 684 restent en classe A.
+
+Ensuite, et c'est ce qui change la conclusion : ces 684 ne sont pas des absences du banc, et ce ne sont pas non plus des bugs de comparateur. **Le banc juge ces gestes FAIL, et l'ancien libellé « banc null » masquait POURQUOI** : un geste qui a échoué n'a lu aucune valeur, donc le comparateur ne voyait qu'un `null`. Leur vrai motif, maintenant visible : DOUBLE CLICK 156, AUDIT 78, motif de refus 76, relecture 66, STALE VERSION 42, NOTIFICATION 37.
+
+Voici donc ce que sont, aujourd'hui, TOUS les gestes des 221 familles de la table de M4, sur les 28 jours.
+
+| état aujourd'hui | gestes |
+|---|---|
+| classe A | 320 |
+| OFFEN (le témoin manque encore) | 349 |
+| classe M (le monde) | 380 |
+| classe I (l'outil) | 106 |
+
+Et la classe A qui reste, par nature : **171 contrôles en échec, 117 relectures en échec, 17 motifs de refus, 13 autres, 2 valeurs** (les deux corrigées ci-dessus).
+
+La phrase « zéro vraie absence de l'app prouvée » est donc vraie de la famille « banc null » et fausse de la classe A de ces familles : une fois le libellé trompeur retiré, les mêmes gestes reviennent comme contrôles en échec, c'est-à-dire exactement les candidats défauts d'app. Ce n'est pas un désaccord avec le triage de M4, c'est sa suite : il avait écrit lui-même que « certains pourraient basculer » au second passage. Ils ont basculé, et ils sont 320.
+
+### Ce que je n'ai PAS encore mesuré, et pourquoi (13.10.2026)
+
+La règle du centime est tenue par ses deux témoins, joués et verts. Ce qui n'est PAS mesuré est son effet sur les 28 jours : le rejeu de la chaîne n'a pas pu tourner. J'ai fusionné le socle `0e7437f88`, lancé `npm ci` pour les dépendances fraîches, et l'installation a échoué : le verrou du dépôt épingle `xlsx` sur `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` (package.json:41), hôte que la politique réseau de cet environnement refuse (403 au CONNECT, deux fois, hôte nommé par la passerelle). `npm ci` vide `node_modules` avant d'installer : il est donc vide, et aucun banc ne tourne plus ici, pas seulement les miens. Le registre npm lui-même passe, c'est ce seul hôte qui est fermé, et le paquet n'existe à cette version nulle part ailleurs (SheetJS ne publie plus sur le registre depuis la 0.18.5).
+
+C'est ma faute et je la nomme : l'environnement fonctionnait avant ce `npm ci`, et j'ai lu son code de retour à travers un tube, donc j'ai cru l'installation réussie alors que le tube rendait le code de `tail`. Les chiffres de ce rapport restent ceux de la chaîne complète jouée sur le socle `2fc36a669`, poussée en `efc3954e4` : ils sont mesurés, et les preuves du disque sont bien celles de ce commit (rien de la tentative avortée n'a été écrit, les 28 jours ont tous échoué au démarrage de vitest).
+
+Il reste donc à rejouer la chaîne des 28 jours dès que les dépendances se réinstallent, pour mesurer ce que la règle du centime fait des 2 valeurs restantes et des 117 relectures en échec, dont une part lit peut-être de l'argent.

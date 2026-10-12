@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -550,6 +550,30 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
   });
 
+  it("chaque porte qui écrit de l'argent rend, dans le mois clos, ce que l'oracle dit", async () => {
+    // 13.10.2026 · LAUF 4 — ce cas ÉCRIT sur les portes qui n'ont pas de verrou : monde rebâti après.
+    const f = await verriegelungFamilieMessen(W);
+    expect(f).toEqual(ORAKEL.verriegelungFamilie);
+    // Les deux faits que la phase F doit savoir, et que Wilfrid tranchera sur la famille entière.
+    expect(f.klassen.ohneVerriegelung.pforten, "confirmer une Schicht et réécrire une semaine du mois clos passent, écriture prouvée")
+      .toEqual(["bestaetigung", "planung"]);
+    expect(f.summe.nichtBeweisbar, "aucune ligne « accepté sans rien écrire »").toBe(0);
+    expect(f.summe.beidseitigAbgelehnt, "aucun refus qui vaudrait aussi dans le mois ouvert").toBe(0);
+    expect(f.pforten.durchfuehrungMitGrund.imGeschlossenen.ergebnis, "la Durchführung a une porte de service, motivée").toBe("accepté");
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+
+  it("la paie rend une ligne par homme qui travaille, pas une par fiche du staging", async () => {
+    // 13.10.2026 · LAUF 4 — le monde porte 120 fiches, l'écran Lohn ne doit pas en montrer 120.
+    const z = lohnZeilenMessen(W);
+    expect(z).toEqual(ORAKEL.lohnZeilen);
+    expect(z.stammdaten, "120 fiches en Stammdaten").toBe(120);
+    for (const m of MONATE) {
+      expect(z.monate[m].zeilen, `${m} : quinze lignes, pas cent vingt`).toBe(15);
+      expect(z.monate[m].ohneSatz, `${m} : personne sans Stundenlohn dans la paie`).toBe(0);
+    }
+  });
+
   it("la décision du 12.10 est tenue : aucun geste d'argent NOUVEAU de K7 ne contredit le sol", () => {
     // 12.10.2026 · LAUF 4 — Wilfrid a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
     // hors de la fenêtre. Ce cas LIT ses sept fichiers (il ne joue rien) et compare à ce que
@@ -558,15 +582,15 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     // seulement si un geste d'argent NOUVEAU paraît : le banc le nomme alors par son id et son
     // fichier, et c'est le seul signal qui doit réveiller quelqu'un.
     const k = k7KonfliktLesen();
-    const bekannt = new Set(ORAKEL.k7Konflikt.gesten.map((g) => g.id));
-    for (const g of k.gesten) {
+    const bekannt = new Set(ORAKEL.k7Konflikt.bekannt);
+    for (const g of [...k.gesten, ...k.ausserhalb]) {
       expect(bekannt.has(g.id),
         `geste d'argent nouveau dans ${g.datei} : ${g.id} (${g.baustelle} le ${g.tag}, ${g.tor}) · ${g.grund}`).toBe(true);
     }
     // Et le sol, lui, ne bouge pas : rien sur B01 à B07 après le 09.12, B08 travaillé en 2027.
     expect(DATENSATZ.woche3.k7Entscheidung.entschieden).toBe("mon sol fait foi, K7 déplace");
     expect(k.anzahl <= ORAKEL.k7Konflikt.anzahl,
-      `K7 a ${k.anzahl} gestes d'argent dans la fenêtre, l'oracle en connaissait ${ORAKEL.k7Konflikt.anzahl}`).toBe(true);
+      `K7 a ${k.anzahl} gestes d'argent qui contredisent le sol, l'oracle en connaissait ${ORAKEL.k7Konflikt.anzahl}`).toBe(true);
   });
 
   it("les six gestes du verrou que le Drehbuch joue le 16.12 rendent ce que l'oracle dit, et le septième le prouve par le contraire", async () => {
