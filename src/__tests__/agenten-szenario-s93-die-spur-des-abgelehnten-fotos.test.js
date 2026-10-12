@@ -147,8 +147,8 @@ describe("S93 ②③④⑤ · le refus laisse sa ligne, et rien d'autre", () => 
     await sSet("state:verwaltung", { maDokumente: [{ id: "d1" }], urlaubKonto: { "P-MA-01": { anspruch: 26 } } });
     await sSet("state:notifv2", []);
     const vorher = JSON.stringify(Object.fromEntries(
-      Object.entries(MEM).filter(([k]) => k !== EVENTLOG_KEY)));
-    const schluesselVorher = Object.keys(MEM).filter((k) => k !== EVENTLOG_KEY).sort();
+      Object.entries(MEM).filter(([k]) => !k.startsWith(EVENTLOG_KEY))));
+    const schluesselVorher = Object.keys(MEM).filter((k) => !k.startsWith(EVENTLOG_KEY)).sort();
 
     for (const photo of [PHOTO_DEMO, PHOTO_ALTE_VERSION, PHOTO_LEER]) {
       const motiv = backupPruefen(photo, { leerVerbieten: true })
@@ -159,9 +159,9 @@ describe("S93 ②③④⑤ · le refus laisse sa ligne, et rien d'autre", () => 
     }
 
     const nachher = JSON.stringify(Object.fromEntries(
-      Object.entries(MEM).filter(([k]) => k !== EVENTLOG_KEY)));
+      Object.entries(MEM).filter(([k]) => !k.startsWith(EVENTLOG_KEY))));
     expect(nachher, "pas un octet de la maison n'a bougé").toBe(vorher);
-    expect(Object.keys(MEM).filter((k) => k !== EVENTLOG_KEY).sort(),
+    expect(Object.keys(MEM).filter((k) => !k.startsWith(EVENTLOG_KEY)).sort(),
       "et aucune clé neuve n'est apparue — pas même une cloche").toEqual(schluesselVorher);
     expect((await sGet("state:notifv2", [])).length, "un fichier refusé ne sonne chez personne").toBe(0);
 

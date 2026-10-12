@@ -89,7 +89,7 @@ import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../..
 import {
   qualifikationenFuerProbe, feststellungenFuerProbe, einweisungenFuerProbe, verlaufFuerProbe,
 } from "../../../lib/audit/quellen.js";
-import { EVENTLOG_KEY } from "../../../lib/verlauf.js";
+import { verlaufListe } from "../../../lib/verlauf.js";
 import { DURCH_KEY } from "../../durchfuehrung/logic.js";
 import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
@@ -226,7 +226,12 @@ export default function AkteAnsicht({
   // LES TROIS DERNIÈRES SOURCES (01.10, ordre de Wilfrid). `undefined` veut
   // dire PAS ENCORE LU, et chaque ligne de l'examen le dira (n°450).
   const durchQ = useQuery({ queryKey: ["durchfuehrung"], queryFn: () => sGet(DURCH_KEY, null) });
-  const verlaufQ = useQuery({ queryKey: ["eventlog"], queryFn: () => sGet(EVENTLOG_KEY, null) });
+  // 12.10.2026 · n°484 — LA FENÊTRE VIVE SE DEMANDE AU LECTEUR. Elle s'écrit
+  // par tranches de jour depuis ce soir (`state:eventlog` est la tranche du
+  // JOUR EN COURS) : lire la clef ne rendrait plus que la journée, et l'examen
+  // d'un dossier regarde une PÉRIODE. `verlaufListe()` rassemble la fenêtre,
+  // et `undefined` continue de vouloir dire « pas encore lu » (n°450).
+  const verlaufQ = useQuery({ queryKey: ["eventlog"], queryFn: () => verlaufListe() });
   const [probe, setProbe] = useState(null);
   const [paket, setPaket] = useState(null);
   const [paketDeckung, setPaketDeckung] = useState(null);

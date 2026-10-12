@@ -8598,7 +8598,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/master/2",
       "tor": "backup.backupWiederherstellen",
       "torImSweep": false,
-      "torOrt": "src/lib/backup.js:1531",
+      "torOrt": "src/lib/backup.js:1570",
       "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:830",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9023,7 +9023,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/master/2",
       "tor": "backup.dashboardsZuruecksetzen",
       "torImSweep": false,
-      "torOrt": "src/lib/backup.js:990",
+      "torOrt": "src/lib/backup.js:1017",
       "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:751",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9443,7 +9443,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/master/2",
       "tor": "backup.adminProtokolleLoeschen",
       "torImSweep": false,
-      "torOrt": "src/lib/backup.js:1240",
+      "torOrt": "src/lib/backup.js:1267",
       "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:859",
       "eingabe": {
         "datum": "2026-11-27",

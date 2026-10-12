@@ -23,7 +23,7 @@
 //  essai sans rendre une seule assertion.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { MEM, setDemo, sGet } from "../../../lib/storage.js";
+import { MEM, setDemo, sGet, sSeriell } from "../../../lib/storage.js";
 import { setVerlaufAkteur, EVENTLOG_KEY } from "../../../lib/verlauf.js";
 import { AKTION_LABEL } from "../../verlauf/aktionen.js";
 import { dokumentAblage, DOKUMENTE_KEY } from "../../../lib/dokument/ablage.js";
@@ -62,7 +62,21 @@ const entwurf = (extra = {}) => dokumentAblage.entwurfAnlegen({
 /** Une pièce INVENTÉE, déposée comme un scan le serait. */
 const SCAN = { name: "P-rueckgabe-kw40.pdf", type: "application/pdf", data: "data:application/pdf;base64,JVBERi0xLjQK" };
 
-const journal = async () => sGet(EVENTLOG_KEY, []);
+// 12.10.2026 · n°484 — ON ATTEND LA FILE DU JOURNAL, ON NE COMPTE PLUS LES
+// MICROTACHES. `dokumentSpur` (lib/dokument/ablage.js:193) appelle
+// `logEreignis` SANS `await` : la livraison rend la main avant que la trace
+// soit posee, et `logEreignis` la pose dans la file `sSeriell(EVENTLOG_KEY)`.
+// Ce banc lisait donc le journal au hasard du nombre d'awaits que
+// `logEreignis` fait en chemin — il passait par accident, et il est devenu
+// rouge le jour ou la fenetre vive a gagne une lecture (n°484) sans que la
+// trace ait change d'un pouce. Deux maillons vides dans la meme file rendent
+// la main APRES tout ce qui y etait : c'est l'idiome `journalFertig` que
+// `l5-kundenmodus.test.js:397` tient deja pour cette meme porte.
+const journalFertig = async () => {
+  await sSeriell(EVENTLOG_KEY, async () => null);
+  await sSeriell(EVENTLOG_KEY, async () => null);
+};
+const journal = async () => { await journalFertig(); return sGet(EVENTLOG_KEY, []); };
 const aktionen = async () => (await journal()).map((e) => e.aktion);
 
 beforeEach(() => {
@@ -131,7 +145,14 @@ describe("F4 chaîne ② · l'export mesure, dépose les octets et se journalise
       // `state:fileindex` est l'index des octets que `lib/files.js#saveFile`
       // tient déjà pour la sauvegarde (R21 : « aucun fichier sans ligne ») —
       // il existait avant cette livraison et n'est pas une clé de plus.
-      expect(["state:dokumente", "state:eventlog", "state:fileindex"].includes(k) || k.startsWith("file:"),
+      // 12.10.2026 · n°484 : `state:eventlog_stand` est au journal vif ce que
+      // `state:eventlog_archiv_stand` est a l'archive — le total de sa
+      // fenetre, quelques dizaines d'octets ecrits par `logEreignis` et par
+      // personne d'autre (lib/verlauf.js). Il appartient au journal, pas a
+      // cette livraison : ce que ce cas garde est qu'AUCUNE CLE DE BLOB
+      // SURPRISE ne naisse, et la ligne suivante le dit en propre.
+      expect(["state:dokumente", "state:eventlog", "state:eventlog_stand",
+        "state:fileindex"].includes(k) || k.startsWith("file:"),
         `clé inattendue dans le magasin : ${k}`).toBe(true);
     }
   });

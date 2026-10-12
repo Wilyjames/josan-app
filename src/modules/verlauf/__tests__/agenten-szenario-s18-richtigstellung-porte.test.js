@@ -229,8 +229,17 @@ describe("S18 ⑤ corriger un nom ne déplace pas un euro", () => {
 
     const geaendert = [...new Set([...Object.keys(vorher), ...Object.keys(MEM)])]
       .filter((k) => JSON.stringify(vorher[k]) !== JSON.stringify(MEM[k]));
-    expect(geaendert, "une Richtigstellung a touché autre chose que le journal")
-      .toEqual([EVENTLOG_KEY]);
+    // 12.10.2026 · n°484 — CE QUI EST GARDÉ ICI EST « RIEN D'AUTRE QUE LE
+    // JOURNAL », pas « une seule clef ». La fenêtre vive s'écrit depuis ce
+    // soir par tranches de jour avec son compteur, pour cesser d'envoyer
+    // 250 Ko au serveur à chaque acte : la FAMILLE du journal compte
+    // plusieurs clefs, et c'est elle que ce cas doit tenir. Le sol de quatre
+    // clefs étrangères (paie, clôture, nachweise, statistique) est inchangé,
+    // et c'est lui qui fait le travail.
+    const journalFamilie = (k) => k === EVENTLOG_KEY || k.startsWith("state:eventlog");
+    expect(geaendert.filter((k) => !journalFamilie(k)),
+      "une Richtigstellung a touché autre chose que le journal").toEqual([]);
+    expect(geaendert, "et le journal, lui, a bien bougé").toContain(EVENTLOG_KEY);
 
     // et les quatre cellules « inchangé », lues au centime
     expect(MEM["state:lohnmonat:2026-09"]["P-KETTE-MAREK"].stunden).toBe(108.67);

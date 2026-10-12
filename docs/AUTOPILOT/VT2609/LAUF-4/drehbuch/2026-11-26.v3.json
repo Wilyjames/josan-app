@@ -8764,7 +8764,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/master/4",
       "tor": "global.globalDemoAktivieren",
       "torImSweep": false,
-      "torOrt": "src/modules/demo/global.js:62",
+      "torOrt": "src/modules/demo/global.js:68",
       "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:932",
       "eingabe": {
         "datum": "2026-11-26",
@@ -9647,7 +9647,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/master/4",
       "tor": "global.globalDemoDeaktivieren",
       "torImSweep": false,
-      "torOrt": "src/modules/demo/global.js:213",
+      "torOrt": "src/modules/demo/global.js:244",
       "aufruf": "src/modules/diagnose/components/DiagnoseView.jsx:927",
       "eingabe": {
         "datum": "2026-11-26",
