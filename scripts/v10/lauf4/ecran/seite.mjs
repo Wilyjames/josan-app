@@ -289,6 +289,11 @@ export function zustandPasst(el, zustand) {
   if (z === "disabled" || z === "deaktiviert") return !!s.disabled;
   if (z === "enabled" || z === "aktiv") return !s.disabled;
   if (["selected", "checked", "pressed", "expanded"].includes(z)) return s[z] === "true";
+  // LA NÉGATION, ajoutée le 12.10 au soir : un gabarit sert au retrait (case
+  // cochée avant le clic) ET à la rendue (décochée), donc l'état attendu doit
+  // pouvoir se dire dans les deux sens.
+  const ohne = /^un(selected|checked|pressed|expanded)$/.exec(z);
+  if (ohne) return s[ohne[1]] === "false";
   if (z === "sichtbar" || z === "visible") return !!el.sichtbar;
   const klassen = norm(s.klassen).split(" ");
   return norm(s.status) === z || klassen.includes(z) || norm(s.label).includes(z) || norm(s.titel).includes(z);

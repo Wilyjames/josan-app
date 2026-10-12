@@ -193,4 +193,23 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     expect(nurTrockenSpielbar(g({ rezept: { familie: "rz-el-schicht", anker: ["a"] } }), kat, rezeptFuerGeste)).toBe(false); // il a des pas
     expect(nurTrockenSpielbar(g({ rezept: { anker: ["a"] }, erwartet: { ergebnis: "refus" } }), kat, rezeptFuerGeste)).toBe(false); // un essai interdit n'est pas ça
   });
+
+  it("⑧ un gabarit qui CITE une valeur l'exige, sans que son auteur la répète dans `braucht`", () => {
+    // Avec l'interpolation (`${eingabe.id}` dans l'ancre), un gabarit peut
+    // dépendre d'une valeur sans la nommer dans `braucht`. Alors il viserait
+    // une ancre à trou : `fehlendeWerte` compte donc les chemins cités.
+    const rez = { familie: "rz-woerterbuch", toren: ["w.x"], braucht: [], schritte: [{ klick: '[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]' }] };
+    expect(fehlendeWerte(rez, { eingabe: {} })).toEqual(["id"]);
+    expect(fehlendeWerte(rez, { eingabe: { id: "K42" } })).toEqual([]);
+    expect(fehlendeWerte(rez, { eingabe: { id: "" } })).toEqual(["id"]);
+    // `braucht` et les chemins cités se cumulent, sans doublon
+    const r2 = { ...rez, braucht: ["id", "grund"] };
+    expect(fehlendeWerte(r2, { eingabe: { id: "K42" } })).toEqual(["grund"]);
+    expect(fehlendeWerte(r2, { eingabe: {} }).sort()).toEqual(["grund", "id"]);
+    // un chemin profond n'exige que sa racine : c'est elle que le geste porte
+    expect(fehlendeWerte({ ...rez, schritte: [{ klick: "x-${eingabe.tief.a}" }] }, { eingabe: { tief: { a: "x" } } })).toEqual([]);
+    // et le geste reste refusé plutôt que joué à moitié (le mécanisme du ④)
+    const treffer = rezeptFuerGeste({ tor: "w.x", eingabe: {} }, new Map([["rz-woerterbuch", rez]]));
+    expect(treffer.fehlt).toEqual(["id"]);
+  });
 });

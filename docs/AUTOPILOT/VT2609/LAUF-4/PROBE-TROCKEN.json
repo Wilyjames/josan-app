@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-10-12T22:17:01.007Z",
+  "erzeugt": "2026-10-12T22:24:43.694Z",
   "quoi": "LAUF 4, lot K9 : la répétition à sec de l'écran, SANS NAVIGATEUR. La scène est construite depuis chaque geste (chaque ancre nommée est déclarée présente, chaque valeur attendue est déclarée telle quelle), donc tout rouge ici est une faute du Drehbuch ou de l'exécuteur, jamais de l'app, et un vert ne dit rien de l'app. Le jeu à blanc réel (spielen.mjs --trocken) demande la copie figée, les trente états de session et un Chrome : il se joue sur le PC.",
   "tage": [
     "2026-11-26",

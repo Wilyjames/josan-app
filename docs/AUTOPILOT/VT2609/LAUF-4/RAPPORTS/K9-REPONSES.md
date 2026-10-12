@@ -275,3 +275,27 @@ Demande de la phase F du 12.10 au soir, présentée comme « le levier qui ferme
 | 7 | `sonstigeAntraegeRepository.checkinKorrigieren` |
 | 5 | `planungRepository.writeWeek`, `kraftstoffRepository.annehmen`, `kraftstoffRepository.ablehnen`, `bilanzRepository.wochenbildVormerken`, `bueroRepository.konditionEntfernen`, `bueroRepository.monatOeffnen`, `bueroRepository.pruefungAufheben`, `lnDossierRepository.phaseZuruecknehmen`, `lohnRepository.freigabeZuruecknehmen` |
 
+## 7. L'interpolation dans les ancres, et deux capacités de plus au DSL
+
+Demande de la phase F sur la mesure de CET : quinze portes sondées, **treize bloquées par la structure et non par les ancres**, parce qu'une ligne de liste se vise par un sélecteur composé. Fait, avec ses gardes.
+
+**① `${eingabe.<chemin>}` s'interpole à l'intérieur d'une ancre ou d'une valeur.** `"$eingabe.x"` ne valait que pour une chaîne entière ; les deux formes coexistent maintenant et ne font pas la même chose : la forme entière **garde le type** (`"$eingabe.n"` rend le nombre 3), la forme interpolée rend une chaîne (`"${eingabe.n}"` rend `"3"`). Les sélecteurs que CET a relevés passent tels quels :
+
+| Ce que le gabarit écrit | Ce que le joueur vise |
+|---|---|
+| `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]` | `[data-anker="woerterbuch-vorschlag"][data-id="K42"]` |
+| `mlv-storno-${eingabe.id}` | `mlv-storno-K42` |
+
+**② `zustand` se résout comme le reste**, donc un seul gabarit sert au retrait et à la rendue : `{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`, la case cochée avant le clic et décochée après. **③ L'état se dit dans les deux sens** : `zustandPasst` connaît `unchecked`, et par symétrie `unselected`, `unpressed`, `unexpanded`, lus dans les attributs (`aria-checked="false"`) et jamais dans un mot seul.
+
+**Les gardes, parce qu'une ancre à trou est pire qu'une ancre absente** : elle cliquerait la mauvaise ligne, ou rien, et on appellerait ça un vert.
+
+1. Un chemin cité qui ne se lit pas est une **faute nommée** (`valeur introuvable : ${eingabe.absent}`), jamais du vide.
+2. `pruefeSchritte(schritte, eingabe)` la dit **avant le premier clic**, et le juge l'a donc sans navigateur.
+3. Le joueur la transforme en cause `rezept` (classe I) au lieu de **lever au milieu du geste** — c'était une vraie faille : `schritteAufloesen` lève, et son appel dans `spielen.mjs` n'était pas gardé.
+4. `fehlendeWerte` compte les chemins cités **en plus** de `braucht` : un gabarit qui cite `${eingabe.id}` l'exige sans que son auteur ait à le répéter, et le geste qui ne le porte pas est refusé au lieu d'être joué à moitié.
+
+Bancs : `ecran-schritte` ⑪ et ⑫, `ecran-rezepte` ⑧.
+
+**Effet mesuré aujourd'hui : aucun, et c'est normal.** Aucun gabarit du catalogue n'utilise encore l'interpolation (il n'y en a qu'un, `rz-dok-lohn-senden`), donc le juge rend les mêmes chiffres qu'avant : 7 267 gestes, 2 684 jouables, 3 128 à reprendre. La capacité est là pour les gabarits que CET écrit ; c'est en les posant que les gestes tomberont, et chaque gabarit se mesurera par `node scripts/v10/lauf4/ecran/pruefen.mjs`.
+

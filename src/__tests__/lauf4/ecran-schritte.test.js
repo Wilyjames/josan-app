@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc,
+  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, schritteAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, zitiertePfade,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
@@ -239,5 +239,53 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect([...new Set(spielenOptionen)].filter((o) => !imReadme.has(o))).toEqual([]);
     // et les trois commandes de kopie.mjs sont celles que le README fait taper
     for (const b of ["einfrieren", "pruefen", "servieren", "herunterladen"]) expect(readme, b).toContain(`kopie.mjs ${b}`);
+  });
+
+  it("⑪ une valeur s'interpole DANS l'ancre, et un chemin absent ne devient jamais du vide", () => {
+    // Mesure de CET, 12.10 au soir : 15 portes sondées, 13 bloquées par la
+    // STRUCTURE et non par les ancres. Les lignes d'une liste se visent par un
+    // sélecteur composé — `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]`
+    // (WoerterbuchSchirm.jsx:56-64), `mlv-storno-${eingabe.id}`
+    // (MaterialLageVerbrauch.jsx:421-437) — et la forme « $eingabe.x » ne
+    // valait que pour une chaîne ENTIÈRE.
+    const e = { id: "K42", zelle: "mlv-zeile-7", vorher: "checked", n: 3, tief: { a: "x" } };
+    expect(wertAufloesen('[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]', e))
+      .toBe('[data-anker="woerterbuch-vorschlag"][data-id="K42"]');
+    expect(wertAufloesen("mlv-storno-${eingabe.id}", e)).toBe("mlv-storno-K42");
+    expect(wertAufloesen("a-${eingabe.id}-b-${eingabe.zelle}", e)).toBe("a-K42-b-mlv-zeile-7");
+    expect(wertAufloesen("t-${eingabe.tief.a}", e)).toBe("t-x");
+    // la forme entière garde le TYPE de la valeur ; l'interpolée rend une chaîne
+    expect(wertAufloesen("$eingabe.n", e)).toBe(3);
+    expect(wertAufloesen("${eingabe.n}", e)).toBe("3");
+    // ce qui ne cite rien ne bouge pas, et ce qui n'est pas une chaîne non plus
+    expect(wertAufloesen("df-knopf", e)).toBe("df-knopf");
+    expect(wertAufloesen(7, e)).toBe(7);
+    // UN CHEMIN ABSENT EST UNE FAUTE NOMMÉE, jamais du vide : une ancre à trou
+    // cliquerait la mauvaise ligne, ou rien, et on appellerait ça un vert
+    expect(() => wertAufloesen("x-${eingabe.absent}", e)).toThrow(/valeur introuvable : \$\{eingabe\.absent\}/);
+    expect(() => wertAufloesen("x-${eingabe.id}", { id: null })).toThrow(/valeur introuvable/);
+    expect(zitiertePfade("a-${eingabe.id}-b-${eingabe.tief.a}")).toEqual(["id", "tief.a"]);
+    expect(zitiertePfade("rien")).toEqual([]);
+    // deux appels de suite : aucun `lastIndex` ne traîne entre eux
+    for (let i = 0; i < 3; i++) expect(wertAufloesen("mlv-storno-${eingabe.id}", e), `appel ${i}`).toBe("mlv-storno-K42");
+    // et le juge le dit AVANT le premier clic
+    expect(pruefeSchritte([{ klick: "a-${eingabe.absent}" }], {})).toEqual(["pas 0 : klick cite ${eingabe.absent}, que le geste ne porte pas"]);
+    expect(pruefeSchritte([{ klick: "a-${eingabe.id}" }], e)).toEqual([]);
+    expect(pruefeSchritte([{ klick: "a-${eingabe.absent}" }])).toEqual([]);     // sans eingabe, rien n'est cité
+  });
+
+  it("⑫ `zustand` se résout aussi : un seul gabarit pour le retrait et pour la rendue", () => {
+    // `{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }` : la même
+    // recette sert au retrait (case cochée avant le clic) et à la rendue.
+    const r = schritteAufloesen([{ lies: "$eingabe.zelle", zustand: "$eingabe.vorher" }], { zelle: "mlv-zeile-7", vorher: "checked" });
+    expect(r).toEqual([{ lies: "mlv-zeile-7", zustand: "checked" }]);
+    const r2 = schritteAufloesen([{ lies: "$eingabe.zelle", zustand: "$eingabe.vorher" }], { zelle: "mlv-zeile-7", vorher: "unchecked" });
+    expect(r2[0].zustand).toBe("unchecked");
+    // et l'état négatif se lit vraiment dans les attributs (seite.mjs)
+    expect(zustandPasst({ zustand: { checked: "false" } }, "unchecked")).toBe(true);
+    expect(zustandPasst({ zustand: { checked: "true" } }, "unchecked")).toBe(false);
+    expect(zustandPasst({ zustand: { checked: "true" } }, "checked")).toBe(true);
+    expect(zustandPasst({ zustand: { expanded: "false" } }, "unexpanded")).toBe(true);
+    expect(zustandPasst({ zustand: { selected: "false" } }, "unselected")).toBe(true);
   });
 });

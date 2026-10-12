@@ -38,6 +38,7 @@
 //  avec sa note d'origine.
 // ============================================================
 import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { zitiertePfade } from "./schritte.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -76,7 +77,16 @@ export function katalogLesen(dir = REZEPTE_DIR) {
 /** Les valeurs qu'un gabarit exige et que le geste ne porte pas. */
 export function fehlendeWerte(rezept, geste) {
   const e = (geste && geste.eingabe) || {};
-  return (rezept.braucht || []).filter((k) => e[k] === undefined || e[k] === null || e[k] === "");
+  // `braucht`, PLUS les chemins que les pas du gabarit citent eux-mêmes
+  // (`${eingabe.id}`) : son auteur n'a pas à les répéter dans `braucht`, et un
+  // gabarit qui cite une valeur absente refuse le geste au lieu de viser une
+  // ancre à trou.
+  const zitiert = new Set();
+  for (const s of rezept.schritte || []) {
+    for (const k of Object.keys(s || {})) for (const pfad of zitiertePfade(s[k])) zitiert.add(pfad.split(".")[0]);
+  }
+  const alle = [...new Set([...(rezept.braucht || []), ...zitiert])];
+  return alle.filter((k) => e[k] === undefined || e[k] === null || e[k] === "");
 }
 
 /**

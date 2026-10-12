@@ -178,6 +178,12 @@ Les pas :
 
 Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
 
+**Et `${eingabe.<chemin>}` s'interpole À L'INTÉRIEUR de la chaîne**, depuis le 12.10 au soir. Mesure de CET : sur quinze portes sondées, treize étaient bloquées par la **structure** et non par les ancres, parce qu'une ligne de liste se vise par un sélecteur composé — `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]` (`WoerterbuchSchirm.jsx:56-64`), `mlv-storno-${eingabe.id}` (`MaterialLageVerbrauch.jsx:421-437`) — et la forme entière ne valait que pour une chaîne entière. Les deux formes coexistent, et elles ne font pas la même chose : `"$eingabe.n"` **garde le type** de la valeur (un nombre reste un nombre), `"${eingabe.n}"` rend une chaîne.
+
+`zustand` se résout comme l'ancre et la valeur, ce qui fait servir **un seul gabarit au retrait et à la rendue** (`{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`, la case cochée avant le clic, décochée après), et l'état attendu se dit dans les deux sens : `checked` comme `unchecked` (de même `unselected`, `unpressed`, `unexpanded`), lus dans les attributs et jamais dans un mot seul.
+
+**Un chemin cité qui ne se lit pas ne devient jamais du vide** : une ancre à trou cliquerait la mauvaise ligne, ou rien, et on appellerait ça un vert. Trois gardes : `pruefeSchritte` le dit **avant le premier clic** quand on lui donne `eingabe` ; le joueur transforme le refus en cause `rezept` au lieu de lever au milieu du geste ; et `fehlendeWerte` compte les chemins cités **en plus** de `braucht`, si bien qu'un gabarit qui cite `${eingabe.id}` l'exige sans que son auteur ait à le répéter.
+
 ### La répétition à sec, sans navigateur
 
 Le jeu à blanc réel (`spielen.mjs --trocken`) demande trois choses qui vivent sur le PC de Wilfrid et nulle part ailleurs : la copie figée servie en local, les trente états de session, et un Chrome. `probe.mjs` ne les remplace pas : il joue les **mêmes jours sur la doublure**, pour qu'on arrive au PC sans traîner une faute qui n'avait pas besoin d'un navigateur pour se voir.

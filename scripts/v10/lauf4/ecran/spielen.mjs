@@ -437,8 +437,13 @@ export class Spieler {
       return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}` });
     }
     const abgeleitet = this.trocken && !gefunden ? trockenSchritte(g) : null;
-    const schritte = gefunden ? schritteAufloesen(gefunden.schritte, g.eingabe) : abgeleitet;
-    const sf = schritte ? pruefeSchritte(schritte) : [];
+    // Un chemin cité qui ne se lit pas dans `eingabe` est un REFUS NOMMÉ, pas
+    // une exception au milieu du geste : `schritteAufloesen` lève, et c'est
+    // ici qu'on le transforme en cause `rezept` (classe I).
+    let schritte;
+    try { schritte = gefunden ? schritteAufloesen(gefunden.schritte, g.eingabe) : abgeleitet; }
+    catch (err) { return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas non résolus : ${err.message}` }); }
+    const sf = schritte ? pruefeSchritte(schritte, g.eingabe) : [];
     if (sf.length) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas illisibles : ${sf.join(" ; ")}` });
     if (this.bancAnker) {
       const anker = [...trockenAnker(schritte || []).geprueft, ...(g.rezept && g.rezept.anker) || []];

@@ -48,7 +48,10 @@ export function schritteAufloesen(schritte, eingabe) {
     const art = artVon(s);
     const out = { ...s };
     if (art && typeof s[art] === "string") out[art] = wertAufloesen(s[art], eingabe);
-    for (const k of ["wert", "text"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
+    // `zustand` se résout comme le reste depuis le 12.10 au soir : le même
+    // gabarit sert alors au retrait (case cochée avant le clic) et à la rendue
+    // (décochée), avec `{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`.
+    for (const k of ["wert", "text", "zustand"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
     return out;
   });
 }
@@ -72,11 +75,22 @@ export function schritteFuer(g, katalog = null, suche = null) {
 }
 
 /** Les fautes des pas (vide = jouables). */
-export function pruefeSchritte(schritte) {
+export function pruefeSchritte(schritte, eingabe = undefined) {
   const f = [];
   (schritte || []).forEach((s, i) => {
     const art = artVon(s);
     if (!art) { f.push(`pas ${i} : sorte inconnue (${Object.keys(s || {}).join(",") || "vide"})`); return; }
+    // LES CHEMINS CITÉS, quand on nous donne `eingabe` : un `${eingabe.x}` qui
+    // ne se lit pas ne devient jamais du vide, et la faute se dit AVANT le
+    // premier clic plutôt qu'en levant au milieu du geste.
+    if (eingabe !== undefined) {
+      for (const k of [art, "wert", "text", "zustand"]) {
+        for (const pfad of zitiertePfade(s[k])) {
+          try { wertAufloesen(`\${eingabe.${pfad}}`, eingabe); }
+          catch { f.push(`pas ${i} : ${k} cite \${eingabe.${pfad}}, que le geste ne porte pas`); }
+        }
+      }
+    }
     if (["klick", "doppelklick", "fuelle", "waehle", "warte", "lies"].includes(art) && !String(s[art] || "").trim()) f.push(`pas ${i} : ${art} sans ancre`);
     if (art === "fuelle" && s.wert === undefined) f.push(`pas ${i} : fuelle sans wert`);
     if (art === "waehle" && s.text === undefined && s.rang === undefined && s.wert === undefined) f.push(`pas ${i} : waehle sans text, rang ni wert`);
@@ -93,14 +107,54 @@ export function schreibt(s) {
 }
 
 /** « $eingabe.a.b » → la valeur dans `eingabe` ; toute autre valeur telle quelle. */
-export function wertAufloesen(v, eingabe) {
-  if (typeof v !== "string" || !v.startsWith("$eingabe.")) return v;
+// « ${eingabe.chemin} » : la forme interpolée, à l'intérieur d'une chaîne. Deux
+// constantes, parce que `test` veut une expression sans drapeau global (sinon
+// elle garde un `lastIndex` entre deux appels) et `matchAll` en exige un.
+const INTERPOL = /\$\{eingabe\.([A-Za-z0-9_$.]+)\}/;
+const INTERPOL_ALLE = /\$\{eingabe\.([A-Za-z0-9_$.]+)\}/g;
+
+/** Un chemin « a.b.c » lu dans `eingabe`, ou la faute nommée. */
+function pfadLesen(pfad, eingabe, ganz) {
   let x = eingabe;
-  for (const k of v.slice("$eingabe.".length).split(".")) {
-    if (x == null || !(k in Object(x))) throw new Error(`valeur introuvable : ${v}`);
+  for (const k of String(pfad).split(".")) {
+    if (x == null || !(k in Object(x))) throw new Error(`valeur introuvable : ${ganz}`);
     x = x[k];
   }
   return x;
+}
+
+/** Les chemins que `${eingabe.…}` cite dans une chaîne, dans l'ordre. */
+export const zitiertePfade = (v) => (typeof v !== "string" ? [] : [...v.matchAll(INTERPOL_ALLE)].map((m) => m[1]));
+
+/**
+ * Une valeur du DSL, résolue dans `eingabe`. DEUX FORMES, et la seconde a été
+ * ajoutée le 12.10 au soir sur la mesure de CET (15 portes sondées, 13
+ * bloquées par la STRUCTURE et non par les ancres) :
+ *
+ *   « $eingabe.chemin »                   la chaîne ENTIÈRE vaut la valeur, et
+ *                                         la valeur garde son type (un nombre
+ *                                         reste un nombre) ;
+ *   « …${eingabe.chemin}… »               INTERPOLÉE dans la chaîne, parce que
+ *                                         les lignes d'une liste se visent par
+ *                                         un sélecteur composé :
+ *                                         `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]`
+ *                                         (WoerterbuchSchirm.jsx:56-64),
+ *                                         `mlv-storno-${eingabe.id}`
+ *                                         (MaterialLageVerbrauch.jsx:421-437).
+ *
+ * Un chemin cité qui n'existe pas ne devient JAMAIS du vide : la faute est
+ * nommée, et `pruefeSchritte` la rend sans jouer (une ancre à trou cliquerait
+ * la mauvaise ligne, ou rien, et appellerait ça un vert).
+ */
+export function wertAufloesen(v, eingabe) {
+  if (typeof v !== "string") return v;
+  if (v.startsWith("$eingabe.") && !INTERPOL.test(v)) return pfadLesen(v.slice("$eingabe.".length), eingabe, v);
+  if (!INTERPOL.test(v)) return v;
+  return v.replace(INTERPOL_ALLE, (_, pfad) => {
+    const x = pfadLesen(pfad, eingabe, `\${eingabe.${pfad}}`);
+    if (x === null || x === undefined) throw new Error(`valeur introuvable : \${eingabe.${pfad}}`);
+    return String(x);
+  });
 }
 
 /** L'ancre de l'action, dans une liste de pas : celle du DERNIER pas qui agit. */
