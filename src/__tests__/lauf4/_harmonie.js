@@ -124,7 +124,22 @@ export const BREITEN = [375, 768, 1366, 2560];
  *  travail, ou une seconde révision par `refNachher` — ce qui permet de
  *  CALIBRER l'instrument sur une correction déjà faite dans l'histoire.
  */
-export async function avantApres({ pile: p, props, ctx = {}, ref = "HEAD", refNachher = null }) {
+export async function avantApres({ pile: p, props, ctx = {}, ref, refNachher = null }) {
+  // 12.10.2026 — UNE ANCRE MOUVANTE N'EST PAS UNE ANCRE. `ref` valait
+  // « HEAD » par défaut : une preuve écrite ainsi passe avant le commit, et
+  // se casse AU commit, parce que HEAD devient alors la révision qui PORTE
+  // la correction — le banc compare la correction à elle-même. Payé sur la
+  // première correction de la phase D (le champ de date), relevé par la
+  // coordination. L'ancre est donc obligatoire, figée, et nommée dans le
+  // banc : c'est le parent du commit qui corrige.
+  if (!ref) {
+    throw new Error("avantApres : `ref` est obligatoire — ancre la preuve à un "
+      + "commit FIGÉ (le parent de la correction), jamais à HEAD.");
+  }
+  if (/^head$/i.test(String(ref).trim())) {
+    throw new Error("avantApres : « HEAD » n'est pas une ancre — il bouge au "
+      + "commit et la preuve se compare alors à elle-même. Nomme le SHA.");
+  }
   const vorherCss = await feuilleVon(ref);
   const nachherCss = refNachher ? await feuilleVon(refNachher) : await feuilleJetzt();
   if (vorherCss === null) throw new Error(`la feuille d'avant est introuvable à « ${ref} »`);
@@ -198,7 +213,7 @@ export async function vorkommen(sel, { ref = null } = {}) {
 }
 
 /** Le même élément mesuré aux quatre largeurs de M3, dans les deux thèmes. */
-export async function ueberAlleBreiten({ els, props, ref = "HEAD", refNachher = null }) {
+export async function ueberAlleBreiten({ els, props, ref, refNachher = null }) {
   const out = [];
   for (const thema of ["hell", "dunkel"]) {
     for (const breite of BREITEN) {

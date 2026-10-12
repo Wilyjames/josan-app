@@ -113,7 +113,7 @@ describe("CALIBRAGE · Wortlaut 538 — l'instrument voit la correction de `.ja-
     const porteuses = v.filter((x) => x.props.includes("font-weight"));
     expect(porteuses.length).toBeGreaterThan(0);
     const [l] = await avantApres({
-      pile: pile("hell", ...cible), props: ["font-weight"], ctx: { breite: 375 },
+      pile: pile("hell", ...cible), props: ["font-weight"], ctx: { breite: 375 }, ref: AVANT,
     });
     expect(l.nachher.durch).toBe(".ja-pille");
   });
