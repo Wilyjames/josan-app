@@ -42,10 +42,23 @@ const LECTURES_EN_POST = [/\/rpc\/[a-z_]*lesen$/, /\/rpc\/[a-z_]*_holen$/, /\/au
 
 const inv = JSON.parse(readFileSync(`${W}/docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json`, "utf8")).elemente || [];
 const MIENS = ["einsatzleiter", "lohn", "fuhrpark", "kraftstoff", "master"];
+// --art : « ansicht » (les 68 vues, par défaut) ou « schirm-p5 ». Dix des 52
+// écrans P5 ont une adresse et s'auditent comme une vue ; les 42 autres sont
+// des panneaux internes, nommés dans P5-A-OUVRIR.json, et l'auditeur les écarte
+// de lui-même avec le verdict NON_ADRESSABLE.
+const ART = arg("--art", "ansicht");
 const vuesDuProfil = inv
-  .filter((x) => x.art === "ansicht")
+  .filter((x) => x.art === ART)
   .filter((v) => MIENS.find((m) => (v.profile || []).includes(m)) === PROFIL)
-  .map((v) => v.id);
+  .map((v) => v.id)
+  // Les panneaux internes sont écartés ICI, pas mesurés puis refusés quatre
+  // fois chacun : ils sont déjà inscrits, un par un, dans P5-A-OUVRIR.json et
+  // dans les 42 constats BEFUNDE. Les porter aussi dans le journal des mesures
+  // y mettrait des centaines de lignes qui n'apprennent rien.
+  .filter((id) => {
+    if (ART !== "schirm-p5") return true;
+    try { seite.schirmAdresse(id, "2026-12-03"); return true; } catch { return false; }
+  });
 const lot = vuesDuProfil.slice(DE, A);
 
 // CONDAMNÉES par l'ordre du 12.10 : le Tutorial est supprimé en entier et
@@ -131,6 +144,17 @@ try {
     const noter = (t) => (DE_MA_GARDE.test(t) ? ignorees.push(t) : rouges.push(t));
     page.on("pageerror", (e) => noter("pageerror: " + String(e.message).slice(0, 180)));
     page.on("console", (m) => { if (m.type() === "error") noter(m.text().slice(0, 180)); });
+    // « Failed to load resource: 500 » ne dit pas QUELLE requête : la console
+    // tait l'adresse. Sans elle, le défaut n'est pas corrigeable — on relève
+    // donc la réponse elle-même, méthode et chemin, jamais la query (elle
+    // porte des filtres, parfois des identifiants).
+    const reponsesEnEchec = [];
+    page.on("response", (r) => {
+      const c = r.status();
+      if (c < 400) return;
+      const u = r.url().replace(/\?.*/, "");
+      reponsesEnEchec.push(`${c} ${r.request().method()} ${u.replace(/^https?:\/\/[^/]+/, (m) => (/\.supabase\.co/.test(m) ? "<supabase>" : m))}`);
+    });
 
     const pose = await seite.ankommen(page, BASE, "/", { timeoutMs: 90000 });
     if (!pose.ok) { console.log(`  !! ${largeur}px : maison ${pose.ursache} — ${pose.grund}`); await ctx.close(); continue; }
@@ -157,6 +181,7 @@ try {
       }
       rouges.length = 0;
       ignorees.length = 0;
+      reponsesEnEchec.length = 0;
       await seite.navigieren(page, adr.pfad).catch(() => {});
       await attendreStable(page);
       // Le chargement se paie avant la montre : si l'app dit encore « wird
@@ -199,7 +224,7 @@ try {
         for (const t of m.tronques) trouves.push({ art: "texte_tronque", ...t });
         for (const v of m.vides) trouves.push({ art: "libelle_vide", ...v });
         for (const [k, v] of Object.entries(m.mots)) trouves.push({ art: "mot_suspect", motif: k, autour: v });
-        for (const r of [...new Set(rouges)]) trouves.push({ art: "console_erreur", texte: r });
+        for (const r of [...new Set(rouges)]) trouves.push({ art: "console_erreur", texte: r, requetes_en_echec: [...new Set(reponsesEnEchec)].slice(0, 6) });
         if (m.laedt) trouves.push({ art: "encore_en_chargement", note: "mesure prise sur un ecran qui dit encore se charger" });
 
         let capture = null;
