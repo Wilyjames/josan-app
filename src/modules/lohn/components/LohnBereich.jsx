@@ -1182,9 +1182,24 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               title={lohnDokumentSperrText(A.name, dokSperre)}>
               🔒 {dokSperre[0].typName || tt("Dokument")}
               {dokSperre.length > 1 ? ` +${dokSperre.length - 1}` : ""}</span>}
-          {darfFreigeben && !frei &&
-            <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben" onClick={onFreigeben}>
-              💶 {tt("Lohn freigeben")}</button>}
+          {/* n°472 (12.10.2026, constat VT2609 n°66) — LE BOUTON SE TAIT QUAND
+              LE CADENAS PARLE. Le jeton 🔒 juste au-dessus et ce bouton lisent
+              la MÊME autorité (`sperrGruende`, descendue en `dokSperre`), et
+              elle est aussi celle du pré-contrôle du clic : un bouton rendu
+              actif à côté du cadenas ne pouvait donc que se cogner au refus.
+              Il reste visible, et il dit pourquoi il ne part pas, avec la
+              phrase de la porte, mot pour mot (n°54). Les autres verrous de la
+              porte (ohneSatz, mois clos) ne se lisent pas ici : eux gardent
+              leur chemin, la question puis le refus de la porte. */}
+          {darfFreigeben && !frei && (() => {
+            const gesperrt = !!(dokSperre && dokSperre.length > 0);
+            return (
+              <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
+                disabled={gesperrt} aria-disabled={gesperrt || undefined}
+                title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}
+                onClick={onFreigeben}>
+                💶 {tt("Lohn freigeben")}</button>);
+          })()}
           {darfFreigeben && frei &&
             <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" onClick={onFreigabeZurueck}>
               ↩ {tt("Freigabe zurücknehmen")}</button>}

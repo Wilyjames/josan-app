@@ -108,6 +108,10 @@ function StatusChip({ status, tage }) {
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
+  // n°471 (Wortlaut 260) : le NOM ENTIER de qui signe le contrôle d'un
+  // document, bâti par l'hôte avec `unterzeichnerName`. `akteur` reste ce
+  // qu'il a toujours été, le profil qui agit pour le journal.
+  unterzeichner = "",
   // 01.10.2026 · S2 : les deux sources que cet écran n'a pas, et le geste
   // d'ouverture qui appartient à l'hôte. Voir la signature de
   // `VerwaltungBereich` pour le détail.
@@ -405,7 +409,8 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
               (strict ou non). Sans lui, le dossier jugerait au défaut de la
               maison et pourrait contredire le Wochenplan. */}
           {maId && <MaDokumente vw={vw} maId={maId} mitarbeiter={mitarbeiter} toast={toast}
-            akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} einstellungen={einstellungen} />}
+            akteur={akteur} unterzeichner={unterzeichner} rolle={rolle} darfRueckweg={darfRueckweg}
+            einstellungen={einstellungen} />}
         </div>
       </section>
     </div>
@@ -792,7 +797,7 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
   );
 }
 
-function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false,
+function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "", rolle = "", darfRueckweg = false,
   einstellungen = null }) {
   //  Le repli `|| {}` fabriquait un objet NEUF a chaque rendu, ce qui faisait
   //  changer la dependance ci-dessous a chaque fois : la memorisation ne
@@ -1020,8 +1025,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
         notiz = a.text;
       }
       const vorher = stempelNehmen();
-      await vw.dokumentPruefen({ id: d.id, status,
-        akteur: (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung", notiz });
+      // n°471 (Wortlaut 260) : « une signature nomme une personne ou rien ».
+      // Le nom ENTIER du profil Dispo, sinon l'adresse du compte, sinon RIEN :
+      // le prénom seul du Verlauf ne distinguait pas deux homonymes, et le
+      // repli « Verwaltung » écrivait un RÔLE là où un homme doit être nommé.
+      // Vide, le journal garde l'acteur de session (logEreignis le reprend) et
+      // l'écran dit que le contrôle n'est pas signé.
+      await vw.dokumentPruefen({ id: d.id, status, akteur: clean(unterzeichner) || null, notiz });
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       toast && toast("✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));
@@ -1190,7 +1200,12 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
               return (<div className="kf-item-z">
                 <span className={"kf-chip " + (pr === "geprueft" ? "gruen" : pr === "ungeprueft" ? "orange" : "rot")}>
                   {pr === "geprueft" ? "✓ " : "⚠ "}{tt(PRUEF_LABEL[pr] || pr)}
-                  {d.pruefung && d.pruefung.wer ? ` · ${d.pruefung.wer} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
+                  {/* n°471 : « personne ayant vérifié ; DATE de vérification ».
+                      Sans nom, la date partait avec lui et le contrôle n'avait
+                      plus d'heure du tout. Elle reste, et l'absence de nom se
+                      lit au lieu de se deviner. */}
+                  {d.pruefung && d.pruefung.am
+                    ? ` · ${d.pruefung.wer || tt("ohne Namen")} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
                 <span className="grow" />
                 <span className="no-print">
                   {pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
@@ -2700,6 +2715,12 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
 const VORSCHAU_SCHICHT_FENSTER = 5;
 
 export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null, drole = "",
+  // n°471 (Wortlaut 260) : `unterzeichner` est le NOM ENTIER de qui signe —
+  // le profil Dispo, sinon l'adresse du compte, jamais un libellé de rôle.
+  // L'hôte le bâtit avec `unterzeichnerName`, comme pour PhaseCTor. Absent,
+  // le contrôle d'un document reste non signé et l'écran le dit : il ne se
+  // replie pas sur `akteur`, qui est un rôle.
+  unterzeichner = "",
   // ------------------------------------------------------------
   //  01.10.2026 · S2 (Wortlaut 274) — LES DEUX SOURCES QUE CET ECRAN N A PAS.
   //
@@ -2786,6 +2807,6 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "bestaetigungen": return <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} />;
     case "dokumente":
     default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
-      weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} />;
+      unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} />;
   }
 }
