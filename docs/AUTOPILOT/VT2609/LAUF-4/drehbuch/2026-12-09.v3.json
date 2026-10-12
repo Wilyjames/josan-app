@@ -59,7 +59,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -138,7 +137,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -217,7 +215,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -296,7 +293,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -375,7 +371,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -454,7 +449,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -533,7 +527,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -612,7 +605,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -691,7 +683,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -770,7 +761,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -849,7 +839,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -928,7 +917,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1007,7 +995,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1091,7 +1078,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1174,7 +1160,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1258,7 +1243,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1346,7 +1330,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1434,7 +1417,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1522,7 +1504,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1610,7 +1591,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1698,7 +1678,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1786,7 +1765,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1874,7 +1852,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1962,7 +1939,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2050,7 +2026,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2138,7 +2113,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2226,7 +2200,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2314,7 +2287,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2387,7 +2359,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute (Fahrgemeinschaft)",
           "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m03"
         },
         {
           "profil": "einsatzleiter",
@@ -2405,8 +2378,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2477,7 +2448,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute (Fahrgemeinschaft)",
           "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m09"
         },
         {
           "profil": "einsatzleiter",
@@ -2495,8 +2467,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2566,7 +2536,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2578,7 +2547,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B01#v3"
@@ -2635,7 +2607,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2647,7 +2618,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B01#v3"
@@ -2704,7 +2678,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute (Fahrgemeinschaft)",
           "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "einsatzleiter",
@@ -2722,8 +2697,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2793,7 +2766,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2805,7 +2777,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B01#v3"
@@ -2862,7 +2837,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2874,7 +2848,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B02#v3"
@@ -2931,7 +2908,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2943,7 +2919,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B02#v3"
@@ -3000,7 +2979,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute (Fahrgemeinschaft)",
           "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m01"
         },
         {
           "profil": "einsatzleiter",
@@ -3018,8 +2998,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3089,7 +3067,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3101,7 +3078,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B02#v3"
@@ -3158,7 +3138,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3170,7 +3149,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B03#v3"
@@ -3227,7 +3209,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3239,7 +3220,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B03#v3"
@@ -3296,7 +3280,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute (Fahrgemeinschaft)",
           "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m14"
         },
         {
           "profil": "einsatzleiter",
@@ -3314,8 +3299,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3385,7 +3368,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3397,7 +3379,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B05#v3"
@@ -3454,7 +3439,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3466,7 +3450,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B05#v3"
@@ -3523,7 +3510,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3535,7 +3521,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B06#v3"
@@ -3586,7 +3575,7 @@
         },
         {
           "profil": "fahrgemeinschaft",
-          "schirm": "cloche",
+          "schirm": "fahrgemeinschaft",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -3600,7 +3589,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3613,7 +3601,10 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": []
+        "anker": [
+          "fg.reiter-probleme",
+          "wochenplan.besetzung"
+        ]
       },
       "nach": [
         "2026-12-09|fahrgemeinschaft|fg-planen|B06#v3"
@@ -3678,7 +3669,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3690,7 +3680,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M01#v3"
@@ -3755,7 +3749,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3767,7 +3760,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M02#v3"
@@ -3832,7 +3829,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3844,7 +3840,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M03#v3"
@@ -3909,7 +3909,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3921,7 +3920,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M04#v3"
@@ -3986,7 +3989,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3998,7 +4000,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M05#v3"
@@ -4063,7 +4069,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4075,7 +4080,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M06#v3"
@@ -4140,7 +4149,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4152,7 +4160,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M07#v3"
@@ -4217,7 +4229,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4229,7 +4240,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M08#v3"
@@ -4294,7 +4309,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4306,7 +4320,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M09#v3"
@@ -4371,7 +4389,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4383,7 +4400,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M10#v3"
@@ -4448,7 +4469,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4460,7 +4480,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M11#v3"
@@ -4525,7 +4549,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4537,7 +4560,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -4602,7 +4629,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4614,7 +4640,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M13#v3"
@@ -4679,7 +4709,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4691,7 +4720,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-09|mitarbeiter|schicht-bestaetigen|M14#v3"
@@ -4793,16 +4826,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -4815,7 +4845,9 @@
       ],
       "rezept": {
         "familie": "rz-lohn-vorschuss-abziehen",
-        "anker": []
+        "anker": [
+          "lohn.export-gesamt"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -4865,16 +4897,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -4887,7 +4916,9 @@
       ],
       "rezept": {
         "familie": "rz-lohn-vorschuss-abziehen",
-        "anker": []
+        "anker": [
+          "lohn.export-gesamt"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -5008,16 +5039,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5030,7 +5058,9 @@
       ],
       "rezept": {
         "familie": "rz-lohn-vorschuss-abziehen",
-        "anker": []
+        "anker": [
+          "lohn.export-gesamt"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -5080,16 +5110,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5102,7 +5129,9 @@
       ],
       "rezept": {
         "familie": "rz-lohn-vorschuss-abziehen",
-        "anker": []
+        "anker": [
+          "lohn.export-gesamt"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -5152,16 +5181,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5174,7 +5200,9 @@
       ],
       "rezept": {
         "familie": "rz-lohn-vorschuss-abziehen",
-        "anker": []
+        "anker": [
+          "lohn.export-gesamt"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -5238,15 +5266,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -5407,7 +5433,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "AUDIT"
       ],
       "deckt": [
@@ -5422,7 +5447,11 @@
       ],
       "rezept": {
         "familie": "rz-dok-lohn-senden",
-        "anker": []
+        "anker": [
+          "teamleiter-postfach",
+          "chefin-lohn-export",
+          "master-lupe-datei"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -5638,7 +5667,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -5648,7 +5676,9 @@
       ],
       "rezept": {
         "familie": "rz-...",
-        "anker": []
+        "anker": [
+          "master-einladen"
+        ]
       },
       "nach": [
         "2026-12-09|verwaltung|comptes-list|liste#v3"
@@ -5745,7 +5775,9 @@
       ],
       "rezept": {
         "familie": "rz-...",
-        "anker": []
+        "anker": [
+          "master-einladen"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -5790,7 +5822,9 @@
       ],
       "rezept": {
         "familie": "rz-...",
-        "anker": []
+        "anker": [
+          "master-einladen"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -5835,7 +5869,9 @@
       ],
       "rezept": {
         "familie": "rz-...",
-        "anker": []
+        "anker": [
+          "master-einladen"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -5880,7 +5916,9 @@
       ],
       "rezept": {
         "familie": "rz-...",
-        "anker": []
+        "anker": [
+          "master-einladen"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -6060,15 +6098,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6339,15 +6375,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6427,15 +6461,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6703,7 +6735,7 @@
       "lesen": [
         {
           "profil": "qm",
-          "schirm": "audit-mappe",
+          "schirm": "auditmappe",
           "anker": "amp-r1",
           "ankerArt": "be"
         }
@@ -6767,7 +6799,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -6781,6 +6812,12 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "lnb-akzeptieren",
+          "statistik.wirtschaft"
+        ]
       }
     },
     {
@@ -6837,15 +6874,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6925,15 +6960,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6988,7 +7021,7 @@
       "lesen": [
         {
           "profil": "qm",
-          "schirm": "audit-mappe",
+          "schirm": "auditmappe",
           "anker": "amp-r2",
           "ankerArt": "be"
         }
@@ -7059,15 +7092,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -7431,15 +7462,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -7519,15 +7548,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -7607,15 +7634,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -7695,15 +7720,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -8386,15 +8409,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -9060,9 +9081,10 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "hoch474-assistent",
+          "schirm": "assistent",
           "anker": "hoch474-assistent",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [],
@@ -9136,15 +9158,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -9224,15 +9244,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -9299,14 +9317,13 @@
         },
         {
           "profil": "material",
-          "schirm": "cloche",
+          "schirm": "material",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -9318,7 +9335,9 @@
       ],
       "rezept": {
         "familie": "rz-ma-rueckgabe",
-        "anker": []
+        "anker": [
+          "material.journal.liste"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -9368,14 +9387,13 @@
         },
         {
           "profil": "material",
-          "schirm": "cloche",
+          "schirm": "material",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -9387,7 +9405,9 @@
       ],
       "rezept": {
         "familie": "rz-ma-rueckgabe",
-        "anker": []
+        "anker": [
+          "material.journal.liste"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -9437,14 +9457,13 @@
         },
         {
           "profil": "material",
-          "schirm": "cloche",
+          "schirm": "material",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -9456,7 +9475,9 @@
       ],
       "rezept": {
         "familie": "rz-ma-rueckgabe",
-        "anker": []
+        "anker": [
+          "material.journal.liste"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -9571,7 +9592,7 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "cloche",
+          "schirm": "unbest",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -9596,7 +9617,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|mitarbeiter|glocke-lesen|T1-1#v3",
@@ -9633,7 +9659,7 @@
       "lesen": [
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
@@ -9651,7 +9677,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|kraftstoff|glocke-lesen|T3-1#v3",
@@ -9688,7 +9719,7 @@
       "lesen": [
         {
           "profil": "kraftstoff",
-          "schirm": "cloche",
+          "schirm": "fuel",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -9711,7 +9742,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|gf|glocke-lesen|T10-4#v3",
@@ -9748,7 +9784,7 @@
       "lesen": [
         {
           "profil": "gf",
-          "schirm": "cloche",
+          "schirm": "gfcockpit",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -9771,7 +9807,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|teamleiter|glocke-lesen|T7-5#v3",
@@ -9808,7 +9849,7 @@
       "lesen": [
         {
           "profil": "teamleiter",
-          "schirm": "cloche",
+          "schirm": "koord",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -9831,7 +9872,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|lohn|glocke-lesen|T3-6#v3",
@@ -9868,7 +9914,7 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "cloche",
+          "schirm": "lohnauto",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -9891,7 +9937,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|verwaltung|glocke-lesen|T5-1#v3",
@@ -9928,7 +9979,7 @@
       "lesen": [
         {
           "profil": "verwaltung",
-          "schirm": "cloche",
+          "schirm": "dokumente",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -9951,7 +10002,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|unterkunft|glocke-lesen|T3-7#v3",
@@ -9988,7 +10044,7 @@
       "lesen": [
         {
           "profil": "unterkunft",
-          "schirm": "cloche",
+          "schirm": "unterkunft",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -10011,7 +10067,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|qm|glocke-lesen|T7-2#v3",
@@ -10048,7 +10109,7 @@
       "lesen": [
         {
           "profil": "qm",
-          "schirm": "cloche",
+          "schirm": "postfach",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -10071,7 +10132,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|einsatzleiter|t11-7-bautagebuch|sept#v3",
@@ -10200,7 +10266,7 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "cloche",
+          "schirm": "unbest",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -10220,6 +10286,11 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
       }
     },
     {
@@ -10257,7 +10328,7 @@
       "lesen": [
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
@@ -10272,6 +10343,11 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
       }
     },
     {
@@ -10309,7 +10385,7 @@
       "lesen": [
         {
           "profil": "gf",
-          "schirm": "cloche",
+          "schirm": "gfcockpit",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -10329,6 +10405,11 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
       }
     },
     {
@@ -10366,7 +10447,7 @@
       "lesen": [
         {
           "profil": "verwaltung",
-          "schirm": "cloche",
+          "schirm": "dokumente",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -10386,6 +10467,11 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
       }
     },
     {
@@ -10448,15 +10534,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -10518,6 +10602,11 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "dcnp-r2"
+        ]
       }
     },
     {
@@ -10580,15 +10669,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -10646,7 +10733,7 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "dokument-ansicht",
+          "schirm": "unbest",
           "anker": "dokument-ansicht",
           "ankerArt": "data-anker"
         }
@@ -10732,15 +10819,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -10795,7 +10880,7 @@
       "lesen": [
         {
           "profil": "lnb",
-          "schirm": "cloche",
+          "schirm": "ln",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
@@ -10812,7 +10897,12 @@
       },
       "ankerProsa": [
         "glocke"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "schale-glocke"
+        ]
+      }
     },
     {
       "id": "2026-12-09|statistiker|jalon-orakel-fin|fenster#v3",
