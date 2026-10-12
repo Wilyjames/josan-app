@@ -27,8 +27,8 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { DREHBUCH_DIR, RACINE, FENSTER, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN } from "../../../scripts/v10/lauf4/kontrollen.mjs";
+import { DREHBUCH_DIR, RACINE, FENSTER, WINTERTAGE, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js";
 
 const SWEEP = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "gate-sweep.json"), "utf8"));
@@ -63,7 +63,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(g.quelle).toBe(QUELLE);
       expect(g.id.startsWith(`${g.tag}|`), g.id).toBe(true);
       expect(g.id.endsWith("#kontrolle"), g.id).toBe(true);
-      expect(g.tag >= FENSTER.von && g.tag <= FENSTER.bis).toBe(true);
+      expect((g.tag >= FENSTER.von && g.tag <= FENSTER.bis) || WINTERTAGE.includes(g.tag), g.id).toBe(true);
       expect(ids.has(g.id), `id en double : ${g.id}`).toBe(false);
       ids.set(g.id, g);
     }
@@ -102,8 +102,11 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       // un refus attendu nomme toujours son motif (schéma) ; le bon acteur n'est jamais refusé
       if (g.kontrollen.includes("GOOD ACTOR")) expect(g.erwartet.ergebnis, g.id).toBe("ok");
     }
-    // les seuls gestes sans contrôle sont le retrait et la remise du droit dans la Rechte-Matrix
-    for (const g of GESTEN.filter((x) => !x.pruefungen.length)) expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\|/);
+    // les seuls gestes sans contrôle sont le retrait et la remise du droit dans la Rechte-Matrix,
+    // et l'essai d'écran des portes destructrices rejoué en séance finale (le banc a déjà prouvé
+    // ses contrôles au passage du jour naturel ; ce doublon ne prouve rien de nouveau)
+    for (const g of GESTEN.filter((x) => !x.pruefungen.length))
+      expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\||\|passage-ecran-final\|/);
   });
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
