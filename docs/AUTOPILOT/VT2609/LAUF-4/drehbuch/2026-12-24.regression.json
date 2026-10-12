@@ -37,15 +37,16 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "wochenplan",
+          "schirm": "plan",
           "anker": "einsatzleiter-plan-semaine-naviguer",
           "zustand": "KW 52 : 25.12 et 26.12 marqués Feiertag"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "plan",
+          "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "zustand": "le prochain jour de travail affiché n'est ni le 25.12 ni le 26.12"
+          "zustand": "le prochain jour de travail affiché n'est ni le 25.12 ni le 26.12",
+          "konto": "p-vt2609-m01"
         }
       ],
       "deckt": [

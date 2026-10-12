@@ -37,9 +37,10 @@
       "lesen": [
         {
           "profil": "mitarbeiter",
-          "schirm": "stunden",
+          "schirm": "ma:stunden",
           "anker": "mitarbeiter-stunden",
-          "zustand": "25.12 : Feiertag"
+          "zustand": "25.12 : Feiertag",
+          "konto": "p-vt2609-m01"
         }
       ],
       "deckt": [

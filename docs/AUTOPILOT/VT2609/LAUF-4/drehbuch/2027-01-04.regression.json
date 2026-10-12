@@ -47,19 +47,20 @@
       "lesen": [
         {
           "profil": "verwaltung",
-          "schirm": "urlaub-verwaltung",
+          "schirm": "urlaubverw",
           "anker": "verwaltung-urlaubskonto-bearbeiten",
           "zustand": "2027 ouvert, reste reporté, date de péremption du report affichée"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "stunden",
+          "schirm": "ma:stunden",
           "anker": "mitarbeiter-stunden",
-          "zustand": "le même reste que la Verwaltung"
+          "zustand": "le même reste que la Verwaltung",
+          "konto": "p-vt2609-m01"
         },
         {
           "profil": "teamleiter",
-          "schirm": "antraege",
+          "schirm": "antr",
           "anker": "teamleiter-antrag-urlaub",
           "zustand": "le reste lu pour décider un Urlaub de 2027 est le même"
         }
@@ -68,7 +69,19 @@
         "tor:verwaltungRepository.urlaubJahrUebernehmen",
         "funktion:BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
       ],
-      "text": "À la reprise du 04.01, la Verwaltung fait passer le compte d'Urlaub de M01 en 2027 : le reste est reporté une seule fois, le même chiffre chez M01 et au Teamleiter"
+      "text": "À la reprise du 04.01, la Verwaltung fait passer le compte d'Urlaub de M01 en 2027 : le reste est reporté une seule fois, le même chiffre chez M01 et au Teamleiter",
+      "rezept": {
+        "schritte": [
+          {
+            "klick": "verwaltung-urlaubskonto-bearbeiten"
+          }
+        ],
+        "schirm": "urlaubverw",
+        "quelle": "l ancre que la Verwaltung lit dans ce geste : le compte d Urlaub se modifie la (pose par K7)",
+        "ankerVorschlag": [
+          "verwaltung-urlaubskonto-bearbeiten"
+        ]
+      }
     },
     {
       "quelle": "regression",
@@ -101,15 +114,16 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "nachweis",
+          "schirm": "lohnmonat › nachweis",
           "anker": "lohn-nachweis-azk",
           "zustand": "janvier : Vormonat = NEU de décembre"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "stunden",
+          "schirm": "ma:stunden",
           "anker": "mitarbeiter-stunden",
-          "zustand": "le même solde"
+          "zustand": "le même solde",
+          "konto": "p-vt2609-m01"
         }
       ],
       "deckt": [

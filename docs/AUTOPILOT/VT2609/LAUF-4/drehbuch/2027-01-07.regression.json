@@ -39,7 +39,7 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn-monat",
+          "schirm": "lohnmonat",
           "anker": "lohn-freigabe-zurueck",
           "zustand": "refus affiché avec son motif ; la Freigabe de M01 reste en place"
         }
@@ -48,7 +48,17 @@
         "tor:lohnRepository.freigabeZuruecknehmen",
         "funktion:BE|lohn|lohn-freigabe-zurueck"
       ],
-      "text": "Le lendemain de la seconde clôture, la Lohn tente de retirer la Freigabe de décembre de M01 : refus, le motif nomme le mois et le chemin (le rouvrir)"
+      "text": "Le lendemain de la seconde clôture, la Lohn tente de retirer la Freigabe de décembre de M01 : refus, le motif nomme le mois et le chemin (le rouvrir)",
+      "rezept": {
+        "anker": [
+          "lohn-freigabe-zurueck"
+        ],
+        "schirm": "lohnmonat",
+        "quelle": "inventaire BE|lohn|lohn-freigabe-zurueck « Lohn-Monat › Freigabe zurücknehmen » (pose par K7)",
+        "ankerVorschlag": [
+          "lohn-freigabe-zurueck"
+        ]
+      }
     }
   ]
 }

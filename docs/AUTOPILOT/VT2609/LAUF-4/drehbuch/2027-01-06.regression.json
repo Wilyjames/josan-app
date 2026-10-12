@@ -41,22 +41,35 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn-monat",
+          "schirm": "lohnmonat",
           "anker": "lohn-freigeben",
           "zustand": "M01 décembre : freigegeben"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "stunden",
+          "schirm": "ma:stunden",
           "anker": "mitarbeiter-stunden",
-          "zustand": "décembre de M01 libéré"
+          "zustand": "décembre de M01 libéré",
+          "konto": "p-vt2609-m01"
         }
       ],
       "deckt": [
         "tor:lohnRepository.freigeben",
         "funktion:BE|lohn|lohn-freigeben"
       ],
-      "text": "Avant de fermer décembre, la Lohn libère le Lohn de décembre de M01"
+      "text": "Avant de fermer décembre, la Lohn libère le Lohn de décembre de M01",
+      "rezept": {
+        "schritte": [
+          {
+            "klick": "lohn-freigeben"
+          }
+        ],
+        "schirm": "lohnmonat",
+        "quelle": "inventaire BE|lohn|lohn-freigeben « Lohn-Monat › Lohn freigeben » (pose par K7)",
+        "ankerVorschlag": [
+          "lohn-freigeben"
+        ]
+      }
     },
     {
       "quelle": "regression",
@@ -99,13 +112,13 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "monatsabschluss",
+          "schirm": "lohnmonat › monatsabschluss",
           "anker": "lohn-abschluss-schliessen",
           "zustand": "décembre fermé, novembre toujours fermé"
         },
         {
           "profil": "statistiker",
-          "schirm": "rentabilitaet",
+          "schirm": "rentab",
           "anker": "statistiker-periode",
           "zustand": "décembre verrouillé"
         }
@@ -114,7 +127,19 @@
         "tor:abschlussRepository.schliessen",
         "funktion:BE|lohn|lohn-abschluss-schliessen · H2|lohn|lohn-abschluss-schliessen"
       ],
-      "text": "Le 06.01, troisième jour ouvré, la Lohn ferme décembre : la seconde clôture du test, novembre reste fermé"
+      "text": "Le 06.01, troisième jour ouvré, la Lohn ferme décembre : la seconde clôture du test, novembre reste fermé",
+      "rezept": {
+        "schritte": [
+          {
+            "klick": "lohn-abschluss-schliessen"
+          }
+        ],
+        "schirm": "lohnmonat › monatsabschluss",
+        "quelle": "inventaire BE|lohn|lohn-abschluss-schliessen « Monatsabschluss › fermer le mois » ; MonatsAbschluss.jsx ne porte aucune ancre, le nom reste a resoudre (pose par K7)",
+        "ankerVorschlag": [
+          "lohn-abschluss-schliessen"
+        ]
+      }
     },
     {
       "quelle": "regression",
@@ -150,13 +175,13 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn-monat",
+          "schirm": "lohnmonat",
           "anker": "lohn-export-datev",
           "zustand": "DATEV de décembre égal au Lohn-Monat"
         },
         {
           "profil": "gf",
-          "schirm": "lohn-monat",
+          "schirm": "lohnmonat",
           "anker": "chefin-lohn-export",
           "zustand": "le même fichier, les mêmes sommes"
         }

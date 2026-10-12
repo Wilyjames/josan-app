@@ -42,15 +42,16 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn-monat",
+          "schirm": "lohnmonat",
           "anker": "lohn-monat-ouvrir",
           "zustand": "décembre ouvert, Feiertage 25.12 et 26.12 comptés"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "stunden",
+          "schirm": "ma:stunden",
           "anker": "mitarbeiter-stunden",
-          "zustand": "le même Feiertag, la même catégorie"
+          "zustand": "le même Feiertag, la même catégorie",
+          "konto": "p-vt2609-m01"
         }
       ],
       "deckt": [

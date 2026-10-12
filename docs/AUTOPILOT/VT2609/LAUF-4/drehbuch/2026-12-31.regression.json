@@ -37,15 +37,16 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "wochenplan",
+          "schirm": "plan",
           "anker": "einsatzleiter-plan-semaine-naviguer",
           "zustand": "KW 53 à cheval sur deux années, puis KW 1"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "plan",
+          "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "zustand": "la date du prochain jour porte la bonne année"
+          "zustand": "la date du prochain jour porte la bonne année",
+          "konto": "p-vt2609-m01"
         }
       ],
       "deckt": [
