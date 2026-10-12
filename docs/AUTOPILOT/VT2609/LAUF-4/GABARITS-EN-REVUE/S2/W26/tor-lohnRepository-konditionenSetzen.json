@@ -1,0 +1,16 @@
+{
+  "familie": "tor-lohnRepository-konditionenSetzen",
+  "schirm": "loehne",
+  "braucht": ["kondition"],
+  "toren": ["lohnRepository.konditionenSetzen"],
+  "schritte": [
+    { "warte": "kondition.schirm" },
+    { "waehle": "kondition.art", "wert": "$eingabe.kondition.art" },
+    { "waehle": "kondition.mitarbeiter", "wert": "$eingabe.kondition.mitarbeiterId" },
+    { "fuelle": "kondition.betrag", "wert": "$eingabe.kondition.wert" },
+    { "fuelle": "kondition.gueltig-ab", "wert": "$eingabe.kondition.gueltigAb" },
+    { "fuelle": "kondition.notiz", "wert": "$eingabe.kondition.notiz" },
+    { "klick": "kondition.speichern" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:13942 : <KonditionenGueltigAb .../> EST le corps de la vue « loehne » (commentaire ligne 13934 : « Cette fonction EST la vue « loehne »). src/modules/lohn/components/KonditionenGueltigAb.jsx : formulaire pur (aucune liste à filtrer) — kondition.art (JosanWahl, ligne 203-210), kondition.mitarbeiter (JosanWahl, ligne 192-198, vidé/désactivé si art ne porte pas de mitarbeiter), kondition.betrag (ligne 225-228), kondition.gueltig-ab (DatumFeld, ligne 234-236), kondition.notiz (ligne 241-243), kondition.speichern (bouton, ligne 271-275) qui appelle setzen.mutate({...entwurf, wert:Number(...)}) → mutationFn (ligne 114) : lohnRepository.konditionenSetzen({kondition:k, drole}). L'ordre (art avant mitarbeiter) suit le onChange de kondition.art qui vide mitarbeiterId quand konditionOhneMitarbeiter(art) est vrai (ligne 205-208) ; pour grundlohn (l'exemple du dossier), mitarbeiter reste nécessaire et n'est pas vidé. braucht=[\"kondition\"] (clef de premier niveau unique, règle 5) ; schluessel (kondition.funktion, désactivé pour grundlohn) n'est pas rempli — doute ci-dessous."
+}

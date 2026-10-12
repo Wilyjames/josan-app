@@ -1,0 +1,34 @@
+S2 · W26 · fini
+
+⚠ PORTE DESTRUCTRICE DANS CE LOT : dateienRepository.baustelleArchivieren. Son gabarit est posé
+dans destructeur/ (PAS dans le lot ordinaire) : il rejoue la suppression COMPLÈTE et IRRÉVERSIBLE
+d'une Baustelle (src/lib/baustelleCascade.js:1437, bouton App.jsx:9759-9761 « Baustelle überall
+löschen: alle Wochen, mit allem, was dazugehört », confirmation qui dit elle-même « Dieser Schritt
+ist unwiderruflich » et « betrifft die ganze Anwendung »). À CET de décider s'il doit être posé au
+catalogue de jeu réel, vu le rayon de l'action (toutes les semaines, tous les magasins) au-delà de
+la seule archive de fichiers que la porte nomme.
+
+Aucun autre défaut de l'app croisé dans le périmètre lu de ce lot.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W26, SANS destructeur/) :
+jouables 2691 -> 2694 ; devenus jouables 3 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+destructeur/ seul (jamais mêlé au lot) : jouables 2691 -> 2691 ; devenus jouables 0 ; DEVENUS FAUTIFS 0 ;
+fautes nouvelles 0 — la porte reste bloquée par des fautes hors de mon ressort (lecteur …, essai par
+la base, WRONG ACTOR : défauts du Drehbuch/FAKTEN, pas de l'écran).
+ancres.mjs : toutes les ancres se retrouvent dans src/ (lot et destructeur/ vérifiés séparément).
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour les portes écrites.
+
+2 gabarits écrits (12 portes au registre, _registre.txt) :
+- lohnRepository.konditionenSetzen — écran loehne, formulaire pur (Stundenlöhne › Konditionen mit Gültig-ab).
+- dateienRepository.baustelleArchivieren — DANS destructeur/, voir avertissement ci-dessus.
+
+10 portes non écrites, avec cause (détail dans _registre.txt) :
+- lnPostfachRepository.kwOeffnen — (i) même obstacle que kwSchliessen (W25) : semaine dérivée d'une date, pas de eingabe.kw sans arithmétique.
+- dateienRepository.fotoVerschieben, fotoLoeschen, fotoWiederherstellen, fotoHinzufuegen — (iv) baustelleKey est une clef composite opaque (« <week.tag>|<bi> ») sans levier de filtre/recherche pour la résoudre ; fotoHinzufuegen en plus suppose un fichier déjà téléversé (aucun pas d'upload dans schritte.mjs).
+- dateienRepository.statusSetzen, statusEntfernen — (iv) dateiId opaque, aucun texte filtrable correspondant dans eingabe.
+- lohnRepository.freigabeZuruecknehmen — (iv) mitarbeiterId est un id interne, pas le nom affiché ; aucun levier pour viser la bonne ligne.
+- lohnRepository.konfigSetzen — (iv) case à cocher sans ancre, un clic l'inverse et l'état de départ n'est pas garanti.
+- lohnRepository.vmaRegelSetzen — (iv) champs sans aucune ancre propre, seulement la classe générique .inp partagée par tout l'écran.
+
+Doute principal :
+- konditionenSetzen : le champ "funktion" (schluessel) n'est pas rempli — désactivé pour grundlohn (l'exemple du dossier), mais nécessaire pour d'autres art de kondition ; à vérifier si le catalogue applique ce gabarit à une variante où schluessel compte.
