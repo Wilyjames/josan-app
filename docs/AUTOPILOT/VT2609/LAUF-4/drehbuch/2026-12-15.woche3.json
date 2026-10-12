@@ -5034,7 +5034,7 @@
    "herkunft": "K7 woche3",
    "modul": "zeitbefund",
    "tor": "mutiereAnwesen",
-   "torOrt": "src/legacy/App.jsx:2105",
+   "torOrt": "src/legacy/App.jsx:2113",
    "eingabe": {
     "tab": "plan",
     "knopf": "🏁 Feierabend",
@@ -5107,7 +5107,7 @@
    "herkunft": "K7 woche3",
    "modul": "zeitbefund",
    "tor": "mutiereAnwesen",
-   "torOrt": "src/legacy/App.jsx:2105",
+   "torOrt": "src/legacy/App.jsx:2113",
    "eingabe": {
     "tab": "plan",
     "knopf": "🏁 Feierabend",
@@ -5180,7 +5180,7 @@
    "herkunft": "K7 woche3",
    "modul": "zeitbefund",
    "tor": "mutiereAnwesen",
-   "torOrt": "src/legacy/App.jsx:2105",
+   "torOrt": "src/legacy/App.jsx:2113",
    "eingabe": {
     "tab": "plan",
     "knopf": "🏁 Feierabend",

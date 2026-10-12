@@ -68,7 +68,7 @@
       "herkunft": "K7 stoerung S21",
       "modul": "rechte",
       "tor": "rechte.schreibrechtSetzen",
-      "torOrt": "src/legacy/App.jsx:2396",
+      "torOrt": "src/legacy/App.jsx:2404",
       "eingabe": {
         "bereich": "Kosten-Zuordnung",
         "rolle": "Statistiker",
@@ -345,7 +345,7 @@
       "herkunft": "K7 stoerung S21",
       "modul": "rechte",
       "tor": "rechte.schreibrechtZuruecksetzen",
-      "torOrt": "src/legacy/App.jsx:2396",
+      "torOrt": "src/legacy/App.jsx:2404",
       "eingabe": {
         "bereich": "Kosten-Zuordnung",
         "geste": "Standard"
