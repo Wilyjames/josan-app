@@ -710,3 +710,48 @@ Wilfrid.
 
 Le socle est sain à une décision près : **31 454 essais verts, un seul rouge, nommé, attendu et
 sans autre occurrence dans la suite complète**. Rien d'autre ne retient le test.
+
+## 22. Famille 4 close — tête `0a8d30c99` : le socle est sain
+
+Mesure ciblée, comme proposé en §21 : inutile de rejouer 31 464 essais pour un oracle
+re-dérivé. Arbre vérifié propre, build fait. Tête réelle identique à celle nommée :
+`0a8d30c99` (21:19:36, « La décision de Wilfrid appliquée : le geste d'argent de K7 entre à
+l'oracle, et les portes 5 et 6 tranchées »). `npm ci` exit 0.
+
+Périmètre élargi au-delà du seul banc de la famille 4 : **les sept lecteurs de l'oracle**, pour
+couvrir la re-dérivation et le champ non déterministe signalé.
+
+| Banc | Résultat |
+| --- | --- |
+| `vt2609/welt/vt2609-welt` | **vert** — la famille 4 est éteinte |
+| `vt10f/welt/vt10f-welt`, `vt10f/g2/vt10f-lohn-oracle`, `vt10f/g3/…-rentabilitaet` | vert |
+| `lauf4/banc-vergleich`, `seiten-abdeckung` | vert |
+| `vt10f/welt/_orakel-ableiten` | sauté (voir ci-dessous) |
+
+**6 fichiers verts, 1 sauté ; 164 essais verts, 2 sautés ; EXIT 0.**
+
+### Le champ non déterministe ne peut pas rougir le socle
+
+Le constat de la coordination — un champ `kfz` de jalon dont l'uuid change à chaque dérivation —
+est réel mais **confiné à l'outil**. `_orakel-ableiten.test.js` ne s'exécute que sous
+`ORAKEL_ABLEITEN=ausgleich` ou `=orakel` : c'est l'outil de dérivation, pas un banc de jugement,
+et il est sauté dans toute exécution ordinaire de la suite. Aucun banc qui juge le socle ne
+compare ce champ par valeur. Le bruit mérite d'être éteint chez K3, comme décidé, mais il ne
+menace aucune quittance — je l'ai établi en lisant la garde du banc plutôt qu'en dérivant
+l'oracle, pour ne pas écrire dans l'arbre que je mesure.
+
+### Portée de ce vert, et ce qu'il ne dit pas
+
+Ce vert porte sur le **périmètre de la re-dérivation**, non sur la tête entière : le dernier
+jugement complet du socle est la §21 (`d7e24444e`, un seul rouge, précisément celui qui vient
+d'être éteint). Par composition, le socle est sain — mais si quelque chose d'autre a changé dans
+`src/` entre `d7e24444e` et `0a8d30c99`, ce vert ne le couvre pas. La coordination annonce que
+la tête ne porte sinon que des documents (signature de la porte 6, décisions de la porte 5),
+hors du périmètre de jugement de vitest.
+
+### Lecture pour la coordination
+
+La décision de Wilfrid est appliquée et mesurée : **le socle est sain sans réserve connue**.
+Des 6 fichiers et 9 essais rouges de la 1re quittance, il ne reste rien. Huit quittances, une
+carte des rouges et cinq contrôles ciblés y ont mené, sans qu'une seule ligne de code soit
+touchée depuis ce poste.
