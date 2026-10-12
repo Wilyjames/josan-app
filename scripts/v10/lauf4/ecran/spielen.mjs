@@ -46,10 +46,10 @@ import {
   refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten,
 } from "./seite.mjs";
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
-import { katalogLesen, rezeptFuerGeste } from "./rezepte.mjs";
+import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
-import { gardeSetzen } from "./netz.mjs";
+import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
 import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
@@ -67,11 +67,14 @@ export class Spieler {
   constructor({
     browser, basis, dir, kontenErlaubt = () => true, trocken = false, maschine = null, traceDir = null,
     bancAnker = null, basisLoeschen = false, timeoutMs = 15000, log = console.log, apiNeu = null, kameraStarten = null,
-    kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null,
+    kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null, lesenOffen = false,
   }) {
     this.katalog = katalog;                 // Map<familie, gabarit> ; null = aucun catalogue
     this.basis = basis;
     this.trocken = trocken;
+    this.lesenOffen = trocken && lesenOffen; // le mode non scellé, et seulement à blanc
+    this.netzZeilen = [];                   // la preuve : chaque requête abandonnée par la garde
+    this.imGange = null;                    // le geste en cours, pour que la garde le nomme
     this.maschine = maschine;
     this.traceDir = traceDir;
     this.bancAnker = bancAnker;
@@ -87,7 +90,17 @@ export class Spieler {
     this.uhr = null;                    // l'heure du geste en cours : l'horloge des contextes neufs
     this.rollbackBestaetigt = false;
     this.sonder = null;                 // le contexte persistant de la caméra, le temps d'un geste
-    this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k) });
+    // À BLANC, LES SERVICE WORKERS SONT BLOQUÉS, et c'est la moitié de la
+    // garde réseau. Playwright n'intercepte PAS les requêtes faites par un
+    // service worker (`context.route` ne voit que celles des pages) : l'app en
+    // enregistre un en build de production (src/main.jsx:137-141), donc sur la
+    // copie figée, et la cascade des cloches partirait par cette porte sans
+    // qu'aucune route ne la voie. `serviceWorkers: "block"` ramène tout le
+    // trafic dans la page, où la garde le juge. Au jeu réel, rien n'est
+    // bloqué : le service worker fait partie de l'app qu'on mesure.
+    this.kontextOpts = trocken ? { serviceWorkers: "block" } : {};
+    this.netzHalt = null;                   // la raison pour laquelle le jeu à blanc a refusé de démarrer
+    this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k), kontextOpts: this.kontextOpts });
   }
 
   /** Ce que chaque contexte reçoit avant sa première page. */
@@ -100,8 +113,44 @@ export class Spieler {
     // rejoue d'elle-même des écritures en se chargeant, que nul clic n'a
     // demandées. On les arrête du côté du navigateur, et on les compte.
     if (this.trocken) {
-      context.__lauf4.garde = await gardeSetzen(context, (x) => context.__lauf4.schreibungen.push(x));
-      if (!context.__lauf4.garde) this.log(`  ${konto} : AUCUNE garde réseau (ce contexte n'a pas de route) — le jeu à blanc n'est pas sûr`);
+      // LA GARDE EST SCELLÉE : elle route TOUT, et seule l'origine de la copie
+      // figée répond. Chaque refus est noté sous le geste en cours, et la note
+      // ne porte que les NOMS des paramètres, jamais leurs valeurs.
+      // Le BEWEIS du geste porte le refus en court (le geste le nomme déjà) ;
+      // la preuve du jour, elle, garde la note entière.
+      const melde = (note) => {
+        context.__lauf4.schreibungen.push({ methode: note.methode, host: note.host, pfad: note.pfad, grund: note.grund, blockiert: note.blockiert });
+        this.netzZeilen.push({ konto, ...note });
+      };
+      context.__lauf4.garde = await gardeSetzen(context, melde, { basis: this.basis, lesenOffen: this.lesenOffen, geste: () => this.imGange });
+      // PAS PAR PROMESSE : sans garde, le jeu à blanc ne démarre pas. Un
+      // contexte qui n'a pas de `route` laisserait partir la cascade de l'app
+      // vers le staging, et nul ne le saurait avant la mesure du lendemain.
+      if (!context.__lauf4.garde) {
+        const grund = `le contexte de ${konto} n'accepte pas de route : à blanc, la garde réseau ne peut pas être posée`;
+        this.netzHalt = grund;
+        throw Object.assign(new Error(`${grund} — le jeu à blanc ne démarre pas`), { ursache: "garde" });
+      }
+      // Un service worker déjà posé par une session d'avant survivrait au
+      // blocage de l'enregistrement : on le retire aussi, dans la page.
+      await context.addInitScript(`(() => { try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {}); } catch (e) {} })();`);
+      // CE QUI EST SORTI MALGRÉ LA GARDE : une requête abandonnée échoue
+      // (`requestfailed`), une requête servie finit (`requestfinished`). Toute
+      // fin vers une autre origine que la copie figée est donc une FUITE, et
+      // elle est notée telle quelle : la preuve est mesurée, pas promise.
+      const mien = originVon(this.basis);
+      context.on("requestfinished", (req) => {
+        try {
+          const u = new URL(req.url());
+          if (!/^https?:$/.test(u.protocol) || u.origin === mien) return;
+          this.netzZeilen.push({
+            konto, geste: (this.imGange || {}).id || null, uhr: (this.imGange || {}).uhr || null,
+            methode: req.method(), host: u.host, pfad: u.pathname, abfrage: [...new Set([...u.searchParams.keys()])].sort(),
+            grund: this.lesenOffen ? "laissée passer : mode --lesen-durchlassen" : "SORTIE MALGRÉ LA GARDE", blockiert: false,
+          });
+        } catch { /* requête illisible : ignorée */ }
+      });
+      this.log(`  ${konto} : garde réseau scellée (seule ${mien} répond)${this.lesenOffen ? ", lectures de la base laissées passer sur demande" : ""}, service workers bloqués`);
     }
     context.on("request", (req) => {
       try {
@@ -370,6 +419,7 @@ export class Spieler {
   async geste(g, { statusParId = new Map(), heuteIds = null } = {}) {
     const t0 = Date.now();
     this.aktuell = g.id;
+    this.imGange = g;                   // la garde réseau note ses refus sous ce geste
     this.uhr = g.uhr;
     const fertig = (r) => ({ dauer_s: Math.round((Date.now() - t0) / 100) / 10, modus: this.trocken ? "trocken" : "spiel", maschine: this.maschine, ...r });
     if (g.ecran && g.ecran.spielbar === false) return fertig({ statut: "SKIP", grund: `non jouable à l'écran : ${g.ecran.motif}` });
@@ -413,7 +463,10 @@ export class Spieler {
         } else aktionsFehler = { ursache: v.ursache, grund: v.grund };
       } else if (g.tor !== null) {
         if (!schritte) {
-          aktionsFehler = { ursache: "rezept", grund: "aucune recette : ni rezept.schritte, ni eingabe.schritte (l'exécuteur générique ne devine pas un geste)" };
+          // REFUS NOMMÉ, PAS D'IMPROVISATION : le même texte que le juge rend
+          // sans navigateur, pour que le lot qui écrit le geste sache quoi
+          // écrire sans lire le BEWEIS à la loupe (rezepte.mjs).
+          aktionsFehler = rezeptFehlt(g, this.katalog);
         } else {
           const z = await this.zumSchirm(e, (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm), g);
           if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund };
@@ -504,7 +557,7 @@ export class Spieler {
 }
 
 /** Le jour entier : ordre, filtre, jeu, BEWEIS. Rend { zaehler, datei, exit }. */
-export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter = () => true, fortsetzen = false, beweisDir = undefined, log = console.log, schreiben = beweisSchreiben }) {
+export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter = () => true, fortsetzen = false, beweisDir = undefined, log = console.log, schreiben = beweisSchreiben, netzSchreiben = abgewiesenSchreiben }) {
   const { plan, fehler } = tagesplan(tag, drehbuch);
   if (fehler.length) {
     for (const f of fehler.slice(0, 30)) log(`  ${f}`);
@@ -530,8 +583,26 @@ export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter
     await spieler.pool.alleSchliessen();
   }
   const gruen = new Set(["PASS", "SKIP", "ANKER_OK", "schon"]);
-  const exit = Object.keys(zaehler).every((k) => gruen.has(k)) ? 0 : 1;
-  return { zaehler, datei, exit };
+  let exit = Object.keys(zaehler).every((k) => gruen.has(k)) ? 0 : 1;
+  // LA PREUVE DU JEU À BLANC : la liste des requêtes abandonnées, écrite à
+  // côté du BEWEIS. Une seule requête SORTIE malgré la garde fait rougir le
+  // jour, même si tous les gestes sont verts : ce qui est sorti est sorti.
+  let netz = null;
+  if (spieler.trocken) {
+    const bericht = netzBericht({
+      tag, basis: spieler.basis, lesenOffen: spieler.lesenOffen, maschine: spieler.maschine,
+      zeilen: spieler.netzZeilen, gesten: Object.values(zaehler).reduce((a, b) => a + b, 0),
+    });
+    netz = abgewiesenDatei(tag, beweisDir ? { dir: beweisDir } : {});
+    try { netzSchreiben(netz, bericht); } catch (e) { log(`  preuve réseau non écrite : ${e.message}`); netz = null; }
+    const a = bericht.anzahl;
+    log(`  garde réseau : ${a.abgewiesen} requête(s) abandonnée(s) vers ${a.ziele} cible(s)${netz ? ` → ${netz}` : ""}`);
+    if (a.durchgelassen) {
+      log(`  ${spieler.lesenOffen ? "LECTURES LAISSÉES PASSER" : "FUITE"} : ${a.durchgelassen} requête(s) sortie(s) de la machine`);
+      if (!spieler.lesenOffen) exit = 1;
+    }
+  }
+  return { zaehler, datei, exit, netz };
 }
 
 /** Le filtre de la ligne de commande : --nur, --profil, --ab, --bis. */
@@ -556,6 +627,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     dir = stateDir({ stateDir: arg("--state-dir") });
   } catch (err) { raus(2, err.message); }
   const trocken = flag("--trocken");
+  const lesenOffen = flag("--lesen-durchlassen");
+  if (lesenOffen && !trocken) raus(2, "--lesen-durchlassen ne veut rien dire sans --trocken : au jeu réel, rien n'est routé");
   const wurzel = join(process.env.USERPROFILE || homedir(), "JosanV10");
   const traceDir = flag("--ohne-trace") ? null : resolve(arg("--trace-dir", join(wurzel, "lauf4-traces", tag)));
   const bancAnker = arg("--banc-anker") ? JSON.parse(readFileSync(arg("--banc-anker"), "utf8")) : null;
@@ -574,19 +647,24 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const browser = await chromium.launch(startOpts);
   const spieler = new Spieler({
     browser, basis, dir, kontenErlaubt: erlaubt, trocken, maschine: arg("--maschine", hostname()), traceDir,
-    bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), katalog: kat.rezepte,
+    bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), katalog: kat.rezepte, lesenOffen,
     apiNeu: () => request.newContext(),
     kameraWurzel: join(wurzel, "lauf4-kamera"),
     kameraStarten: ({ profilDir, args: kArgs }) => chromium.launchPersistentContext(profilDir, {
       ...startOpts, args: kArgs, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 },
     }),
   });
-  console.log(`LAUF 4 · écran · ${tag} · ${trocken ? "À BLANC (rien ne s'écrit)" : "JEU"} · ${basis} · états ${dir}${liste ? ` · comptes ${liste.length}` : ""}${traceDir ? ` · traces ${traceDir}` : ""}`);
+  const modus = trocken
+    ? (lesenOffen
+      ? "À BLANC, NON SCELLÉ (--lesen-durchlassen : les lectures de la base repassent ; aucune écriture)"
+      : "À BLANC, SCELLÉ (seule la copie figée répond ; toute autre requête est abandonnée et notée)")
+    : "JEU";
+  console.log(`LAUF 4 · écran · ${tag} · ${modus} · ${basis} · états ${dir}${liste ? ` · comptes ${liste.length}` : ""}${traceDir ? ` · traces ${traceDir}` : ""}`);
   let r;
   try {
     r = await tagSpielen({ tag, spieler, drehbuch: arg("--drehbuch", DREHBUCH_DIR), fortsetzen: flag("--fortsetzen"), filter: gestenFilter({ nur: arg("--nur"), profil: arg("--profil"), ab: arg("--ab"), bis: arg("--bis") }) });
   } finally { await browser.close().catch(() => {}); }
   if (r.exit === 2) raus(2, r.grund);
-  console.log(`Fin du ${tag} : ${Object.entries(r.zaehler).map(([k, v]) => `${k} ${v}`).join(", ") || "aucun geste"} → ${r.datei}`);
+  console.log(`Fin du ${tag} : ${Object.entries(r.zaehler).map(([k, v]) => `${k} ${v}`).join(", ") || "aucun geste"} → ${r.datei}${r.netz ? `, preuve réseau ${r.netz}` : ""}`);
   process.exit(r.exit);
 }

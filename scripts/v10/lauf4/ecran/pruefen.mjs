@@ -35,8 +35,8 @@ import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, RACINE } from "../geste-schema.mjs";
 import { ordneTag, fensterTage } from "./tagesplan.mjs";
 import { schirmAdresse, schirmForm } from "./seite.mjs";
-import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc } from "./schritte.mjs";
-import { katalogLesen, rezeptFuerGeste } from "./rezepte.mjs";
+import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc, nurTrockenSpielbar } from "./schritte.mjs";
+import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { inventarLesen as invLesen, istP5, p5Tuer } from "./p5.mjs";
 import { kameraFolien } from "./kamera.mjs";
 import { pruefeBasis, basisNoetig } from "./verbot.mjs";
@@ -130,9 +130,9 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
   } else if (g.tor !== null && !schritte && !(gefunden && gefunden.fehlt.length)) {
     // Une porte sans pas, mais avec ses ancres : le jeu à blanc la traverse
     // (phase D), le jeu réel ne la joue pas. Les deux se disent, séparément.
-    nenne(trockenSchritte(g)
-      ? `recette à écrire : la porte ${g.tor} n'a pas de pas ; ses ancres (${trockenSchritte(g).map((x) => x.warte).join(", ")}) suffisent au jeu à blanc, pas au jeu réel${g.rezept && g.rezept.familie ? ` (famille ${g.rezept.familie} : un gabarit dans scripts/v10/lauf4/ecran/rezepte/${g.rezept.familie}.json jouerait les autres gestes de cette famille)` : ""}`
-      : "aucune recette : une porte sans un seul pas ne se joue pas, et aucune ancre n'est nommée (rezept.schritte ou rezept.anker)");
+    // LE MÊME REFUS NOMMÉ QUE LE JOUEUR, mot pour mot (rezepte.mjs) : le lot
+    // qui écrit le geste n'a pas à lire un BEWEIS pour savoir quoi écrire.
+    nenne(rezeptFehlt(g, katalog).grund);
   }
 
   for (const [i, l] of (g.lesen || []).entries()) {
@@ -168,7 +168,7 @@ export function pruefeTag(gesten, tag, opts = {}) {
     const f = pruefeGesteAmSchirm(g, opts);
     if (f.length) {
       fehler.push({ id: g.id, fehler: f });
-      if (f.length === 1 && f[0].startsWith("recette à écrire")) nurTrocken++;
+      if (f.length === 1 && nurTrockenSpielbar(g, opts.katalog, rezeptFuerGeste)) nurTrocken++;
     } else spielbar++;
     if (!opts.bancAnker) ohneAnkerPruefung++;
     profile.add(g.akteur && g.akteur.profil);

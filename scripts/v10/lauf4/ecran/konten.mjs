@@ -157,7 +157,8 @@ export function stateSchreiben(pfad, state, origin, { schreiben = writeFileSync,
  * compte, jamais deux pour le même.
  */
 export class KontextPool {
-  constructor({ browser, basisUrl, dir, kontenErlaubt = () => true, max = MAX_KONTEXTE, einrichten = async () => {}, log = () => {}, fs = {} }) {
+  constructor({ browser, basisUrl, dir, kontenErlaubt = () => true, max = MAX_KONTEXTE, einrichten = async () => {}, log = () => {}, fs = {}, kontextOpts = {} }) {
+    this.kontextOpts = kontextOpts;      // ce que le jeu à blanc ajoute : serviceWorkers « block »
     this.browser = browser;
     this.basisUrl = basisUrl;
     this.origin = originVon(basisUrl);
@@ -184,7 +185,7 @@ export class KontextPool {
     try { state = JSON.parse(this.fs.lesen(pfad)); } catch (e) { throw Object.assign(new Error(`état de ${k} illisible : ${e.message}`), { ursache: "sitzung" }); }
     const b = stateBefund(state, this.origin);
     if (!b.ok) throw Object.assign(new Error(`état de ${k} sans session pour ${this.origin} : ${b.grund}`), { ursache: "sitzung" });
-    const context = await this.browser.newContext({ storageState: state, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 } });
+    const context = await this.browser.newContext({ storageState: state, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 }, ...this.kontextOpts });
     await this.einrichten(context, k);
     const page = await context.newPage();
     const eintrag = { konto: k, context, page, zuletzt: ++this.takt };

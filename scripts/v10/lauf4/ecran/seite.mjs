@@ -29,6 +29,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { selektorVon, treffer } from "../../schirm/proben/_hauswahl.mjs";
 import { adresseBauen, maAdresseBauen, MA_ADRESS_TABS } from "../../../../src/lib/navigation/adresse.js";
+import { kopfAufloesen } from "./schirmnamen.mjs";
 import { RACINE } from "../geste-schema.mjs";
 import { istP5, p5Tuer } from "./p5.mjs";
 
@@ -92,10 +93,18 @@ export function schirmForm(schirm, { profil = null } = {}) {
   const volet = [teile.slice(1).join(" \u203a ").trim(), ...klammer].filter(Boolean).join(" \u203a ") || null;
   // L'onglet du Mitarbeiter, sous ses trois écritures, ramené à sa forme adressable.
   const tab = /^ma[-:/]([a-z]+)$/.exec(kopf) || /^ma-tab[-:/]([a-z]+)$/.exec(kopf);
-  if (tab && MA_ADRESS_TABS.includes(tab[1])) kopf = `ma/${tab[1]}`;
-  else if (profil === "mitarbeiter" && MA_ADRESS_TABS.includes(kopf)) kopf = `ma/${kopf}`;
-  else kopf = kopf.replace(/^ma-tab[:/]/, "ma/");
-  return { kopf, volet };
+  if (tab && MA_ADRESS_TABS.includes(tab[1])) return { kopf: `ma/${tab[1]}`, volet, quelle: "onglet du Mitarbeiter" };
+  if (profil === "mitarbeiter" && MA_ADRESS_TABS.includes(kopf)) return { kopf: `ma/${kopf}`, volet, quelle: "onglet du Mitarbeiter" };
+  kopf = kopf.replace(/^ma-tab[:/]/, "ma/");
+  if (/^ma\//.test(kopf)) return { kopf, volet, quelle: "onglet du Mitarbeiter" };
+  // LE NOM TEL QUE LE MENU DE L'APP L'ÉCRIT (schirmnamen.mjs) : l'id d'une vue
+  // passe en premier, donc rien de ce qui se résout aujourd'hui ne change ; un
+  // titre allemand, un id à la casse près, un écran P5 ou la cloche se
+  // résolvent ensuite, et ce qui ne s'écrit pas exactement est REFUSÉ en
+  // nommant ce qu'il faut écrire, jamais deviné.
+  const n = kopfAufloesen(kopf, { profil });
+  if (n.fehlt) return { kopf, volet, quelle: null, fehlt: n.fehlt };
+  return { kopf: n.art === "ma-tab" ? `ma/${n.id}` : n.id, volet, quelle: n.quelle, art: n.art };
 }
 
 /**

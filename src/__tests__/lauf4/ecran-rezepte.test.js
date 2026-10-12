@@ -13,8 +13,8 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { katalogLesen, pruefeRezept, rezeptFuerGeste, fehlendeWerte, REZEPTE_DIR } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
-import { schritteFuer, schritteAufloesen } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
+import { katalogLesen, pruefeRezept, rezeptFuerGeste, fehlendeWerte, rezeptFehlt, REZEPTE_DIR } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
+import { schritteFuer, schritteAufloesen, nurTrockenSpielbar } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { Spieler } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
 import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
@@ -91,8 +91,9 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     // et avec ses valeurs, le juge le tient pour jouable pour de bon
     expect(pruefeGesteAmSchirm(GESTE, { katalog: rezepte })).toEqual([]);
     // sans catalogue : le geste redevient « sans recette » (il ne nomme même pas d'ancre)
-    expect(pruefeGesteAmSchirm(GESTE).join()).toMatch(/aucune recette.*aucune ancre n'est nommée/);
-    expect(pruefeGesteAmSchirm({ ...GESTE, rezept: { familie: "rz-ma-schicht", anker: ["bestaetigung.ja"] } }).join()).toMatch(/recette à écrire.*famille rz-ma-schicht/);
+    expect(pruefeGesteAmSchirm(GESTE).join()).toMatch(/aucune recette d'écran.*ne nomme pas une seule ancre/s);
+    expect(pruefeGesteAmSchirm({ ...GESTE, rezept: { familie: "rz-ma-schicht", anker: ["bestaetigung.ja"] } }).join())
+      .toMatch(/rezepte\/rz-ma-schicht\.json.*suffisent au jeu à blanc, pas au jeu réel/s);
   });
 
   it("⑤ les pas du geste passent avant le gabarit, et « $eingabe.… » se lit dans l'ancre", () => {
@@ -135,5 +136,61 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     expect(r2.grund).toMatch(/exige des valeurs que le geste ne porte pas : antwort/);
     expect(b2.journal.map((j) => j.tat)).not.toContain("click");
     await s2.pool.alleSchliessen();
+  });
+
+  it("⑦ un geste sans recette d'écran : REFUS NOMMÉ, et pas une improvisation", () => {
+    // Demande du dirigeant de la phase F (12.10). Le refus doit dire lequel des
+    // trois chemins a été essayé, pourquoi il n'a pas abouti, et quoi écrire.
+    const kat = new Map([["rz-el-schicht", { familie: "rz-el-schicht", toren: ["schichtRepository.anlegen"], schritte: [{ klick: "x" }], braucht: [] }]]);
+    const g = (x = {}) => ({ id: "2026-11-26|g1", tor: "koordinationRepository.berichtGelesen", rezept: {}, eingabe: {}, ...x });
+
+    const nu = rezeptFehlt(g(), kat);
+    expect(nu.ursache).toBe("rezept");
+    expect(nu.klasse).toBe("I");
+    expect(nu.grund).toContain("rezept.schritte absent");
+    expect(nu.grund).toContain("eingabe.schritte absent");
+    expect(nu.grund).toContain("rezept.familie non nommée");
+    expect(nu.grund).toContain("aucun gabarit ne déclare la porte koordinationRepository.berichtGelesen");
+    expect(nu.grund).toContain("poser rezept.familie");
+    // CE QU'IL NE FERA JAMAIS : les quatre improvisations, nommées pour qu'on
+    // ne les propose plus (ni par l'id, ni par le texte, ni par la porte, ni
+    // en lisant une recette de la maison au vol).
+    expect(nu.grund).toMatch(/ne devine pas un geste.*ni par son id.*ni par les mots de son texte.*ni par le nom de sa porte.*ni en lisant une recette de la maison au vol/s);
+    // sans ancre, même le jeu à blanc s'arrête, et le refus le dit
+    expect(nu.anker).toEqual([]);
+    expect(nu.grund).toContain("même à blanc, il ne se traverse pas");
+
+    // une famille nommée mais absente du catalogue : le gabarit à écrire est nommé, avec son chemin
+    const f = rezeptFehlt(g({ rezept: { familie: "rz-ma-antrag" } }), kat);
+    expect(f.grund).toContain("la famille « rz-ma-antrag » n'est pas au catalogue (1 famille(s) chargée(s) : rz-el-schicht)");
+    expect(f.grund).toContain("rezepte/rz-ma-antrag.json");
+    // et il ne retombe PAS sur la recherche par la porte : une famille nommée et inconnue n'est pas une invitation à choisir
+    expect(f.grund).not.toContain("déclare la porte");
+    expect(rezeptFuerGeste(g({ rezept: { familie: "rz-ma-antrag" }, tor: "schichtRepository.anlegen" }), kat)).toBe(null);
+
+    // deux gabarits pour une porte : on ne choisit pas, et le refus dit lesquels
+    const deux = new Map([
+      ["a", { familie: "a", toren: ["t.x"], schritte: [{ klick: "1" }] }],
+      ["b", { familie: "b", toren: ["t.x"], schritte: [{ klick: "2" }] }],
+    ]);
+    expect(rezeptFehlt(g({ tor: "t.x" }), deux).grund).toContain("2 gabarits déclarent la porte t.x (a, b) : on ne choisit pas");
+
+    // des ancres nommées : le jeu à blanc traverse, le jeu réel non, et les deux se disent
+    const mitAnker = rezeptFehlt(g({ rezept: { anker: ["ko-bericht-lesen", "ko-bericht-ok"] } }), kat);
+    expect(mitAnker.anker).toEqual(["ko-bericht-lesen", "ko-bericht-ok"]);
+    expect(mitAnker.grund).toContain("suffisent au jeu à blanc, pas au jeu réel");
+
+    // LE JUGE DIT LE MÊME REFUS, MOT POUR MOT : le lot qui écrit le geste n'a
+    // pas à lire un BEWEIS pour savoir quoi écrire.
+    const voll = { ...g(), tag: "2026-11-26", uhr: "2026-11-26T06:00", quelle: "v3", akteur: { profil: "teamleiter", konto: "p-rolle-teamleiter" }, erwartet: { ergebnis: "ok" }, deckt: ["tor:x"], text: "t", lesen: [], rezept: { schirm: "koordination" } };
+    expect(pruefeGesteAmSchirm(voll, { katalog: kat })).toContain(rezeptFehlt(voll, kat).grund);
+
+    // ET LE COMPTE NE DÉPEND PAS DU TEXTE DU REFUS : « ne se joue qu'à blanc »
+    // se décide par les faits (une porte, aucun pas, au moins une ancre).
+    expect(nurTrockenSpielbar(g({ rezept: { anker: ["a"] } }), kat, rezeptFuerGeste)).toBe(true);
+    expect(nurTrockenSpielbar(g(), kat, rezeptFuerGeste)).toBe(false);                                        // aucune ancre
+    expect(nurTrockenSpielbar(g({ tor: null, rezept: { anker: ["a"] } }), kat, rezeptFuerGeste)).toBe(false);  // aucune porte
+    expect(nurTrockenSpielbar(g({ rezept: { familie: "rz-el-schicht", anker: ["a"] } }), kat, rezeptFuerGeste)).toBe(false); // il a des pas
+    expect(nurTrockenSpielbar(g({ rezept: { anker: ["a"] }, erwartet: { ergebnis: "refus" } }), kat, rezeptFuerGeste)).toBe(false); // un essai interdit n'est pas ça
   });
 });

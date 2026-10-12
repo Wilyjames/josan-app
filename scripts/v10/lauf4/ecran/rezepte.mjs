@@ -99,3 +99,53 @@ export function rezeptFuerGeste(geste, katalog) {
   const r = kandidaten[0];
   return { rezept: r, quelle: `katalog:${r.familie} (par la porte ${tor})`, fehlt: fehlendeWerte(r, geste) };
 }
+
+/**
+ * LE REFUS NOMMÉ, quand un geste du Drehbuch n'a pas de recette d'écran.
+ *
+ * Demande du dirigeant de la phase F (12.10) : « refus nommé, pas
+ * d'improvisation ». Un exécuteur générique qui devine un clic est pire qu'un
+ * exécuteur qui s'arrête : il clique dans le monde du test, et son vert ne
+ * veut plus rien dire. Il n'y a donc QUE les trois chemins de la §1 du
+ * K9-REPONSES, et quand aucun ne mène à des pas, ce refus dit lequel a été
+ * essayé, pourquoi il n'a pas abouti, et ce qu'il faut écrire pour qu'il
+ * aboutisse. PURE : aucun navigateur, aucune base.
+ *
+ * Rend { ursache: "rezept", klasse: "I", anker, grund }.
+ */
+export function rezeptFehlt(geste, katalog = null) {
+  const r = (geste && geste.rezept) || {};
+  const e = (geste && geste.eingabe) || {};
+  const liste = (x) => (Array.isArray(x) && x.length ? "présent" : "absent");
+  const essais = [`rezept.schritte ${liste(r.schritte)}`, `eingabe.schritte ${liste(e.schritte)}`];
+  const familie = r.familie || null;
+  const n = katalog ? katalog.size : 0;
+  const familien = katalog ? [...katalog.keys()] : [];
+  if (!familie) essais.push("rezept.familie non nommée");
+  else if (!katalog || !katalog.has(familie)) {
+    essais.push(`la famille « ${familie} » n'est pas au catalogue (${n} famille(s) chargée(s)${n ? ` : ${familien.join(", ")}` : ""})`);
+  }
+  const tor = (geste && geste.tor) || null;
+  if (!familie) {
+    if (!tor) essais.push("aucune porte : la recherche par la porte ne s'applique pas");
+    else {
+      const k = katalog ? [...katalog.values()].filter((x) => (x.toren || []).includes(tor)) : [];
+      essais.push(k.length === 0
+        ? `aucun gabarit ne déclare la porte ${tor}`
+        : `${k.length} gabarits déclarent la porte ${tor} (${k.map((x) => x.familie).join(", ")}) : on ne choisit pas`);
+    }
+  }
+  const anker = [...new Set([...(r.anker || []), ...((geste && geste.anker) || [])].filter((a) => typeof a === "string" && a.trim()))];
+  const schreiben = familie
+    ? `écrire le gabarit scripts/v10/lauf4/ecran/rezepte/${familie}.json (ses ancres se LISENT dans la recette de la maison de cette famille)`
+    : "poser rezept.familie sur le geste, ou ses pas dans rezept.schritte";
+  return {
+    ursache: "rezept", klasse: "I", anker,
+    grund: `aucune recette d'écran : ${essais.join(" ; ")}. L'exécuteur générique ne devine pas un geste`
+      + " (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol)"
+      + `. À écrire : ${schreiben}.`
+      + (anker.length
+        ? ` Ses ${anker.length} ancre(s) nommée(s) (${anker.join(", ")}) suffisent au jeu à blanc, pas au jeu réel.`
+        : " Et il ne nomme pas une seule ancre : même à blanc, il ne se traverse pas."),
+  };
+}

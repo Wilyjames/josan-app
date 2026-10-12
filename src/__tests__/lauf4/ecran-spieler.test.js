@@ -302,7 +302,7 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     expect(t.browser.kontexte[0].__lauf4.garde).toBe(true);
     // ce que l'app tente d'écrire d'elle-même est arrêté ET porté à la preuve
     expect(await t.browser.kontexte[0].anfrageSpielen("PATCH", "https://abcdefgh.supabase.co/rest/v1/app_state")).toBe("abort");
-    expect(t.spieler.schreibungenEinsammeln()).toEqual([{ konto: "p-vt2609-m03", methode: "PATCH", pfad: "/rest/v1/app_state", grund: expect.stringMatching(/arrêtée/), blockiert: true }]);
+    expect(t.spieler.schreibungenEinsammeln()).toEqual([{ konto: "p-vt2609-m03", methode: "PATCH", host: "abcdefgh.supabase.co", pfad: "/rest/v1/app_state", grund: expect.stringMatching(/arrêtée/), blockiert: true }]);
     await t.spieler.pool.alleSchliessen();
   });
 
