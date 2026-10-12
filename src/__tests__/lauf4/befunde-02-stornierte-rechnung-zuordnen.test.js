@@ -216,11 +216,13 @@ describe("④ La facture rattachée puis stornée : l'app le dit et retire l'eur
 // ------------------------------------------------------------
 describe("⑤ Ce que le correctif K7 (n°465) change ici", () => {
   it("K7 déplace le verrou du MOIS, pas un garde de storno — la base lue est celle d'avant", () => {
-    // L'état d'aujourd'hui : le mois est jugé AVANT le test de répétition.
+    // L'état d'aujourd'hui (n465, 12.10) : la question de la répétition passe
+    // DEVANT le verrou du mois — un rejeu identique rend l'existant sans erreur,
+    // une écriture réelle reste jugée.
     const i1 = REPO_SRC.indexOf("const zuBest = await rechnungMonatVerriegelt(zrVon);");
     const i2 = REPO_SRC.indexOf("if (altBest && altBest.bestaetigt");
-    expect(i1).toBeGreaterThan(0);
-    expect(i2).toBeGreaterThan(i1);
+    expect(i2).toBeGreaterThan(0);
+    expect(i1).toBeGreaterThan(i2);
     // Et quel que soit l'ordre des deux, aucun des deux ne parle de storno.
     expect(/storn/i.test(REPO_SRC)).toBe(false);
   });

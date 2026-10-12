@@ -4,8 +4,8 @@
 //
 //  LE CONSTAT, tel que BEFUNDE.jsonl l'inscrit (12.10.2026, lot K7, vérifié
 //  par la coordination). `src/modules/ln/rechnungRepository.js` :
-//    · `bestaetigen` l.104   → `rechnungMonatVerriegelt(zrVon)` ;
-//    · `zeitraumZuordnen` l.140 → `rechnungMonatVerriegelt(von)` ;
+//    · `bestaetigen` l.122   → `rechnungMonatVerriegelt(zrVon)` (l.104 avant n465) ;
+//    · `zeitraumZuordnen` l.163 → `rechnungMonatVerriegelt(von)` ;
 //    · et le garde lui-même réduit son argument au mois par `slice(0, 7)`
 //      (l.80), ce qui confirme qu'UN SEUL mois est jugé.
 //  `bis` / `zrBis` ne sont jamais passés au garde. Une période qui COMMENCE
@@ -81,10 +81,10 @@ beforeEach(() => {
 //  ① LES LIGNES D'AUJOURD'HUI (clause 546)
 // ------------------------------------------------------------
 describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'hui", () => {
-  it("l.104 juge `zrVon`, l.140 juge `von`, l.80 réduit au mois par slice(0, 7)", () => {
+  it("l.122 juge `zrVon`, l.163 juge `von`, l.80 réduit au mois par slice(0, 7) (lignes après n465)", () => {
     const l = SRC.split("\n");
-    expect(l[103]).toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);");
-    expect(l[139]).toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);");
+    expect(l[121]).toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);");
+    expect(l[162]).toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);");
     expect(l[79]).toContain('const m = String(datum || "").slice(0, 7);');
   });
 
@@ -235,7 +235,7 @@ describe("⑤ n°466 · la moitié manquante du verrou, nommée pour l'après-LA
     // On n'appelle pas le garde privé (il n'est pas exporté) : on pose sa
     // question à sa source, `abschlussRepository.istGeschlossen`, sur le mois
     // de la FIN. Elle répond oui. Rien d'autre ne manque qu'un second appel
-    // à l.104 et à l.140 — par exemple
+    // à l.122 et à l.163 — par exemple
     // `await rechnungMonatVerriegelt(zrBis)`.
     expect(await abschlussRepository.istGeschlossen(ZR_BIS.slice(0, 7))).toBe(true);
     expect(await abschlussRepository.istGeschlossen(ZR_VON.slice(0, 7))).toBe(false);
