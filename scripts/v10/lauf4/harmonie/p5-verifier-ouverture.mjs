@@ -31,7 +31,7 @@
 //
 //   node scripts/v10/lauf4/harmonie/p5-verifier-ouverture.mjs \
 //        --base http://lauf4.staging.localhost:4609 --profil einsatzleiter \
-//        [--tag 2026-11-26] [--seulement id1,id2] [--ecrire]
+//        [--tag 2026-11-26] [--uhr 2026-11-26] [--seulement id1,id2] [--ecrire]
 // ============================================================
 import { chromium } from "@playwright/test";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -47,6 +47,13 @@ const arg = (n, d = null) => { const i = process.argv.indexOf(n); return i > 0 &
 const BASE = arg("--base", "http://lauf4.staging.localhost:4609");
 const PROFIL = arg("--profil", "einsatzleiter");
 const TAG = arg("--tag", "2026-11-26");
+// LA SEMAINE ET L'HEURE SONT DEUX CHOSES. La porte 3 demande si l'ancre ouvre
+// le panneau, pas si la campagne est au bon jour : pour qu'un volet du
+// Wochenplan ait quelque chose à ouvrir, il faut une semaine QUI PORTE des
+// chantiers, et le monde du 26.11 n'en a aucune (plan:index vide, relevé M7 ;
+// KW42, le 12.10, en porte). On va donc chercher la semaine là où elle est, et
+// l'heure reste réglable à part pour que rien ne soit confondu.
+const UHR = arg("--uhr", TAG);
 const SEULEMENT = (arg("--seulement", "") || "").split(",").filter(Boolean);
 const ECRIRE = process.argv.includes("--ecrire");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
@@ -58,7 +65,7 @@ const HOTE_POUR_ETOILE = "plan";
 const d = JSON.parse(readFileSync(FICHIER, "utf8"));
 let aVerifier = (d.schirme || []).filter((s) => s.ouverture && s.ouverture.hote);
 if (SEULEMENT.length) aVerifier = aVerifier.filter((s) => SEULEMENT.includes(s.id));
-console.log(`### PROUVER L OUVERTURE · ${aVerifier.length} P5 · profil ${PROFIL} · jour ${TAG} · ${BASE}\n`);
+console.log(`### PROUVER L OUVERTURE · ${aVerifier.length} P5 · profil ${PROFIL} · semaine du ${TAG} · horloge au ${UHR} · ${BASE}\n`);
 
 /** Les ancres propres du panneau presentes dans la page, en un aller-retour. */
 const siennes = (page, liste) => page.evaluate((l) => {
@@ -84,7 +91,7 @@ try {
   const ctx = await nav.newContext({ storageState: `${ETATS}/p-rolle-${PROFIL}.json`, viewport: { width: 1600, height: 1000 }, locale: "de-DE" });
   // JAMAIS page.clock : il fausse Date pour supabase-js aussi, et la session
   // part en boucle de rafraichissement (vecu le 10.09).
-  await ctx.addInitScript(uhrQuelle(versatzFuer(TAG + "T05:40")));
+  await ctx.addInitScript(uhrQuelle(versatzFuer(UHR + "T05:40")));
   await ctx.addInitScript(seite.TOAST_QUELLE);
   await ctx.route("**/*", async (route) => {
     const r = route.request();
@@ -170,6 +177,6 @@ try {
   if (nav) await nav.close();
   console.log("\nBILAN : " + JSON.stringify(compte));
   const mes = (d.schirme || []).filter((s) => s.ouverture && s.ouverture.mesuree_a_l_ecran).length;
-  d.porte_3 = { ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: new Date().toISOString().slice(0, 10), verifie_sur: BASE, profil_du_verificateur: PROFIL, jour_du_verificateur: TAG };
+  d.porte_3 = { ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: new Date().toISOString().slice(0, 10), verifie_sur: BASE, profil_du_verificateur: PROFIL, semaine_du_verificateur: TAG, horloge_du_verificateur: UHR };
   if (ECRIRE) { writeFileSync(FICHIER, JSON.stringify(d, null, 1) + "\n", "utf8"); console.log("P5-A-OUVRIR.json reecrit · ouvertures PROUVEES : " + mes); }
 }
