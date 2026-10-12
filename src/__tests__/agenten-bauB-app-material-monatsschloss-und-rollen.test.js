@@ -247,7 +247,14 @@ describe("B · la promesse de venir n'est plus terminale", () => {
   });
 
   it("il ne se monte QUE pour qui a déjà dit « Ich komme » — et seulement si la porte est là", () => {
-    expect(APP).toMatch(/!!\(f\.empfangen\|\|\{\}\)\[me\?\.id\|\|clean\(name\)\]&&f\.status==="Bestätigt"&&\s*\n?\s*typeof fahrgemeinschaftenRepository\.empfangZurueckziehen==="function"/);
+    // 12.10.2026 · n°481 — LES DEUX MOITIÉS DE CE CAS SONT INTACTES : il faut
+    // un « Ich komme » enregistré, et la porte de la reprise doit exister. Ce
+    // qui a changé est le STATUT : un équipage en « Problem » roule encore, il
+    // a seulement perdu quelqu'un, et fermer le bouton là retirait la parole au
+    // conducteur et à l'autre passager. `lebt` est ce statut-là, lu une fois.
+    expect(APP).toMatch(/!!\(f\.empfangen\|\|\{\}\)\[me\?\.id\|\|clean\(name\)\]&&lebt&&\s*\n?\s*typeof fahrgemeinschaftenRepository\.empfangZurueckziehen==="function"/);
+    expect(APP, "et `lebt` ne s'élargit pas au delà des deux statuts vivants")
+      .toContain('const lebt=f.status==="Bestätigt"||f.status==="Problem";');
   });
 
   it("l'engagement d'origine, lui, n'a pas bougé", () => {

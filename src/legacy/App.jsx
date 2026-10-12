@@ -19678,9 +19678,16 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
     // pouvoir corriger et renvoyer, et un verrou qui ne se rouvre jamais est
     // une seconde panne (le mot du dépôt d'un Antrag, 05.09).
     finally{sendetRef.current=false;setSendet(false);}};
-  /** Le bouton, écrit une fois pour les deux cas (avec et sans logement). */
+  /** Le bouton, écrit une fois pour les deux cas (avec et sans logement).
+   *
+   *  Son `title` couvre les DEUX refus, et c'est la garde S38 de la maison qui
+   *  l'exige (« un bouton qui refuse doit dire pourquoi ») : la vue empruntée
+   *  dit son mot (n°303, par `gesperrt`), et l'envoi en vol dit le sien. Un
+   *  bouton fermé sans motif est le défaut n°54, et il se mesure au banc
+   *  `audit-knopf-ohne-grund` — qui m'a pris la main dans le sac. */
   const problemKnopf=()=>(
     <button className="btn-ghost sm" {...gesperrt} disabled={sendet||!!gesperrt.disabled}
+      title={sendet?tt("Wird gesendet …"):(gesperrt.title||"")}
       data-anker="ma-unterkunft-problem" onClick={problemMelden}>
       {sendet?"⏳ "+tt("Wird gesendet …"):"⚠ "+tt("Problem melden")}</button>);
   return(<Sec n="🏠" t={tt("MEINE UNTERKUNFT")}
