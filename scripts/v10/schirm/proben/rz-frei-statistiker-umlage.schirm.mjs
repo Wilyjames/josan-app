@@ -33,7 +33,8 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
-import { sektion, sektionsTitel, selectParText, wertSetzen, knoepfe, N } from "./rz-frei-f1-gemeinsam.mjs";
+import { sektion, sektionsTitel, selectParText, wertSetzen, knoepfe } from "./rz-frei-f1-gemeinsam.mjs";
+import { waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
 
 /** Les sept libellés du catalogue, tels que l'écran les écrit (logic.js
  *  WIRKUNG_META) — comparés sur un fragment stable, jamais sur la phrase
@@ -57,13 +58,28 @@ const eigeneKosten = (page) => page.evaluate(() => {
   return [...sec.querySelectorAll(".kf-liste > .kf-item")].map((e) => n(e.innerText).slice(0, 300));
 });
 
-/** Les options d'un `<select>` visible, par sélecteur CSS. */
-const optionen = (page, selecteur, nth = 0) => page.evaluate(({ selecteur, nth }) => {
-  const els = [...document.querySelectorAll(selecteur)].filter((e) => e.getBoundingClientRect().height > 0);
-  const el = els[nth];
-  if (!el) return null;
-  return [...el.options].map((o) => String(o.text || "").replace(/\s+/g, " ").trim());
-}, { selecteur, nth });
+// ============================================================
+//  09.10.2026, AUDIT 4 DU LAUF 3 : PLUS UN SEUL `<select>` SUR CES ÉCRANS.
+//  Depuis la clause 459, la « Verteilung » du formulaire (StatistikBereich.jsx)
+//  et la « Wirkung » de chaque ligne de l'inventaire (KostenInventar.jsx) sont
+//  des JosanWahl : leurs options n'existent dans le DOM que feuille ouverte.
+//  La recette lisait `select.options` et concluait « le sélecteur n'offre pas
+//  les sept modes », sur un écran qui les offre. Les options se lisent
+//  maintenant par le sélecteur de la maison (feuille ouverte puis refermée,
+//  rien n'est choisi), et la liste se désigne par le texte PROPRE de son label
+//  (« Verteilung »), jamais par son rang, qui bouge avec les champs
+//  conditionnels du formulaire. La marque `data-sonde` posée sur le bouton
+//  est un repère de l'instrument : l'app ne la lit pas.
+// ============================================================
+const marquerParLabel = (page, scope, label, marke) => page.evaluate(({ scope, label, marke }) => {
+  const propre = (l) => [...l.childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join("").replace(/\s+/g, " ").trim();
+  const l = [...document.querySelectorAll(`${scope} label`)].find((x) => propre(x) === label && x.getBoundingClientRect().height > 0);
+  const k = l && l.querySelector(".jw-knopf");
+  if (!k) return false;
+  k.setAttribute("data-sonde", marke);
+  return true;
+}, { scope, label, marke });
+const VERTEILUNG = '[data-sonde="umlage-verteilung"]';
 
 export const probe = {
   nom: "rz-frei-statistiker-umlage",
@@ -111,15 +127,11 @@ export const probe = {
         if (!lu.teile_vier_dezimalen) manque.push("aucune part d'Umlage ne se relit avec QUATRE décimales à l'écran");
 
         // ---------- ③ les sept modes, dans les deux écrans qui les portent ----------
-        const verteilung = await optionen(page, "select.inp", 0);
-        // Le sélecteur « Verteilung » n'est pas le premier `select` de l'écran :
-        // on le repère par son contenu, jamais par sa position.
-        const tousSelects = await page.evaluate(() => [...document.querySelectorAll("select")]
-          .filter((e) => e.getBoundingClientRect().height > 0)
-          .map((e, i) => ({ i, klasse: String(e.className || ""), options: [...e.options].map((o) => String(o.text || "").replace(/\s+/g, " ").trim()) })));
-        const sel = tousSelects.find((s) => s.options.some((t) => /Auf mehrere Baustellen verteilen/.test(t)));
-        lu.verteilung_optionen = sel ? sel.options : verteilung;
-        lu.verteilung_index = sel ? sel.i : null;
+        const markiert = await marquerParLabel(page, ".st-form", "Verteilung", "umlage-verteilung");
+        const lesung = markiert ? await wahlOptionenLesen(page, VERTEILUNG) : { ok: false, grund: "liste « Verteilung » introuvable dans le formulaire (.st-form)" };
+        const sel = lesung.ok ? { art: lesung.art, options: (lesung.optionen || []).map((x) => x.text) } : null;
+        lu.verteilung_optionen = sel ? sel.options : null;
+        lu.verteilung_lesung = lesung.ok ? lesung.art : lesung.grund;
         const fehlendeModi = SIEBEN.filter((m) => !(lu.verteilung_optionen || []).some((t) => t.includes(m.stueck))).map((m) => m.cle);
         lu.modi_fehlend_im_formular = fehlendeModi;
         if (fehlendeModi.length) manque.push(`le sélecteur « Verteilung » n'offre pas ${fehlendeModi.join(", ")}`);
@@ -127,7 +139,8 @@ export const probe = {
 
         // ---------- ④ la mesure de bonus : quatre décimales dans le formulaire ----------
         if (sel) {
-          const pose = await selectParText(page, "select", "Auf mehrere Baustellen verteilen", { nth: sel.i });
+          const w = await waehlen(page, null, VERTEILUNG, "Auf mehrere Baustellen verteilen");
+          const pose = w.ok ? { ok: true, art: w.art, gewaehlt: w.text } : { ok: false, grund: w.grund };
           lu.form_aufteilen = pose;
           if (pose.ok) {
             await warten(700);
@@ -161,7 +174,9 @@ export const probe = {
             });
             // On repart SANS enregistrer : le mode revient au défaut, les
             // lignes de ventilation partent avec lui.
-            await selectParText(page, "select", "nach Einsatztagen", { nth: sel.i });
+            // La marque peut être tombée avec un remontage : on la repose.
+            await marquerParLabel(page, ".st-form", "Verteilung", "umlage-verteilung");
+            lu.form_retour = await waehlen(page, null, VERTEILUNG, "nach Einsatztagen");
             await warten(400);
             lu.form_zurueckgesetzt = await page.evaluate(() => document.querySelectorAll(".st-aufteilung .drow").length === 0);
           }
@@ -177,16 +192,30 @@ export const probe = {
         const navInv = await naviZu(page, o, "STATISTIK", "Kosten-Zuordnung");
         await warten(2500);
         lu.navi_inventar = navInv.ok ? "Kosten-Zuordnung" : `inatteignable : ${navInv.grund || navInv.aktiv}`;
+        // Chaque ligne : le choix affiché (`.jw-wert` du bouton) et le nombre
+        // d'options lu feuille ouverte, ligne par ligne, par une marque posée
+        // sur SON bouton.
         const inventar = await page.evaluate(() => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const zeilen = [...document.querySelectorAll(".ki-zeile")];
-          return zeilen.map((z) => ({
-            kategorie: n((z.querySelector(".ki-kat b") || {}).innerText),
-            gewaehlt: n((z.querySelector("select.ki-wahl") || {}).selectedOptions ? z.querySelector("select.ki-wahl").selectedOptions[0].text : ""),
-            optionen_n: (z.querySelector("select.ki-wahl") || { options: [] }).options.length,
-            ergebnis: n((z.querySelector(".ki-wirkt-t") || {}).innerText),
-          }));
+          return [...document.querySelectorAll(".ki-zeile")].map((z, i) => {
+            const k = z.querySelector(".ki-wahl .jw-knopf");
+            if (k) k.setAttribute("data-sonde", "ki-" + i);
+            return {
+              kategorie: n((z.querySelector(".ki-kat b") || {}).innerText),
+              gewaehlt: n((z.querySelector(".ki-wahl .jw-wert") || {}).innerText),
+              gesperrt: !!(k && k.disabled),
+              optionen_n: null,
+              ergebnis: n((z.querySelector(".ki-wirkt-t") || {}).innerText),
+            };
+          });
         });
+        for (let i = 0; i < inventar.length; i++) {
+          if (inventar[i].gesperrt) continue;
+          const l = await wahlOptionenLesen(page, `[data-sonde="ki-${i}"]`);
+          inventar[i].optionen_n = l.ok ? (l.optionen || []).length : null;
+          if (!l.ok) inventar[i].lesung = l.grund;
+          await warten(200);
+        }
         lu.inventar = inventar;
         lu.inventar_zeilen = inventar.length;
         lu.inventar_alle_sieben = inventar.length > 0 && inventar.every((z) => z.optionen_n === 7);

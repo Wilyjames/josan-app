@@ -94,6 +94,34 @@
 // ============================================================
 import { warten, schreibungenAbwarten, uhrSetzen, berlin, hatBetrag, zahl } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// 09.10.2026, audit lot 1 : la maison du formulaire « + Neuer Vertrag » est
+// une JosanWahl (UnterkunftVertraege.jsx l.299) : rang 0 « — wählen — »,
+// puis « 🏠 <nom> ». La premiere maison est le RANG 1 (la premiere option
+// a valeur, comme avant). Rend null quand la forme est native, pour que la
+// voie d origine reste la seule a la lire.
+// Les sujets du chat, copie de `TOPICS` (src/lib/roles.js l.1007), et la
+// liste du sujet : la seule JosanWahl de la rangee d envoi (App.jsx l.13290).
+const UK2_TOPICS = { allgemein: "Allgemein", problem: "Problem", lohn: "Lohn", kraftstoff: "Kraftstoff", material: "Material", ln: "LN" };
+const UK2_THEMA_WAHL = { innerhalb: ".chat-input .chat-send-row", index: 0 };
+const VERTRAG_WAHL = { innerhalb: { sel: ".uk-bereich .fgrid", hat: 'input[step="0.01"]' }, index: 0 };
+async function vertragHausLesen(page) {
+  const jw = await page.evaluate(() => {
+    const f = [...document.querySelectorAll(".uk-bereich .fgrid")]
+      .find((x) => x.querySelector('input[type="date"]') && x.querySelector('input[step="0.01"]'));
+    return !!(f && !f.querySelector("select.inp") && f.querySelector(".jw-knopf"));
+  });
+  if (!jw) return null;
+  const r = await wahlOptionenLesen(page, VERTRAG_WAHL);
+  const t = r.ok ? (r.optionen || []).map((x) => String(x.text || "").replace(/\s+/g, " ").trim()) : [];
+  // `false` et non null : la forme est la maison, mais elle n offre rien.
+  return t.length > 1 ? { wert: "#1", text: t[1], anzahl: t.length, rang: 1 } : false;
+}
+async function vertragHausSetzen(page, rang) {
+  const r = await waehlen(page, null, VERTRAG_WAHL, rang, { marke: "uk2-vertrag-haus" });
+  return { ok: !!r.ok, wert: r.text || null, grund: r.grund || null };
+}
 // 24.09 — la maison d essai qui s en va (lot 1) : porte de retour mesuree
 // avant de poser, maison marquee, retrait relu apres rechargement.
 import { hausTuerMessen, hausProbeAnlegen, hausProbeRueckbau, hausReste, mitRueckbau } from "./unterkunft-1.mjs";
@@ -885,7 +913,14 @@ const regelnLesen = (page) => page.evaluate(() => {
  *  `setForm({ ...form, x })` en fermant sur le `form` du RENDU COURANT :
  *  six champs poses dans le meme bloc synchrone se referment tous sur le
  *  meme etat, et seul le dernier survit au re-rendu. Un appel par champ
- *  laisse React rendre entre deux, comme un doigt le ferait. */
+ *  laisse React rendre entre deux, comme un doigt le ferait.
+ *
+ *  09.10.2026, audit lot 1 : le formulaire « regeln » se reconnaissait a
+ *  son `option[value="fern"]` ; « Bedarf ab Entfernung » est devenu une
+ *  JosanWahl (UnterkunftVertraege.jsx l.349) dont les valeurs ne sont plus
+ *  dans le DOM, et le panneau passait pour jamais ouvert. Il se reconnait
+ *  desormais a son champ « Warnung unterbelegt » (`min="0.05"`, l.355), le
+ *  seul de l ecran. */
 async function feldSetzen(page, rolle, feldSel, nth, wert) {
   const r = await page.evaluate(({ rolle, feldSel, nth, wert }) => {
     // resolveur RECOPIE (aucun eval dans la page)
@@ -893,7 +928,7 @@ async function feldSetzen(page, rolle, feldSel, nth, wert) {
       if (x === "zuordnung") { const a = document.querySelector('input[list="ukz-baustellen"]'); return a && a.closest(".fgrid"); }
       if (x === "vertrag") return [...document.querySelectorAll(".uk-bereich .fgrid")]
         .find((f) => f.querySelector('input[type="date"]') && f.querySelector('input[step="0.01"]')) || null;
-      if (x === "regeln") { const o = document.querySelector('.uk-bereich .fgrid select option[value="fern"]'); return o && o.closest(".fgrid"); }
+      if (x === "regeln") { const o = document.querySelector('.uk-bereich .fgrid input[type="number"][min="0.05"]'); return o && o.closest(".fgrid"); }
       if (x === "brett") return document.querySelector("section.anschlaege .an-form");
       if (x === "chat") return document.querySelector(".chat-input");
       return null;
@@ -933,7 +968,7 @@ async function formularSenden(page, rolle) {
       if (x === "zuordnung") { const a = document.querySelector('input[list="ukz-baustellen"]'); return a && a.closest(".fgrid"); }
       if (x === "vertrag") return [...document.querySelectorAll(".uk-bereich .fgrid")]
         .find((f) => f.querySelector('input[type="date"]') && f.querySelector('input[step="0.01"]')) || null;
-      if (x === "regeln") { const o = document.querySelector('.uk-bereich .fgrid select option[value="fern"]'); return o && o.closest(".fgrid"); }
+      if (x === "regeln") { const o = document.querySelector('.uk-bereich .fgrid input[type="number"][min="0.05"]'); return o && o.closest(".fgrid"); }
       if (x === "brett") return document.querySelector("section.anschlaege .an-form");
       if (x === "chat") return document.querySelector(".chat-input");
       return null;
@@ -1058,7 +1093,30 @@ async function zuordnungProbeBauen(page, o, { verlangt = "aktiv" } = {}) {
   // son NOM — jamais « la premiere option », qui etait une maison du monde.
   // Attendue par element (240 s) : la carte vient d etre ecrite sur l autre
   // onglet, et l ecran ne se repeint qu apres `invalidiere()`.
-  const wahl = await bis(page, (t) => {
+  // 09.10.2026, audit lot 1 : la maison est une JosanWahl
+  // (UnterkunftZuordnungen.jsx l.277). Ses options ne sont dans le DOM que
+  // feuille ouverte : sous cette forme, l attente relit la feuille toutes
+  // les trois secondes (meme plafond de 240 s), et la maison se pose par
+  // son RANG, hors de feldSetzen.
+  const ZUO = { innerhalb: { sel: ".fgrid", hat: 'input[list="ukz-baustellen"]' }, index: 0 };
+  const zuoJw = await page.evaluate(() => {
+    const a = document.querySelector('input[list="ukz-baustellen"]');
+    const f = a && a.closest(".fgrid");
+    return !!(f && !f.querySelector("select.inp") && f.querySelector(".jw-knopf"));
+  });
+  const wahl = zuoJw ? await (async () => {
+    const t0 = Date.now();
+    let lu = null;
+    for (;;) {
+      const r = await wahlOptionenLesen(page, ZUO);
+      const texte = r.ok ? (r.optionen || []).map((x) => String(x.text || "").replace(/\s+/g, " ").trim()) : [];
+      const i = texte.findIndex((x, k) => k > 0 && x.includes(haus));
+      lu = { formular: r.ok, auswahl: r.ok, rang: i >= 0 ? i : null, text: i >= 0 ? texte[i] : null, optionen: texte.length, wert: i >= 0 ? `#${i}` : null };
+      if (i >= 0) return { ok: true, lu };
+      if (Date.now() - t0 > 240000) return { ok: false, lu };
+      await warten(3000);
+    }
+  })() : await bis(page, (t) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const a = document.querySelector('input[list="ukz-baustellen"]');
     const f = a && a.closest(".fgrid");
@@ -1073,7 +1131,9 @@ async function zuordnungProbeBauen(page, o, { verlangt = "aktiv" } = {}) {
       grund: `le choix « Unterkunft » du formulaire « + Neue Zuordnung » ne propose pas la maison d essai « ${haus} » en 240 s (lu : ${JSON.stringify(wahl.lu)})` };
   }
   const poses = {
-    unterkunft: await feldSetzen(page, "zuordnung", "select.inp", 0, wahl.lu.wert),
+    unterkunft: zuoJw
+      ? await waehlen(page, null, ZUO, wahl.lu.rang, { marke: "uk2-zuordnung-haus" }).then((r) => ({ ok: !!r.ok, wert: r.text || null, grund: r.grund || null }))
+      : await feldSetzen(page, "zuordnung", "select.inp", 0, wahl.lu.wert),
     baustelle: await feldSetzen(page, "zuordnung", 'input[list="ukz-baustellen"]', 0, name),
     von: await feldSetzen(page, "zuordnung", 'input[type="date"]', 0, UHR_TAG),
     bis: await feldSetzen(page, "zuordnung", 'input[type="date"]', 1, PROBE_ZUORDNUNG_BIS),
@@ -1367,7 +1427,7 @@ async function vertragProbeSicherstellen(page, o, { zustand = "aktiv" } = {}) {
       return { ok: false, lu, grund: "le formulaire « + Neuer Vertrag » n est pas rendu : `darfSchreiben(\"unterkunft\", drole)` refuse l ecriture a ce compte" };
     }
     const partner = freierName(lu.vertraege.map((x) => x.name), PROBE_PARTNER);
-    const wahl = await page.evaluate(() => {
+    const wahl = (await vertragHausLesen(page)) || await page.evaluate(() => {
       const f = [...document.querySelectorAll(".uk-bereich .fgrid")]
         .find((x) => x.querySelector('input[type="date"]') && x.querySelector('input[step="0.01"]'));
       const sel = f && f.querySelector("select.inp");
@@ -1376,7 +1436,7 @@ async function vertragProbeSicherstellen(page, o, { zustand = "aktiv" } = {}) {
     });
     if (!wahl) return { ok: false, lu, grund: "le choix « Unterkunft » du formulaire de contrat n offre aucune maison" };
     const poses = {
-      unterkunft: await feldSetzen(page, "vertrag", "select.inp", 0, wahl.wert),
+      unterkunft: wahl.rang != null ? await vertragHausSetzen(page, wahl.rang) : await feldSetzen(page, "vertrag", "select.inp", 0, wahl.wert),
       partner: await feldSetzen(page, "vertrag", "input.inp:not([type=number]):not([type=date])", 0, partner),
       von: await feldSetzen(page, "vertrag", 'input[type="date"]', 0, VERTRAG_VON),
       bis: await feldSetzen(page, "vertrag", 'input[type="date"]', 1, VERTRAG_BIS),
@@ -1680,7 +1740,7 @@ export const GESTE = {
     // On CREE toujours : retrouver un contrat d un lauf precedent ne
     // prouverait rien de ce geste-ci.
     const partner = freierName(vorher.vertraege.map((v) => v.name), PROBE_PARTNER);
-    const wahl = await page.evaluate(() => {
+    const wahl = (await vertragHausLesen(page)) || await page.evaluate(() => {
       const f = [...document.querySelectorAll(".uk-bereich .fgrid")]
         .find((x) => x.querySelector('input[type="date"]') && x.querySelector('input[step="0.01"]'));
       const sel = f && f.querySelector("select.inp");
@@ -1690,7 +1750,7 @@ export const GESTE = {
     });
     if (!wahl) return { statut: "BLOCKED", lu: null, grund: "le choix « Unterkunft » du formulaire n offre aucune maison : aucun logement n est enregistre" };
     const poses = {
-      unterkunft: await feldSetzen(page, "vertrag", "select.inp", 0, wahl.wert),
+      unterkunft: wahl.rang != null ? await vertragHausSetzen(page, wahl.rang) : await feldSetzen(page, "vertrag", "select.inp", 0, wahl.wert),
       partner: await feldSetzen(page, "vertrag", "input.inp:not([type=number]):not([type=date])", 0, partner),
       von: await feldSetzen(page, "vertrag", 'input[type="date"]', 0, VERTRAG_VON),
       bis: await feldSetzen(page, "vertrag", 'input[type="date"]', 1, VERTRAG_BIS),
@@ -2152,8 +2212,8 @@ export const GESTE = {
         return { ok: true, schon: false };
       });
       if (!auf.ok) return auf;
-      const da = await bis(page, () => ({ form: !!document.querySelector('.uk-bereich .fgrid select option[value="fern"]') }), null, (x) => x.form, 10);
-      if (!da.ok) return { ok: false, grund: "le panneau Regeln ne s ouvre pas en formulaire (aucun select portant option[value=\"fern\"]) en 10 s" };
+      const da = await bis(page, () => ({ form: !!document.querySelector('.uk-bereich .fgrid input[type="number"][min="0.05"]') }), null, (x) => x.form, 10);
+      if (!da.ok) return { ok: false, grund: "le panneau Regeln ne s ouvre pas en formulaire (aucun champ input[type=number][min=0.05], « Warnung unterbelegt ») en 10 s" };
       const pose = await feldSetzen(page, "regeln", 'input[type="number"][min="1"]', 0, String(wert));
       if (!pose.ok) return { ok: false, grund: `le champ « Vertragswarnung Tage vorher » : ${pose.grund}` };
       // Le formulaire ne se referme qu APRES le retour de la commande
@@ -2165,7 +2225,7 @@ export const GESTE = {
       if (!senden.ok) return { ok: false, grund: `« Speichern » : ${senden.grund}` };
       const antwort = await antwortAbwarten(page, marke);
       if (antwort.refus) return { ok: false, grund: `la porte refuse le reglage : « ${antwort.refus} »`, toasts: antwort.toasts };
-      const zu = await bis(page, () => ({ form: !!document.querySelector('.uk-bereich .fgrid select option[value="fern"]') }), null, (x) => !x.form, 20);
+      const zu = await bis(page, () => ({ form: !!document.querySelector('.uk-bereich .fgrid input[type="number"][min="0.05"]') }), null, (x) => !x.form, 20);
       if (!zu.ok) return { ok: false, grund: `le formulaire des Regeln ne se referme pas apres « Speichern » : ${antwortWort(antwort)}, et la porte n a pas rendu la main`, toasts: antwort.toasts };
       if (antwort.stumm) return { ok: false, grund: `le formulaire s est referme, mais ${stummGrund("Speichern", antwort)} — l ecran doit accuser (« Regeln gespeichert ✓ », UnterkunftVertraege.jsx:172)`, toasts: antwort.toasts };
       return { ok: true, toasts: antwort.toasts, antwort };
@@ -2276,7 +2336,15 @@ export const GESTE = {
       titel: await feldSetzen(page, "brett", "input.inp", 0, titel),
       text: await feldSetzen(page, "brett", "textarea.inp", 0,
         "BE-Probe (VT2609, Bloc BE, Lot 2): Bettenplan der Unterkunft zur Ansicht. Dieser Aushang gehoert zur Bildschirmpruefung und laeuft morgen ab."),
-      zielgruppe: await feldSetzen(page, "brett", "select.inp", 0, "dispo"),
+      // 09.10.2026, audit lot 1 : la Zielgruppe est une JosanWahl
+      // (SchwarzesBrett.jsx l.254) ; « dispo » est son RANG 3 dans
+      // ZIELGRUPPEN (anschlaege/logic.js l.26 a l.31 : alle, mitarbeiter,
+      // sakra, dispo). Sans ce geste, `feldSetzen(select.inp)` ne trouvait
+      // aucun champ et l Aushang ne partait jamais.
+      zielgruppe: (await page.evaluate(() => !document.querySelector("section.anschlaege .an-form:not(.an-bearb) select.inp")))
+        ? await waehlen(page, null, { innerhalb: "section.anschlaege .an-form:not(.an-bearb)", index: 0 }, 3, { marke: "uk2-zielgruppe" })
+          .then((r) => ({ ok: !!r.ok, wert: r.text || null, grund: r.grund || null }))
+        : await feldSetzen(page, "brett", "select.inp", 0, "dispo"),
       gueltig: await feldSetzen(page, "brett", 'input[type="date"]', 0, "2026-10-08"),
     };
     const fehlt = Object.entries(poses).find(([, x]) => !x.ok);
@@ -2378,6 +2446,27 @@ export const GESTE = {
     }, null, (x) => x.da, 25);
     if (!leiste.ok) return { statut: "BLOCKED", lu: leiste.lu, grund: "aucune barre de sujets (.msg-toolbar) sur l ecran Mitteilungen en 25 s" };
     const bar = leiste.lu;
+    // 09.10.2026, audit lot 1 : le choix du sujet est une JosanWahl
+    // (App.jsx l.13290, `inp tsel`) ; `select.tsel` n existait plus et la
+    // lecture rendait `auswahl: null`, donc « 0 sujet » et un FAIL sur un
+    // ecran sain. Les options ecrivent `TOPICS[t]` (roles.js l.1007), un mot
+    // allemand brut que tt() ne touche pas : la valeur se retrouve par la
+    // table. Il faut d abord ouvrir un fil, la rangee d envoi n existant
+    // qu avec lui.
+    if (!bar.auswahl) {
+      await page.evaluate(() => {
+        const b = document.querySelector(".msgs-list .msgs-item");
+        if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+      });
+      await warten(900);
+      const r = await wahlOptionenLesen(page, UK2_THEMA_WAHL);
+      if (r.ok) {
+        bar.auswahl = (r.optionen || []).map((x) => {
+          const t = String(x.text || "").replace(/\s+/g, " ").trim();
+          return { wert: Object.keys(UK2_TOPICS).find((k) => UK2_TOPICS[k] === t) || t, text: t };
+        });
+      }
+    }
     const werte = (bar.auswahl || []).map((x) => x.wert);
     const verboten = ["lohn", "kraftstoff", "material", "ln"].filter((t) => werte.includes(t));
     if (verboten.length) {
@@ -2406,14 +2495,19 @@ export const GESTE = {
       return { name: n((document.querySelector(".th-name") || {}).innerText),
         bubbles: document.querySelectorAll(".bubbles .bub").length };
     });
-    const thema = await feldSetzen(page, "chat", "select.tsel", 0, "problem");
+    const themaJw = await page.evaluate(() => !document.querySelector("select.tsel") && !!document.querySelector(".chat-input .chat-send-row .jw-knopf"));
+    const thema = themaJw
+      ? await waehlen(page, null, UK2_THEMA_WAHL, UK2_TOPICS.problem, { genau: true, marke: "uk2-thema" }).then((r) => ({ ok: !!r.ok, grund: r.grund || null }))
+      : await feldSetzen(page, "chat", "select.tsel", 0, "problem");
     if (!thema.ok) return { statut: "BLOCKED", lu: { bar, wer }, grund: `le choix du sujet de saisie : ${thema.grund}` };
     const text = `${PROBE_CHAT} ${UHR_TAG}`;
     const saisie = await feldSetzen(page, "chat", "textarea.chat-ta", 0, text);
     if (!saisie.ok) return { statut: "BLOCKED", lu: { bar, wer }, grund: `la zone de saisie du fil : ${saisie.grund}` };
-    const senden = await knopfKlicken(page, { wurzel: ".chat-input", bild: null, nth: 0 });
-    // La barre d envoi porte le choix du sujet (un select) puis le bouton :
-    // le bouton d envoi est le SEUL button de `.chat-input`.
+    // 09.10.2026 : le bouton d envoi se vise par sa CLASSE (`sendbtn`,
+    // App.jsx l.13293). « Le seul button de .chat-input » ne tient plus : la
+    // JosanWahl du sujet est un bouton elle aussi, et elle passe AVANT lui ;
+    // le clic n° 0 ouvrait la liste au lieu d envoyer.
+    const senden = await knopfKlicken(page, { sel: ".chat-input .chat-send-row button.sendbtn" });
     if (!senden.ok) return { statut: "BLOCKED", lu: { bar, wer }, grund: `le bouton d envoi du fil : ${senden.grund}` };
 
     const kam = await bis(page, (t) => {

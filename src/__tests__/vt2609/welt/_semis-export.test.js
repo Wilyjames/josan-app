@@ -12,8 +12,17 @@
 //  mouvement rejoué au banc) dans WELT-VOLL-DUMP.json : c'est la
 //  photographie contre laquelle les sondes d'écran relisent l'oracle.
 //
-//    npx vitest run src/__tests__/vt2609/welt/_semis-export.test.js
+//    VT2609_EXPORT=1 npx vitest run src/__tests__/vt2609/welt/_semis-export.test.js
 //    VT2609_VOLL=1 npx vitest run src/__tests__/vt2609/welt/_semis-export.test.js
+//
+//  11.10.2026 · LAUF 4 — LE BANC N'ÉCRIT PLUS SANS QU'ON LE LUI DEMANDE. Il
+//  réécrivait WELT-D0-DUMP.json à CHAQUE passage de la suite complète. Or ce
+//  fichier, au dépôt, est le SEMIS DE SEPTEMBRE (« J0 · 2026-09-23 ») : le seul
+//  témoin, dans le dépôt, des Grundlöhne que le staging porte (WELT.md §7 bis :
+//  ils n'ont pas été resemés), et le générateur le lit pour dériver l'écart
+//  (stagingGrundloehne). Une suite lancée puis commitée effaçait ce témoin
+//  sans le dire. Sans VT2609_EXPORT ni VT2609_VOLL, le banc bâtit et juge le J0
+//  comme avant, et n'écrit rien.
 // ============================================================
 import process from "node:process";
 import { describe, it, expect, vi } from "vitest";
@@ -25,6 +34,7 @@ import { kalenderSpielen } from "./kalender.js";
 
 const ZIEL = join(process.cwd(), "docs", "AUTOPILOT", "VT2609");
 const VOLL = process.env.VT2609_VOLL === "1";
+const SCHREIBEN = VOLL || process.env.VT2609_EXPORT === "1";
 
 function photographie() {
   const dump = {};
@@ -45,6 +55,7 @@ describe("VT2609 · export du monde pour le semis staging", () => {
     const clefs = Object.keys(dump).sort();
     expect(clefs.length).toBeGreaterThan(5);
     expect(clefs).toContain("app:stammdaten");
+    if (!SCHREIBEN) return;
     mkdirSync(ZIEL, { recursive: true });
     const datei = VOLL ? "WELT-VOLL-DUMP.json" : "WELT-D0-DUMP.json";
     writeFileSync(join(ZIEL, datei), JSON.stringify({

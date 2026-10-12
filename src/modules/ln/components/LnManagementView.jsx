@@ -1266,6 +1266,14 @@ export default function LnManagementView(props) {
               durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
               antraege={props.antraege != null ? props.antraege : null}
               conf={props.conf2 != null ? props.conf2 : null}
+              // 12.10.2026 · M6 (U-ZE-10) — les Klärungen de la case. Cet
+              // onglet lit DÉJÀ la file (`klaerQ`, l. 225) ; il la passait à
+              // tout le monde sauf à la Zeiterfassung, dont la section
+              // « Klärung » disait donc toujours « nicht gelesen ». Et c'est
+              // `null` qui descend tant que la lecture n'a pas eu lieu :
+              // `alleKlaerungen` aplatit en `[]` pour SES listes, ce qui ferait
+              // ici « on a regardé, il n'y en a pas ».
+              klaerungen={klaerQ.data === undefined ? null : (klaerQ.data || [])}
               // 01.10.2026 · clause 311, constat ③ : la porte LN remet à SA
               // LNW-Vorbereitung — l'onglet qui lit déjà les mêmes Zeitbefunde.
               // Remettre, c'est donc l'ouvrir, et dire ce qui y retombera sur

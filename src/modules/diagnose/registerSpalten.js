@@ -1,0 +1,146 @@
+// ============================================================
+//  LES COLONNES DES DEUX REGISTRES, VUES PAR L'ÉCRAN (Wortlaut 541).
+//
+//  Le Gate Sweep porte trois colonnes par contrôle : la lecture du CODE
+//  (les champs stand, zeile, beleg et grund d'aujourd'hui), le BANC du
+//  LAUF 4 (`banc`) et l'ÉCRAN du LAUF 4 (`ecran`). La Seitenabdeckung porte
+//  le banc et l'écran par fonction, et ses quatre suites mesurées
+//  (`folgen`). Les deux registres sont écrits au banc
+//  (scripts/v10/lauf4/register-spalten.mjs, appelé par gate-sweep.test.js et
+//  seiten-abdeckung.test.js) ; ce module ne recalcule rien de ce qu'ils
+//  mesurent. Il dit seulement comment une cellule se MONTRE, et il le dit
+//  en un seul endroit pour que le tableau, le détail et les compteurs
+//  disent la même chose.
+//
+//  LA RÈGLE DE L'AFFICHAGE, plus stricte que le fichier :
+//  · un vert sans sa preuve se montre ROUGE (le geste, le fichier, la ligne
+//    pour le banc et l'écran ; la ligne et l'extrait de source pour le code) ;
+//  · une cellule absente, ou d'un état que l'écran ne connaît pas, se montre
+//    « nicht gespielt », jamais verte ni comptée comme un zéro rouge.
+// ============================================================
+
+export const SPALTEN = Object.freeze(["code", "banc", "ecran"]);
+export const SPALTEN_FUNKTION = Object.freeze(["banc", "ecran"]);
+export const SYMBOL = Object.freeze({ gruen: "🟢", rot: "🔴", ohne: "⚪", offen: "◌" });
+export const FOLGEN_REIHE = Object.freeze(["rueckweg", "monatLock", "notification", "verlauf"]);
+
+/** Les états qu'un filtre peut demander, selon la colonne. */
+export function staendeFuer(spalte) {
+  return spalte === "code" ? ["gruen", "rot", "ohne"] : ["gruen", "rot", "offen"];
+}
+
+/** Une cellule de la lecture du code. Le RÜCKWEG cite sa porte jumelle et n'a pas de ligne. */
+export function codeZustand(c, k) {
+  if (!c || typeof c !== "object") return { z: "offen", unbekannt: true };
+  if (c.stand === "gruen") {
+    const belegt = !!c.beleg && (k === "RÜCKWEG" || !!c.zeile);
+    return belegt ? { z: "gruen" } : { z: "rot", ohneBeleg: true };
+  }
+  if (c.stand === "rot") return { z: "rot" };
+  if (c.stand === "ohne") return { z: "ohne" };
+  return { z: "offen", unbekannt: true };
+}
+
+/** Une cellule jouée (banc ou écran). */
+export function gespieltZustand(c) {
+  if (!c || typeof c !== "object" || c.stand === "nicht gespielt") return { z: "offen" };
+  if (c.stand === "PASS") {
+    const b = c.beweis || {};
+    const belegt = !!b.geste && !!b.datei && Number.isInteger(b.zeile) && b.zeile > 0;
+    return belegt ? { z: "gruen" } : { z: "rot", ohneBeleg: true };
+  }
+  if (c.stand === "FAIL") return { z: "rot" };
+  return { z: "offen", unbekannt: true };
+}
+
+/** La cellule d'un contrôle dans une colonne donnée. */
+export function zellZustand(kontrolle, spalte, k) {
+  if (spalte === "code") return codeZustand(kontrolle, k);
+  return gespieltZustand(kontrolle ? kontrolle[spalte] : null);
+}
+
+/** L'état d'une porte entière dans une colonne : un rouge suffit, un vert demande tout. */
+export function torZustand(tor, spalte, kontrollen) {
+  const zs = kontrollen.map((k) => zellZustand((tor.kontrollen || {})[k], spalte, k).z);
+  if (zs.includes("rot")) return "rot";
+  if (spalte === "code") {
+    // Un contrôle absent ou illisible empêche le vert : un inconnu n'est jamais vert.
+    if (zs.includes("offen")) return "offen";
+    if (zs.includes("gruen")) return "gruen";
+    return "ohne";
+  }
+  return zs.every((z) => z === "gruen") ? "gruen" : "offen";
+}
+
+/** L'état d'une fonction dans la colonne banc ou écran. */
+export function funktionZustand(zeile, spalte) {
+  return gespieltZustand(zeile ? zeile[spalte] : null);
+}
+
+/** L'état d'une suite (Rückweg, Monatssperre, Meldung, Verlauf) d'une fonction, d'un côté. */
+export function folgeZustand(zeile, folge, spalte) {
+  const f = zeile && zeile.folgen && zeile.folgen[folge];
+  const c = f ? f[spalte] : null;
+  if (!c || typeof c !== "object" || c.stand === "nicht gespielt") return { z: "offen" };
+  // Une fonction qui ne fait que lire n'a pas de suite : rien ne lui est demandé.
+  if (c.stand === "ohne Objekt") return { z: "ohne" };
+  if (c.stand === "PASS") {
+    const b = c.beweis || {};
+    const belegt = !!b.tor && !!b.geste && !!b.datei && Number.isInteger(b.zeile) && b.zeile > 0;
+    return belegt ? { z: "gruen" } : { z: "rot", ohneBeleg: true };
+  }
+  if (c.stand === "FAIL") return { z: "rot" };
+  return { z: "offen", unbekannt: true };
+}
+
+/** Le filtre des portes : module, contrôle, colonne, état. */
+export function toreFiltern(tore, kontrollen, { modul = "", kontrolle = "", spalte = "code", stand = "" } = {}) {
+  return tore.filter((t) => {
+    if (modul && t.modul !== modul) return false;
+    if (!stand) return true;
+    const z = kontrolle
+      ? zellZustand((t.kontrollen || {})[kontrolle], spalte, kontrolle).z
+      : torZustand(t, spalte, kontrollen);
+    return z === stand;
+  });
+}
+
+/** Le filtre des fonctions : profil, résultat de la campagne, colonne, état. */
+export function funktionenFiltern(zeilen, { profil = "", ergebnis = "", spalte = "banc", stand = "" } = {}) {
+  return zeilen.filter((z) => {
+    if (profil && z.profil !== profil) return false;
+    if (ergebnis && z.result !== ergebnis) return false;
+    if (!stand) return true;
+    return funktionZustand(z, spalte).z === stand;
+  });
+}
+
+/** Les compteurs d'une colonne, comptés avec la règle de l'écran (un vert sans preuve est rouge). */
+export function zaehleTore(tore, kontrollen, spalte) {
+  const s = { gruen: 0, rot: 0, offen: 0, ohne: 0 };
+  for (const t of tore) for (const k of kontrollen) s[zellZustand((t.kontrollen || {})[k], spalte, k).z]++;
+  return s;
+}
+
+export function zaehleFunktionen(zeilen, spalte) {
+  const s = { gruen: 0, rot: 0, offen: 0 };
+  for (const z of zeilen) s[funktionZustand(z, spalte).z]++;
+  return s;
+}
+
+export function beideGruen(zeilen) {
+  return zeilen.filter((z) => funktionZustand(z, "banc").z === "gruen" && funktionZustand(z, "ecran").z === "gruen").length;
+}
+
+/** La preuve en peu de mots : « fichier:ligne ». */
+export function beweisKurz(b) {
+  if (!b || !b.datei) return "";
+  return `${b.datei}:${b.zeile}`;
+}
+
+/** La preuve entière : « geste · fichier:ligne », et la porte quand c'est une suite. */
+export function beweisLang(b) {
+  if (!b || !b.datei) return "";
+  const vorne = b.tor ? `${b.tor} · ${b.kontrolle || ""} · ` : "";
+  return `${vorne}${b.geste || "?"} · ${b.datei}:${b.zeile}`;
+}

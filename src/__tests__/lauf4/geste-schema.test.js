@@ -8,7 +8,7 @@
 //  sont refusés.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { liesDrehbuch, pruefeGeste, FENSTER, QUELLEN } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { liesDrehbuch, pruefeGeste, FENSTER, WINTERTAGE, imFenster, QUELLEN } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const GUT = {
   id: "2026-11-26|mitarbeiter|schicht-bestaetigen|M01",
@@ -28,6 +28,16 @@ describe("LAUF 4 · schéma du geste", () => {
     expect(QUELLEN).toContain("kontrolle");
   });
 
+  it("①bis les jours d'hiver ciblés s'ajoutent aux 21 jours, et eux seuls (décision du 11.10.2026)", () => {
+    expect(WINTERTAGE).toEqual(["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-04", "2027-01-06", "2027-01-07"]);
+    for (const t of WINTERTAGE) {
+      expect(imFenster(t)).toBe(true);
+      expect(pruefeGeste({ ...GUT, tag: t, id: `${t}|lohn|x`, uhr: `${t}T09:00` })).toEqual([]);
+    }
+    expect(imFenster("2026-12-20")).toBe(false);
+    expect(pruefeGeste({ ...GUT, tag: "2026-12-20", id: "2026-12-20|x", uhr: "2026-12-20T08:00" }).join()).toMatch(/jours d'hiver/);
+  });
+
   it("② un geste complet passe ; chaque manque est nommé", () => {
     expect(pruefeGeste(GUT)).toEqual([]);
     expect(pruefeGeste({ ...GUT, erwartet: { ergebnis: "refus" } }).join()).toMatch(/motif/);
@@ -42,6 +52,11 @@ describe("LAUF 4 · schéma du geste", () => {
     expect(pruefeGeste({ ...GUT, banc: { spielbar: "false", motif: "x" } }).join()).toMatch(/banc\.spielbar est un booléen/);
     expect(pruefeGeste({ ...GUT, ecran: [] }).join()).toMatch(/ecran est un objet/);
     expect(pruefeGeste({ ...GUT, banc: { spielbar: true } })).toEqual([]);
+    // Second relevé de K11 : un objet à la place d'une liste levait une
+    // TypeError au lieu d'une faute nommée.
+    expect(pruefeGeste({ ...GUT, kontrollen: {} }).join()).toMatch(/kontrollen est une liste/);
+    expect(pruefeGeste({ ...GUT, lesen: { profil: "x" } }).join()).toMatch(/lesen est une liste/);
+    expect(pruefeGeste({ ...GUT, nach: {} }).join()).toMatch(/nach est une liste/);
   });
 
   it("③ le Drehbuch posé est conforme au schéma", () => {

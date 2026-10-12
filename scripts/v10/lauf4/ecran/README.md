@@ -1,0 +1,187 @@
+# LAUF 4, le joueur de l'écran (lot K9)
+
+Wortlaut 540 et 541. Concept : `docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md`, §4.2, §5, §12 décisions 2 et 8.
+
+Ce dossier joue à l'écran, dans Chrome par Playwright, les gestes structurés du Drehbuch (`docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/`, lus par `liesDrehbuch` de `scripts/v10/lauf4/geste-schema.mjs`), contre la base du staging, sur une copie figée du paquet en ligne. Il écrit une ligne de preuve par geste dans `docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-<jour>.jsonl`, au format du LAUF 2.
+
+Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le PC de Wilfrid, où vivent les comptes de test, ou dans l'environnement du cloud « Josan LAUF 4 Écran » quand Wilfrid y a rangé le mot de passe de campagne.
+
+## Les fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `spielen.mjs` | Le joueur : un jour, à blanc ou pour de bon |
+| `tagesplan.mjs` | L'ordre d'un jour : `uhr`, puis `nach`, puis l'histoire avant les essais |
+| `uhr.mjs` | L'horloge de la maison (celle de `schirm.mjs`), posée par `addInitScript`, avec le `pointerdown` du correctif du LAUF 3 ; jamais `page.clock` |
+| `konten.mjs` | Un contexte par compte, trois au plus, états de session hors du dépôt, répartition `--konten` |
+| `seite.mjs` | Agir et lire par les ancres de la maison ; JosanWahl ; adresses de l'app ; relevé de la page |
+| `schritte.mjs` | Les pas d'un geste, en données |
+| `verbot.mjs` | L'essai interdit : par l'interface, puis par la base avec la session du profil |
+| `ursache.mjs` | La cause d'un échec, dans l'ordre : session, écran, couche, objet, valeur |
+| `beweis.mjs` | La ligne BEWEIS (clés du LAUF 2, puis celles du LAUF 4), jamais un secret |
+| `kopie.mjs` | La copie figée : figer, vérifier, servir, ou télécharger depuis le staging |
+| `anmelden.mjs` | L'état de session d'un compte, créé une fois par la porte de connexion de la maison |
+| `pruefen.mjs` | « L'écran saura-t-il jouer ce geste ? », sans navigateur ni base : pour les lots qui écrivent des gestes |
+| `chromium-resoudre.mjs` | Le Chromium déjà installé, trouvé sans réseau (`PLAYWRIGHT_BROWSERS_PATH`) |
+| `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
+| `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
+
+## Le premier jeu sur le PC
+
+Toutes les commandes se tapent depuis la racine du dépôt, dans PowerShell, avec `$env:TZ = "Europe/Berlin"` posé dans la fenêtre. Le navigateur est le Chrome installé (canal `chrome`) : Playwright ne télécharge rien (`$env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"` avant `npm ci`).
+
+### 1. Figer la copie du paquet
+
+Le paquet joué est celui qui est en ligne au J0, octet pour octet. Deux chemins, au choix de la coordination :
+
+```
+node scripts/v10/lauf4/ecran/kopie.mjs herunterladen --von https://josan-app-staging.josan-cockpit.workers.dev --erwartet index-B5qs7fIN.js
+```
+
+ou, si le `dist` du commit déployé est déjà construit sur la machine :
+
+```
+node scripts/v10/lauf4/ecran/kopie.mjs einfrieren --von dist --erwartet index-B5qs7fIN.js
+```
+
+`--erwartet` est le nom du morceau d'entrée lu sur les deux mondes. La copie va sous `%USERPROFILE%\JosanV10\lauf4-kopie\index-B5qs7fIN\`, avec `KOPIE-MANIFEST.json` (l'empreinte de chaque fichier). Puis, dans une fenêtre à part qui reste ouverte :
+
+```
+node scripts/v10/lauf4/ecran/kopie.mjs servieren --kopie "$env:USERPROFILE\JosanV10\lauf4-kopie\index-B5qs7fIN" --port 4609
+```
+
+Avant chaque journée, ou après un arrêt, la copie se revérifie seule, sans la servir :
+
+```
+node scripts/v10/lauf4/ecran/kopie.mjs pruefen --kopie "$env:USERPROFILE\JosanV10\lauf4-kopie\index-B5qs7fIN"
+```
+
+Sortie 0 si toutes les empreintes concordent, 1 au premier écart, chaque écart nommé (ajouté, modifié, absent).
+
+Le serveur relit chaque empreinte avant de servir : une copie touchée n'est pas servie. Il refuse toute requête dont l'hôte ne mène pas au staging selon `umgebungVonHost` : `http://localhost:4609` brancherait l'app sur la PRODUCTION. L'adresse est `http://lauf4.staging.localhost:4609/` (Chrome envoie `*.localhost` sur la machine elle-même). Deux écarts au Worker, voulus : ni `Strict-Transport-Security` ni `upgrade-insecure-requests`, parce que l'adresse locale est en http.
+
+Le port est fixe : un état de session vaut pour UNE origine (`http://lauf4.staging.localhost:4609`). Changer de port demande de reconnecter tous les comptes.
+
+### 2. Enregistrer les états de session, une fois
+
+Les profils Chrome de `scripts/v10/oeil/vt2609-profile.mjs` portent la session des comptes sur l'adresse du staging, pas sur celle de la copie. Playwright a besoin d'un état (`storageState`) par compte, pour l'origine de la copie. `anmelden.mjs` le crée par la porte de la maison, `anmeldenVt2609ImFenster` (`scripts/v10/oeil/vt2609-anmeldung.mjs`), qui lit le mot de passe dans le coffre DPAPI du PC (ou dans `JOSAN_V10_KAMPAGNE_PASSWORT` au cloud) et le tape dans le formulaire :
+
+```
+node scripts/v10/lauf4/ecran/anmelden.mjs --pruefen
+node scripts/v10/lauf4/ecran/anmelden.mjs
+```
+
+Le premier dit, pour chacun des trente comptes (quinze rôles et M01 à M15), si son état porte une session et jusqu'à quand. Le second connecte ceux qui n'en ont pas. `--konten p-rolle-lohn,p-vt2609-m03` limite la liste, `--neu` reconnecte même un état vivant, `--sichtbar` montre la fenêtre.
+
+Les états vivent dans `%USERPROFILE%\JosanV10\lauf4-state\<compte>.json` (`--state-dir` ou `JOSAN_LAUF4_STATE` pour changer). Un état porte un jeton : le joueur refuse un dossier d'états qui serait dans le dépôt. La connexion se fait dans un contexte sans trace, refermé avant le jeu ; `anmelden.mjs` refuse de démarrer si `DEBUG` demande les journaux de Playwright ou si `PWDEBUG` est posé (ils écriraient le texte tapé).
+
+Après chaque geste, le joueur réécrit l'état du compte : le refresh token tourne à chaque chargement de l'app, et le prochain contexte doit repartir du jeton vivant. Un compte ne s'ouvre jamais sur deux machines à la fois ni dans deux navigateurs.
+
+### 2 bis. Juger les gestes avant tout navigateur (depuis le cloud aussi)
+
+```
+node scripts/v10/lauf4/ecran/pruefen.mjs [--tag 2026-11-26] [--drehbuch D] [--banc-anker F]
+```
+
+Il lit les gestes et dit, geste par geste, ce qui empêcherait l'exécuteur générique de les jouer : une porte sans un seul pas, un pas sans ancre ou sans valeur, un écran qui n'est pas une adresse de l'app ou dont l'id n'est pas une vue (« wochenplan » est le libellé du menu, la vue est « plan »), un compte d'acteur ou de lecteur inconnu, un essai interdit sans ancre d'action ou dont `eingabe.basis` est fautif, une caméra mal décrite. Sortie 0 si tout est jouable, 1 sinon, chaque faute nommée avec l'id du geste.
+
+Il ne dit pas si une ancre existe dans l'app : cela se mesure à l'écran, ou avec `--banc-anker` quand le banc a rendu son balisage. Ce qu'il ne sait pas, il le compte à part au lieu de le déclarer vert. Il ne demande ni navigateur, ni base, ni état de session : les lots du cloud le lancent en secondes sur leurs propres gestes.
+
+### 3. Jouer un jour à blanc, sans rien écrire
+
+```
+node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --trocken
+```
+
+À blanc, le joueur ne clique sur aucune action qui agit, ne remplit aucun champ, n'envoie aucune requête vers la base. Il ouvre l'écran de chaque geste (seulement s'il est au menu du profil, parce qu'une adresse refusée s'écrit au Verlauf), lit l'ancre de l'action, puis chaque ancre de `lesen` sous le profil de chaque lecteur, et écrit `docs/AUTOPILOT/VT2609/LAUF-4/TROCKEN-2026-11-26.jsonl` (statuts `ANKER_OK`, `ANKER_FEHLT`, `BLOCKED`, `SKIP`). Ce qu'il ne peut pas empêcher, il le mesure : les écritures que l'app fait d'elle-même en ouvrant un écran sont comptées par geste, dans `schreibungen` (méthode et chemin seulement).
+
+C'est la porte de sortie de la phase D : zéro ancre manquante, zéro recette sans geste.
+
+### 4. Jouer pour de bon (après le banc vert, phase F)
+
+```
+node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26
+```
+
+Une ligne par geste dans `BEWEIS-2026-11-26.jsonl`. Un rouge garde sa trace Playwright sous `%USERPROFILE%\JosanV10\lauf4-traces\2026-11-26\` ; le BEWEIS ne porte que son nom. Une trace contient les en-têtes du réseau, donc le jeton de la session : elle ne se commite pas et ne se partage pas hors de la machine. `--fortsetzen` reprend un jour sans rejouer ses gestes déjà verts.
+
+## Le cloud « Josan LAUF 4 Écran »
+
+Mêmes commandes, sous bash, avec trois différences : `export TZ=Europe/Berlin` ; `NODE_USE_ENV_PROXY=1` devant `kopie.mjs herunterladen` (Node lit alors le proxy du cloud) ; le Chromium de l'image au lieu de Chrome, `--kanal chromium`.
+
+Rien ne se télécharge : avec `--kanal chromium` et sans `--chrome-pfad`, le joueur prend le Chromium déjà installé, trouvé par `chromium-resoudre.mjs` sous `PLAYWRIGHT_BROWSERS_PATH` (la révision la plus récente qui porte un binaire), et il écrit au démarrage le chemin qu'il a pris. Le réseau du cloud peut refuser `cdn.playwright.dev` : c'est ce repli qui sauve la journée. Pour le voir à la main :
+
+```
+ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
+node -e 'import("./scripts/v10/lauf4/ecran/chromium-resoudre.mjs").then((m) => console.log(m.resoudreCheminChromium()))'
+```
+
+`--chrome-pfad <binaire>` reste là pour imposer un autre navigateur. Le mot de passe de campagne vient de `JOSAN_V10_KAMPAGNE_PASSWORT`, posée par Wilfrid dans les réglages de l'environnement, jamais ailleurs.
+
+La répartition des comptes entre le PC et le cloud se donne à chaque commande, par `--konten` (une liste, ou `@fichier` avec un compte par ligne) et `--maschine` (le nom porté au BEWEIS). Un geste dont l'acteur est sur l'autre machine est `SKIP` avec ce motif ; un lecteur sur l'autre machine est noté « autre machine », sans être ouvert.
+
+## Ce que l'exécuteur attend d'un geste
+
+Le schéma est celui de `geste-schema.mjs`. Pour l'écran, quatre champs comptent en plus :
+
+| Champ | Contenu |
+|---|---|
+| `rezept.schirm` | L'écran de départ : une vue de la coque (`plan`, `loehne`, `datencenter`…, la semaine du jour s'ajoute pour les écrans qui en portent une), un onglet du Mitarbeiter (`ma/plan`, aussi écrit `ma-tab:plan`, `ma-tab-plan` ou `ma-plan`), un chemin (`/plan/kw48-2026/kasten-3`), ou `{ "view": "plan", "objekt": { "art": "kasten", "bi": 3 } }`. La forme de la maison est acceptée telle que les gestes convertis l'écrivent : `durchfuehrung › Zeiterfassung`, `defizit (Wirtschaft)`, `antr (KOMMUNIKATION › Anträge)`. Seule la vue porte l'adresse ; le volet et la précision sont gardés et nommés (ils s'ouvrent par un pas, `klick` sur leur ancre), et un échec les cite au lieu de dire « ancre absente » |
+| `rezept.schritte` | Les pas, en données (table ci-dessous) ; `eingabe.schritte` est lu aussi |
+| `lesen[].schirm`, `lesen[].anker`, `lesen[].wert`, `lesen[].zustand`, `lesen[].konto` | Chaque lecteur, relu sous son compte : le sien s'il le nomme, celui de l'acteur pour le même profil, sinon le compte du profil de bureau. Un lecteur Mitarbeiter nomme toujours son compte. `wert` : un nombre (lu à l'allemande, à 0,005 près), un texte (égalité), ou `{ "enthaelt": "…" }`. `zustand` : `disabled`, `selected`, `checked`, `pressed`, `expanded`, `sichtbar`, ou un mot lu dans `data-status`, `data-zustand`, une classe, `aria-label` ou `title` |
+| `eingabe.basis` | Pour le mauvais acteur : `{ "art": "rest", "tabelle": "app_state", "methode": "PATCH", "filter": { "key": "eq.state:lohn" }, "body": { … } }` ou `{ "art": "rpc", "rpc": "…", "args": { … } }` |
+| `eingabe.kamera` | `{ "qr": "<texte du QR>" }` ou `{ "folien": [{ "text": "…", "sekunden": 6 }] }` |
+| `ecran` | `{ "spielbar": false, "motif": "…" }` : le geste est `SKIP` avec son motif (le push, par exemple, reste sur un vrai Chrome) |
+
+Les pas :
+
+| Pas | Effet | À blanc |
+|---|---|---|
+| `{ "geh": "<écran>" }` | Aller à un écran, par l'adresse de l'app, par le chemin du bouton Retour (donc par `go`, qui juge les droits) | joué |
+| `{ "klick": "<ancre>", "nav": true }` | Un clic de navigation (onglet, volet) | joué |
+| `{ "klick": "<ancre>" }` | Un clic qui agit | arrêt : l'ancre doit être offerte |
+| `{ "doppelklick": "<ancre>" }` | Le vrai double clic | arrêt |
+| `{ "fuelle": "<ancre>", "wert": "…" }` | Un champ, puis on le quitte (les `onBlur` écrivent) | arrêt |
+| `{ "waehle": "<ancre>", "text": "…" }` | Une liste, JosanWahl ou native ; ou `"rang": n`, ou `"wert": "…"` (le `data-wert` de l'option) | arrêt |
+| `{ "taste": "Enter" }` | Une touche | arrêt |
+| `{ "bestaetige": true }` | La boîte de question de l'app : le mot demandé, puis le bouton principal | arrêt |
+| `{ "warte": "<ancre>" }` | Attendre une ancre | joué |
+| `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
+
+Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste. Le contrôle `DOUBLE CLICK` fait du dernier clic qui agit un double clic ; `IDEMPOTENCE` rejoue les pas une fois avant la relecture. Un geste qui a une porte (`tor`) et aucun pas est `BLOCKED` avec la cause `rezept` : l'exécuteur ne devine pas un geste.
+
+L'ancre se cherche sous `[data-anker]`, `[data-testid]` et `#id` (`selektorVon` de `_hauswahl.mjs`) ; une ancre proposée du Drehbuch résolue au LAUF 3 se lit par ses ancres réelles (`ANKER-RESOLUTION-LAUF3.json`). Avec `--banc-anker <fichier.json>` (la table `{ "<jour>|<profil>|<écran>": [ancres] }` que le banc rendra), chaque geste est confronté au balisage du banc avant le premier clic.
+
+## L'essai interdit
+
+Un geste qui attend un refus (`erwartet.ergebnis: "refus"`) se joue d'abord par l'interface : l'action doit être absente, désactivée, ou refusée avec son motif (toast `err` ou `warn`, ancre `-refus`). Pour le mauvais acteur (`WRONG ACTOR`) ou quand `eingabe.basis` est posé, la même écriture part ensuite vers la base, avec le jeton lu dans la page et la clé publique vue dans son trafic, par un client de requête hors de toute trace. Elle part avec `Prefer: tx=rollback` ; si la base laisse passer (classe C), le BEWEIS dit si l'annulation a été honorée. Un `DELETE` ne part que si l'annulation a été constatée sur cette base, ou avec `--basis-loeschen`.
+
+## La cause d'un rouge
+
+Le joueur relit la page dans l'ordre et rend la première cause qui manque : `sitzung` (formulaire de connexion, jeton absent, file hors ligne), `schirm` (adresse refusée, Profil wählen non traversé), `schicht` (feuille JosanWahl ouverte, fenêtre par-dessus, avertissement de fin de session, voile de chargement), `objekt` (ancre absente, invisible, sans le texte attendu), puis `wert` (tout est là, la valeur diffère). Les quatre premières et `rezept`, `nach` font un `BLOCKED` (classe I ou M) ; `wert` fait un `FAIL`, que le comparateur classe A ou B.
+
+## Les options du joueur
+
+| Option | Effet |
+|---|---|
+| `--tag AAAA-MM-JJ` | Le jour (obligatoire) |
+| `--trocken` | À blanc |
+| `--basis URL` | L'adresse de la copie (par défaut `http://lauf4.staging.localhost:4609`) ; refusée si elle ne mène pas au staging |
+| `--state-dir D` | Le dossier des états de session |
+| `--konten liste` ou `@fichier`, `--maschine nom` | La répartition entre machines |
+| `--drehbuch D` | Un autre dossier de gestes |
+| `--nur fragment`, `--profil p`, `--ab HH:MM`, `--bis HH:MM` | Une partie du jour |
+| `--kanal chrome` ou `chromium`, `--chrome-pfad P`, `--sichtbar` | Le navigateur |
+| `--trace-dir D`, `--ohne-trace` | Les traces des rouges |
+| `--banc-anker F` | La confrontation au balisage du banc |
+| `--basis-loeschen` | Permettre un DELETE sans annulation constatée |
+| `--fortsetzen` | Reprendre un jour |
+| `--timeout-ms N` | Le délai des assertions qui réessaient (15 000 par défaut) |
+
+## Les bancs
+
+```
+npx vitest run src/__tests__/lauf4/
+```
+
+Les bancs `src/__tests__/lauf4/ecran-*.test.js` jouent le joueur sur `doublure.mjs`, sans navigateur ni réseau : ordre des gestes, choix du contexte, horloge injectée qui épargne la bibliothèque d'authentification, cause d'un échec, format BEWEIS, essai interdit, copie figée, pas d'un geste, fausse caméra, et le juge des gestes.

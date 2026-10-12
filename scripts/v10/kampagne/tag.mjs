@@ -197,22 +197,71 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && proc
 //  garde qui attendrait un fichier qui ne viendra jamais arrêterait le lauf
 //  pour toujours. Demande de la coordination, 08.10 à 22 h 25.
 // ============================================================
+// ============================================================
+//  LAUF 3 · jour 1 (09.10.2026, 00 h) — LE JOUR DOIT POUVOIR S'ANNONCER.
+//
+//  CE QUI S'EST PASSÉ. Le jour du 26.11 a été lancé à 23 h 40 ; la chaîne 19
+//  de la coordination a démarré à 23 h 49, sur la même machine. Les deux ont
+//  joué ensemble : la mémoire libre est tombée à 50 Mo et la voie 1 a rendu
+//  onze rouges.
+//
+//  POURQUOI L'ANNONCE MANQUAIT. La garde ci-dessous compte TOUT
+//  `suite-*.start` sans `.exit` comme « la coordination tient la machine ».
+//  Un jour qui posait son propre marqueur dans ce dossier — ce que la clause
+//  387 demande, annoncer son lot — se bloquait donc LUI-MÊME, pour toujours :
+//  « … la coordination tient la machine (suite-l3-tag2-2026-11-26.start) ».
+//  Le jour n'avait qu'un seul moyen de jouer : se taire. Et un lot qui se
+//  taît est un lot que l'autre fenêtre ne voit pas
+//  ([[annoncer-un-lot-avant-de-lancer-un-agent]],
+//  [[deux-deploy-beide-ne-se-croisent-pas]]).
+//
+//  LE CORRECTIF. `maschineBelegt` reçoit le nom de SON propre marqueur et
+//  l'écarte : le jour s'annonce dans le dossier que tout le monde lit, et
+//  n'attend que sur les marqueurs des AUTRES. L'exclusion porte sur le
+//  marqueur, pas sur le préfixe : deux jours différents se retiennent
+//  toujours l'un l'autre, puisqu'un seul jour joue à la fois.
+// ============================================================
 export const SCRATCHPAD_COORDINATION = process.env.JOSAN_V10_SCRATCHPAD_COORDINATION
   || "C:/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/c6e9b8b8-429d-451f-8062-a7e44b853f79/scratchpad";
 export const MARQUEUR_FRAIS_MS = 60 * 60 * 1000;
 
-/** Pur : à partir des fichiers du scratchpad et de leur âge, ce qui retient la machine. */
-export function maschineBelegt(fichiers, ageMs) {
+/** Le marqueur que CE jour pose pour s'annoncer aux autres fenêtres. */
+export const eigenerMarqueur = (tag) => `suite-l3-tag-${tag}.start`;
+
+/** Pur : à partir des fichiers du scratchpad et de leur âge, ce qui retient la
+ *  machine. `eigenes` est le nom du marqueur de l'appelant : il ne se retient
+ *  jamais lui-même. */
+export function maschineBelegt(fichiers, ageMs, eigenes = null) {
   const noms = new Set(fichiers);
   const frais = (n) => (ageMs[n] ?? Infinity) < MARQUEUR_FRAIS_MS;
   const offen = [];
   for (const n of fichiers) {
+    if (eigenes && n === eigenes) continue;
     const s = n.match(/^suite-(.+)\.start$/);
     if (s && !noms.has(`suite-${s[1]}.exit`) && frais(n)) offen.push(n);
     const b = n.match(/^build-(.+)\.log$/);
     if (b && !noms.has(`deploy-${b[1]}.exit`) && frais(n)) offen.push(n);
   }
   return offen;
+}
+
+/** Le marqueur de CE jour, posé par `annoncerLeJour`, à écarter de l'attente. */
+let MARQUEUR_DU_JOUR = null;
+
+/** Pose le marqueur du jour dans le dossier que les autres fenêtres lisent, et
+ *  rend la fonction qui le referme (`.exit`), à appeler quoi qu'il arrive. */
+async function annoncerLeJour(tag) {
+  const { writeFileSync } = await import("node:fs");
+  const nom = eigenerMarqueur(tag);
+  MARQUEUR_DU_JOUR = nom;
+  const base = `${SCRATCHPAD_COORDINATION}/${nom.replace(/\.start$/, "")}`;
+  try {
+    writeFileSync(`${base}.start`, `START ${new Date().toISOString()} LAUF 3 jour ${tag} (navigateur pris)\n`);
+    console.log(`marqueur posé : ${nom} (les autres fenêtres voient que ce jour joue)`);
+  } catch (e) { console.log(`marqueur non posé (${e.message}) — le jour joue quand même, mais sans s'annoncer`); }
+  return () => {
+    try { writeFileSync(`${base}.exit`, `EXIT ${new Date().toISOString()}\n`); } catch { /* le dossier a disparu */ }
+  };
 }
 
 async function maschineAbwarten() {
@@ -225,7 +274,7 @@ async function maschineAbwarten() {
       fichiers = readdirSync(SCRATCHPAD_COORDINATION);
       for (const n of fichiers) { try { age[n] = Date.now() - statSync(`${SCRATCHPAD_COORDINATION}/${n}`).mtimeMs; } catch { /* disparu entre deux lectures */ } }
     } catch { fichiers = []; }
-    const offen = maschineBelegt(fichiers, age);
+    const offen = maschineBelegt(fichiers, age, MARQUEUR_DU_JOUR);
     if (offen.length) { console.log(`… la coordination tient la machine (${offen.join(", ")}), attente`); await new Promise((r) => setTimeout(r, 60_000)); continue; }
     const lectures = [];
     for (let i = 0; i < 3; i++) { lectures.push(freemem() / 1048576); if (i < 2) await new Promise((r) => setTimeout(r, 25_000)); }
@@ -355,7 +404,15 @@ if (process.argv[1] && /tag\.mjs$/.test(process.argv[1].replace(/\\/g, "/"))) {
   for (const m of manquantes) {
     console.error(`BLOCKED  vague documentaire · ${m.profil}/${m.kette} maillon ${m.maillon} (devinée « ${m.familieDevine} ») : introuvable dans tout le Drehbuch — le rang de la chaîne a changé, ou le maillon n'a jamais été écrit sous ce profil`);
   }
-  await executerLesJours(JOURS);
+  // Le jour s'annonce AVANT la première voie, et referme son marqueur quoi
+  // qu'il arrive — sans quoi le marqueur resterait ouvert et bloquerait la
+  // coordination pendant une heure (jusqu'à MARQUEUR_FRAIS_MS).
+  const refermer = await annoncerLeJour(JOURS[0] || TAG || "inconnu");
+  try {
+    await executerLesJours(JOURS);
+  } finally {
+    refermer();
+  }
 }
 
 async function executerLesJours(jours) {
