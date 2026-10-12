@@ -132,6 +132,28 @@ export function beideGruen(zeilen) {
   return zeilen.filter((z) => funktionZustand(z, "banc").z === "gruen" && funktionZustand(z, "ecran").z === "gruen").length;
 }
 
+// ------------------------------------------------------------
+//  12.10.2026 (Wortlaut 541) — UN TROU DANS LA PREUVE NE SE PEINT PAS.
+//
+//  Le motif d'une preuve est un texte ÉTRANGER : il vient du joueur, pas de
+//  l'app. Mesuré le 12.10 sur les premières preuves du banc : 32 lignes sur
+//  351 portent « Schicht setzen : aucun Mitarbeiter « undefined » » — le
+//  joueur a bâti sa phrase avec une valeur qu'il n'avait pas. Le registre
+//  garde ce motif tel quel, parce qu'on ne réécrit pas ce qu'une recette a
+//  écrit ; mais l'écran ne peut pas peindre « undefined » au visage du
+//  master : le banc d'audit du rendu l'appelle un poison, et il a raison —
+//  « un champ absent traversé jusqu'au texte ».
+//
+//  On ne cache donc pas le trou, on le NOMME : le mot nu est remplacé par
+//  une marque qui dit que la preuve ne l'a pas dit. Le reste du motif passe
+//  intact, et le trou reste visible comme un trou.
+// ------------------------------------------------------------
+const GIFTE = /\[object Object\]|\bundefined\b|\bNaN\b|\bInvalid Date\b/g;
+/** Un texte venu d'une preuve, rendu sans poison : le trou est nommé, jamais peint. */
+export function ohneGift(text, marke = "?") {
+  return String(text == null ? "" : text).replace(GIFTE, marke);
+}
+
 /** La preuve en peu de mots : « fichier:ligne ». */
 export function beweisKurz(b) {
   if (!b || !b.datei) return "";

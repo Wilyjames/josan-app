@@ -2,7 +2,7 @@
   "_": "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
-  "erzeugt": "2026-10-11",
+  "erzeugt": "2026-10-12",
   "periode": {
     "von": "2026-11-26",
     "bis": "2026-12-16",
@@ -81,6 +81,51 @@
       "aktiv": true,
       "planbarAmStaging": true
     },
+    "dokumentEcheancen": [
+      {
+        "fiche": "fiche-f01",
+        "type_piece": "Prüfungsschein 100 SI Sicherungsposten",
+        "echeance": "2026-12-12",
+        "maId": "fit-anon-001"
+      },
+      {
+        "fiche": "fiche-f02",
+        "type_piece": "Prüfungsschein 150 SA Sakra",
+        "echeance": "2026-12-11",
+        "maId": "fit-anon-002"
+      },
+      {
+        "fiche": "fiche-f03",
+        "type_piece": "Prüfungsschein 100 SI Sicherungsposten",
+        "echeance": "2026-12-12",
+        "maId": "fit-anon-003"
+      },
+      {
+        "fiche": "fiche-f04",
+        "type_piece": "Prüfungsschein 150 SA Sakra",
+        "echeance": "2026-11-29",
+        "maId": "fit-anon-004"
+      },
+      {
+        "fiche": "fiche-f05",
+        "type_piece": "Prüfungsschein 250 BAE Bahnerder",
+        "echeance": "2026-12-12",
+        "maId": "fit-anon-005"
+      },
+      {
+        "fiche": "fiche-f06",
+        "type_piece": "Bahnarzt-Untersuchung",
+        "echeance": "2026-12-04",
+        "maId": "fit-anon-006"
+      },
+      {
+        "fiche": "fiche-f07",
+        "type_piece": "Bahnarzt-Untersuchung",
+        "echeance": "2026-12-03",
+        "maId": "fit-anon-007"
+      }
+    ],
+    "echeancenQuelle": "LAUF-4/J0-WELT.json#echeances_fiches_etrangeres (mesuré au staging le 12.10, anonymisé à la source)",
     "personen": [
       {
         "id": "be-probe-verwaltung",
@@ -1386,6 +1431,230 @@
       "grund": "Austritt",
       "porte": "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
       "regel": "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché"
+    },
+    "monatsverriegelung": {
+      "spielt": true,
+      "datum": "2026-12-16",
+      "schritte": [
+        {
+          "was": "le Lohn clôt décembre",
+          "porte": "abschlussRepository.schliessen",
+          "monat": "2026-12"
+        },
+        {
+          "was": "le master rouvre novembre, motif écrit",
+          "porte": "abschlussRepository.oeffnen",
+          "monat": "2026-11"
+        },
+        {
+          "was": "le LNB rattache une facture dont la période finit dans décembre, clos",
+          "porte": "rechnungRepository.zeitraumZuordnen",
+          "von": "2026-11-26",
+          "bis": "2026-12-09"
+        }
+      ],
+      "erwartet": "accepté : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140, rechnungMonatVerriegelt reçoit zrVon ou von, jamais bis)",
+      "klasseA": {
+        "datei": "src/modules/ln/rechnungRepository.js",
+        "zeilen": "104, 140"
+      },
+      "klasseC": {
+        "datei": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql",
+        "zeile": "411",
+        "regel": "la fonction serveur rechnung_zeitraum_zuordnen n'a AUCUN verrou de mois : le mot « monat » n'y paraît pas. Le chemin des tables accepte donc ce que le chemin KV refuserait, et le banc le mesure en lisant le fichier."
+      }
+    },
+    "winterTage": [
+      {
+        "datum": "2026-12-24",
+        "name": "Heiligabend",
+        "feiertagGesetzlich": false,
+        "laender": []
+      },
+      {
+        "datum": "2026-12-25",
+        "name": "1. Weihnachtstag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ]
+      },
+      {
+        "datum": "2026-12-26",
+        "name": "2. Weihnachtstag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ]
+      },
+      {
+        "datum": "2026-12-31",
+        "name": "Silvester",
+        "feiertagGesetzlich": false,
+        "laender": []
+      },
+      {
+        "datum": "2027-01-04",
+        "name": "erster Werktag des Jahres",
+        "feiertagGesetzlich": false,
+        "laender": []
+      },
+      {
+        "datum": "2027-01-06",
+        "name": "Heilige Drei Könige",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "BW",
+          "BY",
+          "ST"
+        ]
+      },
+      {
+        "datum": "2027-01-07",
+        "name": "Werktag",
+        "feiertagGesetzlich": false,
+        "laender": []
+      }
+    ],
+    "k7": {
+      "spielt": false,
+      "quelle": "LAUF-4/drehbuch/2026-12-10.woche3.json à 2026-12-16.woche3.json (471 gestes, relevés le 12.10)",
+      "wochen": [
+        {
+          "key": "B03-restabbau",
+          "name": "VT2609-B03 Karlsruhe",
+          "kunde": "AVG Karlsruhe",
+          "anr": "A9001003",
+          "was": "Restabbau, le Leistungszeitraum de B03 étendu au 10.12",
+          "schichten": [
+            {
+              "datum": "2026-12-10",
+              "maId": "m08",
+              "funktion": "200 ARB",
+              "von": "06:00",
+              "bis": "12:00"
+            },
+            {
+              "datum": "2026-12-10",
+              "maId": "m11",
+              "funktion": "250 BAE",
+              "von": "06:00",
+              "bis": "12:00"
+            }
+          ]
+        },
+        {
+          "key": "B08",
+          "name": "VT2609-B08 Heidelberg",
+          "kunde": "VT2609 FSG GmbH Südwest",
+          "anr": "A9001008",
+          "adresse": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+          "budget": 24000,
+          "zeitraum": {
+            "von": "2026-12-14",
+            "bis": "2026-12-18"
+          },
+          "was": "le nouvel Auftrag de K7, travaillé dans la fenêtre",
+          "schichten": [
+            {
+              "datum": "2026-12-14",
+              "maId": "m08",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-14",
+              "maId": "m11",
+              "funktion": "175 SA W",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-14",
+              "maId": "m10",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-15",
+              "maId": "m08",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-15",
+              "maId": "m11",
+              "funktion": "175 SA W",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-15",
+              "maId": "m10",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-16",
+              "maId": "m08",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-16",
+              "maId": "m11",
+              "funktion": "175 SA W",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-16",
+              "maId": "m10",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            }
+          ]
+        }
+      ],
+      "neuerMann": {
+        "maId": "m16-anon",
+        "name": "VT2609 Einstellung K7 · M16",
+        "personalnr": "P-VT2609-M16",
+        "funktionen": [
+          "200 ARB"
+        ],
+        "ohneSatz": true,
+        "schichten": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "funktion": "200 ARB",
+        "von": "06:00",
+        "bis": "16:00"
+      },
+      "rechnung": {
+        "baustelle": "B03",
+        "nr": "RE-VT2609-9003-S",
+        "betrag": 1400,
+        "von": "2026-12-10",
+        "bis": "2026-12-10",
+        "gestelltAm": "2026-12-14",
+        "bezahlt": true
+      },
+      "kfz": {
+        "fahrzeugId": "vt2609-fz-03",
+        "art": "sonstiges",
+        "bezeichnung": "Innenreinigung vor B08",
+        "betrag": 80,
+        "datum": "2026-12-11",
+        "baustelle": "B03"
+      }
     },
     "satzDatiert": {
       "spielt": false,

@@ -235,6 +235,12 @@ export class FakePage {
 
   async goto(url) {
     this.pfad = new URL(url).pathname;
+    // Une adresse n'est pas un droit : l'app rabat sur l'écran courant et
+    // montre un toast (App.jsx, `go`). La doublure fait de même.
+    if (this.pfad !== "/" && !this.szene.navigation(this.pfad)) {
+      this.szene.toastsJetzt = [{ typ: "err", text: "Nicht freigegeben" }];
+      this.pfad = this.szene.rabattAuf || "/plan/kw48-2026";
+    }
     this.journal.push({ konto: this.context_.konto, tat: "goto", pfad: this.pfad });
     this.neuesDokument();
     this.context_.feuern("request", { url: () => `${this.szene.projekt}/rest/v1/app_state?select=*`, method: () => "GET", headers: () => ({ apikey: this.szene.apikey }) });
@@ -304,6 +310,7 @@ export class FakeContext {
     this.origin = browser.origin;
     this.journal = browser.journal;
     this.initScripts = [];
+    this.routen = [];
     this.hoerer = {};
     this.szene = browser.szenen[konto] || neueSzene();
     browser.szenen[konto] = this.szene;
@@ -317,6 +324,27 @@ export class FakeContext {
     };
   }
   async addInitScript(s) { this.initScripts.push(typeof s === "function" ? `(${s.toString()})()` : String(s)); }
+  /** La garde réseau du jeu à blanc : on retient le filtre et son gardien. */
+  async route(filtre, gardien) { this.routen.push({ filtre, gardien }); }
+  /**
+   * Joue une requête à travers les gardes posées, comme le ferait le
+   * navigateur. Rend "continue", "abort" ou "sans-garde".
+   */
+  async anfrageSpielen(methode, url) {
+    const u = new URL(url);
+    for (const { filtre, gardien } of this.routen) {
+      const passt = typeof filtre === "function" ? filtre(u) : true;
+      if (!passt) continue;
+      let aus = null;
+      await gardien({
+        request: () => ({ url: () => url, method: () => methode }),
+        continue: async () => { aus = "continue"; },
+        abort: async () => { aus = "abort"; },
+      });
+      if (aus) return aus;
+    }
+    return "sans-garde";
+  }
   on(ev, f) { (this.hoerer[ev] = this.hoerer[ev] || []).push(f); }
   feuern(ev, x) { for (const f of this.hoerer[ev] || []) f(x); }
   async newPage() { const p = new FakePage(this, this.szene); this.seiten.push(p); return p; }

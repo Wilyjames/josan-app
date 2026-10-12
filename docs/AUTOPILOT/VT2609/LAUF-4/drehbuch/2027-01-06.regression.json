@@ -1,7 +1,7 @@
 {
   "tag": "2027-01-06",
   "quelle": "regression",
-  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Voir HERITAGE-LAUF-4.json.",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
   "gesten": [
     {
       "quelle": "regression",
@@ -22,11 +22,26 @@
       "id": "2027-01-06|lohn|freigabe-dezember|M01#regression",
       "tag": "2027-01-06",
       "uhr": "2027-01-06T08:30",
-      "herkunft": "préalable du geste du 07.01 (DEF:n239)",
+      "herkunft": "DEF:n239",
       "tor": "lohnRepository.freigeben",
       "eingabe": {
         "mitarbeiter": "M01",
         "monat": "2026-12"
+      },
+      "rezept": {
+        "schirm": "lohnauto",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-monat-ouvrir"
+          },
+          {
+            "klick": "lohn-freigeben"
+          }
+        ]
       },
       "erwartet": {
         "ergebnis": "ok",
@@ -41,14 +56,17 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn-monat",
+          "schirm": "lohnauto",
           "anker": "lohn-freigeben",
+          "ankerArt": "data-anker",
           "zustand": "M01 décembre : freigegeben"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "stunden",
-          "anker": "mitarbeiter-stunden",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
           "zustand": "décembre de M01 libéré"
         }
       ],
@@ -86,6 +104,24 @@
       "eingabe": {
         "monat": "2026-12"
       },
+      "rezept": {
+        "schirm": "lohnauto › MONATSABSCHLUSS",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-monat-ouvrir"
+          },
+          {
+            "klick": "lohn-abschluss-schliessen"
+          },
+          {
+            "bestaetige": true
+          }
+        ]
+      },
       "erwartet": {
         "ergebnis": "ok",
         "werte": [
@@ -99,14 +135,16 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "monatsabschluss",
+          "schirm": "lohnauto › MONATSABSCHLUSS",
           "anker": "lohn-abschluss-schliessen",
+          "ankerArt": "data-anker",
           "zustand": "décembre fermé, novembre toujours fermé"
         },
         {
           "profil": "statistiker",
-          "schirm": "rentabilitaet",
+          "schirm": "rentab",
           "anker": "statistiker-periode",
+          "ankerArt": "be",
           "zustand": "décembre verrouillé"
         }
       ],
@@ -137,6 +175,18 @@
       "nach": [
         "2027-01-06|lohn|dezember-abschluss|2026-12#regression"
       ],
+      "rezept": {
+        "schirm": "lohnauto",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-export-datev"
+          }
+        ]
+      },
       "erwartet": {
         "ergebnis": "ok",
         "werte": [
@@ -150,14 +200,16 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn-monat",
+          "schirm": "lohnauto",
           "anker": "lohn-export-datev",
+          "ankerArt": "data-anker",
           "zustand": "DATEV de décembre égal au Lohn-Monat"
         },
         {
           "profil": "gf",
-          "schirm": "lohn-monat",
+          "schirm": "lohnmonat",
           "anker": "chefin-lohn-export",
+          "ankerArt": "be",
           "zustand": "le même fichier, les mêmes sommes"
         }
       ],

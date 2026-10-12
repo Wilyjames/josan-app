@@ -8134,6 +8134,9 @@ export default {
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil manquant — la clôture du mois se fait toujours sous un profil",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
+    "Stunden/Tag": "Heures par jour",
+    "Jahreswechsel nicht übernommen: die Zahlen unten sind die von": "Changement d'année non repris : les chiffres ci-dessous sont ceux de",
+    "erneut übernehmen": "reprendre à nouveau",
     "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Le changement d'année est repris — le solde apparaît dans un instant.",
     "Endgültig leeren": "Vider définitivement",
     "Büro-Stunden": "Heures de bureau",
@@ -13587,6 +13590,9 @@ export default {
     "unlesbare Zeilen": "Lignes illisibles",
     "nicht zuordenbar": "Non attribuables",
     "nur lesende Tore": "Portes de lecture seulement",
+    "nie gemessen (BLOCKED)": "jamais mesuré (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "La recette n'a jamais pu poser la question (BLOCKED) : la précondition manquait. Ce n'est pas une réponse fausse de l'application, et cela ne compte pas dans le jouable.",
+    "(der Beweis nennt es nicht)": "(la preuve ne le dit pas)",
   },
   "en": {
     "Neue Benachrichtigung": "New notification",
@@ -21707,6 +21713,9 @@ export default {
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profile missing — the month is always closed under a profile",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
+    "Stunden/Tag": "Hours per day",
+    "Jahreswechsel nicht übernommen: die Zahlen unten sind die von": "Year change not carried over: the figures below are those of",
+    "erneut übernehmen": "carry over again",
     "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Year change is being carried over — the balance will appear shortly.",
     "Endgültig leeren": "Empty permanently",
     "Büro-Stunden": "Office hours",
@@ -27154,6 +27163,9 @@ export default {
     "unlesbare Zeilen": "Unreadable lines",
     "nicht zuordenbar": "Not assignable",
     "nur lesende Tore": "Read-only gates",
+    "nie gemessen (BLOCKED)": "never measured (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "The recipe could never ask the question (BLOCKED): the precondition was missing. This is not a wrong answer from the application, and it does not count towards what is playable.",
+    "(der Beweis nennt es nicht)": "(the evidence does not say)",
   },
   "tr": {
     "Neue Benachrichtigung": "Yeni bildirim",
@@ -35273,6 +35285,9 @@ export default {
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil eksik — ay kapanışı her zaman bir profil altında yapılır",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
+    "Stunden/Tag": "Günlük saat",
+    "Jahreswechsel nicht übernommen: die Zahlen unten sind die von": "Yıl geçişi devralınmadı: aşağıdaki sayılar şu yıla ait",
+    "erneut übernehmen": "yeniden devral",
     "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Yıl geçişi devralınıyor — bakiye birazdan görünecek.",
     "Endgültig leeren": "Kalıcı olarak boşalt",
     "Büro-Stunden": "Ofis saatleri",
@@ -40721,6 +40736,9 @@ export default {
     "unlesbare Zeilen": "Okunamayan satırlar",
     "nicht zuordenbar": "Atanamayan",
     "nur lesende Tore": "Yalnızca okuma kapıları",
+    "nie gemessen (BLOCKED)": "hiç ölçülmedi (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Tarif soruyu hiç soramadı (BLOCKED): ön koşul yoktu. Bu, uygulamanın yanlış bir yanıtı değildir ve oynanabilir sayıya girmez.",
+    "(der Beweis nennt es nicht)": "(kanıt bunu söylemiyor)",
   },
   "pl": {
     "Neue Benachrichtigung": "Nowe powiadomienie",
@@ -48840,6 +48858,9 @@ export default {
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Brak profilu — zamknięcie miesiąca zawsze odbywa się pod profilem",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
+    "Stunden/Tag": "Godziny na dzień",
+    "Jahreswechsel nicht übernommen: die Zahlen unten sind die von": "Przeniesienie na nowy rok nie wykonane: liczby poniżej pochodzą z",
+    "erneut übernehmen": "przenieś ponownie",
     "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Przeniesienie na nowy rok trwa — saldo pojawi się za chwilę.",
     "Endgültig leeren": "Opróżnij trwale",
     "Büro-Stunden": "Godziny biurowe",
@@ -54294,6 +54315,9 @@ export default {
     "unlesbare Zeilen": "Nieczytelne wiersze",
     "nicht zuordenbar": "Nieprzypisane",
     "nur lesende Tore": "Tylko bramy odczytu",
+    "nie gemessen (BLOCKED)": "nigdy nie zmierzono (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Przepis nigdy nie mógł zadać pytania (BLOCKED): brakowało warunku wstępnego. To nie jest błędna odpowiedź aplikacji i nie liczy się do grywalnego.",
+    "(der Beweis nennt es nicht)": "(dowód tego nie podaje)",
   },
   "ro": {
     "Neue Benachrichtigung": "Notificare nouă",
@@ -62415,6 +62439,9 @@ export default {
     "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt": "Profil lipsă — închiderea lunii se face întotdeauna sub un profil",
     // 03.09.2026 — les 31 decisions de Wilfrid : chaines neuves rendues par les
     // agents d implementation, posees par la session.
+    "Stunden/Tag": "Ore pe zi",
+    "Jahreswechsel nicht übernommen: die Zahlen unten sind die von": "Trecerea la noul an nu a fost preluată: cifrele de mai jos sunt cele din",
+    "erneut übernehmen": "preia din nou",
     "Jahreswechsel wird übernommen — der Saldo erscheint gleich.": "Trecerea în anul nou se preia — soldul apare imediat.",
     "Endgültig leeren": "Golește definitiv",
     "Büro-Stunden": "Ore de birou",
@@ -67862,5 +67889,8 @@ export default {
     "unlesbare Zeilen": "Rânduri ilizibile",
     "nicht zuordenbar": "Neatribuibile",
     "nur lesende Tore": "Doar porți de citire",
+    "nie gemessen (BLOCKED)": "niciodată măsurat (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Rețeta nu a putut pune niciodată întrebarea (BLOCKED): precondiția lipsea. Aceasta nu este un răspuns greșit al aplicației și nu intră în numărul jucabil.",
+    "(der Beweis nennt es nicht)": "(dovada nu o spune)",
   }
 };

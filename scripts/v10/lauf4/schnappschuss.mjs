@@ -662,13 +662,7 @@ export function mitBancVergleichen(staging, banc) {
 // ------------------------------------------------------------
 /** Un chemin dans le dépôt ? (les valeurs n'y vont jamais) */
 export function imDepot(p) {
-  const s = String(p || "");
-  // LAUF 4, K0 (11.10.2026) : une adresse Windows (lettre de lecteur) lue sur
-  // une machine POSIX n'est pas absolue pour `resolve` ici, qui la referait
-  // alors partir de RACINE et la croirait dedans. Elle ne l'est jamais quand
-  // RACINE elle-meme n'a pas de lettre de lecteur.
-  if (/^[a-zA-Z]:[\\/]/.test(s) && !/^[a-zA-Z]:[\\/]/.test(RACINE)) return false;
-  const a = resolve(s).toLowerCase(); const r = RACINE.toLowerCase();
+  const a = resolve(p).toLowerCase(); const r = RACINE.toLowerCase();
   return a === r || a.startsWith(r + sep) || a.startsWith(r + "/");
 }
 

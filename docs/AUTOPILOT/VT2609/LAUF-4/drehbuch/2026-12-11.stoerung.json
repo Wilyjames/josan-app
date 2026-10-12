@@ -88,7 +88,24 @@
           "statistik"
         ]
       },
-      "text": "L'Unterkunft réserve par erreur le lit de la nouvelle personne pour M10"
+      "text": "L'Unterkunft réserve par erreur le lit de la nouvelle personne pour M10",
+      "rezept": {
+        "familie": "bett-doppelt",
+        "schirm": "unterkunft › unterkunft-haeuser",
+        "schritte": [
+          {
+            "klick": "unterkunft.seg-haeuser",
+            "nav": true
+          },
+          {
+            "klick": "unterkunft-einquartieren"
+          }
+        ],
+        "quelle": "fiche BE|unterkunft|unterkunft-einquartieren de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme",
+        "ankerVorschlag": [
+          "unterkunft-einquartieren"
+        ]
+      }
     },
     {
       "id": "2026-12-11|unterkunft|glocke-lesen|bett-doppelt#stoerung",
@@ -272,7 +289,13 @@
           "statistik"
         ]
       },
-      "text": "L'Unterkunft veut annuler en posant l'Auszug à aujourd'hui : refus, la fin serait avant le début"
+      "text": "L'Unterkunft veut annuler en posant l'Auszug à aujourd'hui : refus, la fin serait avant le début",
+      "rezept": {
+        "familie": "auszug-vor-beginn",
+        "anker": [
+          "unterkunft.haeuser.karte"
+        ]
+      }
     },
     {
       "id": "2026-12-11|unterkunft|auszug-anreisetag|U01-M10#stoerung",
@@ -350,7 +373,24 @@
           "statistik"
         ]
       },
-      "text": "Faute de porte d'annulation, l'Unterkunft pose l'Auszug au jour d'arrivée"
+      "text": "Faute de porte d'annulation, l'Unterkunft pose l'Auszug au jour d'arrivée",
+      "rezept": {
+        "familie": "auszug-anreisetag",
+        "schirm": "unterkunft › unterkunft-haeuser",
+        "schritte": [
+          {
+            "klick": "unterkunft.seg-haeuser",
+            "nav": true
+          },
+          {
+            "klick": "unterkunft-belegung-datum"
+          }
+        ],
+        "quelle": "fiche BE|unterkunft|unterkunft-belegung-datum de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour) »",
+        "ankerVorschlag": [
+          "unterkunft-belegung-datum"
+        ]
+      }
     },
     {
       "id": "2026-12-11|unterkunft|haeuser-lesen|U01#stoerung",

@@ -126,7 +126,13 @@
           "statistik"
         ]
       },
-      "text": "Réaffecter un LN de novembre à B01 est refusé : novembre est clos"
+      "text": "Réaffecter un LN de novembre à B01 est refusé : novembre est clos",
+      "rezept": {
+        "familie": "ln-neu-zuordnen-refus",
+        "anker": [
+          "lnb-neu-zuordnen"
+        ]
+      }
     },
     {
       "id": "2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung",
@@ -191,7 +197,13 @@
           "statistik"
         ]
       },
-      "text": "Le détacher est refusé de la même façon"
+      "text": "Le détacher est refusé de la même façon",
+      "rezept": {
+        "familie": "ln-entkoppeln-refus",
+        "anker": [
+          "lnb-entkoppeln"
+        ]
+      }
     },
     {
       "id": "2026-12-09|lohn|abschluss-lesen|2026-11#stoerung",

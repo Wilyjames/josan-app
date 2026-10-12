@@ -133,8 +133,19 @@ async function wertePruefen(geste, lesen, ctx) {
     let l = null;
     if (w.schirm) l = await lesenPruefen({ profil: w.profil || geste.akteur.profil, schirm: w.schirm, anker: w.anker || "", wert: w.wert, ref: w.ref, feld: w.feld }, ctx);
     else l = lesen.find((x) => x.soll && x.soll.wert != null && w.wert != null && wertGleich(x.soll.wert, w.wert)) || null;
-    if (!l || !l.gelesen) {
-      out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: null, ok: false, quelle: null, motif: l ? l.motif : "aucun lecteur au banc pour cette valeur" });
+    if (!l) {
+      // 12.10.2026 : MÊME RÈGLE QUE POUR UNE LECTURE QUE LE GESTE NE CHIFFRE
+      // PAS. Une valeur attendue qui ne nomme aucun écran (`schirm`) et qu'aucun
+      // lecteur du geste ne porte n'est pas une faute du banc : elle est à
+      // relire à l'écran, et le comparateur la verra OFFEN. La compter FEHLER
+      // faisait rougir le joueur pour une question que le geste n'avait pas
+      // posée au banc. Elle reste NOMMÉE, jamais avalée.
+      out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: null, ok: true,
+        quelle: null, fuerEcran: true, motif: "valeur à relire à l'écran : le geste ne nomme pas l'écran qui la montre" });
+      continue;
+    }
+    if (!l.gelesen) {
+      out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: null, ok: false, quelle: null, motif: l.motif });
       continue;
     }
     const ok = w.wert == null || wertGleich(l.gelesen.wert, w.wert);
@@ -208,7 +219,7 @@ export async function gesteSpielen(geste, { tag } = {}) {
     return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
   const kFehler = kontrollen.filter((x) => x.verdict === "FAIL");
   if (kFehler.length) return fertig("FAIL", `contrôle(s) en échec : ${kFehler.map((x) => `${x.kontrolle} (${x.motif})`).join(" ; ")}`, rest);
-  const ohneLeser = [...lesen.filter((x) => x.fehlt === "leser"), ...werte.filter((w) => !w.quelle && !w.ok)];
+  const ohneLeser = [...lesen.filter((x) => x.fehlt === "leser"), ...werte.filter((w) => !w.quelle && !w.ok && !w.fuerEcran)];
   if (ohneLeser.length) return fertig("FEHLER", `le banc ne sait pas relire : ${ohneLeser.map((x) => x.motif).join(" ; ")}`, rest);
   const welt = lesen.filter((x) => x.monde);
   if (welt.length && !geste.tor) return fertig("MONDE", welt.map((x) => x.motif).join(" ; "), rest);

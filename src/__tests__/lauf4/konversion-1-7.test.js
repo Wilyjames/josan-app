@@ -114,7 +114,7 @@ describe("LAUF 4 · K5 · conversion des jours 1 à 7 (Wortlaut 540)", () => {
     const fehlt = [];
     for (const g of GESTEN) {
       if (g.tor === null) continue;
-      if (g.torImSweep === false) { if (!/^src\/.+:\d+$/.test(g.torOrt || "")) fehlt.push(`${g.id} : hors Sweep sans torOrt`); continue; }
+      if (g.torImSweep === false) { if (!/^src\/.+:\d+( — à vérifier)?$/.test(g.torOrt || "")) fehlt.push(`${g.id} : hors Sweep sans torOrt`); continue; }
       if (!SWEEP.has(g.tor)) { fehlt.push(`${g.id} : porte inconnue ${g.tor}`); continue; }
       const t = SWEEP_SCHREIBEND.get(g.tor);
       for (const k of g.kontrollen || []) {

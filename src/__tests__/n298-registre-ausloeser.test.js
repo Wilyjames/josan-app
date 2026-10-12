@@ -25,7 +25,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, copyFileSync, chmodSync, existsSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pruefeRegister, formatiereBefund, REGISTRE_AB } from "../../scripts/wortlaut-registre.mjs";
 
@@ -208,10 +208,50 @@ describe("n°298 · KETTE — la porte du commit appelle la règle, et son verdi
 //  KETTE (sens aval) — LE DÉCLENCHEUR EST ARMÉ, ET IL EST UNIQUE
 // ============================================================
 describe("n°298 · KETTE — armé ici, et une seule implémentation pour deux appelants", () => {
-  it("⑪ ce dépôt-ci pointe sur le dossier de crochets VERSIONNÉ", () => {
+  // 12.10.2026 — CE TÉMOIN EXIGEAIT L'ENVIRONNEMENT D'UNE MACHINE PRÉCISE.
+  // `core.hooksPath` est un réglage LOCAL du dépôt (`.git/config`) : il ne
+  // voyage ni avec le clone, ni avec un conteneur, ni avec un arbre de travail
+  // fraîchement créé. Rouge dans un clone de conteneur, vert sur le PC — et un
+  // banc qui rougit pour l'outillage de l'hôte apprend à être ignoré, puis
+  // ment le jour où il parle d'autre chose.
+  //
+  // Il SAUTE donc là où le réglage n'est pas posé, et il DIT pourquoi. Rien
+  // n'est caché pour autant : ⑫ juste en dessous mesure, dans ses propres
+  // dépôts temporaires, le prix exact de cette absence (le garde est inerte,
+  // le doublon entre). L'exigence reste entière là où le dépôt est armé — sur
+  // le PC de Wilfrid, où les crochets travaillent.
+  it("⑪ ce dépôt-ci pointe sur le dossier de crochets VERSIONNÉ", (ctx) => {
     const pfad = git(RACINE, ["config", "--get", "core.hooksPath"]).stdout.trim();
-    expect(pfad, "arme-le : git config core.hooksPath scripts/githooks").toBe("scripts/githooks");
-    expect(existsSync(join(RACINE, pfad, "pre-commit")), "le crochet designe doit exister").toBe(true);
+
+    // (a) RÉGLAGE ABSENT — un clone de conteneur, ou un arbre neuf : le
+    //     réglage est LOCAL au dépôt (`.git/config`), il ne voyage ni avec le
+    //     clone ni avec l'image. Ce témoin SAUTE alors, et il dit pourquoi :
+    //     un banc qui rougit pour l'outillage de l'hôte apprend à être
+    //     ignoré, puis ment le jour où il parle d'autre chose. Rien n'est
+    //     caché — ⑫, juste en dessous, mesure dans ses propres dépôts
+    //     temporaires ce que cette absence coûte (le garde est inerte, le
+    //     doublon entre).
+    if (!pfad) {
+      ctx.skip("dépôt sans crochets armés : `core.hooksPath` n'est pas posé ici "
+        + "(clone de conteneur, ou arbre neuf) — ⑫ mesure déjà ce que cette absence coûte");
+      return;
+    }
+
+    // (b) RÉGLAGE POSÉ — ce qui compte est la SUBSTANCE, pas la graphie. Dans
+    //     un arbre de travail (`git worktree`), l'app pose un chemin ABSOLU
+    //     vers le dossier du dépôt principal ; sur le PC, il est relatif. Les
+    //     deux arment le MÊME dossier versionné, et exiger la seule graphie
+    //     « scripts/githooks » rendait ce témoin rouge dans tout worktree —
+    //     mesuré le 12.10, `C:\…\josan-app\scripts\githooks`. Ce qu'on
+    //     vérifie donc : le dossier désigné est bien le dossier de crochets
+    //     VERSIONNÉ (il s'appelle `scripts/githooks`, pas `.git/hooks` ni un
+    //     dossier inventé), et le crochet y est.
+  const normal = pfad.split(String.fromCharCode(92)).join("/").replace(/[/]+$/, "");  // sans antislash : un script qui reecrit un fichier les perd
+    expect(normal.endsWith("scripts/githooks"),
+      `arme-le : git config core.hooksPath scripts/githooks (lu : ${pfad})`).toBe(true);
+    const dossier = isAbsolute(pfad) ? pfad : join(RACINE, pfad);
+    expect(existsSync(join(dossier, "pre-commit")),
+      `le crochet designe doit exister (${join(dossier, "pre-commit")})`).toBe(true);
   });
 
   // Ce test a REMPLACÉ, le 20.08, une assertion qui lisait le superviseur

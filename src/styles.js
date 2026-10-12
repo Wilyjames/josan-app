@@ -3209,6 +3209,30 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    « les noms ne doivent pas déborder ou avoir d'Umbruch ») — 1 ligne + ellipse. */
 .side-nav button:not(.side-grp-h){white-space:nowrap;min-width:0}
 .side-nav button:not(.side-grp-h)>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 12.10.2026 · LAUF 4, phase D (M3 · master, 375 et 768 px, 224 occurrences) —
+   UN NOM PROPRE N'EST PAS UN LIBELLÉ DE MENU. La règle juste au-dessus coupe
+   tout libellé du menu latéral à l'ellipse, et c'est JUSTE pour ceux de la
+   navigation : « Wochenplan », « Mitarbeiter », « Lohn » sont courts, connus,
+   et une ellipse y est sans conséquence. Le groupe « Mitarbeiter-Ansicht »,
+   lui, liste des PERSONNES : « Yves Fabrice Ngassom Tchokouassi » (32 signes),
+   « Dimitri Prado Deumeni Koungoue », « Mohammad Aitmad Ahmad Khan ». Coupés,
+   deux homonymes de prénom deviennent la même ligne, et on ouvre la vue d'un
+   salarié en croyant ouvrir celle d'un autre.
+   POURQUOI UNE RÈGLE DÉDIÉE ET NON UNE RÉÉCRITURE DE CELLE DU DESSUS : la
+   règle générale n'est pas fausse. La réécrire enlèverait l'ellipse à TOUTE
+   la navigation pour le besoin d'un seul groupe. Ce n'est donc pas un
+   pansement posé sur une règle fautive, c'est un besoin différent nommé là
+   où il est différent — et le banc le dit en toutes lettres plutôt que de
+   laisser croire à un recouvrement silencieux.
+   M3 proposait un title sur le bouton ; deux raisons de ne pas le suivre.
+   Un title ne se survole pas au doigt, or le défaut est mesuré à 375 et 768 px ;
+   et App.jsx:3584 écrit que le banc de S37 épingle cette balise <button> AU
+   CARACTÈRE PRÈS — « tout attribut posé avant </span> le fait rougir ». Le nom
+   devient donc lisible en ENTIER, sur deux lignes, ce qui vaut mieux qu'un
+   recours invisible. Le groupe défile déjà (max-height + overflow-y, plus
+   bas) : sa hauteur neuve ne déborde pas la page.
+   Preuve avant/après : src/__tests__/lauf4/harmonie-coque-menu.test.js */
+.side-nav .mvs-grp .side-grp-items button:not(.side-grp-h)>span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word;line-height:1.25}
 .side-nav button:not(.side-grp-h)>svg{flex:0 0 auto}
 .side-grp-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;font-size:var(--fs-xxs);letter-spacing:.8px;color:#8A97A6;font-weight:800;padding:12px 16px;text-transform:uppercase;font-family:inherit;text-align:left;border-radius:10px;transition:background .15s,color .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-out{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.10);color:#AEB9C6;padding:11px 13px;border-radius:12px;font-size:var(--fs-sm);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:background .15s,border-color .15s,color .15s}
@@ -4756,7 +4780,26 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
    qui ne compte pas ses propres retraits. Les deux nombres sont deja dans la
    feuille, on ne fait que les additionner, et on borne a 100 % pour qu un
    champ ne pousse jamais sa rangee hors de l ecran. */
-.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:min(100%,calc(11ch + 52px));cursor:pointer}
+/* 12.10.2026 · LAUF 4, phase D (M3 · einsatzleiter/plan/375 · texte_tronque) —
+   LE CHAMP ÉTAIT CALIBRÉ SUR LA DATE, PAS SUR CE QU'IL DIT QUAND IL EST VIDE.
+   Onze ch tiennent « 04.09.2026 » (dix signes). Mais ce champ montre TROIS
+   contenus, et le plus large n'est pas la date : l'invitation « Datum wählen »
+   fait douze signes ET s'affiche en ITALIQUE (voir .datum-feld.leer
+   .datum-anzeige), ce qui la rend plus large encore. Mesure de M3 au
+   téléphone : 20 px de trop, donc l'invitation s'ellipsait en « Datum wähl… ».
+   Le title de l'enveloppe la dit en entier, mais un title ne se survole pas
+   au doigt : à 375 px le recours n'existe pas, et la clause 474 demande le
+   responsive « à 360, 375 et 412 px en portrait, mesuré avant et après ».
+   On corrige donc le calibrage LÀ OÙ IL EST FAUX, et non par une règle plus
+   spécifique posée par-dessus. Le min(100%, …) est conservé : la boîte ne
+   dépasse jamais son parent, donc élargir le second terme ne peut pas créer
+   de débordement de page. La preuve avant/après est au banc
+   src/__tests__/lauf4/harmonie-planung.test.js. RESTE À MESURER : le champ
+   REMPLI dit « Fr., 04.09.2026 » (quinze signes) — plus long encore que
+   l'invitation ; M3 ne l'a pas mesuré rempli.
+   (Aucun accent grave inversé dans ce commentaire : il vit DANS le gabarit
+   de la feuille, et un seul fermerait le littéral — payé à l'instant.) */
+.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:min(100%,calc(14ch + 52px));cursor:pointer}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */

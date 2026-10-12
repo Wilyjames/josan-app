@@ -83,7 +83,23 @@
           "smart"
         ]
       },
-      "text": "M04 ne trouve pas les deux Signalmittel attendus sur B07 et le signale depuis sa Mappe"
+      "text": "M04 ne trouve pas les deux Signalmittel attendus sur B07 et le signale depuis sa Mappe",
+      "rezept": {
+        "familie": "material-nicht-erhalten",
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "klick": "material-nicht-angekommen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|material|material-nicht-angekommen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste ; aucune fiche sous le profil mitarbeiter, celle du profil material est prise",
+        "ankerVorschlag": [
+          "material-nicht-angekommen"
+        ]
+      }
     },
     {
       "id": "2026-12-02|material|glocke-lesen|nicht-erhalten-B07#stoerung",
@@ -273,7 +289,21 @@
           "smart"
         ]
       },
-      "text": "M04 retouche le bouton : une seule tâche existe"
+      "text": "M04 retouche le bouton : une seule tâche existe",
+      "rezept": {
+        "familie": "material-nicht-erhalten-wiederholt",
+        "schirm": "ma:material",
+        "schritte": [
+          {
+            "klick": "sakra-mappe-material-oeffnen",
+            "nav": true
+          },
+          {
+            "klick": "sakra-mappe-material-nicht-erhalten"
+          }
+        ],
+        "quelle": "les ancres de la Sakra-Mappe du Mitarbeiter ; l onglet material la porte"
+      }
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
@@ -335,7 +365,13 @@
           "smart"
         ]
       },
-      "text": "M04 a retrouvé le matériel ; le Material veut retirer le signalement sans motif : refus"
+      "text": "M04 a retrouvé le matériel ; le Material veut retirer le signalement sans motif : refus",
+      "rezept": {
+        "familie": "zurueckziehen-ohne-grund",
+        "anker": [
+          "material-nicht-angekommen"
+        ]
+      }
     },
     {
       "id": "2026-12-02|material|zurueckziehen|B07-signal#stoerung",
