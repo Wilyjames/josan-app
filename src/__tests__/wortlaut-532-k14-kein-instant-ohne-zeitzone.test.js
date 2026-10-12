@@ -23,6 +23,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { argumenteFehler, berichtZeilen } from "../../scripts/v10/balayage/plandatum-reparatur.mjs";
+import { ABFRAGEN, FAELLE, MONDES, nurLesen, zeile,
+  argumenteFehler as pruefenFehler } from "../../scripts/w532-k14-pruefen.mjs";
 
 const MIG = path.join(process.cwd(), "supabase", "migrations");
 const DATEIEN = readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort();
@@ -124,5 +126,53 @@ describe("K14 ④ · l'outil de réparation", () => {
       nicht_angefasst: [{ tabelle: "schichten", tag: "19.10-25.10.26", wochentag: 4, ist: "2026-10-20", soll: "2026-10-23", befund: "abweichend" }] });
     expect(l.join("\n")).toMatch(/2026-10-18 → 2026-10-19/);
     expect(l.join("\n")).toMatch(/LAISSÉ\s+: abweichend schichten 19\.10-25\.10\.26 t4/);
+  });
+});
+
+// ------------------------------------------------------------
+//  LE SCRIPT DE VÉRIFICATION (scripts/w532-k14-pruefen.mjs), celui que Wilfrid
+//  lance après chaque application. Ce qui se mesure ici sans aucun monde : il
+//  ne peut QUE lire, il refuse ce qu'il ne connaît pas, et sa liste de cas est
+//  celle qu'il dit relire.
+// ------------------------------------------------------------
+describe("K14 ⑤ · le script de vérification ne peut que lire", () => {
+  it("le garde refuse tout geste d'écriture, où qu'il soit dans la requête", () => {
+    for (const faute of [
+      "update public.schichten set datum = datum + 1",
+      "insert into public.plan_datum_reparatur (lauf) values (gen_random_uuid())",
+      "select 1; delete from public.schichten",
+      "with x as (select 1) update public.plan_wochen set monday = null",
+      "do $$ begin perform 1; end $$",
+      "select set_config('josan.intern', 'on', true)",
+      "truncate public.plan_wochen",
+    ]) expect(() => nurLesen(faute), faute).toThrow(/lecture seule/);
+  });
+
+  it("il laisse passer une lecture, et chacune de SES requêtes en est une", () => {
+    expect(nurLesen("select 1")).toBe("select 1");
+    expect(ABFRAGEN.length).toBeGreaterThanOrEqual(5);
+    for (const a of ABFRAGEN) expect(() => nurLesen(a), a.slice(0, 50)).not.toThrow();
+  });
+
+  it("il refuse un monde inconnu et toute angabe inconnue, --help comprise", () => {
+    expect(pruefenFehler({ welt: undefined })).toMatch(/staging oder production/);
+    expect(pruefenFehler({ welt: "--help" })).toMatch(/staging oder production/);
+    expect(pruefenFehler({ welt: "staging", unbekannt: ["--anwenden"] })).toMatch(/Unbekannte Angabe/);
+    for (const w of MONDES) expect(pruefenFehler({ welt: w })).toBeNull();
+  });
+
+  it("les seize cas sont distincts, et chacun dit ce qu'il prouve", () => {
+    expect(FAELLE).toHaveLength(16);
+    expect(new Set(FAELLE.map((f) => f[0])).size).toBe(16);
+    for (const [marke, titel, warum] of FAELLE) {
+      expect(marke, titel).toMatch(/^[①-⑳]$/u);
+      expect(warum.length, titel).toBeGreaterThan(30);
+    }
+  });
+
+  it("une ligne de verdict porte son état et sa marque", () => {
+    expect(zeile("④", "gruen", "un lundi d'été")).toBe("VERT  ④ un lundi d'été");
+    expect(zeile("⑫", "rot", "sept Schichten de retard")).toBe("ROUGE ⑫ sept Schichten de retard");
+    expect(zeile("⑯", "info", "read_from.planung = tables")).toBe("INFO  ⑯ read_from.planung = tables");
   });
 });

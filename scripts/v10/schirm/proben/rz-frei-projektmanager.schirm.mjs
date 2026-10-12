@@ -64,36 +64,55 @@ async function neuesProjektAnlegen(page, b) {
  *  du Projekt ouvert — assez bas pour qu'un Ist déjà posé par la campagne le
  *  dépasse, et révèle une vraie Abweichung (jamais un chiffre inventé : c'est
  *  le TRAVAIL DÉJÀ EXÉCUTÉ, lu ailleurs par les autres voies, qui la produit). */
+//  09.10.2026, audit 4 du LAUF 3 : LU AVANT D'ÉCRIRE. La pose écrasait la
+//  première case du Soll quelle que fût sa valeur ; un Soll déjà posé (par le
+//  Projektmanager lui-même, ou par un autre geste) n'est jamais remplacé par
+//  la sonde : seule une case VIDE reçoit le Soll modeste. Rend
+//  { ok, avant, pose } pour que le verdict dise ce qui a été fait.
 async function sollModestePoser(page) {
   return page.evaluate(() => {
     const rows = [...document.querySelectorAll("table.tbl tr")];
-    const row = rows.find((r) => (r.querySelector("td.b") || {}).innerText === "Soll (h)");
-    if (!row) return false;
+    const row = rows.find((r) => String((r.querySelector("td.b") || {}).textContent || "").trim() === "Soll (h)");
+    if (!row) return { ok: false, grund: "ligne « Soll (h) » absente du détail" };
     const inp = row.querySelector("input");
-    if (!inp) return false;
+    if (!inp) return { ok: false, grund: "aucune case dans la ligne « Soll (h) »" };
+    if (inp.disabled) return { ok: false, grund: "case « Soll (h) » verrouillée pour ce profil" };
+    if (String(inp.value || "").trim() !== "") return { ok: true, avant: inp.value, pose: false };
     inp.scrollIntoView({ block: "center" });
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     inp.focus(); setter.call(inp, "5");
     inp.dispatchEvent(new Event("input", { bubbles: true }));
     inp.dispatchEvent(new Event("blur", { bubbles: true }));
     inp.blur();
-    return true;
+    return { ok: true, avant: "", pose: true, gelesen: inp.value };
   });
 }
 
+// 09.10.2026, audit 4 : la carte par son ancre et son TITRE, et le détail
+// ouvert vérifié (`projekte.titel`) avant toute écriture : jamais le Soll ni
+// un Nachtrag sur un autre Projekt que celui que le geste nomme.
 async function projektOuvrirParNom(page, nomPartiel) {
-  return page.evaluate((nomPartiel) => {
+  const clic = await page.evaluate((nomPartiel) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const items = [...document.querySelectorAll(".kf-item.klickbar")];
-    const el = items.find((e) => n(e.innerText).includes(nomPartiel));
+    const items = [...document.querySelectorAll('[data-anker="projekte.projekt"]')];
+    const el = items.find((e) => n((e.querySelector(".kf-item-t") || {}).innerText).includes(nomPartiel));
     if (!el) return false;
     el.scrollIntoView({ block: "center" });
     el.click();
     return true;
   }, nomPartiel);
+  if (!clic) return false;
+  for (let i = 0; i < 10; i++) {
+    await warten(400);
+    const titre = await page.evaluate(() => { const t = document.querySelector('[data-anker="projekte.titel"]'); return t ? t.innerText : null; });
+    if (titre != null) return String(titre).includes(nomPartiel);
+  }
+  return false;
 }
+// « ← Alle Projekte » par son ancre (`projekte.zurueck`) : le mot seul
+// pouvait viser un autre bouton.
 async function retourListe(page) {
-  await klickTxt(page, "Alle Projekte");
+  await page.evaluate(() => { const z = document.querySelector('[data-anker="projekte.zurueck"]'); if (z) z.click(); });
   await warten(500);
 }
 
@@ -152,8 +171,14 @@ async function gesteSoll(page, o, g) {
     await warten(900);
     const posee = await sollModestePoser(page);
     await warten(900);
+    // Relecture de la case après la pose (onBlur), sur le détail encore ouvert.
+    const relu = await page.evaluate(() => {
+      const row = [...document.querySelectorAll("table.tbl tr")].find((r) => String((r.querySelector("td.b") || {}).textContent || "").trim() === "Soll (h)");
+      const inp = row && row.querySelector("input");
+      return inp ? inp.value : null;
+    });
     const detail = norm(await texte(page));
-    solls.push({ baustelle: cle, soll_pose: posee, abweichung_lue: /Abweichung/.test(detail) });
+    solls.push({ baustelle: cle, soll_pose: posee, soll_relu: relu, abweichung_lue: /Abweichung/.test(detail) });
     await retourListe(page);
     await warten(600);
   }
@@ -235,10 +260,64 @@ async function carteNachtragKlick(page, texteCarte, texteBouton) {
  *  jamais direct : erfasst → pruefung (« zur Prüfung geben ») → eingereicht
  *  (« einreichen »). Cible la carte qui porte `texteCarte`, relit en boucle
  *  jusqu'à 8 s entre chaque pas (doctrine REZEPTE.md §7.7). */
-async function nachtragSoumettre(page, texteCarte) {
+// ============================================================
+//  09.10.2026, AUDIT 4 DU LAUF 3 : LE NACHTRAG SE SUIT PAR SON NUMÉRO.
+//  La carte était cherchée par un fragment de texte (« Stunden über Soll »,
+//  le Betreff) : un Nachtrag d'un autre jour, ou du LAUF 2, au même Betreff et
+//  encore en « Prüfung », recevait le « einreichen » destiné au nouveau. On lit
+//  les numéros (`N-…`, première puce de la carte, ProjekteBereich.jsx) avant
+//  la saisie, et le seul numéro NÉ de la saisie est celui que l'on fait
+//  avancer.
+// ============================================================
+async function nachtragNummern(page) {
+  return page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const t = document.querySelector('[data-anker="projekte.nachtraege"]');
+    const sec = t && t.closest(".sec");
+    if (!sec) return [];
+    return [...sec.querySelectorAll(".kf-item")].map((c) => n((c.querySelector(".kf-item-h .kf-chip") || {}).innerText)).filter(Boolean);
+  });
+}
+async function neueNummer(page, avant, sekunden = 10) {
+  for (let i = 0; i < sekunden * 2; i++) {
+    const jetzt = await nachtragNummern(page);
+    const neu = jetzt.filter((x) => !avant.includes(x));
+    if (neu.length === 1) return { ok: true, nr: neu[0] };
+    if (neu.length > 1) return { ok: false, grund: `plusieurs numéros nés pendant la saisie (${neu.join(", ")}) : on ne choisit pas` };
+    await warten(500);
+  }
+  return { ok: false, grund: "aucun numéro de Nachtrag né de la saisie en 10 s" };
+}
+async function nummerKlick(page, nr, texteBouton) {
+  return page.evaluate(({ nr, texteBouton }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/ß/g, "ss");
+    const t = document.querySelector('[data-anker="projekte.nachtraege"]');
+    const sec = t && t.closest(".sec");
+    if (!sec) return false;
+    const c = [...sec.querySelectorAll(".kf-item")].find((x) => n((x.querySelector(".kf-item-h .kf-chip") || {}).innerText) === n(nr));
+    if (!c) return false;
+    const btn = [...c.querySelectorAll('[data-anker="projekte.nachtrag-status"]')].find((b) => n(b.innerText).includes(n(texteBouton)) && !b.disabled);
+    if (!btn) return false;
+    btn.scrollIntoView({ block: "center" }); btn.click(); return true;
+  }, { nr, texteBouton });
+}
+/** L'état relu de la carte numéro `nr` (sa seconde puce). */
+async function nummerStatus(page, nr) {
+  return page.evaluate((nr) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const t = document.querySelector('[data-anker="projekte.nachtraege"]');
+    const sec = t && t.closest(".sec");
+    const c = sec && [...sec.querySelectorAll(".kf-item")].find((x) => n((x.querySelector(".kf-item-h .kf-chip") || {}).innerText) === nr);
+    if (!c) return null;
+    const chips = [...c.querySelectorAll(".kf-item-h .kf-chip")];
+    return chips[1] ? n(chips[1].innerText) : null;
+  }, nr);
+}
+
+async function nachtragSoumettre(page, texteCarte, nr = null) {
   const attendre = async (bouton, sekondes = 8) => {
     for (let i = 0; i < sekondes * 2; i++) {
-      if (await carteNachtragKlick(page, texteCarte, bouton)) return true;
+      if (nr ? await nummerKlick(page, nr, bouton) : await carteNachtragKlick(page, texteCarte, bouton)) return true;
       await warten(500);
     }
     return false;
@@ -247,7 +326,10 @@ async function nachtragSoumettre(page, texteCarte) {
   await warten(1200);
   const versEingereicht = versPruefung ? await attendre("einreichen") : false;
   await warten(1200);
-  return { versPruefung, versEingereicht };
+  // Le clic n'est pas l'état : on relit la puce de la carte (`eingereicht`).
+  const statusRelu = nr ? await nummerStatus(page, nr) : null;
+  return { nr, versPruefung, versEingereicht, statusRelu,
+    eingereichtRelu: nr ? /eingereicht/i.test(String(statusRelu || "")) : null };
 }
 
 async function gesteNachtrag(page, o, g) {
@@ -273,36 +355,75 @@ async function gesteNachtrag(page, o, g) {
   if (!stundenUeberSoll) {
     const detailAvant = norm(await texte(page));
     if (/Als Nachtrag erfassen/.test(detailAvant)) {
-      await klickTxt(page, "Als Nachtrag erfassen");
-      await warten(1200);
-      // La carte fraîche est celle qui ne porte PAS encore de numéro N-xxx —
-      // on cible par une portion de son texte de candidat, lu juste avant.
+      // 09.10.2026, audit 4 : le bouton « Als Nachtrag erfassen » de LA carte
+      // de candidat qui nomme le dépassement, jamais le premier de la page
+      // (chaque candidat porte le sien) ; puis le numéro né de la saisie.
       const m = detailAvant.match(/(Stunden über Soll|Funktion \d+ ist nicht im Soll vereinbart)/);
       const carteTxt = m ? m[1] : "ist nicht im Soll";
-      stundenUeberSoll = { ...(await nachtragSoumettre(page, carteTxt)), deja: false };
+      const avantNr = await nachtragNummern(page);
+      const erfasst = await carteNachtragKlick(page, carteTxt, "Als Nachtrag erfassen");
+      await warten(1200);
+      const neu = erfasst ? await neueNummer(page, avantNr) : { ok: false, grund: `aucune carte de candidat « ${carteTxt} » ne porte « Als Nachtrag erfassen »` };
+      stundenUeberSoll = neu.ok
+        ? { ...(await nachtragSoumettre(page, carteTxt, neu.nr)), deja: false }
+        : { versPruefung: false, versEingereicht: false, deja: false, grund: neu.grund };
     }
   }
 
   // 2) « zusätzliches Fahrzeug, Material über geplant » — ce que la machine
   //    ne détecte pas : la saisie LIBRE (bouton « ⚖ Erfassen », pas « Nachtrag
   //    erfassen » — texte lu au code, ProjekteBereich.jsx l.965).
-  const betreffLibre = "Zusätzliches Fahrzeug (VT2609-Sonde)";
+  // 09.10.2026, audit 4 : le Betreff porte le JOUR du geste. Sans lui, le
+  // Nachtrag libre du LAUF 2 (même Betreff, déjà « eingereicht ») passait pour
+  // celui du LAUF 3 et rien n'était posé.
+  const betreffLibre = `Zusätzliches Fahrzeug (VT2609-Sonde ${g.tag})`;
   let libre = null;
-  const dejaLibre = /eingereicht/i.test(await sectionNachtraege(page)) && (await sectionNachtraege(page)).includes(betreffLibre);
+  const dejaLibre = await page.evaluate((b) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const t = document.querySelector('[data-anker="projekte.nachtraege"]');
+    const sec = t && t.closest(".sec");
+    return !!sec && [...sec.querySelectorAll(".kf-item")].some((c) => n((c.querySelector(".kf-item-t") || {}).innerText) === b && /eingereicht/i.test(n(c.innerText)));
+  }, betreffLibre);
   if (dejaLibre) {
-    libre = { versPruefung: true, versEingereicht: true, deja: true };
+    libre = { versPruefung: true, versEingereicht: true, eingereichtRelu: true, deja: true };
   } else {
     const ouvreLibre = await klickTxt(page, "Nachtrag frei erfassen");
     if (ouvreLibre) {
       await warten(500);
-      await feldTxt(page, "Betreff", betreffLibre);
-      await feldTxt(page, "Menge", "1");
-      await feldTxt(page, "Einheit", "Stk");
-      await feldTxt(page, "Betrag", "150");
-      await feldTxt(page, "Begründung", "Material über geplant, zusätzliches Fahrzeug nötig (sonde VT2609)");
-      const poseLibre = await klickTxt(page, "Erfassen");
+      // Les champs de la saisie LIBRE, dans son propre formulaire (la section
+      // NACHTRÄGE) et par le texte PROPRE de leur label : « Begründung (kommt
+      // ins Dokument) » existe aussi sur CHAQUE carte de candidat, plus haut,
+      // et `feldTxt` y écrivait le motif du Nachtrag libre.
+      const pose = await page.evaluate((werte) => {
+        const t = document.querySelector('[data-anker="projekte.nachtraege"]');
+        const sec = t && t.closest(".sec");
+        const form = sec && sec.querySelector(".fgrid");
+        if (!form) return { ok: false, grund: "formulaire de saisie libre absent de la section NACHTRÄGE" };
+        const propre = (l) => [...l.childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join("").replace(/\s+/g, " ").trim();
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+        const manque = [];
+        for (const [lbl, wert] of werte) {
+          const l = [...form.querySelectorAll("label")].find((x) => propre(x) === lbl);
+          const el = l && l.querySelector("input");
+          if (!el) { manque.push(lbl); continue; }
+          el.focus(); setter.call(el, String(wert));
+          el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        return manque.length ? { ok: false, grund: `champs absents : ${manque.join(", ")}` } : { ok: true };
+      }, [["Betreff", betreffLibre], ["Menge", "1"], ["Einheit", "Stk"], ["Betrag €", "150"],
+        ["Begründung (kommt ins Dokument)", "Material über geplant, zusätzliches Fahrzeug nötig (sonde VT2609)"]]);
+      await warten(400);
+      const avantNr = await nachtragNummern(page);
+      const poseLibre = pose.ok && await page.evaluate(() => {
+        const t = document.querySelector('[data-anker="projekte.nachtraege"]');
+        const sec = t && t.closest(".sec");
+        const b = sec && [...sec.querySelectorAll(".fgrid .fakt button.btn-dark")][0];
+        if (!b || b.disabled) return false; b.click(); return true;
+      });
       await warten(1200);
-      if (poseLibre) libre = { ...(await nachtragSoumettre(page, betreffLibre)), deja: false };
+      const neu = poseLibre ? await neueNummer(page, avantNr) : { ok: false, grund: pose.ok ? "bouton « ⚖ Erfassen » absent ou éteint" : pose.grund };
+      libre = neu.ok ? { ...(await nachtragSoumettre(page, betreffLibre, neu.nr)), deja: false }
+        : { versPruefung: false, versEingereicht: false, deja: false, grund: neu.grund };
     }
   }
 
@@ -315,8 +436,10 @@ async function gesteNachtrag(page, o, g) {
   const finTexte = await sectionNachtraege(page, 1600);
   await page.screenshot({ path: "v10-rz-frei-pm-nachtrag-eingereicht.jpeg" });
 
-  const okAuto = !!stundenUeberSoll && stundenUeberSoll.versPruefung && stundenUeberSoll.versEingereicht;
-  const okLibre = !!libre && libre.versPruefung && libre.versEingereicht;
+  // Un Nachtrag compte « eingereicht » quand sa puce le relit, pas quand le
+  // bouton a été cliqué (09.10.2026, audit 4).
+  const okAuto = !!stundenUeberSoll && (stundenUeberSoll.deja || stundenUeberSoll.eingereichtRelu === true);
+  const okLibre = !!libre && (libre.deja || libre.eingereichtRelu === true);
   // Un seul des deux suffit à nommer le fait central (« Nachträge eingereicht »),
   // mais le motif dit toujours ce qui, des deux volets nommés par le geste, a
   // vraiment été posé et relu — doctrine REZEPTE.md §8.4.

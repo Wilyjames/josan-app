@@ -22,15 +22,21 @@ import { fileURLToPath } from "node:url";
 import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import { nachweisReihe, kategorienAusDaten } from "../../../modules/lohn/nachweis.js";
 import { ct } from "../../../modules/statistik/logic.js";
-import { DATENSATZ, KALENDER, PHASEN, phaseBis, baustelleName, satzVon } from "./welt.js";
+import { DATENSATZ, KALENDER, PHASEN, phaseBis, baustelleName, satzVon, AKTEURE, alsAkteur, weltBauen, stammdatenBauen } from "./welt.js";
+import { stammdatenSchreiben } from "../../../lib/lohnsaetze.js";
+import { sSet } from "../../../lib/storage.js";
+import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
 const LOESUNG_PFAD = fileURLToPath(new URL("./loesung.json", import.meta.url));
 const HEUTE = new Date().toISOString().slice(0, 10);
+/** Les jalons de l'écran (concept LAUF 4, §7 point 3) : fin de l'acte 1, fin de l'acte 2, fin des
+ *  sept chantiers, fin du test. Lus dans le sol, jamais écrits en dur. */
+const JALONS = [phaseBis("A1"), phaseBis("A2"), DATENSATZ.baustellenEnde, DATENSATZ.periode.bis];
 
 /** Les cibles du cahier (§2 B, §4 F, §5 H/I/J) — lues dans le sol généré. */
 const ZIEL = {
@@ -195,7 +201,10 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     }
     o.bruttoJeMitarbeiter.summeKumuliert = summeKum; o.absenzenBezahlt.summe = summeAbs; o.zuschlaege.summe = summeZu;
 
-    o.abzuege = { _: `Vorschüsse (n°115 : demandés dans l'acte 1, retenus au dernier jour ${DATENSATZ.periode.bis}) et Kraftstoff-Abzüge (290 € au total, au mois du jour où le Kraftstoff les propose : Beleg + 3 jours) — deux portes, deux motifs.` };
+    // 11.10.2026 · LAUF 4 : le jour de la retenue se LIT dans le sol (`abgezogenAm`). Le texte disait
+    // « le dernier jour de la fenêtre » : vrai sur quatorze jours, faux d'une semaine sur vingt et un.
+    const retenue = [...new Set(DATENSATZ.mitarbeiter.flatMap((m) => (m.abzuege || []).filter((x) => x.art === "vorschuss").map((x) => x.abgezogenAm)))].sort().join(", ");
+    o.abzuege = { _: `Vorschüsse (n°115 : demandés dans l'acte 1, retenus le ${retenue}, dernier jour des sept chantiers) et Kraftstoff-Abzüge (290 € au total, au mois du jour où le Kraftstoff les propose : Beleg + 3 jours) — deux portes, deux motifs.` };
     let summeAbz = 0;
     for (const m of DATENSATZ.mitarbeiter) {
       for (const abz of m.abzuege || []) {
@@ -378,6 +387,133 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // staging (rapport de l'agent l3-welt, §pas_fait) : `seme` dit honnêtement si
     // le sol les porte déjà ; aucune cible n'est vérifiée tant qu'il vaut faux.
     o.lohnkonditionenDatiert = await lohnkonditionenDatiert();
+
+    // 11.10.2026 · LAUF 4, concept §7 point 3 — LES QUATRE JALONS, dérivés par le même lecteur
+    // (messung.js#jalonMessen) sur le monde rejoué JUSQU'À chacun : 30.11 (fin de l'acte 1), 05.12
+    // (fin de l'acte 2), 09.12 (fin des sept chantiers), 16.12 (fin du test). Le jalon du 09.12 est
+    // l'oracle du LAUF 3 : il doit rendre les cibles du cahier au centime, ce qui prouve que la
+    // troisième semaine n'a rien réécrit des deux premières. Le jalon du 16.12 est le monde entier :
+    // il doit rendre les sections de premier niveau de cet oracle, lues par un autre chemin.
+    o.jalons = { _: "L'état du monde à chaque jalon de l'écran (concept LAUF 4, §7 point 3), dérivé par jalonMessen sur mondeMitLohn(jalon). Avant le 09.12 le monde est incomplet : ces nombres ne sont pas les cibles du cahier, ils sont ce que l'écran doit montrer ce jour-là." };
+    let WFin = null;
+    for (const bis of JALONS) {
+      // Toujours un monde rejoué à neuf : `jalonMessen` relit aussi les clefs de MEM, et MEM a été
+      // rebâti au 05.12 pour `vorRechnungen` plus haut. Réutiliser `W` lirait l'argent du 16.12 et
+      // les clefs du 05.12.
+      const WJ = await mondeMitLohn(bis);
+      o.jalons[bis] = await jalonMessen(WJ, bis);
+      if (bis === DATENSATZ.periode.bis) WFin = WJ;
+    }
+    const ende = o.jalons[DATENSATZ.baustellenEnde];
+    expect(ende.lohnTotal, "09.12 · le Lohn du cahier").toBe(ZIEL.lohnTotal);
+    expect(ende.kosten.summe, "09.12 · les Kosten du cahier").toBe(ZIEL.kostenTotal);
+    for (const [quelle, betrag] of Object.entries(ZIEL.kostenQuellen)) expect(ende.kosten[quelle], `09.12 · Kosten ${quelle}`).toBe(betrag);
+    expect(ende.statistik.summe.erloes, "09.12 · l'Erlös du cahier").toBe(ZIEL.erloesTotal);
+    expect(ende.statistik.summe.gewinn, "09.12 · le Gewinn du cahier").toBe(ZIEL.ergebnisTotal);
+    for (const key of KEYS) expect(ende.statistik[key].gewinn, `09.12 · ${key} Ergebnis`).toBe(ZIEL.ergebnis[key]);
+    const fin = o.jalons[DATENSATZ.periode.bis];
+    expect(fin.lohnTotal, "16.12 · le jalon final relit le Lohn de l'oracle").toBe(o.lohnTotal);
+    expect(fin.kosten.summe, "16.12 · le jalon final relit les Kosten de l'oracle").toBe(o.kosten.summe);
+    expect(fin.statistik.summe.erloes).toBe(o.statistik.summe.erloes);
+    for (const monat of MONATE) expect(fin.lohnJeMonat[monat], `16.12 · Lohn ${monat}`).toBe(o.lohnJeMonat[monat]);
+    // Témoin contraire : les jalons ne sont pas quatre photos du même jour.
+    expect(o.jalons[JALONS[0]].lohnTotal).toBeLessThan(ende.lohnTotal);
+    expect(o.jalons[JALONS[0]].lohnJeMonat[MONATE[1]], "au 30.11, décembre n'a encore rien payé").toBe(0);
+
+    // 11.10.2026 · LAUF 4 — LA TROISIÈME SEMAINE, LUE DANS LE MONDE (MEM est celui du 16.12 : le
+    // dernier jalon vient de le rebâtir). Ce qu'elle change, mesuré entre le 09.12 et le 16.12.
+    const w3 = await woche3Messen(WFin);
+    const ent3 = kalenderEntfalten();
+    const nachEnde = (d) => d > DATENSATZ.baustellenEnde;
+    const dezember = MONATE[MONATE.length - 1];
+    o.woche3 = { _: "La troisième semaine (acte A4, 10.12 au 16.12) : ce qu'elle a posé, relu dans les clefs que ses portes ont écrites, et ce qu'elle change entre le jalon du 09.12 et celui du 16.12. Aucun euro sur les chantiers de 2026 : le Brutto de décembre bouge par les absences payées, le Büro-Monat par les journées de bureau.",
+      ...w3,
+      abwesenheiten: ent3.abwesenheiten.filter((a) => nachEnde(a.von)).map((a) => ({ typ: a.typ, maId: a.maId, von: a.von, bis: a.bis })),
+      bueroTage: ent3.buero.filter((b) => nachEnde(b.datum)).map((b) => ({ maId: b.maId, datum: b.datum, von: b.von, bis: b.bis })),
+      bruttoDezember: {}, absenzenDezember: {} };
+    for (const m of DATENSATZ.mitarbeiter) {
+      const vor = o.jalons[DATENSATZ.baustellenEnde]; const nach = o.jalons[DATENSATZ.periode.bis];
+      const d = E2((nach.bruttoJeMitarbeiter[m.id][dezember] || 0) - (vor.bruttoJeMitarbeiter[m.id][dezember] || 0));
+      if (d) { o.woche3.bruttoDezember[m.id] = { am09: vor.bruttoJeMitarbeiter[m.id][dezember], am16: nach.bruttoJeMitarbeiter[m.id][dezember], delta: d };
+        o.woche3.absenzenDezember[m.id] = E2((nach.absenzenBezahlt[m.id][dezember] || 0) - (vor.absenzenBezahlt[m.id][dezember] || 0)); }
+    }
+    o.woche3.bruttoDezember.summe = E2(o.jalons[DATENSATZ.periode.bis].bruttoJeMonat[dezember] - o.jalons[DATENSATZ.baustellenEnde].bruttoJeMonat[dezember]);
+    // La règle du sol, jugée : aucun euro de chantier en 2026, aucune ligne de Rentabilität pour le
+    // nouvel Auftrag, ses Schichten planifiées et non confirmées, aucun séjour après les chantiers.
+    const fin16 = o.jalons[DATENSATZ.periode.bis]; const fin09 = o.jalons[DATENSATZ.baustellenEnde];
+    expect(fin16.kosten, "la troisième semaine ne pose aucun euro sur les chantiers").toEqual(fin09.kosten);
+    expect(fin16.statistik, "ni Erlös, ni Rentabilität").toEqual(fin09.statistik);
+    expect(fin16.lohnJeMonat, "ni Lohn de Schicht").toEqual(fin09.lohnJeMonat);
+    expect(o.woche3.bruttoDezember.summe, "mais la paie de décembre vit : absences payées").toBeGreaterThan(0);
+    expect(w3.auftrag.projekt && w3.auftrag.projekt.budget.gesamt).toBe(DATENSATZ.woche3.auftrag.projekt.budget);
+    expect(w3.auftrag.plan.schichten).toBe(DATENSATZ.woche3.auftrag.schichten.length);
+    expect(w3.auftrag.plan.unbestaetigt, "planifiées, pas confirmées").toBe(w3.auftrag.plan.schichten);
+    expect(w3.auftrag.plan.lohn).toBe(0);
+    expect(w3.auftrag.rentabilitaetZeile, "aucune ligne de 2026 pour le nouvel Auftrag").toBe(false);
+    expect(w3.unterkunft.offenNachEnde, "aucun séjour ouvert après la fin des chantiers").toBe(0);
+    expect(w3.fuhrpark.zugeordnet.map((f) => f.maId)).toEqual(["m09"]);
+    expect(w3.monatsabschluss[MONATE[0]]).toEqual({ lohn: "geschlossen", buero: "geschlossen" });
+    expect(w3.monatsabschluss[dezember].lohn, "décembre reste ouvert").toBe(null);
+
+    // 11.10.2026 · LAUF 4 — LES VARIANTES DU MONDE (concept LAUF 4, §2 bis et phase E ; tâche K3,
+    // « taux daté du 01.12 »). L'oracle ne tranche pas un fait du staging qu'il ne peut pas lire : il
+    // DÉRIVE chaque monde possible par les mêmes moteurs, et la phase E (le J0 relu) dit lequel le
+    // staging porte. Le premier niveau de cet oracle est le monde du SOL. Trois variantes :
+    //   A. le taux daté du complément du LAUF 3, REBASÉ sur le sol (M03 +2,40 €, M08 −1,20 € au
+    //      01.12), posé au J0 par la porte du Lohn ;
+    //   B. les Grundlöhne que le staging porte depuis le semis de septembre (sol :
+    //      stagingGrundloehne), sans taux daté ;
+    //   B+. les mêmes, avec le complément TEL QU'IL EST ÉCRIT (M03 et M08 de 45,60 € à 48,00 € et
+    //      44,40 €) : le staging, s'il a reçu le complément sans recevoir les Grundlöhne du sol.
+    const lohnSetzen = (konditionen) => async () => {
+      await alsAkteur(AKTEURE.lohn, async () => {
+        for (const k of konditionen) await lohnRepository.konditionenSetzen({ kondition: { ...k, notiz: "VT2609 · variante de l'oracle" }, akteur: AKTEURE.lohn.name, drole: "lohn" });
+      });
+      await lohnRepository.konditionen();
+    };
+    const stagingStamm = async () => {
+      const sd = stammdatenBauen();
+      for (const [id, x] of Object.entries(DATENSATZ.stagingGrundloehne.je)) sd.loehne[id] = { ...sd.loehne[id], std: x.staging };
+      await alsAkteur(AKTEURE.master, () => stammdatenSchreiben(sd, { schreiben: async (k, v) => { await sSet(k, v); return true; }, drole: "master" }));
+    };
+    const lohnMann = (WX, id, monat) => { const A = WX.monat[monat].rows.find((x) => x.maId === id) || {}; return E2((A.grund || 0) + (A.zuschlagSum || 0)); };
+    async function varianteMessen(vorKalender) {
+      const WX = await mondeMitLohn(DATENSATZ.periode.bis, { vorKalender });
+      const bsX = basis(WX);
+      const v = { lohnTotal: 0, lohnBaustelle: {}, lohnJeMitarbeiter: {}, bruttoJeMonat: {}, statistik: {} };
+      for (const key of KEYS) v.lohnBaustelle[key] = E2(bsX.get(baustelleName(key)).lohnCt / 100);
+      v.lohnTotal = E2(KEYS.reduce((t, k) => t + v.lohnBaustelle[k], 0));
+      for (const m of DATENSATZ.mitarbeiter) v.lohnJeMitarbeiter[m.id] = Object.fromEntries(MONATE.map((mo) => [mo, lohnMann(WX, m.id, mo)]));
+      for (const mo of MONATE) v.bruttoJeMonat[mo] = E2(WX.monat[mo].rows.reduce((t, A) => t + A.brutto, 0));
+      for (const key of KEYS) { const z = WX.rent.zeilen.find((x) => x.baustelle === baustelleName(key)); v.statistik[key] = { kosten: E2(z.kosten), gewinn: E2(z.gewinn), marge: z.marge, defizit: !!z.defizit }; }
+      const S = WX.rent.summe;
+      v.summe = { lohn: E2(S.lohn), kosten: E2(S.kosten), erloes: E2(S.erloes), gewinn: E2(S.gewinn), margeGenau: E2((S.gewinn / S.erloes) * 100), defizitaer: S.defizitaer };
+      v.delta = { lohn: E2(v.summe.lohn - o.statistik.summe.lohn), kosten: E2(v.summe.kosten - o.kosten.summe), gewinn: E2(v.summe.gewinn - o.statistik.summe.gewinn) };
+      return v;
+    }
+    const sd3 = DATENSATZ.woche3.satzDatiert;
+    const betroffen = [...new Set(sd3.konditionen.map((k) => k.mitarbeiterId))];
+    const A = await varianteMessen(lohnSetzen(sd3.konditionen));
+    o.varianteSatzDatiert = { _: "Variante A : le même monde, avec les taux datés du complément REBASÉS sur le sol (sol : woche3.satzDatiert.konditionen) posés au J0 par lohnRepository.konditionenSetzen. À lire à la place du premier niveau dès que le staging porte ces taux (et les Grundlöhne du sol). Seuls M03 et M08, et leurs chantiers B01 et B03, bougent, et seulement en décembre.",
+      konditionen: sd3.konditionen, ...A };
+    const B = await varianteMessen(stagingStamm);
+    o.varianteGrundlohnStaging = { _: "Variante B : le même monde, payé aux Grundlöhne que le staging porte depuis le semis de septembre (sol : stagingGrundloehne), sans taux daté. C'est ce que l'écran montrera tant que le staging n'a pas reçu les Grundlöhne du sol : le cahier n'y ferme pas.",
+      grundloehne: DATENSATZ.stagingGrundloehne.je, ...B };
+    const BPlus = await varianteMessen(async () => { await stagingStamm(); await lohnSetzen(sd3.konditionenErgaenzung)(); });
+    o.varianteGrundlohnStagingMitErgaenzung = { _: "Variante B+ : la variante B, avec le complément du LAUF 3 TEL QU'IL EST ÉCRIT (M03 45,60 puis 48,00 € ; M08 45,60 puis 44,40 € au 01.12) : le staging s'il a reçu le complément sans recevoir les Grundlöhne du sol.",
+      konditionen: sd3.konditionenErgaenzung, ...BPlus };
+    // Témoins : A ne touche que M03, M08, B01 et B03, et seulement décembre ; B et B+ diffèrent du sol.
+    const bewegt = KEYS.filter((k) => A.lohnBaustelle[k] !== o.lohnBaustelle[k]);
+    expect(bewegt, "variante A : seuls les chantiers de M03 et M08 bougent").toEqual(["B01", "B03"]);
+    for (const m of DATENSATZ.mitarbeiter) {
+      expect(A.lohnJeMitarbeiter[m.id][MONATE[0]], `variante A · ${m.testRolle} : novembre ne bouge pas`).toBe(lohnMann(W, m.id, MONATE[0]));
+      if (!betroffen.includes(m.id)) expect(A.lohnJeMitarbeiter[m.id][dezember], `variante A · ${m.testRolle} : intouché`).toBe(lohnMann(W, m.id, dezember));
+      else expect(A.lohnJeMitarbeiter[m.id][dezember], `variante A · ${m.testRolle} : décembre bouge`).not.toBe(lohnMann(W, m.id, dezember));
+    }
+    expect(B.delta.kosten, "variante B : le staging de septembre paie moins que le sol").toBeLessThan(0);
+    expect(BPlus.lohnTotal).not.toBe(B.lohnTotal);
+    // Le monde suivant repart sans taux daté (welt.js remet le moteur à rien).
+    await weltBauen();
 
     writeFileSync(ORAKEL_PFAD, JSON.stringify(o, null, 2) + "\n");
     console.log(`VT2609 · orakel.json écrit (${ORAKEL_PFAD})`);
