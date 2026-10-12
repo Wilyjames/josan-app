@@ -18685,6 +18685,10 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .wm-linie{border-color:var(--linie-weich);border-radius:var(--r-m);box-shadow:var(--sh-1)}
 .wm-linien .wm-fn{background:none;padding:0;border-radius:0;font-weight:var(--fw-text);letter-spacing:.06em;color:var(--tx-muted)}
 .wm-linien .wm-crow b{font-weight:var(--fw-text)}
+/* 12.10.2026, Wilfrid : « le nom bestätigt doit être vert ». La carte de la mosaïque posait bst-nm-gruen/orange/rot sur le nom, et la règle d'encre ci-dessus l'écrasait. */
+.wm-linien .wm-crow b.bst-nm-gruen,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-gruen{color:var(--st-ok)}
+.wm-linien .wm-crow b.bst-nm-orange,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-orange{color:var(--st-warn)}
+.wm-linien .wm-crow b.bst-nm-rot,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-rot{color:var(--st-gefahr)}
 .wm-linien .wm-leer{border:1px dashed var(--linie-weich)}
 .wm-linien .wm-leer:hover{border-color:var(--linie-stark)}
 [data-theme=dark] .wm-linien .wm-leer{border-color:var(--linie-weich)}
