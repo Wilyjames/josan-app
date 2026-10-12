@@ -2826,7 +2826,7 @@
    "uhr": "2026-12-01T07:10",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/gf/5",
@@ -2924,7 +2924,7 @@
    "uhr": "2026-12-01T07:20",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/gf/5",
@@ -4809,7 +4809,7 @@
    "uhr": "2026-12-01T08:30",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/gf/0",
    "tor": "abwesenheitTor.entscheiden",
@@ -4990,7 +4990,7 @@
    "uhr": "2026-12-01T08:31",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/gf/1",
    "tor": "abwesenheitTor.entscheiden",
@@ -5064,7 +5064,7 @@
    "uhr": "2026-12-01T08:32",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/gf/2",
    "tor": "abwesenheitTor.entscheiden",
@@ -5137,7 +5137,7 @@
    "uhr": "2026-12-01T08:33",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/gf/3",
    "tor": null,
@@ -5188,7 +5188,7 @@
    "uhr": "2026-12-01T08:34",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/gf/4",
    "tor": "abwesenheitTor.entscheiden",

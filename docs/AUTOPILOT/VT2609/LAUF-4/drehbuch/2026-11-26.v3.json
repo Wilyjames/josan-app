@@ -6858,7 +6858,7 @@
    "uhr": "2026-11-26T07:20",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/gf/2",
@@ -6965,7 +6965,7 @@
    "uhr": "2026-11-26T07:30",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/gf/2",
@@ -7491,7 +7491,7 @@
    "uhr": "2026-11-26T07:35",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/gf/3",
@@ -8195,7 +8195,7 @@
    "uhr": "2026-11-26T09:30",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/gf/0",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
@@ -8268,7 +8268,7 @@
    "uhr": "2026-11-26T09:31",
    "akteur": {
     "profil": "gf",
-    "konto": "p-rolle-gf"
+    "konto": "p-rolle-chefin"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/gf/1",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",

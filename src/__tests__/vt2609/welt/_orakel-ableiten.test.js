@@ -556,8 +556,12 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
         .toContain(g.baustelle);
       expect(g.grund, `${g.id} : chaque geste trouvé dit pourquoi il contredit`).toBeTruthy();
     }
-    expect(Object.keys(kk.jeBaustelle).sort(), "les deux chantiers que la décision nomme, et eux seuls")
-      .toEqual(DATENSATZ.woche3.k7Entscheidung.zuBewegen.baustellen);
+    // 12.10.2026 au soir — la décision S'EXÉCUTE : K7 a bougé ses gestes B03, il ne reste que B08
+    // (dont le plan définitif du 14.12, confirmé par Wilfrid : « je confirme le geste de K7 »).
+    // L'égalité stricte disait « les deux chantiers, et eux seuls » ; la loi vraie est le
+    // SOUS-ENSEMBLE des chantiers que la décision nomme — zéro restera juste aussi.
+    for (const b of Object.keys(kk.jeBaustelle))
+      expect(DATENSATZ.woche3.k7Entscheidung.zuBewegen.baustellen, `${b} : un chantier que la décision ne nomme pas`).toContain(b);
 
     // 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, SUR UN MONDE JETABLE (il clôt, rouvre et rattache).
     // L'oracle attend ce que l'app FAIT : la période qui FINIT dans un mois clos PASSE.
