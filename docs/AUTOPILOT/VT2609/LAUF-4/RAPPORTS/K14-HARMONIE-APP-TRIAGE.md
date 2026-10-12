@@ -18,7 +18,7 @@ couleur_en_dur_en_ligne, famille geld-banner/fns (plan, DispoFalte), 76 occurren
 
 couleur_en_dur_en_ligne, famille antrag (Antraege, App.jsx:12704), 40 occurrences (idx210, 215, 216). ANTRAG_META (App.jsx:12689) pose déjà c:C.blue/C.red/C.lilac/C.amber/C.green, pas des hex dupliqués mais des références au même C que styles.js : blue, red, amber, green ont un jeton (var(--st-info/--st-gefahr/--st-warn/--st-ok)), lilac n'en a aucun et reste une couleur de catégorie motivée (gespraech), non touchée.
 
-couleur_en_dur_en_ligne, SpeicherView/Stammdaten, bouton rouge d'effacement, 16 occurrences (idx211). App.jsx:14509 et App.jsx:17107, deux boutons `style={{color:C.red}}`, référence déjà propre.
+couleur_en_dur_en_ligne, SpeicherView/Stammdaten, bouton rouge d'effacement, 16 occurrences (idx211). App.jsx:14509 (« 🗑 Alle empfangenen Uploads löschen », vues speicher/stamm) et App.jsx:17107, deux boutons `style={{color:C.red}}`, référence déjà propre, rien à tokeniser : tranché par M4. Sa note, consignée ici : si le contraste de C.red sur un fond sombre s'avérait mauvais un jour, ce serait un choix de TEINTE à refaire (la famille des valeurs, chez M6), pas une tokenisation chez moi.
 
 couleur_en_dur_en_ligne, KontoView, 8 occurrences (idx217). App.jsx:17529, `style={{color:C.slate,...}}`, référence déjà propre.
 
