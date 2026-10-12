@@ -109,9 +109,12 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
     // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
     // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    expect(namen.length).toBe(14581);
-    expect(ok).toBe(13860);
-    expect(refus).toBe(721);
+    // 13.10 · train 3 (33caaf404, dix-sept branches, +11 gestes au Drehbuch) :
+    // 14 622 noms, recompte indépendant au train — les lots ne recalibrent pas
+    // ce compteur dans leurs branches, il se recalibre à la pose.
+    expect(namen.length).toBe(14622);
+    expect(ok).toBe(13898);
+    expect(refus).toBe(724);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
@@ -157,7 +160,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // null pour les 42 écrans » ; ce motif est PÉRIMÉ (p5.mjs ouvre par la table de
     // l'app, src/diagnose/schirme-nach-abbildung.json, et les 60 y ont une porte).
     // Rouverts, ils sont jouables, et le compte monte d'exactement soixante.
-    expect(r.spielbar).toBe(2744); // 13.10 : le train K10+K13+F2+K12+K4, puis K16 (+60)
-    expect(r.nurTrocken).toBe(7); // 12.10 tard : les a-blanc tombent de 101 a 6, meme compte que joubar
+    expect(r.spielbar).toBe(2751); // 13.10 train 3 : K16 (+60, motif P5-A-OUVRIR périmé) ET M7 (+7, les nurTrocken relus)
+    expect(r.nurTrocken).toBe(0); // 13.10 (M7, recompte indépendant) : les sept derniers à-blanc sont tombés
   });
 });
