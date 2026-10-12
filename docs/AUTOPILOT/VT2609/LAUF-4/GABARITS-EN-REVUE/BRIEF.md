@@ -85,16 +85,19 @@ La table des vues de l'app : `src/lib/navigation/adresse.js` et `docs/AUTOPILOT/
    table FAKTEN de K4 a relevé pour les lecteurs (ex. « Wochenplan › Entfernungs-Matrix › ✎ Entfernung
    korrigieren ») — c'est un indice fort du chemin à suivre.
 4. **Le bon objet** : quand l'écran liste plusieurs objets, le gabarit doit viser celui du geste par une
-   valeur de `eingabe`. ATTENTION : `$eingabe.x` n'est remplacé QUE si la chaîne ENTIÈRE vaut `$eingabe.x`
-   (wertAufloesen, schritte.mjs:96-103) : `[data-id="$eingabe.id"] …` reste tel quel et ne trouve jamais
-   rien, `{klick:"$eingabe.id"}` donne un sélecteur invalide. Les seules voies sont donc : un champ de filtre
-   ou de recherche rempli par `fuelle` avec `$eingabe.x`, une liste choisie par `waehle` avec
-   `"text": "$eingabe.x"` (ou `"wert"`), ou un écran où la première ligne visible est garantie être la bonne
-   (explique pourquoi). Méfie-toi aussi des valeurs de remplacement dans eingabe (« <id du projet …> »,
-   « {id posé par …} ») : elles ne désignent rien à l'écran. Si l'objet ne peut pas être visé sans deviner,
-   n'écris PAS le gabarit ; donne dans ton rapport le sélecteur exact qui marcherait si l'interpolation
-   existait (ex. `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"] [data-anker="woerterbuch-annehmen"]`).
-   Une case à cocher ou une bascule : un clic l'inverse ; ne l'écris que si l'état de départ est garanti.
+   valeur de `eingabe`. DEPUIS K9 24b210fd1 (dans v2-socle 4c83a3bef), `${eingabe.chemin}` s'INTERPOLE à
+   l'intérieur d'une ancre ou d'une valeur : `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]
+   [data-anker="woerterbuch-annehmen"]`, `mlv-storno-${eingabe.id}`, `.kf-item:has(b:has-text("${eingabe.name}"))`
+   sont permis. La forme entière `"$eingabe.x"` reste et garde le type. `zustand` se résout aussi
+   (`{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`), et `unchecked`, `unselected`, `unpressed`,
+   `unexpanded` existent. Les autres voies restent : un champ de filtre rempli par `fuelle`, une liste par
+   `waehle`, ou un écran où la première ligne visible est garantie être la bonne (explique pourquoi).
+   L'interpolation ne vaut que si la valeur est RENDUE à l'écran telle quelle (un attribut, un texte) :
+   méfie-toi des valeurs de remplacement dans eingabe (« <id du projet …> », « {id posé par …} ») et des
+   clefs que l'écran affiche sous un autre libellé : elles ne désignent rien. Si l'objet ne peut pas être visé
+   sans deviner, n'écris PAS le gabarit et donne la recette qui marcherait si l'obstacle tombait.
+   Une case à cocher ou une bascule : un clic l'inverse ; ne l'écris que si l'état de départ est garanti
+   (un `lies` avec `zustand` avant le clic le garantit).
    **Aucun objet écrit en dur** : un gabarit de porte s'applique à TOUS les gestes de la porte, présents et
    futurs ; il ne fige jamais une maison, une Baustelle, une personne ou une date en texte littéral.
 5. `braucht` liste TOUTES les clefs de premier niveau de `eingabe` lues par un `$eingabe.…` des pas
@@ -107,8 +110,9 @@ La table des vues de l'app : `src/lib/navigation/adresse.js` et `docs/AUTOPILOT/
    l'id nomme une AUTRE porte que son `tor`) porte la porte de l'aller mais se joue par le profil et l'écran de
    la porte de retour. Le gabarit de la porte s'y appliquerait et écrirait la MAUVAISE action. Si une telle
    variante existe dans `varianten`, n'écris le gabarit que si son chemin coïncide vraiment ; sinon, cause (iii).
-   Même prudence pour les gestes `#deckung` dont `eingabe` ne porte que `basis` : un `braucht` non vide les
-   ferait tomber de « jouable » à « exige des valeurs » — c'est une RÉGRESSION, interdite ; signale-la.
+   Depuis K9 a964b4128, le juge n'exige plus `braucht` d'un essai interdit (refus) et ne compte plus `""`
+   comme absent : les refus #deckung (eingabe = basis seule) ne régressent plus, le rangement `retenu-k9/`
+   n'a plus lieu d'être. La règle demeure : AUCUN geste jouable avant ne devient fautif après (regress.mjs).
 6. Un champ obligatoire de l'interface (motif « Grund », etc.) doit être rempli par un pas, avec la valeur
    du geste (`$eingabe.grund`…) : sinon le bouton reste désactivé.
 7. Tu n'écris QUE dans ton dossier de travail `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/<lot>/`.
@@ -160,6 +164,15 @@ ta liste, écrite ou non.
 
 Pour une porte écrite, `cause`, `note` et `recette` peuvent manquer ; mets dans `note` le doute principal s'il y en a un.
 Ton compte-rendu final peut alors rester très court : les chiffres, les portes écrites, les doutes qui comptent.
+
+## Les portes qui ont DÉJÀ un gabarit au catalogue
+
+Deux gabarits qui déclarent la même porte s'annulent l'un l'autre. N'écris JAMAIS un gabarit pour une porte
+déjà déclarée par un `.json` de `scripts/v10/lauf4/ecran/rezepte/` (familles `rz-*` comprises :
+abschlussRepository.schliessen, lohnRepository.konditionenSetzen, dokumentationRepository.erstellen,
+nichtkonformitaetenRepository.erklaerungAnfordern / erklaerungZurueckziehen / ursacheFesthalten,
+verwaltungRepository.personalakteTrennen…) : vérifie avec
+`grep -l '"<porte>"' scripts/v10/lauf4/ecran/rezepte/*.json` avant d'écrire.
 
 ## Deux consignes de plus
 
