@@ -73,3 +73,44 @@ Le fourre-tout ⑤ se décompose, et il mélange trois choses qui ne se confonde
 Elles étaient huit, et **six étaient un défaut net de mon lecteur du carburant** : l'oracle cite le montant du BELEG (le ticket : 250, 300, 200 €) et je rendais celui de la DEMANDE (300, 400, 230 €). Les deux chiffres sont justes, ce sont deux choses, et leur différence est tout le sujet du module (elle fait le Lohnabzug). Le Leitstand affiche les deux lignes ; mon lecteur en rend donc deux désormais, chacune avec son montant. Une subtilité a demandé une seconde mesure : tant que la ligne de la DEMANDE gardait le montant du ticket dans ses champs, les deux se concurrençaient et la mauvaise gagnait. Les sept Tankbelege du 27.11 passent maintenant au centime.
 
 **Il en reste DEUX, et elles sont à moi** : `2026-11-27|mitarbeiter|vorschuss-antrag|M07` (oracle 250,00 €) et `2026-11-30|mitarbeiter|vorschuss-antrag|M12` (oracle 150,00 €). La porte accepte (« ok »), mais l'écran des Anträge ne montre qu'UNE ligne pour cet homme et elle ne porte pas le montant. Mon lecteur `antr` lit les deux registres (les absences et les autres demandes) : il faut mesurer lequel des deux porte cette ligne, et pourquoi le Vorschuss déposé n'y est pas. C'est la prochaine mesure, et je ne l'avance pas sans l'avoir faite.
+
+### Les deux dernières : mesurées, et c'était l'argent qui ne se rencontrait pas (13.10.2026)
+
+La mesure est faite, et M4 avait visé juste dans ses pistes sans trancher : c'est bien un écart de forme sur le montant, et il est dans MON lecteur. La porte reçoit le montant (mon adaptateur passe `betrag: eingabe.betrag`, et `antragFehler` (logic.js:346) refuserait sans lui, « Betrag angeben »). La demande est donc écrite, avec ses 250 €. Ce qui échouait est la RENCONTRE des deux écritures de l'argent.
+
+Le Drehbuch écrit l'argent comme l'écran l'écrit, par `euro()` (src/lib/format.js:145) : « 250,00 € ». La maison le garde en nombre : `betrag: 250`. Et mon chercheur de ligne (`zeileSuchen`) découpait l'attendu en morceaux de texte sur la virgule : « 250,00 € » devenait « 250 » ET « 00 € », morceau que rien ne porte, donc aucune ligne ne gagnait jamais. L'app affichait bien le montant (`MaSonstigeAntraege.jsx:425` le rend dès que `a.betrag != null`, sans condition de statut, comme M4 l'avait lu) : c'est moi qui ne savais pas le lire.
+
+La correction n'est pas un emplâtre sur ces deux gestes, parce que le défaut ne l'était pas : **le Drehbuch porte 213 valeurs de la forme « 1,00 € » contre 1 001 nombres bruts**, et les deux formes doivent se rencontrer. Un montant se compare donc maintenant AU CENTIME et non par sous-chaîne (« 25 » vit dans « 250 », et un texte ne le sait pas) : `alsGeld` reconnaît la forme monnaie (« 250,00 € », « 1.250,50 € », « 250 € ») et seulement elle, un nombre nu n'étant PAS un montant ici, faute de quoi le « 3 » d'un compte de lignes se comparerait au centime contre un prix. Quand aucune ligne ne porte la somme attendue, le lecteur dit maintenant les montants qu'il a VUS, comme il disait déjà les états vus.
+
+Deux témoins neufs dans `banc-spielen.test.js` le tiennent : les formes que `alsGeld` accepte et celles qu'il refuse, puis un Vorschuss de 250 déposé par la porte et relu sous « 250,00 € », avec le rouge instruit quand on lui demande 999,00 €.
+
+### Ce que la famille triée par M4 est devenue, mesuré ligne à ligne (13.10.2026)
+
+M4 a instruit 787 écarts de classe A (755 « oracle X, banc null » et 32 « chemin d'oracle mal cité ») sur le socle `3b96d032b`, et a conclu que 785 des 787 étaient mon comparateur, « zéro vraie absence de l'app prouvée à ce stade ». J'ai rejoué sa question sur mes 28 jours d'aujourd'hui, en reprenant ses 285 groupes et les 221 familles de gestes qu'ils nomment.
+
+Sur le LIBELLÉ, M4 a raison et sa mesure est juste : la famille « banc null » de ces groupes tombe à 2 occurrences (celles ci-dessus), et son diagnostic des deux bugs de `vergleich.mjs` était exact. Deux précisions de méthode, que je dois à la table.
+
+D'abord, son dénombrement et le mien ne portent pas sur le même ensemble, et l'écart n'est pas une erreur de l'un des deux : M4 a lu des VERGLEICH où le banc ne jouait que 2 256 gestes (je filtrais avec le juge de l'écran), les miens en portent 6 752. En rejouant l'ANCIEN comparateur sur mes preuves d'aujourd'hui, je compte 1 271 « banc null », dont 587 tombent en OFFEN par la règle `fuerEcran` et 684 restent en classe A.
+
+Ensuite, et c'est ce qui change la conclusion : ces 684 ne sont pas des absences du banc, et ce ne sont pas non plus des bugs de comparateur. **Le banc juge ces gestes FAIL, et l'ancien libellé « banc null » masquait POURQUOI** : un geste qui a échoué n'a lu aucune valeur, donc le comparateur ne voyait qu'un `null`. Leur vrai motif, maintenant visible : DOUBLE CLICK 156, AUDIT 78, motif de refus 76, relecture 66, STALE VERSION 42, NOTIFICATION 37.
+
+Voici donc ce que sont, aujourd'hui, TOUS les gestes des 221 familles de la table de M4, sur les 28 jours.
+
+| état aujourd'hui | gestes |
+|---|---|
+| classe A | 320 |
+| OFFEN (le témoin manque encore) | 349 |
+| classe M (le monde) | 380 |
+| classe I (l'outil) | 106 |
+
+Et la classe A qui reste, par nature : **171 contrôles en échec, 117 relectures en échec, 17 motifs de refus, 13 autres, 2 valeurs** (les deux corrigées ci-dessus).
+
+La phrase « zéro vraie absence de l'app prouvée » est donc vraie de la famille « banc null » et fausse de la classe A de ces familles : une fois le libellé trompeur retiré, les mêmes gestes reviennent comme contrôles en échec, c'est-à-dire exactement les candidats défauts d'app. Ce n'est pas un désaccord avec le triage de M4, c'est sa suite : il avait écrit lui-même que « certains pourraient basculer » au second passage. Ils ont basculé, et ils sont 320.
+
+### Ce que je n'ai PAS encore mesuré, et pourquoi (13.10.2026)
+
+La règle du centime est tenue par ses deux témoins, joués et verts. Ce qui n'est PAS mesuré est son effet sur les 28 jours : le rejeu de la chaîne n'a pas pu tourner. J'ai fusionné le socle `0e7437f88`, lancé `npm ci` pour les dépendances fraîches, et l'installation a échoué : le verrou du dépôt épingle `xlsx` sur `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz` (package.json:41), hôte que la politique réseau de cet environnement refuse (403 au CONNECT, deux fois, hôte nommé par la passerelle). `npm ci` vide `node_modules` avant d'installer : il est donc vide, et aucun banc ne tourne plus ici, pas seulement les miens. Le registre npm lui-même passe, c'est ce seul hôte qui est fermé, et le paquet n'existe à cette version nulle part ailleurs (SheetJS ne publie plus sur le registre depuis la 0.18.5).
+
+C'est ma faute et je la nomme : l'environnement fonctionnait avant ce `npm ci`, et j'ai lu son code de retour à travers un tube, donc j'ai cru l'installation réussie alors que le tube rendait le code de `tail`. Les chiffres de ce rapport restent ceux de la chaîne complète jouée sur le socle `2fc36a669`, poussée en `efc3954e4` : ils sont mesurés, et les preuves du disque sont bien celles de ce commit (rien de la tentative avortée n'a été écrit, les 28 jours ont tous échoué au démarrage de vitest).
+
+Il reste donc à rejouer la chaîne des 28 jours dès que les dépendances se réinstallent, pour mesurer ce que la règle du centime fait des 2 valeurs restantes et des 117 relectures en échec, dont une part lit peut-être de l'argent.
