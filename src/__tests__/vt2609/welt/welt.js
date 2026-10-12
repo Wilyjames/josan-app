@@ -143,6 +143,12 @@ export function stammdatenBauen() {
   };
 }
 
+/** Les Stammdaten BRUTES du magasin (sans normalisation) : la variante de K7 y ajoute une fiche. */
+export async function stammdatenLesenRoh() {
+  const [sd, ls] = await Promise.all([sGet("app:stammdaten", null), sGet("state:lohnsaetze", null)]);
+  return { ...(sd || {}), ...(ls || {}) };
+}
+
 export async function stammdatenLesenNorm() {
   const [sd, ls] = await Promise.all([sGet("app:stammdaten", null), sGet("state:lohnsaetze", null)]);
   return normSd({ ...(sd || {}), ...(ls || {}) });

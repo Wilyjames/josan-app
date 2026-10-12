@@ -42,10 +42,13 @@ export const E2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 /** `vorKalender` (11.10.2026 · LAUF 4) : un geste joué entre le stock et le mouvement, pour une
  *  VARIANTE du monde (le taux daté du complément du LAUF 3). Absent, le monde est celui du sol. */
-export async function mondeJusqua(bis, { vorKalender = null } = {}) {
+export async function mondeJusqua(bis, { vorKalender = null, nachKalender = null } = {}) {
   await weltBauen();
   if (vorKalender) await vorKalender();
   await kalenderSpielen(bis);
+  // `nachKalender` (12.10.2026 · LAUF 4) : des gestes posés APRÈS le rejeu, pour une variante du
+  // monde — la semaine 3 de K7. Le monde du sol ne les connaît pas.
+  if (nachKalender) await nachKalender();
   const index = await planungRepository.listWeeks();
   const weeks = [];
   for (const tag of index || []) weeks.push(await planungRepository.readWeek(tag));
@@ -469,4 +472,33 @@ export async function dokumentAblaufMessen(W, now) {
     sonstige: { anzahl: nach.sonstige.length, woher: nach.sonstige.map((x) => x.id) },
     _: "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les sept échéances mesurées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen) ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un).",
   };
+}
+
+/** 12.10.2026 · LAUF 4 — LA SEMAINE 3 DE K7, MESURÉE. Le même monde, avec les objets relevés dans
+ *  ses fichiers (sol : woche3.k7) joués par les portes : ce que l'argent de 2026 devient, et ce que
+ *  la paie dit du seizième homme sans taux. À lire à la place du premier niveau SI la coordination
+ *  tranche pour ses gestes. */
+export async function varianteK7Messen(o) {
+  const { varianteK7Spielen } = await import("./kalender.js");
+  let gespielt = null;
+  const W = await mondeMitLohn(DATENSATZ.periode.bis, { nachKalender: async () => { gespielt = await varianteK7Spielen(); } });
+  const bs = basis(W);
+  const v = { _: "Variante : la troisième semaine telle que K7 la joue (sol : woche3.k7), mesurée par les moteurs. `delta` compare au premier niveau de cet oracle.", gespielt };
+  v.lohnBaustelle = {}; let lohn = 0;
+  for (const [nom, r] of bs) { const b = DATENSATZ.baustellen.find((x) => x.name === nom); v.lohnBaustelle[b ? b.key : nom] = E2(r.lohnCt / 100); lohn = E2(lohn + r.lohnCt / 100); }
+  v.lohnTotal = lohn;
+  v.lohnJeMonat = Object.fromEntries(MONATE.map((m) => [m, E2(W.monat[m].rows.reduce((s, A) => s + A.grund + A.zuschlagSum, 0))]));
+  v.ohneSatz = Object.fromEntries(MONATE.map((m) => [m, W.monat[m].rows.filter((A) => A.ohneSatz > 0).map((A) => ({ maId: A.maId, name: A.name, ohneSatz: A.ohneSatz, brutto: E2(A.brutto) }))]));
+  v.zeilen = W.rent.zeilen.map((z) => { const b = DATENSATZ.baustellen.find((x) => x.name === z.baustelle);
+    return { key: b ? b.key : z.baustelle, erloes: E2(z.erloes), kosten: E2(z.kosten), lohn: E2(z.lohn), gewinn: E2(z.gewinn), marge: z.marge, defizit: !!z.defizit, erloesFehlt: !!z.erloesFehlt }; })
+    .sort((a, b2) => a.key.localeCompare(b2.key));
+  const S = W.rent.summe;
+  v.summe = { lohn: E2(S.lohn), kosten: E2(S.kosten), erloes: E2(S.erloes), gewinn: E2(S.gewinn),
+    margeGenau: S.erloes ? E2((S.gewinn / S.erloes) * 100) : null, defizitaer: S.defizitaer };
+  v.delta = { lohn: E2(v.summe.lohn - o.statistik.summe.lohn), kosten: E2(v.summe.kosten - o.kosten.summe),
+    erloes: E2(v.summe.erloes - o.statistik.summe.erloes), gewinn: E2(v.summe.gewinn - o.statistik.summe.gewinn),
+    zeilen: v.zeilen.length - KEYS.length };
+  v.neueZeile = v.zeilen.find((z) => !KEYS.includes(z.key)) || null;
+  v.rechnungen = (W.fin.rechnungen || []).length;
+  return v;
 }

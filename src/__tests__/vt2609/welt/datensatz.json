@@ -1516,6 +1516,146 @@
         "laender": []
       }
     ],
+    "k7": {
+      "spielt": false,
+      "quelle": "LAUF-4/drehbuch/2026-12-10.woche3.json à 2026-12-16.woche3.json (471 gestes, relevés le 12.10)",
+      "wochen": [
+        {
+          "key": "B03-restabbau",
+          "name": "VT2609-B03 Karlsruhe",
+          "kunde": "AVG Karlsruhe",
+          "anr": "A9001003",
+          "was": "Restabbau, le Leistungszeitraum de B03 étendu au 10.12",
+          "schichten": [
+            {
+              "datum": "2026-12-10",
+              "maId": "m08",
+              "funktion": "200 ARB",
+              "von": "06:00",
+              "bis": "12:00"
+            },
+            {
+              "datum": "2026-12-10",
+              "maId": "m11",
+              "funktion": "250 BAE",
+              "von": "06:00",
+              "bis": "12:00"
+            }
+          ]
+        },
+        {
+          "key": "B08",
+          "name": "VT2609-B08 Heidelberg",
+          "kunde": "VT2609 FSG GmbH Südwest",
+          "anr": "A9001008",
+          "adresse": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+          "budget": 24000,
+          "zeitraum": {
+            "von": "2026-12-14",
+            "bis": "2026-12-18"
+          },
+          "was": "le nouvel Auftrag de K7, travaillé dans la fenêtre",
+          "schichten": [
+            {
+              "datum": "2026-12-14",
+              "maId": "m08",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-14",
+              "maId": "m11",
+              "funktion": "175 SA W",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-14",
+              "maId": "m10",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-15",
+              "maId": "m08",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-15",
+              "maId": "m11",
+              "funktion": "175 SA W",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-15",
+              "maId": "m10",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-16",
+              "maId": "m08",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-16",
+              "maId": "m11",
+              "funktion": "175 SA W",
+              "von": "06:00",
+              "bis": "16:00"
+            },
+            {
+              "datum": "2026-12-16",
+              "maId": "m10",
+              "funktion": "150 SA",
+              "von": "06:00",
+              "bis": "16:00"
+            }
+          ]
+        }
+      ],
+      "neuerMann": {
+        "maId": "m16-anon",
+        "name": "VT2609 Einstellung K7 · M16",
+        "personalnr": "P-VT2609-M16",
+        "funktionen": [
+          "200 ARB"
+        ],
+        "ohneSatz": true,
+        "schichten": [
+          "2026-12-15",
+          "2026-12-16"
+        ],
+        "funktion": "200 ARB",
+        "von": "06:00",
+        "bis": "16:00"
+      },
+      "rechnung": {
+        "baustelle": "B03",
+        "nr": "RE-VT2609-9003-S",
+        "betrag": 1400,
+        "von": "2026-12-10",
+        "bis": "2026-12-10",
+        "gestelltAm": "2026-12-14",
+        "bezahlt": true
+      },
+      "kfz": {
+        "fahrzeugId": "vt2609-fz-03",
+        "art": "sonstiges",
+        "bezeichnung": "Innenreinigung vor B08",
+        "betrag": 80,
+        "datum": "2026-12-11",
+        "baustelle": "B03"
+      }
+    },
     "satzDatiert": {
       "spielt": false,
       "quelle": "docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json, state:lohnkonditionen",

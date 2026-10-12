@@ -455,6 +455,42 @@ const WOCHE3 = {
     { datum: "2027-01-06", name: "Heilige Drei Könige", feiertagGesetzlich: true, laender: ["BW", "BY", "ST"] },
     { datum: "2027-01-07", name: "Werktag", feiertagGesetzlich: false, laender: [] },
   ],
+  // 12.10.2026 · LAUF 4 — LA SEMAINE 3 DE K7, EN VARIANTE. Ses 471 gestes
+  // (LAUF-4/drehbuch/*.woche3.json) ne disent pas la même troisième semaine que ce sol : ils font
+  // travailler B03 le 10.12, créent « VT2609-B08 Heidelberg » et le jouent du 14 au 18.12, posent
+  // une facture de 1 400 € et 80 € de Kfz, et embauchent un seizième homme. L'oracle ne tranche
+  // pas : il DÉRIVE les deux mondes (orakel.json#varianteWoche3K7) pour que la coordination
+  // décide sur des chiffres mesurés. Les objets ci-dessous sont RELEVÉS dans ses fichiers, à la
+  // date et au nom près ; rien n'est inventé, sauf qu'ils s'arrêtent au 16.12, fin de la fenêtre.
+  k7: { spielt: false, quelle: "LAUF-4/drehbuch/2026-12-10.woche3.json à 2026-12-16.woche3.json (471 gestes, relevés le 12.10)",
+    wochen: [
+      { key: "B03-restabbau", name: "VT2609-B03 Karlsruhe", kunde: "AVG Karlsruhe", anr: "A9001003",
+        was: "Restabbau, le Leistungszeitraum de B03 étendu au 10.12",
+        schichten: [
+          { datum: "2026-12-10", maId: "m08", funktion: "200 ARB", von: "06:00", bis: "12:00" },
+          { datum: "2026-12-10", maId: "m11", funktion: "250 BAE", von: "06:00", bis: "12:00" },
+        ] },
+      { key: "B08", name: "VT2609-B08 Heidelberg", kunde: "VT2609 FSG GmbH Südwest", anr: "A9001008",
+        adresse: "Willy-Brandt-Platz 5, 69115 Heidelberg", budget: 24000, zeitraum: { von: "2026-12-14", bis: "2026-12-18" },
+        was: "le nouvel Auftrag de K7, travaillé dans la fenêtre",
+        schichten: [
+          ...["2026-12-14", "2026-12-15", "2026-12-16"].flatMap((datum) => [
+            { datum, maId: "m08", funktion: "150 SA", von: "06:00", bis: "16:00" },
+            { datum, maId: "m11", funktion: "175 SA W", von: "06:00", bis: "16:00" },
+            { datum, maId: "m10", funktion: "150 SA", von: "06:00", bis: "16:00" },
+          ]),
+        ] },
+    ],
+    // Le seizième homme : au staging, une fiche neuve n'a pas de Stundenlohn (120 fiches, dix-huit
+    // taux). La variante le pose donc SANS taux, comme le staging le ferait, et l'oracle mesure ce
+    // que la paie en dit.
+    // Le nom ne doit ressembler à aucune fiche anonyme déjà au monde : nommé « FIT Anonym 016 », il
+    // se confondait avec la seizième d'entre elles, et la paie rattachait ses heures à celle-là
+    // (mesuré le 12.10). Un nom se choisit aussi pour qu'un moteur ne l'attribue pas à un autre.
+    neuerMann: { maId: "m16-anon", name: "VT2609 Einstellung K7 · M16", personalnr: "P-VT2609-M16", funktionen: ["200 ARB"],
+      ohneSatz: true, schichten: ["2026-12-15", "2026-12-16"], funktion: "200 ARB", von: "06:00", bis: "16:00" },
+    rechnung: { baustelle: "B03", nr: "RE-VT2609-9003-S", betrag: 1400, von: "2026-12-10", bis: "2026-12-10", gestelltAm: "2026-12-14", bezahlt: true },
+    kfz: { fahrzeugId: "vt2609-fz-03", art: "sonstiges", bezeichnung: "Innenreinigung vor B08", betrag: 80, datum: "2026-12-11", baustelle: "B03" } },
   satzDatiert: { spielt: false, quelle: "docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json, state:lohnkonditionen",
     regel: "variante dérivée par l'oracle (orakel.json#varianteSatzDatiert), sur les taux REBASÉS (`konditionen`) : même hausse (M03 +2,40 €) et même baisse (M08 −1,20 €) au 01.12 que le complément, à partir du Grundlohn du sol. Elle vaut dès que le staging porte ces taux, au J0 ou par un geste du Lohn en décembre (porte : lohnRepository.konditionenSetzen ; refusée pour un gueltigAb dans novembre clos)",
     konditionenErgaenzung: ERGAENZUNG_KONDITIONEN.map((k) => ({ mitarbeiterId: k.mitarbeiterId, art: k.art, schluessel: k.schluessel, wert: k.wert, gueltigAb: k.gueltigAb })) },
