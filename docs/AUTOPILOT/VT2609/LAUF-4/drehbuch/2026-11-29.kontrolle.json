@@ -17981,7 +17981,8 @@
     "bereich": "berichte_lesen",
     "rolle": "qm",
     "an": false,
-    "zelle": "schreibrecht.berichte_lesen.qm"
+    "zelle": "schreibrecht.berichte_lesen.qm",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -18171,7 +18172,8 @@
     "bereich": "berichte_lesen",
     "rolle": "qm",
     "an": true,
-    "zelle": "schreibrecht.berichte_lesen.qm"
+    "zelle": "schreibrecht.berichte_lesen.qm",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -18216,7 +18218,8 @@
     "bereich": "bestaetigung",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.bestaetigung.einsatzleiter"
+    "zelle": "schreibrecht.bestaetigung.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19178,7 +19181,8 @@
     "bereich": "bestaetigung",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.bestaetigung.einsatzleiter"
+    "zelle": "schreibrecht.bestaetigung.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19233,7 +19237,8 @@
     "bereich": "dokument_archivieren",
     "rolle": "chefin",
     "an": false,
-    "zelle": "schreibrecht.dokument_archivieren.chefin"
+    "zelle": "schreibrecht.dokument_archivieren.chefin",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19344,7 +19349,8 @@
     "bereich": "dokument_archivieren",
     "rolle": "chefin",
     "an": true,
-    "zelle": "schreibrecht.dokument_archivieren.chefin"
+    "zelle": "schreibrecht.dokument_archivieren.chefin",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19389,7 +19395,8 @@
     "bereich": "dokument-senden",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.dokument-senden.einsatzleiter"
+    "zelle": "schreibrecht.dokument-senden.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19573,7 +19580,8 @@
     "bereich": "dokument-senden",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.dokument-senden.einsatzleiter"
+    "zelle": "schreibrecht.dokument-senden.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19618,7 +19626,8 @@
     "bereich": "durchfuehrung",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.durchfuehrung.einsatzleiter"
+    "zelle": "schreibrecht.durchfuehrung.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20102,7 +20111,8 @@
     "bereich": "durchfuehrung",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.durchfuehrung.einsatzleiter"
+    "zelle": "schreibrecht.durchfuehrung.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20151,7 +20161,8 @@
     "bereich": "einsatz_freigabe",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.einsatz_freigabe.einsatzleiter"
+    "zelle": "schreibrecht.einsatz_freigabe.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20338,7 +20349,8 @@
     "bereich": "einsatz_freigabe",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.einsatz_freigabe.einsatzleiter"
+    "zelle": "schreibrecht.einsatz_freigabe.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20383,7 +20395,8 @@
     "bereich": "lesequittung",
     "rolle": "statistiker",
     "an": false,
-    "zelle": "schreibrecht.lesequittung.statistiker"
+    "zelle": "schreibrecht.lesequittung.statistiker",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20569,7 +20582,8 @@
     "bereich": "lesequittung",
     "rolle": "statistiker",
     "an": true,
-    "zelle": "schreibrecht.lesequittung.statistiker"
+    "zelle": "schreibrecht.lesequittung.statistiker",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20614,7 +20628,8 @@
     "bereich": "ln_anforderung",
     "rolle": "lnb",
     "an": false,
-    "zelle": "schreibrecht.ln_anforderung.lnb"
+    "zelle": "schreibrecht.ln_anforderung.lnb",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20809,7 +20824,8 @@
     "bereich": "ln_anforderung",
     "rolle": "lnb",
     "an": true,
-    "zelle": "schreibrecht.ln_anforderung.lnb"
+    "zelle": "schreibrecht.ln_anforderung.lnb",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20854,7 +20870,8 @@
     "bereich": "tankbeleg_zuordnung",
     "rolle": "lnb",
     "an": false,
-    "zelle": "schreibrecht.tankbeleg_zuordnung.lnb"
+    "zelle": "schreibrecht.tankbeleg_zuordnung.lnb",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20970,7 +20987,8 @@
     "bereich": "tankbeleg_zuordnung",
     "rolle": "lnb",
     "an": true,
-    "zelle": "schreibrecht.tankbeleg_zuordnung.lnb"
+    "zelle": "schreibrecht.tankbeleg_zuordnung.lnb",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

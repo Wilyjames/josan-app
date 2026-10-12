@@ -11362,7 +11362,8 @@
     "bereich": "antraege",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.antraege.einsatzleiter"
+    "zelle": "schreibrecht.antraege.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12314,7 +12315,8 @@
     "bereich": "antraege",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.antraege.einsatzleiter"
+    "zelle": "schreibrecht.antraege.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12370,7 +12372,8 @@
     "bereich": "fahrgemeinschaft",
     "rolle": "fahrgemeinschaft",
     "an": false,
-    "zelle": "schreibrecht.fahrgemeinschaft.fahrgemeinschaft"
+    "zelle": "schreibrecht.fahrgemeinschaft.fahrgemeinschaft",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -14397,7 +14400,8 @@
     "bereich": "fahrgemeinschaft",
     "rolle": "fahrgemeinschaft",
     "an": true,
-    "zelle": "schreibrecht.fahrgemeinschaft.fahrgemeinschaft"
+    "zelle": "schreibrecht.fahrgemeinschaft.fahrgemeinschaft",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -14467,7 +14471,8 @@
     "bereich": "fuhrpark",
     "rolle": "fuhrpark",
     "an": false,
-    "zelle": "schreibrecht.fuhrpark.fuhrpark"
+    "zelle": "schreibrecht.fuhrpark.fuhrpark",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -16098,7 +16103,8 @@
     "bereich": "fuhrpark",
     "rolle": "fuhrpark",
     "an": true,
-    "zelle": "schreibrecht.fuhrpark.fuhrpark"
+    "zelle": "schreibrecht.fuhrpark.fuhrpark",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -16163,7 +16169,8 @@
     "bereich": "kosten",
     "rolle": "statistiker",
     "an": false,
-    "zelle": "schreibrecht.kosten.statistiker"
+    "zelle": "schreibrecht.kosten.statistiker",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -17548,7 +17555,8 @@
     "bereich": "kosten",
     "rolle": "statistiker",
     "an": true,
-    "zelle": "schreibrecht.kosten.statistiker"
+    "zelle": "schreibrecht.kosten.statistiker",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -17610,7 +17618,8 @@
     "bereich": "ln",
     "rolle": "lnb",
     "an": false,
-    "zelle": "schreibrecht.ln.lnb"
+    "zelle": "schreibrecht.ln.lnb",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19367,7 +19376,8 @@
     "bereich": "ln",
     "rolle": "lnb",
     "an": true,
-    "zelle": "schreibrecht.ln.lnb"
+    "zelle": "schreibrecht.ln.lnb",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19432,7 +19442,8 @@
     "bereich": "lohn_abzuege",
     "rolle": "lohn",
     "an": false,
-    "zelle": "schreibrecht.lohn_abzuege.lohn"
+    "zelle": "schreibrecht.lohn_abzuege.lohn",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19687,7 +19698,8 @@
     "bereich": "lohn_abzuege",
     "rolle": "lohn",
     "an": true,
-    "zelle": "schreibrecht.lohn_abzuege.lohn"
+    "zelle": "schreibrecht.lohn_abzuege.lohn",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19733,7 +19745,8 @@
     "bereich": "material",
     "rolle": "material",
     "an": false,
-    "zelle": "schreibrecht.material.material"
+    "zelle": "schreibrecht.material.material",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -21547,7 +21560,8 @@
     "bereich": "material",
     "rolle": "material",
     "an": true,
-    "zelle": "schreibrecht.material.material"
+    "zelle": "schreibrecht.material.material",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -21614,7 +21628,8 @@
     "bereich": "meldungen",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.meldungen.einsatzleiter"
+    "zelle": "schreibrecht.meldungen.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22283,7 +22298,8 @@
     "bereich": "meldungen",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.meldungen.einsatzleiter"
+    "zelle": "schreibrecht.meldungen.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22335,7 +22351,8 @@
     "bereich": "verlauf",
     "rolle": "chefin",
     "an": false,
-    "zelle": "schreibrecht.verlauf.chefin"
+    "zelle": "schreibrecht.verlauf.chefin",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22451,7 +22468,8 @@
     "bereich": "verlauf",
     "rolle": "chefin",
     "an": true,
-    "zelle": "schreibrecht.verlauf.chefin"
+    "zelle": "schreibrecht.verlauf.chefin",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

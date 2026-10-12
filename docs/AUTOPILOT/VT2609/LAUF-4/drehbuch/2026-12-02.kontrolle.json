@@ -2498,7 +2498,8 @@
     "bereich": "kette",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.kette.einsatzleiter"
+    "zelle": "schreibrecht.kette.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3043,7 +3044,8 @@
     "bereich": "kette",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.kette.einsatzleiter"
+    "zelle": "schreibrecht.kette.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

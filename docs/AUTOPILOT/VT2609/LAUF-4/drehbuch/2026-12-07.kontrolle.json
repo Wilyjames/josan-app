@@ -699,7 +699,8 @@
     "bereich": "nichtkonformitaet_abschluss",
     "rolle": "chefin",
     "an": false,
-    "zelle": "schreibrecht.nichtkonformitaet_abschluss.chefin"
+    "zelle": "schreibrecht.nichtkonformitaet_abschluss.chefin",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -885,7 +886,8 @@
     "bereich": "nichtkonformitaet_abschluss",
     "rolle": "chefin",
     "an": true,
-    "zelle": "schreibrecht.nichtkonformitaet_abschluss.chefin"
+    "zelle": "schreibrecht.nichtkonformitaet_abschluss.chefin",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -931,7 +933,8 @@
     "bereich": "unterkunft",
     "rolle": "unterkunft",
     "an": false,
-    "zelle": "schreibrecht.unterkunft.unterkunft"
+    "zelle": "schreibrecht.unterkunft.unterkunft",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3392,7 +3395,8 @@
     "bereich": "unterkunft",
     "rolle": "unterkunft",
     "an": true,
-    "zelle": "schreibrecht.unterkunft.unterkunft"
+    "zelle": "schreibrecht.unterkunft.unterkunft",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3468,7 +3472,8 @@
     "bereich": "verwaltung",
     "rolle": "verwaltung",
     "an": false,
-    "zelle": "schreibrecht.verwaltung.verwaltung"
+    "zelle": "schreibrecht.verwaltung.verwaltung",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6264,7 +6269,8 @@
     "bereich": "verwaltung",
     "rolle": "verwaltung",
     "an": true,
-    "zelle": "schreibrecht.verwaltung.verwaltung"
+    "zelle": "schreibrecht.verwaltung.verwaltung",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

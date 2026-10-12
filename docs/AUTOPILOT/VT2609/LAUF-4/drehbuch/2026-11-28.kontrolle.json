@@ -21294,7 +21294,8 @@
     "bereich": "akte",
     "rolle": "lnb",
     "an": false,
-    "zelle": "schreibrecht.akte.lnb"
+    "zelle": "schreibrecht.akte.lnb",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -21413,7 +21414,8 @@
     "bereich": "akte",
     "rolle": "lnb",
     "an": true,
-    "zelle": "schreibrecht.akte.lnb"
+    "zelle": "schreibrecht.akte.lnb",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22025,7 +22027,8 @@
     "bereich": "notation",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.notation.einsatzleiter"
+    "zelle": "schreibrecht.notation.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22767,7 +22770,8 @@
     "bereich": "notation",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.notation.einsatzleiter"
+    "zelle": "schreibrecht.notation.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22820,7 +22824,8 @@
     "bereich": "plan",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.plan.einsatzleiter"
+    "zelle": "schreibrecht.plan.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23863,7 +23868,8 @@
     "bereich": "plan",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.plan.einsatzleiter"
+    "zelle": "schreibrecht.plan.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23920,7 +23926,8 @@
     "bereich": "projekte",
     "rolle": "projektmanager",
     "an": false,
-    "zelle": "schreibrecht.projekte.projektmanager"
+    "zelle": "schreibrecht.projekte.projektmanager",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -24756,7 +24763,8 @@
     "bereich": "projekte",
     "rolle": "projektmanager",
     "an": true,
-    "zelle": "schreibrecht.projekte.projektmanager"
+    "zelle": "schreibrecht.projekte.projektmanager",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

@@ -31042,7 +31042,8 @@
     "bereich": "abwesenheit",
     "rolle": "fahrgemeinschaft",
     "an": false,
-    "zelle": "schreibrecht.abwesenheit.fahrgemeinschaft"
+    "zelle": "schreibrecht.abwesenheit.fahrgemeinschaft",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31163,7 +31164,8 @@
     "bereich": "abwesenheit",
     "rolle": "fahrgemeinschaft",
     "an": true,
-    "zelle": "schreibrecht.abwesenheit.fahrgemeinschaft"
+    "zelle": "schreibrecht.abwesenheit.fahrgemeinschaft",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31207,7 +31209,8 @@
     "bereich": "anschlaege",
     "rolle": "projektmanager",
     "an": false,
-    "zelle": "schreibrecht.anschlaege.projektmanager"
+    "zelle": "schreibrecht.anschlaege.projektmanager",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31460,7 +31463,8 @@
     "bereich": "anschlaege",
     "rolle": "projektmanager",
     "an": true,
-    "zelle": "schreibrecht.anschlaege.projektmanager"
+    "zelle": "schreibrecht.anschlaege.projektmanager",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31506,7 +31510,8 @@
     "bereich": "buero",
     "rolle": "lohn",
     "an": false,
-    "zelle": "schreibrecht.buero.lohn"
+    "zelle": "schreibrecht.buero.lohn",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32341,7 +32346,8 @@
     "bereich": "buero",
     "rolle": "lohn",
     "an": true,
-    "zelle": "schreibrecht.buero.lohn"
+    "zelle": "schreibrecht.buero.lohn",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32613,7 +32619,8 @@
     "bereich": "entscheidung_vorschlag",
     "rolle": "statistiker",
     "an": false,
-    "zelle": "schreibrecht.entscheidung_vorschlag.statistiker"
+    "zelle": "schreibrecht.entscheidung_vorschlag.statistiker",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32809,7 +32816,8 @@
     "bereich": "entscheidung_vorschlag",
     "rolle": "statistiker",
     "an": true,
-    "zelle": "schreibrecht.entscheidung_vorschlag.statistiker"
+    "zelle": "schreibrecht.entscheidung_vorschlag.statistiker",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32854,7 +32862,8 @@
     "bereich": "lohn_export",
     "rolle": "lohn",
     "an": false,
-    "zelle": "schreibrecht.lohn_export.lohn"
+    "zelle": "schreibrecht.lohn_export.lohn",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32983,7 +32992,8 @@
     "bereich": "lohn_export",
     "rolle": "lohn",
     "an": true,
-    "zelle": "schreibrecht.lohn_export.lohn"
+    "zelle": "schreibrecht.lohn_export.lohn",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -33027,7 +33037,8 @@
     "bereich": "sakra",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.sakra.einsatzleiter"
+    "zelle": "schreibrecht.sakra.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -33285,7 +33296,8 @@
     "bereich": "sakra",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.sakra.einsatzleiter"
+    "zelle": "schreibrecht.sakra.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

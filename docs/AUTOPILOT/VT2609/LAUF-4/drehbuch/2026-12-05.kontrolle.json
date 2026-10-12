@@ -963,7 +963,8 @@
     "bereich": "nachrichten",
     "rolle": "lohn",
     "an": false,
-    "zelle": "schreibrecht.nachrichten.lohn"
+    "zelle": "schreibrecht.nachrichten.lohn",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1633,7 +1634,8 @@
     "bereich": "nachrichten",
     "rolle": "lohn",
     "an": true,
-    "zelle": "schreibrecht.nachrichten.lohn"
+    "zelle": "schreibrecht.nachrichten.lohn",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

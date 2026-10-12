@@ -12124,7 +12124,8 @@
     "bereich": "entscheidung",
     "rolle": "chefin",
     "an": false,
-    "zelle": "schreibrecht.entscheidung.chefin"
+    "zelle": "schreibrecht.entscheidung.chefin",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12313,7 +12314,8 @@
     "bereich": "entscheidung",
     "rolle": "chefin",
     "an": true,
-    "zelle": "schreibrecht.entscheidung.chefin"
+    "zelle": "schreibrecht.entscheidung.chefin",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12359,7 +12361,8 @@
     "bereich": "ziele",
     "rolle": "chefin",
     "an": false,
-    "zelle": "schreibrecht.ziele.chefin"
+    "zelle": "schreibrecht.ziele.chefin",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12547,7 +12550,8 @@
     "bereich": "ziele",
     "rolle": "chefin",
     "an": true,
-    "zelle": "schreibrecht.ziele.chefin"
+    "zelle": "schreibrecht.ziele.chefin",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

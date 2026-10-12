@@ -1321,7 +1321,8 @@
     "bereich": "audit_mappe",
     "rolle": "qm",
     "an": false,
-    "zelle": "schreibrecht.audit_mappe.qm"
+    "zelle": "schreibrecht.audit_mappe.qm",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1780,7 +1781,8 @@
     "bereich": "audit_mappe",
     "rolle": "qm",
     "an": true,
-    "zelle": "schreibrecht.audit_mappe.qm"
+    "zelle": "schreibrecht.audit_mappe.qm",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"

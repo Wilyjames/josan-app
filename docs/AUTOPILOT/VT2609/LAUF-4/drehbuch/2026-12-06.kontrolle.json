@@ -2940,7 +2940,8 @@
     "bereich": "dokumentation",
     "rolle": "einsatzleiter",
     "an": false,
-    "zelle": "schreibrecht.dokumentation.einsatzleiter"
+    "zelle": "schreibrecht.dokumentation.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3474,7 +3475,8 @@
     "bereich": "dokumentation",
     "rolle": "einsatzleiter",
     "an": true,
-    "zelle": "schreibrecht.dokumentation.einsatzleiter"
+    "zelle": "schreibrecht.dokumentation.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3524,7 +3526,8 @@
     "bereich": "nichtkonformitaet",
     "rolle": "qm",
     "an": false,
-    "zelle": "schreibrecht.nichtkonformitaet.qm"
+    "zelle": "schreibrecht.nichtkonformitaet.qm",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4224,7 +4227,8 @@
     "bereich": "nichtkonformitaet",
     "rolle": "qm",
     "an": true,
-    "zelle": "schreibrecht.nichtkonformitaet.qm"
+    "zelle": "schreibrecht.nichtkonformitaet.qm",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4276,7 +4280,8 @@
     "bereich": "qm_freigabe",
     "rolle": "qm",
     "an": false,
-    "zelle": "schreibrecht.qm_freigabe.qm"
+    "zelle": "schreibrecht.qm_freigabe.qm",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4455,7 +4460,8 @@
     "bereich": "qm_freigabe",
     "rolle": "qm",
     "an": true,
-    "zelle": "schreibrecht.qm_freigabe.qm"
+    "zelle": "schreibrecht.qm_freigabe.qm",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
