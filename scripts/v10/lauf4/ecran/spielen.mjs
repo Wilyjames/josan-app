@@ -29,7 +29,7 @@
 //      [--kanal chrome|chromium] [--chrome-pfad P] [--sichtbar] [--trace-dir D]
 //      [--banc-anker fichier.json] [--basis-loeschen] [--fortsetzen] [--timeout-ms N]
 // ============================================================
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { homedir, hostname } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -50,7 +50,7 @@ import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
 import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
-import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
+import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
@@ -66,7 +66,7 @@ const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 export class Spieler {
   constructor({
     browser, basis, dir, kontenErlaubt = () => true, trocken = false, maschine = null, traceDir = null,
-    bancAnker = null, basisLoeschen = false, timeoutMs = 15000, log = console.log, apiNeu = null, kameraStarten = null,
+    bancAnker = null, basisLoeschen = false, timeoutMs = 15000, ersteMs = 180000, log = console.log, apiNeu = null, kameraStarten = null,
     kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null, lesenOffen = false,
   }) {
     this.katalog = katalog;                 // Map<familie, gabarit> ; null = aucun catalogue
@@ -80,6 +80,13 @@ export class Spieler {
     this.bancAnker = bancAnker;
     this.basisLoeschen = basisLoeschen;
     this.timeoutMs = timeoutMs;
+    // LE PREMIER CHARGEMENT SE PAIE AVANT LA MONTRE. 90 s était un pari ; la
+    // fenêtre Plugin a mesuré 110 s pour un premier chargement le 13.10 (sur
+    // un Vite à froid, pas sur la copie figée servie depuis le disque, donc
+    // ce n'est pas le même terrain). Le coût d'un budget trop large n'est
+    // qu'un échec plus lent ; celui d'un budget trop court est un rouge qui
+    // ne parle de rien.
+    this.ersteMs = ersteMs;
     this.haltenMs = haltenMs;
     this.log = log;
     this.apiNeu = apiNeu;               // () => APIRequestContext (playwright.request.newContext), hors de toute trace
@@ -180,7 +187,7 @@ export class Spieler {
   /** Arrive dans l'app (la première fois), pose l'heure, puis va à l'écran. */
   async zumSchirm(e, schirm, g, profil = (g.akteur && g.akteur.profil) || null) {
     if (!e.angekommen) {
-      const a = await ankommen(e.page, this.basis, "/");
+      const a = await ankommen(e.page, this.basis, "/", { timeoutMs: this.ersteMs });
       if (!a.ok) return a;
       e.angekommen = true;
     }
@@ -653,10 +660,26 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const chromePfad = arg("--chrome-pfad") || (kanal === "chromium" ? resoudreCheminChromium() : null);
   const startOpts = { headless: !flag("--sichtbar"), ...(kanal === "chrome" ? { channel: "chrome" } : {}), ...(chromePfad ? { executablePath: chromePfad } : {}) };
   if (chromePfad) console.log(`  navigateur : ${chromePfad}`);
+  // CE QUI EST SERVI EST-IL BIEN LA COPIE FIGÉE ? On le vérifie AVANT
+  // d'ouvrir un navigateur : un Vite oublié sur le port, une copie d'avant ou
+  // un serveur lancé depuis un autre arbre répondraient tout aussi bien, et on
+  // mesurerait l'app de quelqu'un d'autre. Discipline payée par la fenêtre
+  // Plugin le 13.10 sur son propre terrain (volet d'aperçu lancé par nom :
+  // 1 477 670 octets servis contre 1 628 911 attendus).
+  const kopieDir = arg("--kopie", standardKopieWurzel());
+  const manifestPfad = join(kopieDir, MANIFEST);
+  if (!existsSync(manifestPfad)) {
+    raus(2, `aucun manifeste de copie figée en ${manifestPfad} : figer la copie d'abord (README, étape 1), ou nommer son dossier par --kopie`);
+  }
+  let marke;
+  try { marke = await serviertePruefen({ basis, manifest: JSON.parse(readFileSync(manifestPfad, "utf8")) }); }
+  catch (err) { raus(2, `le marqueur de la copie figée ne se vérifie pas : ${err.message}`); }
+  if (!marke.ok) raus(2, marke.grund);
+  console.log(`  ${marke.grund}`);
   const browser = await chromium.launch(startOpts);
   const spieler = new Spieler({
     browser, basis, dir, kontenErlaubt: erlaubt, trocken, maschine: arg("--maschine", hostname()), traceDir,
-    bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), katalog: kat.rezepte, lesenOffen,
+    bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), ersteMs: Number(arg("--erste-ms", 180000)), katalog: kat.rezepte, lesenOffen,
     apiNeu: () => request.newContext(),
     kameraWurzel: join(wurzel, "lauf4-kamera"),
     kameraStarten: ({ profilDir, args: kArgs }) => chromium.launchPersistentContext(profilDir, {

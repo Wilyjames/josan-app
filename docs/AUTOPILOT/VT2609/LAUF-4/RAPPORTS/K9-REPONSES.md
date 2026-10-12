@@ -333,3 +333,14 @@ Mais la correction n'est pas « viser le bouton dans la boîte » dans tous les 
 
 **Effet mesuré sur le juge : aucun changement de chiffre** (7 267 gestes, 2 684 jouables, 3 128 à reprendre). Les quatre corrections sont **préventives** : elles enlèvent des régressions et des blocages que le premier gabarit posé aurait déclenchés. C'est en posant les gabarits que les gestes tomberont.
 
+## 9. Les deux pièges de la fenêtre Plugin : ce qu'ils changent chez moi, et ce qu'ils ne changent pas
+
+Diffusés le 13.10 par la coordinatrice adjointe, mesurés sur `lauf4-p5-arriere` à `f1b4dc6e2`. Je les ai lus à la source avant d'agir (`git show f1b4dc6e2:docs/AUTOPILOT/VT2609/LAUF-4/P5-ARRIERE-PLAN-DE-LECTURE.md`).
+
+**Ce qu'ils ne changent pas, et le document le dit lui-même.** Sa section « Le sol » écrit que son terrain est un Vite avec `?dev=dispo`, et **pas** la copie figée du port 4609, « parce que c'est un build de production, où `harnischKonto` est fermé par `import.meta.env.DEV`, donc `?dev=dispo` y est mort ». Les deux pièges visent donc cette fenêtre-là : mon exécuteur n'utilise ni `preview_start`, ni `?dev=dispo`, ni un arbre servi par Vite — il joue la copie figée avec les comptes du parc. Et le piège du choix de profil était déjà couvert : `ankommen` traverse cette porte quand **une seule** tuile s'offre, et refuse de deviner quand il y en a plusieurs.
+
+**Ce qu'ils changent, parce que la discipline vaut pour tout le monde.** Deux choses, faites :
+
+1. **Le marqueur de ce qui est servi.** `manifestPruefen` vérifiait la copie sur le disque, et rien ne vérifiait ce que le serveur répond : un Vite oublié sur le port, une copie d'avant ou un serveur lancé depuis un autre arbre auraient été mesurés sans un mot. `serviertePruefen` confronte le **sha256 du morceau d'entrée tel qu'il est servi** au manifeste, et le joueur le fait **avant d'ouvrir un navigateur** ; sinon il refuse de démarrer, en nommant les deux empreintes. Comme la copie est figée, ce marqueur est plus fort que des occurrences de mots : il ne laisse passer aucun octet d'écart. Banc : `ecran-kopie` ⑦, six cas (le bon, un autre arbre, un 404, un refus de connexion, un manifeste sans entrée, un manifeste sans sha).
+2. **Le premier chargement se paie avant la montre.** 90 s était un pari écrit comme tel dans le code ; la fenêtre Plugin a mesuré **110 s**. Son terrain n'est pas le mien — un Vite à froid compile à la demande, un build servi depuis le disque non — mais le coût d'un budget trop large n'est qu'un échec plus lent, celui d'un budget trop court un rouge qui ne parle de rien. Le budget du premier chargement est donc à part (`--erste-ms`, 180 000 par défaut).
+

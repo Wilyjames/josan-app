@@ -186,6 +186,14 @@ Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre 
 
 **Un chemin cité qui ne se lit pas ne devient jamais du vide** : une ancre à trou cliquerait la mauvaise ligne, ou rien, et on appellerait ça un vert. Trois gardes : `pruefeSchritte` le dit **avant le premier clic** quand on lui donne `eingabe` ; le joueur transforme le refus en cause `rezept` au lieu de lever au milieu du geste ; et `fehlendeWerte` compte les chemins cités **en plus** de `braucht`, si bien qu'un gabarit qui cite `${eingabe.id}` l'exige sans que son auteur ait à le répéter.
 
+### Ce qui est servi est confronté au manifeste, avant toute mesure
+
+`manifestPruefen` vérifie la copie **sur le disque**, et ne dit rien de ce qu'un serveur répond. Un Vite oublié sur le port, une copie d'avant, ou un serveur lancé depuis un autre arbre répondent tout aussi bien sur `lauf4.staging.localhost:4609` — et on signerait un vert sur l'app de quelqu'un d'autre. La fenêtre Plugin l'a payé le 13.10 sur son propre terrain : son volet d'aperçu, lancé par NOM, servait l'arbre du checkout principal, **1 477 670 octets contre 1 628 911 attendus**, et quatre marqueurs à zéro occurrence.
+
+Son terrain n'est pas celui de ce lot (un Vite avec `?dev=dispo`, pas la copie figée : `?dev=dispo` y est mort, le build de production fermant `harnischKonto` par `import.meta.env.DEV`), mais la discipline l'est : **on vérifie par marqueur AVANT de mesurer.** Et comme la copie est figée, le marqueur est le meilleur possible — le sha256 du **morceau d'entrée tel qu'il est servi**, confronté à `KOPIE-MANIFEST.json`. Le joueur le fait **avant d'ouvrir un navigateur**, et refuse de démarrer sinon, en nommant les deux empreintes.
+
+Deux autres précautions tiennent déjà, et il vaut la peine de dire pourquoi : « Profil wählen » n'est pas l'app, donc `ankommen` traverse cette porte quand une seule tuile s'offre et **refuse de deviner** quand il y en a plusieurs (`« Profil wählen » offre N tuiles : le profil à choisir n'est pas nommé`) ; et le premier chargement se paie avant la montre, avec son budget propre (`--erste-ms`, 180 000 par défaut, là où 90 s était un pari — la fenêtre Plugin a mesuré 110 s pour un premier chargement, sur un Vite à froid et non sur la copie servie depuis le disque).
+
 ### La répétition à sec, sans navigateur
 
 Le jeu à blanc réel (`spielen.mjs --trocken`) demande trois choses qui vivent sur le PC de Wilfrid et nulle part ailleurs : la copie figée servie en local, les trente états de session, et un Chrome. `probe.mjs` ne les remplace pas : il joue les **mêmes jours sur la doublure**, pour qu'on arrive au PC sans traîner une faute qui n'avait pas besoin d'un navigateur pour se voir.
@@ -335,6 +343,8 @@ Le joueur relit la page dans l'ordre et rend la première cause qui manque : `si
 | `--basis-loeschen` | Permettre un DELETE sans annulation constatée |
 | `--fortsetzen` | Reprendre un jour |
 | `--timeout-ms N` | Le délai des assertions qui réessaient (15 000 par défaut) |
+| `--erste-ms N` | Le budget du PREMIER chargement de l'app (180 000 par défaut) : il se paie avant la montre |
+| `--kopie D` | Le dossier de la copie figée, pour confronter au manifeste ce que le serveur sert |
 
 ## Les bancs
 
