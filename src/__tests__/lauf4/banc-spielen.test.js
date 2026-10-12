@@ -287,7 +287,17 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       { re: /fonction d'un composant de l'app.*se joue à l'écran/, tor: true },
       // Un nom que seul un `.jsx` définit : le fichier est nommé dans le motif.
       { re: /est définie dans un composant de l'app \(src\/.*\.jsx\)/, tor: false },
+      // Depuis le 13.10 le joueur lit l'endroit que le Drehbuch DONNE
+      // (`torOrt`) : quand il pointe un `.jsx`, la porte est nommée dans un
+      // composant, et c'est l'écran qui joue le geste.
+      { re: /est nommée dans un composant de l'app \(src\/.*\.jsx\)/, tor: false },
       { re: /ne vit que dans le navigateur/, tor: false },
+      // 13.10.2026 — une entrée qui DÉCRIT sa donnée au lieu de la porter
+      // (« <id de l'Aushang rendu par erstellen> ») se résout sur la liste que
+      // la porte tient elle-même ; quand cette liste ne la rend pas, c'est au
+      // GESTE que la donnée manque, et le motif porte la phrase pour que son
+      // auteur la nomme.
+      { re: /décrit sa donnée au lieu de la porter/, tor: false },
       { re: /ne nomme pas|ne nomme ni|n'invente pas|ne dit pas/, tor: false },
     ];
     const schirm = ns.filter((z) => !deklariert.includes(z.id));

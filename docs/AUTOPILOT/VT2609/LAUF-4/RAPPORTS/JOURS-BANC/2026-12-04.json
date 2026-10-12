@@ -1,39 +1,39 @@
 {
   "tag": "2026-12-04",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-04T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-03.json",
   "banc": {
-    "gesamt": 574,
-    "spielbar": 573,
+    "gesamt": 575,
+    "spielbar": 574,
     "ausgeschlossen": 1,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 125,
+    "spielbar": 149,
     "ausgeschlossen": 0,
-    "fehlerhaft": 449,
+    "fehlerhaft": 426,
     "ursachen": {
-      "essai interdit sans ancre": 106,
-      "basis fautif": 25,
-      "WRONG ACTOR sans basis": 25,
-      "aucune recette": 342,
+      "aucune recette": 332,
+      "essai interdit sans ancre": 92,
+      "basis fautif": 11,
+      "WRONG ACTOR sans basis": 11,
       "autre": 79,
       "pas de sorte inconnue": 1
     }
   },
-  "gespielt": 573,
+  "gespielt": 574,
   "summe": {
     "FEHLER": 18,
     "MONDE": 41,
-    "PASS": 246,
+    "PASS": 247,
     "FAIL": 258,
     "NICHT_SPIELBAR": 10
   },
   "dauer": {
-    "aufbau_ms": 88,
-    "gesten_ms": 492023,
-    "gesamt_ms": 492110
+    "aufbau_ms": 91,
+    "gesten_ms": 510343,
+    "gesamt_ms": 510434
   },
   "klassen": {
     "FEHLER": 18,
@@ -96,14 +96,14 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (états vus : eingereicht))"
+      "zitat": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr16#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel › Anfragen (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (états vus : eingereicht))"
+      "zitat": "relecture en échec : fuel › Anfragen (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-04|mitarbeiter|check-in|M02#v3",
@@ -152,7 +152,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « nr 22 · Kamil Nowak · 250,00 € » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 3 Belege fehlen »"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « nr 22 · Kamil Nowak · 250,00 € » (aucun montant sur ces lignes) ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 3 Belege fehlen »"
     },
     {
       "id": "2026-12-04|einsatzleiter|schicht-planen|M15#v3",
@@ -2349,6 +2349,6 @@
     "C": 0,
     "I": 18,
     "M": 41,
-    "OFFEN": 257
+    "OFFEN": 258
   }
 }

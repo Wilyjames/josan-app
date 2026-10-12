@@ -1,38 +1,38 @@
 {
   "tag": "2026-12-01",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-01T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-30.json",
   "banc": {
-    "gesamt": 216,
-    "spielbar": 211,
+    "gesamt": 217,
+    "spielbar": 212,
     "ausgeschlossen": 5,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 59,
+    "spielbar": 74,
     "ausgeschlossen": 122,
-    "fehlerhaft": 35,
+    "fehlerhaft": 21,
     "ursachen": {
-      "essai interdit sans ancre": 22,
-      "basis fautif": 19,
-      "WRONG ACTOR sans basis": 19,
       "aucune recette": 13,
+      "essai interdit sans ancre": 8,
+      "basis fautif": 5,
+      "WRONG ACTOR sans basis": 5,
       "autre": 4
     }
   },
-  "gespielt": 211,
+  "gespielt": 212,
   "summe": {
     "FEHLER": 37,
     "MONDE": 37,
-    "PASS": 72,
+    "PASS": 73,
     "FAIL": 62,
     "NICHT_SPIELBAR": 3
   },
   "dauer": {
-    "aufbau_ms": 46,
-    "gesten_ms": 21179,
-    "gesamt_ms": 21225
+    "aufbau_ms": 57,
+    "gesten_ms": 22000,
+    "gesamt_ms": 22057
   },
   "klassen": {
     "FEHLER": 37,
@@ -312,7 +312,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-01|verwaltung|schulung-speichern|M03#v3",
@@ -403,7 +403,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (états vus : vollzeit_168, stamm, teilzeit_100))"
+      "zitat": "relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-01|fuhrpark|kfz-kosten|KA-VT2603-leasing#v3",
@@ -1052,6 +1052,6 @@
     "C": 0,
     "I": 37,
     "M": 37,
-    "OFFEN": 80
+    "OFFEN": 81
   }
 }

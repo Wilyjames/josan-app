@@ -22,7 +22,7 @@
     "C": 0,
     "I": 18,
     "M": 41,
-    "OFFEN": 257
+    "OFFEN": 258
   },
   "offen": 317,
   "ohneGeste": [],
@@ -249,11 +249,11 @@
       "id": "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr15#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (états vus : eingereicht))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (états vus : eingereicht))"
+        "motif": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -301,11 +301,11 @@
       "id": "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr16#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (états vus : eingereicht))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel › Anfragen (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (états vus : eingereicht))"
+        "motif": "relecture en échec : fuel › Anfragen (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 300 € » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -563,11 +563,11 @@
       "id": "2026-12-04|kraftstoff|belege-lesen|fehlend#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « nr 22 · Kamil Nowak · 250,00 € » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 3 Belege fehlen »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « nr 22 · Kamil Nowak · 250,00 € » (aucun montant sur ces lignes) ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 3 Belege fehlen »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « nr 22 · Kamil Nowak · 250,00 € » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 3 Belege fehlen »"
+        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « nr 22 · Kamil Nowak · 250,00 € » (aucun montant sur ces lignes) ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 3 Belege fehlen »"
       },
       "ecran": null,
       "orakel": {
@@ -2146,6 +2146,23 @@
     },
     {
       "id": "2026-12-04|k10-material-dokumentation#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-04|k10-mitarbeiter-nichtgetragen-kontrolle-vorbereiten-r1#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",

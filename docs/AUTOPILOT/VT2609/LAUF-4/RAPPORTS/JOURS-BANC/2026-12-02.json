@@ -1,39 +1,39 @@
 {
   "tag": "2026-12-02",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-02T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-01.json",
   "banc": {
-    "gesamt": 205,
-    "spielbar": 193,
+    "gesamt": 206,
+    "spielbar": 194,
     "ausgeschlossen": 12,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 61,
+    "spielbar": 76,
     "ausgeschlossen": 80,
-    "fehlerhaft": 64,
+    "fehlerhaft": 50,
     "ursachen": {
-      "essai interdit sans ancre": 41,
-      "basis fautif": 25,
-      "WRONG ACTOR sans basis": 25,
       "pas de sorte inconnue": 4,
+      "essai interdit sans ancre": 27,
+      "basis fautif": 11,
+      "WRONG ACTOR sans basis": 11,
       "aucune recette": 21,
       "autre": 10
     }
   },
-  "gespielt": 193,
+  "gespielt": 194,
   "summe": {
     "FEHLER": 22,
-    "PASS": 63,
+    "PASS": 64,
     "MONDE": 38,
     "FAIL": 66,
     "NICHT_SPIELBAR": 4
   },
   "dauer": {
-    "aufbau_ms": 46,
-    "gesten_ms": 18150,
-    "gesamt_ms": 18196
+    "aufbau_ms": 54,
+    "gesten_ms": 21085,
+    "gesamt_ms": 21138
   },
   "klassen": {
     "FEHLER": 22,
@@ -990,6 +990,6 @@
     "C": 0,
     "I": 22,
     "M": 38,
-    "OFFEN": 79
+    "OFFEN": 80
   }
 }
