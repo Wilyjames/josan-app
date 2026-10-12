@@ -276,3 +276,63 @@ mesure : les quittances se jouent sur des checkouts directs de `v2-socle`.
 **Le seul défaut de code qui reste ouvert est `audit-schirm-rendu`** (source en §9 :
 `seiten-abdeckung.json`, commit `a731b5f7b`). Il a survécu à l'intégration des onze lots, à la
 vague M et au lot m7.
+
+## 12. Quittance 4 — 12.10.2026, tête `c595e71c0` (phase H, paquets 1 et 2)
+
+**Build fait avant la suite, contrairement à la 1re quittance.** Le feu vert nommait
+`40da4bbda` ; la tête avait déjà avancé, et `40da4bbda` est inclus dans celle mesurée
+(`merge-base --is-ancestor`). Mesurer le commit dépassé aurait coûté dix minutes pour un état
+qui n'existe plus.
+
+- Tête : `c595e71c0` (2026-10-12 04:33:57 +0200, « intègre les paquets 1 et 2 de la phase H —
+  217 mesures, 1 défaut, les 42 écrans P5 hors d'atteinte »).
+- `npm ci` : **exit 0**, lock toujours inchangé depuis `c8b34e8bd`. xlsx **0.20.3**.
+  `npm run build` : **exit 0**.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **2 rouges, 2176 verts, 2 sautés** (2180) |
+| Essais | **2 rouges, 31 035 verts, 9 sautés** (31 046) |
+| Durée | 666,75 s (début 04:36:33) |
+
+### La régression est éteinte
+
+**`audit-schirm-rendu` : 183/183 vert.** Le défaut remonté en §9 — `seiten-abdeckung.json`
+peuplé d'un « undefined » par `a731b5f7b` — est corrigé à la source. **Plus aucun défaut de
+code ouvert.** C'était le seul qui bloquait.
+
+### Les deux rouges restants
+
+| Fichier | Test | Première ligne d'erreur | Lecture |
+| --- | --- | --- | --- |
+| `src/__tests__/n298-registre-ausloeser.test.js` | ⑪ le dossier de crochets VERSIONNÉ | `arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | **environnement** — inchangé depuis la 1re quittance, le clone du conteneur n'arme pas les crochets |
+| `src/modules/notifications/__tests__/agenten-nachspiel-sain-schlummern.test.js` | R17 SAIN — lue, repoussée, elle redevient NON LUE | `expected '2026-10-12T02:42:23.339Z' not to be '2026-10-12T02:42:23.339Z'` | **horloge — banc fragile** (voir ci-dessous) |
+
+Le R17 n'est pas un défaut d'app : l. 88, `expect(relue.gelesen_am).not.toBe(lue.gelesen_am)`
+exige que deux lectures successives portent des dates différentes. Sous la charge de la suite,
+les deux tombent dans la **même milliseconde** — les deux valeurs du message sont identiques au
+caractère près. Joué seul, le fichier passe **5/5**. Le banc suppose qu'une milliseconde sépare
+toujours deux actions ; c'est faux sur une machine rapide.
+
+### `w2-zwei-planer` : l'instabilité de §10 ne s'est pas reproduite
+
+Vert **dans la suite complète** cette fois, et vert **16/16** au troisième passage en isolé.
+Bilan sur quatre passages : un seul rouge, en suite, à la quittance 3. Rien ne le distingue
+aujourd'hui d'un banc sain ; son unique rouge reste inexpliqué mais isolé.
+
+### Les lots, dans les deux périmètres
+
+| Périmètre | Mesure |
+| --- | --- |
+| `src/__tests__/lauf4` + `src/modules/koordination` (le périmètre de la coordination) | 79 fichiers, **1331 essais, 0 rouge** (annoncé 76 fichiers / 1 267 : la tête a avancé depuis) |
+| Les deux bancs de registres | 2 fichiers, **45 essais, 0 rouge** — le total de 45 est exact, la répartition a bougé : `gate-sweep.test.js` 18 et `seiten-abdeckung.test.js` 27, non 24 et 21 |
+| Tout chemin contenant `lauf4` ou `koordination` (mon périmètre large) | 82 fichiers, **1411 essais, 0 rouge** |
+
+### Lecture pour la coordination
+
+Le socle est sain au sens qui compte : **31 046 essais, 2 rouges, et aucun défaut de code**.
+Le ⑪ de `n298` tient à l'environnement du clone, pas au socle ; le R17 est un banc qui lit
+l'horloge de trop près et passe seul. Aucun des deux ne doit retenir la suite du test. Le
+« 1 défaut » annoncé par le message de la phase H n'apparaît pas dans la suite : si c'en est
+un, il est hors de ce que vitest couvre.
