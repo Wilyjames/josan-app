@@ -187,12 +187,17 @@ export async function gesteSpielen(geste, { tag } = {}) {
       if (e.imSchirm) return fertig("NICHT_SPIELBAR", e.message);
       return fertig("FEHLER", e.message);
     }
+    // La porte, dans le ctx : l'adaptateur par défaut y lit sa signature.
+    ctx.tor = tor;
     const vor = await zustandNehmen();
     let built;
     try { built = await rufenBauen(geste, akteur, ctx); }
     catch (e) { return fertig("FEHLER", `l'eingabe ne se construit pas : ${e.message}`); }
     aufruf = { modus: built.modus, objekt: built.objekt || null, nachlauf: built.nachlauf ? built.nachlauf.tor : null };
     if (built.monde) return fertig("MONDE", built.monde, { aufruf });
+    // L'eingabe ne dit pas ce que la porte exige : le geste retourne au lot
+    // qui l'a écrit, avec son motif (aufrufer.mjs, `{ unspielbar }`).
+    if (built.unspielbar) return fertig("NICHT_SPIELBAR", built.unspielbar, { aufruf });
     const k = {
       geste, akteur, tag: ctx.tag, torName: geste.tor, tor, built, vor, ctx, erwartet: soll,
       param: (name) => (geste.kontrollParameter && geste.kontrollParameter[name]) || {},
@@ -202,6 +207,10 @@ export async function gesteSpielen(geste, { tag } = {}) {
     // essai, chacun sur une copie de l'état d'avant ou d'après, et l'état
     // d'après rendu entre deux essais : aucun essai n'en voit un autre.
     const haupt = await rufen(tor, akteur, built);
+    // La frontiere du banc, pas une faute : une porte qui lit le navigateur
+    // (`window`, `localStorage`) ne vit que dans l'ecran (ergebnis.mjs).
+    if (haupt.art === "kein-browser")
+      return fertig("NICHT_SPIELBAR", `${haupt.motif} (${tor.datei}) : ce geste se joue a l'ecran`, { aufruf });
     k.haupt = haupt;
     k.nach = await zustandNehmen();
     ergebnis = {

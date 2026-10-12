@@ -134,6 +134,42 @@ function abweichung(z1, z2, { mitMeldungen = true } = {}) {
   return { keys, details };
 }
 
+// ------------------------------------------------------------
+//  DEUX REGLES QUE LES ESSAIS DU JOURNAL ET DE LA CLOCHE SE DOIVENT
+//  (12.10.2026, apres instruction des 87 FAIL du 26.11)
+// ------------------------------------------------------------
+//  ① UN GESTE SANS EFFET N'A RIEN A TRACER. « Ganze Woche bestaetigen » sur
+//     une semaine deja confirmee rend « ok » et n'ecrit rien : la porte le dit
+//     elle-meme (« uniquement offen/pendeln »). Exiger de ce geste une ligne
+//     de journal ou un avis, c'est reprocher a la maison de ne pas tracer un
+//     acte qui n'a pas eu lieu. L'essai se declare donc INJOUABLE, avec son
+//     motif, quand l'appel principal n'a RIEN change a l'etat (le journal et
+//     la cloche eux-memes exclus de ce jugement : ce sont les temoins, pas
+//     l'acte). Un geste REFUSE garde ses essais : un refus se trace.
+//
+//  ② LE MOTIF AU JOURNAL NE SE DOIT QUE LA OU LA PORTE L'EXIGE. Le champ
+//     `grund` d'un eingabe n'est pas toujours une justification : pour
+//     `kraftstoffRepository.einreichen` c'est la DESIGNATION de la demande
+//     (« Kraftstoff B01 · Anfrage 1 · exact »), le sujet et non le motif. Le
+//     registre tranche sans rien recopier : MISSING REASON vert signifie que
+//     la porte REFUSE sans motif, donc que le motif fait partie de l'acte et
+//     doit se relire au journal ; MISSING REASON « ohne » (G0) signifie
+//     qu'aucun motif n'est demande, et son absence du journal n'est pas une
+//     faute.
+// ------------------------------------------------------------
+/** Le motif que `ohneWirkung` rend, ou null quand le geste a bien ecrit. */
+function ohneWirkung(k) {
+  if (k.haupt.ergebnis !== "ok") return null;
+  const ab = abweichung(k.vor, k.nach, { mitMeldungen: false });
+  return ab.keys.length ? null
+    : "le geste n'ecrit rien dans l'etat (il rend « ok » sans effet) : il n'y a pas d'acte a tracer";
+}
+/** Vrai quand la porte exige un motif (MISSING REASON vert au registre). */
+function motifGefordert(torName) {
+  const s = kontrollStand(torName, "MISSING REASON");
+  return !!(s && s.stand === "gruen");
+}
+
 const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "aenderungsGrund", "ablehnungsgrund"];
 const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);
 const folgeMonat3 = (monat) => { const [y, m] = monat.split("-").map(Number); return new Date(y, m, 3, 9, 0); };
@@ -317,6 +353,8 @@ export const PRUEFER = {
   async AUDIT(k) {
     const s = standVon(k, "AUDIT");
     if (s.code) return r("AUDIT", NS, s.text, `code ${s.code} : la porte n'écrit pas elle-même au journal`);
+    const rien = ohneWirkung(k);
+    if (rien) return r("AUDIT", NS, s.text, rien);
     const neu = neueJournalEintraege(k.vor, k.nach);
     const mesure = { eintraege: neu.map((e) => ({ domaene: e.domaene, aktion: e.aktion, akteur: e.akteur, rolle: e.rolle, grund: e.grund || null })) };
     if (k.erwartet === "refus") {
@@ -329,12 +367,15 @@ export const PRUEFER = {
     if (!neu.length) return r("AUDIT", FAIL, s.text, "aucune entrée au journal", mesure);
     if (!treffer.length) return r("AUDIT", FAIL, s.text, `aucune entrée au nom de « ${wer} » (vus : ${[...new Set(neu.map((e) => e.akteur))].join(", ")})`, mesure);
     const grund = (k.geste.eingabe || {}).grund;
-    if (grund && !treffer.some((e) => e.grund === grund)) return r("AUDIT", FAIL, s.text, `le motif « ${grund} » n'est pas au journal`, mesure);
+    if (grund && motifGefordert(k.torName) && !treffer.some((e) => e.grund === grund))
+      return r("AUDIT", FAIL, s.text, `le motif « ${grund} » n'est pas au journal`, mesure);
     return r("AUDIT", PASS, s.text, `${treffer.map((e) => e.aktion).join(", ")} au nom de ${wer}`, mesure);
   },
 
   async NOTIFICATION(k) {
     const s = standVon(k, "NOTIFICATION");
+    const rien = s.code === "N0" ? null : ohneWirkung(k);
+    if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);
     const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel })) };
     if (s.code === "N0") return neu.length ? r("NOTIFICATION", FAIL, s.text, `N0 affirmé, mais ${neu.length} avis partent`, mesure)
