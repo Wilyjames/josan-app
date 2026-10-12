@@ -66,7 +66,13 @@
           "verlauf"
         ]
       },
-      "text": "M10 touche ✕ sur sa Schicht de l'après-midi sans écrire de motif : la porte refuse et rien n'est écrit"
+      "text": "M10 touche ✕ sur sa Schicht de l'après-midi sans écrire de motif : la porte refuse et rien n'est écrit",
+      "rezept": {
+        "familie": "schicht-ablehnen-ohne-grund",
+        "anker": [
+          "bestaetigung.nein"
+        ]
+      }
     },
     {
       "id": "2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung",
@@ -403,7 +409,13 @@
           "verlauf"
         ]
       },
-      "text": "M10 appelle : son rendez-vous est déplacé. L'Einsatzleitung veut reprendre le refus sans motif : la porte refuse"
+      "text": "M10 appelle : son rendez-vous est déplacé. L'Einsatzleitung veut reprendre le refus sans motif : la porte refuse",
+      "rezept": {
+        "familie": "zuruecknehmen-ohne-grund",
+        "anker": [
+          "einsatzleiter-wa-rueckmeldung"
+        ]
+      }
     },
     {
       "id": "2026-11-26|einsatzleiter|zuruecknehmen|M10-KW48#stoerung",
@@ -446,7 +458,8 @@
           "schirm": "ma:plan",
           "anker": "bestaetigung.zeile",
           "wert": "B02 13:00-19:00",
-          "zustand": "offen"
+          "zustand": "offen",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "einsatzleiter",
@@ -525,7 +538,8 @@
           "schirm": "ma:plan",
           "anker": "mitarbeiter-schicht-bestaetigen",
           "wert": "B02 13:00-19:00",
-          "zustand": "offen"
+          "zustand": "offen",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [],
