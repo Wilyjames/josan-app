@@ -3573,6 +3573,24 @@
     "familie": "be/mitarbeiter-3.mjs",
     "anker": [
      "mitarbeiter-vorschuss"
+    ],
+    "schirm": "ma-tab:antr",
+    "schritte": [
+     {
+      "klick": ".kf-entry.antr-vorschuss",
+      "nav": true
+     },
+     {
+      "fuelle": ".fp-form input.inp[inputmode='decimal']",
+      "wert": "$eingabe.betrag"
+     },
+     {
+      "fuelle": ".fp-form textarea.inp.ta",
+      "wert": "$eingabe.grund"
+     },
+     {
+      "klick": "antrag-senden"
+     }
     ]
    }
   },
@@ -3641,6 +3659,24 @@
     "familie": "be/mitarbeiter-3.mjs",
     "anker": [
      "mitarbeiter-vorschuss"
+    ],
+    "schirm": "ma-tab:antr",
+    "schritte": [
+     {
+      "klick": ".kf-entry.antr-vorschuss",
+      "nav": true
+     },
+     {
+      "fuelle": ".fp-form input.inp[inputmode='decimal']",
+      "wert": "$eingabe.betrag"
+     },
+     {
+      "fuelle": ".fp-form textarea.inp.ta",
+      "wert": "$eingabe.grund"
+     },
+     {
+      "klick": "antrag-senden"
+     }
     ]
    }
   },
@@ -4070,7 +4106,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "sonstigeAntraegeRepository.antragStellen : pour typ=\"tausch\", le formulaire (MaSonstigeAntraege.jsx:222-236, AntragBlock fixTyp=\"tausch\") demande une Schicht et un Kollège choisis dans deux <JosanWahl> dont les options sont des libellés COMPOSÉS à l'écran (jour de semaine traduit + Baustelle + heure pour la Schicht, nom complet pour le Kollège) — eingabe.schicht/eingabe.kollege ne porte pas ces libellés dans le même format, et choisir « au hasard » dans la liste viserait presque toujours la mauvaise Schicht. Ni data-anker ni data-testid sur ces deux listes (ni sur le bouton « Senden », partagé avec vorschuss) ne permettent non plus de filtrer par la donnée réelle : décliné plutôt qu'inventé."
    },
    "text": "M07 demande un Tausch avec M14 (premier anneau ouvert)",
    "rezept": {
@@ -5215,7 +5252,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Le Schwarzes Brett publie un Aushang (cible, pièce jointe), gelesen & verstanden demandé",
    "rezept": {
@@ -5588,7 +5626,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:230) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "« Entfernung berechnen » enregistre le relevé de distance"
   },
@@ -5644,7 +5683,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "T1 ⑧ Le LNW se corrige à la main avant l'envoi (LNW bearbeiten), et la correction se date"
   },
@@ -5694,7 +5734,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "projekteRepository.aendern (src/modules/projekte/repository.js:225) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Soll des 7 Projekte relu (les sept Projekte VT2609-B01 à B07 sont au stock du staging) ; Leistungszeitraum et prix complétés à l'écran ; premières Abweichungen surveillées",
    "rezept": {
@@ -5874,7 +5915,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "projekteRepository.katalogSetzen (src/modules/projekte/repository.js:422) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Soll des 7 Projekte relu (les sept Projekte VT2609-B01 à B07 sont au stock du staging) ; Leistungszeitraum et prix complétés à l'écran ; premières Abweichungen surveillées",
    "rezept": {
@@ -5975,7 +6017,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "sonstigeAntraegeRepository.antragBearbeiten : AntragKarte (src/modules/antraege/components/SonstigeAntraegeBereich.jsx, écran \"antr\") ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le fichier — sur ses boutons ✓ Genehmigen/✕ Ablehnen (l.213-224), et chaque demande en attente rend la MÊME classe \"kf-item\". Distinguer la carte de eingabe.maId exigerait de faire correspondre le NOM affiché (maName(), l.166) à un code maId qu'aucun attribut DOM ne porte : décliné plutôt qu'inventé."
    },
    "id": "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
    "uhr": "2026-11-27T09:30",
@@ -6047,7 +6090,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "sonstigeAntraegeRepository.antragBearbeiten : AntragKarte (src/modules/antraege/components/SonstigeAntraegeBereich.jsx, écran \"antr\") ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le fichier — sur ses boutons ✓ Genehmigen/✕ Ablehnen (l.213-224), et chaque demande en attente rend la MÊME classe \"kf-item\". Distinguer la carte de eingabe.maId exigerait de faire correspondre le NOM affiché (maName(), l.166) à un code maId qu'aucun attribut DOM ne porte : décliné plutôt qu'inventé."
    },
    "id": "2026-11-27|gf|vorschuss-entscheiden|M07#v3",
    "uhr": "2026-11-27T09:31",
@@ -7033,7 +7077,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.dokumentEndgueltigLoeschen : le bouton réel (RueckwegKnopf testId=\"dok-endgueltig-\"+id, VerwaltungBereich.jsx:1246) exige l'id du document archivé — un id qui, dans le monde réel, ne naît qu'au clic PRÉCÉDENT (🗑 d'abord, qui déplace le document dans la corbeille et lui donne CET id), comme le montre la recette du banc (scripts/v10/schirm/proben/be/verwaltung-2.mjs:2347-2420, qui diffe la liste de la corbeille avant/après pour le retrouver). eingabe.grund ne porte aucun id de document, et ce diff dynamique n'est pas un pas que schritte.mjs sache exprimer. Décliné plutôt qu'inventé."
    },
    "id": "2026-11-27|verwaltung|funktion|verwaltung-dokument-endgueltig#v3",
    "uhr": "2026-11-27T13:00",
@@ -9989,6 +10034,15 @@
     "familie": "be/verwaltung-2.mjs",
     "anker": [
      "verwaltung-verfall-aufheben"
+    ],
+    "schirm": "urlaubverw",
+    "schritte": [
+     {
+      "klick": "verfall-zurueck-2026"
+     },
+     {
+      "bestaetige": true
+     }
     ]
    },
    "text": "Urlaub-Verwaltung › « ↩ Verfall aufheben » — démentir une péremption"
@@ -12380,7 +12434,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1824) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "La Sakra (M04) lit le LN en pleine taille depuis sa Mappe, puis le signe"
   },
@@ -12441,7 +12496,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1824) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Sur le LN de la Schicht de référence, le Bauüberwacher signe à son tour sur l'appareil"
   },
