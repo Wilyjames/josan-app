@@ -2354,13 +2354,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "mobbar",
+     "schirm": "ma:heute › mobbar",
      "anker": "schale-mobbar",
      "konto": "p-vt2609-m16"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "menue",
+     "schirm": "ma:heute › menue",
      "anker": "menue-r1",
      "konto": "p-vt2609-m16"
     },
@@ -2968,7 +2968,16 @@
     "betrag": 1400,
     "von": "2026-12-10",
     "bis": "2026-12-10",
-    "baustelle": "VT2609-B03 Karlsruhe"
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:rechnungzuordnung"
+     },
+     "hinweis": "la porte écrit la clef « state:rechnungzuordnung » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3019,7 +3028,15 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager, qui lit le Baustellen-Postfach sans y écrire, tente de rattacher lui-même la Schlussrechnung de B03 : la porte refuse en nommant le domaine"
+   "text": "Le Projektmanager, qui lit le Baustellen-Postfach sans y écrire, tente de rattacher lui-même la Schlussrechnung de B03 : la porte refuse en nommant le domaine",
+   "rezept": {
+    "familie": "rechnung-zuordnen-refus",
+    "schirm": "ln",
+    "anker": [
+     "lnb-rechnung-manuel-zeitraum-anr"
+    ],
+    "ankerQuelle": "inventaire BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
+   }
   },
   {
    "id": "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
@@ -3342,7 +3359,11 @@
    "eingabe": {
     "ziel": "U310 Person A (u310-a)",
     "weg_1": "lien profond vers la vue stamm",
-    "weg_2": "écriture des Stammdaten avec la session du Lohn"
+    "weg_2": "écriture des Stammdaten avec la session du Lohn",
+    "basis": {
+     "art": "rpc",
+     "rpc": "stammdaten_fiche_schreiben"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3398,7 +3419,15 @@
    },
    "text": "T14 continue : le Lohn n'a pas l'écran des Stammdaten ; son essai de retirer U310 Person A est refusé par l'interface (lien profond vers stamm) et par la base (stammdaten_fichen_lesen)",
    "kette": "T14",
-   "glied": 8
+   "glied": 8,
+   "rezept": {
+    "familie": "austritt-refus",
+    "schirm": "stamm",
+    "anker": [
+     "verwaltung-stamm-mitarbeiter-entfernen"
+    ],
+    "ankerQuelle": "inventaire BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
+   }
   },
   {
    "id": "2026-12-14|master|verlauf-austritt|U310-B#woche3",
@@ -4043,7 +4072,16 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1482",
    "eingabe": {
     "fahrzeug": "KA-VT 2603",
-    "versuch": "Kfz-Kosten bearbeiten (Reparatur 180 € du 12.12, B08)"
+    "versuch": "Kfz-Kosten bearbeiten (Reparatur 180 € du 12.12, B08)",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4091,7 +4129,15 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Kraftstoff, qui lit le Fuhrpark sans y écrire, tente de modifier la Reparatur de KA-VT 2603 : la porte refuse en nommant le domaine Fuhrpark"
+   "text": "Le Kraftstoff, qui lit le Fuhrpark sans y écrire, tente de modifier la Reparatur de KA-VT 2603 : la porte refuse en nommant le domaine Fuhrpark",
+   "rezept": {
+    "familie": "kfz-kosten-refus",
+    "schirm": "fzkosten",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ],
+    "ankerQuelle": "inventaire BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|stunden-nachtrag|M14#woche3",
@@ -4385,7 +4431,16 @@
    "torOrt": "src/modules/lohn/repository.js:542",
    "eingabe": {
     "monat": "2026-12",
-    "mitarbeiter": "Nadia Schäfer (M16)"
+    "mitarbeiter": "Nadia Schäfer (M16)",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:lohnfreigabe"
+     },
+     "hinweis": "la porte écrit la clef « state:lohnfreigabe » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4432,7 +4487,15 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Qualitätsmanager lit le Lohn sans l'écrire : son essai de libérer le Lohn de décembre de M16 est refusé en nommant le domaine"
+   "text": "Le Qualitätsmanager lit le Lohn sans l'écrire : son essai de libérer le Lohn de décembre de M16 est refusé en nommant le domaine",
+   "rezept": {
+    "familie": "lohn-freigeben-refus",
+    "schirm": "lohnauto",
+    "anker": [
+     "lohn-freigeben"
+    ],
+    "ankerQuelle": "inventaire BE|lohn|lohn-freigeben"
+   }
   },
   {
    "id": "2026-12-14|material|rueckgabe-radar|B03-B08#woche3",
