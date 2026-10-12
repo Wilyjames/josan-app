@@ -49,10 +49,11 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
     const fehler = [];
     for (const t of erste.tage) {
       const summe = (k) => Object.values(t.quellen).reduce((n, e) => n + e[k], 0);
-      for (const k of ["gesamt", ...VERDIKTE, "schema"]) if (t[k] !== summe(k)) fehler.push(`${t.tag} : ${k} ${t[k]} au jour, ${summe(k)} par les sources`);
+      for (const k of ["gesamt", ...VERDIKTE, "nurTrocken", "schema"]) if (t[k] !== summe(k)) fehler.push(`${t.tag} : ${k} ${t[k]} au jour, ${summe(k)} par les sources`);
       for (const [q, e] of Object.entries(t.quellen)) {
         if (!QUELLEN.includes(q) && q !== "?") fehler.push(`${t.tag} : source inconnue ${q}`);
         if (e.spielbar + e.ausgeschlossen + e.fehlerhaft !== e.gesamt) fehler.push(`${t.tag} ${q} : ${e.spielbar}+${e.ausgeschlossen}+${e.fehlerhaft} n'est pas ${e.gesamt}`);
+        if (e.nurTrocken > e.fehlerhaft) fehler.push(`${t.tag} ${q} : ${e.nurTrocken} à blanc pour ${e.fehlerhaft} fautifs`);
         const ursachen = Object.values(e.ursachen).reduce((n, x) => n + x, 0);
         if (e.fehlerhaft && ursachen < e.fehlerhaft) fehler.push(`${t.tag} ${q} : ${e.fehlerhaft} fautifs, ${ursachen} causes comptées`);
         if (!e.fehlerhaft && ursachen) fehler.push(`${t.tag} ${q} : des causes sans geste fautif`);
@@ -66,6 +67,7 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
     const summe = (k) => erste.tage.reduce((n, t) => n + t[k], 0);
     expect(s.gesamt).toBe(summe("gesamt"));
     expect(s.spielbar).toBe(summe("spielbar"));
+    expect(s.nurTrocken).toBe(summe("nurTrocken"));
     expect(s.ausgeschlossen).toBe(summe("ausgeschlossen"));
     expect(s.fehlerhaft).toBe(summe("fehlerhaft"));
     expect(s.schema).toBe(summe("schema") + erste.schemaSonstige.length);
@@ -76,7 +78,7 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
 
   it("④ le fichier écrit est le relevé du jour (le tableau se régénère, il ne se fige pas)", () => {
     expect(tabelle, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/joubar.mjs`).not.toBeNull();
-    const fest = (x) => JSON.stringify({ tage: x.tage, synthese: x.synthese, schemaSonstige: x.schemaSonstige });
+    const fest = (x) => JSON.stringify({ tage: x.tage, synthese: x.synthese, rezepte: x.rezepte, schemaSonstige: x.schemaSonstige });
     expect(fest(tabelle) === fest(erste), "tableau en retard sur le Drehbuch ou sur le code : relancer node scripts/v10/lauf4/joubar.mjs").toBe(true);
     expect(tabelle.gemessenAm).toBeTruthy();
     expect(tabelle.befehl).toBe("node scripts/v10/lauf4/joubar.mjs");
@@ -87,6 +89,8 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
     expect(ursacheVon("écran de départ : « wochenplan » n'est pas un id de vue de l'app (l'inventaire en porte 68)")).toBe("schirm hors inventaire");
     expect(ursacheVon("lecteur 4 (mitarbeiter) : « cloche » n'est pas un id de vue de l'app (l'inventaire en porte 68)")).toBe("schirm hors inventaire");
     expect(ursacheVon("lecteur 2 : lecteur mitarbeiter sans konto : le geste doit nommer le compte de l'homme qui lit")).toBe("lecteur sans konto");
+    expect(ursacheVon("recette à écrire : la porte bestaetigungRepository.antwort n'a pas de pas ; ses ancres (bestaetigung.zeile) suffisent au jeu à blanc, pas au jeu réel")).toBe("recette à écrire");
+    expect(ursacheVon("aucune recette : une porte sans un seul pas ne se joue pas, et aucune ancre n'est nommée (rezept.schritte ou rezept.anker)")).toBe("aucune recette");
     expect(ursacheVon("une phrase que le juge n'a jamais dite")).toBe("autre");
   });
 });

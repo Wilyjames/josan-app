@@ -7,1330 +7,1493 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-12T07:28:52.085Z",
- "kopf": "9ca2f1ef232b165795759a63211ca89d5d04a961",
- "sockel": "9ca2f1ef232b165795759a63211ca89d5d04a961",
+ "gemessenAm": "2026-10-12T08:08:23.361Z",
+ "kopf": "d4ed03f6dc515be1d3b409ebe5c07ae94514f9c2",
+ "sockel": "076723b45ef66620f2cd71d930a640ad6c9c86f3",
  "synthese": {
-  "text": "jouables 1015/3835 (26,5 %), écartés 343, fautifs 2477, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 3835,
-  "spielbar": 1015,
-  "prozent": 26.5,
-  "ausgeschlossen": 343,
-  "fehlerhaft": 2477,
+  "text": "jouables 1732/7275 (23,8 %), à blanc 1221 de plus (recette à écrire), écartés 396, fautifs 5147, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7275,
+  "spielbar": 1732,
+  "prozent": 23.8,
+  "nurTrocken": 1221,
+  "ausgeschlossen": 396,
+  "fehlerhaft": 5147,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
-  "tageFertig": 0,
+  "tageFertig": 7,
   "tageLeer": 0,
-  "gestenGelesen": 3835,
+  "gestenGelesen": 7275,
   "ursachen": {
-   "aucune recette": 1871,
-   "schirm hors inventaire": 764,
-   "lecteur sans konto": 593,
-   "schirm illisible": 477,
-   "essai interdit sans ancre": 194,
-   "WRONG ACTOR sans basis": 148,
-   "basis fautif": 148
+   "schirm illisible": 3520,
+   "aucune recette": 1930,
+   "essai interdit sans ancre": 1851,
+   "recette à écrire": 1331,
+   "basis fautif": 899,
+   "WRONG ACTOR sans basis": 883,
+   "schirm hors inventaire": 804,
+   "lecteur sans konto": 135,
+   "porte P5 inconnue": 10,
+   "pas de sorte inconnue": 5
   },
   "quellen": {
    "v3": {
     "gesamt": 2675,
-    "spielbar": 354,
+    "spielbar": 684,
     "ausgeschlossen": 340,
-    "fehlerhaft": 1981,
+    "fehlerhaft": 1651,
+    "nurTrocken": 1221,
     "schema": 0,
     "ursachen": {
-     "aucune recette": 1611,
-     "schirm hors inventaire": 675,
-     "lecteur sans konto": 506,
-     "schirm illisible": 326,
-     "essai interdit sans ancre": 35,
-     "WRONG ACTOR sans basis": 18,
-     "basis fautif": 18
+     "recette à écrire": 1331,
+     "aucune recette": 280,
+     "lecteur sans konto": 133,
+     "schirm hors inventaire": 15,
+     "porte P5 inconnue": 10,
+     "essai interdit sans ancre": 8,
+     "WRONG ACTOR sans basis": 2,
+     "basis fautif": 2
     }
    },
    "woche3": {
     "gesamt": 471,
-    "spielbar": 156,
-    "ausgeschlossen": 1,
-    "fehlerhaft": 314,
+    "spielbar": 463,
+    "ausgeschlossen": 8,
+    "fehlerhaft": 0,
+    "nurTrocken": 0,
     "schema": 0,
-    "ursachen": {
-     "aucune recette": 214,
-     "schirm illisible": 145,
-     "schirm hors inventaire": 73,
-     "lecteur sans konto": 70,
-     "essai interdit sans ancre": 37,
-     "WRONG ACTOR sans basis": 29,
-     "basis fautif": 29
-    }
+    "ursachen": {}
    },
    "stoerung": {
     "gesamt": 179,
-    "spielbar": 104,
-    "ausgeschlossen": 2,
-    "fehlerhaft": 73,
+    "spielbar": 170,
+    "ausgeschlossen": 9,
+    "fehlerhaft": 0,
+    "nurTrocken": 0,
+    "schema": 0,
+    "ursachen": {}
+   },
+   "kontrolle": {
+    "gesamt": 3149,
+    "spielbar": 0,
+    "ausgeschlossen": 39,
+    "fehlerhaft": 3110,
+    "nurTrocken": 0,
     "schema": 0,
     "ursachen": {
-     "aucune recette": 43,
-     "essai interdit sans ancre": 23,
-     "lecteur sans konto": 11,
-     "schirm hors inventaire": 4,
-     "WRONG ACTOR sans basis": 3,
-     "basis fautif": 3
+     "schirm illisible": 3520,
+     "aucune recette": 1650,
+     "essai interdit sans ancre": 1457,
+     "schirm hors inventaire": 789,
+     "basis fautif": 511,
+     "WRONG ACTOR sans basis": 495,
+     "pas de sorte inconnue": 5,
+     "lecteur sans konto": 2
     }
    },
    "regression": {
     "gesamt": 10,
-    "spielbar": 0,
+    "spielbar": 10,
     "ausgeschlossen": 0,
-    "fehlerhaft": 10,
+    "fehlerhaft": 0,
+    "nurTrocken": 0,
     "schema": 0,
-    "ursachen": {
-     "schirm hors inventaire": 11,
-     "lecteur sans konto": 6,
-     "schirm illisible": 6,
-     "aucune recette": 3,
-     "essai interdit sans ancre": 1
-    }
+    "ursachen": {}
    },
    "deckung": {
-    "gesamt": 500,
-    "spielbar": 401,
+    "gesamt": 791,
+    "spielbar": 405,
     "ausgeschlossen": 0,
-    "fehlerhaft": 99,
+    "fehlerhaft": 386,
+    "nurTrocken": 0,
     "schema": 0,
     "ursachen": {
-     "WRONG ACTOR sans basis": 98,
-     "basis fautif": 98,
-     "essai interdit sans ancre": 98,
-     "schirm hors inventaire": 1
+     "WRONG ACTOR sans basis": 386,
+     "basis fautif": 386,
+     "essai interdit sans ancre": 386
     }
    }
   }
  },
+ "rezepte": {
+  "familien": [],
+  "fehler": []
+ },
  "tage": [
   {
    "tag": "2026-11-26",
-   "gesamt": 351,
-   "spielbar": 56,
-   "ausgeschlossen": 65,
-   "fehlerhaft": 230,
+   "gesamt": 983,
+   "spielbar": 92,
+   "ausgeschlossen": 68,
+   "fehlerhaft": 823,
+   "nurTrocken": 105,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 182,
-    "schirm hors inventaire": 101,
-    "lecteur sans konto": 47,
-    "schirm illisible": 29,
-    "essai interdit sans ancre": 7,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5
+    "schirm illisible": 741,
+    "aucune recette": 422,
+    "essai interdit sans ancre": 264,
+    "schirm hors inventaire": 233,
+    "WRONG ACTOR sans basis": 156,
+    "basis fautif": 156,
+    "recette à écrire": 128,
+    "lecteur sans konto": 25,
+    "porte P5 inconnue": 1
    },
    "quellen": {
     "v3": {
      "gesamt": 317,
-     "spielbar": 32,
+     "spielbar": 63,
      "ausgeschlossen": 65,
-     "fehlerhaft": 220,
+     "fehlerhaft": 189,
+     "nurTrocken": 105,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 180,
-      "schirm hors inventaire": 101,
-      "lecteur sans konto": 45,
-      "schirm illisible": 29
+      "recette à écrire": 128,
+      "aucune recette": 52,
+      "lecteur sans konto": 25,
+      "schirm hors inventaire": 8,
+      "porte P5 inconnue": 1
      }
     },
     "stoerung": {
      "gesamt": 9,
-     "spielbar": 4,
+     "spielbar": 9,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 619,
+     "spielbar": 0,
+     "ausgeschlossen": 3,
+     "fehlerhaft": 616,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 2,
-      "essai interdit sans ancre": 2,
-      "lecteur sans konto": 2
+      "schirm illisible": 741,
+      "aucune recette": 370,
+      "essai interdit sans ancre": 246,
+      "schirm hors inventaire": 225,
+      "WRONG ACTOR sans basis": 138,
+      "basis fautif": 138
      }
     },
     "deckung": {
-     "gesamt": 25,
+     "gesamt": 38,
      "spielbar": 20,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-11-27",
-   "gesamt": 293,
-   "spielbar": 42,
-   "ausgeschlossen": 37,
-   "fehlerhaft": 214,
+   "gesamt": 540,
+   "spielbar": 78,
+   "ausgeschlossen": 51,
+   "fehlerhaft": 411,
+   "nurTrocken": 103,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 166,
-    "schirm hors inventaire": 74,
-    "schirm illisible": 48,
-    "lecteur sans konto": 38,
-    "essai interdit sans ancre": 7,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5
+    "schirm illisible": 274,
+    "aucune recette": 182,
+    "recette à écrire": 120,
+    "schirm hors inventaire": 104,
+    "essai interdit sans ancre": 103,
+    "WRONG ACTOR sans basis": 68,
+    "basis fautif": 68,
+    "lecteur sans konto": 23,
+    "porte P5 inconnue": 2
    },
    "quellen": {
     "v3": {
      "gesamt": 260,
-     "spielbar": 17,
+     "spielbar": 51,
      "ausgeschlossen": 37,
-     "fehlerhaft": 206,
+     "fehlerhaft": 172,
+     "nurTrocken": 103,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 165,
-      "schirm hors inventaire": 73,
-      "schirm illisible": 48,
-      "lecteur sans konto": 38,
+      "recette à écrire": 120,
+      "aucune recette": 45,
+      "lecteur sans konto": 21,
+      "porte P5 inconnue": 2,
+      "schirm hors inventaire": 2,
       "essai interdit sans ancre": 1
      }
     },
     "stoerung": {
      "gesamt": 8,
-     "spielbar": 6,
-     "ausgeschlossen": 0,
-     "fehlerhaft": 2,
+     "spielbar": 7,
+     "ausgeschlossen": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 234,
+     "spielbar": 0,
+     "ausgeschlossen": 13,
+     "fehlerhaft": 221,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 1,
-      "essai interdit sans ancre": 1
+      "schirm illisible": 274,
+      "aucune recette": 137,
+      "schirm hors inventaire": 102,
+      "essai interdit sans ancre": 84,
+      "WRONG ACTOR sans basis": 50,
+      "basis fautif": 50,
+      "lecteur sans konto": 2
      }
     },
     "deckung": {
-     "gesamt": 25,
-     "spielbar": 19,
+     "gesamt": 38,
+     "spielbar": 20,
      "ausgeschlossen": 0,
-     "fehlerhaft": 6,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5,
-      "schirm hors inventaire": 1
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-11-28",
-   "gesamt": 342,
-   "spielbar": 53,
-   "ausgeschlossen": 70,
-   "fehlerhaft": 219,
+   "gesamt": 815,
+   "spielbar": 113,
+   "ausgeschlossen": 78,
+   "fehlerhaft": 624,
+   "nurTrocken": 83,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 148,
-    "schirm hors inventaire": 90,
-    "schirm illisible": 63,
-    "lecteur sans konto": 34,
-    "essai interdit sans ancre": 7,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5
+    "schirm illisible": 541,
+    "aucune recette": 292,
+    "essai interdit sans ancre": 224,
+    "schirm hors inventaire": 138,
+    "WRONG ACTOR sans basis": 116,
+    "basis fautif": 116,
+    "recette à écrire": 101,
+    "lecteur sans konto": 19,
+    "porte P5 inconnue": 5
    },
    "quellen": {
     "v3": {
      "gesamt": 306,
-     "spielbar": 27,
+     "spielbar": 82,
      "ausgeschlossen": 70,
-     "fehlerhaft": 209,
+     "fehlerhaft": 154,
+     "nurTrocken": 83,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 146,
-      "schirm hors inventaire": 89,
-      "schirm illisible": 63,
-      "lecteur sans konto": 33,
+      "recette à écrire": 101,
+      "aucune recette": 45,
+      "lecteur sans konto": 19,
+      "porte P5 inconnue": 5,
+      "schirm hors inventaire": 2,
       "essai interdit sans ancre": 1
      }
     },
     "stoerung": {
      "gesamt": 11,
-     "spielbar": 6,
+     "spielbar": 11,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 459,
+     "spielbar": 0,
+     "ausgeschlossen": 8,
+     "fehlerhaft": 451,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 2,
-      "essai interdit sans ancre": 1,
-      "lecteur sans konto": 1,
-      "schirm hors inventaire": 1
+      "schirm illisible": 541,
+      "aucune recette": 247,
+      "essai interdit sans ancre": 204,
+      "schirm hors inventaire": 136,
+      "WRONG ACTOR sans basis": 97,
+      "basis fautif": 97
      }
     },
     "deckung": {
-     "gesamt": 25,
+     "gesamt": 39,
      "spielbar": 20,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-11-29",
-   "gesamt": 404,
-   "spielbar": 77,
-   "ausgeschlossen": 91,
-   "fehlerhaft": 236,
+   "gesamt": 813,
+   "spielbar": 153,
+   "ausgeschlossen": 95,
+   "fehlerhaft": 565,
+   "nurTrocken": 87,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 150,
-    "schirm hors inventaire": 98,
-    "schirm illisible": 64,
-    "lecteur sans konto": 36,
-    "WRONG ACTOR sans basis": 8,
-    "basis fautif": 8,
-    "essai interdit sans ancre": 7
+    "schirm illisible": 458,
+    "aucune recette": 276,
+    "essai interdit sans ancre": 180,
+    "schirm hors inventaire": 115,
+    "WRONG ACTOR sans basis": 106,
+    "basis fautif": 106,
+    "recette à écrire": 103,
+    "lecteur sans konto": 19
    },
    "quellen": {
     "v3": {
      "gesamt": 370,
-     "spielbar": 52,
+     "spielbar": 125,
      "ausgeschlossen": 91,
-     "fehlerhaft": 227,
+     "fehlerhaft": 154,
+     "nurTrocken": 87,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 148,
-      "schirm hors inventaire": 98,
-      "schirm illisible": 64,
-      "lecteur sans konto": 35,
+      "recette à écrire": 103,
+      "aucune recette": 45,
+      "lecteur sans konto": 19,
       "WRONG ACTOR sans basis": 2,
-      "basis fautif": 2
+      "basis fautif": 2,
+      "schirm hors inventaire": 1
      }
     },
     "stoerung": {
      "gesamt": 9,
-     "spielbar": 5,
-     "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "spielbar": 8,
+     "ausgeschlossen": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 395,
+     "spielbar": 0,
+     "ausgeschlossen": 3,
+     "fehlerhaft": 392,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 2,
-      "essai interdit sans ancre": 2,
-      "WRONG ACTOR sans basis": 1,
-      "basis fautif": 1,
-      "lecteur sans konto": 1
+      "schirm illisible": 458,
+      "aucune recette": 231,
+      "essai interdit sans ancre": 161,
+      "schirm hors inventaire": 114,
+      "WRONG ACTOR sans basis": 85,
+      "basis fautif": 85
      }
     },
     "deckung": {
-     "gesamt": 25,
+     "gesamt": 39,
      "spielbar": 20,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-11-30",
-   "gesamt": 321,
-   "spielbar": 48,
-   "ausgeschlossen": 66,
-   "fehlerhaft": 207,
+   "gesamt": 727,
+   "spielbar": 88,
+   "ausgeschlossen": 69,
+   "fehlerhaft": 570,
+   "nurTrocken": 100,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 162,
-    "schirm hors inventaire": 68,
-    "schirm illisible": 43,
-    "lecteur sans konto": 39,
-    "essai interdit sans ancre": 6,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5
+    "schirm illisible": 432,
+    "essai interdit sans ancre": 257,
+    "aucune recette": 192,
+    "recette à écrire": 119,
+    "WRONG ACTOR sans basis": 80,
+    "basis fautif": 80,
+    "schirm hors inventaire": 80,
+    "lecteur sans konto": 24
    },
    "quellen": {
     "v3": {
      "gesamt": 290,
-     "spielbar": 25,
+     "spielbar": 62,
      "ausgeschlossen": 66,
-     "fehlerhaft": 199,
+     "fehlerhaft": 162,
+     "nurTrocken": 100,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 160,
-      "schirm hors inventaire": 68,
-      "schirm illisible": 43,
-      "lecteur sans konto": 39
+      "recette à écrire": 119,
+      "aucune recette": 41,
+      "lecteur sans konto": 24
      }
     },
     "stoerung": {
      "gesamt": 7,
-     "spielbar": 4,
+     "spielbar": 7,
      "ausgeschlossen": 0,
-     "fehlerhaft": 3,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 392,
+     "spielbar": 0,
+     "ausgeschlossen": 3,
+     "fehlerhaft": 389,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 2,
-      "essai interdit sans ancre": 1
+      "schirm illisible": 432,
+      "essai interdit sans ancre": 238,
+      "aucune recette": 151,
+      "schirm hors inventaire": 80,
+      "WRONG ACTOR sans basis": 61,
+      "basis fautif": 61
      }
     },
     "deckung": {
-     "gesamt": 24,
+     "gesamt": 38,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-12-01",
-   "gesamt": 181,
-   "spielbar": 30,
+   "gesamt": 212,
+   "spielbar": 57,
    "ausgeschlossen": 1,
-   "fehlerhaft": 150,
+   "fehlerhaft": 154,
+   "nurTrocken": 75,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 117,
-    "schirm hors inventaire": 40,
-    "schirm illisible": 32,
-    "lecteur sans konto": 23,
-    "essai interdit sans ancre": 9,
-    "WRONG ACTOR sans basis": 6,
-    "basis fautif": 6
+    "recette à écrire": 85,
+    "aucune recette": 41,
+    "essai interdit sans ancre": 28,
+    "WRONG ACTOR sans basis": 23,
+    "basis fautif": 23,
+    "schirm illisible": 21,
+    "lecteur sans konto": 14,
+    "schirm hors inventaire": 5
    },
    "quellen": {
     "v3": {
      "gesamt": 149,
-     "spielbar": 7,
+     "spielbar": 30,
      "ausgeschlossen": 1,
-     "fehlerhaft": 141,
+     "fehlerhaft": 118,
+     "nurTrocken": 75,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 116,
-      "schirm hors inventaire": 38,
-      "schirm illisible": 32,
-      "lecteur sans konto": 23,
+      "recette à écrire": 85,
+      "aucune recette": 31,
+      "lecteur sans konto": 14,
       "essai interdit sans ancre": 2
      }
     },
     "stoerung": {
      "gesamt": 8,
-     "spielbar": 4,
+     "spielbar": 8,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 17,
+     "spielbar": 0,
+     "ausgeschlossen": 0,
+     "fehlerhaft": 17,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 2,
-      "schirm hors inventaire": 2,
-      "WRONG ACTOR sans basis": 1,
-      "aucune recette": 1,
-      "basis fautif": 1
+      "schirm illisible": 21,
+      "aucune recette": 10,
+      "essai interdit sans ancre": 7,
+      "schirm hors inventaire": 5,
+      "WRONG ACTOR sans basis": 4,
+      "basis fautif": 4
      }
     },
     "deckung": {
-     "gesamt": 24,
+     "gesamt": 38,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-12-02",
-   "gesamt": 141,
-   "spielbar": 35,
+   "gesamt": 205,
+   "spielbar": 46,
    "ausgeschlossen": 8,
-   "fehlerhaft": 98,
+   "fehlerhaft": 151,
+   "nurTrocken": 48,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 78,
-    "schirm hors inventaire": 39,
-    "lecteur sans konto": 16,
-    "schirm illisible": 11,
-    "essai interdit sans ancre": 9,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5
+    "schirm illisible": 59,
+    "recette à écrire": 55,
+    "essai interdit sans ancre": 50,
+    "aucune recette": 42,
+    "WRONG ACTOR sans basis": 30,
+    "basis fautif": 30,
+    "schirm hors inventaire": 20,
+    "lecteur sans konto": 11,
+    "pas de sorte inconnue": 4,
+    "porte P5 inconnue": 2
    },
    "quellen": {
     "v3": {
      "gesamt": 108,
-     "spielbar": 11,
+     "spielbar": 20,
      "ausgeschlossen": 6,
-     "fehlerhaft": 91,
+     "fehlerhaft": 82,
+     "nurTrocken": 48,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 76,
-      "schirm hors inventaire": 39,
-      "lecteur sans konto": 16,
-      "schirm illisible": 11,
-      "essai interdit sans ancre": 4
+      "recette à écrire": 55,
+      "aucune recette": 21,
+      "lecteur sans konto": 11,
+      "essai interdit sans ancre": 4,
+      "porte P5 inconnue": 2,
+      "schirm hors inventaire": 2
      }
     },
     "stoerung": {
      "gesamt": 9,
-     "spielbar": 5,
+     "spielbar": 7,
      "ausgeschlossen": 2,
-     "fehlerhaft": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 50,
+     "spielbar": 0,
+     "ausgeschlossen": 0,
+     "fehlerhaft": 50,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 2
+      "schirm illisible": 59,
+      "essai interdit sans ancre": 27,
+      "aucune recette": 21,
+      "schirm hors inventaire": 18,
+      "WRONG ACTOR sans basis": 11,
+      "basis fautif": 11,
+      "pas de sorte inconnue": 4
      }
     },
     "deckung": {
-     "gesamt": 24,
+     "gesamt": 38,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-12-03",
-   "gesamt": 198,
-   "spielbar": 54,
+   "gesamt": 443,
+   "spielbar": 68,
    "ausgeschlossen": 0,
-   "fehlerhaft": 144,
+   "fehlerhaft": 375,
+   "nurTrocken": 126,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 126,
-    "lecteur sans konto": 64,
-    "schirm hors inventaire": 32,
-    "essai interdit sans ancre": 13,
-    "WRONG ACTOR sans basis": 9,
-    "basis fautif": 9
+    "schirm illisible": 231,
+    "essai interdit sans ancre": 223,
+    "recette à écrire": 126,
+    "WRONG ACTOR sans basis": 27,
+    "basis fautif": 27,
+    "aucune recette": 26,
+    "schirm hors inventaire": 24
    },
    "quellen": {
     "v3": {
      "gesamt": 166,
-     "spielbar": 29,
+     "spielbar": 40,
      "ausgeschlossen": 0,
-     "fehlerhaft": 137,
+     "fehlerhaft": 126,
+     "nurTrocken": 126,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 126,
-      "lecteur sans konto": 64,
-      "schirm hors inventaire": 32,
-      "essai interdit sans ancre": 6,
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4
+      "recette à écrire": 126
      }
     },
     "stoerung": {
      "gesamt": 8,
-     "spielbar": 6,
+     "spielbar": 8,
      "ausgeschlossen": 0,
-     "fehlerhaft": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 230,
+     "spielbar": 0,
+     "ausgeschlossen": 0,
+     "fehlerhaft": 230,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 2
+      "schirm illisible": 231,
+      "essai interdit sans ancre": 204,
+      "aucune recette": 26,
+      "schirm hors inventaire": 24,
+      "WRONG ACTOR sans basis": 8,
+      "basis fautif": 8
      }
     },
     "deckung": {
-     "gesamt": 24,
-     "spielbar": 19,
+     "gesamt": 39,
+     "spielbar": 20,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-12-04",
-   "gesamt": 124,
-   "spielbar": 44,
+   "gesamt": 572,
+   "spielbar": 61,
    "ausgeschlossen": 0,
-   "fehlerhaft": 80,
+   "fehlerhaft": 511,
+   "nurTrocken": 59,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 60,
-    "lecteur sans konto": 30,
-    "schirm hors inventaire": 18,
-    "schirm illisible": 10,
-    "essai interdit sans ancre": 9,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5
+    "schirm illisible": 438,
+    "aucune recette": 340,
+    "essai interdit sans ancre": 111,
+    "recette à écrire": 59,
+    "WRONG ACTOR sans basis": 30,
+    "basis fautif": 30,
+    "schirm hors inventaire": 30,
+    "pas de sorte inconnue": 1
    },
    "quellen": {
     "v3": {
      "gesamt": 92,
-     "spielbar": 19,
+     "spielbar": 33,
      "ausgeschlossen": 0,
-     "fehlerhaft": 73,
+     "fehlerhaft": 59,
+     "nurTrocken": 59,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 59,
-      "lecteur sans konto": 29,
-      "schirm hors inventaire": 18,
-      "schirm illisible": 10,
-      "essai interdit sans ancre": 3
+      "recette à écrire": 59
      }
     },
     "stoerung": {
      "gesamt": 8,
-     "spielbar": 6,
+     "spielbar": 8,
      "ausgeschlossen": 0,
-     "fehlerhaft": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 433,
+     "spielbar": 0,
+     "ausgeschlossen": 0,
+     "fehlerhaft": 433,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 1,
-      "essai interdit sans ancre": 1,
-      "lecteur sans konto": 1
+      "schirm illisible": 438,
+      "aucune recette": 340,
+      "essai interdit sans ancre": 92,
+      "schirm hors inventaire": 30,
+      "WRONG ACTOR sans basis": 11,
+      "basis fautif": 11,
+      "pas de sorte inconnue": 1
      }
     },
     "deckung": {
-     "gesamt": 24,
-     "spielbar": 19,
+     "gesamt": 39,
+     "spielbar": 20,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-12-05",
-   "gesamt": 159,
-   "spielbar": 42,
-   "ausgeschlossen": 0,
-   "fehlerhaft": 117,
+   "gesamt": 208,
+   "spielbar": 59,
+   "ausgeschlossen": 1,
+   "fehlerhaft": 148,
+   "nurTrocken": 95,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 98,
-    "lecteur sans konto": 49,
-    "schirm hors inventaire": 24,
-    "schirm illisible": 8,
-    "WRONG ACTOR sans basis": 7,
-    "basis fautif": 7,
-    "essai interdit sans ancre": 7
+    "recette à écrire": 95,
+    "essai interdit sans ancre": 37,
+    "schirm illisible": 37,
+    "WRONG ACTOR sans basis": 24,
+    "basis fautif": 24,
+    "aucune recette": 16,
+    "schirm hors inventaire": 8
    },
    "quellen": {
     "v3": {
      "gesamt": 126,
-     "spielbar": 18,
+     "spielbar": 31,
      "ausgeschlossen": 0,
-     "fehlerhaft": 108,
+     "fehlerhaft": 95,
+     "nurTrocken": 95,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 95,
-      "lecteur sans konto": 48,
-      "schirm hors inventaire": 24,
-      "schirm illisible": 8,
-      "WRONG ACTOR sans basis": 2,
-      "basis fautif": 2,
-      "essai interdit sans ancre": 1
+      "recette à écrire": 95
      }
     },
     "stoerung": {
      "gesamt": 9,
-     "spielbar": 5,
+     "spielbar": 8,
+     "ausgeschlossen": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 34,
+     "spielbar": 0,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 34,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 3,
-      "essai interdit sans ancre": 1,
-      "lecteur sans konto": 1
+      "schirm illisible": 37,
+      "essai interdit sans ancre": 18,
+      "aucune recette": 16,
+      "schirm hors inventaire": 8,
+      "WRONG ACTOR sans basis": 5,
+      "basis fautif": 5
      }
     },
     "deckung": {
-     "gesamt": 24,
-     "spielbar": 19,
+     "gesamt": 39,
+     "spielbar": 20,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-12-06",
-   "gesamt": 174,
-   "spielbar": 54,
-   "ausgeschlossen": 0,
-   "fehlerhaft": 120,
+   "gesamt": 264,
+   "spielbar": 66,
+   "ausgeschlossen": 2,
+   "fehlerhaft": 196,
+   "nurTrocken": 101,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 103,
-    "lecteur sans konto": 46,
-    "schirm hors inventaire": 26,
-    "essai interdit sans ancre": 14,
-    "WRONG ACTOR sans basis": 12,
-    "basis fautif": 12,
-    "schirm illisible": 6
+    "recette à écrire": 101,
+    "schirm illisible": 76,
+    "essai interdit sans ancre": 52,
+    "aucune recette": 43,
+    "WRONG ACTOR sans basis": 30,
+    "basis fautif": 30,
+    "schirm hors inventaire": 26
    },
    "quellen": {
     "v3": {
      "gesamt": 141,
-     "spielbar": 29,
+     "spielbar": 40,
      "ausgeschlossen": 0,
-     "fehlerhaft": 112,
+     "fehlerhaft": 101,
+     "nurTrocken": 101,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 101,
-      "lecteur sans konto": 45,
-      "schirm hors inventaire": 26,
-      "essai interdit sans ancre": 8,
-      "WRONG ACTOR sans basis": 7,
-      "basis fautif": 7,
-      "schirm illisible": 6
+      "recette à écrire": 101
      }
     },
     "stoerung": {
      "gesamt": 9,
-     "spielbar": 6,
+     "spielbar": 7,
+     "ausgeschlossen": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 76,
+     "spielbar": 0,
      "ausgeschlossen": 0,
-     "fehlerhaft": 3,
+     "fehlerhaft": 76,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 2,
-      "essai interdit sans ancre": 1,
-      "lecteur sans konto": 1
+      "schirm illisible": 76,
+      "aucune recette": 43,
+      "essai interdit sans ancre": 33,
+      "schirm hors inventaire": 26,
+      "WRONG ACTOR sans basis": 11,
+      "basis fautif": 11
      }
     },
     "deckung": {
-     "gesamt": 24,
+     "gesamt": 38,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 19,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 19,
+      "basis fautif": 19,
+      "essai interdit sans ancre": 19
      }
     }
    }
   },
   {
    "tag": "2026-12-07",
-   "gesamt": 111,
-   "spielbar": 44,
-   "ausgeschlossen": 2,
-   "fehlerhaft": 65,
+   "gesamt": 233,
+   "spielbar": 50,
+   "ausgeschlossen": 6,
+   "fehlerhaft": 177,
+   "nurTrocken": 55,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 58,
-    "lecteur sans konto": 20,
-    "schirm hors inventaire": 9,
-    "WRONG ACTOR sans basis": 7,
-    "basis fautif": 7,
-    "essai interdit sans ancre": 7,
-    "schirm illisible": 1
+    "schirm illisible": 106,
+    "essai interdit sans ancre": 103,
+    "recette à écrire": 55,
+    "WRONG ACTOR sans basis": 24,
+    "basis fautif": 24,
+    "aucune recette": 19,
+    "schirm hors inventaire": 6
    },
    "quellen": {
     "v3": {
      "gesamt": 80,
-     "spielbar": 21,
+     "spielbar": 23,
      "ausgeschlossen": 2,
-     "fehlerhaft": 57,
+     "fehlerhaft": 55,
+     "nurTrocken": 55,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 55,
-      "lecteur sans konto": 20,
-      "schirm hors inventaire": 9,
-      "WRONG ACTOR sans basis": 2,
-      "basis fautif": 2,
-      "essai interdit sans ancre": 2,
-      "schirm illisible": 1
+      "recette à écrire": 55
      }
     },
     "stoerung": {
      "gesamt": 8,
-     "spielbar": 4,
+     "spielbar": 8,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 108,
+     "spielbar": 0,
+     "ausgeschlossen": 4,
+     "fehlerhaft": 104,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 3,
-      "WRONG ACTOR sans basis": 1,
-      "basis fautif": 1,
-      "essai interdit sans ancre": 1
+      "schirm illisible": 106,
+      "essai interdit sans ancre": 85,
+      "aucune recette": 19,
+      "WRONG ACTOR sans basis": 6,
+      "basis fautif": 6,
+      "schirm hors inventaire": 6
      }
     },
     "deckung": {
-     "gesamt": 23,
+     "gesamt": 37,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4,
-      "essai interdit sans ancre": 4
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-12-08",
-   "gesamt": 148,
-   "spielbar": 51,
-   "ausgeschlossen": 0,
-   "fehlerhaft": 97,
+   "gesamt": 219,
+   "spielbar": 61,
+   "ausgeschlossen": 5,
+   "fehlerhaft": 153,
+   "nurTrocken": 83,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 85,
-    "lecteur sans konto": 29,
-    "schirm hors inventaire": 20,
-    "schirm illisible": 7,
-    "essai interdit sans ancre": 6,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5
+    "recette à écrire": 83,
+    "schirm illisible": 55,
+    "essai interdit sans ancre": 54,
+    "WRONG ACTOR sans basis": 23,
+    "basis fautif": 23,
+    "aucune recette": 16,
+    "schirm hors inventaire": 7
    },
    "quellen": {
     "v3": {
      "gesamt": 119,
-     "spielbar": 28,
+     "spielbar": 36,
      "ausgeschlossen": 0,
-     "fehlerhaft": 91,
+     "fehlerhaft": 83,
+     "nurTrocken": 83,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 83,
-      "lecteur sans konto": 29,
-      "schirm hors inventaire": 20,
-      "schirm illisible": 7,
-      "essai interdit sans ancre": 2,
-      "WRONG ACTOR sans basis": 1,
-      "basis fautif": 1
+      "recette à écrire": 83
      }
     },
     "stoerung": {
      "gesamt": 7,
-     "spielbar": 5,
+     "spielbar": 7,
      "ausgeschlossen": 0,
-     "fehlerhaft": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 57,
+     "spielbar": 0,
+     "ausgeschlossen": 5,
+     "fehlerhaft": 52,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 2
+      "schirm illisible": 55,
+      "essai interdit sans ancre": 36,
+      "aucune recette": 16,
+      "schirm hors inventaire": 7,
+      "WRONG ACTOR sans basis": 5,
+      "basis fautif": 5
      }
     },
     "deckung": {
-     "gesamt": 22,
+     "gesamt": 36,
      "spielbar": 18,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4,
-      "essai interdit sans ancre": 4
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-12-09",
-   "gesamt": 182,
-   "spielbar": 64,
+   "gesamt": 233,
+   "spielbar": 75,
    "ausgeschlossen": 2,
-   "fehlerhaft": 116,
+   "fehlerhaft": 156,
+   "nurTrocken": 101,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 101,
-    "lecteur sans konto": 42,
-    "schirm hors inventaire": 40,
-    "essai interdit sans ancre": 11,
-    "WRONG ACTOR sans basis": 4,
-    "basis fautif": 4,
-    "schirm illisible": 4
+    "recette à écrire": 101,
+    "schirm illisible": 41,
+    "essai interdit sans ancre": 36,
+    "basis fautif": 35,
+    "WRONG ACTOR sans basis": 19,
+    "aucune recette": 19,
+    "schirm hors inventaire": 8
    },
    "quellen": {
     "v3": {
      "gesamt": 151,
-     "spielbar": 39,
+     "spielbar": 48,
      "ausgeschlossen": 2,
-     "fehlerhaft": 110,
+     "fehlerhaft": 101,
+     "nurTrocken": 101,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 101,
-      "lecteur sans konto": 42,
-      "schirm hors inventaire": 40,
-      "essai interdit sans ancre": 5,
-      "schirm illisible": 4
+      "recette à écrire": 101
      }
     },
     "stoerung": {
      "gesamt": 8,
-     "spielbar": 6,
+     "spielbar": 8,
      "ausgeschlossen": 0,
-     "fehlerhaft": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 37,
+     "spielbar": 0,
+     "ausgeschlossen": 0,
+     "fehlerhaft": 37,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 2
+      "schirm illisible": 41,
+      "aucune recette": 19,
+      "essai interdit sans ancre": 18,
+      "basis fautif": 17,
+      "schirm hors inventaire": 8,
+      "WRONG ACTOR sans basis": 1
      }
     },
     "deckung": {
-     "gesamt": 23,
+     "gesamt": 37,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4,
-      "essai interdit sans ancre": 4
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-12-10",
-   "gesamt": 111,
-   "spielbar": 45,
-   "ausgeschlossen": 0,
-   "fehlerhaft": 66,
+   "gesamt": 125,
+   "spielbar": 105,
+   "ausgeschlossen": 2,
+   "fehlerhaft": 18,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 47,
-    "schirm hors inventaire": 15,
-    "essai interdit sans ancre": 12,
-    "WRONG ACTOR sans basis": 9,
-    "basis fautif": 9,
-    "lecteur sans konto": 9,
-    "schirm illisible": 4
+    "WRONG ACTOR sans basis": 18,
+    "basis fautif": 18,
+    "essai interdit sans ancre": 18
    },
    "quellen": {
     "woche3": {
      "gesamt": 80,
-     "spielbar": 24,
-     "ausgeschlossen": 0,
-     "fehlerhaft": 56,
+     "spielbar": 78,
+     "ausgeschlossen": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 44,
-      "schirm hors inventaire": 14,
-      "essai interdit sans ancre": 7,
-      "lecteur sans konto": 7,
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "schirm illisible": 4
-     }
+     "ursachen": {}
     },
     "stoerung": {
      "gesamt": 8,
-     "spielbar": 2,
+     "spielbar": 8,
      "ausgeschlossen": 0,
-     "fehlerhaft": 6,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 3,
-      "lecteur sans konto": 2,
-      "essai interdit sans ancre": 1,
-      "schirm hors inventaire": 1
-     }
+     "ursachen": {}
     },
     "deckung": {
-     "gesamt": 23,
+     "gesamt": 37,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4,
-      "essai interdit sans ancre": 4
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-12-11",
-   "gesamt": 112,
-   "spielbar": 51,
-   "ausgeschlossen": 0,
-   "fehlerhaft": 61,
+   "gesamt": 126,
+   "spielbar": 106,
+   "ausgeschlossen": 2,
+   "fehlerhaft": 18,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 41,
-    "schirm illisible": 40,
-    "essai interdit sans ancre": 13,
-    "WRONG ACTOR sans basis": 12,
-    "basis fautif": 12,
-    "lecteur sans konto": 10,
-    "schirm hors inventaire": 4
+    "WRONG ACTOR sans basis": 18,
+    "basis fautif": 18,
+    "essai interdit sans ancre": 18
    },
    "quellen": {
     "woche3": {
      "gesamt": 82,
-     "spielbar": 28,
-     "ausgeschlossen": 0,
-     "fehlerhaft": 54,
+     "spielbar": 80,
+     "ausgeschlossen": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "schirm illisible": 40,
-      "aucune recette": 39,
-      "lecteur sans konto": 10,
-      "WRONG ACTOR sans basis": 8,
-      "basis fautif": 8,
-      "essai interdit sans ancre": 8,
-      "schirm hors inventaire": 4
-     }
+     "ursachen": {}
     },
     "stoerung": {
      "gesamt": 7,
-     "spielbar": 4,
+     "spielbar": 7,
      "ausgeschlossen": 0,
-     "fehlerhaft": 3,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 2,
-      "essai interdit sans ancre": 1
-     }
+     "ursachen": {}
     },
     "deckung": {
-     "gesamt": 23,
+     "gesamt": 37,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4,
-      "essai interdit sans ancre": 4
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-12-12",
-   "gesamt": 64,
-   "spielbar": 32,
+   "gesamt": 78,
+   "spielbar": 59,
    "ausgeschlossen": 1,
-   "fehlerhaft": 31,
+   "fehlerhaft": 18,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 20,
-    "schirm illisible": 16,
-    "essai interdit sans ancre": 6,
-    "WRONG ACTOR sans basis": 4,
-    "basis fautif": 4,
-    "lecteur sans konto": 4
+    "WRONG ACTOR sans basis": 18,
+    "basis fautif": 18,
+    "essai interdit sans ancre": 18
    },
    "quellen": {
     "woche3": {
      "gesamt": 33,
-     "spielbar": 10,
+     "spielbar": 32,
      "ausgeschlossen": 1,
-     "fehlerhaft": 22,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 17,
-      "schirm illisible": 16,
-      "lecteur sans konto": 3,
-      "essai interdit sans ancre": 1
-     }
+     "ursachen": {}
     },
     "stoerung": {
      "gesamt": 8,
-     "spielbar": 3,
+     "spielbar": 8,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 3,
-      "essai interdit sans ancre": 1,
-      "lecteur sans konto": 1
-     }
+     "ursachen": {}
     },
     "deckung": {
-     "gesamt": 23,
+     "gesamt": 37,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4,
-      "essai interdit sans ancre": 4
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-12-13",
-   "gesamt": 57,
-   "spielbar": 36,
+   "gesamt": 70,
+   "spielbar": 53,
    "ausgeschlossen": 0,
-   "fehlerhaft": 21,
+   "fehlerhaft": 17,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 14,
-    "schirm illisible": 10,
-    "essai interdit sans ancre": 6,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5,
-    "lecteur sans konto": 3
+    "WRONG ACTOR sans basis": 17,
+    "basis fautif": 17,
+    "essai interdit sans ancre": 17
    },
    "quellen": {
     "woche3": {
      "gesamt": 25,
-     "spielbar": 11,
+     "spielbar": 25,
      "ausgeschlossen": 0,
-     "fehlerhaft": 14,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 11,
-      "schirm illisible": 10,
-      "lecteur sans konto": 3,
-      "essai interdit sans ancre": 2,
-      "WRONG ACTOR sans basis": 1,
-      "basis fautif": 1
-     }
+     "ursachen": {}
     },
     "stoerung": {
      "gesamt": 9,
-     "spielbar": 6,
+     "spielbar": 9,
      "ausgeschlossen": 0,
-     "fehlerhaft": 3,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 3
-     }
+     "ursachen": {}
     },
     "deckung": {
-     "gesamt": 23,
+     "gesamt": 36,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "fehlerhaft": 17,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4,
-      "essai interdit sans ancre": 4
+      "WRONG ACTOR sans basis": 17,
+      "basis fautif": 17,
+      "essai interdit sans ancre": 17
      }
     }
    }
   },
   {
    "tag": "2026-12-14",
-   "gesamt": 114,
-   "spielbar": 44,
+   "gesamt": 127,
+   "spielbar": 109,
    "ausgeschlossen": 0,
-   "fehlerhaft": 70,
+   "fehlerhaft": 18,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 35,
-    "schirm illisible": 33,
-    "schirm hors inventaire": 20,
-    "lecteur sans konto": 19,
-    "essai interdit sans ancre": 12,
-    "WRONG ACTOR sans basis": 9,
-    "basis fautif": 9
+    "WRONG ACTOR sans basis": 18,
+    "basis fautif": 18,
+    "essai interdit sans ancre": 18
    },
    "quellen": {
     "woche3": {
      "gesamt": 79,
-     "spielbar": 19,
+     "spielbar": 79,
      "ausgeschlossen": 0,
-     "fehlerhaft": 60,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "schirm illisible": 33,
-      "aucune recette": 32,
-      "schirm hors inventaire": 20,
-      "lecteur sans konto": 19,
-      "essai interdit sans ancre": 5,
-      "WRONG ACTOR sans basis": 4,
-      "basis fautif": 4
-     }
+     "ursachen": {}
     },
     "stoerung": {
      "gesamt": 11,
-     "spielbar": 6,
+     "spielbar": 11,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 3,
-      "essai interdit sans ancre": 2
-     }
+     "ursachen": {}
     },
     "deckung": {
-     "gesamt": 24,
+     "gesamt": 37,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-12-15",
-   "gesamt": 108,
-   "spielbar": 46,
-   "ausgeschlossen": 0,
-   "fehlerhaft": 62,
+   "gesamt": 129,
+   "spielbar": 102,
+   "ausgeschlossen": 1,
+   "fehlerhaft": 26,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 40,
-    "schirm hors inventaire": 17,
-    "essai interdit sans ancre": 14,
-    "lecteur sans konto": 14,
-    "WRONG ACTOR sans basis": 13,
-    "basis fautif": 13,
-    "schirm illisible": 8
+    "essai interdit sans ancre": 22,
+    "WRONG ACTOR sans basis": 20,
+    "basis fautif": 20,
+    "schirm illisible": 10,
+    "aucune recette": 4
    },
    "quellen": {
     "woche3": {
      "gesamt": 75,
-     "spielbar": 21,
-     "ausgeschlossen": 0,
-     "fehlerhaft": 54,
+     "spielbar": 74,
+     "ausgeschlossen": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 37,
-      "schirm hors inventaire": 17,
-      "lecteur sans konto": 13,
-      "essai interdit sans ancre": 9,
-      "WRONG ACTOR sans basis": 8,
-      "basis fautif": 8,
-      "schirm illisible": 8
-     }
+     "ursachen": {}
     },
     "stoerung": {
      "gesamt": 9,
-     "spielbar": 6,
+     "spielbar": 9,
      "ausgeschlossen": 0,
-     "fehlerhaft": 3,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
+     "schema": 0,
+     "ursachen": {}
+    },
+    "kontrolle": {
+     "gesamt": 8,
+     "spielbar": 0,
+     "ausgeschlossen": 0,
+     "fehlerhaft": 8,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 3,
-      "lecteur sans konto": 1
+      "schirm illisible": 10,
+      "aucune recette": 4,
+      "essai interdit sans ancre": 4,
+      "WRONG ACTOR sans basis": 2,
+      "basis fautif": 2
      }
     },
     "deckung": {
-     "gesamt": 24,
+     "gesamt": 37,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
   },
   {
    "tag": "2026-12-16",
-   "gesamt": 130,
-   "spielbar": 67,
-   "ausgeschlossen": 0,
-   "fehlerhaft": 63,
+   "gesamt": 143,
+   "spielbar": 121,
+   "ausgeschlossen": 4,
+   "fehlerhaft": 18,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 37,
-    "schirm illisible": 34,
-    "schirm hors inventaire": 18,
-    "lecteur sans konto": 15,
-    "essai interdit sans ancre": 11,
-    "WRONG ACTOR sans basis": 8,
-    "basis fautif": 8
+    "WRONG ACTOR sans basis": 18,
+    "basis fautif": 18,
+    "essai interdit sans ancre": 18
    },
    "quellen": {
     "woche3": {
      "gesamt": 97,
-     "spielbar": 43,
-     "ausgeschlossen": 0,
-     "fehlerhaft": 54,
+     "spielbar": 95,
+     "ausgeschlossen": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 34,
-      "schirm illisible": 34,
-      "schirm hors inventaire": 18,
-      "lecteur sans konto": 15,
-      "essai interdit sans ancre": 5,
-      "WRONG ACTOR sans basis": 3,
-      "basis fautif": 3
-     }
+     "ursachen": {}
     },
     "stoerung": {
      "gesamt": 9,
-     "spielbar": 5,
-     "ausgeschlossen": 0,
-     "fehlerhaft": 4,
+     "spielbar": 7,
+     "ausgeschlossen": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "aucune recette": 3,
-      "essai interdit sans ancre": 1
-     }
+     "ursachen": {}
     },
     "deckung": {
-     "gesamt": 24,
+     "gesamt": 37,
      "spielbar": 19,
      "ausgeschlossen": 0,
-     "fehlerhaft": 5,
+     "fehlerhaft": 18,
+     "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "essai interdit sans ancre": 5
+      "WRONG ACTOR sans basis": 18,
+      "basis fautif": 18,
+      "essai interdit sans ancre": 18
      }
     }
    }
@@ -1338,190 +1501,154 @@
   {
    "tag": "2026-12-24",
    "gesamt": 1,
-   "spielbar": 0,
+   "spielbar": 1,
    "ausgeschlossen": 0,
-   "fehlerhaft": 1,
+   "fehlerhaft": 0,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
-   "ursachen": {
-    "lecteur sans konto": 1,
-    "schirm hors inventaire": 1
-   },
+   "ursachen": {},
    "quellen": {
     "regression": {
      "gesamt": 1,
-     "spielbar": 0,
+     "spielbar": 1,
      "ausgeschlossen": 0,
-     "fehlerhaft": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "lecteur sans konto": 1,
-      "schirm hors inventaire": 1
-     }
+     "ursachen": {}
     }
    }
   },
   {
    "tag": "2026-12-25",
    "gesamt": 1,
-   "spielbar": 0,
+   "spielbar": 1,
    "ausgeschlossen": 0,
-   "fehlerhaft": 1,
+   "fehlerhaft": 0,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
-   "ursachen": {
-    "schirm hors inventaire": 1
-   },
+   "ursachen": {},
    "quellen": {
     "regression": {
      "gesamt": 1,
-     "spielbar": 0,
+     "spielbar": 1,
      "ausgeschlossen": 0,
-     "fehlerhaft": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "schirm hors inventaire": 1
-     }
+     "ursachen": {}
     }
    }
   },
   {
    "tag": "2026-12-26",
    "gesamt": 1,
-   "spielbar": 0,
+   "spielbar": 1,
    "ausgeschlossen": 0,
-   "fehlerhaft": 1,
+   "fehlerhaft": 0,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
-   "ursachen": {
-    "lecteur sans konto": 1,
-    "schirm hors inventaire": 1,
-    "schirm illisible": 1
-   },
+   "ursachen": {},
    "quellen": {
     "regression": {
      "gesamt": 1,
-     "spielbar": 0,
+     "spielbar": 1,
      "ausgeschlossen": 0,
-     "fehlerhaft": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "lecteur sans konto": 1,
-      "schirm hors inventaire": 1,
-      "schirm illisible": 1
-     }
+     "ursachen": {}
     }
    }
   },
   {
    "tag": "2026-12-31",
    "gesamt": 1,
-   "spielbar": 0,
+   "spielbar": 1,
    "ausgeschlossen": 0,
-   "fehlerhaft": 1,
+   "fehlerhaft": 0,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
-   "ursachen": {
-    "lecteur sans konto": 1,
-    "schirm hors inventaire": 1
-   },
+   "ursachen": {},
    "quellen": {
     "regression": {
      "gesamt": 1,
-     "spielbar": 0,
+     "spielbar": 1,
      "ausgeschlossen": 0,
-     "fehlerhaft": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "lecteur sans konto": 1,
-      "schirm hors inventaire": 1
-     }
+     "ursachen": {}
     }
    }
   },
   {
    "tag": "2027-01-04",
    "gesamt": 2,
-   "spielbar": 0,
+   "spielbar": 2,
    "ausgeschlossen": 0,
-   "fehlerhaft": 2,
+   "fehlerhaft": 0,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
-   "ursachen": {
-    "schirm hors inventaire": 4,
-    "lecteur sans konto": 2,
-    "aucune recette": 1,
-    "schirm illisible": 1
-   },
+   "ursachen": {},
    "quellen": {
     "regression": {
      "gesamt": 2,
-     "spielbar": 0,
+     "spielbar": 2,
      "ausgeschlossen": 0,
-     "fehlerhaft": 2,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "schirm hors inventaire": 4,
-      "lecteur sans konto": 2,
-      "aucune recette": 1,
-      "schirm illisible": 1
-     }
+     "ursachen": {}
     }
    }
   },
   {
    "tag": "2027-01-06",
    "gesamt": 3,
-   "spielbar": 0,
+   "spielbar": 3,
    "ausgeschlossen": 0,
-   "fehlerhaft": 3,
+   "fehlerhaft": 0,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
-   "ursachen": {
-    "schirm hors inventaire": 3,
-    "schirm illisible": 3,
-    "aucune recette": 2,
-    "lecteur sans konto": 1
-   },
+   "ursachen": {},
    "quellen": {
     "regression": {
      "gesamt": 3,
-     "spielbar": 0,
+     "spielbar": 3,
      "ausgeschlossen": 0,
-     "fehlerhaft": 3,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "schirm hors inventaire": 3,
-      "schirm illisible": 3,
-      "aucune recette": 2,
-      "lecteur sans konto": 1
-     }
+     "ursachen": {}
     }
    }
   },
   {
    "tag": "2027-01-07",
    "gesamt": 1,
-   "spielbar": 0,
+   "spielbar": 1,
    "ausgeschlossen": 0,
-   "fehlerhaft": 1,
+   "fehlerhaft": 0,
+   "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
-   "ursachen": {
-    "essai interdit sans ancre": 1,
-    "schirm illisible": 1
-   },
+   "ursachen": {},
    "quellen": {
     "regression": {
      "gesamt": 1,
-     "spielbar": 0,
+     "spielbar": 1,
      "ausgeschlossen": 0,
-     "fehlerhaft": 1,
+     "fehlerhaft": 0,
+     "nurTrocken": 0,
      "schema": 0,
-     "ursachen": {
-      "essai interdit sans ancre": 1,
-      "schirm illisible": 1
-     }
+     "ursachen": {}
     }
    }
   }

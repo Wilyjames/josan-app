@@ -31,6 +31,7 @@ import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, QUELLEN, WINTERTAGE, FENSTER, RACINE } from "./geste-schema.mjs";
 import { ordneTag, fensterTage } from "./ecran/tagesplan.mjs";
 import { pruefeGesteAmSchirm, inventarLesen } from "./ecran/pruefen.mjs";
+import { katalogLesen } from "./ecran/rezepte.mjs";
 
 export const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json";
 
@@ -47,6 +48,9 @@ export const URSACHEN = Object.freeze([
   ["n'est pas un id de vue de l'app", "schirm hors inventaire"],
   ["onglet du Mitarbeiter sans adresse", "onglet sans adresse"],
   [/écran non nommé|écran illisible/, "schirm illisible"],
+  [/aucune porte connue pour l'écran P5|qui n'est ni une vue ni un onglet/, "porte P5 inconnue"],
+  ["recette à écrire", "recette à écrire"],
+  ["exige des valeurs que le geste ne porte pas", "gabarit sans valeurs"],
   ["aucune recette", "aucune recette"],
   [/sorte inconnue/, "pas de sorte inconnue"],
   [/^pas \d+ : (klick|doppelklick|fuelle|waehle|warte|lies) sans ancre/, "pas sans ancre"],
@@ -75,7 +79,7 @@ const geordnet = (zaehler) => Object.fromEntries(
   Object.entries(zaehler).sort((a, b) => (b[1] - a[1]) || (a[0] < b[0] ? -1 : 1)),
 );
 
-const leererEimer = () => ({ gesamt: 0, spielbar: 0, ausgeschlossen: 0, fehlerhaft: 0, schema: 0, ursachen: {} });
+const leererEimer = () => ({ gesamt: 0, spielbar: 0, ausgeschlossen: 0, fehlerhaft: 0, nurTrocken: 0, schema: 0, ursachen: {} });
 
 /**
  * LA MESURE, pure et déterministe : lit le Drehbuch, passe le juge de K9 sur
@@ -86,6 +90,10 @@ const leererEimer = () => ({ gesamt: 0, spielbar: 0, ausgeschlossen: 0, fehlerha
 export function joubarBerechnen(dir = DREHBUCH_DIR) {
   const { gesten, fehler: schema } = liesDrehbuch(dir);
   const inventar = inventarLesen();
+  // Le catalogue des gabarits, comme le CLI du juge le charge : une famille
+  // gagnée y rend jouables tous les gestes qui la nomment.
+  const kat = katalogLesen();
+  const katalog = kat.rezepte;
 
   // Les fautes de schéma retrouvent leur jour et leur source par le nom du
   // fichier qui les porte ; le reste (ids en double, nach absent) va à part.
@@ -113,9 +121,12 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
       const eimer = quellen[q] || (quellen[q] = leererEimer());
       eimer.gesamt++;
       if (g.ecran && g.ecran.spielbar === false) { eimer.ausgeschlossen++; continue; }
-      const fehler = pruefeGesteAmSchirm(g, { inventar });
+      const fehler = pruefeGesteAmSchirm(g, { inventar, katalog });
       if (!fehler.length) { eimer.spielbar++; continue; }
       eimer.fehlerhaft++;
+      // La même règle que le juge (pruefeTag) : la seule faute « recette à
+      // écrire » laisse le geste jouable à blanc, pas au jeu réel.
+      if (fehler.length === 1 && fehler[0].startsWith("recette à écrire")) eimer.nurTrocken++;
       for (const satz of fehler) zaehle(eimer, satz);
     }
     for (const [q, n] of schemaProTag.get(tag) || []) (quellen[q] || (quellen[q] = leererEimer())).schema = n;
@@ -127,7 +138,7 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
     return {
       tag,
       gesamt: summe("gesamt"), spielbar: summe("spielbar"), ausgeschlossen: summe("ausgeschlossen"),
-      fehlerhaft: summe("fehlerhaft"), schema: summe("schema"), ordnung: ordnung.length,
+      fehlerhaft: summe("fehlerhaft"), nurTrocken: summe("nurTrocken"), schema: summe("schema"), ordnung: ordnung.length,
       ursachen: geordnet(tagesUrsachen),
       quellen: inReihe,
     };
@@ -139,15 +150,16 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
   const quellenGesamt = {};
   for (const t of tage) for (const [q, e] of Object.entries(t.quellen)) {
     const z = quellenGesamt[q] || (quellenGesamt[q] = leererEimer());
-    for (const k of ["gesamt", "spielbar", "ausgeschlossen", "fehlerhaft", "schema"]) z[k] += e[k];
+    for (const k of ["gesamt", "spielbar", "ausgeschlossen", "fehlerhaft", "nurTrocken", "schema"]) z[k] += e[k];
     for (const [u, n] of Object.entries(e.ursachen)) z.ursachen[u] = (z.ursachen[u] || 0) + n;
   }
   for (const q of Object.keys(quellenGesamt)) quellenGesamt[q].ursachen = geordnet(quellenGesamt[q].ursachen);
   const gesamt = summe("gesamt"), spielbar = summe("spielbar");
   const prozent = gesamt ? Math.round((spielbar / gesamt) * 1000) / 10 : 0;
   const synthese = {
-    text: `jouables ${spielbar}/${gesamt} (${String(prozent).replace(".", ",")} %), écartés ${summe("ausgeschlossen")}, fautifs ${summe("fehlerhaft")}, fautes de schéma ${summe("schema") + schemaSonstige.length}, fautes d'ordre ${summe("ordnung")}, sur ${tage.length} jours`,
+    text: `jouables ${spielbar}/${gesamt} (${String(prozent).replace(".", ",")} %), à blanc ${summe("nurTrocken")} de plus (recette à écrire), écartés ${summe("ausgeschlossen")}, fautifs ${summe("fehlerhaft")}, fautes de schéma ${summe("schema") + schemaSonstige.length}, fautes d'ordre ${summe("ordnung")}, sur ${tage.length} jours`,
     gesamt, spielbar, prozent,
+    nurTrocken: summe("nurTrocken"),
     ausgeschlossen: summe("ausgeschlossen"), fehlerhaft: summe("fehlerhaft"),
     schema: summe("schema") + schemaSonstige.length, ordnung: summe("ordnung"),
     tageGesamt: tage.length, tageFertig: tage.filter((t) => t.gesamt > 0 && !t.fehlerhaft && !t.schema && !t.ordnung).length,
@@ -156,7 +168,8 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
     ursachen: geordnet(ursachenGesamt),
     quellen: Object.fromEntries([...QUELLEN, "?"].filter((q) => quellenGesamt[q]).map((q) => [q, quellenGesamt[q]])),
   };
-  return { tage, synthese, schemaSonstige };
+  const rezepte = { familien: [...katalog.keys()].sort(), fehler: kat.fehler };
+  return { tage, synthese, rezepte, schemaSonstige };
 }
 
 /** La tête mesurée : celle de l'arbre, et celle du socle si le dépôt la connaît. */
@@ -179,6 +192,7 @@ export function joubarTabelle(dir = DREHBUCH_DIR, { jetzt = () => new Date().toI
     gemessenAm: jetzt(),
     ...kopfLesen(wurzel),
     synthese: r.synthese,
+    rezepte: r.rezepte,
     tage: r.tage,
     schemaSonstige: r.schemaSonstige,
   };
@@ -193,7 +207,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   writeFileSync(ziel, JSON.stringify(t, null, 1) + "\n");
   if (!still) for (const x of t.tage) {
     const q = Object.entries(x.quellen).map(([k, e]) => `${k} ${e.spielbar}/${e.gesamt}`).join(", ");
-    console.log(`${x.tag} : ${x.spielbar}/${x.gesamt} jouable(s)${x.ausgeschlossen ? `, ${x.ausgeschlossen} écarté(s)` : ""}${x.schema ? `, ${x.schema} faute(s) de schéma` : ""}${x.ordnung ? `, ${x.ordnung} faute(s) d'ordre` : ""}${q ? ` (${q})` : " (aucun fichier)"}`);
+    console.log(`${x.tag} : ${x.spielbar}/${x.gesamt} jouable(s)${x.nurTrocken ? `, ${x.nurTrocken} à blanc` : ""}${x.ausgeschlossen ? `, ${x.ausgeschlossen} écarté(s)` : ""}${x.schema ? `, ${x.schema} faute(s) de schéma` : ""}${x.ordnung ? `, ${x.ordnung} faute(s) d'ordre` : ""}${q ? ` (${q})` : " (aucun fichier)"}`);
   }
   console.log(`LAUF 4 · joubar : ${t.synthese.text} ; tête ${String(t.sockel || t.kopf || "?").slice(0, 9)} ; écrit ${ZIEL_REL}`);
 }
