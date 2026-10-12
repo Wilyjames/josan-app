@@ -67,8 +67,8 @@
       "quelle": "stoerung",
       "herkunft": "K7 stoerung S21",
       "modul": "rechte",
-      "tor": "stammdaten.rechtUmschalten",
-      "torOrt": "src/legacy/App.jsx:18004",
+      "tor": "rechte.schreibrechtSetzen",
+      "torOrt": "src/legacy/App.jsx:2396",
       "eingabe": {
         "bereich": "Kosten-Zuordnung",
         "rolle": "Statistiker",
@@ -134,7 +134,15 @@
           "verlauf"
         ]
       },
-      "text": "Le Master retire au Statistiker le droit d'écrire la Kosten-Zuordnung, session ouverte"
+      "text": "Le Master retire au Statistiker le droit d'écrire la Kosten-Zuordnung, session ouverte",
+      "torImSweep": false,
+      "rezept": {
+        "familie": "schreibrecht-entziehen",
+        "anker": [
+          "stammdaten.schreibrechte"
+        ]
+      },
+      "torSchreiber": "App.setStammdaten"
     },
     {
       "id": "2026-12-16|statistiker|glocke-entzogen|kosten#stoerung",
@@ -255,7 +263,13 @@
           "verlauf"
         ]
       },
-      "text": "Sans recharger, le Statistiker confirme une Zuordnung : refus de la porte"
+      "text": "Sans recharger, le Statistiker confirme une Zuordnung : refus de la porte",
+      "rezept": {
+        "familie": "zuordnung-refus",
+        "anker": [
+          "statistiker-vorschlag-entscheiden"
+        ]
+      }
     },
     {
       "id": "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung",
@@ -330,8 +344,8 @@
       "quelle": "stoerung",
       "herkunft": "K7 stoerung S21",
       "modul": "rechte",
-      "tor": "stammdaten.rechteStandard",
-      "torOrt": "src/legacy/App.jsx:18007",
+      "tor": "rechte.schreibrechtZuruecksetzen",
+      "torOrt": "src/legacy/App.jsx:2396",
       "eingabe": {
         "bereich": "Kosten-Zuordnung",
         "geste": "Standard"
@@ -386,7 +400,15 @@
           "verlauf"
         ]
       },
-      "text": "Rückweg : le Master rend le droit (Standard)"
+      "text": "Rückweg : le Master rend le droit (Standard)",
+      "torImSweep": false,
+      "rezept": {
+        "familie": "schreibrecht-standard",
+        "anker": [
+          "stammdaten.schreibrechte"
+        ]
+      },
+      "torSchreiber": "App.setStammdaten"
     },
     {
       "id": "2026-12-16|statistiker|glocke-erhalten|kosten#stoerung",
@@ -512,7 +534,13 @@
           "verlauf"
         ]
       },
-      "text": "Le même geste passe, et ne change rien"
+      "text": "Le même geste passe, et ne change rien",
+      "rezept": {
+        "familie": "zuordnung-wiederholt",
+        "anker": [
+          "statistiker-vorschlag-entscheiden"
+        ]
+      }
     },
     {
       "id": "2026-12-16|teamleiter|verlauf-lesen|recht-kosten#stoerung",

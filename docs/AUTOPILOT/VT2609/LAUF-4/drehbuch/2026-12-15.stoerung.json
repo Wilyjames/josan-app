@@ -185,7 +185,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "mitarbeiter-krank",
-          "wert": "genehmigt"
+          "wert": "genehmigt",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "lohn",
@@ -305,7 +306,13 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung libère M10 de sa Schicht du jour"
+      "text": "L'Einsatzleitung libère M10 de sa Schicht du jour",
+      "rezept": {
+        "familie": "einsatz-freigabe",
+        "anker": [
+          "einsatzleiter-freigabe-decider"
+        ]
+      }
     },
     {
       "id": "2026-12-15|einsatzleiter|wochenplan-lesen|B08-1512#stoerung",
@@ -532,7 +539,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "schale-glocke-panel",
-          "wert": "Krankmeldung genehmigt"
+          "wert": "Krankmeldung genehmigt",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [],

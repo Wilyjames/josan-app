@@ -196,7 +196,13 @@
           "statistik"
         ]
       },
-      "text": "Estimer sans chiffre est refusé"
+      "text": "Estimer sans chiffre est refusé",
+      "rezept": {
+        "familie": "panne-schaetzen-ohne-kosten",
+        "anker": [
+          "fuhrpark-panne-schaetzen"
+        ]
+      }
     },
     {
       "id": "2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung",
@@ -263,7 +269,13 @@
           "statistik"
         ]
       },
-      "text": "Le Fuhrpark estime la réparation à 180 €"
+      "text": "Le Fuhrpark estime la réparation à 180 €",
+      "rezept": {
+        "familie": "panne-schaetzen",
+        "anker": [
+          "fuhrpark-panne-schaetzen"
+        ]
+      }
     },
     {
       "id": "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung",
@@ -419,7 +431,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "plan.fg-indikator",
-          "wert": "Fahrer Sarah Collins"
+          "wert": "Fahrer Sarah Collins",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [],

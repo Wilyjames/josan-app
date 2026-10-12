@@ -85,7 +85,13 @@
           "lohn"
         ]
       },
-      "text": "L'Einsatzleitung ajoute M10 au Restabbau de B03 pour aller plus vite"
+      "text": "L'Einsatzleitung ajoute M10 au Restabbau de B03 pour aller plus vite",
+      "rezept": {
+        "familie": "zeile-hinzufuegen",
+        "anker": [
+          "wochenplan.zeile"
+        ]
+      }
     },
     {
       "id": "2026-12-10|mitarbeiter|glocke-lesen|neue-schicht-B03-M10#stoerung",
@@ -115,7 +121,8 @@
           "schirm": "ma:plan",
           "anker": "schale-glocke-panel",
           "wert": "VT2609-B03 Karlsruhe 06:00-12:00",
-          "zustand": "ungelesen"
+          "zustand": "ungelesen",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [],
@@ -246,7 +253,7 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "schale-glocke-panel",
           "wert": "Tobias Reim · abgelehnt"
         }
@@ -343,7 +350,13 @@
           "lohn"
         ]
       },
-      "text": "Retirer la ligne sans motif efface une réponse de Mitarbeiter : la porte la refuse (refus « ohne_grund »)"
+      "text": "Retirer la ligne sans motif efface une réponse de Mitarbeiter : la porte la refuse (refus « ohne_grund »)",
+      "rezept": {
+        "familie": "zeile-entfernen-ohne-grund",
+        "anker": [
+          "kasten.zeile-loeschen"
+        ]
+      }
     },
     {
       "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-abbau-M10#stoerung",
@@ -391,7 +404,22 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "bestaetigung.zeile",
-          "wert": "B03 06:00-12:00"
+          "wert": "B03 06:00-12:00",
+          "konto": "p-vt2609-m10"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "bestaetigung.zeile",
+          "wert": "B03 06:00-12:00",
+          "konto": "p-vt2609-m08"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "bestaetigung.zeile",
+          "wert": "B03 06:00-12:00",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [
@@ -424,7 +452,13 @@
           "lohn"
         ]
       },
-      "text": "Rückweg : la ligne de M10 part avec son motif ; les confirmations de M08 et M11 ne glissent pas"
+      "text": "Rückweg : la ligne de M10 part avec son motif ; les confirmations de M08 et M11 ne glissent pas",
+      "rezept": {
+        "familie": "zeile-entfernen",
+        "anker": [
+          "wochenplan.zeile"
+        ]
+      }
     },
     {
       "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-abbau#stoerung",
@@ -459,7 +493,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "wert": "aucune Schicht le 10.12"
+          "wert": "aucune Schicht le 10.12",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [],
@@ -523,7 +558,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "zeiterfassung",
+          "schirm": "durchfuehrung › zeiterfassung",
           "anker": "ze-zeile",
           "wert": "B03 10.12 · M08 · M11"
         }

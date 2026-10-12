@@ -190,7 +190,15 @@
           "verlauf"
         ]
       },
-      "text": "Sur sa page lue à 09:00, la Lohnbuchhaltung pose la Steuerklasse 4 : la collision est nommée et rien n'est écrit"
+      "text": "Sur sa page lue à 09:00, la Lohnbuchhaltung pose la Steuerklasse 4 : la collision est nommée et rien n'est écrit",
+      "rezept": {
+        "familie": "steuerklasse-veraltet",
+        "schirm": "loehne",
+        "anker": [
+          "lohn-stundenloehne"
+        ],
+        "ankerQuelle": "inventaire BE|lohn|lohn-stundenloehne"
+      }
     },
     {
       "id": "2026-11-27|lohn|stundenloehne-neu-lesen|M13#stoerung",

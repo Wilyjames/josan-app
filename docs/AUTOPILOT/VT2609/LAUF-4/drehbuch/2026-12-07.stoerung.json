@@ -155,7 +155,16 @@
         "zuordnung": "VT2609-B05 Darmstadt (Statistiker, 01.12)",
         "betragNeu": "165,00 €",
         "motif": "Altreifenentsorgung laut Rechnung",
-        "weg": "écran fzkosten en lecture, puis la base avec sa session"
+        "weg": "écran fzkosten en lecture, puis la base avec sa session",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:fuhrpark"
+          },
+          "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -201,7 +210,13 @@
           "verlauf"
         ]
       },
-      "text": "La Verwaltung, qui voit les Kfz-Kosten, veut porter la même ligne à 165 € : l'écran est en lecture et la base refuse"
+      "text": "La Verwaltung, qui voit les Kfz-Kosten, veut porter la même ligne à 165 € : l'écran est en lecture et la base refuse",
+      "rezept": {
+        "familie": "kfzkosten-falscher-akteur",
+        "anker": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
     },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",

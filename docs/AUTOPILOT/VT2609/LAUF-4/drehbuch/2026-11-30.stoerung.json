@@ -254,7 +254,13 @@
           "smart"
         ]
       },
-      "text": "Le profil Fahrgemeinschaft prépare le trajet du samedi 05.12 avec M13 au volant : refus nommé"
+      "text": "Le profil Fahrgemeinschaft prépare le trajet du samedi 05.12 avec M13 au volant : refus nommé",
+      "rezept": {
+        "familie": "fahrt-anlegen-refus",
+        "anker": [
+          "fg.reiter-fahrten"
+        ]
+      }
     },
     {
       "id": "2026-11-30|fuhrpark|fuehrerschein-korrigieren|M13#stoerung",
