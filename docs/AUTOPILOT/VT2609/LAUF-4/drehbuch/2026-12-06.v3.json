@@ -2049,7 +2049,7 @@
       "prosa": "Kraftstoff-Anfrage nr 31 pour M03, VT2609-B01 Frankfurt · offline sans km → refus",
       "text": "M03 envoie hors ligne la Kraftstoff-Anfrage nr 31 pour VT2609-B01 Frankfurt, sans kilomètres",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 31,
@@ -3602,7 +3602,7 @@
       "prosa": "Kraftstoff-Anfrage nr 12 pour M11, VT2609-B03 Karlsruhe, 500 € · Umweg",
       "text": "M11 demande 500 € de Kraftstoff (Anfrage nr 12) pour sa Schicht sur VT2609-B03 Karlsruhe (Umweg)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 12,
@@ -5574,7 +5574,7 @@
       "prosa": "M15 dépose le Tankbeleg de l'Anfrage nr 24 : 500 €",
       "text": "M15 dépose le Tankbeleg de l'Anfrage nr 24 : 500 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 24,
@@ -5867,7 +5867,7 @@
       "prosa": "Anfrage nr 12 libérée : 500 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 12 de M11 : 500 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 12,
@@ -6212,7 +6212,7 @@
       "prosa": "Beleg nr 15 contrôlé : 300 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 15 (M12) : 300 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 15,
@@ -6312,7 +6312,7 @@
       "prosa": "Correction du Monatsabschluss NOVEMBRE après coup : corrections tentées sur Ist, Büro, Lohnabzug, Statistik Kosten, Rechnung Zeitraum, Unterkunft, Fuhrpark → 0 changement, 0 faux Verlauf, 0 notification ; Freigabe retirée avec motif ; corriger ; recalcul ; Nachweise ; DATEV ; Statistik ; redonner la Freigabe ; refermer",
       "text": "Le Kraftstoff tente une retenue de carburant sur la paie de novembre : refusée, le refus nomme la sortie (décembre)",
       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2541",
+      "torOrt": "src/modules/kraftstoff/repository.js:2565",
       "eingabe": {
         "maId": "m03",
         "monat": "2026-11",
@@ -6463,7 +6463,7 @@
       "prosa": "Beleg nr 16 contrôlé : 300 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 16 (M12) : 300 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 16,
@@ -6640,7 +6640,7 @@
       "prosa": "Anfrage nr 31 REFUSÉE : offline sans km → refus",
       "text": "Le Kraftstoff refuse l'Anfrage nr 31 de M03 avec son motif : offline sans km → refus",
       "tor": "kraftstoffRepository.ablehnen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2497",
+      "torOrt": "src/modules/kraftstoff/repository.js:2521",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:424 « ✕ Ablehnen » (Ablehnungsgrund Pflicht)",
       "eingabe": {
         "nr": 31,
@@ -6814,7 +6814,7 @@
       "prosa": "Anfrage nr 31 REFUSÉE : offline sans km → refus",
       "text": "Essai du motif manquant : le refus de l'Anfrage nr 31 sans motif est refusé",
       "tor": "kraftstoffRepository.ablehnen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2497",
+      "torOrt": "src/modules/kraftstoff/repository.js:2521",
       "eingabe": {
         "nr": 31,
         "maId": "m03",

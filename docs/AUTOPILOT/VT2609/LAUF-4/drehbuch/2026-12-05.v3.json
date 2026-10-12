@@ -1579,7 +1579,7 @@
       "prosa": "Kraftstoff-Anfrage nr 30 pour M09, VT2609-B02 Mannheim · confirmed shift obligatoire → refus",
       "text": "M09 tente la Kraftstoff-Anfrage nr 30 pour VT2609-B02 Mannheim sur une Schicht pas encore confirmée : la porte refuse",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:485 carte de Schicht « ⛔ nicht bestätigt » (étape ①)",
       "eingabe": {
         "nr": 30,
@@ -4259,7 +4259,7 @@
       "prosa": "Kraftstoff-Anfrage nr 24 pour M15, VT2609-B06 Nürnberg, 500 € · OCR correct",
       "text": "M15 demande 500 € de Kraftstoff (Anfrage nr 24) pour sa Schicht sur VT2609-B06 Nürnberg (OCR correct)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 24,
@@ -5902,7 +5902,7 @@
       "prosa": "M12 dépose le Tankbeleg de l'Anfrage nr 15 : 300 €",
       "text": "M12 dépose le Tankbeleg de l'Anfrage nr 15 : 300 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 15,
@@ -5997,7 +5997,7 @@
       "prosa": "M12 dépose le Tankbeleg de l'Anfrage nr 16 : 300 €",
       "text": "M12 dépose le Tankbeleg de l'Anfrage nr 16 : 300 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 16,
@@ -6492,7 +6492,7 @@
       "prosa": "Beleg nr 19 contrôlé : 200 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 19 (M01) : 200 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 19,
@@ -6592,7 +6592,7 @@
       "prosa": "Beleg nr 22 contrôlé : 250 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 22 (M07) : 250 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 22,
@@ -6692,7 +6692,7 @@
       "prosa": "Beleg nr 23 contrôlé : 250 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 23 (M07) : 250 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 23,
@@ -6792,7 +6792,7 @@
       "prosa": "Anfrage nr 24 libérée : 500 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 24 de M15 : 500 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 24,
