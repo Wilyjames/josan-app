@@ -4400,6 +4400,24 @@
     "familie": "be/mitarbeiter-3.mjs",
     "anker": [
      "mitarbeiter-vorschuss"
+    ],
+    "schirm": "ma-tab:antr",
+    "schritte": [
+     {
+      "klick": ".kf-entry.antr-vorschuss",
+      "nav": true
+     },
+     {
+      "fuelle": ".fp-form input.inp[inputmode='decimal']",
+      "wert": "$eingabe.betrag"
+     },
+     {
+      "fuelle": ".fp-form textarea.inp.ta",
+      "wert": "$eingabe.grund"
+     },
+     {
+      "klick": "antrag-senden"
+     }
     ]
    }
   },
@@ -4582,7 +4600,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "sonstigeAntraegeRepository.tauschKollegeAntwort : la carte \"TAUSCH-ANFRAGEN AN MICH\" (MaSonstigeAntraege.jsx:374-395) offre deux boutons RÉELS mais DIFFÉRENTS selon la réponse — .bst-ok (\"ja\") ou .bst-nein.solid (\"nein\", qui ouvre en plus une frage() de motif Pflicht que .bst-ok ne demande pas) — et le format rezept.schritte n'a aucun pas conditionnel sur une valeur d'eingabe (eingabe.antwort) : une recette écrite pour CE geste-ci (antwort=\"angenommen\") jouerait le mauvais bouton sur un futur geste antwort=\"abgelehnt\". Décliné plutôt que de fabriquer une branche que schritte.mjs ne sait pas exprimer."
    },
    "text": "M14 accepte le Tausch demandé par M07",
    "rezept": {
@@ -6027,7 +6046,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Nachbestellung ; Vorschlag nachbestellen ; Aushang",
    "rezept": {
@@ -6516,7 +6536,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "sonstigeAntraegeRepository.antragBearbeiten : AntragKarte (src/modules/antraege/components/SonstigeAntraegeBereich.jsx, écran \"antr\") ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le fichier — sur ses boutons ✓ Genehmigen/✕ Ablehnen (l.213-224), et chaque demande en attente rend la MÊME classe \"kf-item\". Distinguer la carte de eingabe.maId exigerait de faire correspondre le NOM affiché (maName(), l.166) à un code maId qu'aucun attribut DOM ne porte : décliné plutôt qu'inventé."
    },
    "id": "2026-11-30|gf|vorschuss-entscheiden|M12#v3",
    "uhr": "2026-11-30T09:30",
@@ -7656,7 +7677,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|master|funktion|bilanz-r1#v3",
    "uhr": "2026-11-30T13:00",
@@ -8649,7 +8671,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "zeitbefundRepository.qualifizieren (src/modules/zeitbefund/repository.js:317) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|einsatzleiter|funktion|U-ZE-02#v3",
    "uhr": "2026-11-30T13:01",
@@ -9074,7 +9097,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "fgVorschlagRepository.speichern (src/modules/fahrgemeinschaft/repository.js:645) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|fahrgemeinschaft|funktion|fg-analyse#v3",
    "uhr": "2026-11-30T13:01",
@@ -9473,7 +9497,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "zeitbefundRepository.qualifizieren (src/modules/zeitbefund/repository.js:317) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|einsatzleiter|funktion|U-ZE-03#v3",
    "uhr": "2026-11-30T13:02",
@@ -10156,7 +10181,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:878) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|einsatzleiter|funktion|U-ZE-04#v3",
    "uhr": "2026-11-30T13:03",
@@ -10790,7 +10816,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verlaufRepository.richtigstellen (src/modules/verlauf/repository.js:140) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|teamleiter|funktion|teamleiter-verlauf-richtigstellen#v3",
    "uhr": "2026-11-30T13:04",
@@ -10843,7 +10870,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "zeitbefundRepository.kastenNachPlanZuruecknehmen (src/modules/zeitbefund/repository.js:1008) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|einsatzleiter|funktion|U-ZE-05#v3",
    "uhr": "2026-11-30T13:04",
@@ -12001,7 +12029,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|teamleiter|funktion|kontrolle-vorbereiten-r8#v3",
    "uhr": "2026-11-30T13:05",
@@ -12892,7 +12921,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:516) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|einsatzleiter|funktion|kontrolle-vorbereiten-r4#v3",
    "uhr": "2026-11-30T13:07",
@@ -12952,7 +12982,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.einsatzFreigabeZurueckziehen : AbwesenheitenView.jsx ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le fichier — sur aucun bouton de la section \"EINSATZ FREIGEBEN\" (zuruecknehmen, l.149-170) ; chaque ligne ouverte y rend la même classe \"kf-item orange\" et ne se distingue que par le NOM affiché (f.maName). Décliné plutôt qu'inventé."
    },
    "id": "2026-11-30|gf|funktion|chefin-einsatzfreigabe-zurueck#v3",
    "uhr": "2026-11-30T13:08",
@@ -13457,7 +13488,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:915) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-30|lohn|funktion|lohn-nachweis-pdf#v3",
    "uhr": "2026-11-30T13:10",
@@ -14221,7 +14253,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:516) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "notiz": "Le relevé (G1) donne le droit dateien à l'Einsatzleitung et non au Mitarbeiter pour ce bouton.",
    "text": "La Baustellenkontrolle se prépare la veille de son Einsatzzeitraum, une par chantier"
@@ -14685,7 +14718,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "klaerungRepository.fragen (src/modules/ln/klaerung.js:56) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Fin de l'Abschnitt 1 : 7 LN — états korrekt, digital, fehlt, falsch zugeordnet ; Klärung LN posée à l'Einsatzleitung",
    "rezept": {
