@@ -106,7 +106,7 @@
       "datei": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "art": "defaut",
       "jsonl": true,
-      "elemente": 98
+      "elemente": 104
     },
     {
       "id": "docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl",
@@ -167,7 +167,7 @@
   ],
   "summe": {
     "defaut|histoire": 270,
-    "defaut|element": 133,
+    "defaut|element": 135,
     "szenario|histoire": 496,
     "szenario|element": 106,
     "szenario|geste": 6,
@@ -27718,6 +27718,63 @@
         "code": "retire",
         "texte": "Levée du constat de la ligne 103 : le défaut (le mot undefined dans les preuves du banc) est corrigé à la source (aufrufer.mjs) et les preuves gelées (BEWEIS-BANC-2026-11-26.jsonl et 27) régénérées par une session sœur (commit 40da4bbda sur v2-socle) ; audit-schirm-rendu.test.js passe 183/183.",
         "preuve": "commit 40da4bbda ; src/__tests__/audit-schirm-rendu.test.js, 183/183 vert"
+      }
+    },
+    {
+      "id": "DEF:VT2609#99",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 99",
+      "titel": "UN IMPORT FAIT POUR LIRE UN DRAPEAU DE MIGRATION REMPLACE EN SILENCE LE window.storage QU UN APPELANT AVAIT POSE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-backup-restaurer",
+      "tag": "2026-12-06",
+      "profil": "master",
+      "pruefen": "Au banc : en mode équipe avec un window.storage posé par l'appelant, la première clé lue hors DEMO déclenche ladeKonfig() → import de supabase.js, qui REPOSE window.storage sans garde et remplace la doublure. Mesuré : S94 à 21,4 s au lieu de quelques centaines de ms, et plus d'effet au second passage (l'import est en cache). La garde attendue : supabase.js ne pose pas window.storage par-dessus un storage déjà posé.",
+      "code": [
+        "src/data/backendFlag.js:51",
+        "src/supabase.js:174",
+        "src/supabase.js:182"
+      ],
+      "symbole": [
+        {
+          "datei": "src/data/backendFlag.js",
+          "symbol": "ladeKonfig"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "explication": "Constat du contrôle vitest de la nuit (K0/phase A) : un import fait pour lire un drapeau de migration écrase en silence le window.storage d'un appelant. Classe B : le banc et l'écran ne lisent plus le même magasin. Traité avec les correctifs d'après test si la garde n'est pas posée avant."
+      }
+    },
+    {
+      "id": "DEF:VT2609#101",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 101",
+      "titel": "PENDANT UNE A DEUX HEURES AU DEBUT DE CHAQUE JOUR LOCAL, LA SEMAINE D AUJOURD HUI N EST PAS CELLE QUE L ECRAN DU MITARBEITER TROUVE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "pruefen": "Au banc, horloge posée entre minuit et 2 h, heure de Berlin : weekIndexForDate compare isoDay (accesseurs LOCAUX) à revDate (relecture d'une date seule en minuit UTC) et rend -1 — l'écran du Mitarbeiter ne trouve pas la semaine d'aujourd'hui pendant une à deux heures au début de chaque jour local. Mesuré : S29 rouge le 11.10 à 2 h de Berlin, vert le 12.10 à la même heure sans qu'une ligne ait changé.",
+      "code": [
+        "src/lib/dates.js:15",
+        "src/lib/dates.js:59",
+        "src/lib/woche.js:991",
+        "src/legacy/App.jsx:13432"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/woche.js",
+          "symbol": "weekIndexForDate"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "explication": "Même famille que W532-K14 (un jour lu comme un instant) mais côté CLIENT : isoDay écrit en heure locale, revDate relit en UTC, et la comparaison ment au petit matin. Le LAUF 4 doit le JOUER (un geste du Mitarbeiter entre minuit et 2 h) ; la correction suit la règle de la maison, une heure de Berlin ne s'écrit pas en dur."
       }
     }
   ],
