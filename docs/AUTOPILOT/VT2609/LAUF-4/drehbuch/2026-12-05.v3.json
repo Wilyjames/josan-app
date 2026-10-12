@@ -48,7 +48,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B05 Darmstadt 06:00-18:00"
+          "wert": "VT2609-B05 Darmstadt 06:00-18:00",
+          "konto": "p-vt2609-m01"
         },
         {
           "profil": "lohn",
@@ -71,7 +72,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B05 Darmstadt"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Jonas Weber"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -126,7 +153,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B05 Darmstadt 06:00-18:00"
+          "wert": "VT2609-B05 Darmstadt 06:00-18:00",
+          "konto": "p-vt2609-m02"
         },
         {
           "profil": "lohn",
@@ -149,7 +177,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B05 Darmstadt"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Emre Kaya"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -204,7 +258,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B01 Frankfurt 06:00-18:00"
+          "wert": "VT2609-B01 Frankfurt 06:00-18:00",
+          "konto": "p-vt2609-m03"
         },
         {
           "profil": "lohn",
@@ -227,7 +282,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B01 Frankfurt"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Camille Perrin"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -282,7 +363,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B07 Kaiserslautern 06:00-18:00"
+          "wert": "VT2609-B07 Kaiserslautern 06:00-18:00",
+          "konto": "p-vt2609-m04"
         },
         {
           "profil": "lohn",
@@ -305,7 +387,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B07 Kaiserslautern"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Oliver Grant"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -360,7 +468,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B01 Frankfurt 06:00-18:00"
+          "wert": "VT2609-B01 Frankfurt 06:00-18:00",
+          "konto": "p-vt2609-m05"
         },
         {
           "profil": "lohn",
@@ -383,7 +492,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B01 Frankfurt"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Lukas Brandt"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -438,7 +573,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B02 Mannheim 06:00-18:00"
+          "wert": "VT2609-B02 Mannheim 06:00-18:00",
+          "konto": "p-vt2609-m06"
         },
         {
           "profil": "lohn",
@@ -461,7 +597,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B02 Mannheim"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Andrei Popescu"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -516,7 +678,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B06 Nürnberg 06:00-18:00"
+          "wert": "VT2609-B06 Nürnberg 06:00-18:00",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "lohn",
@@ -539,7 +702,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B06 Nürnberg"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Kamil Nowak"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -594,7 +783,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B03 Karlsruhe 06:00-18:00"
+          "wert": "VT2609-B03 Karlsruhe 06:00-18:00",
+          "konto": "p-vt2609-m08"
         },
         {
           "profil": "lohn",
@@ -617,7 +807,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B03 Karlsruhe"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Léa Martin"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -672,7 +888,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B02 Mannheim 06:00-18:00"
+          "wert": "VT2609-B02 Mannheim 06:00-18:00",
+          "konto": "p-vt2609-m09"
         },
         {
           "profil": "lohn",
@@ -695,7 +912,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B02 Mannheim"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Mehmet Yıldız"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -750,7 +993,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B03 Karlsruhe 06:00-18:00"
+          "wert": "VT2609-B03 Karlsruhe 06:00-18:00",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "lohn",
@@ -773,7 +1017,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B03 Karlsruhe"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Tobias Reim"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -828,7 +1098,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B03 Karlsruhe 06:00-18:00"
+          "wert": "VT2609-B03 Karlsruhe 06:00-18:00",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "lohn",
@@ -851,7 +1122,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B03 Karlsruhe"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Sarah Collins"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -906,7 +1203,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B04 Saarbrücken 06:00-18:00"
+          "wert": "VT2609-B04 Saarbrücken 06:00-18:00",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "lohn",
@@ -929,7 +1227,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B04 Saarbrücken"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Ioana Dumitru"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -984,7 +1308,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B04 Saarbrücken 06:00-18:00"
+          "wert": "VT2609-B04 Saarbrücken 06:00-18:00",
+          "konto": "p-vt2609-m13"
         },
         {
           "profil": "lohn",
@@ -1007,7 +1332,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B04 Saarbrücken"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Piotr Zieliński"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -1092,6 +1443,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1149,7 +1506,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B06 Nürnberg 06:00-18:00"
+          "wert": "VT2609-B06 Nürnberg 06:00-18:00",
+          "konto": "p-vt2609-m14"
         },
         {
           "profil": "lohn",
@@ -1172,7 +1530,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B06 Nürnberg"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Stefan Huber"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -1317,6 +1701,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1374,7 +1764,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B06 Nürnberg 06:00-18:00"
+          "wert": "VT2609-B06 Nürnberg 06:00-18:00",
+          "konto": "p-vt2609-m15"
         },
         {
           "profil": "lohn",
@@ -1397,7 +1788,33 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
-        ]
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B06 Nürnberg"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Burak Şahin"
+          }
+        ],
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -1482,6 +1899,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1569,6 +1992,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1656,6 +2085,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1743,6 +2178,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1834,6 +2275,20 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
+        "schritte": [
+          {
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B01 Frankfurt"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -1918,6 +2373,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2005,6 +2466,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2096,6 +2563,20 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
+        "schritte": [
+          {
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B02 Mannheim"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -2180,6 +2661,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2251,7 +2738,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B01#v3"
@@ -2338,6 +2832,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2409,7 +2909,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B01#v3"
@@ -2500,6 +3007,20 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
+        "schritte": [
+          {
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B03 Karlsruhe"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -2584,6 +3105,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2655,7 +3182,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B02#v3"
@@ -2742,6 +3276,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -2813,7 +3353,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B02#v3"
@@ -2904,6 +3451,20 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
+        "schritte": [
+          {
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B05 Darmstadt"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -2988,6 +3549,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -3059,7 +3626,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B03#v3"
@@ -3146,6 +3720,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -3217,7 +3797,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B03#v3"
@@ -3309,6 +3896,20 @@
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
+        ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
+        "schritte": [
+          {
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B06 Nürnberg"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
+          }
         ]
       },
       "banc": {
@@ -3393,6 +3994,12 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma-tab:plan",
+        "schritte": [
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -3464,7 +4071,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B05#v3"
@@ -3535,7 +4149,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B05#v3"
@@ -3606,7 +4227,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B06#v3"
@@ -3683,7 +4311,36 @@
         "familie": "rz-ma-kraftstoff-anfrage",
         "anker": [
           "kraftstoff.meine-anfragen"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.motiv-schicht"
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
+          }
+        ],
+        "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M15#v3"
@@ -3754,7 +4411,14 @@
         "anker": [
           "fg.vorschlag",
           "mitarbeiter-fahrgemeinschaft"
-        ]
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-05|fahrgemeinschaft|fg-planen|B06#v3"
@@ -3834,7 +4498,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M01#v3"
@@ -3914,7 +4589,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M02#v3"
@@ -3994,7 +4680,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M03#v3"
@@ -4074,7 +4771,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M04#v3"
@@ -4154,7 +4862,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M05#v3"
@@ -4234,7 +4953,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M06#v3"
@@ -4314,7 +5044,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M07#v3"
@@ -4394,7 +5135,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M08#v3"
@@ -4474,7 +5226,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M09#v3"
@@ -4554,7 +5317,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M10#v3"
@@ -4634,7 +5408,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M11#v3"
@@ -4714,7 +5499,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -4794,7 +5590,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M13#v3"
@@ -4874,7 +5681,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M14#v3"
@@ -4954,7 +5772,18 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ],
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-05|mitarbeiter|schicht-bestaetigen|M15#v3"
@@ -5034,6 +5863,20 @@
         "anker": [
           "fg.reiter-probleme",
           "wochenplan.besetzung"
+        ],
+        "schirm": "ma-tab:heute",
+        "schritte": [
+          {
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm:last-child",
+            "nav": true
+          },
+          {
+            "fuelle": ".frage-box .frage-voll",
+            "wert": "$eingabe.motif"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       },
       "nach": [
@@ -5114,7 +5957,22 @@
         "familie": "rz-ma-tankbeleg",
         "anker": [
           "kraftstoff.meine-anfragen"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "fuelle": ".inp.kf-betrag",
+            "wert": "$eingabe.betrag"
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ],
+        "notiz": "Le montant saisi suffit à envoyer (MeineAnfragen.jsx:155) ; la photo du Beleg demande un fichier de l'appareil et reste au banc."
       },
       "nach": [
         "2026-12-04|kraftstoff|anfrage-freigeben|nr15#v3"
@@ -5194,7 +6052,22 @@
         "familie": "rz-ma-tankbeleg",
         "anker": [
           "kraftstoff.meine-anfragen"
-        ]
+        ],
+        "schirm": "ma-tab:antr",
+        "schritte": [
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "fuelle": ".inp.kf-betrag",
+            "wert": "$eingabe.betrag"
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ],
+        "notiz": "Le montant saisi suffit à envoyer (MeineAnfragen.jsx:155) ; la photo du Beleg demande un fichier de l'appareil et reste au banc."
       },
       "nach": [
         "2026-12-04|kraftstoff|anfrage-freigeben|nr16#v3"
@@ -5259,6 +6132,16 @@
         "familie": "rz-ma-chat-team",
         "anker": [
           "mitarbeiter-chat-schicht"
+        ],
+        "schirm": "ma-tab:chat",
+        "schritte": [
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "klick": ".sendbtn"
+          }
         ]
       },
       "banc": {
@@ -5313,6 +6196,16 @@
         "familie": "rz-ma-chat-team",
         "anker": [
           "mitarbeiter-chat-schicht"
+        ],
+        "schirm": "ma-tab:chat",
+        "schritte": [
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "klick": ".sendbtn"
+          }
         ]
       },
       "nach": [
@@ -5370,7 +6263,18 @@
         "familie": "rz-ma-chat-team",
         "anker": [
           "mitarbeiter-chat-schicht"
-        ]
+        ],
+        "schirm": "ma-tab:chat",
+        "schritte": [
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "klick": ".sendbtn"
+          }
+        ],
+        "notiz": "Le fil privé du collègue se choisit dans la liste des fils ; le pas générique écrit dans le fil ouvert, le choix par nom demande la recette de famille. La pièce jointe (📎) demande un fichier de l'appareil et reste au banc."
       },
       "nach": [
         "2026-12-05|mitarbeiter|chat-antworten|M10#v3"
@@ -5426,6 +6330,20 @@
         "familie": "rz-ma-chat-team",
         "anker": [
           "mitarbeiter-chat-schicht"
+        ],
+        "schirm": "ma-tab:chat",
+        "schritte": [
+          {
+            "klick": ".bub.me .bub-akt .linkbtn:first-child",
+            "nav": true
+          },
+          {
+            "fuelle": ".chat-ta-ed",
+            "wert": "$eingabe.text"
+          },
+          {
+            "klick": ".bub-edit .btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -5481,6 +6399,20 @@
         "familie": "rz-ma-chat-team",
         "anker": [
           "mitarbeiter-chat-schicht"
+        ],
+        "schirm": "ma-tab:chat",
+        "schritte": [
+          {
+            "klick": ".bub.me .bub-akt .linkbtn:last-child",
+            "nav": true
+          },
+          {
+            "fuelle": ".frage-box .frage-voll",
+            "wert": "versehentlich gesendet"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       },
       "nach": [
@@ -5599,7 +6531,8 @@
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
-          "zustand": "geprüft"
+          "zustand": "geprüft",
+          "konto": "p-vt2609-m01"
         },
         {
           "profil": "statistiker",
@@ -5624,6 +6557,16 @@
         "familie": "rz-ks-beleg-pruefen",
         "anker": [
           "kraftstoff.reiter-belege"
+        ],
+        "schirm": "fuel › Belege",
+        "schritte": [
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
+          }
         ]
       },
       "nach": [
@@ -5688,7 +6631,8 @@
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
-          "zustand": "geprüft"
+          "zustand": "geprüft",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "statistiker",
@@ -5713,6 +6657,16 @@
         "familie": "rz-ks-beleg-pruefen",
         "anker": [
           "kraftstoff.reiter-belege"
+        ],
+        "schirm": "fuel › Belege",
+        "schritte": [
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
+          }
         ]
       },
       "nach": [
@@ -5777,7 +6731,8 @@
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
-          "zustand": "geprüft"
+          "zustand": "geprüft",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "statistiker",
@@ -5802,6 +6757,16 @@
         "familie": "rz-ks-beleg-pruefen",
         "anker": [
           "kraftstoff.reiter-belege"
+        ],
+        "schirm": "fuel › Belege",
+        "schritte": [
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
+          }
         ]
       },
       "nach": [
@@ -5851,13 +6816,15 @@
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
           "zustand": "freigegeben",
-          "wert": "500 €"
+          "wert": "500 €",
+          "konto": "p-vt2609-m15"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m15"
         },
         {
           "profil": "statistiker",
@@ -5882,6 +6849,24 @@
         "familie": "rz-ks-freigabe",
         "anker": [
           "kraftstoff.reiter-anfragen"
+        ],
+        "schirm": "fuel › Anfragen",
+        "schritte": [
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen",
+            "nav": true
+          },
+          {
+            "fuelle": ".kf-lt-form textarea.inp.ta",
+            "wert": "$eingabe.notiz"
+          },
+          {
+            "klick": ".kf-lt-form .bst-ok"
+          }
         ]
       },
       "nach": [
@@ -5933,7 +6918,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [],
@@ -5993,7 +6979,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m09"
         }
       ],
       "kontrollen": [],
@@ -6049,7 +7036,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.neue-anfrage",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m09"
         }
       ],
       "kontrollen": [],
@@ -6176,7 +7164,21 @@
       "rezept": {
         "anker": [
           "lnb-akzeptieren"
-        ]
+        ],
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": ".btn-mini.red",
+            "nav": true
+          },
+          {
+            "klick": ".btn-mini.red"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "notiz": "Les deux .btn-mini.red sont l'ouverture du formulaire puis son envoi ; le choix de la ligne (Baustelle, Abschnitt) demande la recette de famille."
       }
     },
     {
@@ -6238,7 +7240,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "le dépôt demande un fichier de l'appareil (LnManagementView.jsx:476, input type=file) : aucun pas générique ne porte de fichier ; le banc joue la porte avec la pièce du monde"
       },
       "notiz": "« reopen » est lu comme le dépôt de la version corrigée du LN refusé.",
       "rezept": {
@@ -6311,7 +7314,21 @@
       "rezept": {
         "anker": [
           "lnb-akzeptieren"
-        ]
+        ],
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": ".btn-mini.red",
+            "nav": true
+          },
+          {
+            "klick": ".btn-mini.red"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "notiz": "Les deux .btn-mini.red sont l'ouverture du formulaire puis son envoi ; le choix de la ligne (Baustelle, Abschnitt) demande la recette de famille."
       }
     },
     {
@@ -6353,7 +7370,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [],
@@ -6438,7 +7456,14 @@
         "anker": [
           "lnb-ln-anfordern",
           "sakra-mappe-schicht"
-        ]
+        ],
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": ".ln-panel .btn-mini"
+          }
+        ],
+        "notiz": "Le panneau de la box (LnManagementView.jsx:841) porte plusieurs .btn-mini ; « LN anfordern » est celui de la box encore sans LN — le choix par box demande la recette de famille."
       }
     },
     {
@@ -6574,7 +7599,18 @@
       "rezept": {
         "anker": [
           "mitarbeiter-chat-dispo"
-        ]
+        ],
+        "schirm": "ma-tab:chat",
+        "schritte": [
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "klick": ".sendbtn"
+          }
+        ],
+        "notiz": "Le fil de service (Abteilung) se choisit dans la liste des fils ; le pas générique écrit dans le fil ouvert."
       }
     },
     {
@@ -6610,13 +7646,15 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:chat",
           "anker": "mitarbeiter-chat-dispo",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [
@@ -6641,7 +7679,18 @@
       "rezept": {
         "anker": [
           "mitarbeiter-chat-dispo"
-        ]
+        ],
+        "schirm": "wa (Chat)",
+        "schritte": [
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "klick": ".sendbtn"
+          }
+        ],
+        "notiz": "Le fil de service (Abteilung) se choisit dans la liste des fils ; le pas générique écrit dans le fil ouvert."
       }
     },
     {
@@ -7069,7 +8118,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M02#v3",
@@ -7140,7 +8189,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M03#v3",
@@ -7211,7 +8260,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M04#v3",
@@ -7282,7 +8331,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M05#v3",
@@ -7353,7 +8402,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M06#v3",
@@ -7424,7 +8473,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M07#v3",
@@ -7495,7 +8544,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M08#v3",
@@ -7566,7 +8615,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M09#v3",
@@ -7637,7 +8686,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M10#v3",
@@ -7708,7 +8757,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M11#v3",
@@ -7779,7 +8828,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M12#v3",
@@ -7850,7 +8899,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M13#v3",
@@ -7921,7 +8970,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M14#v3",
@@ -7992,7 +9041,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M15#v3",
@@ -8063,7 +9112,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-05|einsatzleiter|ausfall|M13#v3",
@@ -8126,7 +9175,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m13"
         }
       ],
       "kontrollen": [
@@ -8155,7 +9205,22 @@
           "df.zeile",
           "lohn-klaerung-anlegen",
           "fg.reiter-probleme"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.nicht-durchgefuehrt",
+            "nav": true
+          },
+          {
+            "waehle": ".kf-lt-form .jw-knopf",
+            "text": "$eingabe.grund"
+          },
+          {
+            "klick": ".kf-lt-form .bst-ok"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       }
     },
     {
@@ -8214,7 +9279,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [
@@ -8232,7 +9298,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M01#v3"
@@ -8300,7 +9373,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [
@@ -8318,7 +9392,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M02#v3"
@@ -8386,7 +9467,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m03"
         }
       ],
       "kontrollen": [
@@ -8404,7 +9486,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M03#v3"
@@ -8472,7 +9561,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m04"
         }
       ],
       "kontrollen": [
@@ -8490,7 +9580,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M04#v3"
@@ -8558,7 +9655,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m05"
         }
       ],
       "kontrollen": [
@@ -8576,7 +9674,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M05#v3"
@@ -8644,7 +9749,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [
@@ -8662,7 +9768,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M06#v3"
@@ -8730,7 +9843,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m07"
         }
       ],
       "kontrollen": [
@@ -8748,7 +9862,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M07#v3"
@@ -8816,7 +9937,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m08"
         }
       ],
       "kontrollen": [
@@ -8834,7 +9956,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M08#v3"
@@ -8902,7 +10031,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m09"
         }
       ],
       "kontrollen": [
@@ -8920,7 +10050,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M09#v3"
@@ -8988,7 +10125,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [
@@ -9006,7 +10144,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M10#v3"
@@ -9074,7 +10219,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [
@@ -9092,7 +10238,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M11#v3"
@@ -9160,7 +10313,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m12"
         }
       ],
       "kontrollen": [
@@ -9178,7 +10332,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M12#v3"
@@ -9246,7 +10407,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m13"
         }
       ],
       "kontrollen": [
@@ -9264,7 +10426,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M13#v3"
@@ -9332,7 +10501,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m14"
         }
       ],
       "kontrollen": [
@@ -9350,7 +10520,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M14#v3"
@@ -9418,7 +10595,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m15"
         }
       ],
       "kontrollen": [
@@ -9436,7 +10614,14 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
-        ]
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-05|mitarbeiter|feierabend|M15#v3"

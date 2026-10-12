@@ -60,4 +60,19 @@ describe("la saisie de l'Einsatzleitung s'applique tout de suite", () => {
     expect(regel(erf)).not.toBe("");
     expect(regel(erf)).toBe(regel(val));
   });
+
+  // 12.10.2026 — mesuré en production : six ✓ sur un mercredi déjà vert,
+  // jeudi à samedi restés « offen », et l'écran ne montrait rien.
+  it("le panneau dit l'état de chaque Schicht et n'offre ✓ que là où il reste à décider", () => {
+    const i = UB.indexOf("{alleVon(z.name).map((e) => {");
+    expect(i).toBeGreaterThan(-1);
+    const zeile = UB.slice(i, UB.indexOf("</div>);", i));
+    expect(zeile).toMatch(/ub\.statusMap\.get\(e\.id\)/);
+    expect(zeile).toMatch(/className=\{"bst-pill " \+ farbeFuer\(st\)\}/);
+    expect(zeile).toMatch(/st !== "bestaetigt" && <>/);
+  });
+
+  it("sur une seule Schicht le panneau reste ouvert ; il se ferme sur « Ganze Woche »", () => {
+    expect(k).toMatch(/if \(umfang === "woche"\) \{ setErfassenFuer\(null\); setGrund\(""\); \}/);
+  });
 });

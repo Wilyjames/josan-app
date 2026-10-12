@@ -1,0 +1,48 @@
+{
+  "tag": "2026-12-26",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-12-26T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-25.json (veille nommée : le calendrier n'en a pas)",
+  "joubar": {
+    "gesamt": 1,
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ordnung": 0
+  },
+  "gespielt": 1,
+  "summe": {
+    "FEHLER": 1
+  },
+  "dauer": {
+    "aufbau_ms": 40,
+    "gesten_ms": 25,
+    "gesamt_ms": 64
+  },
+  "klassen": {
+    "FEHLER": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-26|lohn|feiertage-weihnachten|2026-12#regression",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma/stunden »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "fehlerhaft": {},
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "I": 1,
+    "M": 0,
+    "OFFEN": 0
+  }
+}
