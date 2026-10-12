@@ -20424,8 +20424,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "akte",
     "rolle": "lnb",
@@ -20542,8 +20542,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "akte",
     "rolle": "lnb",
@@ -21113,8 +21113,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "notation",
     "rolle": "einsatzleiter",
@@ -21774,8 +21774,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "notation",
     "rolle": "einsatzleiter",
@@ -21826,8 +21826,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "plan",
     "rolle": "einsatzleiter",
@@ -22768,8 +22768,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "plan",
     "rolle": "einsatzleiter",
@@ -22824,8 +22824,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "projekte",
     "rolle": "projektmanager",
@@ -23595,8 +23595,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "projekte",
     "rolle": "projektmanager",

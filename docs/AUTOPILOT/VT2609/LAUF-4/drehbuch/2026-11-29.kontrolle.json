@@ -17335,8 +17335,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "berichte_lesen",
     "rolle": "qm",
@@ -17508,8 +17508,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "berichte_lesen",
     "rolle": "qm",
@@ -17552,8 +17552,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "bestaetigung",
     "rolle": "einsatzleiter",
@@ -18393,8 +18393,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "bestaetigung",
     "rolle": "einsatzleiter",
@@ -18446,8 +18446,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokument_archivieren",
     "rolle": "chefin",
@@ -18548,8 +18548,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokument_archivieren",
     "rolle": "chefin",
@@ -18592,8 +18592,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokument-senden",
     "rolle": "einsatzleiter",
@@ -18767,8 +18767,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokument-senden",
     "rolle": "einsatzleiter",
@@ -18811,8 +18811,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "durchfuehrung",
     "rolle": "einsatzleiter",
@@ -19270,8 +19270,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "durchfuehrung",
     "rolle": "einsatzleiter",
@@ -19318,8 +19318,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "einsatz_freigabe",
     "rolle": "einsatzleiter",
@@ -19488,8 +19488,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "einsatz_freigabe",
     "rolle": "einsatzleiter",
@@ -19532,8 +19532,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "lesequittung",
     "rolle": "statistiker",
@@ -19701,8 +19701,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "lesequittung",
     "rolle": "statistiker",
@@ -19745,8 +19745,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ln_anforderung",
     "rolle": "lnb",
@@ -19923,8 +19923,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ln_anforderung",
     "rolle": "lnb",
@@ -19967,8 +19967,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "tankbeleg_zuordnung",
     "rolle": "lnb",
@@ -20074,8 +20074,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "tankbeleg_zuordnung",
     "rolle": "lnb",

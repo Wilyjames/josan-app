@@ -2854,8 +2854,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokumentation",
     "rolle": "einsatzleiter",
@@ -3371,8 +3371,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokumentation",
     "rolle": "einsatzleiter",
@@ -3420,8 +3420,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet",
     "rolle": "qm",
@@ -4047,8 +4047,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet",
     "rolle": "qm",
@@ -4098,8 +4098,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "qm_freigabe",
     "rolle": "qm",
@@ -4260,8 +4260,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "qm_freigabe",
     "rolle": "qm",

@@ -11694,8 +11694,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "entscheidung",
     "rolle": "chefin",
@@ -11866,8 +11866,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "entscheidung",
     "rolle": "chefin",
@@ -11911,8 +11911,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ziele",
     "rolle": "chefin",
@@ -12082,8 +12082,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ziele",
     "rolle": "chefin",
