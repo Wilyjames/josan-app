@@ -176,6 +176,18 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
   for (const q of Object.keys(quellenGesamt)) quellenGesamt[q].ursachen = geordnet(quellenGesamt[q].ursachen);
   const gesamt = summe("gesamt"), spielbar = summe("spielbar");
   const prozent = gesamt ? Math.round((spielbar / gesamt) * 1000) / 10 : 0;
+
+  // Les trois plus gros obstacles (ordre de Wilfrid relayé le 12.10, via une
+  // session sœur) : pour que la coordination redistribue sans chercher, on
+  // nomme la cause, le nombre de jours qu'elle touche et ses fautifs, triés
+  // par fautifs (le poids réel), à jours égal par nombre de jours.
+  const joursProUrsache = {};
+  for (const t of tage) for (const u of Object.keys(t.ursachen)) joursProUrsache[u] = (joursProUrsache[u] || 0) + 1;
+  const topObstacles = Object.entries(ursachenGesamt)
+    .map(([cause, fautifs]) => ({ cause, jours: joursProUrsache[cause] || 0, fautifs }))
+    .sort((a, b) => b.fautifs - a.fautifs || b.jours - a.jours)
+    .slice(0, 3);
+
   const synthese = {
     text: `jouables ${spielbar}/${gesamt} (${String(prozent).replace(".", ",")} %), à blanc ${summe("nurTrocken")} de plus (recette à écrire), écartés ${summe("ausgeschlossen")}, fautifs ${summe("fehlerhaft")}, fautes de schéma ${summe("schema") + schemaSonstige.length}, fautes d'ordre ${summe("ordnung")}, sur ${tage.length} jours`,
     gesamt, spielbar, prozent,
@@ -186,6 +198,7 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
     tageLeer: tage.filter((t) => !t.gesamt).length,
     gestenGelesen: gesten.length,
     ursachen: geordnet(ursachenGesamt),
+    topObstacles,
     quellen: Object.fromEntries([...QUELLEN, "?"].filter((q) => quellenGesamt[q]).map((q) => [q, quellenGesamt[q]])),
   };
   const rezepte = { familien: [...katalog.keys()].sort(), fehler: kat.fehler };
@@ -230,4 +243,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     console.log(`${x.tag} : ${x.spielbar}/${x.gesamt} jouable(s)${x.nurTrocken ? `, ${x.nurTrocken} à blanc` : ""}${x.ausgeschlossen ? `, ${x.ausgeschlossen} écarté(s)` : ""}${x.schema ? `, ${x.schema} faute(s) de schéma` : ""}${x.ordnung ? `, ${x.ordnung} faute(s) d'ordre` : ""}${q ? ` (${q})` : " (aucun fichier)"}`);
   }
   console.log(`LAUF 4 · joubar : ${t.synthese.text} ; tête ${String(t.sockel || t.kopf || "?").slice(0, 9)} ; écrit ${ZIEL_REL}`);
+  console.log(`  trois plus gros obstacles : ${t.synthese.topObstacles.map((o) => `${o.cause} (${o.jours}j, ${o.fautifs} fautifs)`).join(" ; ")}`);
 }

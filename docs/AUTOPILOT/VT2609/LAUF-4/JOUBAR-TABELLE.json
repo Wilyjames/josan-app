@@ -7,9 +7,9 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-12T21:32:16.359Z",
- "kopf": "05f7040e554a178a031969482274708b650914d5",
- "sockel": "f4e7cf7f3af5e38cc12fb2a7936b3f4fc6e443d8",
+ "gemessenAm": "2026-10-12T21:51:21.331Z",
+ "kopf": "d0d714158067d03ce814e2f527fe6a781782c1de",
+ "sockel": "3b96d032be77f29e8b3090bea1e1c91e711e372a",
  "synthese": {
   "text": "jouables 2657/7236 (36,7 %), à blanc 6 de plus (recette à écrire), écartés 1455, fautifs 3124, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7236,
@@ -37,6 +37,23 @@
    "pas de sorte inconnue": 5,
    "lecteur sans konto": 2
   },
+  "topObstacles": [
+   {
+    "cause": "aucune recette",
+    "jours": 15,
+    "fautifs": 1660
+   },
+   {
+    "cause": "essai interdit sans ancre",
+    "jours": 15,
+    "fautifs": 1461
+   },
+   {
+    "cause": "basis fautif",
+    "jours": 15,
+    "fautifs": 513
+   }
+  ],
   "quellen": {
    "v3": {
     "gesamt": 2675,

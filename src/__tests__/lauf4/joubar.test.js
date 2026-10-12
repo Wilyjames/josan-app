@@ -94,4 +94,14 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
     expect(ursacheVon("aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée. L'exécuteur générique ne devine pas un geste. À écrire : poser rezept.familie sur le geste, ou ses pas dans rezept.schritte. Et il ne nomme pas une seule ancre : même à blanc, il ne se traverse pas.")).toBe("aucune recette");
     expect(ursacheVon("une phrase que le juge n'a jamais dite")).toBe("autre");
   });
+
+  it("⑥ les trois plus gros obstacles sont triés par fautifs, et comptent juste (ordre de Wilfrid relayé)", () => {
+    const top = erste.synthese.topObstacles;
+    expect(top.length).toBe(Math.min(3, Object.keys(erste.synthese.ursachen).length));
+    for (const o of top) {
+      expect(erste.synthese.ursachen[o.cause]).toBe(o.fautifs);
+      expect(o.jours).toBe(erste.tage.filter((t) => t.ursachen[o.cause] > 0).length);
+    }
+    for (let i = 1; i < top.length; i++) expect(top[i - 1].fautifs).toBeGreaterThanOrEqual(top[i].fautifs);
+  });
 });
