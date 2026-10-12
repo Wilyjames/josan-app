@@ -29,3 +29,36 @@ Il lit la SOURCE, et il le dit dans son en-tête : la maison n'a ni jsdom ni hap
 
 1. Le schéma ci-dessus est-il vérifié ? Le troisième gisement (44 gestes, les cartes de Kraftstoff, dont l'ancre existe mais se répète sur chaque carte d'une liste) attend ce feu vert, parce qu'il appliquera exactement la même règle avec `data-anfrage` et `data-beleg`.
 2. Les gestes ne visent encore AUCUNE de ces ancres : le câblage est le périmètre des lots de gestes. Qui le prend ?
+
+## Le schéma ÉCRIT, et vérifiable contre les ancres littérales du code
+
+Les quatre ancres de la grille, telles qu'elles sont ÉCRITES dans `src/legacy/App.jsx` (relevé le 13.10, à vérifier contre le source et non contre ce tableau) :
+
+| ligne | écriture littérale | identité posée |
+|---|---|---|
+| 10540 | `data-anker="k2-funktion"` | `data-tag`, `data-kasten`, `data-zeile`, `data-ma`, `data-baustelle` |
+| 10579 | `anker="k2-gemeldet"` | les mêmes, par `kennung` |
+| 10589 | `anker="k2-abgerechnet"` | les mêmes, par `kennung` |
+| 9991 | `ankerName="kasten-uhrzeit"` | AUCUNE : pas encore posée, elle attend ce feu vert |
+
+La forme du sélecteur, écrite une fois pour toutes :
+
+    [data-anker="<CHAMP>"][data-tag="<JOUR ISO>"][data-kasten="<KASTEN>"][data-zeile="<LIGNE>"]
+
+## Trois exemples RÉELS, pris sur des gestes du Drehbuch du 30.11
+
+Les trois sont des gestes existants de `docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-30.v3.json`, tous écartés aujourd'hui faute de prise.
+
+1. `2026-11-30|einsatzleiter|schicht-setzen|M01-B01-0600#v3`, eingabe `{datum: 2026-11-30, maId: m01, baustelle: B01, von: 06:00, bis: 18:00, funktion: 325 BÜP}`. La cellule du nom, une fois l'homme posé : `[data-anker="k2-gemeldet"][data-tag="2026-11-30"][data-ma="m01"]`.
+2. `2026-11-30|einsatzleiter|schicht-setzen|M02-B05-0600#v3`, eingabe `{maId: m02, baustelle: B05, funktion: 375 HIB}`. Le choix de fonction de sa cellule : `[data-anker="k2-funktion"][data-tag="2026-11-30"][data-ma="m02"]`.
+3. Le même geste AVANT d'avoir un homme, c'est à dire la ligne encore vide où tout commence : `[data-anker="k2-funktion"][data-tag="2026-11-30"][data-kasten="0"][data-zeile="3"]`. C'est le cas que « LIGNE » rend possible : sans le Kasten et la ligne, deux lignes vides du même chantier le même jour sont indiscernables.
+
+DEUX USAGES, ET C'EST VOULU. Une cellule DÉJÀ remplie se vise par ce que le geste connaît (le jour et l'homme) ; une ligne VIDE se vise par sa position (le jour, le Kasten, la ligne), parce qu'il n'y a encore aucune donnée à nommer. Les deux passent par le même schéma.
+
+## Une réserve mesurée sur `data-baustelle`
+
+Il porte `clean(b.titles[d])`, c'est à dire le TITRE du chantier CE JOUR (`src/lib/woche.js:558`, un texte libre de sept cases), et non l'identifiant que le geste écrit (`baustelle: "B01"`). Il ne vaut donc rien comme identité et je ne le compte pas comme telle : il reste pour la lecture humaine d'une preuve. Si PLAN_TAG le préfère, il se retire, ou il se remplace par l'adresse du Kasten (`b.addr`), elle aussi un texte. Aucun identifiant de chantier ne vit dans la structure de la semaine.
+
+## Les trois interdictions nouvelles, notées pour ce périmètre
+
+Trois des six ancres-panneaux sont dans le Wochenplan (`plan.import-vorschau`, `plan.schicht-detail`, et les bogen du Wochenplan) : elles n'ont ni croix ni Échap, donc le clic sur leur FOND est la seule sortie neutre, et l'ancre à constater est aussi la poignée de sortie. Aucune ancre que je pose ne vit dans ces panneaux. `KontrolleVorbereiten` écrit au montage, sans clic : je n'y poserai rien et je n'ouvrirai pas cet écran depuis une Schicht dont l'Akte porte déjà un Kontrollbogen. `aufgabe-panel-starten` et `aufgabe-panel-pruefen` écrivent au clic sans champ : hors de mon périmètre, et notés pour ne pas les toucher par ricochet.
