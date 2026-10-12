@@ -1,6 +1,6 @@
 # LAUF 4 · K6C : les jours 07 et 08.12 repris au lot K6 silencieux
 
-Clause 548 : cette session tourne sur Claude Fable 5, pas sur Sonnet 5. Branche `lauf4-k6c-tage`, partie de `origin/v2-socle` (9ca2f1ef2), deux commits poussés (157c02bca le 07.12, ee6103d29 le 08.12). Gabarit : le 09.12 corrigé par K6 (c9d659a29, branche `lauf4-k6-tage8-14`) ; base de travail : les corrections K6 des deux jours (213427dbb, aba068d86 — schirm, kontrollen R2 de K11, basis des essais interdits), mêmes 80 et 119 gestes que le socle, vérifié champ par champ avant reprise.
+Clause 548 : cette session a tourné sur Claude Fable 5 pour les deux jours écrits (commits 157c02bca, ee6103d29), passée à Sonnet 5 pour ce rapport — noté ici parce que la clause demande l'écart, pas la conformité. Branche `lauf4-k6c-tage`, partie de `origin/v2-socle` (9ca2f1ef2), deux commits poussés (157c02bca le 07.12, ee6103d29 le 08.12). Gabarit : le 09.12 corrigé par K6 (c9d659a29, branche `lauf4-k6-tage8-14`) ; base de travail : les corrections K6 des deux jours (213427dbb, aba068d86 — schirm, kontrollen R2 de K11, basis des essais interdits), mêmes 80 et 119 gestes que le socle, vérifié champ par champ avant reprise.
 
 Ce que la passe ajoute, mesuré par le juge (`node scripts/v10/lauf4/ecran/pruefen.mjs --tag <jour>`) :
 1. 138 recettes de pas (55 + 83) : `rezept.schirm` + `rezept.schritte`, une famille par porte (43 portes), ancres lues dans les composants que `knopf` cite et dans les sondes `rz-*` du LAUF 3 (clause 546), valeurs littérales de l'eingabe — aucune ancre inventée.
