@@ -1,0 +1,26 @@
+S2 · W24 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W24) :
+jouables 2691 -> 2705 ; devenus jouables 14 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+ancres.mjs : toutes les ancres se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour les 4 portes écrites.
+
+4 gabarits écrits (12 portes au registre, _registre.txt) :
+- notificationsRepository.markAlleGelesen — bouton "Alle als gelesen markieren" (.nc-alle) sous la cloche (schale-glocke-knopf/panel), NotificationBell.jsx (composant partagé bureau + Mitarbeiter).
+- planungRepository.praesenzSetzen — simple chargement de l'écran plan (heartbeat au montage) ; braucht volontairement vide (voir doute ci-dessous).
+- planungRepository.praesenzVerlassen — quitter l'écran plan vers datencenter (démontage de l'effet).
+- planungRepository.writeIndex — bouton "Woche kopieren → +7 Tage" (App.jsx:10873, sélecteur par texte, pas d'ancre propre).
+
+8 portes non écrites, avec cause (détail dans _registre.txt) :
+- notificationsRepository.sendeAlle, zurueckziehenAlle — (v) aucun appelant écran, uniquement des sentinelles/effets internes.
+- planungRepository.vormerkenWeek — (v) uniquement pagehide/visibilitychange, aucun pas du vocabulaire ne simule une fermeture réelle de page.
+- planungRepository.planKonfliktWahlSetzen — (i) deux boutons distincts selon eingabe.wahl ("meins"/"server"), non interpolable ; grund est un texte fixe côté UI, jamais lu de eingabe.
+- planungRepository.writeWeek — (iii) piège RÜCKWEG : une variante ok nommant vormerkenWeek porte en fait tor=writeWeek et ne passe pas par "Woche kopieren".
+- planungRepository.writeWeekZusammengefuehrt — (iii+iv) ≥8 familles de gestes à chemins incompatibles (schicht-setzen, matériel, duplication, assistant, suppression de ligne, session concurrente) ; même la famille dominante exigerait un calcul d'écart de jour depuis eingabe.datum, impossible à interpoler.
+- dossierRepository.wiederOeffnen, weitergeben — (iii+iv) le geste lui-même est clair (DossierSchirm.jsx, bouton data-geste puis dossier.ja), mais aucun chemin ne permet de viser le dossier précis par $eingabe.id (ni DossierListe, ni la bande Josan "Dossier öffnen" n'offrent de filtre ou de waehle ; $eingabe dans un sélecteur composé — [data-dossier="$eingabe.id"] — ne se résout jamais, règle 4) ; plusieurs variantes RÜCKWEG en plus.
+
+Doutes principaux (ce qui pourrait cliquer à côté) :
+- praesenzSetzen : le gabarit n'ouvre AUCUN Kasten particulier (contrairement à ce que $eingabe.kasten suggérerait), parce que la variante ok "ohne-r2" a kasten="" et qu'ouvrir un Kasten précis via $eingabe aurait régressé cette variante en "exige des valeurs". Le geste réel écrit donc une présence, mais pas toujours sur le Kasten que le test nomme.
+- writeIndex : la variante "import-kw49" (import Excel/Dispo) est rendue jouable par ce gabarit mais rejouée comme une simple "copie de semaine" — le juge statique ne le détecte pas (il travaille sans navigateur ni base, pruefen.mjs ligne 9).

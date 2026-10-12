@@ -1,0 +1,140 @@
+{
+ "tor": "dossierRepository.entscheiden",
+ "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "wer": 6,
+  "rolle": 6,
+  "jetzt": 6,
+  "text": 6,
+  "erledigen": 6,
+  "version": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: Lage › Dossier › Entscheiden",
+  "master: verlauf",
+  "kraftstoff: glocke",
+  "mitarbeiter: Lage › Dossier › Entscheiden"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
+   "wer": "Wilfrid Nya",
+   "rolle": "master",
+   "jetzt": "2026-11-28T10:00:00.000Z",
+   "text": "LAUF 4, essai : Tankbeleg von B04 liegt vor, Fall geschlossen",
+   "erledigen": true,
+   "version": 1
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : une décision nommée sur le dossier (son Wortlaut) ; avec erledigen le dossier se ferme et la Koordination ferme le fait (entscheidungSchliessen) (dossierRepository.entscheiden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|ohne-g0|dossierRepository.entscheiden#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "text",
+    "erledigen",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "text",
+    "erledigen",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.entscheiden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "text",
+    "erledigen",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|veraltet|dossierRepository.entscheiden#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "text",
+    "erledigen",
+    "version",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|recht-entzogen|dossierRepository.entscheiden#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "text",
+    "erledigen",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dossierRepository.entscheiden#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "text",
+    "erledigen",
+    "version"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

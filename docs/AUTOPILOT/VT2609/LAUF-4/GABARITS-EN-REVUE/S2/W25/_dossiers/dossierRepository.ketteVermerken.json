@@ -1,0 +1,120 @@
+{
+ "tor": "dossierRepository.ketteVermerken",
+ "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:258)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "wer": 6,
+  "rolle": 6,
+  "jetzt": 6,
+  "ketteId": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: Lage › Dossier › Kette öffnen (suivre la chaîne du fait)",
+  "master: verlauf",
+  "master: glocke",
+  "mitarbeiter: Lage › Dossier › Kette öffnen (suivre la chaîne du fait)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
+   "wer": "Wilfrid Nya",
+   "rolle": "master",
+   "jetzt": "2026-11-28T10:00:00.000Z",
+   "ketteId": "<id de la chaîne du fait beleg_fehlt:VT2609-B04>"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : la chaîne ouverte depuis le dossier est notée sur le dossier (ketten) ; la navigation est le geste (dossierRepository.ketteVermerken), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "ketteId"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.ketteVermerken#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "ketteId"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|veraltet|dossierRepository.ketteVermerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "ketteId",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|recht-entzogen|dossierRepository.ketteVermerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "ketteId"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-r2|dossierRepository.ketteVermerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "ketteId"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dossierRepository.ketteVermerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "ketteId"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

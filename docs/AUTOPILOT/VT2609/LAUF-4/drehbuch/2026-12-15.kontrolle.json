@@ -57,7 +57,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
    "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas"
   },
@@ -115,7 +116,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
    "text": "LIVE RIGHT REMOVED (V1) de fahrgemeinschaftRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; on retire à verwaltung le droit « Personalakte & Verwaltung » dans la Rechte-Matrix, puis Petra Sommer tente l'Austritt : le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt, la cascade ne change pas"
   },
@@ -169,7 +171,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
    "text": "CLOSED MONTH (M3) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : M3 : l'Austritt emporte aussi les Fahrgemeinschaften Bestätigt de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces trajets et pose ses lignes de Verlauf (personne conductrice d'un trajet de novembre, par exemple m14, B06)"
   },
@@ -223,7 +226,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
    "text": "CLOSED MONTH (M3) de fahrgemeinschaftRepository.mitarbeiterEntfernt : M3 : l'Austritt emporte aussi les Fahrten manuelles de novembre, clos le 06.12 ; ni l'appelante ni la porte ne consultent le verrou, la cascade réécrit ces Fahrten et pose ses lignes de Verlauf (personne conductrice d'une Fahrt de novembre, par exemple m01, B05 du 29.11)"
   },
@@ -298,7 +302,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fahrgemeinschaftenRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
@@ -359,7 +364,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
    "text": "WRONG ACTOR (W0) de fahrgemeinschaftenRepository.mitarbeiterEntfernt : W0 : un profil réel sans le droit du domaine « Personalakte & Verwaltung » (einsatzleiter, qui écrit pourtant dans fahrgemeinschaft) tente l'Austritt par l'appelante : refusé par verwaltungRepository.mitarbeiterEntfernt avant toute cascade ; relire : les Fahrgemeinschaften de la personne sont intactes",
    "nach": [
@@ -437,7 +443,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fahrgemeinschaftRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
@@ -498,7 +505,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)"
    },
    "text": "WRONG ACTOR (W0) de fahrgemeinschaftRepository.mitarbeiterEntfernt : W0 : un profil réel sans le droit du domaine « Personalakte & Verwaltung » (einsatzleiter, qui écrit pourtant dans fahrgemeinschaft) tente l'Austritt par l'appelante : refusé par verwaltungRepository.mitarbeiterEntfernt avant toute cascade ; relire : les Fahrten de la personne sont intactes",
    "nach": [
