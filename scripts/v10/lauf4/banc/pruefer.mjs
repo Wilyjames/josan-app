@@ -165,6 +165,40 @@ function ohneWirkung(k) {
     : "le geste n'ecrit rien dans l'etat (il rend « ok » sans effet) : il n'y a pas d'acte a tracer";
 }
 /** Vrai quand la porte exige un motif (MISSING REASON vert au registre). */
+// ------------------------------------------------------------
+//  UN ACTE REFUSÉ N'ÉCRIT RIEN : RIEN À EXIGER DE LUI (13.10.2026)
+// ------------------------------------------------------------
+//  La mesure qui a imposé cette règle, sur les jours rejoués du socle
+//  72fb3858a : 498 échecs GOOD ACTOR sur 498, 487 échecs AUDIT sur 572 et 268
+//  échecs NOTIFICATION sur 315 portaient sur un geste que la porte avait
+//  REFUSÉ. Un acte refusé ne laisse ni ligne au journal ni avis à la cloche :
+//  exiger l'un ou l'autre comptait UN refus TROIS fois, et transformait un
+//  défaut d'entrée (le mien, le plus souvent, ou celui du geste) en trois
+//  défauts d'app. Les candidats réels sont les gestes où la porte a rendu
+//  « ok » : AUDIT 85, NOTIFICATION 47.
+//
+//  `ohneWirkung` ne couvrait pas ce cas : elle rend null dès que l'issue n'est
+//  pas « ok », donc un refus la traversait et le contrôle jugeait quand même.
+//  Le refus lui-même n'est pas perdu pour autant : il est jugé par l'ISSUE du
+//  geste (l'oracle attendait « ok », la porte rend « refus »), une fois, à sa
+//  place. Ici le contrôle se déclare SANS OBJET et nomme le refus, pour que
+//  celui qui instruit remonte à la bonne cause du premier coup.
+function refusAbgelehnt(k) {
+  if (k.erwartet === "refus") return null;          // le refus EST l'attente : jugé ailleurs
+  if (k.haupt.ergebnis !== "refus") return null;
+  const pourquoi = k.haupt.motif ? ` (${k.haupt.motif})` : "";
+  return `la porte a refusé le geste${pourquoi} : un acte refusé n'écrit rien, il n'y a ni trace ni avis à exiger de lui. Le refus est jugé par l'issue du geste.`;
+}
+
+/** Un refus de la GARDE de matrice (un droit), par opposition à un refus de
+ *  règle ou de champ manquant. `torWache` (src/lib/torwache.js:80) construit
+ *  toujours la même phrase ; deux modules l'enveloppent et la passent sous
+ *  `grund`, donc on reconnaît la phrase, pas le module. */
+const RECHT_REFUS = /keine berechtigung|darf im bereich|nicht schreiben|nur (der|die) \w+|zugriff verweigert|kein schreibrecht/i;
+function istRechtRefus(motif) {
+  return RECHT_REFUS.test(String(motif || ""));
+}
+
 function motifGefordert(torName) {
   const s = kontrollStand(torName, "MISSING REASON");
   return !!(s && s.stand === "gruen");
@@ -182,6 +216,15 @@ export const PRUEFER = {
   async "GOOD ACTOR"(k) {
     const s = standVon(k, "GOOD ACTOR");
     if (k.erwartet === "refus") return r("GOOD ACTOR", NS, s.text, "le geste est lui-même un refus attendu : le bon acteur se joue dans un autre geste");
+    // 13.10.2026 — CE CONTRÔLE DEMANDE « LE BON ACTEUR EST-IL ACCEPTÉ ? », et
+    // il ne peut répondre que si le refus parle de DROITS. « Titel ist
+    // Pflicht », « Belegung nicht gefunden », « Ohne Kalenderwoche » sont des
+    // refus de CHAMP ou de RÈGLE : ils ne disent rien du rôle, et les compter
+    // ici accusait la matrice de l'app d'un défaut d'entrée. Mesuré : 498
+    // échecs sur 498 portaient sur un refus, dont la quasi-totalité ne parle
+    // pas de droits. Le refus reste jugé par l'issue du geste.
+    if (k.haupt.ergebnis === "refus" && !istRechtRefus(k.haupt.motif))
+      return r("GOOD ACTOR", NS, s.text, `la porte a refusé pour une raison qui ne parle pas de droits : ${k.haupt.motif} — l'entrée du geste est en cause, pas le rôle`);
     return k.haupt.ergebnis === "ok"
       ? r("GOOD ACTOR", PASS, s.text, `accepté pour ${k.akteur.drole}`)
       : r("GOOD ACTOR", FAIL, s.text, `refusé au bon acteur (${k.akteur.drole}) : ${k.haupt.motif}`);
@@ -353,6 +396,8 @@ export const PRUEFER = {
   async AUDIT(k) {
     const s = standVon(k, "AUDIT");
     if (s.code) return r("AUDIT", NS, s.text, `code ${s.code} : la porte n'écrit pas elle-même au journal`);
+    const refuse = refusAbgelehnt(k);
+    if (refuse) return r("AUDIT", NS, s.text, refuse);
     const rien = ohneWirkung(k);
     if (rien) return r("AUDIT", NS, s.text, rien);
     const neu = neueJournalEintraege(k.vor, k.nach);
@@ -374,6 +419,8 @@ export const PRUEFER = {
 
   async NOTIFICATION(k) {
     const s = standVon(k, "NOTIFICATION");
+    const refuse = refusAbgelehnt(k);
+    if (refuse) return r("NOTIFICATION", NS, s.text, refuse);
     const rien = s.code === "N0" ? null : ohneWirkung(k);
     if (rien) return r("NOTIFICATION", NS, s.text, rien);
     const neu = neueMeldungen(k.vor, k.nach);

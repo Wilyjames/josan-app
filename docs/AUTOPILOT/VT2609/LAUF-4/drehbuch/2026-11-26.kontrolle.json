@@ -1999,6 +1999,10 @@
      "weekTag": "23.11-29.11.26",
      "bi": 2,
      "tag": 3
+    },
+    "basis": {
+     "art": "rpc",
+     "rpc": "schicht_ablehnen"
     }
    },
    "erwartet": {
@@ -2170,6 +2174,10 @@
      "weekTag": "23.11-29.11.26",
      "bi": 2,
      "tag": 3
+    },
+    "basis": {
+     "art": "rpc",
+     "rpc": "schicht_ablehnen"
     }
    },
    "erwartet": {
@@ -2398,7 +2406,11 @@
        "f": "275 MO LF"
       }
      }
-    ]
+    ],
+    "basis": {
+     "art": "rpc",
+     "rpc": "woche_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2580,7 +2592,11 @@
        "f": "275 MO LF"
       }
      }
-    ]
+    ],
+    "basis": {
+     "art": "rpc",
+     "rpc": "woche_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13554,7 +13570,11 @@
     "betragVorschlag": 300,
     "dateiId": null,
     "dateiIds": [],
-    "maId": "m03"
+    "maId": "m03",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kraftstoff_anfrage_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -13714,7 +13734,11 @@
     "betragVorschlag": 300,
     "dateiId": null,
     "dateiIds": [],
-    "maId": "m03"
+    "maId": "m03",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kraftstoff_anfrage_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -42658,7 +42682,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle"
    },
    "text": "Bettina Rau : tout le tableau de bord Material remis à zéro : toutes les Bewegungen, toutes les Rückgaben et les décisions de Vorschläge (l'inventaire reste) (materialRepository.bewegungenLeeren), passage du geste",
    "funktion": [
