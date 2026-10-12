@@ -162,10 +162,26 @@ export async function torAufloesen(name, { torDatei = null } = {}) {
   if (datei) {
     const mod = await modulLaden(datei);
     const objekt = mod[repository] || (mod.default && mod.default[repository]) || null;
-    if (!objekt) throw new Error(`${datei} n'exporte pas ${repository}`);
-    const fn = objekt[methode];
-    if (typeof fn !== "function") throw new Error(`${repository}.${methode} n'est pas une fonction dans ${datei}`);
-    return { name, repository, methode, fn: (...a) => fn.apply(objekt, a), objekt, zeile, datei };
+    // 13.10.2026 — UNE MAISON QUI EXPORTE SES FONCTIONS SANS LES GROUPER.
+    //  `backendFlag.setzeReadFrom` nomme un préfixe que src/data/backendFlag.js
+    //  n'exporte PAS : le fichier exporte ses fonctions une à une, et le
+    //  préfixe n'est qu'un nom de famille donné par le geste. Cette branche
+    //  exigeait l'objet et levait ; la recherche par convention, plus bas,
+    //  acceptait depuis toujours la fonction nue (`mod[methode]`). Trois
+    //  gestes du 26.11 (backendFlag ×2, errorLog ×1) sont devenus des rouges
+    //  d'OUTIL le jour où j'ai commencé à écouter `torOrt`, parce que
+    //  l'adresse donnée menait enfin ici. On accepte donc les deux formes, et
+    //  si aucune ne répond on ne lève pas : on laisse la recherche continuer,
+    //  pour qu'une adresse imprécise ne coûte pas le geste.
+    const nu = typeof mod[methode] === "function" ? mod[methode] : null;
+    const fn = objekt && typeof objekt[methode] === "function" ? objekt[methode] : nu;
+    if (typeof fn === "function")
+      return { name, repository, methode, fn: objekt && objekt[methode] === fn ? (...a) => fn.apply(objekt, a) : fn,
+        objekt: objekt || mod, zeile, datei };
+    // Le registre, lui, affirme l'adresse : son échec reste une faute nommée.
+    if (zeile && zeile.datei) throw new Error(objekt
+      ? `${repository}.${methode} n'est pas une fonction dans ${datei}`
+      : `${datei} n'exporte pas ${repository}`);
   }
   // Le registre ne porte pas ce nom : une fonction de composant se nomme comme
   // telle, une fonction de lib se cherche par convention.
