@@ -55,7 +55,7 @@ import ABDECKUNG from "../../../diagnose/seiten-abdeckung.json";
 import {
   SYMBOL, FOLGEN_REIHE, staendeFuer, codeZustand, gespieltZustand, zellZustand,
   funktionZustand, folgeZustand, toreFiltern, funktionenFiltern, zaehleTore,
-  zaehleFunktionen, beideGruen, beweisKurz, beweisLang,
+  zaehleFunktionen, beideGruen, beweisKurz, beweisLang, ohneGift,
 } from "../registerSpalten.js";
 
 const ts = (iso) => tsLabel(iso) || "—";
@@ -100,14 +100,18 @@ function folgeName(f) {
   return tt("Verlauf");
 }
 
+/** Un texte venu d'une preuve : le trou que le joueur y a laissé est nommé,
+ *  jamais peint au visage du lecteur (registerSpalten.js). */
+const fremdText = (t) => ohneGift(t, tt("(der Beweis nennt es nicht)"));
+
 /** La preuve d'une cellule jouée, ou ce qui la fait rouge, en une ligne. */
 function gespieltText(c) {
   const r = gespieltZustand(c);
-  if (r.z === "gruen") return beweisLang(c.beweis);
+  if (r.z === "gruen") return fremdText(beweisLang(c.beweis));
   if (r.z === "rot") {
     if (r.ohneBeleg) return zustandZusatz(r);
     const b = (c && c.beweis) || {};
-    return [b.statut || tt("Status fehlt"), b.grund, beweisLang(b)].filter(Boolean).join(" · ");
+    return [fremdText(b.statut) || tt("Status fehlt"), fremdText(b.grund), fremdText(beweisLang(b))].filter(Boolean).join(" · ");
   }
   // Non joué : l'état est déjà dit à côté ; seul un état inconnu ajoute un mot.
   return zustandZusatz(r);
@@ -260,7 +264,7 @@ export function GateSweep({ gate = GATE, start = {} }) {
                       const r = zellZustand(c, spalte, k);
                       const beweis = spalte === "code"
                         ? (r.z === "gruen" ? `${tt("Zeile")} ${c.zeile || "—"} · ${c.beleg}` : "")
-                        : (r.z === "gruen" ? beweisLang(c[spalte].beweis) : "");
+                        : (r.z === "gruen" ? fremdText(beweisLang(c[spalte].beweis)) : "");
                       const zusatz = zustandZusatz(r);
                       return (
                         <td key={k} data-stand={r.z}
@@ -299,7 +303,7 @@ function KontrollZellen({ c, k, gruende }) {
       const r = gespieltZustand(c[sp]);
       return (
         <td key={sp} data-spalte={sp} data-stand={r.z} title={[zustandWort(r.z), gespieltText(c[sp])].filter(Boolean).join(" · ")}>
-          {SYMBOL[r.z]} <span className="fns">{r.z === "gruen" ? beweisKurz(c[sp].beweis) : zustandWort(r.z)}</span></td>
+          {SYMBOL[r.z]} <span className="fns">{r.z === "gruen" ? fremdText(beweisKurz(c[sp].beweis)) : zustandWort(r.z)}</span></td>
       );
     })}
   </>);
@@ -409,7 +413,7 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
           <div className="kf-item-z"><span>{tt("Orakel")}</span><span className="fns">{offen.orakel || "—"}</span></div>
           {offen.blockiert ? (
             <div className="kf-item-z" data-blockiert="1"><span>{tt("nie gemessen (BLOCKED)")}</span>
-              <span className="fns">{offen.blockiert.motif}</span></div>) : null}
+              <span className="fns">{fremdText(offen.blockiert.motif)}</span></div>) : null}
           {["banc", "ecran"].map((sp) => {
             const r = funktionZustand(offen, sp);
             return (
@@ -429,9 +433,9 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
                 const c = offen.folgen && offen.folgen[f] ? offen.folgen[f][sp] : null;
                 return (
                   <span key={sp} data-spalte={sp} data-stand={r.z}>{SYMBOL[r.z]} {spaltenName(sp)}: {zustandWort(r.z)}
-                    <span className="fns"> {r.z === "gruen" ? beweisLang(c.beweis)
+                    <span className="fns"> {r.z === "gruen" ? fremdText(beweisLang(c.beweis))
                       : r.z === "ohne" ? tt("nur lesende Tore")
-                      : r.z === "rot" ? (zustandZusatz(r) || [c.beweis.statut || tt("Status fehlt"), beweisLang(c.beweis)].join(" · "))
+                      : r.z === "rot" ? (zustandZusatz(r) || [fremdText(c.beweis.statut) || tt("Status fehlt"), fremdText(beweisLang(c.beweis))].join(" · "))
                         : (c && c.fehlt ? `${tt("fehlt")}: ${c.fehlt}` : "")}</span></span>
                 );
               })}
