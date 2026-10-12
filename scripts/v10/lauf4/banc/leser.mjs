@@ -395,6 +395,9 @@ LESER.cloche = LESER.lage;
 export const SCHIRM_ALIAS = Object.freeze({
   // La vue « Anträge » n'est plus un alias du Vorschuss : elle a son lecteur,
   // qui lit les DEUX registres de la maison (voir `LESER.antr`).
+  // La journée du Mitarbeiter : son onglet et sa vue portent le même écran.
+  "ma-tab:heute": "heute",
+  "ma:heute": "heute",
   // Le Lohn-Monat, écrit avec et sans trait d'union.
   lohnmonat: "lohn-monat",
   // Le plan du Mitarbeiter : son onglet, sa carte de Schicht et son statut.

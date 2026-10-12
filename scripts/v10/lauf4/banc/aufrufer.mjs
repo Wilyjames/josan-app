@@ -171,12 +171,18 @@ export async function einsatzFinden({ maId, baustelle, datum, schicht = null }) 
   const week = await wocheLesen(tag);
   if (!week) return { monde: `la semaine ${tag} n'existe pas au plan` };
   const bName = baustelle ? baustelleName(baustelle) : null;
+  // 12.10.2026 — LA SCHICHT COMME LE GESTE L'ÉCRIT. Les jours de perturbation
+  // nomment la Schicht avec sa date devant (« 26.11.2026 13:00-19:00 »), comme
+  // la carte de l'écran la titre ; l'horaire que le plan porte est le seul
+  // « HH:MM-HH:MM ». On ne compare donc que cette part, et un geste qui écrit
+  // l'horaire seul passe comme avant.
+  const uhr = (String(schicht || "").match(/\d{2}:\d{2}-\d{2}:\d{2}/) || [null])[0];
   const treffer = weekEinsaetze(week).filter((e) => {
     const d = dayDate(week.monday, e.tag);
     return d && isoDay(d) === datum && e.name === ma.name
-      && (!bName || e.baustelle === bName) && (!schicht || e.uhrzeit === schicht);
+      && (!bName || e.baustelle === bName) && (!uhr || e.uhrzeit === uhr);
   });
-  if (!treffer.length) return { monde: `aucune Schicht de ${ma.name}${bName ? ` à ${bName}` : ""} le ${datum}${schicht ? ` (${schicht})` : ""} au plan` };
+  if (!treffer.length) return { monde: `aucune Schicht de ${ma.name}${bName ? ` à ${bName}` : ""} le ${datum}${uhr ? ` (${uhr})` : ""} au plan` };
   if (treffer.length > 1) return { monde: `${treffer.length} Schichten de ${ma.name} le ${datum} : le geste doit dire baustelle et schicht` };
   return { e: treffer[0], week, tag, ma, alle: weekEinsaetze(week).filter((x) => x.name === ma.name) };
 }

@@ -286,7 +286,7 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
     const CAUSES = [
       { re: /fonction d'un composant de l'app.*se joue à l'écran/, tor: true },
       { re: /ne vit que dans le navigateur/, tor: false },
-      { re: /il ne nomme pas|ne nomme ni|n'invente pas|ne dit pas/, tor: false },
+      { re: /ne nomme pas|ne nomme ni|n'invente pas|ne dit pas/, tor: false },
     ];
     const schirm = ns.filter((z) => !deklariert.includes(z.id));
     for (const z of schirm) {

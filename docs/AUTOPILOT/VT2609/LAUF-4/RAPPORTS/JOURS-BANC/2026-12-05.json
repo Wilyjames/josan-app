@@ -1,0 +1,180 @@
+{
+  "tag": "2026-12-05",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-12-05T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-04.json",
+  "joubar": {
+    "gesamt": 208,
+    "spielbar": 59,
+    "ausgeschlossen": 1,
+    "fehlerhaft": 148,
+    "ordnung": 0
+  },
+  "gespielt": 59,
+  "summe": {
+    "FAIL": 2,
+    "MONDE": 6,
+    "FEHLER": 6,
+    "PASS": 44,
+    "NICHT_SPIELBAR": 1
+  },
+  "dauer": {
+    "aufbau_ms": 23,
+    "gesten_ms": 284,
+    "gesamt_ms": 307
+  },
+  "klassen": {
+    "FAIL": 2,
+    "MONDE": 6,
+    "FEHLER": 6,
+    "NICHT_SPIELBAR": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-05|mitarbeiter|kraftstoff-anfrage|nr30#v3",
+      "tor": "kraftstoffRepository.einreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-05|kraftstoff|leitstand-oeffnen|belege#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Belege »"
+    },
+    {
+      "id": "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung",
+      "tor": "stammdaten.rechtUmschalten",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.rechtUmschalten"
+    },
+    {
+      "id": "2026-12-05|kraftstoff|glocke-entzogen|kraftstoff#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Schreibrecht entzogen »"
+    },
+    {
+      "id": "2026-12-05|kraftstoff|chat-refus|nr15-M12#stoerung",
+      "tor": "kraftstoffRepository.chatSenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben », obtenu « Transaktion nicht gefunden »"
+    },
+    {
+      "id": "2026-12-05|master|verlauf-lesen|recht-kraftstoff#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft, buero_erfasst, tankbeleg_direkt_angelegt)"
+    },
+    {
+      "id": "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung",
+      "tor": "stammdaten.rechteStandard",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.rechteStandard"
+    },
+    {
+      "id": "2026-12-05|kraftstoff|glocke-erhalten|kraftstoff#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « Schreibrecht erhalten »"
+    },
+    {
+      "id": "2026-12-05|teamleiter|verlauf-lesen|recht-kraftstoff#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft, buero_erfasst, tankbeleg_direkt_angelegt)"
+    },
+    {
+      "id": "2026-12-05|mitarbeiter|chat-bearbeiten-zu-spaet|M08#v3",
+      "tor": "chatRepository.nachrichtBearbeiten",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Léa Martin le 2026-12-05 au plan"
+    },
+    {
+      "id": "2026-12-05|kraftstoff|anfrage-ablehnen|nr30#v3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel › Anfragen »"
+    },
+    {
+      "id": "2026-12-05|kraftstoff|schicht-pflicht-lesen|nr30#v3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel › Anfragen »"
+    },
+    {
+      "id": "2026-12-05|verwaltung|au-nachreichen|M02#v3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abwesenheiten »"
+    },
+    {
+      "id": "2026-12-05|mitarbeiter|t13-7-mappe-offline|M03#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le réseau coupé et sa file de reprise n'existent pas dans le monde en mémoire : le banc n'est pas un navigateur"
+    },
+    {
+      "id": "2026-12-05|einsatzleiter|samstag-lesen|durchfuehrung#v3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnmonat › Zuschläge »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 1,
+    "fehlerhaft": {
+      "aucune recette": 111,
+      "essai interdit sans ancre": 37,
+      "basis fautif": 24,
+      "WRONG ACTOR sans basis": 24,
+      "schirm illisible": 5
+    },
+    "beispiele": [
+      {
+        "id": "2026-12-05|einsatzleiter|schicht-planen|M01#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-05|einsatzleiter|schicht-planen|M02#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-05|einsatzleiter|schicht-planen|M03#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-05|einsatzleiter|schicht-planen|M04#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-05|einsatzleiter|schicht-planen|M05#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 26,
+    "B": 0,
+    "C": 0,
+    "I": 6,
+    "M": 6,
+    "OFFEN": 170
+  }
+}

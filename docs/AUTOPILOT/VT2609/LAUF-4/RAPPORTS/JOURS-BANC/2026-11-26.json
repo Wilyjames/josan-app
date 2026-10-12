@@ -1,0 +1,285 @@
+{
+  "tag": "2026-11-26",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-11-26T22:59:00.000Z",
+  "herkunft": "J0 : weltBauen + kalenderSpielen(2026-11-25)",
+  "joubar": {
+    "gesamt": 983,
+    "spielbar": 113,
+    "ausgeschlossen": 236,
+    "fehlerhaft": 634,
+    "ordnung": 0
+  },
+  "gespielt": 113,
+  "summe": {
+    "PASS": 83,
+    "FAIL": 19,
+    "NICHT_SPIELBAR": 1,
+    "MONDE": 9,
+    "FEHLER": 1
+  },
+  "dauer": {
+    "aufbau_ms": 70,
+    "gesten_ms": 4486,
+    "gesamt_ms": 4556
+  },
+  "klassen": {
+    "FAIL": 19,
+    "NICHT_SPIELBAR": 1,
+    "MONDE": 9,
+    "FEHLER": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 79 → 80 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 79 → 80 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 80 → 81 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 80 → 81 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M03-B01-1300#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 81 → 82 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 81 → 82 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M04-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 82 → 83 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 82 → 83 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M04-B07-1300#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 83 → 84 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 83 → 84 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M05-B01-1300#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 84 → 85 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 84 → 85 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M06-B02-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 85 → 86 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 85 → 86 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M07-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 86 → 87 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 86 → 87 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M08-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 87 → 88 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 87 → 88 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M09-B02-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 88 → 89 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 88 → 89 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M10-B02-1300#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 89 → 90 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 89 → 90 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M11-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 90 → 91 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 90 → 91 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M12-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 91 → 92 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 91 → 92 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M13-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 92 → 93 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 92 → 93 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M14-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 93 → 94 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 93 → 94 avis)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M15-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 94 → 95 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 94 → 95 avis)"
+    },
+    {
+      "id": "2026-11-26|material|qr-kamera-erlaubnis|ausgabe#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la permission de la caméra est un geste du navigateur, le banc ne la joue pas"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : unbest (valeur lue \"13:00-19:00\", attendue \"Tobias Reim · abgelehnt · Arzttermin am Nachmittag\") ; plan (valeur lue \"13:00-19:00\", attendue \"M10 ✕\")"
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-abgelehnt#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-11-26|teamleiter|unbest-lesen|M10-B02#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-11-26|gf|cockpit-lesen|ziele#v3",
+      "tor": null,
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : ziele (valeur lue 0, attendue \"20\")"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|chat-bearbeiten-spaet|M07-B06#v3",
+      "tor": "chatRepository.nachrichtBearbeiten",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun message privé de Kamil Nowak sur le fil de cette Schicht"
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|zuruecknehmen-ohne-grund|M10-KW48#stoerung",
+      "tor": "bestaetigungRepository.zuruecknehmen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Rücknahme : aucun Mitarbeiter désigné"
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|zuruecknehmen|M10-KW48#stoerung",
+      "tor": "bestaetigungRepository.zuruecknehmen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Rücknahme : aucun Mitarbeiter désigné"
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-offen#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-11-26|teamleiter|verlauf-lesen|M10-B02#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "373 ligne(s) au journal, aucune ne porte « schicht_abgelehnt · Arzttermin am Nachmittag » (états vus : schicht_✕ abgelehnt, antrag_gestellt, schicht_bestaetigt, bestaetigt, rechnung_zeitraum_gesetzt, eigene_kosten_erfasst) ; 373 ligne(s) au journal, aucune ne porte « bestaetigung_zurueckgenommen · Arzttermin verschoben, M10 kommt um 13:00 auf B02 » (états vus : schicht_✕ abgelehnt, antrag_gestellt, schicht_bestaetigt, bestaetigt, rechnung_zeitraum_gesetzt, eigene_kosten_erfasst)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|ist-zeit-lesen|M04#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "2 Schichten de Oliver Grant le 2026-11-26 : le geste doit dire baustelle et schicht"
+    },
+    {
+      "id": "2026-11-26|einsatzleiter|referenz-durchfuehrung-lesen|M04#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|anwesenheit-lesen|M02#v3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma-tab:heute »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 236,
+    "fehlerhaft": {
+      "essai interdit sans ancre": 264,
+      "basis fautif": 156,
+      "WRONG ACTOR sans basis": 156,
+      "aucune recette": 370,
+      "schirm illisible": 152
+    },
+    "beispiele": [
+      {
+        "id": "2026-11-26|k10-einsatzleiter-refus-verwaltung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-26|k10-mitarbeiter-refus-plan-zeitbefundrepository-melden#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-26|k10-projektmanager-refus-kraftstoff#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-26|k10-fahrgemeinschaft-refus-einsatz-freigabe#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-26|k10-verwaltung-refus-tankbeleg-zuordnung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 41,
+    "B": 0,
+    "C": 0,
+    "I": 1,
+    "M": 9,
+    "OFFEN": 932
+  }
+}
