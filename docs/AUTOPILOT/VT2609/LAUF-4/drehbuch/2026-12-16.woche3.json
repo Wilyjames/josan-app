@@ -102,7 +102,17 @@
    "text": "M16 confirme depuis son onglet Plan sa deuxième Schicht sur B08 (16.12, 06:00-16:00, 200 ARB) ; la cloche qui la demandait se solde",
    "rezept": {
     "familie": "schicht-bestaetigen",
-    "anker": [
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+    "ankerVorschlag": [
      "mitarbeiter-schicht-bestaetigen"
     ]
    }
@@ -207,9 +217,13 @@
    "text": "M10, revenu après sa maladie du 15.12, dépose avant la Schicht le Tankbeleg de sa demande du 14.12 pour B08 (41,30 €, photo)",
    "rezept": {
     "familie": "tankbeleg",
-    "anker": [
-     "mitarbeiter-kraftstoff-beleg"
-    ]
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-kraftstoff-beleg"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-kraftstoff-beleg de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme"
    }
   },
   {
@@ -376,7 +390,14 @@
    "text": "Nadia Schäfer (M16) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung",
    "rezept": {
     "familie": "checkin",
-    "anker": [
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-checkin"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
      "mitarbeiter-checkin"
     ]
    }
@@ -469,7 +490,14 @@
    "text": "Tobias Reim (M10) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung",
    "rezept": {
     "familie": "checkin",
-    "anker": [
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-checkin"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
      "mitarbeiter-checkin"
     ]
    }
@@ -562,7 +590,14 @@
    "text": "Sarah Collins (M11) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung",
    "rezept": {
     "familie": "checkin",
-    "anker": [
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-checkin"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
      "mitarbeiter-checkin"
     ]
    }
@@ -655,7 +690,14 @@
    "text": "Léa Martin (M08) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung",
    "rezept": {
     "familie": "checkin",
-    "anker": [
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-checkin"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
      "mitarbeiter-checkin"
     ]
    }
@@ -888,8 +930,15 @@
    "text": "M01, sans chantier cette semaine, demande au fil de la Lohnbuchhaltung si son Vorschuss de 300 € est retenu en décembre",
    "rezept": {
     "familie": "chat-lohn",
-    "anker": [
-     "mitarbeiter-chat-dispo"
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-schicht de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Chat › Team-Chat par Schicht (groupe et privé) »",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
     ]
    }
   },
@@ -970,8 +1019,15 @@
    "text": "M14, entre deux chantiers, demande son Urlaub de fin d'année du 21.12 au 31.12",
    "rezept": {
     "familie": "urlaub-antrag",
-    "anker": [
-     "ma-antrag-urlaub"
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+    "ankerVorschlag": [
+     "mitarbeiter-urlaub"
     ]
    }
   },
@@ -2199,9 +2255,15 @@
    "text": "Le DATEV de décembre (partiel) est déposé ; il porte les heures du Restabbau de B03 au taux de décembre",
    "rezept": {
     "familie": "datev-dezember",
-    "anker": [
-     "lohn-export-datev",
-     "lohn.export-gesamt"
+    "schirm": "lohnmonat",
+    "schritte": [
+     {
+      "klick": "lohn-export-datev"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-export-datev de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 5 fiches pour cette porte, choisie sur le titre « Lohn-Monat › Export DATEV »",
+    "ankerVorschlag": [
+     "lohn-export-datev"
     ]
    }
   },
@@ -2384,7 +2446,14 @@
    "text": "T14 continue : une porte M2 écrit encore après la clôture ; la Lohn remet à M14 son Stundenzettel de novembre avec la colonne du Nachtrag",
    "rezept": {
     "familie": "stundenzettel-november",
-    "anker": [
+    "schirm": "lohnmonat",
+    "schritte": [
+     {
+      "klick": "lohn-nachweis-pdf"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-nachweis-pdf de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
      "lohn-nachweis-pdf"
     ]
    }
@@ -3146,8 +3215,15 @@
    "text": "Le Kraftstoff prüft le Beleg de M10 en gardant la saisie (41,30 €) ; la demande se ferme et le Beleg se range sur B08",
    "rezept": {
     "familie": "beleg-pruefen",
-    "anker": [
-     "kraftstoff.salden"
+    "schirm": "fuel",
+    "schritte": [
+     {
+      "klick": "kraftstoff-tankbeleg-pruefen"
+     }
+    ],
+    "quelle": "fiche BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "kraftstoff-tankbeleg-pruefen"
     ]
    }
   },
@@ -3338,7 +3414,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Fuhrpark range au Fahrzeugpostfach la facture de l'atelier pour les freins de KA-VT 2603 ; le coût déjà posé sur B08 ne bouge pas"
+   "text": "Le Fuhrpark range au Fahrzeugpostfach la facture de l'atelier pour les freins de KA-VT 2603 ; le coût déjà posé sur B08 ne bouge pas",
+   "rezept": {
+    "familie": "postfach-rechnung",
+    "schirm": "fzpostfach",
+    "schritte": [
+     {
+      "klick": "fuhrpark-postfach-hochladen"
+     }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-postfach-hochladen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 3 fiches pour cette porte, choisie sur le titre « Fahrzeugpostfach › 📎 Dokument hochladen »",
+    "ankerVorschlag": [
+     "fuhrpark-postfach-hochladen"
+    ]
+   }
   },
   {
    "id": "2026-12-16|kraftstoff|fahrzeugpostfach-refus|KA-VT2603#woche3",
@@ -3695,8 +3784,15 @@
    "text": "Le Fahrgemeinschaft-Manager répond au Befund du Statistiker : il relance l'analyse des trajets de B08 pour le 17.12",
    "rezept": {
     "familie": "analyse",
-    "anker": [
-     "fg.reiter-vorschlaege"
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-analyse"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-analyse de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "fg-analyse"
     ]
    }
   },
@@ -3813,7 +3909,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Material écrit à l'équipe de B08 du vendredi que tout le matériel revient au Lager le 18.12 après la Schicht"
+   "text": "Le Material écrit à l'équipe de B08 du vendredi que tout le matériel revient au Lager le 18.12 après la Schicht",
+   "rezept": {
+    "familie": "team-mitteilung",
+    "schirm": "material",
+    "schritte": [
+     {
+      "klick": "material-message-equipe-jour"
+     }
+    ],
+    "quelle": "fiche BE|material|material-message-equipe-jour de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "material-message-equipe-jour"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lnb|ln-erwartung|B08-15-12-M16#woche3",
@@ -4025,8 +4134,15 @@
    "text": "T5 continue : le Vorschuss de M09 (250 €) est retenu sur le Lohn de décembre, au mois que la décision nomme",
    "rezept": {
     "familie": "vorschuss-abziehen",
-    "anker": [
-     "lohn-monat-ouvrir"
+    "schirm": "lohnmonat",
+    "schritte": [
+     {
+      "klick": "lohn-abzuege-vorschuss"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-abzuege-vorschuss de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-abzuege-vorschuss"
     ]
    }
   },
@@ -4255,8 +4371,15 @@
    "text": "Le Projektmanager inscrit au Projekt B08 le personnel réel, M16 comprise : la condition d'embauche posée par la Geschäftsführung est remplie",
    "rezept": {
     "familie": "projekt-personal",
-    "anker": [
-     "projekte.soll"
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "klick": "pm-baustellen-uebernehmen"
+     }
+    ],
+    "quelle": "fiche BE|projektmanager|pm-baustellen-uebernehmen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste ; 2 fiches pour cette porte, choisie sur le titre « Projekte › Baustellen übernehmen (rattacher les numéros du plan) »",
+    "ankerVorschlag": [
+     "pm-baustellen-uebernehmen"
     ]
    }
   },
@@ -4992,7 +5115,17 @@
    "text": "M07 lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; la Geschäftsführung voit le compte monter",
    "rezept": {
     "familie": "aushang-gelesen",
-    "anker": [
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schwarzes-brett"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
      "mitarbeiter-schwarzes-brett"
     ]
    }
@@ -5763,7 +5896,14 @@
    "text": "Le LN-Management prévient la Sakra de B08 que le Leistungsnachweis FSG de la semaine se signera le 18.12",
    "rezept": {
     "familie": "sakra-kanal",
-    "anker": [
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-sakra-kanal"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-sakra-kanal de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
      "lnb-sakra-kanal"
     ]
    }
@@ -6387,8 +6527,18 @@
    "text": "À la fin de la Schicht, l'Einsatzleitung constate en un geste les quatre Schichten de B08 du 16.12",
    "rezept": {
     "familie": "durchfuehrung-alle",
-    "anker": [
-     "df.alle-bestaetigen"
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-durch-alle-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-durch-alle-bestaetigen"
     ]
    }
   },

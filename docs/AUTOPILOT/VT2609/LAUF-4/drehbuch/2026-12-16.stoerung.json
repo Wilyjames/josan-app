@@ -537,7 +537,14 @@
       "text": "Le même geste passe, et ne change rien",
       "rezept": {
         "familie": "zuordnung-wiederholt",
-        "anker": [
+        "schirm": "statzuord",
+        "schritte": [
+          {
+            "klick": "statistiker-vorschlag-entscheiden"
+          }
+        ],
+        "quelle": "fiche BE|statistiker|statistiker-vorschlag-entscheiden de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen »",
+        "ankerVorschlag": [
           "statistiker-vorschlag-entscheiden"
         ]
       }
