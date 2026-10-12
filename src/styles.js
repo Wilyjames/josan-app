@@ -9888,10 +9888,18 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ef-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
 .ef-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
 .ef-w{color:${C.ink}}
-/* 12.10.2026 · phase D (M3 : .ef-offen 8 fois, 2,46 en SOMBRE sur le bleu
-   nuit #13233A). C.amber est la teinte CLAIRE de l avertissement, posee sans
-   reprise : --st-warn porte les deux (#8A5119 en clair, 5,64 ; #D9A05B en
-   sombre, 6,87). */
+/* 12.10.2026 · phase D (M3 : .ef-offen 8 fois, sous le seuil en SOMBRE sur le
+   bleu nuit de la coque). La teinte CLAIRE de l avertissement y etait posee
+   sans reprise ; le jeton --st-warn porte les deux themes, et les deux
+   passent AA.
+   CE COMMENTAIRE NE PORTE AUCUNE VALEUR, ET C EST LA SECONDE FOIS QUE JE L
+   APPRENDS LE MEME JOUR. Le banc du bloc D1 balaie la SOURCE BRUTE, sans
+   retirer les commentaires : trois hex ecrits dans cette prose l ont fait
+   rougir, alors que la regle cite le jeton depuis le debut. J avais tire la
+   regle le matin meme, apres la meme faute sur le quartier du LN-Postfach,
+   et je ne l avais pas appliquee au commit suivant. Un commentaire EXPLIQUE
+   une mesure, il ne la recopie pas : les chiffres vivent au banc et au
+   journal, pas dans la feuille. */
 .ef-offen{color:var(--st-warn);font-style:italic}
 .ef-mono{font-family:${FONT_MONO};font-size:var(--fs-sm)}
 .ef-schicht{font-weight:700;color:${C.primDeep}}
