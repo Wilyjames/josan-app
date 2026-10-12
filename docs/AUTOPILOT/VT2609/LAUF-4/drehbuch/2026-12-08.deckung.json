@@ -153,7 +153,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:material"
+     },
+     "hinweis": "la porte écrit la clef « state:material » du magasin (material/repository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : boutons Übergabe `disabled={nurLesen}` et `if(nurLesen)return` src/modules/material/components/MaterialMaBereich.jsx:290-292, :299-301, :339-342"
@@ -165,7 +175,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie materialRepository.uebergabeBestaetigen depuis « Material » : refusé."
+   "text": "Mitarbeiter essaie materialRepository.uebergabeBestaetigen depuis « Material » : refusé.",
+   "rezept": {
+    "anker": [
+     "material-ma-uebergabe-bestaetigen"
+    ],
+    "schirm": "ma:material",
+    "quelle": "fiche BE|material|material-ma-uebergabe-bestaetigen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "material-ma-uebergabe-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-08|k10-unterkunft-msgs#deckung",
@@ -321,7 +341,17 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/postfach/verweigert",
    "tor": "dokumentAblage.freigeben",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:dokumente"
+     },
+     "hinweis": "la porte écrit la clef « state:dokumente » du magasin (lib/dokument/ablage.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
@@ -333,7 +363,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie dokumentAblage.freigeben depuis « Baustellen-Postfach » : refusé."
+   "text": "Materialwirtschaft essaie dokumentAblage.freigeben depuis « Baustellen-Postfach » : refusé.",
+   "rezept": {
+    "anker": [
+     "ln-postfach.freigeben"
+    ],
+    "schirm": "postfach",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "ln-postfach.freigeben"
+    ]
+   }
   },
   {
    "id": "2026-12-08|k10-einsatzleiter-lage#deckung",
@@ -461,7 +501,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/postfach/verweigert",
    "tor": "dokumentAblage.archivieren",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:dokumente"
+     },
+     "hinweis": "la porte écrit la clef « state:dokumente » du magasin (lib/dokument/ablage.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
@@ -473,7 +523,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie dokumentAblage.archivieren depuis « Baustellen-Postfach » : refusé."
+   "text": "Kraftstoff essaie dokumentAblage.archivieren depuis « Baustellen-Postfach » : refusé.",
+   "rezept": {
+    "anker": [
+     "ln-postfach.archivieren"
+    ],
+    "schirm": "postfach",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "ln-postfach.archivieren"
+    ]
+   }
   },
   {
    "id": "2026-12-08|k10-einsatzleiter-fzpostfach#deckung",
@@ -598,7 +658,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/abweichungen/verweigert",
    "tor": "nichtkonformitaetenRepository.bewerten",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:nichtkonformitaeten"
+     },
+     "hinweis": "la porte écrit la clef « state:nichtkonformitaeten » du magasin (lib/audit/nichtkonformitaeten.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
@@ -610,7 +680,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie nichtkonformitaetenRepository.bewerten depuis « Abweichungen & Maßnahmen » : refusé."
+   "text": "Kraftstoff essaie nichtkonformitaetenRepository.bewerten depuis « Abweichungen & Maßnahmen » : refusé.",
+   "rezept": {
+    "anker": [
+     "nk.geste.bewerten"
+    ],
+    "schirm": "abweichungen",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "nk.geste.bewerten"
+    ]
+   }
   }
  ]
 }
