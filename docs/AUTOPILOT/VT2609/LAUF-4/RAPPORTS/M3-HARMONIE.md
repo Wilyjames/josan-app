@@ -30,3 +30,15 @@ Les cinq pièges sont ceux que mon premier essai avait pris pour des défauts : 
 Le viewport est posé **à la création du contexte**, jamais redimensionné : rien à recharger, et le piège `matchMedia` ne peut pas se poser. Les captures ne sont prises que sur défaut, sous `C:\Users\wilfr\JosanV10\lauf4-harmonie\`, hors du dépôt.
 
 **Et le regroupement n'est pas un détail de forme** : le paquet 3 a produit 120 « défauts » qui n'en faisaient qu'un — quatre noms coupés par le même `<span>`, sur 15 vues. La liste brute aurait envoyé M6 trente fois sur le même élément. `grouper-befunde.mjs` regroupe par élément et juge la portée contre les vues **auditées**, jamais contre celles qui portent un défaut : comptée sur les défauts, une faute isolée paraissait tenir « toutes les vues » de son profil — une sur une — et partait en coque.
+
+## Le 500 sur `app_state` : la cause, et une attribution de moi à corriger
+
+**La cause est nommée par le serveur lui-même :** `{"code":"57014","message":"canceling statement due to statement timeout"}` sur `GET /rest/v1/app_state`, clé **`backup:admin_reset:latest`**. PostgreSQL 57014 est `query_canceled`. La query ne fait que **59 caractères** : ce n'est pas la requête qui est grosse, c'est la **valeur** — la clé porte une photo complète du magasin.
+
+**Et le code la lit en entier pour une date.** `letztesResetBackup()` (`src/lib/backup.js:1145`) fait `sGet(AUTO_RESET_BACKUP_KEY)` puis ne compare que `erstelltAm` pour savoir laquelle des deux sauvegardes est la plus récente. Correctif proposé : garder `erstelltAm` et `quelle` dans une clé légère à côté, ou demander une projection côté serveur.
+
+**Mon attribution était fausse, et je la corrige.** J'avais écrit « uniquement sur `bestaetigungen`, `schulungen` et `urlaubverw` ». Ces vues ne demandent rien : **la lecture est lancée par `diagnose`** (`src/modules/diagnose/components/DiagnoseView.jsx:335`, `useEffect` au montage), et sa réponse tardive retombe sur l'écran affiché à son arrivée. Dans l'ordre des vues de master, `diagnose` précède immédiatement `stamm`, `dokumente`, `schulungen`, `urlaubverw`, `bestaetigungen` — d'où l'illusion.
+
+**La preuve est en A/B, et c'est elle qui distingue la cause de la coïncidence** : les trois mêmes vues visitées **sans** passer par `diagnose` donnent **zéro 500** sur deux tours ; en **passant** par `diagnose`, le 500 paraît — attribué à `stamm`, tandis que `diagnose` elle-même affiche « rien ». Ma première hypothèse (une query `key=in.(…)` qui grossirait au fil des vues) est donc fausse aussi : 59 caractères, un seul `eq.`.
+
+Les onze lignes concernées portent maintenant `attribution_fausse: true` et renvoient au constat `app_state_500_statement_timeout` (classe C), qui tient clé, corps, code, fréquence, demandeur, cause et preuve A/B. Fréquence observée : 6 fois dans l'audit des 68 vues, 5 fois en rejouant la tranche `master 15..27`, 1 fois en un tour d'A/B — intermittent, parce qu'un timeout dépend de la charge.

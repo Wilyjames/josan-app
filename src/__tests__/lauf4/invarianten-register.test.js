@@ -20,8 +20,19 @@ import { invariantenLesen, registerAbgleich, REGISTER_PFAD }
 const REG = invariantenLesen();
 const SCHWEREN = ["blockierend", "befund"];
 
-/** Le nombre de lignes d'un fichier du dépôt — pour vérifier une citation. */
-const zeilenZahl = (datei) => readFileSync(datei, "utf8").split(/\r?\n/).length;
+/** Les lignes d'un fichier du dépôt, lues une seule fois : une citation se
+ *  vérifie à son numéro ET à son contenu. */
+const _cache = new Map();
+const zeilen = (datei) => {
+  // Le découpage se fait sur le seul saut de ligne, SANS expression
+  // régulière : un script qui réécrit un fichier perd ses antislashs en
+  // route (leçon de la maison), et une ancre ne contient de toute façon
+  // jamais de retour chariot. Un fichier en CRLF garde le même nombre de
+  // lignes, et le CR final ne gêne aucune recherche de sous-chaîne.
+  if (!_cache.has(datei)) _cache.set(datei, readFileSync(datei, "utf8").split(String.fromCharCode(10)));
+  return _cache.get(datei);
+};
+const zeilenZahl = (datei) => zeilen(datei).length;
 
 describe("LAUF 4 · le registre des invariants", () => {
   it("se lit, et porte vingt invariants nommés une seule fois", () => {
@@ -69,6 +80,38 @@ describe("LAUF 4 · le registre des invariants", () => {
     }
     expect(fehler).toEqual([]);
   });
+
+  // 12.10.2026 — CE QUE L'ÉPREUVE AU-DESSUS NE VOIT PAS, ET QU'ELLE A LAISSÉ
+  // PASSER. Après l'intégration des onze lots, les citations de
+  // `src/legacy/App.jsx` avaient glissé de vingt-deux lignes : le fichier
+  // existait, la ligne existait, et elle portait un COMMENTAIRE au lieu de
+  // l'appel promis. Une épreuve qui demande seulement « la ligne existe-t-elle ? »
+  // reste verte sur une preuve devenue fausse.
+  //
+  // Une fundstelle se vérifie donc à son CONTENU : l'ancre est un bout de texte
+  // qui doit se trouver à la ligne dite, à trois lignes près — le socle bouge
+  // sous nous, un décalage d'une ligne n'est pas un mensonge, vingt-deux en est
+  // un. L'ancre est facultative ; là où elle est posée, elle mord. Et si plus
+  // aucune ancre n'était contrôlée, cette épreuve le dirait au lieu de verdir
+  // sur rien.
+  it("là où une ancre est posée, la ligne citée porte encore ce qu'elle promet", () => {
+    const fehler = [];
+    let geprueft = 0;
+    for (const i of REG.invarianten) {
+      for (const x of [...i.schreiber, ...i.leser]) {
+        if (!x.anker || !existsSync(String(x.datei))) continue;
+        geprueft++;
+        const L = zeilen(String(x.datei));
+        const z = Number(x.zeile);
+        const fenster = L.slice(Math.max(0, z - 4), z + 3).join("\n");
+        if (!fenster.includes(String(x.anker)))
+          fehler.push(`${i.id}: ${x.datei}:${z} trägt nicht mehr « ${x.anker} »`);
+      }
+    }
+    expect(fehler).toEqual([]);
+    expect(geprueft, "keine einzige Ankerprüfung gelaufen").toBeGreaterThan(30);
+  });
+
 
   it("le registre et le moteur se recouvrent exactement", () => {
     const a = registerAbgleich();

@@ -1,0 +1,9 @@
+# L'invariant des exclusions, vérifié croisé (lecture seule)
+
+① **Tenu, sans exception.** Les 40 noms exclus (`TORE-AUSSER-REGISTER.json`) : zéro correspondance exacte avec les 670 portes de `gate-sweep.json`.
+
+② **Deux doublons trouvés, trois noms de K14 propres.** `stammdaten.rechtUmschalten`/`rechte.schreibrechtSetzen` et `stammdaten.rechteStandard`/`rechte.schreibrechtZuruecksetzen` : les QUATRE noms sont encore dans `tore[]`, même `grund` mot pour mot — l'ancien nom vit dans les `.kontrolle.json` du générateur K4 (non reporté au renommage), le nouveau dans les `.v3.json`/`.stoerung.json` du Drehbuch. Les trois de K14 (sakraAnschreiben, problemMelden, dokumentRegelSetzen) sont propres : absents de `tore[]`, vraies portes balayées (`ln.sakraAnschreiben:769`, `unterkunft.problemMelden:2040`, `verwaltung.dokumentRegelSetzen:3349`, lignes vérifiées), deux en ROT (WRONG ACTOR/W1). L'écart de nom de problemMelden (fonction encore `unterkunftProblemMelden` dans le code) est connu, sans doublon.
+
+③ **Umbenennungen : 4/6 propres, 2 en cause.** Les deux "rechte.*" sont la cause exacte du doublon ② (ancien nom encore cité par le générateur K4, pas par le Drehbuch) ; les quatre autres ont disparu du Drehbuch courant, et chaque nouveau nom est bien où le registre le dit (vérifié sur les 4 jours cités).
+
+④ **Les deux tor-ohne-schirm : cascades sans déclencheur propre, pas un écran manquant.** `backup.monatOeffnenSicherung` (backup.js:1181) n'a qu'un appelant, `abschlussRepository.oeffnen:333` (déjà balayée, déjà écrantée) ; `global.demoRaumLeeren` (global.js:465) n'a que `globalDemoAktivieren` (balayée) et `werksReset` (écrantée, classe K11 "ecran-construit"). Propose : exclusion à signer, PAS un écran à construire — mais ni "etage-ecran" ni "domaene-fehlt" ne décrit cette forme ; une classe neuve (cascade, type W0) serait plus juste qu'un ajout brut.

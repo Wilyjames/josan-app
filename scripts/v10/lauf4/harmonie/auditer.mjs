@@ -32,6 +32,10 @@ const DE = Number(arg("--de", "0"));
 const A = Number(arg("--a", "15"));
 const MAX_ONGLETS = Number(arg("--onglets", "5"));
 const LARGEURS = String(arg("--largeurs", "375,768,1366,2560")).split(",").map(Number);
+// Les themes a balayer. L app pose data-theme depuis son reglage d affichage,
+// garde en LOCAL (josan:anzeige, src/lib/geraete-schluessel.js:27) : le poser
+// la n ecrit rien sur le serveur et l app demarre dans le bon theme.
+const THEMES = String(arg("--themes", "light,dark")).split(",");
 const HAUTEUR = { 375: 812, 768: 1024, 1366: 768, 2560: 1080 };
 const BASE = "http://lauf4.staging.localhost:4609";
 const ETATS = "C:/Users/wilfr/JosanV10/lauf4-state";
@@ -116,6 +120,7 @@ let nav = null;
 try {
   nav = await chromium.launch({ channel: "chrome", headless: true });
 
+  for (const theme of THEMES) {
   for (const largeur of LARGEURS) {
     const hauteur = HAUTEUR[largeur] || 900;
     const ctx = await nav.newContext({
@@ -124,6 +129,7 @@ try {
       reducedMotion: "reduce",
       locale: "de-DE",
     });
+    await ctx.addInitScript(([cle, t]) => { try { const o = JSON.parse(globalThis.localStorage.getItem(cle) || "{}"); o.theme = t; globalThis.localStorage.setItem(cle, JSON.stringify(o)); } catch (e) { /* un navigateur qui refuse le stockage laisse le theme clair */ } }, ["josan:anzeige", theme === "dark" ? "dunkel" : "hell"]);
     await ctx.addInitScript(uhrQuelle(versatzFuer("2026-11-26T05:40")));
     await ctx.addInitScript(seite.TOAST_QUELLE);
     const bloquees = [];
@@ -233,12 +239,15 @@ try {
         }
         const m = await page.evaluate(mesurerDansLaPage);
         const trouves = [];
+        const constats = [];
         if (m.page_scroll_x) trouves.push({ art: "defilement_horizontal_page", de: m.page_scroll_x });
         for (const h of m.hors) trouves.push({ art: "hors_cadre", ...h });
         for (const t of m.tronques) trouves.push({ art: "texte_tronque", ...t });
         for (const v of m.vides) trouves.push({ art: "libelle_vide", ...v });
         for (const [k, v] of Object.entries(m.mots)) trouves.push({ art: "mot_suspect", motif: k, autour: v });
         for (const r of [...new Set(rouges)]) trouves.push({ art: "console_erreur", texte: r, requetes_en_echec: [...new Set(reponsesEnEchec)].slice(0, 6), corps_en_echec: corpsEnEchec.slice(0, 3) });
+        for (const c of m.contrastes) trouves.push({ art: "contraste_faible", ...c });
+        for (const d of m.dur) constats.push({ art: "couleur_en_dur_en_ligne", ...d });
         if (m.laedt) trouves.push({ art: "encore_en_chargement", note: "mesure prise sur un ecran qui dit encore se charger" });
 
         let capture = null;
@@ -248,26 +257,30 @@ try {
           await page.screenshot({ path: capture, fullPage: false }).catch(() => (capture = null));
         }
         const ligne = {
-          vue, profil: PROFIL, largeur, hauteur, pfad: adr.pfad, volet: et.volet,
+          vue, profil: PROFIL, largeur, hauteur, theme, theme_pose: m.theme, pfad: adr.pfad, volet: et.volet,
           verdict: trouves.length ? "DEFAUT" : "OK",
-          mesures: { page_scroll_x: m.page_scroll_x, hors: m.hors.length, tronques: m.tronques.length, vides: m.vides.length, mots: Object.keys(m.mots), rouges: [...new Set(rouges)].length, rouges_de_ma_garde_ignorees: [...new Set(ignorees)].length, texte_len: m.texte_len, ancres: m.ancres, details_ouverts: nDetails },
+          constats,
+          mesures: { page_scroll_x: m.page_scroll_x, hors: m.hors.length, tronques: m.tronques.length, vides: m.vides.length, contrastes: m.contrastes.length, indecidables: m.indecidables.length, couleurs_en_dur: m.dur.length, mots: Object.keys(m.mots), rouges: [...new Set(rouges)].length, rouges_de_ma_garde_ignorees: [...new Set(ignorees)].length, texte_len: m.texte_len, ancres: m.ancres, details_ouverts: nDetails },
           defauts: trouves,
           capture,
         };
         lignes.push(ligne);
-        for (const t of trouves) {
+        for (const t of [...trouves, ...constats]) {
           defauts.push({
-            klasse: "B", lot: "M3-HARMONIE", vue, profil: PROFIL, largeur, volet: et.volet,
+            klasse: t.art === "couleur_en_dur_en_ligne" ? "INFO" : "B", lot: "M3-HARMONIE", vue, profil: PROFIL, largeur, theme, volet: et.volet,
             art: t.art, detail: t, pfad: adr.pfad, capture,
             komponente: null, note: "audit seul, M3 ne corrige pas",
           });
         }
+        // Un theme demande mais non pose rend la mesure muette : on le dit.
+        if (m.theme !== (theme === "dark" ? "dark" : "light")) console.log(`  !! theme demande ${theme}, pose ${m.theme} — mesure du sombre non valable`);
         const et2 = et.volet ? ` [volet ${et.volet}]` : "";
-        console.log(`  ${vue.padEnd(18)}${et2} ${trouves.length ? "DEFAUT(" + trouves.map((x) => x.art).join(",") + ")" : "OK"} txt=${m.texte_len} ancres=${m.ancres}`);
+        console.log(`  ${vue.padEnd(18)}${et2} ${trouves.length ? "DEFAUT(" + [...new Set(trouves.map((x) => x.art))].join(",") + ")" : "OK"}${constats.length ? " +" + constats.length + " constat(s)" : ""} txt=${m.texte_len}`);
       }
     }
     console.log(`  (ecritures abandonnees a ${largeur}px : ${bloquees.length})`);
     await ctx.close();
+  }
   }
 } finally {
   if (nav) await nav.close();

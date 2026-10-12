@@ -89,6 +89,48 @@ const essais = [
     attendu: (m) => Boolean(m.mots.cleI18n),
   },
   {
+    // Le sombre (ordre du 12.10) : un texte gris sur fond gris passe WCAG AA.
+    nom: "contraste_faible (gris sur gris, ratio ~1,6)",
+    poser: () => {
+      const d = document.createElement("div");
+      d.id = "m3-essai-contraste";
+      d.textContent = "un texte qui se devine a peine";
+      d.setAttribute("style", "position:absolute;left:10px;top:700px;width:260px;background:#6b6b6b;color:#8a8a8a;font-size:14px;z-index:9");
+      document.body.appendChild(d);
+    },
+    attendu: (m) => m.contrastes.some((c) => /m3-essai-contraste/.test(c.el) && c.ratio < c.seuil),
+  },
+  {
+    nom: "couleur_en_dur posee EN LIGNE par le composant",
+    poser: () => {
+      const d = document.createElement("div");
+      d.id = "m3-essai-dur";
+      d.textContent = "une couleur qui ne suit aucun theme";
+      d.setAttribute("style", "position:absolute;left:10px;top:730px;color:#B45A1B;background:#ffffff;z-index:9");
+      document.body.appendChild(d);
+    },
+    attendu: (m) => m.dur.some((d) => /m3-essai-dur/.test(d.el)),
+  },
+  {
+    // L'indecidable se COMPTE, il ne se declare pas vert : un texte sur image
+    // de fond n'a pas de contraste calculable.
+    // Ce qui est garanti : un contraste NON CALCULABLE n'est jamais declare
+    // fautif. Le releve des indecidables est plafonne (l app en porte des
+    // dizaines), donc on ne cherche pas l essai dedans : on exige qu il soit
+    // ABSENT des contrastes et que le compte des indecidables ne soit pas nul.
+    nom: "texte sur IMAGE de fond — jamais compte en contraste faible",
+    poser: () => {
+      const w = document.createElement("div");
+      w.setAttribute("style", "position:absolute;left:10px;top:760px;width:200px;background-image:url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);z-index:9");
+      const d = document.createElement("span");
+      d.id = "m3-essai-image";
+      d.textContent = "texte pose sur une image";
+      w.appendChild(d);
+      document.body.appendChild(w);
+    },
+    attendu: (m) => !m.contrastes.some((c) => /m3-essai-image/.test(c.el)) && m.nb_indecidables > 0,
+  },
+  {
     nom: "defilement_horizontal_page",
     poser: () => {
       const d = document.createElement("div");
@@ -210,7 +252,8 @@ try {
   await page.waitForTimeout(3000);
 
   const vierge = await page.evaluate(mesurerDansLaPage);
-  console.log(`sol vierge : hors=${vierge.hors.length} tronques=${vierge.tronques.length} vides=${vierge.vides.length} mots=${Object.keys(vierge.mots).join(",") || "(aucun)"} scroll_x=${vierge.page_scroll_x}`);
+  console.log(`sol vierge : theme=${vierge.theme} hors=${vierge.hors.length} tronques=${vierge.tronques.length} vides=${vierge.vides.length} mots=${Object.keys(vierge.mots).join(",") || "(aucun)"} scroll_x=${vierge.page_scroll_x}`);
+  console.log(`             contrastes=${vierge.nb_contrastes} indecidables=${vierge.nb_indecidables} couleurs_en_dur=${vierge.nb_dur}`);
 
   console.log("\n--- ce qui DOIT etre vu ---");
   for (const e of [...essais]) {
