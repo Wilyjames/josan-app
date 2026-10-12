@@ -33,11 +33,17 @@ import { materialRepository } from "../../../modules/material/repository.js";
 import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
-import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2 } from "./messung.js";
+import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
 let W = null;
+// 11.10.2026 · LAUF 4 : le plan porte désormais la première semaine du nouvel Auftrag B08, en
+// janvier 2027 (sol, `woche3.auftrag`) : vingt Schichten PLANIFIÉES, non confirmées, hors de la
+// fenêtre. Les cas qui comptent les Schichten de la fenêtre les lisent par ce filtre ; le bloc
+// « troisième semaine » plus bas lit le nouvel Auftrag pour lui-même.
+const imFenster = (e) => isoDay(e.date) <= DATENSATZ.periode.bis;
+const EIN = () => W.einsaetze.filter(imFenster);
 
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 23), toFake: ["Date"] });
@@ -145,7 +151,13 @@ describe("cahier · les tableaux ÉCRITS À LA MAIN et les moteurs disent le mê
 
 describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 voitures, 4 logements", () => {
   it("quinze Mitarbeiter, six langues, cinq fonctions chacun, un Teilzeit et un Austritt", () => {
-    expect(W.sd.mitarbeiter).toHaveLength(15);
+    // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : le staging porte 120 fiches
+    // (relevé de la coordination, RAPPORTS/M2-PHASE-E.md) et le banc les porte, les 105 autres
+    // anonymes (sol : stagingPersonen). Le monde de l'oracle reste les quinze : aucune des 105 n'a
+    // de Stundenlohn ni de ligne de paie.
+    expect(W.sd.mitarbeiter).toHaveLength(DATENSATZ.stagingPersonen.fichen);
+    expect(DATENSATZ.mitarbeiter.every((m) => W.sd.mitarbeiter.some((x) => x.id === m.id))).toBe(true);
+    for (const monat of MONATE) expect(W.monat[monat].rows.map((A) => A.maId).sort(), `${monat} : quinze lignes de paie`).toEqual(DATENSATZ.mitarbeiter.map((m) => m.id).sort());
     expect(new Set(DATENSATZ.mitarbeiter.map((m) => m.sprache)).size, "six langues").toBe(6);
     for (const m of DATENSATZ.mitarbeiter) {
       const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
@@ -166,7 +178,7 @@ describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 vo
   });
 
   it("sept chantiers dans le plan, avec A-Nummer et client ; huit voitures ; quatre logements ; huit articles", async () => {
-    const namen = new Set(W.einsaetze.map((e) => e.baustelle));
+    const namen = new Set(EIN().map((e) => e.baustelle));
     expect(namen.size).toBe(7);
     for (const b of DATENSATZ.baustellen) {
       const eins = W.einsaetze.filter((e) => e.baustelle === b.name);
@@ -207,8 +219,8 @@ describe("§2 C · 75/75 couples homme × fonction, et les treize codes", () => 
     expect(couples).toBe(75);
     const codes = new Set(W.einsaetze.map((e) => funktionsCode(e.funktion)));
     expect(codes.size).toBe(FUNKTIONS_KATALOG.length);
-    expect(W.einsaetze.filter((e) => e.unbestaetigt), "tout est confirmé").toHaveLength(0);
-    expect(W.einsaetze.filter((e) => !e.durchgefuehrt), "tout est constaté").toHaveLength(0);
+    expect(EIN().filter((e) => e.unbestaetigt), "tout est confirmé dans la fenêtre").toHaveLength(0);
+    expect(EIN().filter((e) => !e.durchgefuehrt), "tout est constaté dans la fenêtre").toHaveLength(0);
   });
 });
 
@@ -223,10 +235,21 @@ describe("§3 D/E · les cas nommés : Krank, Urlaub, UP, Büro, nuits, dimanche
     }
     const antraege = await sGet("state:antraege", []);
     expect(antraege.every((a) => a.status === "genehmigt")).toBe(true);
-    expect(antraege).toHaveLength(30);
-    expect(W.schulungen).toHaveLength(15);
+    // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : la troisième semaine ajoute six
+    // Urlaubsanträge (du 14 au 16.12), deux Krankmeldungen (M02, M12, le 14.12) et quatre
+    // Unterweisungen du nouvel Auftrag (le 15.12). Le compte se lit dans le sol, jamais en dur :
+    // les trente du LAUF 3 restent les trente d'avant la fin des chantiers.
+    const ende = DATENSATZ.baustellenEnde;
+    const anzahl = (pred) => ent.abwesenheiten.filter(pred).length;
+    expect(antraege).toHaveLength(anzahl((a) => a.typ === "krank" || a.typ === "urlaub"));
+    expect(antraege.filter((a) => a.von <= ende), "les trente du LAUF 3").toHaveLength(30);
+    expect(antraege.filter((a) => a.von > ende).map((a) => `${a.typ}|${a.mitarbeiterId}|${a.von}|${a.bis}`).sort()).toEqual([
+      "krank|m02|2026-12-14|2026-12-15", "krank|m12|2026-12-14|2026-12-14",
+      ...["m01", "m03", "m05", "m07", "m08", "m13"].map((m) => `urlaub|${m}|2026-12-14|2026-12-16`)].sort());
+    expect(W.schulungen).toHaveLength(anzahl((a) => a.typ === "up"));
+    expect(W.schulungen.filter((x) => x.von > ende).map((x) => x.mitarbeiterId).sort()).toEqual(DATENSATZ.woche3.auftrag.team.slice().sort());
     expect(ent.schichten).toHaveLength(ORAKEL.welt.schichten);
-    expect(W.einsaetze).toHaveLength(ORAKEL.welt.schichten);
+    expect(EIN()).toHaveLength(ORAKEL.welt.schichten);
   });
 
   // 08.10.2026 · LAUF 3 : la fenêtre du 26.11 au 09.12 n'a aucun Feiertag, et le banc le DIT au
@@ -237,8 +260,19 @@ describe("§3 D/E · les cas nommés : Krank, Urlaub, UP, Büro, nuits, dimanche
   // src/lib/__tests__/wortlaut-479-fz-125-die-nacht-auf-dem-feiertag.test.js (WELT.md §7.2).
   it("les deux dimanches, les samedis sans SZ et trois nuits sont travaillés ; aucun Feiertag dans la fenêtre — et tout est payé par la règle, jamais par un pourcentage recopié", () => {
     const tage = new Set(W.einsaetze.map((e) => isoDay(e.date)));
-    for (const d of DATENSATZ.periode.sonntage) expect(tage.has(d), `dimanche ${d} travaillé`).toBe(true);
-    for (const d of DATENSATZ.periode.samstage) expect(tage.has(d), `samedi ${d} travaillé`).toBe(true);
+    // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF. La fenêtre porte désormais un
+    // troisième week-end (12 et 13.12) ; les sept chantiers sont finis depuis le 09.12, et personne
+    // n'y travaille. Les jours de chantier sont ceux d'avant `baustellenEnde` : chacun de leurs
+    // week-ends est travaillé, comme au LAUF 3. Après lui, AUCUN jour n'est travaillé sur les sept,
+    // et le banc le dit au lieu de le taire : un week-end de la troisième semaine qui porterait une
+    // Schicht serait un chantier qui ne finit pas quand le sol le dit.
+    const ende = DATENSATZ.baustellenEnde;
+    for (const d of DATENSATZ.periode.sonntage.filter((x) => x <= ende)) expect(tage.has(d), `dimanche ${d} travaillé`).toBe(true);
+    for (const d of DATENSATZ.periode.samstage.filter((x) => x <= ende)) expect(tage.has(d), `samedi ${d} travaillé`).toBe(true);
+    expect(DATENSATZ.periode.sonntage.filter((x) => x > ende), "le troisième dimanche est dans la fenêtre").toEqual(["2026-12-13"]);
+    const sieben = new Set(DATENSATZ.baustellen.map((b) => b.name));
+    expect(W.einsaetze.filter((e) => sieben.has(e.baustelle) && isoDay(e.date) > ende).map((e) => `${e.name} ${isoDay(e.date)}`),
+      "aucune Schicht sur les sept chantiers après leur fin").toEqual([]);
     for (const d of DATENSATZ.zuschlaege.feiertage) expect(tage.has(d), `Feiertag ${d} travaillé`).toBe(true);
     expect(DATENSATZ.zuschlaege.feiertage, "la fenêtre du LAUF 3 ne porte aucun Feiertag").toEqual([]);
     expect(DATENSATZ.zuschlaege.regeln.find((r) => r.typ === "feiertag"),
@@ -415,16 +449,98 @@ describe("§4 T · B05 et B07 sont UNVOLLSTÄNDIG avant leurs Rechnungen, puis c
   });
 });
 
+// ============================================================
+//  11.10.2026 · LAUF 4 — LA TROISIÈME SEMAINE ET LES JALONS, CONFRONTÉS AUX MOTEURS.
+//  Chaque cas relit le monde rejoué par beforeAll (au 16.12) ou un monde rejoué à
+//  un jalon, et le confronte à l'oracle du disque : jamais l'oracle à lui-même.
+// ============================================================
+describe("LAUF 4 · la troisième semaine (10.12 au 16.12) et les quatre jalons", () => {
+  it("la troisième semaine ne pose aucun euro sur les chantiers : le Lohn, les Kosten et l'Erlös du 16.12 sont ceux du 09.12, donc ceux du cahier", () => {
+    const j09 = ORAKEL.jalons[DATENSATZ.baustellenEnde];
+    const bs = basis(W);
+    for (const key of KEYS) expect(E2(bs.get(baustelleName(key)).lohnCt / 100), `${key} · Lohn`).toBe(j09.lohnBaustelle[key]);
+    expect(E2(W.rent.summe.kosten)).toBe(j09.kosten.summe);
+    expect(E2(W.rent.summe.erloes)).toBe(j09.statistik.summe.erloes);
+    expect(E2(W.rent.summe.gewinn)).toBe(CAHIER_J.GESAMT.ergebnis);
+    expect(W.rent.zeilen.map((z) => z.baustelle).sort(), "sept lignes de Rentabilität en 2026, pas une de plus").toEqual(DATENSATZ.baustellen.map((b) => b.name).sort());
+  });
+
+  it("la paie de décembre vit après la clôture de novembre : le Brutto de décembre grandit des seules absences payées, homme par homme", () => {
+    const dez = MONATE[MONATE.length - 1];
+    const j09 = ORAKEL.jalons[DATENSATZ.baustellenEnde];
+    let summe = 0;
+    for (const m of DATENSATZ.mitarbeiter) {
+      const A = W.monat[dez].rows.find((x) => x.maId === m.id);
+      const erwartet = (ORAKEL.woche3.bruttoDezember[m.id] || { delta: 0 }).delta;
+      expect(E2(A.brutto - j09.bruttoJeMitarbeiter[m.id][dez]), `${m.testRolle} · Brutto de décembre, 09.12 → 16.12`).toBe(erwartet);
+      summe = E2(summe + A.brutto);
+    }
+    expect(E2(summe - j09.bruttoJeMonat[dez])).toBe(ORAKEL.woche3.bruttoDezember.summe);
+    // Et pas un euro de Schicht : le Lohn des Schichten de décembre est celui du 09.12.
+    expect(E2(W.monat[dez].rows.reduce((t, A) => t + A.grund + A.zuschlagSum, 0))).toBe(j09.lohnJeMonat[dez]);
+    // Témoin contraire : M12 est Teilzeit, sa Krankmeldung du 14.12 n'est pas payée (n° 64).
+    expect(ORAKEL.woche3.abwesenheiten.some((a) => a.maId === "m12" && a.typ === "krank")).toBe(true);
+    expect(ORAKEL.woche3.bruttoDezember.m12, "M12 : Krank non payé en Teilzeit").toBeUndefined();
+  });
+
+  it("l'Auszug, les véhicules rendus, la clôture de novembre et le nouvel Auftrag se relisent dans le monde comme l'oracle les dit", async () => {
+    const w3 = await woche3Messen(W);
+    expect(w3.unterkunft).toEqual(ORAKEL.woche3.unterkunft);
+    expect(w3.fuhrpark).toEqual(ORAKEL.woche3.fuhrpark);
+    expect(w3.monatsabschluss).toEqual(ORAKEL.woche3.monatsabschluss);
+    expect(w3.auftrag).toEqual(ORAKEL.woche3.auftrag);
+    const a = DATENSATZ.woche3.auftrag;
+    expect(w3.auftrag.projekt.kunde, "un des Kunden semés").toBe(DATENSATZ.baustellen.find((b) => b.key === "B02").kunde);
+    expect(w3.auftrag.plan.tage.every((d) => d > DATENSATZ.periode.bis && d.startsWith("2027-")), "planifié après la fenêtre, en 2027").toBe(true);
+    expect(W.einsaetze.filter((e) => e.baustelle === a.name).every((e) => e.unbestaetigt && e.anr === a.anr && e.kunde === a.kunde)).toBe(true);
+  });
+
+  it("au J0 (25.11), le banc porte le plan du 26.11 que le staging porte déjà : seize Schichten planifiées, aucune confirmée, aucun euro", async () => {
+    const W0 = await mondeMitLohn("2026-11-25");
+    const tag = W0.einsaetze.filter((e) => isoDay(e.date) === DATENSATZ.j0Plan.bis);
+    // Le compte se lit dans le sol, qui le tient de l'instantané du staging (lot K15) : seize lignes
+    // au Drehbuch v3, vingt au staging, les quatre de trop défaites par le J0.
+    expect(tag).toHaveLength(DATENSATZ.j0Plan.zeilenDrehbuch);
+    expect(DATENSATZ.j0Plan.zeilenAmStaging - DATENSATZ.j0Plan.zeilenDrehbuch, "les quatre lignes en trop du jour 1 du LAUF 3").toBe(4);
+    expect(W0.einsaetze.filter((e) => isoDay(e.date) !== DATENSATZ.j0Plan.bis), "rien d'autre au plan").toHaveLength(0);
+    expect(tag.every((e) => e.unbestaetigt && !e.durchgefuehrt)).toBe(true);
+    expect(E2(W0.rent.summe.lohn)).toBe(0);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+
+  it("les quatre jalons du disque sont ceux de ce monde : rejoué au 30.11, au 05.12 et au 09.12, il rend leurs nombres", async () => {
+    for (const bis of [phaseBis("A1"), phaseBis("A2"), DATENSATZ.baustellenEnde]) {
+      const WJ = await mondeMitLohn(bis);
+      const j = await jalonMessen(WJ, bis);
+      const o = ORAKEL.jalons[bis];
+      expect(j.lohnBaustelle, `${bis} · Lohn par chantier`).toEqual(o.lohnBaustelle);
+      expect(j.kosten, `${bis} · Kosten par source`).toEqual(o.kosten);
+      expect(j.statistik, `${bis} · Rentabilität`).toEqual(o.statistik);
+      expect(j.bruttoJeMitarbeiter, `${bis} · Brutto par homme`).toEqual(o.bruttoJeMitarbeiter);
+      expect(j.welt, `${bis} · la forme du monde`).toEqual(o.welt);
+    }
+    expect(Object.keys(ORAKEL.jalons).filter((k) => k !== "_")).toEqual(["2026-11-30", "2026-12-05", "2026-12-09", "2026-12-16"]);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+});
+
 describe("le monde est rejouable", () => {
   it("kalenderEntfalten est pur, la fenêtre est celle du cahier, les trois actes et les trois Abschnitte", () => {
     expect(JSON.stringify(kalenderEntfalten())).toBe(JSON.stringify(kalenderEntfalten()));
-    const tage = W.einsaetze.map((e) => isoDay(e.date)).sort();
+    const tage = EIN().map((e) => isoDay(e.date)).sort();
     expect(tage[0] >= KALENDER.von && tage[tage.length - 1] <= KALENDER.bis).toBe(true);
-    expect(PHASEN.map((p) => p.id)).toEqual(["A1", "A2", "A3"]);
+    // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : la fenêtre passe à vingt et un
+    // jours (concept LAUF 4, §12 décision 1) et la troisième semaine est l'acte A4. Les trois actes
+    // du LAUF 3 restent ce qu'ils étaient, et l'acte 3 finit le jour où finissent les chantiers. Les
+    // trois Leistungsabschnitte ne bougent pas : la troisième semaine ne porte aucune Schicht des
+    // sept chantiers, donc aucun LN nouveau.
+    expect(PHASEN.map((p) => p.id)).toEqual(["A1", "A2", "A3", "A4"]);
     expect(ABSCHNITTE).toHaveLength(3);
     expect(PHASEN[0].von).toBe(DATENSATZ.periode.von);
-    expect(PHASEN[2].bis).toBe(DATENSATZ.periode.bis);
-    expect(DATENSATZ.periode.tage).toBe(14);
+    expect(phaseBis("A3")).toBe(DATENSATZ.baustellenEnde);
+    expect(ABSCHNITTE[ABSCHNITTE.length - 1].bis).toBe(DATENSATZ.baustellenEnde);
+    expect(PHASEN[PHASEN.length - 1].bis).toBe(DATENSATZ.periode.bis);
+    expect(DATENSATZ.periode.tage).toBe(21);
   });
   it("weltBauen() est idempotent", async () => {
     const a = await weltBauen(); const b = await weltBauen();

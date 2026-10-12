@@ -373,6 +373,7 @@ import {
   maName, baustelleName, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 
 // ---------- les pieces que ce lot pose, toutes marquees ----------
 const MARKE = "VT2609-BE";
@@ -757,24 +758,45 @@ function op(page, b) {
         if (!w) return { ok: false, grund: "formulaire absent", sektionen: sektionsListe() };
         const labs = [...w.querySelectorAll("label")];
         const lab = labs.find((l) => N(l.innerText).toLowerCase().startsWith(String(b.label).toLowerCase()));
-        let el = lab ? lab.querySelector("input, textarea, select") : null;
+        // 09.10.2026, audit lot 1 : une liste de la maison (JosanWahl, clause
+        // 459) est un BOUTON `.jw-knopf`. La chercher comme « input, textarea,
+        // select » la manquait, et le repli par position, qui ne comptait
+        // pas les listes, tombait sur le champ SUIVANT : « ausbildung »
+        // s ecrivait dans la Bezeichnung. Les deux voies comptent desormais
+        // `.jw-knopf`, et une liste trouvee recoit un repere ; le choix se
+        // fait hors de cet appel (`feld` plus bas).
+        const markieren = (k) => {
+          document.querySelectorAll("[data-be-ziel=\"vw3-feld\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+          (k.closest("label") || k.parentElement).setAttribute("data-be-ziel", "vw3-feld");
+          return { ok: false, hauswahl: true, grund: "liste de la maison : choix par la feuille" };
+        };
+        let el = lab ? lab.querySelector("input, textarea, select, .jw-knopf") : null;
         let wegen = "label";
         if (!el && b.nth != null) {
           // La langue de l ecran n est pas toujours l allemand : quand le
           // libelle ne repond pas, on prend le champ a SA PLACE dans le
           // formulaire, et on le DIT.
-          el = [...w.querySelectorAll("input, textarea, select")].filter(sichtbar)[b.nth] || null;
+          el = [...w.querySelectorAll("input, textarea, select, .jw-knopf")].filter(sichtbar)[b.nth] || null;
           wegen = "position";
         }
         if (!el) return { ok: false, grund: `champ « ${b.label} » absent`, labels: labs.map((l) => N(l.innerText).slice(0, 48)) };
+        if (el.classList.contains("jw-knopf")) return { ...markieren(el), wegen };
         return { ...setzeWert(el, b.wert), wegen };
       }
 
       case "feldSel": {
         const w = wurzel(b.spec);
         if (!w) return { ok: false, grund: "section absente" };
-        const el = [...w.querySelectorAll(b.sel)].filter(sichtbar)[b.nth || 0];
+        // 09.10.2026 : « select… » vise aussi la liste de la maison de memes
+        // classes (`select.w-text` → `.jw.w-text > .jw-knopf`).
+        const q = /^select/.test(b.sel) ? `${b.sel}, ${b.sel.replace(/^select/, ".jw")} > .jw-knopf` : b.sel;
+        const el = [...w.querySelectorAll(q)].filter(sichtbar)[b.nth || 0];
         if (!el) return { ok: false, grund: `aucun champ « ${b.sel} » dans la section` };
+        if (el.classList.contains("jw-knopf")) {
+          document.querySelectorAll("[data-be-ziel=\"vw3-feld\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+          (el.closest("label") || el.parentElement).setAttribute("data-be-ziel", "vw3-feld");
+          return { ok: false, hauswahl: true, grund: "liste de la maison : choix par la feuille" };
+        }
         return setzeWert(el, b.wert);
       }
 
@@ -923,7 +945,46 @@ const zeilen = (page, spec, treffer, zeilenSel, max, auch, auchRe) => op(page, {
 // WORTE plus bas) : garder les deux, c est rappeler le mauvais un jour de
 // fatigue et rendre BLOCKED sur un écran qui parlait français.
 const zeileKnopf = (page, spec, treffer, txt, extra) => op(page, { op: "zeileKnopf", spec, treffer, txt, ...(extra || {}) });
-const feld = (page, spec, label, wert, nth) => op(page, { op: "feld", spec, label, wert, nth });
+// 09.10.2026, audit lot 1 : LES LISTES DE LA MAISON. Quand `op` rend
+// `hauswahl`, la liste reperee (`vw3-feld`) se choisit ici, par la feuille.
+// Les valeurs ne sont plus dans le DOM : pour une liste a libelle traduit,
+// le RANG de la valeur dans le catalogue de l app (copie, source citee) ;
+// pour une liste de noms (Mitarbeiter, Artikel), le nom exact, « » valant
+// le rang 0 (l option vide). « __erste__ » prend la premiere option qui ne
+// commence pas par un tiret long, comme la voie native.
+const VW3_KATALOG = {
+  // verwaltung/logic.js l.1276 et l.1277
+  kategorie: ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "unterkunft", "frei"],
+  verteilung: ["direkt", "pro_kopf_tag", "umsatzanteil"],
+  // VerwaltungBereich.jsx l.2543 et l.2544
+  status: ["offen", "bestellt"],
+  // App.jsx l.12974 et l.12975 (formulaire ☎)
+  art: ["krank", "urlaub"],
+};
+const VW3_FELD = { innerhalb: "[data-be-ziel=\"vw3-feld\"]", index: 0 };
+async function vw3Waehlen(page, label, wert) {
+  const katalog = VW3_KATALOG[String(label || "").toLowerCase()];
+  const w = String(wert);
+  if (katalog && katalog.includes(w)) {
+    const r = await waehlen(page, null, VW3_FELD, katalog.indexOf(w), { marke: `vw3-${label}` });
+    return r.ok ? { ok: true, gewaehlt: r.text, art: "hauswahl" } : { ok: false, grund: r.grund };
+  }
+  const alle = await wahlOptionenLesen(page, VW3_FELD);
+  if (!alle.ok) return { ok: false, grund: alle.grund };
+  const texte = (alle.optionen || []).map((x) => String(x.text || "").replace(/\s+/g, " ").trim());
+  let i;
+  if (w === "") i = 0;
+  else if (w === "__erste__") i = texte.findIndex((t) => t && !/^—/.test(t));
+  else i = texte.indexOf(w.replace(/\s+/g, " ").trim());
+  if (i < 0) return { ok: false, grund: `option « ${w} » absente`, offert: texte.slice(0, 20) };
+  const r = await waehlen(page, null, VW3_FELD, i, { marke: `vw3-${label}` });
+  return r.ok ? { ok: true, gewaehlt: r.text, art: "hauswahl" } : { ok: false, grund: r.grund, offert: texte.slice(0, 20) };
+}
+const feld = async (page, spec, label, wert, nth) => {
+  const r = await op(page, { op: "feld", spec, label, wert, nth });
+  if (!r || !r.hauswahl) return r;
+  return { ...(await vw3Waehlen(page, label, wert)), wegen: r.wegen };
+};
 const labels = (page, spec) => op(page, { op: "labels", spec });
 const detailsAuf = (page, spec, treffer) => op(page, { op: "detailsAuf", spec, treffer });
 const frageLesen = (page) => op(page, { op: "frageLesen" });
@@ -1517,7 +1578,14 @@ async function medDokumentAnlegen(page, { ablauf = null, datum, datei = null }) 
   // Le type medical n est pas devine : on prend le premier que l ecran OFFRE.
   const typ = await op(page, { op: "feldSel", spec: Z_MED_FORM, sel: "select", nth: 1, wert: "__erste__" });
   let typWahl = typ;
-  if (!typ.ok) {
+  if (typ && typ.hauswahl) {
+    // Sous la JosanWahl : la premiere option qui n est pas « — wählen — ».
+    typWahl = await vw3Waehlen(page, "typ", "__erste__");
+    if (!typWahl.ok) {
+      if (/absente/.test(String(typWahl.grund))) return { ok: false, blockiert: true, spur, grund: "le sélecteur « Dokumenttyp (medizinisch) » n offre aucun type : aucun Dokumenttyp de catégorie « medizinisch » n est enregistré" };
+      return { ok: false, spur, grund: `le choix du Dokumenttyp a échoué : ${typWahl.grund}` };
+    }
+  } else if (!typ.ok) {
     const offert = (typ.offert || []).filter((t) => t && !/^—/.test(t));
     if (!offert.length) return { ok: false, blockiert: true, spur, grund: "le sélecteur « Dokumenttyp (medizinisch) » n offre aucun type : aucun Dokumenttyp de catégorie « medizinisch » n est enregistré" };
     typWahl = await op(page, { op: "feldSel", spec: Z_MED_FORM, sel: "select", nth: 1, wert: offert[0] });
@@ -1601,7 +1669,10 @@ async function medDokumentAnlegen(page, { ablauf = null, datum, datei = null }) 
 async function archivOeffnen(page, o) {
   const nav = await zumSchirm(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine", Z_KASTEN);
   if (!nav.ok) return { ok: false, grund: nav.grund };
-  const wahl = await op(page, { op: "feldSel", spec: Z_KASTEN, sel: "select.w-text", wert: maName(MED_MA) });
+  let wahl = await op(page, { op: "feldSel", spec: Z_KASTEN, sel: "select.w-text", wert: maName(MED_MA) });
+  // 09.10.2026 : sous la JosanWahl (`verwaltung.ma-wahl`), l homme se
+  // choisit par son nom exact dans la feuille.
+  if (wahl && wahl.hauswahl) wahl = await vw3Waehlen(page, "Mitarbeiter", maName(MED_MA));
   if (!wahl.ok) return { ok: false, wahl, grund: `le tiroir de ${maName(MED_MA)} ne se choisit pas dans l Unterlagenkasten : ${wahl.grund}` };
   await warten(1500);
   const auf = await detailsAuf(page, Z_KASTEN, "🗃");

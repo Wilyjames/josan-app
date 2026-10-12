@@ -38,6 +38,21 @@ import { createHash } from "node:crypto";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { warten } from "../_vt2609-kampagne.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// AUDIT DU 08.10.2026 (lot 1) · LE DOMAINE DU VERLAUF EST UNE JOSANWAHL.
+// VerlaufView.jsx l.437 : `<JosanWahl data-anker="verlauf.filter-bereich">`,
+// rang 0 « alle Bereiche », puis une ligne par domaine present dans la
+// source, triee par CLEF, ecrite « <pictogramme> <libelle traduit> »
+// (l.74-75). La clef n est plus lisible dans le DOM ; le PICTOGRAMME, lui,
+// ne se traduit pas et nomme le domaine. Recopie de DOMAENE_IC (l.68-73) :
+const VERLAUF_DOMAENE_IC = {
+  planung: "🗓", material: "📦", lohn: "💶", ln: "✅", antraege: "📨", system: "⚙",
+  verwaltung: "🗂️", kraftstoff: "⛽", fuhrpark: "🚐", statistik: "📊", koordination: "🎯",
+  unterkunft: "🏠", fahrgemeinschaft: "🚗", chat: "💬", notation: "⭐",
+  bestaetigung: "🟢", durchfuehrung: "✓", dateien: "📎", anschlaege: "📌", app: "•",
+};
+const VERLAUF_BEREICH = "verlauf.filter-bereich";
 
 // ------------------------------------------------------------
 //  ① LA GARDE D HOTE
@@ -351,23 +366,43 @@ export async function codeZaehlen(page, code, oeffnen, { bereich = null } = {}) 
     if (da) break;
     await warten(500);
   }
+  // Audit lot 1 : `.vlf-filter button` rendait le BOUTON de la liste des
+  // domaines (une JosanWahl, plus haut dans le DOM) : le geste ouvrait la
+  // feuille au lieu de deplier l archive, et `an` restait faux. Le bouton
+  // d archive est l ENFANT DIRECT du filtre (VerlaufView.jsx l.482).
   const knopf = () => page.evaluate(() => {
-    const b = document.querySelector(".vlf-filter button");
+    const b = document.querySelector(".vlf-filter > button");
     return b ? { da: true, an: b.classList.contains("on") } : { da: false, an: false };
   }).catch(() => ({ da: false, an: false }));
   let k = await knopf();
   if (k.da && !k.an) {
     await page.evaluate(() => {
-      const b = document.querySelector(".vlf-filter button");
+      const b = document.querySelector(".vlf-filter > button");
       if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     }).catch(() => null);
     for (let i = 0; i < 40; i++) { await warten(500); k = await knopf(); if (k.an) break; }
   }
   // Le domaine d abord : le filtre restreint la liste que le compteur resume.
-  if (bereich) {
+  const hauswahl = await page.evaluate((a) => !!document.querySelector(`.jw-knopf[data-anker="${a}"]`), VERLAUF_BEREICH).catch(() => false);
+  const ic = bereich ? (VERLAUF_DOMAENE_IC[bereich] || "•") : null;
+  if (bereich && hauswahl) {
+    // Audit lot 1 : la ligne du domaine se reconnait a son pictogramme ; un
+    // domaine absent de la feuille est un ZERO, comme avant (voir plus bas).
+    const alle = await wahlOptionenLesen(page, VERLAUF_BEREICH);
+    if (!alle.ok) return { ok: false, exakt: false, code, bereich, grund: `le domaine « ${bereich} » ne se pose pas au Verlauf : ${alle.grund}` };
+    const rang = alle.optionen.findIndex((x) => x.text.startsWith(ic + " "));
+    if (rang < 0) {
+      const exakt = !k.da || k.an;
+      return { ok: true, exakt, code, bereich, zahl: 0, roh: "0", plafond: false,
+        mitArchiv: k.an, archivKnopf: k.da, zeilen: [], angeboten: alle.optionen.map((x) => x.text),
+        grund: exakt ? null : "le compte « 0 » n est pas un total : l archive est repliee" };
+    }
+    const r = await waehlen(page, null, VERLAUF_BEREICH, rang, { marke: "verlauf-bereich" });
+    if (!r.ok) return { ok: false, exakt: false, code, bereich, grund: `le domaine « ${bereich} » ne se pose pas au Verlauf : ${r.grund}` };
+  } else if (bereich) {
     const mis = await page.evaluate((b) => {
       const sel = document.querySelector(".vlf-filter select");
-      if (!sel) return { ok: false, grund: "aucun <select> dans .vlf-filter" };
+      if (!sel) return { ok: false, grund: "aucun <select> ni liste de la maison dans .vlf-filter" };
       const valeurs = [...sel.options].map((o) => o.value);
       // LE DOMAINE ABSENT DE LA LISTE N EST PAS UNE PANNE : c est un ZERO.
       // L ecran batit cette liste sur `quelle` (VerlaufView.jsx:339-341), qui
@@ -403,25 +438,30 @@ export async function codeZaehlen(page, code, oeffnen, { bereich = null } = {}) 
     return true;
   }, code).catch(() => false);
   if (!pose) return { ok: false, exakt: false, code, grund: "le champ de recherche du Verlauf (input.vlf-such) est introuvable" };
-  const lire = () => page.evaluate(({ q, b }) => {
+  const lire = () => page.evaluate(({ q, b, ic, anker }) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const feld = document.querySelector("input.vlf-such");
     const z = nu((document.querySelector(".vlf-zahl") || {}).innerText);
     const m = /-?\d+/.exec(z);
-    const arch = document.querySelector(".vlf-filter button");
+    // Audit lot 1 : le bouton d archive est le premier `button` DIRECT du
+    // filtre ; celui de la liste de la maison vit dans `div.jw`.
+    const arch = document.querySelector(".vlf-filter > button");
     const sel = document.querySelector(".vlf-filter select");
+    const jw = document.querySelector(`.jw-knopf[data-anker="${anker}"] .jw-wert`);
+    const jwText = jw ? nu(jw.innerText) : null;
     return {
       // Le domaine se relit A CHAQUE TOUR : un rendu qui le remet a « alle
       // Bereiche » rendrait un compte trop grand, et un compte trop grand est
       // exactement le defaut que ce filtre repare.
-      bereichOk: !b || !!(sel && String(sel.value || "") === b), bereichLu: sel ? String(sel.value || "") : null,
+      bereichOk: !b || (sel ? String(sel.value || "") === b : !!(jwText && jwText.startsWith(ic + " "))),
+      bereichLu: sel ? String(sel.value || "") : jwText,
       roh: z, passt: !!feld && String(feld.value || "") === q, zahl: m ? Number(m[0]) : null,
       plafond: /\d\s*\+/.test(z), archivKnopf: !!arch, mitArchiv: !!(arch && arch.classList.contains("on")),
       zeilen: [...document.querySelectorAll(".vlf-e")].slice(0, 6).map((e) => ({
         aktion: nu((e.querySelector(".vlf-akt") || {}).innerText), zeit: nu((e.querySelector(".vlf-zeit") || {}).innerText),
         ganz: nu(e.innerText).slice(0, 220) })),
     };
-  }, { q: code, b: bereich }).catch(() => null);
+  }, { q: code, b: bereich, ic, anker: VERLAUF_BEREICH }).catch(() => null);
   let vorige = null, letzte = null;
   const t0 = Date.now();
   while (Date.now() - t0 < 30000) {

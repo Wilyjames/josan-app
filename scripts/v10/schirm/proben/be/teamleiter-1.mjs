@@ -126,6 +126,26 @@
 // ============================================================
 import { warten, schreibungenAbwarten, tagLabelsVon } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
+
+// 09.10.2026, audit lot 1 : les listes de `.taa-form` et de `.koo-form`
+// sont des JosanWahl (TeamleiterBereich.jsx l.531, l.536, l.1293, l.1299).
+// `wertSetzen(".taa-form select", …)` ne trouvait aucun champ et le
+// formulaire sortait « n offre pas tous ses champs ». Les valeurs ne sont
+// plus dans le DOM : chaque liste se pose par son RANG, lu dans les
+// catalogues de koordination/logic.js (KOORD_ROLLEN l.33, TODO_PRIO l.78),
+// derriere l option vide quand il y en a une (« — wählen — », « — alle — »).
+const TL1_KOORD_ROLLEN = ["einsatzleiter", "statistiker", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "teamleiter", "chefin", "master"];
+const TL1_TODO_PRIO = ["info", "wichtig", "kritisch"];
+const TL1_PERIODE = ["tag", "woche"];
+/** Pose la liste n° `index` de `wurzel` au rang de `wert` dans `katalog`
+ *  (decale de `vorne` options vides). Meme forme de reponse que wertSetzen. */
+async function listeSetzen(page, wurzel, index, katalog, wert, vorne = 0) {
+  const i = katalog.indexOf(String(wert));
+  if (i < 0) return { ok: false, grund: `« ${wert} » n est pas dans le catalogue (${katalog.join(", ")})` };
+  const r = await waehlen(page, null, { innerhalb: wurzel, index }, vorne + i, { marke: `${wurzel}-${index}` });
+  return r.ok ? { ok: true, gesetzt: String(wert), sichtbar: r.text } : { ok: false, grund: r.grund };
+}
 
 // ------------------------------------------------------------
 //  LES PICTOGRAMMES DE TETE DES BOUTONS D UNE LIGNE. Ecrits en points de
@@ -805,8 +825,8 @@ async function aufgabeAnlegen(page, o, { marke, tag, beschreibung, prioritaet = 
   // visent par leur RANG dans le formulaire (Abteilung puis Priorität) et par
   // la VALEUR de l option, jamais par son libelle traduit.
   const felder = {
-    abteilung: await wertSetzen(page, ".taa-form select", "teamleiter", 0),
-    prioritaet: await wertSetzen(page, ".taa-form select", prioritaet, 1),
+    abteilung: await listeSetzen(page, ".taa-form .fp-form", 0, TL1_KOORD_ROLLEN, "teamleiter", 1),
+    prioritaet: await listeSetzen(page, ".taa-form .fp-form", 1, TL1_TODO_PRIO, prioritaet),
     frist: frist ? await wertSetzen(page, ".taa-form input[type=date]", frist, 0) : { ok: true, gesetzt: null },
     titel: await wertSetzen(page, ".taa-form input.inp:not([type=file]):not([type=date])", titel, 0),
     beschreibung: await wertSetzen(page, ".taa-form textarea.inp", beschreibung, 0),
@@ -2205,9 +2225,9 @@ export const GESTE = {
     }, praefix);
     const titel = `${praefix} #${String(schon + 1).padStart(3, "0")}`;
     const felder = {
-      periode: await wertSetzen(page, ".koo-form select", "tag", 0),
+      periode: await listeSetzen(page, ".koo-form .fp-form", 0, TL1_PERIODE, "tag"),
       datum: await wertSetzen(page, ".koo-form input[type=date]", tag, 0),
-      abteilung: await wertSetzen(page, ".koo-form select", "teamleiter", 1),
+      abteilung: await listeSetzen(page, ".koo-form .fp-form", 1, TL1_KOORD_ROLLEN, "teamleiter", 1),
       titel: await wertSetzen(page, ".koo-form input.inp:not([type=date])", titel, 0),
       beschreibung: await wertSetzen(page, ".koo-form textarea.inp", "VT2609 · bloc BE — Tagesziel am Schirm gesetzt.", 0),
     };
