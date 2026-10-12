@@ -404,8 +404,39 @@ export function profilOrdnung(a, b) {
 }
 
 /**
+ * La boîte « zu erledigen » d'un profil, telle que le lot K10 la relève dans
+ * le code (concept n° 26) : soit un relevé approfondi (`geliefert`, les
+ * boîtes que le code porte réellement ; `fehlend`, celles que le concept
+ * attend et que le code ne porte pas, avec sa preuve) pour les cinq profils
+ * mesurés par sous-agent ; soit un relevé direct (`boitesVues`, les noms de
+ * boîte trouvés par script ; `coquilleCommune`, si un Postfach unique existe)
+ * pour les onze autres. C'est une mesure DU CODE d'aujourd'hui, pas du jour
+ * joué : elle ne dit jamais si la boîte d'un profil était vide un soir
+ * donné, ce qui demande une preuve de geste liée à ces boîtes.
+ */
+function zuErledigenLesen(ze) {
+  if (!ze || typeof ze !== "object") return null;
+  if (Array.isArray(ze.geliefert)) {
+    return {
+      approfondi: true,
+      boites: ze.geliefert.filter((x) => x && x.box).map((x) => ({ box: sauber(String(x.box), 120), wo: sauber(String(x.wo || ""), 80) })),
+      manques: (Array.isArray(ze.fehlend) ? ze.fehlend : []).filter((x) => x && x.box)
+        .map((x) => ({ box: sauber(String(x.box), 120), cause: sauber(String(x.beweis || x.motif || "preuve non écrite"), 200) })),
+    };
+  }
+  if (Array.isArray(ze.boitesVues)) {
+    return {
+      approfondi: false,
+      boites: ze.boitesVues.filter(Boolean).map((v) => ({ box: sauber(String(v), 120), wo: "" })),
+      manques: ze.coquilleCommune === false ? [{ box: "Postfach unifié (concept n° 26)", cause: sauber(String(ze.note || "note non écrite"), 200) }] : [],
+    };
+  }
+  return null;
+}
+
+/**
  * Le relevé du travail de chaque profil (lot K10, PROFILE-LAUF-4.json) :
- * Map<profil, { menue: [{ view, label, v3:Set, deckung:Set }], aufgaben: [{ id, takt, text, v3:Set }] }>,
+ * Map<profil, { menue: [{ view, label, v3:Set, deckung:Set }], aufgaben: [{ id, takt, text, v3:Set }], zuErledigen }>,
  * ou null s'il est absent ou d'une forme inconnue. Une ancienne forme qui
  * nomme seulement des modules (`module`, `menus[].modul`) est lue aussi.
  */
@@ -431,7 +462,7 @@ export function releveLesen(profile) {
     for (const k of ["menue", "menu", "menus", "menueEintraege", "module", "modules"]) for (const x of [].concat(p[k] || [])) ajoute(x);
     const aufgaben = [].concat(p.aufgaben || p.taches || []).filter((a) => a && a.id)
       .map((a) => ({ id: String(a.id), takt: a.takt || "", text: sauber(a.text || a.titel || a.label || ""), v3: menge(a.v3) }));
-    out.set(String(p.profil), { menue, aufgaben });
+    out.set(String(p.profil), { menue, aufgaben, zuErledigen: zuErledigenLesen(p.zuErledigen) });
   }
   return out.size ? out : null;
 }
@@ -1095,6 +1126,24 @@ function aufgabenAbschnitt(modell, tage) {
   return out;
 }
 
+function zuErledigenAbschnitt(modell) {
+  const relevé = releveLesen(modell.quellen.profile);
+  const out = ["Ce que le lot K10 relève dans le code d'aujourd'hui pour la boîte « zu erledigen » de chaque profil (concept n° 26) : les boîtes que le profil a réellement, et si un Postfach unique les réunit. C'est une mesure du code, pas du jour joué : elle ne dit pas si la boîte d'un profil était vide un soir donné, ce qui demande une preuve de geste liée à ces boîtes, non posée aujourd'hui ; ce point du concept (§3 ter, point 5) reste inconnu tant qu'elle manque.", ""];
+  if (!relevé) { out.push("inconnu : le relevé des profils (PROFILE-LAUF-4.json) est absent."); return out; }
+  out.push(...tabelle(["Profil", "Boîtes trouvées", "Relevé", "Manques"], PROFILE.map((p) => {
+    const r = relevé.get(p);
+    const ze = r && r.zuErledigen;
+    if (!ze) return [zelle(p), "inconnu", "inconnu", "inconnu"];
+    return [
+      zelle(p),
+      zelle(ze.boites.map((b) => b.box).join(" ; "), 160) || "aucune",
+      ze.approfondi ? "approfondi" : "direct",
+      ze.manques.length ? zelle(ze.manques.map((m) => `${m.box} : ${m.cause}`).join(" ; "), 220) : "aucun manque mesuré",
+    ];
+  })));
+  return out;
+}
+
 function kettenAbschnitt(modell, tage) {
   const out = [];
   const alle = ketten(modell, tage);
@@ -1343,6 +1392,8 @@ export function bilanLaufMd(modell, { erzeugt = new Date(), voll = false } = {})
   L.push(...blockadenAbschnitt(modell, z, tage), "");
   L.push("## 11. Les sources lues", "");
   L.push(...quellenAbschnitt(modell, tage), "");
+  L.push("## 12. La boîte « zu erledigen » de chaque profil", "");
+  L.push(...zuErledigenAbschnitt(modell), "");
   return fertig(L);
 }
 
