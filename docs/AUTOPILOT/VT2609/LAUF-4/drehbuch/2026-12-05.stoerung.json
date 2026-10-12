@@ -260,7 +260,13 @@
           "verlauf"
         ]
       },
-      "text": "Sans recharger, le Kraftstoff écrit à M12 sur sa transaction : refus de la porte"
+      "text": "Sans recharger, le Kraftstoff écrit à M12 sur sa transaction : refus de la porte",
+      "rezept": {
+        "familie": "chat-refus",
+        "anker": [
+          "kraftstoff.beleg"
+        ]
+      }
     },
     {
       "id": "2026-12-05|master|verlauf-lesen|recht-kraftstoff#stoerung",
@@ -484,7 +490,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "mitarbeiter-kraftstoff-beleg",
-          "wert": "Bitte den Tankbeleg von gestern hochladen."
+          "wert": "Bitte den Tankbeleg von gestern hochladen.",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "kraftstoff",
