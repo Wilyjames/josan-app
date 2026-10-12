@@ -4,6 +4,8 @@
 
 Base : `origin/v2-socle` à `0e7437f88`, branche `lauf4-k16v-video`. Le traceur et son journal de travail vivent dans mon scratchpad, hors dépôt ; seul ce document et le JSON qui l'accompagne (`ANCRES-TRACEUR-K12.json`) sont livrés.
 
+**Paquet 5 (12.10.2026, après-midi) : les 171 portes sont closes.** Les 28 « chaîne non résolue restantes » du paquet 4 ont toutes été vérifiées à la main — 7 se révèlent RÉSOLUES (ancre prouvée), les 21 autres rejoignent les « chaîne non résolue » avec leur constat écrit. Plus aucune porte n'attend son tour : 57 RÉSOLU, 81 CHAÎNE NON RÉSOLUE (toutes vérifiées), 33 SANS ANCRE DANS L'APP — 57 + 81 + 33 = 171.
+
 ## Les 33 « sans ancre dans l'app » — famille « écrans à construire » (décision de Wilfrid)
 
 Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 33 portes (certaines n'ont qu'un semis/migration, qu'un passage automatique, ou qu'un composant jamais importé comme appelant). Ce ne sont pas des ancres à chercher plus longtemps ; la coordination les route comme la même famille que les 17 jamais câblés de l'après-test. Une ligne chacune, pour lire la décision d'un regard.
@@ -48,8 +50,8 @@ Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 33 por
 
 | État | Portes | Ce que ça veut dire |
 |---|---|---|
-| **RÉSOLU** | 50 | Ancre vérifiée en source, à la main, preuve `fichier:ligne` |
-| **CHAÎNE NON RÉSOLUE** | 88 | Un appel réel de la porte existe (fichier:ligne donné) ; 60 déjà vérifiées à la main (constat écrit — le plus souvent « bouton réel, aucune ancre posée »), 28 restantes au même traitement |
+| **RÉSOLU** | 57 | Ancre vérifiée en source, à la main, preuve `fichier:ligne` |
+| **CHAÎNE NON RÉSOLUE** | 81 | Un appel réel de la porte existe (fichier:ligne donné), toutes vérifiées à la main (constat écrit — le plus souvent « bouton réel, aucune ancre posée ») — 0 restante |
 | **SANS ANCRE DANS L'APP** | 33 | Aucun appel de cette porte nulle part dans `src/`, même élargi à tout l'arbre : famille « écrans à construire », routée ci-dessus |
 
 Le fichier `ANCRES-TRACEUR-K12.json` porte les 171 entrées complètes. Les tableaux ci-dessous en sont la vue lisible.
@@ -64,7 +66,9 @@ Pour chaque porte, le traceur part de `src/diagnose/gate-sweep.json` (repository
 2. Un ternaire `condition ? null : gestionnaire` lu comme une transmission `clé: gestionnaire`, avec `null` pris pour le nom de la clé, puis `null` retracé comme un identifiant JSX (il l'est, partout) : `baremRepository.wechseln` se faisait attribuer une ancre sans rapport. Corrigé : les mots clés JS (`null`, `undefined`, `true`…) sont exclus.
 3. Un verbe partagé par PLUSIEURS repositories (`aendern` : sept repositories, `freigeben` : cinq, `speichern` : trois — mesuré dans `gate-sweep.json`) : une recherche élargie à tout le module, faute de l'appel exact, empruntait le bouton d'un AUTRE repository portant le même verbe. Corrigé : un verbe partagé ne se cherche plus qu'au mot pour mot `repository.fonction(` ; seul un verbe UNIQUE à un seul repository peut passer par un alias de la maison (`vw.` pour `verwaltungRepository`, confirmé dans `src/modules/verwaltung/hooks.js`).
 
-Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouverte, après ce nettoyage — pas seulement passée par l'outil (ce paquet ajoute une CINQUIÈME preuve recensée : neuf portes `verwaltungRepository.*Wiederherstellen/*EndgueltigLoeschen` partagent toutes le MÊME composant `RueckwegKnopf`, dont le prop `testId` se pose en `data-testid` — une seule lecture de ce composant a confirmé neuf ancres d'un coup). Pour les « chaîne non résolue » déjà vérifiées, quatre constats reviennent : (a) le bouton réel existe mais ne porte aujourd'hui NI `data-anker` NI `data-testid` — rien ne s'est perdu, rien n'a jamais été posé ; (b) la porte n'a pas de clic propre, elle arrive en EFFET SECONDAIRE d'un autre geste déjà ancré (dupliquer un jour, retirer un salarié, clôturer un mois, changer le statut d'une demande de congé déjà approuvée) ; (c) `data-geste` existe sur le bouton mais n'est PAS une forme que le juge reconnaît ; (d) plusieurs portes partagent le MÊME bouton réel, en cascade (les dix `dossierRepository`/`koordinationRepository.entscheidung*` déjà notés, et le motif `RueckwegKnopf` de ce paquet).
+Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouverte, après ce nettoyage — pas seulement passée par l'outil. Deux preuves de plus, trouvées dans ce dernier paquet, à ranger aux côtés du motif `RueckwegKnopf` (neuf portes `verwaltungRepository.*Wiederherstellen/*EndgueltigLoeschen` partageant un seul composant) : (e) `unterkunftEntscheidungRepository` pose trois ancres dans le MÊME composant `UnterkunftEntscheidung.jsx` (`.fall.schritt.*`, `.fall.rueckblick.speichern`, `.fall.zuruecknehmen`) — une seule lecture en a confirmé trois ; (f) un même bouton anker peut servir DEUX portes selon un état local de formulaire (`ze-abr-speichern` sert `abrechnungSetzen` OU `abrechnungNachtragen` suivant que le panneau est ouvert en mode « Nachtrag »), ce qui impose de lire la branche `if` réelle avant de conclure.
+
+Pour les « chaîne non résolue » déjà vérifiées, les quatre constats habituels reviennent : (a) le bouton réel existe mais ne porte aujourd'hui NI `data-anker` NI `data-testid` — rien ne s'est perdu, rien n'a jamais été posé ; (b) la porte n'a pas de clic propre, elle arrive en EFFET SECONDAIRE d'un autre geste déjà ancré, ou d'un événement du navigateur (`pagehide`, `useEffect` au montage) ; (c) `data-geste` existe sur le bouton mais n'est PAS une forme que le juge reconnaît ; (d) plusieurs portes partagent le MÊME bouton réel, en cascade. Ce dernier paquet en ajoute un cinquième, le plus fin des cinq : (e) le bouton qui ÉCRIT porte un geste, mais il n'est accessible qu'après un bouton VOISIN qui se contente d'OUVRIR un formulaire — et c'est CE voisin, pas le bouton d'écriture, qui porte l'ancre (`notationRepository.bewertungEinmalig` : le bouton `df.nicht-durchgefuehrt` ouvre le formulaire, le bouton de validation qui écrit vraiment (« Speichern & Mitarbeiter informieren ») n'a rien). Deux composants entiers se sont aussi révélés sans la moindre ancre au grep (`UnterkunftVertraege.jsx`, `SonstigeAntraegeBereich.jsx`, `UnbestaetigtBoard.jsx`) : zéro n'importe où dans le fichier, pas seulement sur le bouton visé.
 
 ### Portes résolues, ancre vérifiée en source
 
@@ -103,7 +107,11 @@ Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouv
 | `lohnRepository.konditionenZuruecknehmen` | `kondition.ruecknahme-los` | `src/modules/lohn/components/KonditionenGueltigAb.jsx:337` |
 | `materialRepository.verbrauchBuchen` | `mlv-neu-buchen` | `src/modules/material/components/MaterialLageVerbrauch.jsx:379` |
 | `materialRepository.verbrauchZuruecknehmen` | `mlv-storno-ok-"+id (paramétrée)` | `src/modules/material/components/MaterialLageVerbrauch.jsx:426` |
+| `notationRepository.bewertungZuruecknehmen` | `df.zuruecknehmen` (et `df.durchgefuehrt`, même cascade) | `src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:543` → `feststellungZuruecknehmen` → `setze(z,"offen")` → `durchfuehrungRepository.setzen` → `nimmNoteZurueck` (`src/modules/durchfuehrung/repository.js:470`) → `notationRepository.bewertungZuruecknehmen` |
 | `projekteRepository.varianteVerwerfen` | `machbarkeit.verwerfen-"+i (paramétrée par index)` | `src/modules/projekte/components/MachbarkeitPanel.jsx:429` |
+| `unterkunftEntscheidungRepository.entscheidungZuruecknehmen` | `unterkunft-entscheidung.fall.zuruecknehmen` | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1318` |
+| `unterkunftEntscheidungRepository.rueckblickSetzen` | `unterkunft-entscheidung.fall.rueckblick.speichern` | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254` |
+| `unterkunftEntscheidungRepository.schrittSetzen` | `unterkunft-entscheidung.fall.schritt.weiter` (et `.schritt.zurueck`) | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1296` et `:1303` |
 | `verwaltungRepository.dokumentAnfordern` | `verwaltung.dokument-anfordern` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:127` |
 | `verwaltungRepository.dokumentTypEndgueltigLoeschen` | `data-testid="dokumenttyp-endgueltig-"+id (paramétrée)` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:849 (RueckwegKnopf)` |
 | `verwaltungRepository.dokumentTypWiederherstellen` | `data-testid="dokumenttyp-zurueck-"+id (paramétrée)` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:840 (RueckwegKnopf)` |
@@ -113,6 +121,9 @@ Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouv
 | `verwaltungRepository.psaBestellungWiederherstellen` | `data-testid="psa-bestellung-zurueck-"+id (paramétrée)` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:2761 (RueckwegKnopf)` |
 | `verwaltungRepository.schulungWiederherstellen` | `data-testid="schulung-zurueck-"+id (paramétrée)` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1548 (RueckwegKnopf)` |
 | `verwaltungRepository.urlaubVorlageEntfernen` | `data-testid="urlaubvorlage-entfernen"` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:1761 (RueckwegKnopf)` |
+| `woerterbuchRepository.ablehnen` | `woerterbuch-ablehnen` | `src/modules/smart/components/WoerterbuchSchirm.jsx:73` (onAblehnen câblé sur `smartWb.ablehnen`, `src/legacy/App.jsx:5975`) |
+| `woerterbuchRepository.annehmen` | `woerterbuch-annehmen` | `src/modules/smart/components/WoerterbuchSchirm.jsx:63` (onAnnehmen câblé sur `smartWb.annehmen`, `src/legacy/App.jsx:5974`) |
+| `zeitbefundRepository.abrechnungSetzen` | `ze-abr-speichern` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:1482` (bouton partagé avec le Nachtrag, discriminé par l'état `offen` ; branche `onAbrechnen=abrechnen`, ligne 899) |
 | `zeitbefundRepository.abrechnungZuruecknehmen` | `ze-abr-zurueck` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:1505` |
 | `zeitbefundRepository.abwesenheitEintragen` | `ze-abwesenheit` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:926` |
 | `zeitbefundRepository.abwesenheitZuruecknehmen` | `ze-ruecknahme` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:930` |
@@ -121,9 +132,9 @@ Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouv
 | `zeitbefundRepository.korrigieren` | `ze-korrektur` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:1145` |
 | `zeitbefundRepository.qualifizierungZuruecknehmen` | `ze-ruecknahme` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:930` |
 
-## 88 portes à chaîne non résolue
+## 81 portes à chaîne non résolue
 
-60 vérifiées à la main (constat écrit) ; 28 attendent leur tour, même méthode, par paquets de 20-30.
+Toutes vérifiées à la main, constat écrit pour chacune — plus aucune en attente.
 
 ### Vérifiées
 
@@ -178,56 +189,43 @@ Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouv
 | `lohnKlaerungRepository.verwerfenZuruecknehmen` | lohn | `src/modules/lohn/components/KlaerungTab.jsx:493` | bouton réel (↩ Fall wieder öffnen), KlaerungTab.jsx:497 — aucune ancre posée |
 | `lohnRepository.vmaRegelSetzen` | lohn | `src/modules/lohn/components/LohnBereich.jsx:1852` | bouton réel ("VMA-Regel speichern"), LohnBereich.jsx:2120 — aucune ancre posée |
 | `materialRepository.bewegungenLeeren` | material | `src/modules/material/hooks.js:77` | bouton réel ("Zurücksetzen", avec confirmation), MaterialVerfolgung.jsx:495 — aucune ancre posée |
+| `notationRepository.bewertungEinmalig` | notation | `src/modules/notation/hooks.js:50` | chaîne réelle jusqu'au bouton de validation (✓ « Speichern & Mitarbeiter informieren », DurchfuehrungBoard.jsx:583), mais CE bouton ne porte aucune ancre — seul le bouton VOISIN qui ouvre le formulaire (✗ « Nicht durchgeführt », data-anker=df.nicht-durchgefuehrt, même fichier:538) en porte une : ouvrir le formulaire ≠ écrire |
+| `notationRepository.ereignisEntscheiden` | notation | `src/modules/notation/hooks.js:60` | bouton réel (✓ Annehmen / ✕ Ablehnen, composant VorschlagZeile, StellungnahmeBereich.jsx:560 et :563), aucune ancre posée |
+| `notationRepository.puenktlichkeitBuchen` | notation | `src/modules/notation/hooks.js:51` | cascade réelle depuis deux clics réels : « 📍 Ich bin vor Ort » (MaSonstigeAntraege.jsx:60, checkinBuchen) et « ↩ Korrigieren » (SonstigeAntraegeBereich.jsx:405, checkinKorrigieren) — ni l'un ni l'autre bouton ne porte d'ancre |
+| `notationRepository.puenktlichkeitStornieren` | notation | `src/modules/notation/hooks.js:55` | même cascade que puenktlichkeitBuchen, via « ↩ Korrigieren » (checkinKorrigieren, SonstigeAntraegeBereich.jsx:405) — aucune ancre sur ce bouton |
 | `notationRepository.regelnSpeichern` | notation | `src/modules/notation/hooks.js:47` | bouton réel ("Speichern"), StellungnahmeBereich.jsx:234 — aucune ancre posée |
+| `notationRepository.regelnZuruecksetzen` | notation | `src/modules/notation/hooks.js:48` | bouton réel (↺ Standard, StellungnahmeBereich.jsx:292), aucune ancre posée |
 | `notationRepository.stellungnahmeLoeschen` | notation | `src/modules/notation/hooks.js:69` | bouton réel (🗑), StellungnahmeBereich.jsx:769 — aucune ancre posée |
 | `notationRepository.stellungnahmeStatus` | notation | `src/modules/notation/hooks.js:64` | bouton réel (✓ Erledigt), StellungnahmeBereich.jsx:661 — aucune ancre posée |
+| `notificationsRepository.ablehnungGrundKorrigieren` | notifications | `src/modules/notifications/hooks.js:118` | même doctrine clause 232, flux de correction du panneau, NotificationBell.jsx:208, aucune ancre individuelle |
+| `notificationsRepository.erinnern` | notifications | `src/modules/notifications/hooks.js:97` | bouton réel (snooze), NotificationBell.jsx:166 — doctrine du composant (clause 232, commentaire ligne 227) : seulement 4 ancres dans tout le fichier (enveloppe, bouton, panneau, carte d'arrivée), aucune par action individuelle du panneau ouvert |
+| `notificationsRepository.letzteLesemarkierungZuruecknehmen` | notifications | `src/modules/notifications/hooks.js:113` | même doctrine clause 232, bouton réel « Zurücknehmen » du panneau, NotificationBell.jsx:221, aucune ancre individuelle |
 | `notificationsRepository.markAlleGelesen` | notifications | `src/modules/notifications/hooks.js:90` | bouton réel ("Alle als gelesen markieren"), NotificationCenter.jsx:356 — aucune ancre posée |
+| `notificationsRepository.zurueckziehen` | notifications | `src/modules/notifications/aufraeumen.js:114` | même doctrine clause 232, flux « antworten » du panneau, NotificationBell.jsx:189, aucune ancre individuelle |
+| `notificationsRepository.zurueckziehenAlle` | notifications | `src/modules/chat/repository.js:689` | effet automatique : useEffect au montage/à l'ouverture d'un fil de chat (chat/repository.js:886, appelé depuis MaChatSchichten.jsx:327 et DispoChatFaeden.jsx:253), jamais un clic |
+| `planungRepository.vormerkenWeek` | data | `src/legacy/App.jsx:2356` | jamais un clic : `vormerken` est le « notaire » du dernier souffle (lib/schreibfile.js:64-78), appelé en synchrone UNIQUEMENT au pagehide/passage en arrière-plan de la page |
 | `rechnungRepository.ablehnen` | ln | `src/modules/ln/hooks.js:995` | bouton réel (✕ Vorschlag ablehnen), RechnungAbgleich.jsx:344 — aucune ancre posée |
 | `rechnungRepository.vorschlagWiederherstellen` | ln | `src/modules/ln/hooks.js:1004` | bouton réel (↩ Wieder als Vorschlag), RechnungAbgleich.jsx:396 — aucune ancre posée |
 | `rueckRepository.abwesenheitAbgleichen` | bestaetigung | `src/legacy/App.jsx:7556` | effet automatique (useEffect sur le plan/la présence de la semaine), pas un clic |
+| `rueckRepository.zuruecknehmen` | bestaetigung | `src/modules/bestaetigung/befehle.js:326` | bouton réel (↩ Rückgängig), UnbestaetigtBoard.jsx:674 — zéro ancre dans tout le fichier ; geste neuf du 12.10.2026 (commande rueckmeldungZuruecknehmen, befehle.js:317) |
+| `sonstigeAntraegeRepository.antragLoeschen` | antraege | `src/modules/antraege/hooks.js:45` | aucun appelant d'écran trouvé dans tout src/ (recherche élargie) — le hook useSonstigeAntraege l'exporte (hooks.js:45), rien ne l'invoque |
+| `sonstigeAntraegeRepository.antragWiederherstellen` | antraege | `src/modules/antraege/hooks.js:66` | bouton réel (↩ Wiederherstellen, composant PapierkorbKarte), SonstigeAntraegeBereich.jsx:322 — zéro ancre dans tout le fichier |
+| `sonstigeAntraegeRepository.genehmigungZuruecknehmen` | antraege | `src/modules/antraege/hooks.js:58` | bouton réel (↩ Entscheidung zurücknehmen), SonstigeAntraegeBereich.jsx:244 — zéro ancre dans tout le fichier |
+| `sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` | antraege | `src/modules/antraege/hooks.js:68` | bouton réel (↩ Antwort des Kollegen zurückgenommen), SonstigeAntraegeBereich.jsx:284 — zéro ancre dans tout le fichier (même composant que les deux portes voisines) |
 | `unterkunftEntscheidungRepository.kandidatEntfernen` | unterkunft | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:412` | bouton réel ("Kandidat entfernen"), UnterkunftEntscheidung.jsx:1274 — aucune ancre posée |
+| `unterkunftRepository.tagSetzen` | unterkunft | `src/legacy/App.jsx:10638` | élément réel (sélecteur JosanWahl du tableau Unterkunft), App.jsx:10628-10636, onChange déclenche bien tagSetzen — aucune ancre posée sur cette instance précise |
+| `unterkunftZahlungRepository.klaerung` | unterkunft | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:123` | bouton réel (❓ klären / ✓ geklärt), UnterkunftVertraege.jsx:278-279 — zéro ancre dans tout le fichier |
+| `unterkunftZahlungRepository.planErzeugen` | unterkunft | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:70` | bouton réel (📅 Zahlungsplan bis heute), UnterkunftVertraege.jsx:297 — zéro ancre dans tout le fichier (même composant que klaerung) |
+| `unterkunftZuordnungRepository.aendern` | unterkunft | `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:61` | éléments réels (deux input onBlur « geplant »/« tatsächlich »), UnterkunftZuordnungen.jsx:220 et :223 — aucune ancre posée |
 | `verwaltungRepository.psaArtikelLoeschen` | verwaltung | `src/modules/verwaltung/hooks.js:133` | bouton réel (🗑), VerwaltungBereich.jsx:2617 — aucune ancre posée |
 | `verwaltungRepository.uebertragVerfallBuchen` | verwaltung | `src/modules/verwaltung/hooks.js:103` | effet automatique (useEffect sur l'ouverture de l'année), pas un clic |
 | `verwaltungRepository.urlaubStornieren` | verwaltung | `src/legacy/App.jsx:13102` | effet secondaire automatique (cascade au changement de statut d'une demande de congé déjà approuvée) |
-
-### Restantes (prochains paquets)
-
-| Porte | Module | Premier appel (fichier:ligne) |
-|---|---|---|
-| `notationRepository.bewertungEinmalig` | notation | `src/modules/notation/hooks.js:50` |
-| `notationRepository.bewertungZuruecknehmen` | notation | `src/modules/durchfuehrung/repository.js:118` |
-| `notationRepository.ereignisEntscheiden` | notation | `src/modules/notation/hooks.js:60` |
-| `notationRepository.puenktlichkeitBuchen` | notation | `src/modules/notation/hooks.js:51` |
-| `notationRepository.puenktlichkeitStornieren` | notation | `src/modules/notation/hooks.js:55` |
-| `notationRepository.regelnZuruecksetzen` | notation | `src/modules/notation/hooks.js:48` |
-| `notificationsRepository.ablehnungGrundKorrigieren` | notifications | `src/modules/notifications/hooks.js:118` |
-| `notificationsRepository.erinnern` | notifications | `src/modules/notifications/hooks.js:97` |
-| `notificationsRepository.letzteLesemarkierungZuruecknehmen` | notifications | `src/modules/notifications/hooks.js:113` |
-| `notificationsRepository.zurueckziehen` | notifications | `src/modules/notifications/aufraeumen.js:114` |
-| `notificationsRepository.zurueckziehenAlle` | notifications | `src/modules/chat/repository.js:689` |
-| `planungRepository.vormerkenWeek` | data | `src/legacy/App.jsx:2356` |
-| `rueckRepository.zuruecknehmen` | bestaetigung | `src/modules/bestaetigung/befehle.js:326` |
-| `sonstigeAntraegeRepository.antragLoeschen` | antraege | `src/modules/antraege/hooks.js:45` |
-| `sonstigeAntraegeRepository.antragWiederherstellen` | antraege | `src/modules/antraege/hooks.js:66` |
-| `sonstigeAntraegeRepository.genehmigungZuruecknehmen` | antraege | `src/modules/antraege/hooks.js:58` |
-| `sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` | antraege | `src/modules/antraege/hooks.js:68` |
-| `unterkunftEntscheidungRepository.entscheidungZuruecknehmen` | unterkunft | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:446` |
-| `unterkunftEntscheidungRepository.rueckblickSetzen` | unterkunft | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:434` |
-| `unterkunftEntscheidungRepository.schrittSetzen` | unterkunft | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:422` |
-| `unterkunftRepository.tagSetzen` | unterkunft | `src/legacy/App.jsx:10638` |
-| `unterkunftZahlungRepository.klaerung` | unterkunft | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:123` |
-| `unterkunftZahlungRepository.planErzeugen` | unterkunft | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:70` |
-| `unterkunftZuordnungRepository.aendern` | unterkunft | `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:61` |
-| `woerterbuchRepository.ablehnen` | smart | `src/modules/smart/hooks.js:32` |
-| `woerterbuchRepository.annehmen` | smart | `src/modules/smart/hooks.js:31` |
-| `woerterbuchRepository.vorschlagen` | smart | `src/modules/smart/hooks.js:30` |
-| `zeitbefundRepository.abrechnungSetzen` | zeitbefund | `src/modules/zeitbefund/components/Zeiterfassung.jsx:396` |
+| `woerterbuchRepository.vorschlagen` | smart | `src/modules/smart/hooks.js:30` | aucun appelant d'écran trouvé dans tout src/ — seuls appelants réels : src/lib/demo/smart.demodata.js (semis de démo) et des tests |
 
 ## Ce que la coordination peut faire de chaque état
 
 - **RÉSOLU** : la ligne est prête à entrer dans le générateur K4 (inheritance par porte) ou dans un gabarit `scripts/v10/lauf4/ecran/rezepte/<famille>.json` — l'ancre et sa preuve sont données, rien à rechercher de plus.
-- **CHAÎNE NON RÉSOLUE, vérifiée** : le constat dit précisément ce qui manque — un bouton réel sans la moindre ancre, un effet secondaire d'un geste déjà ancré, ou une ancre dynamique déjà posée (`data-testid="foto-verschieben-"+id`).
-- **CHAÎNE NON RÉSOLUE, restante** : le fichier et la ligne de l'appel réel raccourcissent la recherche à UNE lecture ciblée. Prochain (et probablement dernier) paquet, même méthode.
+- **CHAÎNE NON RÉSOLUE** (les 81, toutes vérifiées) : le constat dit précisément ce qui manque — un bouton réel sans la moindre ancre, un effet secondaire d'un geste déjà ancré, un événement du navigateur sans clic, ou une ancre dynamique déjà posée (`data-testid="foto-verschieben-"+id`). Pour la poignée de portes sans appelant d'écran trouvé (`antragLoeschen`, `vorschlagen`), la coordination peut les croiser avec son propre catalogue avant de décider si elles rejoignent la famille « écrans à construire ».
 - **SANS ANCRE DANS L'APP** : routées par Wilfrid comme écrans à construire, pas comme ancres à chercher.
 
 ## Ce qui n'a pas été touché
