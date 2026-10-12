@@ -59,7 +59,7 @@
 // ============================================================
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve, sep } from "node:path";
+import { dirname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import process from "node:process";
 import { unpackWeek } from "../../../src/lib/woche.js";
@@ -669,7 +669,9 @@ export function imDepot(p) {
   // le ferait passer pour « dans le dépôt ». Il ne l'est que si la racine
   // porte la même lettre et tout le préfixe.
   if (/^[A-Za-z]:[\\/]/.test(s)) {
-    const a = s.replace(/\//g, sep).toLowerCase();
+    // normalize() replie les `..` SANS recoller au dossier courant — c'est
+    // tout l'écart avec resolve() : « racine/../ailleurs » retombe dehors.
+    const a = normalize(s.replace(/\//g, sep)).toLowerCase();
     return a === r || a.startsWith(r + sep);
   }
   const a = resolve(s).toLowerCase();
