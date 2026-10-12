@@ -1,11 +1,11 @@
 # Porte sans écran construit (K11, 12.10.2026)
 
-Ordre de Wilfrid (12.10) : « il ne faut pas qu'il y ait une fonctionnalité codée sans écran ». Le complément inverse de TORE-AUSSER-REGISTER. Pour chaque porte d'écriture (502 du registre, 13 fonctions nues hors registre), la preuve côté code de l'appelante d'écran réelle, fichier et ligne, en remontant la chaîne d'appel jusqu'à 4 niveaux.
+Ordre de Wilfrid (12.10) : « il ne faut pas qu'il y ait une fonctionnalité codée sans écran ». Le complément inverse de TORE-AUSSER-REGISTER. Pour chaque porte d'écriture (511 du registre, 8 fonctions nues hors registre), la preuve côté code de l'appelante d'écran réelle, fichier et ligne, en remontant la chaîne d'appel jusqu'à 4 niveaux.
 
 | Classe | Nombre |
 |---|---|
-| ecran-construit | 498 |
-| ecran-declare-sans-appelante | 26 (dont 10 où K4 avait déjà noté « aucun écran », 16 avec un schirm nommé qu'aucune appelante ne confirme ici) |
+| ecran-construit | 500 |
+| ecran-declare-sans-appelante | 19 (dont 10 où K4 avait déjà noté « aucun écran », 9 avec un schirm nommé qu'aucune appelante ne confirme ici) |
 | tor-ohne-schirm | 0 |
 | hors-perimetre | 0 |
 
@@ -14,24 +14,17 @@ Méthode et sa limite : recherche textuelle de l'appel (avec résolution d'alias
 ## Les tor-ohne-schirm (constat pour la vague d'après-test)
 
 
-## Les ecran-declare-sans-appelante avec un schirm nommé (16, à revérifier)
+## Les ecran-declare-sans-appelante avec un schirm nommé (9, à revérifier)
 
-- `backup.adminProtokolleLoeschen` (src/lib/backup.js:1240) — déclaré par LIENS-LAUF-4.json (K1), écran « logHolen » ; aucun appel littéral de la porte trouvé ailleurs dans le code
-- `backup.backupWiederherstellen` (src/lib/backup.js:1531) — déclaré par LIENS-LAUF-4.json (K1), écran « logHolen » ; aucun appel littéral de la porte trouvé ailleurs dans le code
-- `backup.dashboardsZuruecksetzen` (src/lib/backup.js:990) — déclaré par LIENS-LAUF-4.json (K1), écran « Cockpit » ; aucun appel littéral de la porte trouvé ailleurs dans le code
-- `baustelleCascade.verwaisteBaustellendatenBereinigen` (src/lib/baustelleCascade.js:1796) — déclaré par LIENS-LAUF-4.json (K1), écran « DispoChatFaeden » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `dokumentAblage.heruntergeladen` (src/lib/dokument/ablage.js:1071) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `dokumentregisterRepository.ablegen` (src/modules/datencenter/registerRepository.js:221) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `dokumentregisterRepository.ficheZuruecknehmen` (src/modules/datencenter/registerRepository.js:268) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `dokumentregisterZeigerRepository.zeigerWiederOeffnen` (src/modules/datencenter/registerRepository.js:425) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
-- `global.globalDemoAktivieren` (src/modules/demo/global.js:62) — déclaré par LIENS-LAUF-4.json (K1), écran « logHolen » ; aucun appel littéral de la porte trouvé ailleurs dans le code
-- `global.globalDemoDeaktivieren` (src/modules/demo/global.js:213) — déclaré par LIENS-LAUF-4.json (K1), écran « logHolen » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `ln.sakraAnschreiben` (src/modules/ln/hooks.js:769) — déclaré par LIENS-LAUF-4.json (K1), écran « logHolen » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `todoRepository.aufgabeErinnerungenSenden` (src/modules/todo/repository.js:97) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `todoRepository.aufgabeErinnerungenZuruecknehmen` (src/modules/todo/repository.js:131) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `unterkunft.problemMelden` (src/modules/unterkunft/repository.js:2040) — déclaré par LIENS-LAUF-4.json (K1), écran « logHolen » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `unterkunftVertragRepository.aendern` (src/modules/unterkunft/repository.js:1228) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
-- `verwaltung.dokumentRegelSetzen` (src/modules/verwaltung/repository.js:3349) — déclaré par LIENS-LAUF-4.json (K1), écran « logHolen » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 
 ## Les ecran-declare-sans-appelante déjà notés « aucun écran » par K4 (10, confirmation indépendante)
 

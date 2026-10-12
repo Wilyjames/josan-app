@@ -542,8 +542,9 @@ async function faktenLire() {
   finally { try { unlinkSync(tmp); } catch {} }
 }
 
-// ---- 3. les portes : 502 du registre + les fonctions nues hors registre ---
+// ---- 3. les portes : celles du registre + les fonctions nues hors registre -
 const GATE_SWEEP = r(join(SRC, "diagnose", "gate-sweep.json"));
+const PORTES_REGISTRE_SCHREIBEND = new Set((GATE_SWEEP.tore || []).filter((x) => x.schreibend).map((x) => x.porte));
 const SEITEN = r(join(SRC, "diagnose", "seiten-abdeckung.json"));
 const LIENS_CHEMIN = [join(LAUF4, "LIENS-LAUF-4.json"), join(RACINE, "docs", "AUTOPILOT", "VT2609", "LIENS-LAUF-4.json")];
 const LIENS = (LIENS_CHEMIN.find(existsSync) && r(LIENS_CHEMIN.find(existsSync))) || { liens: [] };
@@ -564,7 +565,12 @@ function ankerDeclaree(porte) {
  *  son corps, ou un appel à une autre fonction du même fichier déjà jugée ÉCRIT », vérifié
  *  ligne par ligne avant d'entrer ici (pas déduit sans relecture : la détection automatique a
  *  donné deux faux positifs, écartés après lecture — loeschungenNachDerPhoto, letzteBackupSpur).
- */
+ *  FILTRÉE contre le registre courant : le registre a grandi depuis cette liste (9 portes de
+ *  plus, mesuré le 12.10 après l'arbitrage K14) et EN COUVRE DÉSORMAIS CINQ ELLE-MÊME
+ *  (backup.dashboardsZuruecksetzen, backup.adminProtokolleLoeschen,
+ *  backup.backupWiederherstellen, global.globalDemoAktivieren, global.globalDemoDeaktivieren) —
+ *  les compter ICI AUSSI les doublait. Le filtre, pas une liste réécrite à la main, pour que ce
+ *  script reste juste si le registre grandit encore. */
 const FONCTIONS_NUES = [
   { porte: "backup.sicherungAblegen", fichier: "src/lib/backup.js", ligne: 976 },
   { porte: "backup.dashboardsZuruecksetzen", fichier: "src/lib/backup.js", ligne: 990 },
@@ -579,7 +585,7 @@ const FONCTIONS_NUES = [
   { porte: "global.globalDemoDeaktivieren", fichier: "src/modules/demo/global.js", ligne: 213 },
   { porte: "global.demoRaumLeeren", fichier: "src/modules/demo/global.js", ligne: 465 },
   { porte: "global.werksReset", fichier: "src/modules/demo/global.js", ligne: 506 },
-];
+].filter((n) => !PORTES_REGISTRE_SCHREIBEND.has(n.porte));
 
 const HORS_PERIMETRE = new Set([
   // Aucune porte de ce balayage n'a encore été rangée ici : une porte classée
@@ -596,6 +602,25 @@ function classerPorte(porte, fichierDefinition, ligneDefinition, nomAppel, repoV
   return { classe: "tor-ohne-schirm", chemin };
 }
 
+/** Le registre NOMME chaque porte `repository.methode`, mais ce n'est qu'une convention
+ *  d'étiquette, pas une preuve de forme : mesuré le 12.10 après l'agrandissement du registre
+ *  (9 portes de plus), 5 des 13 fonctions nues que FONCTIONS_NUES listait à la main sont
+ *  entrées au registre SOUS CETTE MÊME ÉTIQUETTE (`backup.adminProtokolleLoeschen`,
+ *  `backup.backupWiederherstellen`, `backup.dashboardsZuruecksetzen`,
+ *  `global.globalDemoAktivieren`, `global.globalDemoDeaktivieren`) alors que leur code, resté
+ *  le même, est toujours une fonction EXPORTÉE NUE (`export async function
+ *  adminProtokolleLoeschen(…)`), jamais une méthode d'un objet `backup`/`global` — personne ne
+ *  l'appelle jamais `backup.adminProtokolleLoeschen(…)`. Les traiter comme repoVar.methode (la
+ *  lecture par défaut du registre) aurait cherché un appel qui ne peut pas exister. Le `beleg`
+ *  du contrôle GOOD ACTOR de gate-sweep.json porte la déclaration exacte : s'il dit une
+ *  fonction exportée nue, on bascule sur la même recherche que pour FONCTIONS_NUES. */
+function estFonctionNueA(datei, zeile, methode) {
+  const texte = CODE.get(datei);
+  if (!texte) return false;
+  const ligneTexte = (texte.split("\n")[zeile - 1] || "");
+  return new RegExp(`^export\\s+(?:async\\s+)?function\\s+${regEch(methode)}\\s*\\(|^export\\s+const\\s+${regEch(methode)}\\s*=`).test(ligneTexte);
+}
+
 // ---- 4. l'exécution ---------------------------------------------------------
 const FAKTEN = await faktenLire();
 const lignesJsonl = [];
@@ -605,7 +630,10 @@ let _i = 0;
 for (const t of (GATE_SWEEP.tore || []).filter((x) => x.schreibend)) {
   if (++_i % 25 === 0) console.error(`… ${_i}`);
   const [repoVar, methode] = t.porte.split(".");
-  const res = classerPorte(t.porte, t.datei, t.zeile, t.porte, repoVar, methode);
+  const nue = estFonctionNueA(t.datei, t.zeile, methode);
+  const res = nue
+    ? classerPorte(t.porte, t.datei, t.zeile, methode, null, null)
+    : classerPorte(t.porte, t.datei, t.zeile, t.porte, repoVar, methode);
   compte[res.classe]++;
   lignesJsonl.push({ porte: t.porte, modul: t.modul, definition: `${t.datei}:${t.zeile}`, source: "gate-sweep.json", ...res });
 }
@@ -623,7 +651,7 @@ writeFileSync(join(LAUF4, "SCHIRM-DECKUNG-TORE.jsonl"), lignesJsonl.map((l) => J
 const md = [];
 md.push("# Porte sans écran construit (K11, 12.10.2026)");
 md.push("");
-md.push("Ordre de Wilfrid (12.10) : « il ne faut pas qu'il y ait une fonctionnalité codée sans écran ». Le complément inverse de TORE-AUSSER-REGISTER. Pour chaque porte d'écriture (502 du registre, " + FONCTIONS_NUES.length + " fonctions nues hors registre), la preuve côté code de l'appelante d'écran réelle, fichier et ligne, en remontant la chaîne d'appel jusqu'à 4 niveaux.");
+md.push("Ordre de Wilfrid (12.10) : « il ne faut pas qu'il y ait une fonctionnalité codée sans écran ». Le complément inverse de TORE-AUSSER-REGISTER. Pour chaque porte d'écriture (" + PORTES_REGISTRE_SCHREIBEND.size + " du registre, " + FONCTIONS_NUES.length + " fonctions nues hors registre), la preuve côté code de l'appelante d'écran réelle, fichier et ligne, en remontant la chaîne d'appel jusqu'à 4 niveaux.");
 md.push("");
 const declares = lignesJsonl.filter((x) => x.classe === "ecran-declare-sans-appelante");
 const declaresDejaConnusSansEcran = declares.filter((l) => /^aucun/i.test(l.declaration.ecran || ""));
