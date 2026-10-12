@@ -158,7 +158,23 @@
           "verlauf"
         ]
       },
-      "text": "M10 refuse sa Schicht B02 de 13:00 avec le motif « Arzttermin am Nachmittag »"
+      "text": "M10 refuse sa Schicht B02 de 13:00 avec le motif « Arzttermin am Nachmittag »",
+      "rezept": {
+        "familie": "schicht-ablehnen",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-schicht-bestaetigen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+        "ankerVorschlag": [
+          "mitarbeiter-schicht-bestaetigen"
+        ]
+      }
     },
     {
       "id": "2026-11-26|einsatzleiter|glocke-ablehnung|M10-B02#stoerung",
@@ -501,7 +517,23 @@
           "verlauf"
         ]
       },
-      "text": "Rückweg : l'Einsatzleitung reprend le refus avec son motif ; la Schicht de M10 redevient « offen » et attend sa confirmation"
+      "text": "Rückweg : l'Einsatzleitung reprend le refus avec son motif ; la Schicht de M10 redevient « offen » et attend sa confirmation",
+      "rezept": {
+        "familie": "zuruecknehmen",
+        "schirm": "unbest",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-wa-rueckmeldung"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-wa-rueckmeldung de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "einsatzleiter-wa-rueckmeldung"
+        ]
+      }
     },
     {
       "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-offen#stoerung",
