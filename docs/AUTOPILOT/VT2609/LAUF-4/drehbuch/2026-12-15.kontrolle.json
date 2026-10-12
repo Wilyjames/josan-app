@@ -50,7 +50,7 @@
     }
    ],
    "deckt": [
-    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt#LIVE RIGHT REMOVED",
+    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt|LIVE RIGHT REMOVED",
     "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
    ],
    "banc": {
@@ -108,7 +108,7 @@
     }
    ],
    "deckt": [
-    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt#LIVE RIGHT REMOVED",
+    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt|LIVE RIGHT REMOVED",
     "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
    ],
    "banc": {
@@ -162,7 +162,7 @@
     }
    ],
    "deckt": [
-    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt#CLOSED MONTH",
+    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt|CLOSED MONTH",
     "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
    ],
    "banc": {
@@ -216,7 +216,7 @@
     }
    ],
    "deckt": [
-    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt#CLOSED MONTH",
+    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt|CLOSED MONTH",
     "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
    ],
    "banc": {
@@ -291,7 +291,7 @@
     }
    ],
    "deckt": [
-    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt#STALE VERSION/CAS",
+    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt|STALE VERSION/CAS",
     "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
    ],
    "banc": {
@@ -352,7 +352,7 @@
     }
    ],
    "deckt": [
-    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt#WRONG ACTOR",
+    "kontrolle:fahrgemeinschaftenRepository.mitarbeiterEntfernt|WRONG ACTOR",
     "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
    ],
    "banc": {
@@ -430,7 +430,7 @@
     }
    ],
    "deckt": [
-    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt#STALE VERSION/CAS",
+    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt|STALE VERSION/CAS",
     "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
    ],
    "banc": {
@@ -491,7 +491,7 @@
     }
    ],
    "deckt": [
-    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt#WRONG ACTOR",
+    "kontrolle:fahrgemeinschaftRepository.mitarbeiterEntfernt|WRONG ACTOR",
     "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
    ],
    "banc": {

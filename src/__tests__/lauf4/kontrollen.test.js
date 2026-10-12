@@ -97,7 +97,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     for (const g of GESTEN) {
       expect(g.kontrollen, g.id).toEqual([...new Set(g.pruefungen.map((p) => p.kontrolle))]);
       const k = g.deckt.filter((d) => d.startsWith("kontrolle:"));
-      expect(k, g.id).toEqual(g.pruefungen.map((p) => `kontrolle:${p.porte}#${p.kontrolle}`));
+      expect(k, g.id).toEqual(g.pruefungen.map((p) => `kontrolle:${p.porte}|${p.kontrolle}`));
       for (const p of g.pruefungen) expect(g.deckt, g.id).toContain(`tor:${p.porte}`);
       // un refus attendu nomme toujours son motif (schéma) ; le bon acteur n'est jamais refusé
       if (g.kontrollen.includes("GOOD ACTOR")) expect(g.erwartet.ergebnis, g.id).toBe("ok");
