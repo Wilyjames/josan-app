@@ -7,16 +7,16 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-12T22:02:03.027Z",
- "kopf": "d112e6a606e8d39adaade990b61855ed702612d8",
- "sockel": "3b96d032be77f29e8b3090bea1e1c91e711e372a",
+ "gemessenAm": "2026-10-12T22:55:23.657Z",
+ "kopf": "46810994b3302df4154e4d1b938f1fc0bd4594d0",
+ "sockel": "0e7437f88c03cbec8e9b611310b0718eac70f619",
  "synthese": {
-  "text": "jouables 2688/7267 (37 %), à blanc 6 de plus (recette à écrire), écartés 1455, fautifs 3124, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "text": "jouables 2748/7267 (37,8 %), à blanc 6 de plus (recette à écrire), écartés 1395, fautifs 3124, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7267,
-  "spielbar": 2688,
-  "prozent": 37,
+  "spielbar": 2748,
+  "prozent": 37.8,
   "nurTrocken": 6,
-  "ausgeschlossen": 1455,
+  "ausgeschlossen": 1395,
   "fehlerhaft": 3124,
   "schema": 0,
   "ordnung": 0,
@@ -36,8 +36,8 @@
   "quellen": {
    "v3": {
     "gesamt": 2675,
-    "spielbar": 1273,
-    "ausgeschlossen": 1396,
+    "spielbar": 1333,
+    "ausgeschlossen": 1336,
     "fehlerhaft": 6,
     "nurTrocken": 6,
     "schema": 0,
@@ -356,8 +356,8 @@
   {
    "tag": "2026-11-30",
    "gesamt": 728,
-   "spielbar": 102,
-   "ausgeschlossen": 237,
+   "spielbar": 138,
+   "ausgeschlossen": 201,
    "fehlerhaft": 389,
    "nurTrocken": 0,
    "schema": 0,
@@ -372,8 +372,8 @@
    "quellen": {
     "v3": {
      "gesamt": 290,
-     "spielbar": 56,
-     "ausgeschlossen": 234,
+     "spielbar": 92,
+     "ausgeschlossen": 198,
      "fehlerhaft": 0,
      "nurTrocken": 0,
      "schema": 0,
@@ -417,8 +417,8 @@
   {
    "tag": "2026-12-01",
    "gesamt": 217,
-   "spielbar": 74,
-   "ausgeschlossen": 122,
+   "spielbar": 95,
+   "ausgeschlossen": 101,
    "fehlerhaft": 21,
    "nurTrocken": 0,
    "schema": 0,
@@ -433,8 +433,8 @@
    "quellen": {
     "v3": {
      "gesamt": 149,
-     "spielbar": 27,
-     "ausgeschlossen": 122,
+     "spielbar": 48,
+     "ausgeschlossen": 101,
      "fehlerhaft": 0,
      "nurTrocken": 0,
      "schema": 0,
@@ -478,8 +478,8 @@
   {
    "tag": "2026-12-02",
    "gesamt": 206,
-   "spielbar": 76,
-   "ausgeschlossen": 80,
+   "spielbar": 79,
+   "ausgeschlossen": 77,
    "fehlerhaft": 50,
    "nurTrocken": 0,
    "schema": 0,
@@ -495,8 +495,8 @@
    "quellen": {
     "v3": {
      "gesamt": 108,
-     "spielbar": 30,
-     "ausgeschlossen": 78,
+     "spielbar": 33,
+     "ausgeschlossen": 75,
      "fehlerhaft": 0,
      "nurTrocken": 0,
      "schema": 0,
