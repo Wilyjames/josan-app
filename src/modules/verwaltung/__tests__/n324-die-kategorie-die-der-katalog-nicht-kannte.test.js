@@ -144,7 +144,15 @@ describe("UNIT · le catalogue, l'enum et la fiche illisible", () => {
     const neu = await verwaltungRepository.dokumentTypSpeichern({ ...vorher, pflicht: true });
     expect(neu.id, "la fiche reste la MEME fiche — pas un doublon").toBe("t-aufenthalt");
     expect(neu.name).toBe("Aufenthaltstitel");
-    expect(neu.voraussetzungFuerFunktionen).toEqual(["100 SI", "325 BUEP"]);
+    // 12.10.2026 · n°473 — LA LISTE REVIENT DANS L'ÉCRITURE DU CATALOGUE, et
+    // c'est une réparation de plus, pas une égratignure : « 325 BUEP » est une
+    // ANCIENNE graphie (`FRUEHERE_KUERZEL`) de la même fonction. La porte la
+    // ramène sur « 325 BÜP » parce que cette liste part au miroir SQL, qui
+    // compare par le code en tête et ne connaît pas les anciennes graphies.
+    // Ce que ce cas garde est intact : la fiche reste la MÊME, son nom, ses
+    // paliers et son unicité ne bougent pas, et AUCUNE fonction n'est perdue.
+    expect(neu.voraussetzungFuerFunktionen).toEqual(["100 SI", "325 BÜP"]);
+    expect(neu.voraussetzungFuerFunktionen.length, "les deux fonctions sont toujours là").toBe(2);
     expect(neu.warnungTage).toEqual([60, 14]);
     const u = await verwaltungRepository.uebersicht();
     expect(u.dokumentTypen, "et il n'y en a toujours qu'une").toHaveLength(1);

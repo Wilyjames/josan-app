@@ -1,0 +1,286 @@
+{
+ "profil": "qm",
+ "drole": "qm",
+ "erzeugt": "2026-10-11T23:32:47.477Z",
+ "remarque": "Propositions hors drehbuch/ : reprise directe par les lots de jours. Renommer id/tag/quelle au moment de l'incorporation dans un fichier de jour, pour éviter tout doublon avec drehbuch/.",
+ "propositions": [
+  {
+   "id": "2026-12-08|k10-qm-type-qm-tag-couverture-qm-uebersicht-6-fonction-s#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T08:06",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/aufgaben/qm:tag:couverture-qm-uebersicht-6-fonction-s-de-l-a",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "qm-qm-tag-couverture-qm-uebersicht-6-fonction-s",
+    "anker": [
+     "src/modules/audit/components/QmUebersicht.jsx Seitenabdeckung:qm-ue-r1"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-01/qm/1",
+    "ansicht:lage",
+    "funktion:qm-tag-couverture-qm-uebersicht-6-fonction-s"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement, tâche type (tag) : Couverture · qm-uebersicht : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Un monde non lu n est pas un monde vide [qm-ue-r1] ; Les six espaces du §8, dans l ordre du concept, ave"
+  },
+  {
+   "id": "2026-12-09|k10-qm-type-qm-tag-couverture-audit-mappe-2-fonction-s-d#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T08:12",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/aufgaben/qm:tag:couverture-audit-mappe-2-fonction-s-de-l-app",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "qm-qm-tag-couverture-audit-mappe-2-fonction-s-d",
+    "anker": [
+     "src/modules/audit/components/AuditMappe.jsx Seitenabdeckung:amp-r1"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/qm/2",
+    "ansicht:lage",
+    "funktion:qm-tag-couverture-audit-mappe-2-fonction-s-d"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement, tâche type (tag) : Couverture · audit-mappe : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Un monde non lu n'est pas une Mappe vide [amp-r1] ; La Mappe choisie montre sa version et sa chaîne [amp-r"
+  }
+ ],
+ "essaisDeRefusDejaPosesDansDrehbuch": [
+  {
+   "id": "2026-11-26|k10-qm-refus-sakra#deckung",
+   "tor": "kanalRepository.alsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+   "fichier": "2026-11-26.deckung.json"
+  },
+  {
+   "id": "2026-11-27|k10-qm-refus-ln#deckung",
+   "tor": "klaerungRepository.abschliessen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
+   "fichier": "2026-11-27.deckung.json"
+  },
+  {
+   "id": "2026-11-28|k10-qm-refus-tankbeleg-zuordnung#deckung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben",
+   "fichier": "2026-11-28.deckung.json"
+  },
+  {
+   "id": "2026-11-29|k10-qm-refus-buero#deckung",
+   "tor": "bueroRepository.bearbeiten",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben",
+   "fichier": "2026-11-29.deckung.json"
+  },
+  {
+   "id": "2026-11-30|k10-qm-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+   "fichier": "2026-11-30.deckung.json"
+  },
+  {
+   "id": "2026-11-30|k10-qm-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+   "fichier": "2026-11-30.deckung.json"
+  },
+  {
+   "id": "2026-12-01|k10-qm-refus-anschlaege#deckung",
+   "tor": "anschlaegeRepository.aendern",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
+   "fichier": "2026-12-01.deckung.json"
+  },
+  {
+   "id": "2026-12-01|k10-qm-refus-material#deckung",
+   "tor": "materialRepository.ausgabeStornieren",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
+   "fichier": "2026-12-01.deckung.json"
+  },
+  {
+   "id": "2026-12-02|k10-qm-refus-antraege#deckung",
+   "tor": "sonstigeAntraegeRepository.abzugStornieren",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+   "fichier": "2026-12-02.deckung.json"
+  },
+  {
+   "id": "2026-12-02|k10-qm-refus-notation#deckung",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
+   "fichier": "2026-12-02.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-qm-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-qm-refus-projekte#deckung",
+   "tor": "aktenRepository.setzen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-qm-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-qm-refus-kosten#deckung",
+   "tor": "befundRepository.aufgabeTrennen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-qm-refus-dateien#deckung",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-qm-refus-entscheidung-vorschlag#deckung",
+   "tor": "entscheidungRepository.korrigieren",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-qm-refus-lohn-export#deckung",
+   "tor": "lohnExportRepository.hinterlegen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Export“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-qm-refus-entscheidung#deckung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-qm-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Durchführung“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-qm-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-qm-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-qm-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-qm-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fuhrpark“ nicht schreiben",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-qm-refus-verwaltung#deckung",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-qm-refus-ziele#deckung",
+   "tor": "koordinationRepository.zielLoeschen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-qm-refus-abwesenheit#deckung",
+   "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-qm-refus-kraftstoff#deckung",
+   "tor": "kraftstoffRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-qm-refus-einsatz-freigabe#deckung",
+   "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-qm-refus-lohn-abzuege#deckung",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-qm-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-13|k10-qm-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
+   "fichier": "2026-12-13.deckung.json"
+  },
+  {
+   "id": "2026-12-14|k10-qm-refus-kette#deckung",
+   "tor": "kettenRepository.abbrechen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "fichier": "2026-12-14.deckung.json"
+  },
+  {
+   "id": "2026-12-15|k10-qm-refus-erfahrung#deckung",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+   "fichier": "2026-12-15.deckung.json"
+  },
+  {
+   "id": "2026-12-16|k10-qm-refus-nichtkonformitaet-abschluss#deckung",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+   "fichier": "2026-12-16.deckung.json"
+  }
+ ]
+}

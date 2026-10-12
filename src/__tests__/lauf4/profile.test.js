@@ -89,9 +89,9 @@ function rechtVon(porte) {
     let d = 0, j = i + 8;
     for (; j < txt.length; j++) { if (txt[j] === "(") d++; else if (txt[j] === ")" && --d === 0) break; }
     const call = txt.slice(i, j + 1);
-    const ohne = (call.match(/ohneWache:\s*\[([^\]]*)\]/) || [, ""])[1];
+    const ohne = (call.match(/ohneWache:\s*\[([^\]]*)\]/) || [null, ""])[1];
     if ([...ohne.matchAll(/"([A-Za-z0-9_]+)"/g)].some((x) => x[1] === methode)) return null;
-    const je = Object.fromEntries([...((call.match(/je:\s*\{([^}]*)\}/) || [, ""])[1]).matchAll(/"?([A-Za-z0-9_]+)"?\s*:\s*"([a-z_]+)"/g)].map((x) => [x[1], x[2]]));
+    const je = Object.fromEntries([...((call.match(/je:\s*\{([^}]*)\}/) || [null, ""])[1]).matchAll(/"?([A-Za-z0-9_]+)"?\s*:\s*"([a-z_]+)"/g)].map((x) => [x[1], x[2]]));
     return { bereich: je[methode] || (call.match(/torWache\(\s*"([a-z_]+)"/) || [])[1], wache: "torWache" };
   }
   const b = wa.beleg && wa.beleg.match(/darfSchreiben\(\s*"([a-z_]+)"/);

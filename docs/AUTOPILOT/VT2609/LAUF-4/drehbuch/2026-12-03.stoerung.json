@@ -66,7 +66,13 @@
           "statistik"
         ]
       },
-      "text": "Le Fuhrpark corrige après coup la Kfz-Steuer de novembre : le mois est clos, refus"
+      "text": "Le Fuhrpark corrige après coup la Kfz-Steuer de novembre : le mois est clos, refus",
+      "rezept": {
+        "familie": "kfzkosten-korrigieren-refus",
+        "anker": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
     },
     {
       "id": "2026-12-03|fuhrpark|kfzkosten-loeschen-refus|SB-VT2604-steuer#stoerung",
@@ -127,7 +133,13 @@
           "statistik"
         ]
       },
-      "text": "Il tente alors d'effacer la ligne pour la ressaisir : même refus"
+      "text": "Il tente alors d'effacer la ligne pour la ressaisir : même refus",
+      "rezept": {
+        "familie": "kfzkosten-loeschen-refus",
+        "anker": [
+          "fuhrpark-kfzkosten-loeschen"
+        ]
+      }
     },
     {
       "id": "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung",

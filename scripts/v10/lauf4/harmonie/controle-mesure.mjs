@@ -166,6 +166,19 @@ const nonEssais = [
     attendu: (m) => !m.hors.some((x) => /m3-essai-tut-hors/.test(x.el)),
   },
   {
+    // Le patron du lecteur d'ecran (M6, 12.10) : 1x1 px, clip rect(0 0 0 0),
+    // nowrap. Il deborde de lui-meme par construction et personne ne le voit.
+    nom: "patron sr-only (1x1 px, clip rect(0 0 0 0)) — doit rester muet",
+    poser: () => {
+      const d = document.createElement("h3");
+      d.id = "m3-essai-sronly";
+      d.textContent = "Kunden — un titre que seul le lecteur d ecran entend";
+      d.setAttribute("style", "position:absolute;left:10px;top:640px;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip:rect(0 0 0 0);z-index:9");
+      document.body.appendChild(d);
+    },
+    attendu: (m) => !m.tronques.some((t) => /m3-essai-sronly/.test(t.el)) && !m.hors.some((h) => /m3-essai-sronly/.test(h.el)),
+  },
+  {
     nom: "texte coupe MAIS avec title — doit rester muet",
     poser: () => {
       const d = document.createElement("div");

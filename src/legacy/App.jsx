@@ -6015,6 +6015,11 @@ function Dispo(props){
           <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
+            /* n°471 (Wortlaut 260) : le signataire d'un contrôle de document
+               porte son NOM ENTIER — le profil Dispo, sinon l'adresse du
+               compte. Même source que l'`unterzeichner` de PhaseCTor ; un rôle
+               ne signe jamais, et `akteur` juste au-dessus en est un. */
+            unterzeichner={unterzeichnerName(props.account?.email,props.dispoProfiles)}
             weeks={data.weeks} qualis={props.qualis}
             onVorschauAktion={(a)=>go(a.ziel)} personZiel={personZiel}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +

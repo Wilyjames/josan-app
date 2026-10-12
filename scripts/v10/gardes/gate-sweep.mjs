@@ -42,7 +42,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import {
-  repositoriesVon, schreibt, nacktAlle, methodenVonObjekt,
+  repositoriesVon, schreibt, nacktAlle, methodenVonObjekt, domaenePortenVon,
 } from "./g8-bildschirm-je-tuer.mjs";
 
 /** Une barre oblique inverse, nommée. Les motifs de ce fichier se
@@ -1486,90 +1486,129 @@ export function balayen(wurzel = SRC, opt = {}) {
       // `seriellesRepository` ou `mitWache`, quel que soit son nom ; l'objet
       // nu garde l'exigence du nom (forme (b) de repositoriesVon), parce que
       // rien d'autre ne le distingue d'un objet qui n'est pas un magasin.
-      if (!/(Repository|Tor)$/.test(repo.exportName) && !istMagasinKonstruiert(text, repo.exportName)) continue;
-      const namen = new Set(repo.methoden.map((m) => m.name));
-      for (const m of repo.methoden) {
-        const korpus = korpusVon(m, zeilen, nz, objekte, funktionen);
-        if (!korpus.length) continue;
-        const code = korpus.map((z) => z.code).join("\n");
-        const tor = {
-          porte: repo.exportName + "." + m.name,
-          name: m.name,
-          repository: repo.exportName,
-          modul: modulVon(rel),
-          datei: rel,
-          zeile: m.zeile,
-          schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n") }, repo.nurLesen)
-            && IDIOM.schreibMarke.test(code),
-          korpus,
-          signatur: signaturVon(korpus),
-          geschwister: namen,
-          rueckwegErklaert: rueckwegErklaert(zeilen, m.zeile),
-          // Q-B1 — les trois marques neuves, contrôlées dans `kontrollenVon`.
-          feststellung: feststellungErklaert(zeilen, m.zeile),
-          leser: leserErklaert(zeilen, m.zeile, p, text),
-          tatsache: tatsacheErklaert(zeilen, m.zeile),
-          // La porte est-elle déclarée SANS domaine à l'export (`ohneWache`) ?
-          ohneDomaene: (() => {
-            const w = wachen.get(repo.exportName);
-            return !!w && w.ohneWache.has(m.name);
-          })(),
-          wacheAlias,
-          fremdRecht,
-          grundAmSchirm: grundAmSchirm(zeilen, m.zeile, SRC, m.name),
-          glocken,
-          gruendePruefer,
-          // P5 — le primitif de la couche de donnees : CHAQUE appelant ecrit
-          // son acte au Verlauf dans le domaine de ce depot. Lu, pas declare.
-          primitivBelegt: (() => {
-            if (modulVon(rel) !== "data") return null;
-            const ruft = [...(rufer.get(repo.exportName + "." + m.name) || [])];
-            if (!ruft.length) return null;
-            const stamm = repo.exportName.replace(/Repository$/, "").slice(0, 4);
-            if (stamm.length < 4) return null;
-            const spur = new RegExp("logEreignis\\s*\\(\\s*\\{\\s*domaene\\s*:\\s*[\"']" + stamm);
-            return ruft.every((f) => {
-              try { return spur.test(readFileSync(join(RACINE, f), "utf8")); } catch { return false; }
-            }) ? ruft.join(", ") : null;
-          })(),
-          rechtePruefer,
-          monatsModul: monatsModule.has(modulVon(rel)),
-          ohneSpur: ohneSpur.has(modulVon(rel) + "." + m.name),
-          // La garde déclarée à l'export couvre cette porte — sauf si elle est
-          // déclarée CASCADE, et alors l'appel est VÉRIFIÉ : un fichier d'un
-          // autre module doit vraiment l'appeler, sinon la tolérance tombe.
-          wache: (() => {
-            const w = wachen.get(repo.exportName);
-            return w && !w.ohneWache.has(m.name) ? w : null;
-          })(),
-          // La TOLÉRANCE, et sa preuve. `W0` : un autre fichier de CODE joue
-          // cette porte (jamais un écran — un écran ne juge pas un droit à la
-          // place d'une porte). `W2` : un geste système, que son NOM dit.
-          duldung: (() => {
-            const w = wachen.get(repo.exportName);
-            if (!w) return null;
-            if (!w.ohneWache.has(m.name)) return null;
-            const ruft = [...(rufer.get(repo.exportName + "." + m.name) || [])]
-              .filter((f) => /\.js$/.test(f) && !/hooks\.js$/.test(f)
-                && !/(saat|demoData|demoWeltRest|global)\.js$/.test(f));
-            if (ruft.length) return "W0";
-            return IDIOM.systemTor.test(m.name) ? "W2" : null;
-          })(),
-        };
-        tor.kontrollen = kontrollenVon(tor);
-        delete tor.signatur; delete tor.geschwister; delete tor.name; delete tor.rueckwegErklaert;
-        delete tor.grundAmSchirm; delete tor.glocken; delete tor.gruendePruefer;
-        delete tor.rechtePruefer; delete tor.primitivBelegt;
-        delete tor.wache; delete tor.duldung; delete tor.monatsModul; delete tor.ohneSpur;
-        delete tor.feststellung; delete tor.leser; delete tor.tatsache; delete tor.ohneDomaene;
-        delete tor.wacheAlias; delete tor.fremdRecht;
-        if (!opt.mitKorpus) delete tor.korpus;   // le corps ne va pas au registre : 450 ko deviendraient 12 Mo
-        tore.push(tor);
-      }
+      if (!/(Repository|Tor)$/.test(repo.exportName) && !istMagasinKonstruiert(text, repo.exportName) && !repo.domaene) continue;
+      tore.push(...portenAusRepo(repo, {
+        zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
+        rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt,
+      }));
     }
+  }
+  // Wortlaut du 12.10 (fenêtre de coordination), constat classe I — les
+  // portes de domaine, vérifiées une à une (voir g8-bildschirm-je-tuer.mjs,
+  // DOMAENE_GROUPES) : chaque groupe est lu comme un fichier à part, par le
+  // MÊME calcul que les repositories ci-dessus, jamais mélangé à leur
+  // pré-filtre de fichier (ces fichiers ne contiennent aucun objet Repository).
+  const { repos: domaeneRepos } = domaenePortenVon(wurzel);
+  for (const repo of domaeneRepos) {
+    const text = readFileSync(repo.datei, "utf8");
+    const zeilen = text.split("\n");
+    const nz = nacktAlle(zeilen);
+    const wachen = wachenVon(text, zeilen);
+    const glocken = glockenVon(zeilen);
+    const objekte = hilfsObjekte(zeilen, nz);
+    const funktionen = hilfsFunktionen(zeilen, nz);
+    const wacheAlias = wacheAliasVon(nz);
+    const fremdRecht = fremdRechtVon(text, repo.datei, rechtePruefer);
+    const rel = relSrc(repo.datei);
+    tore.push(...portenAusRepo(repo, {
+      zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
+      rel, p: repo.datei, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt,
+    }));
   }
   tore.sort((a, b) => (a.modul + a.porte).localeCompare(b.modul + b.porte));
   return tore;
+}
+
+/** LES PORTES D'UN REPOSITORY (ou d'un groupe de domaine, `repo.domaene`
+ *  vrai), une par méthode — extrait de `balayen` le 12.10.2026 pour que
+ *  les portes de domaine (fonctions nommées hors d'un objet Repository,
+ *  constat classe I du LAUF 4) suivent EXACTEMENT le même calcul, sans
+ *  dupliquer onze champs. Rien ne change pour les repositories déjà
+ *  balayés : même entrées, même sorties, même ordre. */
+function portenAusRepo(repo, ctx) {
+  const { zeilen, nz, objekte, funktionen, wachen, glocken, wacheAlias, fremdRecht,
+    rel, p, text, rufer, monatsModule, ohneSpur, gruendePruefer, rechtePruefer, opt } = ctx;
+  const raus = [];
+  const namen = new Set(repo.methoden.map((m) => m.name));
+  for (const m of repo.methoden) {
+    const korpus = korpusVon(m, zeilen, nz, objekte, funktionen);
+    if (!korpus.length) continue;
+    const code = korpus.map((z) => z.code).join("\n");
+    const tor = {
+      porte: repo.exportName + "." + m.name,
+      name: m.name,
+      repository: repo.exportName,
+      modul: modulVon(rel),
+      datei: rel,
+      zeile: m.zeile,
+      schreibend: schreibt({ name: m.name, koerper: korpus.map((z) => z.txt).join("\n") }, repo.nurLesen)
+        && IDIOM.schreibMarke.test(code),
+      korpus,
+      signatur: signaturVon(korpus),
+      geschwister: namen,
+      rueckwegErklaert: rueckwegErklaert(zeilen, m.zeile),
+      // Q-B1 — les trois marques neuves, contrôlées dans `kontrollenVon`.
+      feststellung: feststellungErklaert(zeilen, m.zeile),
+      leser: leserErklaert(zeilen, m.zeile, p, text),
+      tatsache: tatsacheErklaert(zeilen, m.zeile),
+      // La porte est-elle déclarée SANS domaine à l'export (`ohneWache`) ?
+      ohneDomaene: (() => {
+        const w = wachen.get(repo.exportName);
+        return !!w && w.ohneWache.has(m.name);
+      })(),
+      wacheAlias,
+      fremdRecht,
+      grundAmSchirm: grundAmSchirm(zeilen, m.zeile, SRC, m.name),
+      glocken,
+      gruendePruefer,
+      // P5 — le primitif de la couche de donnees : CHAQUE appelant ecrit
+      // son acte au Verlauf dans le domaine de ce depot. Lu, pas declare.
+      primitivBelegt: (() => {
+        if (modulVon(rel) !== "data") return null;
+        const ruft = [...(rufer.get(repo.exportName + "." + m.name) || [])];
+        if (!ruft.length) return null;
+        const stamm = repo.exportName.replace(/Repository$/, "").slice(0, 4);
+        if (stamm.length < 4) return null;
+        const spur = new RegExp("logEreignis\\s*\\(\\s*\\{\\s*domaene\\s*:\\s*[\"']" + stamm);
+        return ruft.every((f) => {
+          try { return spur.test(readFileSync(join(RACINE, f), "utf8")); } catch { return false; }
+        }) ? ruft.join(", ") : null;
+      })(),
+      rechtePruefer,
+      monatsModul: monatsModule.has(modulVon(rel)),
+      ohneSpur: ohneSpur.has(modulVon(rel) + "." + m.name),
+      // La garde déclarée à l'export couvre cette porte — sauf si elle est
+      // déclarée CASCADE, et alors l'appel est VÉRIFIÉ : un fichier d'un
+      // autre module doit vraiment l'appeler, sinon la tolérance tombe.
+      wache: (() => {
+        const w = wachen.get(repo.exportName);
+        return w && !w.ohneWache.has(m.name) ? w : null;
+      })(),
+      // La TOLÉRANCE, et sa preuve. `W0` : un autre fichier de CODE joue
+      // cette porte (jamais un écran — un écran ne juge pas un droit à la
+      // place d'une porte). `W2` : un geste système, que son NOM dit.
+      duldung: (() => {
+        const w = wachen.get(repo.exportName);
+        if (!w) return null;
+        if (!w.ohneWache.has(m.name)) return null;
+        const ruft = [...(rufer.get(repo.exportName + "." + m.name) || [])]
+          .filter((f) => /\.js$/.test(f) && !/hooks\.js$/.test(f)
+            && !/(saat|demoData|demoWeltRest|global)\.js$/.test(f));
+        if (ruft.length) return "W0";
+        return IDIOM.systemTor.test(m.name) ? "W2" : null;
+      })(),
+    };
+    tor.kontrollen = kontrollenVon(tor);
+    delete tor.signatur; delete tor.geschwister; delete tor.name; delete tor.rueckwegErklaert;
+    delete tor.grundAmSchirm; delete tor.glocken; delete tor.gruendePruefer;
+    delete tor.rechtePruefer; delete tor.primitivBelegt;
+    delete tor.wache; delete tor.duldung; delete tor.monatsModul; delete tor.ohneSpur;
+    delete tor.feststellung; delete tor.leser; delete tor.tatsache; delete tor.ohneDomaene;
+    delete tor.wacheAlias; delete tor.fremdRecht;
+    if (!opt.mitKorpus) delete tor.korpus;   // le corps ne va pas au registre : 450 ko deviendraient 12 Mo
+    raus.push(tor);
+  }
+  return raus;
 }
 
 export const zaehle = (tore) => {

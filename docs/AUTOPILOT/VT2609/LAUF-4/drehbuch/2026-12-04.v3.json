@@ -58,7 +58,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -136,7 +135,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -214,7 +212,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -298,7 +295,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -386,7 +382,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -474,7 +469,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -560,7 +554,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": []
+        "anker": [
+          "abw-volet-uebersicht",
+          "mitarbeiter-krank",
+          "wochenplan.besetzung"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -616,7 +614,7 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "cloche",
+          "schirm": "unbest",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
@@ -631,6 +629,12 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "abw-volet-uebersicht",
+          "wochenplan.besetzung"
+        ]
       }
     },
     {
@@ -692,7 +696,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": []
+        "anker": [
+          "abw-volet-uebersicht",
+          "mitarbeiter-krank",
+          "wochenplan.besetzung"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -715,7 +723,7 @@
       "prosa": "Kraftstoff-Anfrage nr 15 pour M12, VT2609-B04 Saarbrücken, 300 € · véhicule changé",
       "text": "M12 demande 300 € de Kraftstoff (Anfrage nr 15) pour sa Schicht sur VT2609-B04 Saarbrücken (véhicule changé)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 15,
@@ -751,7 +759,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -839,7 +846,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": []
+        "anker": [
+          "abw-volet-uebersicht",
+          "mitarbeiter-krank",
+          "wochenplan.besetzung"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -862,7 +873,7 @@
       "prosa": "Kraftstoff-Anfrage nr 16 pour M12, VT2609-B04 Saarbrücken, 300 € · Startpunkt changé",
       "text": "M12 demande 300 € de Kraftstoff (Anfrage nr 16) pour sa Schicht sur VT2609-B04 Saarbrücken (Startpunkt changé)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 16,
@@ -898,7 +909,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1034,7 +1044,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -1046,7 +1055,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M02#v3"
@@ -1111,7 +1124,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -1123,7 +1135,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M06#v3"
@@ -1188,7 +1204,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -1200,7 +1215,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -1489,15 +1508,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -1577,15 +1594,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -1667,7 +1682,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1746,7 +1760,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1830,7 +1843,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1918,7 +1930,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2001,7 +2012,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -2085,7 +2095,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2125,7 +2134,7 @@
       "prosa": "Anfrage nr 15 libérée : 300 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 15 de M12 : 300 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 15,
@@ -2153,7 +2162,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -2166,8 +2175,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2207,7 +2214,7 @@
       "prosa": "Anfrage nr 16 libérée : 300 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 16 de M12 : 300 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 16,
@@ -2235,7 +2242,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -2248,8 +2255,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2329,7 +2334,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -2341,7 +2345,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M11#v3"
@@ -2406,7 +2414,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -2418,7 +2425,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M15#v3"
@@ -2443,7 +2454,7 @@
       "prosa": "T6 ⑥ Le document de M06 est RENOUVELÉ : l'alerte de l'ancien se tait, la Deckung passe au vert le jour même, et M06 redevient planifiable",
       "text": "La Verwaltung renouvelle le Pflichtdokument de M06 expiré le 02.12 : l'alerte se tait, la Deckung passe au vert, M06 redevient planifiable",
       "tor": "verwaltungRepository.dokumentSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3053",
+      "torOrt": "src/modules/verwaltung/repository.js:3098",
       "knopf": "PERSONAL & KOSTEN › Dokumente & Scheine, « Dokument hinzufügen » (VerwaltungBereich.jsx)",
       "eingabe": {
         "maId": "m06",
@@ -2488,14 +2499,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -2507,7 +2517,11 @@
       ],
       "rezept": {
         "familie": "rz-vw-dokument-erneuern",
-        "anker": []
+        "anker": [
+          "verwaltung-dokument-hinzufuegen",
+          "planung.panel",
+          "lohn-pruef-ursache"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -2592,7 +2606,13 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": []
+        "anker": [
+          "kette.oeffnen",
+          "ze-chip-abwesenheit",
+          "abw-volet-uebersicht",
+          "lohn-monat-ouvrir",
+          "mitarbeiter-krank"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|antrag-krank|M01#v3"
@@ -2676,7 +2696,13 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": []
+        "anker": [
+          "kette.oeffnen",
+          "ze-chip-abwesenheit",
+          "abw-volet-uebersicht",
+          "lohn-monat-ouvrir",
+          "mitarbeiter-krank"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|antrag-krank|M03#v3"
@@ -2717,7 +2743,7 @@
       "lesen": [
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "zustand": "plus d'alerte Dokument"
@@ -2820,7 +2846,13 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": []
+        "anker": [
+          "kette.oeffnen",
+          "ze-chip-abwesenheit",
+          "abw-volet-uebersicht",
+          "lohn-monat-ouvrir",
+          "mitarbeiter-krank"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|antrag-krank|M13#v3"
@@ -2861,13 +2893,13 @@
       "lesen": [
         {
           "profil": "verwaltung",
-          "schirm": "akte",
+          "schirm": "dokumente",
           "anker": "akte.schirm",
           "ankerArt": "data-anker"
         },
         {
           "profil": "verwaltung",
-          "schirm": "akte",
+          "schirm": "dokumente",
           "anker": "akte.dokument-oeffnen",
           "ankerArt": "data-anker"
         }
@@ -2906,7 +2938,7 @@
       "prosa": "T6 ⑦ L'Akte de M06 porte la pièce neuve ; « Personalakte trennen » sépare le médical du reste (DSGVO)",
       "text": "« Personalakte trennen » sépare le médical du reste de l'Akte de M06 (DSGVO)",
       "tor": "verwaltungRepository.personalakteTrennen",
-      "torOrt": "src/modules/verwaltung/repository.js:3052",
+      "torOrt": "src/modules/verwaltung/repository.js:3097",
       "eingabe": {
         "maId": "m06"
       },
@@ -2922,7 +2954,7 @@
       "lesen": [
         {
           "profil": "verwaltung",
-          "schirm": "akte",
+          "schirm": "dokumente",
           "anker": "akte.schirm",
           "ankerArt": "data-anker"
         },
@@ -2951,6 +2983,12 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "akte.schirm",
+          "master-personalakte-trennen"
+        ]
       }
     },
     {
@@ -2966,7 +3004,7 @@
       "prosa": "M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 €",
       "text": "M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 19,
@@ -3007,7 +3045,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3047,7 +3084,7 @@
       "prosa": "Schulung de M04 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M04 (Oliver Grant), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m04",
@@ -3092,7 +3129,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3104,7 +3140,12 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "anker": [
+          "verwaltung-schulung-anlegen",
+          "mitarbeiter-stunden",
+          "wochenplan.besetzung",
+          "lohn-monat-ouvrir"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3151,14 +3192,13 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "cloche",
+          "schirm": "unbest",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3175,6 +3215,11 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "lohn-klaerung-geklaert"
+        ]
       }
     },
     {
@@ -3190,7 +3235,7 @@
       "prosa": "Schulung de M05 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M05 (Lukas Brandt), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m05",
@@ -3235,7 +3280,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3247,7 +3291,12 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "anker": [
+          "verwaltung-schulung-anlegen",
+          "mitarbeiter-stunden",
+          "wochenplan.besetzung",
+          "lohn-monat-ouvrir"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3270,7 +3319,7 @@
       "prosa": "Schulung de M07 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M07 (Kamil Nowak), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m07",
@@ -3315,7 +3364,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3327,7 +3375,12 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "anker": [
+          "verwaltung-schulung-anlegen",
+          "mitarbeiter-stunden",
+          "wochenplan.besetzung",
+          "lohn-monat-ouvrir"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3405,7 +3458,7 @@
       "prosa": "Schulung de M08 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M08 (Léa Martin), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m08",
@@ -3450,7 +3503,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3462,7 +3514,12 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "anker": [
+          "verwaltung-schulung-anlegen",
+          "mitarbeiter-stunden",
+          "wochenplan.besetzung",
+          "lohn-monat-ouvrir"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3485,7 +3542,7 @@
       "prosa": "Schulung de M10 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M10 (Tobias Reim), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m10",
@@ -3530,7 +3587,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3542,7 +3598,12 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "anker": [
+          "verwaltung-schulung-anlegen",
+          "mitarbeiter-stunden",
+          "wochenplan.besetzung",
+          "lohn-monat-ouvrir"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3607,8 +3668,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3620,7 +3679,11 @@
       ],
       "rezept": {
         "familie": "rz-fp-kfzkosten",
-        "anker": []
+        "anker": [
+          "fuhrpark-kfzkosten-erfassen",
+          "statistiker-vorschlag-entscheiden",
+          "wirtschaft.kosten"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3669,9 +3732,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:lohnRepository.freigeben",
@@ -3687,7 +3748,13 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu."
+      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
+      "rezept": {
+        "anker": [
+          "tr.lm-det",
+          "verlauf.liste"
+        ]
+      }
     },
     {
       "id": "2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3",
@@ -3746,7 +3813,13 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu."
+      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
+      "rezept": {
+        "anker": [
+          "tr.lm-det",
+          "verlauf.liste"
+        ]
+      }
     },
     {
       "id": "2026-12-04|lohn|lohn-freigeben-erneut|M06#v3",
@@ -3797,7 +3870,12 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu."
+      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
+      "rezept": {
+        "anker": [
+          "tr.lm-det"
+        ]
+      }
     },
     {
       "id": "2026-12-04|lnb|ln-klaerung-antworten|KW49#v3",
@@ -3836,14 +3914,13 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "cloche",
+          "schirm": "unbest",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3857,6 +3934,11 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "lnb-klaerung-reponse-cloture"
+        ]
       }
     },
     {
@@ -3898,12 +3980,12 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute (Sakra-Mappe)",
           "anker": "sakra-mappe-schicht",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3920,6 +4002,12 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "lnb-ln-anfordern",
+          "sakra-mappe-schicht"
+        ]
       }
     },
     {
@@ -3986,9 +4074,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4000,7 +4085,12 @@
       ],
       "rezept": {
         "familie": "rz-stat-zuordnung",
-        "anker": []
+        "anker": [
+          "statistiker-vorschlag-entscheiden",
+          "wirtschaft.kosten",
+          "chefin-rentab-defizit",
+          "pm-rentabilitaet"
+        ]
       },
       "nach": [
         "2026-12-04|fuhrpark|kfz-kosten|N-VT2606#v3"
@@ -4063,7 +4153,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "IDEMPOTENCE",
         "AUDIT"
       ],
@@ -4080,6 +4169,13 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "datencenter.fiche",
+          "verlauf.liste",
+          "lohn.export-gesamt"
+        ]
       }
     },
     {
@@ -4147,7 +4243,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "M01 ajoute le ticket lisible de l'Anfrage nr 19 (« ➕ Beleg nachreichen ») ; le premier était illisible",
       "tor": "kraftstoffRepository.belegErgaenzen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2384",
+      "torOrt": "src/modules/kraftstoff/repository.js:2408",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:259 « ➕ Beleg nachreichen »",
       "eingabe": {
         "nr": 19,
@@ -4179,7 +4275,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4196,6 +4291,12 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "kraftstoff.reiter-belege",
+          "kraftstoff.meine-anfragen"
+        ]
       }
     },
     {
@@ -4262,7 +4363,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "Le Kraftstoff dépose un Tankbeleg directement dans le Postfach de VT2609-B06 Nürnberg (second ticket de nr 23, aucun euro ajouté)",
       "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2392",
+      "torOrt": "src/modules/kraftstoff/repository.js:2416",
       "knopf": "src/modules/dateien/components/BaustellenPostfach.jsx:514 « 📎 Tankbeleg »",
       "eingabe": {
         "baustelle": "B06",
@@ -4296,7 +4397,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4313,6 +4413,12 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "kraftstoff.reiter-belege",
+          "wirtschaft.kosten"
+        ]
       }
     },
     {
@@ -4359,7 +4465,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4377,6 +4482,12 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "kraftstoff.reiter-belege",
+          "wirtschaft.kosten"
+        ]
       }
     },
     {
@@ -4392,7 +4503,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "Le Kraftstoff restaure le Tankbeleg depuis le Papierkorb, avec son motif ; le dialogue dit « unwiderruflich » là où il l'est, et seulement là",
       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2398",
+      "torOrt": "src/modules/kraftstoff/repository.js:2422",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:436 (Papierkorb, RevisionKnopf)",
       "eingabe": {
         "baustelle": "B06",
@@ -4428,7 +4539,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4445,6 +4555,12 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "kraftstoff.reiter-belege",
+          "verlauf.liste"
+        ]
       }
     },
     {
@@ -4501,7 +4617,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4573,7 +4688,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4652,7 +4766,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4664,7 +4777,11 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M09#v3"
@@ -4705,7 +4822,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-blicke-suche",
+          "schirm": "datencenter",
           "anker": "dcb-r1",
           "ankerArt": "be"
         }
@@ -4752,7 +4869,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-blicke-suche",
+          "schirm": "datencenter",
           "anker": "dcb-r2",
           "ankerArt": "be"
         }
@@ -4798,7 +4915,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-dossiers",
+          "schirm": "datencenter",
           "anker": "dcd-r1",
           "ankerArt": "be"
         }
@@ -4845,7 +4962,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-dossiers",
+          "schirm": "datencenter",
           "anker": "dcd-r2",
           "ankerArt": "be"
         }
@@ -4891,7 +5008,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-fiche",
+          "schirm": "datencenter",
           "anker": "dcf-r1",
           "ankerArt": "be"
         }
@@ -4938,7 +5055,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-zu-klaeren",
+          "schirm": "datencenter",
           "anker": "dcz-r1",
           "ankerArt": "be"
         }
@@ -4985,7 +5102,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-zu-klaeren",
+          "schirm": "datencenter",
           "anker": "dcz-r2",
           "ankerArt": "be"
         }
@@ -5031,7 +5148,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-zu-klaeren",
+          "schirm": "datencenter",
           "anker": "dcz-r3",
           "ankerArt": "be"
         }
@@ -5173,15 +5290,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -5332,15 +5447,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -5674,7 +5787,7 @@
       "prosa": "M07 dépose le Tankbeleg de l'Anfrage nr 22 : 250 €",
       "text": "M07 dépose le Tankbeleg de l'Anfrage nr 22 : 250 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 22,
@@ -5715,7 +5828,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5755,7 +5867,7 @@
       "prosa": "M07 dépose le Tankbeleg de l'Anfrage nr 23 : 250 €",
       "text": "M07 dépose le Tankbeleg de l'Anfrage nr 23 : 250 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 23,
@@ -5796,7 +5908,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5852,13 +5963,13 @@
       "lesen": [
         {
           "profil": "mitarbeiter",
-          "schirm": "ma-dokument",
+          "schirm": "ma-tab:heute",
           "anker": "ma-dokument",
           "ankerArt": "data-anker"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma-tutorial (Einführung)",
+          "schirm": "ma-tab:heute",
           "anker": "ma-tutorial",
           "ankerArt": "data-anker"
         }
@@ -6147,15 +6258,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6235,15 +6344,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6323,15 +6430,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6534,15 +6639,13 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"

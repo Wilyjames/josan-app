@@ -21,9 +21,10 @@
     "histoire": "le chemin de code existe aujourd'hui et une ligne du Drehbuch v3 (DREHBUCH-14-TAGE.json, jours 1 à 14) joue la situation : le geste converti qui porte cette herkunft doit lire ce que dit pruefen",
     "element": "le chemin existe, l'histoire ne le joue pas tel quel ; une fonction de la Seitenabdeckung ou une porte du Gate Sweep le porte, et la phase B garantit qu'aucun élément ne reste sans geste : ce geste doit lire ce que dit pruefen",
     "geste": "un geste « regression » du lot K8 (drehbuch/<jour>.regression.json) joue la situation précise que rien d'autre ne joue",
-    "ecarte": "motif écrit : doublon (d'une ligne gardée), instrument (défaut de l'outil de test), monde (défaut du jeu de données), question (rétracté, ou question de code sans comportement à jouer), perime (le chemin n'existe plus, preuve)",
+    "ecarte": "motif écrit : doublon (d une ligne gardée), instrument (défaut de l’outil de test), monde (défaut du jeu de données), question (rétracté, question de code sans comportement à jouer, ou question métier ouverte), perime (le chemin n’existe plus, preuve), retire (le constat a été retiré par sa source), hors-app",
     "methode": "suffixe +fonction : la fonction de la Seitenabdeckung retenue est jouée par son ancre sur cette ligne de l'histoire (champ fonction) ; code : rattachement par le fichier de code (l'écran de la fonction ou de la ligne d'histoire touche le même fichier, imports suivis sur deux pas) ; texte : rapprochement par les mots (cosinus) ; porte : une porte du Gate Sweep du même fichier ; code-faible et texte-faible : meilleur candidat sous le seuil, à relire en premier ; main : décision prise à la main ; geste : porté par un geste d'hiver",
-    "attendus": "aucune valeur attendue ne vient d'un test passé : pruefen dit une relation ou une ancre, les nombres viennent de l'oracle dérivé (lot K3)"
+    "attendus": "aucune valeur attendue ne vient d'un test passé : pruefen dit une relation ou une ancre, les nombres viennent de l'oracle dérivé (lot K3)",
+    "kontrolle": "le champ kontrolle d’une ligne porte le verdict du relevé dans le code, sa date, sa preuve et son explication. Verdicts : corrige, present, partiel, disparu, pas-un-defaut-de-l-app, indecis, et defaut-a-jouer (constat confirmé par l’exécution, que Wilfrid traite après le LAUF 4 : le test le joue, il ne le répare pas). Un verdict present ou partiel nomme sa gravité et ce qu on lit à l’écran. La forme est gardée par le cas ⑪ de src/__tests__/lauf4/heritage.test.js."
   },
   "quellen": [
     {
@@ -98,14 +99,14 @@
       "art": "defaut",
       "elemente": 337,
       "max_n": 464,
-      "note": "337 fichiers sur disque le 11.10.2026 (336 numéros, n111 porte deux bancs) ; le brief en annonçait 331"
+      "note": "les bancs n<NNN> du relevé du 11.10.2026, bornés à n464 : 337 fichiers sur disque pour 336 numéros (n111 porte deux bancs) ; le brief en annonçait 331. Les bancs écrits après cette borne gardent des défauts trouvés PENDANT le lauf, et ne sont pas de l’héritage."
     },
     {
       "id": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "datei": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "art": "defaut",
       "jsonl": true,
-      "elemente": 88
+      "elemente": 104
     },
     {
       "id": "docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl",
@@ -166,7 +167,7 @@
   ],
   "summe": {
     "defaut|histoire": 270,
-    "defaut|element": 133,
+    "defaut|element": 135,
     "szenario|histoire": 496,
     "szenario|element": 106,
     "szenario|geste": 6,
@@ -177,7 +178,7 @@
     "defaut|ecarte|question": 4,
     "defaut|ecarte|doublon": 2,
     "defaut|geste": 9,
-    "defaut|ecarte|retire": 1
+    "defaut|ecarte|retire": 5
   },
   "zeilen": [
     {
@@ -14670,9 +14671,9 @@
         "am": "2026-10-11",
         "verdict": "present",
         "preuve": [
-          "src/modules/unterkunft/logic.js:60 — export function bettenListe(u) { : ne rend que u.betten (catalogue) ou les places génériques B1..Bn dérivées de plaetze",
-          "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:699 — {bettenListe(u).map((b) => <option key={b} value={b}>) : le sélecteur uk-bett-<id> n'a pas d'autre source",
-          "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:86 — function UkFelder(...) : champs Name, Typ, Adresse, Plätze (l.104) etc., aucun champ betten ; felderVon (l.137) ne le porte pas non plus"
+          "src/modules/unterkunft/logic.js:60 : export function bettenListe(u) { : ne rend que u.betten (catalogue) ou les places génériques B1..Bn dérivées de plaetze",
+          "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:699 : {bettenListe(u).map((b) => <option key={b} value={b}>) : le sélecteur uk-bett-<id> n'a pas d'autre source",
+          "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:86 : function UkFelder(...) : champs Name, Typ, Adresse, Plätze (l.104) etc., aucun champ betten ; felderVon (l.137) ne le porte pas non plus"
         ],
         "explication": "Le sélecteur de lit du formulaire « Einquartieren » liste toujours bettenListe(u), donc le catalogue u.betten ou B1 à B{plaetze}. Les noms de lits posés en texte libre par les Belegungen existantes (« M06 », « M09 », « M10 ») n'y sont pas ajoutés, et UkFelder (création et correction du logement) n'a toujours aucun champ pour renseigner betten. Aucune des deux voies du constat n'est prise ; la décision C1 du 04.09 (les lits se nomment) a posé le catalogue et le conflit de lit, pas l'écran qui les relie à l'usage réel.",
         "gravite": "confort",
@@ -14745,9 +14746,9 @@
         "am": "2026-10-11",
         "verdict": "present",
         "preuve": [
-          "src/modules/chat/logic.js:123 — export const baustelleKonvId = (weekTag, block) => `b_${slug(weekTag)}_b${block}` : l'identité du fil est (semaine, index du block)",
-          "src/modules/chat/logic.js:179 — const key = `${s.weekTag}|${s.block}` : maBaustellen regroupe par block, jamais par nom de Baustelle",
-          "src/modules/chat/logic.js:248 — let g = grp.get(e.block); : wochenFaeden de même"
+          "src/modules/chat/logic.js:123 : export const baustelleKonvId = (weekTag, block) => `b_${slug(weekTag)}_b${block}` : l'identité du fil est (semaine, index du block)",
+          "src/modules/chat/logic.js:179 : const key = `${s.weekTag}|${s.block}` : maBaustellen regroupe par block, jamais par nom de Baustelle",
+          "src/modules/chat/logic.js:248 : let g = grp.get(e.block); : wochenFaeden de même"
         ],
         "explication": "Les trois endroits cités par le constat lisent encore le block (le Kasten) comme clé du fil de groupe : deux Kästen homonymes de la même semaine, aux heures différentes, donnent deux fils et deux équipes séparées. baustelleTeam (l.156) fait l'union par block seulement. Aucune fusion des blocks homonymes, aucun slug(baustelle) seul : le défaut se lit tel quel.",
         "gravite": "affichage",
@@ -14779,9 +14780,9 @@
         "am": "2026-10-11",
         "verdict": "partiel",
         "preuve": [
-          "src/lib/verlauf.js:333 — await sSet(k, [...gelesen.get(k), ...dazu]); : clause 480 du 08.10, l'archive s'écrit par tranches de jour, seule la tranche touchée est réécrite (corrigé)",
-          "src/lib/__tests__/verlauf.test.js:100 — \"et l'ancienne clef unique n'a pas été réécrite\" : le banc garde l'archive non réécrite",
-          "src/lib/verlauf.js:225 — const log = await sGet(EVENTLOG_KEY, []); : chaque acte relit toute la fenêtre vive"
+          "src/lib/verlauf.js:333 : await sSet(k, [...gelesen.get(k), ...dazu]); : clause 480 du 08.10, l'archive s'écrit par tranches de jour, seule la tranche touchée est réécrite (corrigé)",
+          "src/lib/__tests__/verlauf.test.js:100 : \"et l'ancienne clef unique n'a pas été réécrite\" : le banc garde l'archive non réécrite",
+          "src/lib/verlauf.js:225 : const log = await sGet(EVENTLOG_KEY, []); : chaque acte relit toute la fenêtre vive"
         ],
         "explication": "Le plus gros de la charge est corrigé par la clause 480 : le débordement n'entraîne plus la relecture et la réécriture de toute l'archive (355 Ko puis davantage), il écrit seulement la tranche state:eventlog_archiv_tag_<jour>, avec un compteur de quelques octets pour le seuil. Reste intact le premier tiers du constat : chaque acte lit et réécrit tout state:eventlog (la fenêtre de 500 entrées, de l'ordre de 190 à 250 Ko), car le journal n'est ni en lignes ni en ajout seul, et le banc de la fenêtre fixe « toujours 500 ».",
         "gravite": "confort",
@@ -14813,9 +14814,9 @@
         "am": "2026-10-11",
         "verdict": "partiel",
         "preuve": [
-          "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:68 — const revidierbar = !!darfRevidieren && (a.status === \"abgelehnt\" || a.status === \"angenommen\"); : pas d'abgeschlossen (non corrigé)",
-          "src/modules/kraftstoff/repository.js:1459 — throw new Error(\"Nur eine angenommene Anfrage wird korrigiert ...\") : freigabeKorrigieren refuse tout autre statut",
-          "src/modules/kraftstoff/repository.js:1463 — throw new Error(\"Der Tankbeleg ist bereits geprüft ...\") : et refuse si le Beleg est contrôlé (non corrigé)"
+          "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:68 : const revidierbar = !!darfRevidieren && (a.status === \"abgelehnt\" || a.status === \"angenommen\"); : pas d'abgeschlossen (non corrigé)",
+          "src/modules/kraftstoff/repository.js:1459 : throw new Error(\"Nur eine angenommene Anfrage wird korrigiert ...\") : freigabeKorrigieren refuse tout autre statut",
+          "src/modules/kraftstoff/repository.js:1463 : throw new Error(\"Der Tankbeleg ist bereits geprüft ...\") : et refuse si le Beleg est contrôlé (non corrigé)"
         ],
         "explication": "La carte ABGESCHLOSSEN n'est plus sans porte : LeitstandBelege offre « Prüfung wieder öffnen » (RevisionKnopf, motif Pflicht, droit kraftstoff, mois non clos, Verlauf et cloche), ce qui est la seconde voie du constat. Mais cette porte ne rouvre que le contrôle du Beleg : après elle, l'Anfrage passe à beleg_erhalten, qui n'est pas « angenommen », donc freigabeKorrigieren et le bouton « Freigegeben, Korrigieren » restent fermés. Le montant libéré à tort (335,00 au lieu de 300,00) ne peut toujours pas être ramené à 300,00 par l'écran, et l'écart Beleg moins Freigabe reste au Kraftstoff-Konto, sauf à faire entrer un faux montant contrôlé.",
         "gravite": "argent",
@@ -14857,9 +14858,9 @@
         "am": "2026-10-11",
         "verdict": "present",
         "preuve": [
-          "src/modules/chat/components/MaChatSchichten.jsx:136 — } catch (e) { console.warn(\"[chat] direktOeffnen\", e); return; } : l'échec reste silencieux",
-          "src/modules/chat/components/MaChatSchichten.jsx:137 — if (!konvId) return; : un konvId vide aussi",
-          "src/modules/chat/components/MaChatSchichten.jsx:443 — onClick={() => onDirekt(schicht, mmb.name)}> : la pastille n'a ni état d'attente ni rejeu (disabled seulement sur nurLesen)"
+          "src/modules/chat/components/MaChatSchichten.jsx:136 : } catch (e) { console.warn(\"[chat] direktOeffnen\", e); return; } : l'échec reste silencieux",
+          "src/modules/chat/components/MaChatSchichten.jsx:137 : if (!konvId) return; : un konvId vide aussi",
+          "src/modules/chat/components/MaChatSchichten.jsx:443 : onClick={() => onDirekt(schicht, mmb.name)}> : la pastille n'a ni état d'attente ni rejeu (disabled seulement sur nurLesen)"
         ],
         "explication": "oeffneDirekt appelle toujours chatRepository.direktOeffnen et, sur exception ou sur konvId vide, se contente de console.warn puis return, sans toast, sans message et sans indicateur d'attente sur la pastille ; aucun rejeu sur collision. Le composant n'a même pas de prop toast. Le seul correctif voisin (R16, 03.09) a ajouté le try/catch pour ne pas laisser un rejet non capturé, pas pour dire l'échec.",
         "gravite": "confort",
@@ -14927,9 +14928,9 @@
         "am": "2026-10-11",
         "verdict": "present",
         "preuve": [
-          "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:140 — const r = await annehmen({ anfrageId: a.id, ... : la carte attend la fin de toute la mutation",
-          "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:144 — setModus(null); : le formulaire ne se ferme qu'après ce await (l.138 setBusy(true) ne fait que griser les boutons)",
-          "src/modules/kraftstoff/repository.js:1137 — await meldeUeberwachung(a, betrag); puis :1142 await logEreignis(...anfrage_angenommen) : la journalisation est avant le return d'annehmen"
+          "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:140 : const r = await annehmen({ anfrageId: a.id, ... : la carte attend la fin de toute la mutation",
+          "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:144 : setModus(null); : le formulaire ne se ferme qu'après ce await (l.138 setBusy(true) ne fait que griser les boutons)",
+          "src/modules/kraftstoff/repository.js:1137 : await meldeUeberwachung(a, betrag); puis :1142 await logEreignis(...anfrage_angenommen) : la journalisation est avant le return d'annehmen"
         ],
         "explication": "Le formulaire « Annehmen & senden » se referme et la liste se rafraîchit seulement quand annehmen a tout fini, y compris les cloches (meldeUeberwachung boucle sur plusieurs profils) et logEreignis, comme à l'époque. Pendant l'attente il n'y a que les boutons grisés (busy), pas d'état d'attente nommé sur la carte. La charge de journalisation a baissé avec la clause 480 (#28), ce qui raccourcit l'attente sans changer l'ordre des choses. Le risque de double décision, lui, est fermé : busy grise les boutons et annehmen refuse « Anfrage bereits bearbeitet » (repository.js:1048).",
         "gravite": "affichage",
@@ -15148,15 +15149,15 @@
       "motif": {
         "code": "instrument",
         "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais de l'outil de test. Le constat est une limite de portée de l'instrument de test (le banc de rendu hors ligne ne voit que les composants de src/modules/*/components), assortie de deux voies que la source renvoyait à Wilfrid. Les faits décrits sont encore vrais dans le code (App.jsx de plus de 21 000 lignes, vues non exportées, window.storage posé à l'import de supabase.js), mais ce n'est pas un comportement fautif de l'app : aucun écran ne montre quoi que ce soit de faux à cause de cela.",
-        "preuve": "src/__tests__/audit-schirm-rendu.test.js:7 — CE QUE CE BANC FAIT. Il prend les 96 composants d'écran de src/modules/*/components : le constat décrit la portée de cet instrument"
+        "preuve": "src/__tests__/audit-schirm-rendu.test.js:7 : CE QUE CE BANC FAIT. Il prend les 96 composants d'écran de src/modules/*/components : le constat décrit la portée de cet instrument"
       },
       "kontrolle": {
         "am": "2026-10-11",
         "verdict": "pas-un-defaut-de-l-app",
         "preuve": [
-          "src/__tests__/audit-schirm-rendu.test.js:7 — CE QUE CE BANC FAIT. Il prend les 96 composants d'écran de src/modules/*/components : le constat décrit la portée de cet instrument",
-          "src/__tests__/audit-schirm-rendu.test.js:411 — describe(\"AUDIT · la portée du rendu hors ligne\") : le banc déclare lui-même sa portée",
-          "src/legacy/App.jsx:1019 — export default function App({account,onSignOut}={}){ : les vues restent non exportées, le fichier n'exporte que App et des aides"
+          "src/__tests__/audit-schirm-rendu.test.js:7 : CE QUE CE BANC FAIT. Il prend les 96 composants d'écran de src/modules/*/components : le constat décrit la portée de cet instrument",
+          "src/__tests__/audit-schirm-rendu.test.js:411 : describe(\"AUDIT · la portée du rendu hors ligne\") : le banc déclare lui-même sa portée",
+          "src/legacy/App.jsx:1019 : export default function App({account,onSignOut}={}){ : les vues restent non exportées, le fichier n'exporte que App et des aides"
         ],
         "explication": "Le constat est une limite de portée de l'instrument de test (le banc de rendu hors ligne ne voit que les composants de src/modules/*/components), assortie de deux voies que la source renvoyait à Wilfrid. Les faits décrits sont encore vrais dans le code (App.jsx de plus de 21 000 lignes, vues non exportées, window.storage posé à l'import de supabase.js), mais ce n'est pas un comportement fautif de l'app : aucun écran ne montre quoi que ce soit de faux à cause de cela.",
         "banc": "src/__tests__/audit-schirm-rendu.test.js (sa portée y est déclarée, bloc d'ouverture et describe l.411)",
@@ -15183,8 +15184,8 @@
         "am": "2026-10-11",
         "verdict": "corrige",
         "preuve": [
-          "src/__tests__/vt2609/welt/_orakel-zwischenstand.test.js:39 — const bs = basis(W); : le basis(W) en double et sa variable b inutilisée ont disparu (commit b313d75a2 du 24.09, 1 ligne retirée dans ce fichier)",
-          "src/legacy/App.jsx:466 — import { fahrgemeinschaftenRepository, ... } : l'ancienne ligne 466 (directive inutile) n'existe plus, la ligne 466 est aujourd'hui un import ; le même commit a retiré deux imports morts de App.jsx",
+          "src/__tests__/vt2609/welt/_orakel-zwischenstand.test.js:39 : const bs = basis(W); : le basis(W) en double et sa variable b inutilisée ont disparu (commit b313d75a2 du 24.09, 1 ligne retirée dans ce fichier)",
+          "src/legacy/App.jsx:466 : import { fahrgemeinschaftenRepository, ... } : l'ancienne ligne 466 (directive inutile) n'existe plus, la ligne 466 est aujourd'hui un import ; le même commit a retiré deux imports morts de App.jsx",
           "mesure du 11.10.2026 dans cette session : exit=0 après npx eslint src (eslint 10.7.0, rejoué le 11.10 en lecture) : aucune ligne de problème, seule la note BABEL (l.1) sur la taille de App.jsx"
         ],
         "explication": "Le commit « Le lint repasse à zéro » du 24.09 a nettoyé les deux restes : la variable b inutilisée du banc _orakel-zwischenstand et la directive eslint-disable inutile de App.jsx (les directives restantes de App.jsx, l.1 et les eslint-disable-next-line react-refresh, servent). `npx eslint src` rend aujourd'hui zéro problème et un code de sortie 0, ESLint 10 signalant par défaut les directives inutilisées.",
@@ -15203,15 +15204,15 @@
       "motif": {
         "code": "instrument",
         "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais de l'outil de test. Le constat est une ligne de base : des mesures à zéro (undefined, [object Object], NaN, Invalid Date, clés dupliquées, boutons sans geste, liens morts, onClick vides, gardes || {} sur champ fantôme), avec la mention « Rien à corriger ». Il ne constate aucun défaut de l'app ; il fixe ce que les bancs d'audit doivent continuer à tenir. Les bancs nommés existent toujours dans src/__tests__ (audit-schirm-rendu, audit-gesten-und-gardes, audit-knopf-ohne-grund, audit-jede-quelle-parst-und-keine-prop-steht-zweimal).",
-        "preuve": "src/__tests__/audit-schirm-rendu.test.js:7 — CE QUE CE BANC FAIT. Il prend les 96 composants d'écran ... : l'instrument qui a produit la mesure à zéro"
+        "preuve": "src/__tests__/audit-schirm-rendu.test.js:7 : CE QUE CE BANC FAIT. Il prend les 96 composants d'écran ... : l'instrument qui a produit la mesure à zéro"
       },
       "kontrolle": {
         "am": "2026-10-11",
         "verdict": "pas-un-defaut-de-l-app",
         "preuve": [
-          "src/__tests__/audit-schirm-rendu.test.js:7 — CE QUE CE BANC FAIT. Il prend les 96 composants d'écran ... : l'instrument qui a produit la mesure à zéro",
-          "src/__tests__/audit-gesten-und-gardes.test.js:161 — \"files\", // ev.target.files FileList du navigateur : les formes étrangères écartées pour la garde || {}",
-          "src/__tests__/audit-gesten-und-gardes.test.js:164 — \"user_metadata\", // session Supabase"
+          "src/__tests__/audit-schirm-rendu.test.js:7 : CE QUE CE BANC FAIT. Il prend les 96 composants d'écran ... : l'instrument qui a produit la mesure à zéro",
+          "src/__tests__/audit-gesten-und-gardes.test.js:161 : \"files\", // ev.target.files FileList du navigateur : les formes étrangères écartées pour la garde || {}",
+          "src/__tests__/audit-gesten-und-gardes.test.js:164 : \"user_metadata\", // session Supabase"
         ],
         "explication": "Le constat est une ligne de base : des mesures à zéro (undefined, [object Object], NaN, Invalid Date, clés dupliquées, boutons sans geste, liens morts, onClick vides, gardes || {} sur champ fantôme), avec la mention « Rien à corriger ». Il ne constate aucun défaut de l'app ; il fixe ce que les bancs d'audit doivent continuer à tenir. Les bancs nommés existent toujours dans src/__tests__ (audit-schirm-rendu, audit-gesten-und-gardes, audit-knopf-ohne-grund, audit-jede-quelle-parst-und-keine-prop-steht-zweimal).",
         "banc": "src/__tests__/audit-schirm-rendu.test.js et src/__tests__/audit-gesten-und-gardes.test.js (ils rougissent au premier poison ou geste mort qui s'ajoute)",
@@ -15228,13 +15229,13 @@
       "motif": {
         "code": "instrument",
         "texte": "contrôlé dans le code le 11.10.2026 : ce n'est pas un défaut de l'app mais de l'outil de test. Le constat est un état de la suite de tests à un instant (course de référence de 13:50 le 11.09, avant la passe), « signalé seulement », dont la source écrit que ces rouges portaient la marque de vagues en cours ailleurs (module dokumentation neuf, Prüfungsschein, CSS). C'est une mesure de la ligne de base de la suite, pas un défaut de l'app. Les quatre bancs nommés sont verts dans le code d'aujourd'hui ; les autres fichiers rouges de l'époque ne sont pas nommés, donc non vérifiables un par un sans rejouer la suite.",
-        "preuve": "src/__tests__/i18n.coverage.test.js:182 — for (const cle of cles) expect(auto[langue], cle).toHaveProperty(cle); : le banc cité, vert aujourd'hui (4 fichiers, 30 tests passés, rejeu TZ=Europe/Berlin)"
+        "preuve": "src/__tests__/i18n.coverage.test.js:182 : for (const cle of cles) expect(auto[langue], cle).toHaveProperty(cle); : le banc cité, vert aujourd'hui (4 fichiers, 30 tests passés, rejeu TZ=Europe/Berlin)"
       },
       "kontrolle": {
         "am": "2026-10-11",
         "verdict": "pas-un-defaut-de-l-app",
         "preuve": [
-          "src/__tests__/i18n.coverage.test.js:182 — for (const cle of cles) expect(auto[langue], cle).toHaveProperty(cle); : le banc cité, vert aujourd'hui (4 fichiers, 30 tests passés, rejeu TZ=Europe/Berlin)",
+          "src/__tests__/i18n.coverage.test.js:182 : for (const cle of cles) expect(auto[langue], cle).toHaveProperty(cle); : le banc cité, vert aujourd'hui (4 fichiers, 30 tests passés, rejeu TZ=Europe/Berlin)",
           "mesure du 11.10.2026 dans cette session : Tests  30 passed (30) pour i18n.coverage, i18n.doublons, i18n.logik, n158-kein-akt-ohne-spur : Test Files 4 passed (4), Tests 30 passed (30)",
           "mesure du 11.10.2026 dans cette session : Tests  129 passed (129) pour neuf bancs voisins (material écritures silencieuses, matrices des droits) : 9 passed, 129 tests passés"
         ],
@@ -15939,9 +15940,9 @@
         "am": "2026-10-11",
         "verdict": "present",
         "preuve": [
-          "src/lib/format.js:18 — « return tag(d)===tag(new Date())?time:tag(d)+\" \"+time; »",
-          "src/modules/diagnose/components/GateSweepTafel.jsx:37 — « const ts = (iso) => tsLabel(iso) || \"—\" »",
-          "src/modules/diagnose/components/GateSweepTafel.jsx:82 — « {tt(\"Erzeugt am\")} {ts(GATE.erzeugtAm)} »"
+          "src/lib/format.js:18 : « return tag(d)===tag(new Date())?time:tag(d)+\" \"+time; »",
+          "src/modules/diagnose/components/GateSweepTafel.jsx:37 : « const ts = (iso) => tsLabel(iso) || \"-\" »",
+          "src/modules/diagnose/components/GateSweepTafel.jsx:82 : « {tt(\"Erzeugt am\")} {ts(GATE.erzeugtAm)} »"
         ],
         "explication": "tsLabel rend l'heure seule quand l'horodatage est du jour, et la date suivie de l'heure sinon. L'en-tête du tableau du Gate Sweep l'appelle tel quel : un tirage du jour s'affiche « Erzeugt am 10:29 », sans dire quel jour. Le même en-tête existe pour la Seitenabdeckung (ligne 188).",
         "gravite": "affichage",
@@ -16767,8 +16768,8 @@
         "am": "2026-10-11",
         "verdict": "corrige",
         "preuve": [
-          "src/modules/unterkunft/repository.js:1371 — « LOT 524 (09.10.2026, audit LAUF 3, classe B) : LE MOIS CLOS EST SAUTE, PAS LA SUITE »",
-          "src/modules/unterkunft/repository.js:1387 — « if (e && e.monatGeschlossen) { uebersprungen.push({ monat, grund: e.message }); continue; } »"
+          "src/modules/unterkunft/repository.js:1371 : « LOT 524 (09.10.2026, audit LAUF 3, classe B) : LE MOIS CLOS EST SAUTE, PAS LA SUITE »",
+          "src/modules/unterkunft/repository.js:1387 : « if (e && e.monatGeschlossen) { uebersprungen.push({ monat, grund: e.message }); continue; } »"
         ],
         "explication": "La boucle de planErzeugen ne sort plus sur un mois clos : elle nomme le mois sauté avec son motif dans uebersprungen et continue, donc les mois ouverts suivants reçoivent leur échéance. Toute autre panne arrête encore la boucle, comme avant.",
         "note": "corrigé par le lot 524 du 09.10.2026, qui était justement l'audit d'où venait ce constat"
@@ -27490,7 +27491,7 @@
       "rattache": "tor:rechnungRepository.bestaetigen",
       "tag": "2026-12-07",
       "profil": "lnb",
-      "pruefen": "Au banc puis à l'écran, le 07.12 : un Leistungszeitraum qui commence dans un mois ouvert et finit dans un mois clos PASSE bestaetigen et zeitraumZuordnen — l'app l'accepte aujourd'hui, et le test le montre sans le réparer (décision de Wilfrid du 12.10 : traité après le LAUF 4). Témoin : une période qui commence dans le mois clos est refusée avec son motif.",
+      "pruefen": "Au banc puis à l'écran, le 07.12 : un Leistungszeitraum qui commence dans un mois ouvert et finit dans un mois clos PASSE bestaetigen et zeitraumZuordnen : l'app l'accepte aujourd'hui, et le test le montre sans le réparer (décision de Wilfrid du 12.10 : traité après le LAUF 4). Témoin : une période qui commence dans le mois clos est refusée avec son motif.",
       "code": [
         "src/modules/ln/rechnungRepository.js:122",
         "src/modules/ln/rechnungRepository.js:163",
@@ -27518,7 +27519,7 @@
       "rattache": "tor:rechnungRepository.zeitraumZuordnen",
       "tag": "2026-12-07",
       "profil": "lnb",
-      "pruefen": "À l'écran, le 07.12, phase D/F : le même rattachement joué par le chemin des tables (rechnung_zeitraum_zuordnen) passe là où le chemin KV consulte la clôture — classe C, le serveur et le client ne disent pas la même chose. La migration appartient à Wilfrid ; constat à jouer, traité après le LAUF 4.",
+      "pruefen": "À l'écran, le 07.12, phase D/F : le même rattachement joué par le chemin des tables (rechnung_zeitraum_zuordnen) passe là où le chemin KV consulte la clôture : classe C, le serveur et le client ne disent pas la même chose. La migration appartient à Wilfrid ; constat à jouer, traité après le LAUF 4.",
       "code": [
         "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:411",
         "src/modules/ln/rechnungRepository.js:163"
@@ -27572,7 +27573,7 @@
       "rattache": "tor:rechnungRepository.bestaetigen",
       "tag": "2026-11-26",
       "profil": "lnb",
-      "pruefen": "Au banc (src/__tests__/lauf4/banc-befunde.test.js, constat K6 ②) : une ligne du Rechnungsausgang passée à « storniert », puis bestaetigen({ key, nr, betrag, … }) sous lnb rend « ok » et écrit l'acte « rechnung_manuell_zugeordnet » — aucun refus, aucun mot sur le storno. L'écran, lui, n'offre pas la pièce stornée. Tranché par l'exécution le 12.10.",
+      "pruefen": "Au banc (src/__tests__/lauf4/banc-befunde.test.js, constat K6 ②) : une ligne du Rechnungsausgang passée à « storniert », puis bestaetigen({ key, nr, betrag, … }) sous lnb rend « ok » et écrit l'acte « rechnung_manuell_zugeordnet » : aucun refus, aucun mot sur le storno. L'écran, lui, n'offre pas la pièce stornée. Tranché par l'exécution le 12.10.",
       "code": [
         "src/modules/ln/rechnungRepository.js:102",
         "src/modules/ln/rechnung.js:31"
@@ -27638,7 +27639,7 @@
       "motif": {
         "code": "retire",
         "texte": "Constat SUSPENDU à la pose (« à instruire sur une session vivante, pas consigné comme défaut ») et LEVÉ par la ligne 98 du même fichier : au rejeu machine libre, les trois gestes repassent verts (rz-el-schicht 11/11 PASS en 113 s contre 11/11 FAIL en 275 s sous charge). Il n'accusait rien de vrai ; la mesure sous charge inventait le défaut.",
-        "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:98 — la levée, avec les deux mesures"
+        "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:98 : la levée, avec les deux mesures"
       }
     },
     {
@@ -27650,7 +27651,7 @@
       "entscheidung": "ecarte",
       "motif": {
         "code": "question",
-        "texte": "La session du Mitarbeiter meurt PENDANT le geste (trois profils sur trois, machine libre, session vivante et app rendue au début, titre « C » relevé), et la voie 2 de la journée ne peut pas jouer. Non tranché entre un défaut de l'app (la déconnexion) et le chemin de l'instrument (mitarbeiter-1.mjs) : la phase D du LAUF 4 rejoue ce chemin avec Playwright et les états de session par compte — c'est elle qui tranchera, avec M3.",
+        "texte": "La session du Mitarbeiter meurt PENDANT le geste (trois profils sur trois, machine libre, session vivante et app rendue au début, titre « C » relevé), et la voie 2 de la journée ne peut pas jouer. Non tranché entre un défaut de l'app (la déconnexion) et le chemin de l'instrument (mitarbeiter-1.mjs) : la phase D du LAUF 4 rejoue ce chemin avec Playwright et les états de session par compte : c'est elle qui tranchera, avec M3.",
         "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:97"
       }
     },
@@ -27718,6 +27719,65 @@
         "texte": "Levée du constat de la ligne 103 : le défaut (le mot undefined dans les preuves du banc) est corrigé à la source (aufrufer.mjs) et les preuves gelées (BEWEIS-BANC-2026-11-26.jsonl et 27) régénérées par une session sœur (commit 40da4bbda sur v2-socle) ; audit-schirm-rendu.test.js passe 183/183.",
         "preuve": "commit 40da4bbda ; src/__tests__/audit-schirm-rendu.test.js, 183/183 vert"
       }
+    },
+    {
+      "id": "DEF:VT2609#99",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 99",
+      "titel": "UN IMPORT FAIT POUR LIRE UN DRAPEAU DE MIGRATION REMPLACE EN SILENCE LE window.storage QU UN APPELANT AVAIT POSE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-backup-restaurer",
+      "tag": "2026-12-06",
+      "profil": "master",
+      "pruefen": "Au banc : en mode équipe avec un window.storage posé par l'appelant, la première clé lue hors DEMO déclenche ladeKonfig() → import de supabase.js, qui REPOSE window.storage sans garde et remplace la doublure. Mesuré : S94 à 21,4 s au lieu de quelques centaines de ms, et plus d'effet au second passage (l'import est en cache). La garde attendue : supabase.js ne pose pas window.storage par-dessus un storage déjà posé.",
+      "code": [
+        "src/data/backendFlag.js:51",
+        "src/supabase.js:174",
+        "src/supabase.js:182"
+      ],
+      "symbole": [
+        {
+          "datei": "src/data/backendFlag.js",
+          "symbol": "ladeKonfig"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "explication": "Constat du contrôle vitest de la nuit (K0/phase A) : un import fait pour lire un drapeau de migration écrase en silence le window.storage d'un appelant. Classe B : le banc et l'écran ne lisent plus le même magasin. Traité avec les correctifs d'après test si la garde n'est pas posée avant."
+      }
+    },
+    {
+      "id": "DEF:VT2609#101",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 101",
+      "titel": "PENDANT UNE A DEUX HEURES AU DEBUT DE CHAQUE JOUR LOCAL, LA SEMAINE D AUJOURD HUI N EST PAS CELLE QUE L ECRAN DU MITARBEITER TROUVE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "pruefen": "Au banc : depuis 8a812b0ef, weekIndexForDate compare les jours de BERLIN (berlinTag), l index du matin est juste — le banc befunde-07 de K14 se retourne en temoin du correctif. Restent LATENTES et a jouer : la colonne du Cockpit (App.jsx:6173) et les treize paires isoDay/revDate de BEFUNDE-101-PAARE.jsonl, qui mordent des qu un jour SANS heure les atteint.",
+      "code": [
+        "src/lib/woche.js:991",
+        "src/lib/dates.js:15",
+        "src/lib/dates.js:59",
+        "src/legacy/App.jsx:6173"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/woche.js",
+          "symbol": "weekIndexForDate"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "partiel",
+        "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test.",
+        "gravite": "moyenne : latent aujourd hui (aucun ecrivain de l app ne pose un lundi en date seule), mord des qu un outil, un import a la main ou un magasin ecrit hors chemin pose un jour sans heure — et c est deja arrive aux instruments.",
+        "lire_a_l_ecran": "Cockpit HEUTE IM EINSATZ : sur un lundi en date seule, la colonne designee est celle de la VEILLE toute la semaine (App.jsx:6173) ; au portail Mitarbeiter, la semaine chargee peut etre la precedente, sans un mot."
+      }
     }
   ],
   "kontrolle": {
@@ -27725,12 +27785,18 @@
     "am": "2026-10-11",
     "basis": "code de src relu sur 5612b21d2, inchangé jusqu'à origin/v2-socle c8b34e8bd (les lots K6, K14 et K15 n'ont ajouté que des bancs et des migrations) ; branche lauf4-k8-heritage rebasée sur c8b34e8bd",
     "methode": "quatre sous-agents Sonnet, un par paquet, plus deux cas tranchés par le lot ; chaque verdict cite fichier:ligne, et chaque fichier:ligne cité est vérifié présent",
-    "geprueft": 44,
+    "geprueft": 48,
     "verdicts": {
       "corrige": 20,
       "partiel": 5,
       "pas-un-defaut-de-l-app": 7,
-      "present": 12
-    }
+      "present": 12,
+      "defaut-a-jouer": 4
+    },
+    "mains": "les 44 du lot K8 le 11.10 (quatre sous-agents Sonnet, deux cas tranchés par le lot), les quatre constats de la nuit instruits par l’intégration le 12.10"
+  },
+  "quellen_summe": {
+    "szenario": 732,
+    "defaut": 473
   }
 }

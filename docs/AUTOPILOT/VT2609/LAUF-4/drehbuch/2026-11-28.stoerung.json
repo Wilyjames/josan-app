@@ -62,7 +62,13 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung veut constater l'absence de M01 sans choisir de motif : refus"
+      "text": "L'Einsatzleitung veut constater l'absence de M01 sans choisir de motif : refus",
+      "rezept": {
+        "familie": "nicht-durchgefuehrt-ohne-grund",
+        "anker": [
+          "df.nicht-durchgefuehrt"
+        ]
+      }
     },
     {
       "id": "2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung",
@@ -154,7 +160,20 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung constate « Nicht erschienen » sur la Schicht de M01, sur la foi du Sakra"
+      "text": "L'Einsatzleitung constate « Nicht erschienen » sur la Schicht de M01, sur la foi du Sakra",
+      "rezept": {
+        "familie": "nicht-durchgefuehrt",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-durch-nicht-durchgefuehrt"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Durchführung ; « Nicht durchgeführt » (Schicht non payée, motif obligatoire) »",
+        "ankerVorschlag": [
+          "einsatzleiter-durch-nicht-durchgefuehrt"
+        ]
+      }
     },
     {
       "id": "2026-11-28|fahrgemeinschaft|fahrer-fehlt-lesen|B05#stoerung",
@@ -383,7 +402,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "zeiterfassung",
+          "schirm": "durchfuehrung › zeiterfassung",
           "anker": "ze-chip-durchfuehrung",
           "wert": "nicht durchgeführt"
         }
@@ -502,7 +521,23 @@
           "notifications"
         ]
       },
-      "text": "Rückweg : M01 était sur place depuis 05:58 ; l'Einsatzleitung retire le constat, la note, la cloche et le conducteur reviennent"
+      "text": "Rückweg : M01 était sur place depuis 05:58 ; l'Einsatzleitung retire le constat, la note, la cloche et le conducteur reviennent",
+      "rezept": {
+        "familie": "feststellung-zuruecknehmen",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-durch-zuruecknehmen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Durchführung ; « Feststellung zurücknehmen » »",
+        "ankerVorschlag": [
+          "einsatzleiter-durch-zuruecknehmen"
+        ]
+      }
     },
     {
       "id": "2026-11-28|fahrgemeinschaft|fahrer-zurueck-lesen|B05#stoerung",
@@ -537,7 +572,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "plan.fg-indikator",
-          "wert": "Fahrer Jonas Weber"
+          "wert": "Fahrer Jonas Weber",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [],

@@ -45,7 +45,8 @@ import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 // déménagé dans `entfalten.js`, qui lit le sol lui-même. Le nom restait
 // importé sans lecteur, et le lint le disait.
 import { AKTEURE, DATENSATZ, alsAkteur, baustelleName, baustelleVon, maVon,
-  rechnungenSchreiben } from "./welt.js";
+  rechnungenSchreiben, stammdatenLesenRoh } from "./welt.js";
+import { stammdatenSchreiben } from "../../../lib/lohnsaetze.js";
 
 export const IST_KEY = "state:ist";
 export const MATERIAL_FOTO = "file:vt2609-material-foto";
@@ -547,7 +548,10 @@ export function auftragWocheBauen(a) {
     const b = je.get(s.maId); const d = wochentag(s.datum);
     b.titles[d] = a.name;
     b.days[d] = { ...leererTag(), uhrzeit: `${s.von}-${s.bis}`, kunde: a.kunde, anr: a.anr, status: "Erfolgreich" };
-    b.pers[0].perDay[d] = { funktion: s.funktion, gemeldet: maVon(s.maId).name, abgerechnet: "", auto: "", maId: s.maId, abMaId: "" };
+    // 12.10.2026 · LAUF 4 : une Schicht peut nommer une personne que le monde ne connaît pas encore
+    // (le seizième homme de la variante de K7) ; elle porte alors son nom avec elle.
+    const gemeldet = (maVon(s.maId) || {}).name || s.name || s.maId;
+    b.pers[0].perDay[d] = { funktion: s.funktion, gemeldet, abgerechnet: "", auto: "", maId: s.maId, abMaId: "" };
   }
   return week;
 }
@@ -556,4 +560,93 @@ export async function torenNeuSetzen() {
   const [conf, conf2] = await Promise.all([sGet("state:conf", {}), sGet("state:conf2", {})]);
   setBestaetigungsTor({ conf, conf2 });
   setDurchfuehrung(await sGet("state:durchfuehrung", {}));
+}
+
+// ------------------------------------------------------------
+//  ⑤ 12.10.2026 · LAUF 4 — LA SEMAINE 3 DE K7, JOUÉE EN VARIANTE.
+//
+//  Les objets relevés dans ses fichiers (sol : woche3.k7), posés par les portes
+//  après le rejeu : les deux semaines de plan, chaque Schicht confirmée et
+//  constatée, la facture par la garde du Statistiker, les 80 € de Kfz affectés.
+//  Le seizième homme entre aux Stammdaten SANS taux, comme une fiche neuve du
+//  staging : c'est la paie qui doit dire ce qu'elle en fait.
+//  Rien de tout cela n'est le monde du sol : la variante vit dans l'oracle.
+// ------------------------------------------------------------
+export async function varianteK7Spielen() {
+  const k7 = (DATENSATZ.woche3 || {}).k7;
+  if (!k7) throw new Error("le sol ne porte pas woche3.k7");
+  const out = { wochen: [], schichten: 0, bestaetigt: 0 };
+
+  // ① le seizième homme, aux Stammdaten, sans Stundenlohn.
+  const n = k7.neuerMann;
+  const sd = await stammdatenLesenRoh();
+  await alsAkteur(AKTEURE.verwaltung, () => stammdatenSchreiben({
+    ...sd, mitarbeiter: [...(sd.mitarbeiter || []), { id: n.maId, name: n.name, personalnr: n.personalnr,
+      funktionen: [...n.funktionen], vertrag: "vollzeit_168", steuerklasse: "1" }],
+  }, { schreiben: async (k, v) => { await sSet(k, v); return true; }, drole: "verwaltung" }));
+
+  // ② les semaines de plan, puis la Bestätigung et la Durchführung de chaque Schicht.
+  const defs = k7.wochen.map((w) => (w.key !== "B08" ? w : { ...w, schichten: [...w.schichten,
+    ...n.schichten.map((datum) => ({ datum, maId: n.maId, name: n.name, funktion: n.funktion, von: n.von, bis: n.bis })),
+  ] }));
+  for (const w of defs) {
+    const woche = auftragWocheBauen(w);
+    vi.setSystemTime(D(w.schichten[0].datum));
+    // 12.10.2026 · LAUF 4 — ON AJOUTE UN KASTEN À LA SEMAINE, ON NE RÉÉCRIT PAS LA SEMAINE.
+    // `writeWeek` écrit la semaine ENTIÈRE : la première écriture du Restabbau du 10.12 a effacé la
+    // semaine du 07 au 13.12 que le rejeu avait posée, avec les Schichten des 07, 08 et 09.12 et
+    // les vingt-deux Ausgleich — 9 937,30 € de salaire disparus, et une variante qui aurait accusé
+    // K7 d'un Lohn en BAISSE. `writeWeekZusammengefuehrt` ne sauve pas : sans base de confiance
+    // (`planBasis`, que seul l'écran pose en chargeant la semaine), elle réécrit tout aussi.
+    // On fait donc ce que fait l'Einsatzleitung : elle tient la semaine à l'écran et y AJOUTE son
+    // Kasten.
+    await alsAkteur(AKTEURE.einsatzleiter, async () => {
+      const idx = (await planungRepository.listWeeks()) || [];
+      const bestand = idx.includes(woche.tag) ? await planungRepository.readWeek(woche.tag) : null;
+      const fusion = bestand ? { ...bestand, blocks: [...(bestand.blocks || []), ...woche.blocks] } : woche;
+      await planungRepository.writeWeek(woche.tag, fusion);
+      if (!idx.includes(woche.tag)) await planungRepository.writeIndex([...idx, woche.tag]);
+    });
+    const eins = weekEinsaetze(await planungRepository.readWeek(woche.tag));
+    for (const e of eins) {
+      const dd = dayDate(woche.monday, e.tag);
+      if (!dd) continue;
+      if (isoDay(dd) < w.schichten[0].datum) continue; // les Schichten du rejeu sont déjà confirmées
+      vi.setSystemTime(dd);
+      await bestaetigungRepository.antwort({ tag: woche.tag, name: e.name,
+        schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`, status: "bestaetigt",
+        snap: schnappschuss(e, woche.monday), quelle: "app",
+        alleSchichten: eins.filter((x) => x.name === e.name).map((x) => `b${x.block}:t${x.tag}:p${x.pi}`) });
+      out.bestaetigt++;
+      vi.setSystemTime(new Date(dd.getTime() + 20 * 3600000));
+      await alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+        tag: woche.tag, name: e.name, maId: (maVon(e.name) || {}).id || null,
+        schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`, status: "durchgefuehrt",
+        akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter", schichtDatum: isoDay(dd) }));
+    }
+    const neu = eins.filter((e) => { const dd = dayDate(woche.monday, e.tag); return dd && isoDay(dd) >= w.schichten[0].datum; });
+    out.wochen.push({ key: w.key, tag: woche.tag, schichten: neu.length, inDerWoche: eins.length });
+    out.schichten += neu.length;
+  }
+  // Les DEUX portes se ré-arment sur TOUT le magasin, jamais sur une semaine : relire une seule
+  // semaine laisserait les Schichten des autres pour non confirmées, et leur salaire tomberait à
+  // zéro (mesuré le 12.10 : −5 271,70 € de Lohn, par mon instrument et non par l'app).
+  await torenNeuSetzen();
+
+  // ③ la facture du Restabbau, par la garde du Statistiker.
+  vi.setSystemTime(D(k7.rechnung.gestelltAm));
+  await rechnungenSchreiben([k7.rechnung]);
+
+  // ④ les 80 € de Kfz, affectés par le Statistiker comme tous les autres.
+  vi.setSystemTime(D(k7.kfz.datum));
+  const kz = (DATENSATZ.fahrzeuge.find((f) => f.id === k7.kfz.fahrzeugId) || {}).kennzeichen;
+  const fz = (await fuhrparkRepository.liste()).find((x) => x.kennzeichen === kz);
+  const neu = await alsAkteur(AKTEURE.fuhrpark, () => fuhrparkRepository.kfzKostenSpeichern({
+    art: k7.kfz.art, fahrzeugId: fz.id, bezeichnung: k7.kfz.bezeichnung, betrag: k7.kfz.betrag,
+    datum: k7.kfz.datum, rolle: "fuhrpark" }));
+  await alsAkteur(AKTEURE.statistiker, () => statistikRepository.zuordnungSetzen({
+    kostenId: `fuhrpark:${neu.id}`, status: "manuell", baustelle: baustelleName(k7.kfz.baustelle),
+    akteur: AKTEURE.statistiker.name, drole: "statistiker", datum: k7.kfz.datum, kategorie: "frei" }));
+  out.rechnung = k7.rechnung.nr; out.kfz = neu.id;
+  return out;
 }
