@@ -1,0 +1,12 @@
+{
+  "familie": "tor-unterkunft-problemMelden",
+  "schirm": "ma/profil",
+  "braucht": ["text"],
+  "toren": ["unterkunft.problemMelden"],
+  "schritte": [
+    { "klick": "ma-unterkunft-problem" },
+    { "fuelle": ".frage-box textarea.frage-voll", "wert": "$eingabe.text" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Chemin : app du Mitarbeiter, onglet Profil (ma/profil) › section 🏠 MEINE UNTERKUNFT › ⚠ Problem melden › boîte frage (motif obligatoire) › Melden. Ancres : (1) « ma-unterkunft-problem » = data-anker du bouton, src/legacy/App.jsx:19825-19829 (problemKnopf, monté dans les deux branches avec/sans logement, MaUnterkunftPanel src/legacy/App.jsx:19766, monté pour tab==='profil' à :19732) ; son onClick problemMelden (:19793) ouvre frage({eingabe:{pflicht:true,mehrzeilig:true}}) à :19797-19800 puis appelle unterkunftProblemMelden({unterkunftId:uh.unterkunft.id, text:`${name}: ${text}`}) à :19804-19805 — le clic qui appelle la porte, d'où klick sans nav. (2) « .frage-box textarea.frage-voll » = src/components/Bestaetigen.jsx:78 (div.modal.frage-box) et :110-114 (textarea.inp.frage-voll quand eingabe.mehrzeilig) ; le bouton btn-prim reste fermé tant que le texte obligatoire est vide (:46-47, :149-156) : il est rempli par $eingabe.text. (3) bestaetige : .modal-bg .frage-box › .m-actions button.btn-prim (Bestaetigen.jsx:76-78, :134-157 ; spielen.mjs bestaetigen). Le bon objet : l'écran ne montre qu'UN logement, celui du Mitarbeiter connecté au jour de l'horloge (maUnterkunftAm, App.jsx:19769-19770), et un seul bouton. Pas de mot traduit : les comptes m01…m15 ont chacun leur langue. Recette de la maison : scripts/v10/schirm/proben/rz-ma-uk-problem.schirm.mjs:45-75 (onglet Profil, section 🏠, bouton ⚠) et frageValider (_vt2609-uk-gemeinsam.mjs:191). Réserve : l'écran préfixe le nom (`${name}: `, App.jsx:19805) alors que eingabe.text des gestes kontrolle le porte déjà (« Camille Perrin: … ») : la porte reçoit le nom deux fois."
+}
