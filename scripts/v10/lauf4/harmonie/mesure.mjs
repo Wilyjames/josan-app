@@ -19,6 +19,29 @@ export function mesurerDansLaPage() {
     (e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.id || "") +
     (e.tagName ? "<" + e.tagName.toLowerCase() + ">" : "");
 
+  // M6 demande l'entrée de son résolveur de cascade : le SÉLECTEUR de
+  // l'élément, ses classes, et le chemin jusqu'à lui. Sans cela il refait la
+  // recherche à la main. Les classes sont rendues telles quelles, dans l'ordre
+  // de l'attribut : une même classe peut être déclarée plusieurs fois dans
+  // styles.js et c'est la dernière déclaration qui gagne (.ja-pille, trois
+  // fois hors @media) — l'ordre des classes ici ne dit donc pas qui l'emporte.
+  const classesDe = (e) => (typeof e.className === "string" ? e.className : String(e.className || "")).trim().split(/\s+/).filter(Boolean);
+  const selecteurDe = (e) => {
+    const t = e.tagName ? e.tagName.toLowerCase() : "?";
+    const a = e.getAttribute("data-anker");
+    if (a) return `[data-anker="${a}"]`;
+    if (e.id) return `#${e.id}`;
+    const cl = classesDe(e);
+    return cl.length ? t + "." + cl.slice(0, 4).join(".") : t;
+  };
+  const cheminDe = (e) => {
+    const bouts = [];
+    for (let p = e; p && p !== document.body && bouts.length < 5; p = p.parentElement) bouts.unshift(selecteurDe(p));
+    return bouts.join(" > ");
+  };
+  /** Ce que M6 lit pour attaquer la cascade, sur chaque élément fautif. */
+  const cascade = (e) => ({ sel: selecteurDe(e), classes: classesDe(e).slice(0, 8), chemin: cheminDe(e) });
+
   // 1. Défilement horizontal de la PAGE.
   const de = document.documentElement;
   const page_scroll_x = Math.max(de.scrollWidth - de.clientWidth, document.body.scrollWidth - document.body.clientWidth);
@@ -54,7 +77,7 @@ export function mesurerDansLaPage() {
       ? (() => { const pr = e.parentElement.getBoundingClientRect(); return pr.right > vp.w + 1 || pr.left < -1; })()
       : false;
     if (parentDepasse) continue;                                 // le porteur suffit
-    hors.push({ el: nom(e), de: Math.round(depasseD ? r.right - vp.w : -r.left), largeur: Math.round(r.width), pos: s.position });
+    hors.push({ el: nom(e), de: Math.round(depasseD ? r.right - vp.w : -r.left), largeur: Math.round(r.width), pos: s.position, ...cascade(e) });
     if (hors.length >= 12) break;
   }
 
@@ -71,7 +94,7 @@ export function mesurerDansLaPage() {
       const coupe = s.textOverflow === "ellipsis" || s.overflow === "hidden" || s.overflowX === "hidden";
       if (!coupe) continue; // un conteneur qui défile n'est pas une troncature
       if (e.getAttribute("title") || e.getAttribute("aria-label")) continue; // le texte entier reste joignable
-      tronques.push({ el: nom(e), vu: t.slice(0, 48), manque: e.scrollWidth - e.clientWidth });
+      tronques.push({ el: nom(e), vu: t.slice(0, 48), manque: e.scrollWidth - e.clientWidth, ...cascade(e) });
     }
     if (tronques.length >= 12) break;
   }
@@ -82,7 +105,7 @@ export function mesurerDansLaPage() {
     if (!vu(e)) continue;
     const t = (e.innerText || e.textContent || "").trim();
     const alt = e.getAttribute("aria-label") || e.getAttribute("title") || (e.querySelector("img,svg") ? "(picto)" : "");
-    if (!t && !alt) vides.push({ el: nom(e), classe: (e.className || "").toString().slice(0, 40) });
+    if (!t && !alt) vides.push({ el: nom(e), ...cascade(e) });
     if (vides.length >= 12) break;
   }
 
