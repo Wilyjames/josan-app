@@ -203,10 +203,17 @@ n'est pas le paquet annoncé » avec sortie 1 ; et la barre ③ tient sur un dis
 la fouille transitive couvrant le piège du littéral hors de l'entrée, 187
 morceaux lus et graphe parcouru jusqu'au bout.
 
-QUATRE TROUS OUVERTS AU SOCLE cfb3b3788, tous les quatre MESURÉS À CETTE TÊTE,
-routés chez le propriétaire de l'outil et non corrigés ici. Les deux premiers
-ont été annoncés comme levés par une fenêtre ; ils ne le sont PAS au socle, et
-c'est la mesure qui tranche, pas l'annonce.
+QUATRE TROUS OUVERTS AU SOCLE cfb3b3788, tous les quatre MESURÉS À CETTE TÊTE
+par deux fenêtres indépendamment, et routés chez le propriétaire de l'outil.
+
+UN ÉNONCÉ DE DÉFAUT PORTE SON ARBRE, sans quoi il fabrique une dispute. Les
+deux premiers ont été annoncés levés, et ils le sont : sur la BRANCHE de l'outil
+(2bfcb709b), où une troisième fenêtre les a éprouvés. Ils ne le sont pas au
+SOCLE, où ils sont mesurés ci dessous. Les deux mesures étaient justes, c'est
+l'énoncé qui ne nommait pas son arbre. Et la branche qui répare ces deux là en
+a ouvert deux autres, les ③ et ④, trouvés en l'éprouvant : elle doit donc entrer
+dans un train avec les QUATRE correctifs, pas avec deux. C'est la mesure qui
+tranche, pas l'annonce, et l'annonce ne vaut que si elle dit où elle a mesuré.
 
 ① IL PLANTE SUR UN VITE DE DÉVELOPPEMENT, qui est le sol NOMINAL de la barre ①.
 Ligne 133, `chemin.startsWith("http")` sans garde, et aucun `if (!chemin)` dans
@@ -220,8 +227,13 @@ sol de la barre ① est à réparer en premier.
 sort VERT en ne jouant AUCUN cas dès qu'ils manquent. Lignes 40 et 253,
 `C:/Users/wilfr/josan-app` et `C:/Users/wilfr/JosanV10/lauf4-dist-B5qs7fIN` ;
 ligne 275, un cas absent est sauté par `continue` sans incrémenter les fautes ;
-ligne 291, `return fautes ? 1 : 0`, sans aucun compte des cas joués, et le bilan
-imprime « Les 0 cas tiennent » avec l'aplomb d'un succès. Dire « vert à vide »
+ligne 291, `return fautes ? 1 : 0`, sans aucun compte des cas joués. Et le pire
+n'est pas la phrase imprimée mais le CODE DE SORTIE : avec zéro cas joué,
+`fautes` vaut 0, donc l'outil rend 0, celui du succès. La garde ne distingue pas
+« tout tient » de « je n'ai rien joué ». Une phrase à l'écran, quelqu'un peut la
+lire ; un code de sortie, personne ne le relit, et c'est pourtant lui que lisent
+les scripts, les chaînes et les gardes. Une garde et son verdict doivent compter
+la même chose. Dire « vert à vide »
 serait contestable : les deux chemins existent sur la machine de Wilfrid
 aujourd'hui, donc son vert y est réel. Le danger est ailleurs et il est certain,
 sur toute autre machine, dans tout worktree neuf, et sur celle là même dès que
