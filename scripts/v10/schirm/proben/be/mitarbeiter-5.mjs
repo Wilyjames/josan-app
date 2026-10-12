@@ -127,6 +127,15 @@ import { nachDemNeuladen } from "../_vt2609-gemeinsam.mjs";
 // 24.09.2026 — la sequence finale : la garde d hote et le fichier d etat de
 // la sequence vivent chez le master, une seule fois (be/_master-gemeinsam.mjs).
 import { stagingWache, standLesen, standSchreiben, standSchritt } from "./_master-gemeinsam.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// 09.10.2026, audit lot 1 : le selecteur de langue de la porte d entree est
+// une JosanWahl (`<JosanWahl className="jg-lang">`, AuthGate.jsx l.892)
+// depuis la clause 459 ; `select.jg-lang` n existe plus et la porte passait
+// pour injoignable. Ses options ecrivent le NOM de la langue, jamais son
+// code : la table `LANGS` (src/i18n.js l.10) les relie, copiee ici.
+const LANGS_TOR = [["de", "Deutsch"], ["fr", "Français"], ["en", "English"], ["tr", "Türkçe"], ["pl", "Polski"], ["ro", "Română"]];
+const sprachCode = (name) => { const z = LANGS_TOR.find(([, l]) => l === String(name || "").replace(/\s+/g, " ").trim()); return z ? z[0] : null; };
 
 const msg = (e) => String((e && e.message) || e).slice(0, 200);
 
@@ -718,16 +727,16 @@ export const GESTE = {
         p.setDefaultNavigationTimeout(90000);
         await p.setViewport({ width: 1280, height: 900 });
         await p.goto(o.base, { waitUntil: "networkidle2" });
-        const attente = await warteAufWahl(p, "select.jg-lang", { sekunden: 30 });
-        const lire = () => p.evaluate(() => {
+        const attente = await warteAufWahl(p, ".jg-lang .jw-knopf", { sekunden: 30 });
+        // Les noms des langues se lisent UNE fois, par la feuille ouverte puis
+        // refermee ; la langue posee se relit sur le bouton.
+        const optLang = attente.ok ? await wahlOptionenLesen(p, ".jg-lang") : { ok: false, optionen: null };
+        const sprachNamen = optLang.ok ? (optLang.optionen || []).map((x) => x.text) : [];
+        const lire = async () => ({ ...(await p.evaluate(() => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const sel = document.querySelector("select.jg-lang");
           const form = document.querySelector("form.jg-in3") || document.querySelector("form");
           const envoi = form ? form.querySelector("button[type=submit]") : null;
           return {
-            sprachen: sel ? [...sel.options].map((x) => x.value) : [],
-            sprachNamen: sel ? [...sel.options].map((x) => n(x.text)) : [],
-            sprache: sel ? sel.value : null,
             reiter: [...document.querySelectorAll(".jg-tabs .jg-tab")].map((b) => n(b.innerText)),
             email: !!document.querySelector("input[type=email]"),
             passwort: !!document.querySelector("input[type=password]"),
@@ -736,7 +745,10 @@ export const GESTE = {
             begruessung: n((document.querySelector(".jg-in2") || {}).innerText || ""),
             recht: [...document.querySelectorAll("a.jg-recht")].map((a) => a.getAttribute("href")),
           };
-        });
+        })),
+        sprachen: sprachNamen.map(sprachCode).filter(Boolean),
+        sprachNamen,
+        sprache: await lireWahl(p, ".jg-lang").then((w) => (w.ok ? sprachCode(w.text) : null)) });
         const avant = attente.ok ? await lire() : { sprachen: [], reiter: [], email: false, passwort: false };
         lu.tor = { erreichbar: !!attente.ok, wartete_s: attente.sekunden, ...avant };
 
@@ -744,14 +756,8 @@ export const GESTE = {
         // qui ne demande aucun secret, et la fiche le nomme en premier.
         if (attente.ok && avant.sprachen.length) {
           const ziel = ["fr", "en", "tr", "pl", "ro", "de"].find((k) => k !== avant.sprache && avant.sprachen.includes(k));
-          const pose = ziel ? await p.evaluate((k) => {
-            const sel = document.querySelector("select.jg-lang");
-            if (!sel) return false;
-            const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-            setter.call(sel, k);
-            sel.dispatchEvent(new Event("change", { bubbles: true }));
-            return true;
-          }, ziel) : false;
+          const zielName = ziel ? (LANGS_TOR.find(([k]) => k === ziel) || [])[1] : null;
+          const pose = zielName ? (await waehlen(p, o, ".jg-lang", zielName, { genau: true, marke: "jg-lang" })).ok : false;
           // On mesure l'EFFET : la valeur relue dans le sélecteur, et le texte
           // d'accueil qui change de langue. Le tableau des traductions arrive
           // APRÈS le premier rendu (AuthGate.jsx charge le dictionnaire i18n à
@@ -807,7 +813,7 @@ export const GESTE = {
       return { statut: "BLOCKED", lu,
         grund: "l'écran de départ n'a pas pu être atteint sans fermer la session — "
           + "une recette ne tape jamais de mot de passe (REZEPTE §1.3), donc « Abmelden » tuerait le profil Chrome du joueur pour tout le reste de la campagne ; "
-          + `le contexte de navigateur isolé n'a rien rendu : ${tor.grund || "aucun select.jg-lang en 30 s"}` };
+          + `le contexte de navigateur isolé n'a rien rendu : ${tor.grund || "aucun .jg-lang .jw-knopf en 30 s"}` };
     }
     if (tor.sprachen.length !== 6) {
       return { statut: "FAIL", lu, grund: `la fiche annonce six langues au sélecteur de la porte d'entrée, l'écran en rend ${tor.sprachen.length} (${tor.sprachen.join(", ")})` };

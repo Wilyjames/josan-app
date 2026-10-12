@@ -209,7 +209,19 @@ async function gesteMonatWiederOeffnen(page, o, g) {
   lu.navi = nav;
   if (!nav.ok) return gesteErgebnis(o, g, "BLOCKED", lu, `écran « Lohn (automatisch) » hors d'atteinte : ${nav.grund || nav.aktiv}`);
   await warten(1800);
-  await klickTxt(page, "Lohn-Monat");
+  // 09.10.2026, audit 4 du LAUF 3 : « Lohn-Monat » est AUSSI une entrée du
+  // menu (VERWALTUNG > Lohn-Monat, NAVG `lohnmonat`, l'ancien écran), et le
+  // menu précède le contenu dans le document : `klickTxt` y tombait, à
+  // longueur égale, et quittait LohnBereich, le seul écran qui monte le
+  // panneau MONATSABSCHLUSS avec sa clôture. On vise le segment DANS la barre
+  // du Lohn (`.lohn-bar .seg2`, LohnBereich.jsx).
+  lu.segment = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = [...document.querySelectorAll(".lohn-bar .seg2 button")].find((x) => n(x.innerText) === "Lohn-Monat");
+    if (!b) return { ok: false, gesehen: [...document.querySelectorAll(".lohn-bar .seg2 button")].map((x) => n(x.innerText)) };
+    b.click(); return { ok: true };
+  });
+  if (!lu.segment.ok) return gesteErgebnis(o, g, "BLOCKED", lu, `segment « Lohn-Monat » absent de la barre du Lohn (vu : ${JSON.stringify(lu.segment.gesehen)})`);
   await warten(1200);
   const trouve = await monatSuchenNachLabel(page, { ...o, attendre: (ms) => warten(ms) }, monatMuster(p.monat));
   lu.mois_trouve = trouve;
@@ -355,9 +367,18 @@ async function gesteD0(page, o, g) {
   let mMitarbeiter = null, aSchreibrechte = false;
   if (nav.ok) {
     await warten(1200);
-    const t = norm(await texte(page));
-    mMitarbeiter = t.match(/MITARBEITER\s*\((\d+)\)/i);
-    aSchreibrechte = /SCHREIBRECHTE/i.test(t);
+    // 09.10.2026, audit 4 : le compte se lit dans le titre de LA section des
+    // Mitarbeiter (ancre `stammdaten.mitarbeiter`, App.jsx), pas dans le
+    // premier « MITARBEITER (n) » de la page ; la matrice se lit par son ancre
+    // `stammdaten.schreibrechte`, pas par un mot qu'un commentaire d'écran
+    // peut porter ailleurs.
+    const lus = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const ma = document.querySelector('[data-anker="stammdaten.mitarbeiter"] .sec-t');
+      return { maTitel: ma ? n(ma.innerText) : null, schreibrechte: !!document.querySelector('[data-anker="stammdaten.schreibrechte"]') };
+    });
+    mMitarbeiter = lus.maTitel ? lus.maTitel.match(/\((\d+)\)/) : null;
+    aSchreibrechte = lus.schreibrechte;
     await page.screenshot({ path: "v10-rz-frei-master-stammdaten.jpeg" });
   } else comptes.motif = `écran Stammdaten inatteignable — ${nav.grund}`;
 
@@ -429,16 +450,28 @@ async function feldTxt(page, marque, wert) {
     return true;
   }, { marque, wert });
 }
+// 09.10.2026, audit 4 du LAUF 3 : la carte se cherche par son ancre
+// (`projekte.projekt`, ProjekteBereich.jsx) et par son TITRE, pas par tout
+// son texte (une autre carte peut citer la Baustelle) ; et l'on ne rend vrai
+// que si le détail OUVERT porte bien ce nom (`projekte.titel`) : écrire dans
+// le Soll d'un autre Projekt serait le défaut du TÜV du J0.
 async function projektOuvrirParNom(page, nomPartiel) {
-  return page.evaluate((nomPartiel) => {
+  const clic = await page.evaluate((nomPartiel) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const items = [...document.querySelectorAll(".kf-item.klickbar")];
-    const el = items.find((e) => n(e.innerText).includes(nomPartiel));
+    const items = [...document.querySelectorAll('[data-anker="projekte.projekt"]')];
+    const el = items.find((e) => n((e.querySelector(".kf-item-t") || {}).innerText).includes(nomPartiel));
     if (!el) return false;
     el.scrollIntoView({ block: "center" });
     el.click();
     return true;
   }, nomPartiel);
+  if (!clic) return false;
+  for (let i = 0; i < 10; i++) {
+    await warten(400);
+    const titre = await page.evaluate(() => { const t = document.querySelector('[data-anker="projekte.titel"]'); return t ? t.innerText : null; });
+    if (titre != null) return String(titre).includes(nomPartiel);
+  }
+  return false;
 }
 async function neuesProjektAnlegen(page, nom, kunde, anr) {
   const ouvert = await klickTxt(page, "Neues Projekt");
@@ -453,14 +486,18 @@ async function neuesProjektAnlegen(page, nom, kunde, anr) {
 }
 async function sollPoser(page, code, valeur) {
   return page.evaluate(({ code, valeur }) => {
+    // L'en-tête se lit dans la table de CETTE ligne : le détail en porte
+    // plusieurs, et un rang compté sur toutes les têtes du document visait
+    // une autre colonne. Aucun repli sur la première case : un code absent
+    // n'écrit rien.
     const rows = [...document.querySelectorAll("table.tbl tr")];
-    const row = rows.find((r) => (r.querySelector("td.b") || {}).innerText === "Soll (h)");
+    const row = rows.find((r) => String((r.querySelector("td.b") || {}).textContent || "").trim() === "Soll (h)");
     if (!row) return false;
-    const ths = [...document.querySelectorAll("table.tbl thead th")].map((th) => th.innerText.trim());
+    const ths = [...row.closest("table").querySelectorAll("thead th")].map((th) => th.textContent.trim());
     const idx = ths.indexOf(code);
     const inputs = [...row.querySelectorAll("input")];
-    const inp = idx > 0 ? inputs[idx - 1] : inputs[0];
-    if (!inp) return false;
+    const inp = idx > 0 ? inputs[idx - 1] : null;
+    if (!inp || inp.disabled) return false;
     inp.scrollIntoView({ block: "center" });
     const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
     inp.focus(); setter.call(inp, String(valeur));
@@ -476,11 +513,11 @@ async function sollPoser(page, code, valeur) {
 async function sollLesen(page, code) {
   return page.evaluate((code) => {
     const rows = [...document.querySelectorAll("table.tbl tr")];
-    const row = rows.find((r) => (r.querySelector("td.b") || {}).innerText === "Soll (h)");
-    const ths = [...document.querySelectorAll("table.tbl thead th")].map((th) => th.innerText.trim());
+    const row = rows.find((r) => String((r.querySelector("td.b") || {}).textContent || "").trim() === "Soll (h)");
+    const ths = row ? [...row.closest("table").querySelectorAll("thead th")].map((th) => th.textContent.trim()) : [];
     const idx = ths.indexOf(code);
     const inputs = row ? [...row.querySelectorAll("input")] : [];
-    const inp = idx > 0 ? inputs[idx - 1] : inputs[0];
+    const inp = idx > 0 ? inputs[idx - 1] : null;
     return inp ? inp.value : null;
   }, code);
 }

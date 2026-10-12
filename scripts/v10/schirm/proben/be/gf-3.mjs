@@ -3302,8 +3302,11 @@ export const GESTE = {
       ta.focus(); setter.call(ta, String(g));
       ta.dispatchEvent(new Event("input", { bubbles: true }));
       ta.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true, quelle: sel ? n(sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "") : null,
-        quellen: sel ? [...sel.options].map((x) => n(x.text)) : [] };
+      // Audit lot 1 : la Quelle est une JosanWahl (UnbestaetigtBoard.jsx l.476) :
+      // son libelle se lit sur le bouton, la liste reste inconnue (null).
+      const jw = sel ? null : erf.querySelector(".ub-erf-q .jw-wert");
+      return { ok: true, quelle: sel ? n(sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "") : (jw ? n(jw.innerText) : null),
+        quellen: sel ? [...sel.options].map((x) => n(x.text)) : null };
     }, { nm: ziel.name, g: grund });
     if (!felder.ok) return { statut: "FAIL", lu: { ziel, panneau: await schirmText(page, 600) }, grund: felder.grund };
     await warten(400);

@@ -136,6 +136,7 @@ import {
   warten, maName, DATENSATZ, schreibungenAbwarten, hatBetrag, zahl,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 // 24.09.2026 — LA SEQUENCE FINALE (JOSAN_V10_SCHLUSSSEQUENZ=spielen) : la
 // phase de verwaltung-1/-2, la garde d hote des lots master. Voir
 // `klaerungFragenImFenster` en fin de fichier.
@@ -943,7 +944,29 @@ const faelleLesen = (page) => ev(page, () => {
  *  il n a pas le droit de nommer quelqu un que la sonde n a pas voulu nommer.
  *  Quand le nom n est pas dans la liste, elle rend `ok:false` avec les
  *  premieres valeurs offertes, et l appelante rend BLOCKED. */
-const formularFuellen = (page, { name, schicht, grund }) => ev(page, ({ name, schicht, grund }) => {
+//
+//  AUDIT DU 08.10.2026 (lot 1) : la liste des Mitarbeiter est une JosanWahl
+//  (KlaerungTab.jsx, carte « Fall anlegen », `value={m.name}` : le LIBELLE est
+//  la valeur). `karte.querySelector("select")` ne la trouvait plus. Le nom se
+//  choisit d abord, en EGALITE (jamais « le premier venu », jamais une
+//  inclusion qui elirait un homonyme plus long), puis les champs texte.
+async function formularFuellen(page, args) {
+  const hauswahl = await ev(page, () => {
+    const k = document.querySelector(".kf-lt.lohn-klr .uk-karte.klr-neu");
+    return !!(k && !k.querySelector("select") && k.querySelector(".jw-knopf"));
+  });
+  if (!hauswahl) return formularFuellenRoh(page, args);
+  const r = await waehlen(page, null, { innerhalb: ".kf-lt.lohn-klr .uk-karte.klr-neu", index: 0 }, String(args.name), { genau: true, marke: "klr-mitarbeiter" });
+  if (!r.ok) {
+    return { ok: false, grund: `« ${args.name} » n est pas dans la liste des Mitarbeiter de la carte « Fall anlegen » : ${r.grund}`,
+      optionen: (r.optionen || []).slice(0, 12) };
+  }
+  await warten(300);
+  const t = await formularFuellenRoh(page, { ...args, ohneListe: true });
+  return t.ok ? { ...t, gewaehlt: r.text } : t;
+}
+
+const formularFuellenRoh = (page, { name, schicht, grund, ohneListe = false }) => ev(page, ({ name, schicht, grund, ohneListe }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const setze = (el, w) => {
     // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
@@ -963,19 +986,22 @@ const formularFuellen = (page, { name, schicht, grund }) => ev(page, ({ name, sc
   };
   const karte = document.querySelector(".kf-lt.lohn-klr .uk-karte.klr-neu");
   if (!karte) return { ok: false, grund: "la carte « Fall anlegen » (.uk-karte.klr-neu) est absente de l onglet Klaerung" };
-  const sel = karte.querySelector("select");
-  if (!sel) return { ok: false, grund: "la liste des Mitarbeiter est absente de la carte « Fall anlegen »" };
-  const opt = [...sel.options].find((x) => x.value && n(x.value) === n(name))
-    || [...sel.options].find((x) => x.value && n(x.value).includes(n(name)));
-  if (!opt) {
-    const offen = [...sel.options].filter((x) => x.value).map((x) => n(x.value));
-    return { ok: false,
-      grund: offen.length
-        ? `« ${name} » n est pas dans la liste des Mitarbeiter de la carte « Fall anlegen » : elle offre ${offen.slice(0, 8).join(", ")}${offen.length > 8 ? " …" : ""}`
-        : "la liste des Mitarbeiter ne porte aucune valeur",
-      optionen: offen.slice(0, 12) };
+  let opt = null;
+  if (!ohneListe) {
+    const sel = karte.querySelector("select");
+    if (!sel) return { ok: false, grund: "la liste des Mitarbeiter est absente de la carte « Fall anlegen »" };
+    opt = [...sel.options].find((x) => x.value && n(x.value) === n(name))
+      || [...sel.options].find((x) => x.value && n(x.value).includes(n(name)));
+    if (!opt) {
+      const offen = [...sel.options].filter((x) => x.value).map((x) => n(x.value));
+      return { ok: false,
+        grund: offen.length
+          ? `« ${name} » n est pas dans la liste des Mitarbeiter de la carte « Fall anlegen » : elle offre ${offen.slice(0, 8).join(", ")}${offen.length > 8 ? " …" : ""}`
+          : "la liste des Mitarbeiter ne porte aucune valeur",
+        optionen: offen.slice(0, 12) };
+    }
+    setze(sel, opt.value);
   }
-  setze(sel, opt.value);
   // Le champ Schicht est le seul `input.inp` de texte de la grille qui ne soit
   // pas le champ de date (DatumFeld porte la classe `inp` lui aussi).
   const felder = [...karte.querySelectorAll("input.inp")].filter((x) => x.type !== "date" && !x.readOnly);
@@ -983,8 +1009,8 @@ const formularFuellen = (page, { name, schicht, grund }) => ev(page, ({ name, sc
   const ta = karte.querySelector("textarea");
   if (!ta) return { ok: false, grund: "le champ « Grund » (textarea) est absent de la carte « Fall anlegen »" };
   setze(ta, grund);
-  return { ok: true, gewaehlt: opt.value, schichtFeld: !!felder[0] };
-}, { name, schicht, grund });
+  return { ok: true, gewaehlt: opt ? opt.value : null, schichtFeld: !!felder[0] };
+}, { name, schicht, grund, ohneListe });
 
 /** Le bouton « ⚖ Fall anlegen » de la CARTE (jamais celui d un candidat du
  *  plan, qui porte le meme texte dans `.klr-kandidat`). */
@@ -1755,8 +1781,9 @@ export const GESTE = {
     const formular = await ev(page, () => {
       const k = document.querySelector(".kf-lt.lohn-klr .uk-karte.klr-neu");
       const sel = k && k.querySelector("select");
+      const jw = k && !sel ? k.querySelector(".jw-knopf .jw-wert") : null;   // audit lot 1 : le libelle de la maison
       const ta = k && k.querySelector("textarea");
-      return { auswahl: sel ? sel.value : null, grund: ta ? ta.value : null };
+      return { auswahl: sel ? sel.value : (jw ? (jw.innerText || "").replace(/\s+/g, " ").trim() : null), grund: ta ? ta.value : null };
     });
     const lu = {
       mitarbeiter: rempli.gewaehlt, gewollt: MA_FALL, marke: MARKE, grund,

@@ -31,7 +31,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
   BERICHT_STATUS, BERICHT_SORTIERUNG, berichtStatusMeta,
-  berichtGelesenText, berichtAnlagen, anlageGroesse, darfAnlageEntfernen,
+  berichtGelesenText, berichtAnlagen, anlageGroesse, anlageEntfernenRefus,
 } from "../logic.js";
 
 /** Le libellé d'un tri, en un seul endroit — l'écran ne réinvente pas les
@@ -125,7 +125,10 @@ export function BerichtStatusAktionen({ b, aktuell, onStatus }) {
 export function BerichtAnlagen({ b, akteur = "", drole = "", onOeffnen, onEntfernen }) {
   const alle = berichtAnlagen(b).filter((a) => !a.archiviert);
   if (!alle.length) return null;
-  const darf = onEntfernen && darfAnlageEntfernen(b, akteur, drole);
+  // 12.10.2026 (M6, bl-r2) — LA MÊME DOCTRINE QUE LE LECTEUR : un retrait
+  // refusé ne disparaît pas, il se grise et porte son motif. Deux écrans
+  // montrent le même geste ; deux restitutions en feraient deux règles.
+  const entfernenRefus = anlageEntfernenRefus(b, akteur, drole);
   return (
     <div className="kf-item-z koo-wrap" data-testid="bericht-anlagen">
       {alle.map((a) => (
@@ -134,7 +137,10 @@ export function BerichtAnlagen({ b, akteur = "", drole = "", onOeffnen, onEntfer
             ? <button className="linkbtn" onClick={(e) => { e.stopPropagation(); onOeffnen(a); }}>{a.dateiName}</button>
             : a.dateiName}
           {anlageGroesse(a.groesse) ? " · " + anlageGroesse(a.groesse) : ""}
-          {darf && <button className="linkbtn no-print" title={tt("Anhang entfernen")}
+          {onEntfernen && <button className="linkbtn no-print"
+            disabled={!!entfernenRefus}
+            title={entfernenRefus ? tt(entfernenRefus) : tt("Anhang entfernen")}
+            aria-label={tt("Anhang entfernen")}
             onClick={(e) => { e.stopPropagation(); onEntfernen(a); }}> ✕</button>}
         </span>
       ))}

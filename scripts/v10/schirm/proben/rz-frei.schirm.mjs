@@ -15,6 +15,61 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, maName, baustelleName } from "./_vt2609-kampagne.mjs";
 import * as F from "./_vt2609-frei-gemeinsam.mjs";
+import { waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
+
+// ============================================================
+//  09.10.2026, AUDIT 4 DU LAUF 3 : CE QUE LA RECETTE LISAIT DE TRAVERS.
+//
+//  ① LA LISTE DES ANTRÄGE. `F.antrListeLire` lit `document.querySelector
+//  (".antr-list")`, la PREMIÈRE liste de l'écran. Or l'écran Anträge en porte
+//  deux (App.jsx, MaAntraege) : la réclamation de Leistungsnachweis
+//  (`data-testid="antr-ln-anfragen"`) passe AVANT les demandes de l'homme
+//  (`data-testid="antr-meine"`). Le jour où un LN est réclamé, la recette
+//  comptait les lignes de la réclamation, et le dépôt qu'elle venait de faire
+//  ne se relisait jamais. On lit ici la liste de l'homme, par son ancre.
+//
+//  ② LES LISTES DE CHOIX. L'« Art » du congé et les deux listes du
+//  Schicht-Tausch sont des JosanWahl depuis la clause 459 : `F.modalSelect`
+//  et `F.selectParIndex` cherchaient un `<select>` qui n'existe plus. Le
+//  geste passe par le sélecteur de la maison, et par RANG, jamais par un mot
+//  (chaque mNN porte sa langue, et le libellé passe par tt()).
+//
+//  ③ LE KRAFTSTOFF HORS PLAN. Depuis la clause 419 il n'y a plus qu'UN
+//  `.kfs-opt` (« Schicht ») ; la sortie du plan est une liste fermée de motifs
+//  ancrés `kraftstoff.motiv-<id>`. Le second `.kfs-opt` n'existait plus.
+// ============================================================
+async function antrMeineLire(page) {
+  return page.evaluate(() => {
+    const list = document.querySelector('[data-testid="antr-meine"]');
+    if (!list) return { lignes: [] };
+    return { lignes: [...list.querySelectorAll(".antr-item")].map((it) => (it.innerText || "").replace(/\s+/g, " ").trim()) };
+  });
+}
+
+/** Le rang de la première option LIBRE d'une liste (la première ligne des
+ *  deux listes du Tausch est une invite désactivée, Décision 37), ou de
+ *  celle qui porte `contient`. Rend { ok, i, grund }. */
+async function rangLibre(page, cible, contient = null) {
+  const lu = await wahlOptionenLesen(page, cible);
+  if (!lu.ok) return { ok: false, grund: lu.grund };
+  const opts = lu.optionen || [];
+  const i = opts.findIndex((x) => !x.gesperrt && (!contient || String(x.text || "").includes(contient)));
+  if (i < 0) return { ok: false, grund: `aucune option libre${contient ? ` portant « ${contient} »` : ""}, options vues :${JSON.stringify(opts.map((x) => x.text).slice(0, 12))}` };
+  return { ok: true, i };
+}
+async function wahlLibre(page, cible, contient = null) {
+  const r = await rangLibre(page, cible, contient);
+  if (!r.ok) return r;
+  const w = await waehlen(page, null, cible, r.i);
+  return w.ok ? { ok: true, texte: w.text, art: w.art } : { ok: false, grund: w.grund };
+}
+
+/** Une ligne d'Antrag couvre-t-elle le jour `tag` ? La ligne écrit
+ *  « von→bis » en ISO (MaAntraege). */
+function couvre(ligne, tag) {
+  const m = /(\d{4}-\d{2}-\d{2})→(\d{4}-\d{2}-\d{2})/.exec(String(ligne || ""));
+  return m ? (m[1] <= tag && tag <= m[2]) : String(ligne || "").includes(tag);
+}
 
 async function fermerErstLogin(page) {
   return page.evaluate(() => { const b = document.querySelector(".fl-skip"); if (!b) return false; b.click(); return true; });
@@ -132,7 +187,7 @@ const AKTIONEN = {
   // Antrag Gespräch (modale "gespraech", pas de date : un seul textarea).
   antrag_gespraech: async (page, p) => {
     await F.maTab(page, F.MA_TAB.antr);
-    const avant = await F.antrListeLire(page);
+    const avant = await antrMeineLire(page);
     const ouvert = await F.klickIcone(page, ".antr-btns", "💬");
     if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: "porte « 💬 » (Gespräch) absente de l'écran Anträge" };
     await warten(700);
@@ -141,7 +196,7 @@ const AKTIONEN = {
     const envoye = await F.modalSenden(page);
     if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton d'envoi de la modale Gespräch introuvable ou inactif" };
     await warten(1800);
-    const apres = await F.antrListeLire(page);
+    const apres = await antrMeineLire(page);
     const ok = apres.lignes.length > avant.lignes.length && apres.lignes.some((l) => l.includes("💬"));
     return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres }, grund: ok ? "" : "la liste des Anträge ne relit pas une nouvelle ligne 💬" };
   },
@@ -149,7 +204,7 @@ const AKTIONEN = {
   // Sonstiger Antrag (modale "sonstige", data-testid stable).
   antrag_sonstige: async (page, p) => {
     await F.maTab(page, F.MA_TAB.antr);
-    const avant = await F.antrListeLire(page);
+    const avant = await antrMeineLire(page);
     const ouvert = await F.klickIcone(page, ".antr-btns", "📝");
     if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: "porte « 📝 » (Sonstiger Antrag) absente de l'écran Anträge" };
     await warten(700);
@@ -159,7 +214,7 @@ const AKTIONEN = {
     const envoye = await F.modalSenden(page);
     if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton d'envoi de la modale Sonstiger Antrag introuvable ou inactif" };
     await warten(1800);
-    const apres = await F.antrListeLire(page);
+    const apres = await antrMeineLire(page);
     const ok = apres.lignes.length > avant.lignes.length && apres.lignes.some((l) => l.includes("📝"));
     return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres }, grund: ok ? "" : "la liste des Anträge ne relit pas une nouvelle ligne 📝" };
   },
@@ -169,7 +224,7 @@ const AKTIONEN = {
   // ligne ne porte pas "📎".
   krankmeldung_sans_au: async (page, p) => {
     await F.maTab(page, F.MA_TAB.antr);
-    const avant = await F.antrListeLire(page);
+    const avant = await antrMeineLire(page);
     const iso = p.datumIso;
     const ouvert = await F.klickIcone(page, ".antr-btns", "🤒");
     if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: "porte « 🤒 » (Krankmeldung) absente de l'écran Anträge" };
@@ -180,7 +235,7 @@ const AKTIONEN = {
     const envoye = await F.modalSenden(page);
     if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton d'envoi de la modale Krankmeldung introuvable ou inactif (aucun fichier AU n'a été joint, volontairement)" };
     await warten(1800);
-    const apres = await F.antrListeLire(page);
+    const apres = await antrMeineLire(page);
     const ligne = apres.lignes.find((l) => l.includes(iso) && l.includes("🤒"));
     const ok = !!ligne;
     const sansAu = ligne ? !ligne.includes("📎") : null;
@@ -195,10 +250,14 @@ const AKTIONEN = {
     const ouvert = await F.klickIcone(page, ".antr-btns", "🔄");
     if (!ouvert) return { statut: "BLOCKED", lu: null, grund: "porte « 🔄 » (Schicht-Tausch) absente de l'écran Anträge" };
     await warten(900);
-    const schicht = await F.selectParIndex(page, ".fp-form select", 0);
-    if (!schicht.ok) return { statut: "BLOCKED", lu: { schicht }, grund: `select « Welche Schicht » : ${schicht.grund}` };
-    const kollege = await F.selectParIndex(page, ".fp-form select", 1, p.kollegeNom || null);
-    if (!kollege.ok) return { statut: "BLOCKED", lu: { schicht, kollege }, grund: `select « Tausch mit » : ${kollege.grund}` };
+    // Les deux listes sont des JosanWahl (MaSonstigeAntraege.jsx) dont la
+    // première ligne est une invite désactivée : on prend la première option
+    // LIBRE, ou celle qui porte le nom du collègue que le geste nomme.
+    const schicht = await wahlLibre(page, { innerhalb: ".fp-form", index: 0 });
+    if (!schicht.ok) return { statut: "BLOCKED", lu: { schicht }, grund: `liste « Welche Schicht » : ${schicht.grund}` };
+    await warten(300);
+    const kollege = await wahlLibre(page, { innerhalb: ".fp-form", index: 1 }, p.kollegeNom || null);
+    if (!kollege.ok) return { statut: "BLOCKED", lu: { schicht, kollege }, grund: `liste « Tausch mit » : ${kollege.grund}` };
     const grund = p.grund || "Tausch — test VT2609 (geste libre)";
     await F.tauschGrundEcrire(page, grund);
     await warten(400);
@@ -251,8 +310,10 @@ const AKTIONEN = {
   krank_arbeit_beobachtung: async (page, p) => {
     await F.maTab(page, F.MA_TAB.antr);
     await warten(400);
-    const antrage = await F.antrListeLire(page);
-    const krankLigne = antrage.lignes.find((l) => l.includes("🤒") && l.includes(p.tag));
+    const antrage = await antrMeineLire(page);
+    // « couvrant le jour » : la ligne écrit von→bis ; un congé de maladie
+    // ouvert la veille couvre aussi ce jour-là.
+    const krankLigne = antrage.lignes.find((l) => l.includes("🤒") && couvre(l, p.tag));
     await F.maTab(page, F.MA_TAB.plan);
     await warten(400);
     const carte = await F.planCarteLesen(page, { tag: p.tag, baustelle: p.baustelle, von: p.von });
@@ -349,9 +410,10 @@ const AKTIONEN = {
     // Relecture : le fil Disposition (même chat, topic "Problem").
     await F.maTab(page, F.MA_TAB.chat);
     await warten(400);
-    await page.evaluate(() => { const b = [...document.querySelectorAll("nav.seg2 button, .seg2 button")].find((x) => /Disposition/i.test(x.innerText) || x.className.includes("")); });
-    // Le segment "Disposition" est le second bouton de .seg2 (App.jsx l.14324).
-    await page.evaluate(() => { const btns = document.querySelectorAll(".seg2 button"); if (btns[1]) btns[1].click(); });
+    // Le segment « Disposition » est le second bouton du `.seg2` du CHAT
+    // (MaChat, App.jsx : « 👥 Schichten » puis « Disposition ») ; le premier
+    // `.seg2` du document peut appartenir à un autre bloc.
+    await page.evaluate(() => { const btns = document.querySelectorAll(".chatwrap > .seg2 button"); if (btns[1]) btns[1].click(); });
     await warten(700);
     const bulles = await attendreFait(async () => {
       const b = await F.chatBullesLire(page);
@@ -472,7 +534,7 @@ const AKTIONEN = {
   // produire qu'UN SEUL Antrag (verrou sendetRef, App.jsx AntragModal).
   double_clic: async (page, p) => {
     await F.maTab(page, F.MA_TAB.antr);
-    const avant = await F.antrListeLire(page);
+    const avant = await antrMeineLire(page);
     const ouvert = await F.klickIcone(page, ".antr-btns", "📝");
     if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: "porte « 📝 » (Sonstiger Antrag) absente" };
     await warten(700);
@@ -486,7 +548,7 @@ const AKTIONEN = {
       if (b) { b.click(); b.click(); }
     });
     await warten(2500);
-    const apres = await F.antrListeLire(page);
+    const apres = await antrMeineLire(page);
     const occurrences = apres.lignes.filter((l) => l.includes(texte)).length;
     const ok = occurrences === 1;
     return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres, occurrences }, grund: ok ? "" : `${occurrences} ligne(s) trouvée(s) pour le même Antrag après un double clic (1 attendue)` };
@@ -495,7 +557,7 @@ const AKTIONEN = {
   // Krank hors ligne (M12) puis déconnexion — offline queue + logout.
   krank_offline_logout: async (page, p) => {
     await F.maTab(page, F.MA_TAB.antr);
-    const avant = await F.antrListeLire(page);
+    const avant = await antrMeineLire(page);
     let offlineOk = true;
     try { await page.setOfflineMode(true); } catch (e) { offlineOk = false; }
     const ouvert = await F.klickIcone(page, ".antr-btns", "🤒");
@@ -515,7 +577,7 @@ const AKTIONEN = {
     }));
     try { await page.setOfflineMode(false); offlineOk = offlineOk && true; } catch { offlineOk = false; }
     await warten(2000);
-    const apresReconnexion = await F.antrListeLire(page);
+    const apresReconnexion = await antrMeineLire(page);
     const ligneApparue = apresReconnexion.lignes.find((l) => l.includes(iso) && l.includes("🤒"));
 
     // Déconnexion (icône de sortie de l'en-tête, App.jsx l.13165-13166).
@@ -565,18 +627,21 @@ const AKTIONEN = {
     // Un compte qui porte déjà des Anfragen ouvre d'abord LEUR LISTE
     // (« Meine Anfragen ») : il faut « + Neue Anfrage » pour atteindre le
     // Stepper (KraftstoffBereich.jsx, pas KraftstoffAnfrage.jsx directement).
+    // Par l'ancre, pas par le mot : le libellé passe par tt() et chaque mNN
+    // porte sa langue (KraftstoffBereich.jsx).
     await page.evaluate(() => {
-      const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-      const b = [...document.querySelectorAll("button")].find((x) => n(x.innerText).includes("Neue Anfrage"));
-      if (b) b.click();
+      const b = document.querySelector('[data-anker="kraftstoff.neue-anfrage"]');
+      if (b && !b.disabled) b.click();
     });
     await warten(900);
-    // Bascule en « Besonderheit » (2e bouton .kfs-opt : « Material abholen »)
-    // — évite de dépendre d'une Schicht confirmée existante.
+    // Hors plan, motif « Materialabholung » : évite de dépendre d'une Schicht
+    // confirmée existante. Depuis la clause 419 ce n'est plus un second
+    // `.kfs-opt` mais un motif de la liste fermée, ancré
+    // `kraftstoff.motiv-materialabholung` (KraftstoffAnfrage.jsx).
     const bascule = await page.evaluate(() => {
-      const opts = [...document.querySelectorAll("button.kfs-opt")];
-      if (opts.length < 2) return false;
-      opts[1].click(); return true;
+      const b = document.querySelector('[data-anker="kraftstoff.motiv-materialabholung"]');
+      if (!b) return false;
+      b.click(); return true;
     });
     if (!bascule) {
       const diag = await page.evaluate(() => ({
@@ -584,7 +649,7 @@ const AKTIONEN = {
         kfsSchicht: document.querySelectorAll(".kfs-schicht").length,
         kfsOpt: document.querySelectorAll(".kfs-opt").length,
       }));
-      return { statut: "BLOCKED", lu: { diag }, grund: `boutons .kfs-opt (Schicht/Besonderheit) introuvables — étape ① inattendue (diagnostic : ${JSON.stringify(diag)})` };
+      return { statut: "BLOCKED", lu: { diag }, grund: `motif hors plan « kraftstoff.motiv-materialabholung » introuvable, étape ① inattendue (diagnostic : ${JSON.stringify(diag)})` };
     }
     await warten(500);
     const zielTexte = p.zielAdresse || ("Lager Nürnberg, Teststr. " + Date.now().toString().slice(-4) + " (VT2609 brouillon)");
@@ -744,13 +809,18 @@ const AKTIONEN = {
  *  Fortbildung/Sonstiges — valeur brute, jamais traduite). */
 async function antragUrlaubArt(page, p, art, icone) {
   await F.maTab(page, F.MA_TAB.antr);
-  const avant = await F.antrListeLire(page);
+  const avant = await antrMeineLire(page);
   const ouvert = await F.klickIcone(page, ".antr-btns", icone);
   if (!ouvert) return { statut: "BLOCKED", lu: { avant }, grund: `porte « ${icone} » (Urlaub) absente de l'écran Anträge` };
   await warten(700);
   if (art !== "Urlaub") {
-    const artOk = await F.modalSelect(page, 0, art);
-    if (!artOk) return { statut: "FAIL", lu: { avant }, grund: `option Art="${art}" introuvable dans le <select>` };
+    // L'« Art » est une JosanWahl (App.jsx, AntragModal) dont les options
+    // passent par tt() : on la vise par son RANG dans la liste fixe du
+    // composant, jamais par le mot, qui change avec la langue de l'homme.
+    const rang = ["Urlaub", "Unbezahlt frei", "Fortbildung", "Sonstiges"].indexOf(art);
+    const artOk = rang < 0 ? { ok: false, grund: `Art « ${art} » absente de la liste fixe du composant` }
+      : await waehlen(page, null, { innerhalb: ".modal-bg", index: 0 }, rang);
+    if (!artOk.ok) return { statut: "FAIL", lu: { avant, artOk }, grund: `liste « Art » : ${artOk.grund}` };
   }
   const pose = await F.modalDatum(page, 0, p.datumIso);
   if (!pose) return { statut: "FAIL", lu: { avant }, grund: "champ date « Von » introuvable" };
@@ -758,7 +828,7 @@ async function antragUrlaubArt(page, p, art, icone) {
   const envoye = await F.modalSenden(page);
   if (!envoye) return { statut: "FAIL", lu: { avant }, grund: "bouton d'envoi de la modale Urlaub introuvable ou inactif" };
   await warten(1800);
-  const apres = await F.antrListeLire(page);
+  const apres = await antrMeineLire(page);
   const ligne = apres.lignes.find((l) => l.includes(p.datumIso) && l.includes(icone) && (art === "Urlaub" || l.includes(art)));
   const ok = !!ligne;
   return { statut: ok ? "PASS" : "FAIL", lu: { avant, apres, ligne }, grund: ok ? "" : `l'écran Anträge ne relit pas la demande (${art}, ${p.datumIso})` };
@@ -793,7 +863,11 @@ export const probe = {
         const fn = AKTIONEN[aktion];
         if (!fn) { gesteErgebnis(o, g, "BLOCKED", null, `aktion inconnue de rz-frei : « ${aktion} »`); continue; }
         if (g.uhr) { await uhrSetzen(page, g.uhr); await warten(200); }
-        const params = { ...(g.params || {}), base: o.base };
+        // Le jour du geste vit sur le geste (`g.tag`) ; les lecteurs de la
+        // carte du jour le cherchent dans `p.tag`. Sans lui, ils retombaient
+        // sur la carte marquée « today », qui n'est le bon jour que si
+        // l'horloge a été posée.
+        const params = { tag: g.tag, ...(g.params || {}), base: o.base };
         // 11.09.2026 — « Execution context was destroyed » n'est pas un verdict.
         // Le premier evaluate qui suit le chargement de l'app tombe parfois
         // pendant une navigation interne (défaut d'instrument déjà consigné,

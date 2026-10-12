@@ -156,7 +156,7 @@ import {
 import { naviZu } from "../_a9-navi.mjs";
 // CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
 // choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
-import { wocheLesen, wocheSetzen } from "../_hauswahl.mjs";
+import { wocheLesen, wocheSetzen, waehlen, lireWahl } from "../_hauswahl.mjs";
 // 24.09.2026 — la fenetre de la sequence finale (chaine S, gestes de masse).
 import { fensterPruefen, ketteSLesen, ketteSSchreiben } from "./_schluss-fenster.mjs";
 import {
@@ -1790,11 +1790,17 @@ const erfassenPanel = (page, name) => page.evaluate((name) => {
   const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
   const p = r ? r.querySelector(".ub-erf") : null;
   if (!p) return null;
+  // AUDIT DU 08.10.2026 (lot 1) : la Quelle est une JosanWahl
+  // (UnbestaetigtBoard.jsx l.476) ; ses options n existent que feuille
+  // ouverte. Sur la forme de la maison on lit le LIBELLE affiche, et la liste
+  // des canaux reste `null` (inconnue, pas vide).
   const sel = p.querySelector("select.inp");
+  const jw = p.querySelector(".ub-erf-q .jw-wert");
   return {
     kopf: n((p.querySelector(".ub-erf-h") || {}).innerText),
-    quellen: sel ? [...sel.options].map((o) => o.value) : [],
-    quelle: sel ? sel.value : null,
+    quellen: sel ? [...sel.options].map((o) => o.value) : null,
+    quelle: sel ? sel.value : (jw ? n(jw.innerText) : null),
+    quelleArt: sel ? "nativ" : (jw ? "hauswahl" : null),
     grund: (() => { const t = p.querySelector("textarea"); return t ? t.value : null; })(),
     knoepfe: [...p.querySelectorAll(".ub-erf-row button")].map((b) => ({
       text: n(b.innerText), klasse: String(b.className || ""), gesperrt: !!b.disabled, titel: b.getAttribute("title") || "" })),
@@ -1802,20 +1808,35 @@ const erfassenPanel = (page, name) => page.evaluate((name) => {
   };
 }, name);
 
-const panelFeldSetzen = (page, name, was, wert) => page.evaluate(({ name, was, wert }) => {
+/** L ordre des canaux, recopie de src/modules/bestaetigung/versionierung.js
+ *  l.183 (BESTAETIGUNG_QUELLEN) : la feuille de la JosanWahl les rend dans cet
+ *  ordre (UnbestaetigtBoard.jsx l.478), et leur LIBELLE passe par `tt()`.
+ *  Le RANG est donc la seule clef qui vaut dans les six langues. */
+const UB_QUELLEN = ["app", "whatsapp", "telefon", "manuell", "tausch"];
+
+// AUDIT DU 08.10.2026 (lot 1) : la Quelle n est plus un <select> natif
+// (clause 459). L ancien geste cherchait `select.inp`, ne le trouvait pas,
+// rendait { ok:false } que les appelants ne lisaient pas, et la reponse
+// partait avec le canal par defaut au lieu de « telefon ». Le canal se pose
+// desormais par waehlen(), dans le panneau de LA ligne de l homme, par son
+// rang, et se relit sur le bouton.
+const panelFeldSetzen = async (page, name, was, wert) => {
+  if (was === "quelle") {
+    const rang = UB_QUELLEN.indexOf(String(wert));
+    if (rang < 0) return { ok: false, grund: `le canal « ${wert} » n est pas un canal de la maison (${UB_QUELLEN.join(", ")})` };
+    const r = await waehlen(page, null,
+      { innerhalb: { sel: ".ub .ub-row", textSel: ".ub-name b", text: name, innen: ".ub-erf" }, index: 0 },
+      rang, { marke: "ub-quelle" });
+    return r.ok ? { ok: true, art: r.art, text: r.text, rang } : { ok: false, art: r.art || null, grund: r.grund };
+  }
+  return panelGrundSetzen(page, name, wert);
+};
+
+const panelGrundSetzen = (page, name, wert) => page.evaluate(({ name, wert }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const r = [...document.querySelectorAll(".ub .ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).innerText) === n(name));
   const p = r ? r.querySelector(".ub-erf") : null;
   if (!p) return { ok: false, grund: "le panneau de saisie n est pas ouvert" };
-  if (was === "quelle") {
-    const sel = p.querySelector("select.inp");
-    if (!sel) return { ok: false, grund: "le selecteur de canal (Quelle) manque au panneau" };
-    const opt = [...sel.options].find((o) => o.value === String(wert));
-    if (!opt) return { ok: false, grund: `le canal « ${wert} » n est pas offert`, angeboten: [...sel.options].map((o) => o.value) };
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true };
-  }
   const ta = p.querySelector("textarea");
   if (!ta) return { ok: false, grund: "le champ Grund manque au panneau" };
   ta.focus();
@@ -1823,7 +1844,7 @@ const panelFeldSetzen = (page, name, was, wert) => page.evaluate(({ name, was, w
   ta.dispatchEvent(new Event("input", { bubbles: true }));
   ta.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true };
-}, { name, was, wert });
+}, { name, wert });
 
 /** Le « ✓ » d UNE Schicht du panneau : la ligne `.ub-erf-s` dont le
  *  libelle (`schichtLabel` = « Do 08:00-16:00 · <chantier> »,
@@ -2515,6 +2536,8 @@ async function hubBestaetigen(page, o, g, name, { nurSamstag = false } = {}) {
         const panel = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
         if (!panel.ok) return { ok: false, grund: `le panneau de « ${name} » ne s ouvre pas`, schritte };
         const q = await panelFeldSetzen(page, name, "quelle", "telefon");
+        if (!q.ok) return { ok: false, grund: `« ${name} » : le canal « telefon » ne se pose pas : ${q.grund}`, schritte };
+        await o.attendre(400);
         await panelFeldSetzen(page, name, "grund", grund);
         await o.attendre(500);
         const vorFile = ((await boardLesen(page)) || { rueck: [] }).rueck.filter((r) => norm(r.name) === norm(name)).length;
@@ -3620,17 +3643,28 @@ export const GESTE = {
         if (eingaben.length < 2) return { ok: false, grund: `le formulaire rend ${eingaben.length} champ(s) texte au lieu de deux (Baustelle, Betreff)` };
         setz(eingaben[0], baustelle);
         setz(eingaben[1], betreff);
-        const sel = f.querySelector(".st-verursacher select.inp");
-        let genannt = null;
-        if (sel) {
-          const opt = [...sel.options].find((x) => x.value);
-          if (opt) { setz(sel, opt.value); genannt = (opt.text || "").trim(); }
-        }
-        return { ok: true, baustelle, betreff, genannt, kandidaten: sel ? sel.options.length - 1 : 0 };
+        return { ok: true, baustelle, betreff, genannt: null, kandidaten: null };
       }, { baustelle: kastenName, betreff });
       schritte.formular = form;
       if (!form.ok) return { statut: "BLOCKED", lu: schritte, grund: form.grund };
       await o.attendre(600);
+      // AUDIT DU 08.10.2026 (lot 1) : la liste des Betroffene est une
+      // JosanWahl (StellungnahmeBereich.jsx l.86) dont la valeur reste « »
+      // apres le choix : l option AJOUTE une pastille `.st-chips .team-pill`
+      // et le bouton revient au libelle d invite. Le premier homme est la
+      // ligne de rang 1 (rang 0 = « Mitarbeiter auswählen … ») ; le choix se
+      // relit sur la PASTILLE, pas sur le bouton.
+      {
+        const r = await waehlen(page, null, { innerhalb: ".st-formular .st-verursacher", index: 0 }, 1, { marke: "st-verursacher" });
+        const gewollt = r.gewollt || r.text || null;
+        await o.attendre(400);
+        const pille = gewollt ? await page.evaluate((nm) => {
+          const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          return [...document.querySelectorAll(".st-formular .st-chips .team-pill")].some((b) => n2(b.innerText).includes(n2(nm)));
+        }, gewollt) : false;
+        form.genannt = pille ? gewollt : null;
+        form.verursacher_wahl = { ok: r.ok, art: r.art || null, text: gewollt, pille, grund: pille ? null : r.grund };
+      }
 
       await toastsHolen(page);
       const gespeichert = await page.evaluate(() => {
@@ -4186,6 +4220,8 @@ export const GESTE = {
     if (!panel) return { statut: "FAIL", lu: { woche: w, name }, grund: "le clic sur « 💬 Rückmeldung erfassen » n ouvre aucun panneau (.ub-erf)" };
 
     const quelle = await panelFeldSetzen(page, name, "quelle", "telefon");
+    if (!quelle.ok) return { statut: "BLOCKED", lu: { woche: w, name, panel }, grund: `le canal « telefon » ne se pose pas dans le panneau : ${quelle.grund}` };
+    await o.attendre(400);
     const grundText = `VT2609 BE · telefonisch bestätigt (Probe ${new Date().toISOString().slice(0, 10)})`;
     const grundGesetzt = await panelFeldSetzen(page, name, "grund", grundText);
     await o.attendre(600);
@@ -4337,6 +4373,8 @@ export const GESTE = {
         const panel = await bis(async () => erfassenPanel(page, name), { sekunden: 30, pas: 400 });
         if (!panel.ok) return { statut: "BLOCKED", grund: `le panneau « Rückmeldung erfassen » de « ${name} » ne s ouvre pas en ${panel.s} s` };
         vorbedingung.quelle = await panelFeldSetzen(page, name, "quelle", "telefon");
+        if (!vorbedingung.quelle.ok) return { statut: "BLOCKED", grund: `le canal « telefon » ne se pose pas dans le panneau de « ${name} » : ${vorbedingung.quelle.grund}` };
+        await o.attendre(400);
         vorbedingung.grund = await panelFeldSetzen(page, name, "grund", motiv);
         await o.attendre(600);
         const erf = await schichtBestaetigenTag(page, name, platz.tag, k.titel);
@@ -4499,6 +4537,8 @@ export const GESTE = {
       if (!auf.ok) return { statut: "BLOCKED", lu: { woche: w, name: kandidat, schritte }, grund: `la precondition n a pas pu etre posee : ${auf.grund}` };
       await o.attendre(900);
       schritte.quelle = await panelFeldSetzen(page, kandidat, "quelle", "telefon");
+      if (!schritte.quelle.ok) return { statut: "BLOCKED", lu: { woche: w, name: kandidat, schritte }, grund: `le canal « telefon » ne se pose pas dans le panneau : ${schritte.quelle.grund}` };
+      await o.attendre(400);
       schritte.grund = await panelFeldSetzen(page, kandidat, "grund", "VT2609 BE · Rückmeldung zum Verwerfen (Probe)");
       await o.attendre(600);
       const klick = await schichtBestaetigen(page, kandidat, k.titel);
@@ -4640,6 +4680,29 @@ export const GESTE = {
 //  position materielle posee par la cascade a ete retiree par
 //  material-kaskade-storno lui-meme (« Position entfernen » puis menage).
 // ============================================================
+// AUDIT DU 08.10.2026 (lot 1) · LE STATUT DU JOUR EST UNE JOSANWAHL.
+// `.k2-foot select.st-sel` n existe plus (App.jsx l.10717 :
+// `<JosanWahl className="k2-in st-sel">`, clause 459) : les deux gestes du
+// Storno sortaient BLOCKED « le selecteur manque » sur un Kasten sain. La
+// VALEUR « Storniert » n est plus lisible dans le DOM ; son libelle est
+// `tt("Storniert")`, egal a la valeur en allemand, et « — Status — » dit la
+// valeur vide. Le choix exige l EGALITE (opts.genau), et se relit sur le
+// bouton. Un poste dans une autre langue sort BLOCKED en le disant.
+const STATUS_LEER_TEXT = "— Status —";
+async function tagStatusWahl(page, ab, setzen) {
+  const cible = { innerhalb: { sel: "#k2-detail .k2-day", index: ab, innen: ".k2-foot" }, index: 0 };
+  const lu = await lireWahl(page, cible);
+  if (!lu.ok) return { ok: false, grund: `le selecteur de statut du jour n° ${ab} (.k2-foot .st-sel) ne se lit pas : ${lu.grund}` };
+  const wertVon = (t) => (lu.art === "nativ" ? String(lu.wert || "") : (norm(t) === STATUS_LEER_TEXT ? "" : norm(t)));
+  const vorher = wertVon(lu.text);
+  if (!setzen) return { ok: true, wert: vorher, aus: !!lu.gesperrt, art: lu.art };
+  if (lu.gesperrt) return { ok: false, wert: vorher, grund: "le selecteur de statut est ferme (lecture seule : nurLesen)" };
+  const r = await waehlen(page, null, cible, lu.art === "nativ" ? { wert: "Storniert", text: "Storniert" } : "Storniert",
+    { genau: true, marke: "k2-tag-status" });
+  if (!r.ok) return { ok: false, wert: vorher, art: r.art || null, grund: `« Storniert » ne se choisit pas : ${r.grund}` };
+  return { ok: true, vorher, wert: lu.art === "nativ" ? String(r.wert || "") : norm(r.text), art: r.art };
+}
+
 const STORNO_KASTEN = "BE-MAT1 Stornokasten";
 const stornoKastenTitel = (g) => `${STORNO_KASTEN} ${tagVon(g)}`;
 
@@ -4651,22 +4714,7 @@ async function stornoKastenSichern(page, o, g) {
   if (!aw.ok) return { ...r, ok: false, grund: aw.grund };
   r.pose = await beKastenPosieren(page, o, g, titel, d);
   if (!r.pose.ok) return { ...r, ok: false, grund: r.pose.grund };
-  const statusWahl = (ab, setzen) => page.evaluate(({ ab, setzen }) => {
-    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
-    if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten ouvert` };
-    const sel = tg.querySelector(".k2-foot select.st-sel");
-    if (!sel) return { ok: false, grund: "le selecteur de statut du jour (.k2-foot select.st-sel) manque" };
-    const vorher = String(sel.value || "");
-    if (!setzen) return { ok: true, wert: vorher, aus: !!sel.disabled };
-    if (sel.disabled) return { ok: false, wert: vorher, grund: "le selecteur de statut est ferme (lecture seule : nurLesen)" };
-    // La VALEUR de l option est la donnee (STATUS, App.jsx) ; son libelle passe par tt().
-    const opt = [...sel.options].find((x) => x.value === "Storniert");
-    if (!opt) return { ok: false, wert: vorher, grund: `aucune option de valeur « Storniert » (${[...sel.options].map((x) => x.value).join(" | ")})` };
-    sel.scrollIntoView({ block: "center", behavior: "instant" });
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, "Storniert");
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true, vorher, wert: String(sel.value || "") };
-  }, { ab, setzen });
+  const statusWahl = (ab, setzen) => tagStatusWahl(page, ab, setzen);
   const oeffnen = async () => {
     const auf = await kastenAufTitel(page, o, titel, d);
     if (!auf.ok) return { ok: false, grund: auf.grund };
@@ -4846,22 +4894,7 @@ export const SAAT = {
       if (!ab.ok) { await kastenSchliessen(page); return { ok: false, grund: ab.grund }; }
       return { ok: true, ab: ab.index };
     };
-    const statusSel = (ab, setzen) => page.evaluate(({ ab, setzen }) => {
-      const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
-      if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten ouvert` };
-      const sel = tg.querySelector(".k2-foot select.st-sel");
-      if (!sel) return { ok: false, grund: "le selecteur de statut du jour (.k2-foot select.st-sel) manque" };
-      const vorher = String(sel.value || "");
-      if (!setzen) return { ok: true, wert: vorher, aus: !!sel.disabled };
-      if (sel.disabled) return { ok: false, wert: vorher, grund: "le selecteur de statut est ferme (lecture seule : nurLesen)" };
-      // La VALEUR de l option est la donnee (STATUS, App.jsx) ; son libelle passe par tt().
-      const opt = [...sel.options].find((x) => x.value === "Storniert");
-      if (!opt) return { ok: false, wert: vorher, grund: `aucune option de valeur « Storniert » (${[...sel.options].map((x) => x.value).join(" | ")})` };
-      sel.scrollIntoView({ block: "center", behavior: "instant" });
-      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, "Storniert");
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true, vorher, wert: String(sel.value || "") };
-    }, { ab, setzen });
+    const statusSel = (ab, setzen) => tagStatusWahl(page, ab, setzen);
 
     const w1 = await oeffnen();
     if (!w1.ok) return { statut: "BLOCKED", lu: { titel, spalte: d2 }, grund: `le vendredi du Probekasten ne s ouvre pas : ${w1.grund}` };
