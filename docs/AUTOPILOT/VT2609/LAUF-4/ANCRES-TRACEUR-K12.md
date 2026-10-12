@@ -4,9 +4,9 @@
 
 Base : `origin/v2-socle` à `0e7437f88`, branche `lauf4-k16v-video`. Le traceur et son journal de travail vivent dans mon scratchpad, hors dépôt ; seul ce document et le JSON qui l'accompagne (`ANCRES-TRACEUR-K12.json`) sont livrés.
 
-## Les 27 « sans ancre dans l'app » — famille « écrans à construire » (décision de Wilfrid)
+## Les 31 « sans ancre dans l'app » — famille « écrans à construire » (décision de Wilfrid)
 
-Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 27 portes. Ce ne sont pas des ancres à chercher plus longtemps ; la coordination les route comme la même famille que les 17 jamais câblés de l'après-test. Une ligne chacune, pour lire la décision d'un regard — le geste, le module, la porte qui l'attend.
+Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 31 portes (certaines n'ont qu'un semis/migration ou qu'un passage automatique comme appelant). Ce ne sont pas des ancres à chercher plus longtemps ; la coordination les route comme la même famille que les 17 jamais câblés de l'après-test. Une ligne chacune, pour lire la décision d'un regard.
 
 | Porte | Module | Le geste voudrait… | Porte définie (fichier:ligne) |
 |---|---|---|---|
@@ -21,7 +21,11 @@ Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 27 por
 | `dokumentAblage.speichern` | lib | Mettre à jour un brouillon de fiche déjà composée (refuse un document figé/signé) | `src/lib/dokument/ablage.js:563` |
 | `dokumentationRepository.archivieren` | dokumentation | Archiver une Dokumentation (dépose le PDF au Datencenter) | `src/modules/dokumentation/repository.js:1031` |
 | `dokumentregisterRepository.ablegen` | datencenter | Déposer une fiche au registre de documents (rejoué = complète, ne recrée rien) | `src/modules/datencenter/registerRepository.js:221` |
+| `dokumentregisterRepository.ablegenViele` | datencenter | Déposer plusieurs fiches au registre en un seul passage (le semis les y range) | `src/modules/datencenter/registerRepository.js:297` |
 | `dokumentregisterRepository.ficheZuruecknehmen` | datencenter | Retirer une fiche du registre, motif obligatoire | `src/modules/datencenter/registerRepository.js:268` |
+| `dokumentregisterZeigerRepository.zeigerSchliessen` | datencenter | Clôturer un rattachement (Zeiger) entre une pièce et son dossier, motif obligatoire | `src/modules/datencenter/planAusfuehrung.js:58` |
+| `dokumentregisterZeigerRepository.zeigerSetzen` | datencenter | Poser un rattachement (Zeiger) entre une pièce du registre et un dossier | `src/modules/datencenter/registerRepository.js:348` |
+| `dokumentregisterZeigerRepository.zeigerSetzenViele` | datencenter | Poser plusieurs rattachements (Zeiger) en un seul passage (le semis les y range) | `src/modules/datencenter/registerRepository.js:484` |
 | `dokumentregisterZeigerRepository.zeigerWiederOeffnen` | datencenter | Rouvrir un rattachement (Zeiger) clos, motif obligatoire | `src/modules/datencenter/registerRepository.js:425` |
 | `fahrgemeinschaftRepository.fahrerZurueck` | fahrgemeinschaft | Annuler un constat « conducteur absent », le conducteur reprend sa place | `src/modules/fahrgemeinschaft/repository.js:478` |
 | `fahrgemeinschaftenRepository.fahrerAusgefallen` | fahrgemeinschaft | Signaler un conducteur absent (variante du profil fahrgemeinschaft) | `src/modules/fahrgemeinschaft/repository.js:1037` |
@@ -42,9 +46,9 @@ Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 27 por
 
 | État | Portes | Ce que ça veut dire |
 |---|---|---|
-| **RÉSOLU** | 17 | Ancre vérifiée en source, à la main, preuve `fichier:ligne` |
-| **CHAÎNE NON RÉSOLUE** | 127 | Un appel réel de la porte existe (fichier:ligne donné) ; 18 déjà vérifiées à la main dans ce paquet (constat écrit — souvent « bouton réel, aucune ancre posée »), 109 restantes au même traitement |
-| **SANS ANCRE DANS L'APP** | 27 | Aucun appel de cette porte nulle part dans `src/`, même élargi à tout l'arbre : famille « écrans à construire », routée ci-dessus |
+| **RÉSOLU** | 26 | Ancre vérifiée en source, à la main, preuve `fichier:ligne` |
+| **CHAÎNE NON RÉSOLUE** | 114 | Un appel réel de la porte existe (fichier:ligne donné) ; 35 déjà vérifiées à la main (constat écrit — le plus souvent « bouton réel, aucune ancre posée »), 79 restantes au même traitement |
+| **SANS ANCRE DANS L'APP** | 31 | Aucun appel de cette porte nulle part dans `src/`, même élargi à tout l'arbre (certaines n'ont qu'un semis/migration ou un passage automatique comme appelant) : famille « écrans à construire », routée ci-dessus |
 
 Le fichier `ANCRES-TRACEUR-K12.json` porte les 171 entrées complètes. Les tableaux ci-dessous en sont la vue lisible.
 
@@ -58,17 +62,26 @@ Pour chaque porte, le traceur part de `src/diagnose/gate-sweep.json` (repository
 2. Un ternaire `condition ? null : gestionnaire` lu comme une transmission `clé: gestionnaire`, avec `null` pris pour le nom de la clé, puis `null` retracé comme un identifiant JSX (il l'est, partout) : `baremRepository.wechseln` se faisait attribuer une ancre sans rapport. Corrigé : les mots clés JS (`null`, `undefined`, `true`…) sont exclus.
 3. Un verbe partagé par PLUSIEURS repositories (`aendern` : sept repositories, `freigeben` : cinq, `speichern` : trois — mesuré dans `gate-sweep.json`) : une recherche élargie à tout le module, faute de l'appel exact, empruntait le bouton d'un AUTRE repository portant le même verbe. Corrigé : un verbe partagé ne se cherche plus qu'au mot pour mot `repository.fonction(` ; seul un verbe UNIQUE à un seul repository peut passer par un alias de la maison (`vw.` pour `verwaltungRepository`, confirmé dans `src/modules/verwaltung/hooks.js`).
 
-Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouverte, après ce nettoyage — pas seulement passée par l'outil. Le paquet 1 des « chaîne non résolue » (18 portes) est passé par la même lecture à la main : pour la plupart, le bouton réel existe mais ne porte aujourd'hui NI `data-anker` NI `data-testid` — ce n'est pas que le fil s'est perdu, c'est que rien n'a été posé sur ce bouton.
+Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouverte, après ce nettoyage — pas seulement passée par l'outil. Pour les « chaîne non résolue » déjà vérifiées, trois constats reviennent souvent : (a) le bouton réel existe mais ne porte aujourd'hui NI `data-anker` NI `data-testid` — rien ne s'est perdu, rien n'a jamais été posé ; (b) la porte n'a pas de clic propre, elle arrive en EFFET SECONDAIRE d'un autre geste déjà ancré (dupliquer un jour, retirer un salarié, clôturer un mois) ; (c) `data-geste` existe sur le bouton mais n'est PAS une forme que le juge reconnaît (seuls `data-anker`, `data-testid` et `#id` le sont).
 
-### 17 portes résolues, ancre vérifiée en source
+### Portes résolues, ancre vérifiée en source
 
 | Porte | Ancre | Preuve (fichier:ligne) |
 |---|---|---|
 | `befundRepository.aufgabeVerknuepfen` | `wirtschaft.befund.aufgabe` | `src/modules/statistik/components/Wirtschaft.jsx:605` |
 | `befundRepository.befundAbschliessen` | `wirtschaft.befund.abschliessen` | `src/modules/statistik/components/Wirtschaft.jsx:625` |
 | `distanzRepository.adresseGeaendert` | `kasten-adresse` | `src/legacy/App.jsx:9768 (ankerName sur GeduldigesFeld, forwarded en data-anker, src/components/GeduldigesFeld.jsx:114)` |
+| `dokumentAblage.exportieren` | `dokument.pdf` | `src/modules/dateien/components/DokumentAnsicht.jsx:967` |
+| `dokumentAblage.rueckgabe` | `dokument.rueckgabe-waehlen` | `src/modules/dateien/components/DokumentAnsicht.jsx:1575` |
+| `dokumentAblage.versionAnlegen` | `dokument.neue-version` | `src/modules/dateien/components/DokumentAnsicht.jsx:1010` |
 | `dokumentAblage.zustand` | `ln-postfach.archivieren` | `src/modules/ln/components/LnPostfach.jsx:643` |
 | `dokumentregisterZeigerRepository.vorschlagVerwerfen` | `datencenter.vorschlag.verwerfen` | `src/modules/datencenter/components/DatencenterSituationen.jsx:126` |
+| `dossierRepository.aufschieben` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="aufschieben"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4898` |
+| `dossierRepository.entscheiden` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="entscheiden"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4897` |
+| `dossierRepository.ketteVermerken` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="kette"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4903` |
+| `dossierRepository.loesungBestaetigen` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="loesung"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4899` |
+| `dossierRepository.weitergeben` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="weitergeben"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4901` |
+| `dossierRepository.wiederOeffnen` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="wieder"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4900` |
 | `lehrenRepository.lehreWiederoeffnen` | `erfahrung.lehre-wiederoeffnen` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350` |
 | `lnPostfachRepository.ausnahmeSetzen` | `ln-postfach.ausnahme-setzen` | `src/modules/ln/components/LnPostfach.jsx:1041` |
 | `lnPostfachRepository.ausnahmeZuruecknehmen` | `ln-postfach.ausnahme-zuruecknehmen` | `src/modules/ln/components/LnPostfach.jsx:1046` |
@@ -82,11 +95,11 @@ Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouv
 | `zeitbefundRepository.korrigieren` | `ze-korrektur` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:1145` |
 | `zeitbefundRepository.qualifizierungZuruecknehmen` | `ze-ruecknahme` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:930` |
 
-## 127 portes à chaîne non résolue
+## 114 portes à chaîne non résolue
 
-18 vérifiées à la main dans ce paquet (constat écrit) ; 109 attendent leur tour, même méthode, par paquets de 20-30.
+35 vérifiées à la main (constat écrit) ; 79 attendent leur tour, même méthode, par paquets de 20-30.
 
-### Vérifiées (paquet 1)
+### Vérifiées
 
 | Porte | Module | Appel (fichier:ligne) | Constat |
 |---|---|---|---|
@@ -108,41 +121,28 @@ Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouv
 | `datencenterRepository.einstellungenSpeichern` | datencenter | `src/modules/datencenter/hooks.js:178` | boutons réels (tri du Datencenter), DatencenterView.jsx:470-476 — aucune ancre posée |
 | `distanzRepository.setzen` | einsatzsteuerung | `src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx:63` | bouton réel (Speichern), DistanzKorrektur.jsx:107 — aucune ancre posée |
 | `distanzRepository.setzenViele` | einsatzsteuerung | `src/modules/einsatzsteuerung/components/GeoLauf.jsx:192` | bouton réel (Matrix füllen), GeoLauf.jsx:227 — aucune ancre posée |
+| `dokumentAblage.entwurfAnlegen` | lib | `src/lib/demo/dokumente.demodata.js:69` | pas de déclencheur direct dans l'app réelle — seuls des générateurs de données de démo l'appellent ; dans l'app, l'Entwurf naît automatiquement du plan (checkliste, LN, Kontrolle), jamais d'un bouton nommé |
+| `dokumentAblage.geteilt` | lib | `src/modules/phasec/PhaseCSchirme.jsx:595` | effet secondaire du partage réussi (bouton dokument.whatsapp) — pas son propre clic |
+| `dokumentationRepository.archivMitBelegen` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:146` | bouton réel ("Mit Belegen herunterladen (ZIP)"), DokumentationBereich.jsx:381 — aucune ancre posée |
+| `dokumentationRepository.monatArchivieren` | dokumentation | `src/modules/abschluss/repository.js:291` | effet secondaire de la clôture du mois (abschlussRepository), pas un clic propre |
+| `dokumentationRepository.postfachArchiv` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:453` | bouton réel ("Postfach herunterladen"), DokumentationBereich.jsx:467 — aucune ancre posée |
+| `dokumentationRepository.senden` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:188` | bouton réel ("Senden"), DokumentationBereich.jsx:396 — aucune ancre posée |
+| `dokumentkatalogRepository.katalogBeobachten` | datencenter | `src/modules/datencenter/nachweisPaketVorbereiten.js:120` | notation passive/automatique à l'ouverture d'un paquet de preuves — pas un clic |
+| `dossierRepository.abgleichen` | smart | `src/modules/smart/hooks.js:86` | effet automatique (useEffect de réconciliation du monde), pas un clic |
+| `dossierRepository.anlegen` | smart | `src/modules/smart/hooks.js:85` | effet automatique (useEffect, création depuis un fait détecté), pas un clic |
+| `durchfuehrungRepository.sakraMeldung` | durchfuehrung | `src/legacy/App.jsx:20650` | bouton réel (App.jsx:20650, icône + statut) — aucune ancre posée (la première attribution automatique, à l'ancre d'un bouton sans rapport, a été corrigée — voir les trois fautes du traceur) |
+| `faelleRepository.antworten` | einsatzsteuerung | `src/legacy/App.jsx:11433` | bouton réel ("Antworten"), App.jsx:11433-11437 — aucune ancre posée |
+| `faelleRepository.entfernenWo` | einsatzsteuerung | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:296` | seul appelant : le panneau de semis caché (SaatPanel.jsx, visible seulement avec ?saat=1) — zéro ancre dans tout ce panneau |
+| `fahrgemeinschaftRepository.aendern` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:186` | bouton réel ("Speichern"), FahrgemeinschaftBereich.jsx:474 — aucune ancre posée |
+| `fahrgemeinschaftRepository.mitarbeiterEntfernt` | fahrgemeinschaft | `src/modules/verwaltung/repository.js:1127` | effet secondaire du retrait d'un salarié (Verwaltung), pas un clic propre |
+| `fahrgemeinschaftenRepository.aktualitaetPruefen` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:62` | effet automatique (useEffect relancé par jour/plan/Fuhrpark), pas un clic |
+| `fahrgemeinschaftenRepository.mitarbeiterEntfernt` | fahrgemeinschaft | `src/modules/verwaltung/repository.js:1131` | effet secondaire du retrait d'un salarié (Verwaltung), pas un clic propre |
+| `fahrgemeinschaftenRepository.statusSetzen` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486` | boutons réels (wieder-aktivieren/beenden/Problem melden), FgVorschlaege.jsx:482-592 — portent `data-geste` mais AUCUN `data-anker` ni `data-testid` (data-geste n'est pas une forme reconnue par le juge) |
 
 ### Restantes (prochains paquets)
 
 | Porte | Module | Premier appel (fichier:ligne) |
 |---|---|---|
-| `dokumentAblage.entwurfAnlegen` | lib | `src/lib/demo/dokumente.demodata.js:69` |
-| `dokumentAblage.exportieren` | lib | `src/modules/phasec/PhaseCSchirme.jsx:674` |
-| `dokumentAblage.geteilt` | lib | `src/modules/phasec/PhaseCSchirme.jsx:595` |
-| `dokumentAblage.rueckgabe` | lib | `src/modules/phasec/PhaseCSchirme.jsx:830` |
-| `dokumentAblage.versionAnlegen` | lib | `src/modules/phasec/PhaseCSchirme.jsx:831` |
-| `dokumentationRepository.archivMitBelegen` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:146` |
-| `dokumentationRepository.monatArchivieren` | dokumentation | `src/modules/abschluss/repository.js:291` |
-| `dokumentationRepository.postfachArchiv` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:453` |
-| `dokumentationRepository.senden` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:188` |
-| `dokumentkatalogRepository.katalogBeobachten` | datencenter | `src/modules/datencenter/nachweisPaketVorbereiten.js:120` |
-| `dokumentregisterRepository.ablegenViele` | datencenter | `src/modules/datencenter/registerSaat.js:188` |
-| `dokumentregisterZeigerRepository.zeigerSchliessen` | datencenter | `src/modules/datencenter/planAusfuehrung.js:58` |
-| `dokumentregisterZeigerRepository.zeigerSetzen` | datencenter | `src/modules/datencenter/planAusfuehrung.js:62` |
-| `dokumentregisterZeigerRepository.zeigerSetzenViele` | datencenter | `src/modules/datencenter/registerSaat.js:195` |
-| `dossierRepository.abgleichen` | smart | `src/modules/smart/hooks.js:86` |
-| `dossierRepository.anlegen` | smart | `src/modules/smart/hooks.js:85` |
-| `dossierRepository.aufschieben` | smart | `src/modules/smart/hooks.js:87` |
-| `dossierRepository.entscheiden` | smart | `src/modules/smart/hooks.js:88` |
-| `dossierRepository.ketteVermerken` | smart | `src/modules/smart/hooks.js:92` |
-| `dossierRepository.loesungBestaetigen` | smart | `src/modules/smart/hooks.js:89` |
-| `dossierRepository.weitergeben` | smart | `src/modules/smart/hooks.js:91` |
-| `dossierRepository.wiederOeffnen` | smart | `src/modules/smart/hooks.js:90` |
-| `durchfuehrungRepository.sakraMeldung` | durchfuehrung | `src/legacy/App.jsx:20650` |
-| `faelleRepository.antworten` | einsatzsteuerung | `src/legacy/App.jsx:11433` |
-| `faelleRepository.entfernenWo` | einsatzsteuerung | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:296` |
-| `fahrgemeinschaftRepository.aendern` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:186` |
-| `fahrgemeinschaftRepository.mitarbeiterEntfernt` | fahrgemeinschaft | `src/modules/verwaltung/repository.js:1127` |
-| `fahrgemeinschaftenRepository.aktualitaetPruefen` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:62` |
-| `fahrgemeinschaftenRepository.mitarbeiterEntfernt` | fahrgemeinschaft | `src/modules/verwaltung/repository.js:1131` |
-| `fahrgemeinschaftenRepository.statusSetzen` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486` |
 | `fahrgemeinschaftenRepository.stornoKaskade` | fahrgemeinschaft | `src/legacy/App.jsx:8820` |
 | `kanalRepository.pinnen` | ln | `src/modules/ln/hooks.js:1197` |
 | `kettenRepository.freigeben` | lib | `src/modules/ketten/components/ErsatzKetteHost.jsx:108` |
@@ -226,9 +226,9 @@ Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouv
 ## Ce que la coordination peut faire de chaque état
 
 - **RÉSOLU** : la ligne est prête à entrer dans le générateur K4 (inheritance par porte) ou dans un gabarit `scripts/v10/lauf4/ecran/rezepte/<famille>.json` — l'ancre et sa preuve sont données, rien à rechercher de plus.
-- **CHAÎNE NON RÉSOLUE, vérifiée (18)** : le constat dit précisément ce qui manque — le plus souvent un bouton réel sans la moindre ancre (`data-anker` ni `data-testid`), parfois un effet secondaire d'un autre geste déjà ancré (ex. `wochenplan.duplizieren`), parfois une ancre dynamique déjà posée (`data-testid="foto-verschieben-"+id`).
-- **CHAÎNE NON RÉSOLUE, restante (109)** : le fichier et la ligne de l'appel réel raccourcissent la recherche à UNE lecture ciblée. Prochains paquets, même méthode.
-- **SANS ANCRE DANS L'APP (27)** : routées par Wilfrid comme écrans à construire, pas comme ancres à chercher.
+- **CHAÎNE NON RÉSOLUE, vérifiée** : le constat dit précisément ce qui manque — un bouton réel sans la moindre ancre, un effet secondaire d'un geste déjà ancré, ou une ancre dynamique déjà posée (`data-testid="foto-verschieben-"+id`).
+- **CHAÎNE NON RÉSOLUE, restante** : le fichier et la ligne de l'appel réel raccourcissent la recherche à UNE lecture ciblée. Prochains paquets, même méthode.
+- **SANS ANCRE DANS L'APP** : routées par Wilfrid comme écrans à construire, pas comme ancres à chercher.
 
 ## Ce qui n'a pas été touché
 
