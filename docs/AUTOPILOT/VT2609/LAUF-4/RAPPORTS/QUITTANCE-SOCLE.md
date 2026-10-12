@@ -553,3 +553,35 @@ porte qui manque, déjà commissionné à la fenêtre qui l'a écrite.
 Les rôles se sont donc inversés entre les deux bancs d'une tête à l'autre, ce qui n'a rien
 d'un défaut d'app : chaque banc mesure l'accord entre le code et *sa* table, et les deux tables
 ne sont pas encore au même point.
+
+## 18. Contrôle avant signal — tête `6238f9caf` : **deux rouges, pas un**
+
+**Pas une quittance** : sept bancs ciblés puis chacun des rouges rejoué SEUL, sur un arbre
+vérifié propre (`git status` à 0 avant chaque run). La coordination annonçait « kontrollen 7/7
+vert, liens 9/9 vert, exactement un rouge au balayage ». Deux de ces trois affirmations tiennent.
+
+| Banc | Annoncé | Mesuré (seul, arbre propre) |
+| --- | --- | --- |
+| `liens.test.js` | 9/9 vert | **vert** ✓ |
+| `gate-sweep.test.js` | le seul rouge | **1 rouge** sur 18 ✓ — `BEWEIS-BANC-2026-12-16.jsonl:47`, la preuve de K2 |
+| `kontrollen.test.js` | **7/7 vert** | **1 rouge** sur 7 (①) ✗ |
+
+Ce n'est pas l'interférence d'arbre de la §16 : `kontrollen` est rouge joué seul, arbre propre.
+
+### Le second rouge, et pourquoi le rejeu de K2 ne l'éteindra pas
+
+`kontrollen` ① (« les fichiers de jour sont exactement ce que le générateur rend ») échoue sur
+le jour **2026-11-26**, et l'écart est d'un numéro de ligne :
+
+- le fichier de jour porte `…gate-sweep.json#rueckRepository.abwesenheitAbgleichen
+  (src/modules/bestaetigung/repository.js:724)` ;
+- le générateur rend aujourd'hui la même porte à **`repository.js:736`**.
+
+`da9b21f70` a ajouté 37 lignes à `src/modules/bestaetigung/repository.js` : tout ce qui suit a
+glissé de douze lignes, et le jour 26.11 n'a pas été régénéré depuis. Le remède n'est donc pas
+le rejeu du 16.12 par K2 — celui-ci rafraîchira la preuve de `gate-sweep`, pas ce jour-ci. Il
+faut régénérer le jour 2026-11-26.
+
+Les deux rouges sont de la même famille — un artefact écrit qui a pris du retard sur le code —
+mais ils vivent dans deux fichiers différents et demandent deux gestes différents. Un signal
+envoyé en ne comptant que celui de K2 donnerait une tête encore rouge à juger.
