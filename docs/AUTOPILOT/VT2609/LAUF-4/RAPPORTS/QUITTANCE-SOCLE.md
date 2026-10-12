@@ -585,3 +585,21 @@ faut régénérer le jour 2026-11-26.
 Les deux rouges sont de la même famille — un artefact écrit qui a pris du retard sur le code —
 mais ils vivent dans deux fichiers différents et demandent deux gestes différents. Un signal
 envoyé en ne comptant que celui de K2 donnerait une tête encore rouge à juger.
+
+## 19. La §18 est close — tête `71e897202`, un seul rouge
+
+Contrôle indépendant du correctif, chaque banc joué **seul** sur arbre vérifié propre
+(`git status` à 0). Tête : `71e897202` (16:00:42, « Le registre du balayage suit les 37 lignes
+du lot Bestaetigungen (724 → 736) »).
+
+| Banc | Mesuré |
+| --- | --- |
+| `kontrollen.test.js` | **7/7 vert** — le second rouge de la §18 est éteint |
+| `liens.test.js` | **9/9 vert** |
+| `seiten-abdeckung.test.js` | **28/28 vert** |
+| `gate-sweep.test.js` | **1 rouge** sur 18 — la preuve de K2, seul rouge restant |
+
+Le compte annoncé par la coordination est donc exact à nouveau : **un seul rouge**, celui de
+`BEWEIS-BANC-2026-12-16.jsonl`, dont le rejeu est commandé. La règle adoptée après la troisième
+occurrence du motif — toute fonte qui touche `src/` régénère registre, jours et liens dans le
+même geste, avant le push — est écrite dans le commit du socle.
