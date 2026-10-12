@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T05:09:42.627Z",
+ "erzeugtAm": "2026-10-12T06:15:02.281Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -16,7 +16,7 @@
    "la table ne nomme que des liens du registre et des gestes qui existent dans les fichiers de jour lus : rien n'y est inventé",
    "la fermeture par l'ANCRE d'une lecture a été mesurée puis écartée : l'ancre tombe le plus souvent dans une grande unité d'écran qui relit beaucoup, et rattachait 137 liens par lecture en moyenne (196 504 rattachements pour 1 435 lectures), ce qui ne prouve rien d'un lien en particulier ; la preuve d'aval se mesure en jouant, par la valeur que l'écran affiche",
    "les ancres qu'un geste relit et que le code d'aujourd'hui ne porte plus sont nommées dans ancresIntrouvables, avec les gestes qui les citent : une recette d'écran ne les trouvera pas (clause 546)",
-   "un nom de porte cité par un geste qui n'est ni une porte d'écriture ni une porte de lecture est rendu dans portesCiteesInconnues, avec ce qu'il écrit hors de toute porte quand c'est un setter de l'écran legacy"
+   "un nom de porte cité par un geste qui n'est ni une porte d'écriture ni une porte de lecture est rendu dans portesCiteesInconnues, avec ce qu'il écrit hors de toute porte quand c'est un setter de l'écran legacy, et avec le nom signé par la coordination (TORE-AUSSER-REGISTER.json) qui le remplace"
   ]
  },
  "summe": {
@@ -35454,6 +35454,9 @@
     "2026-11-30|mitarbeiter|au-nachreichen|M10#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "antrag.auNachreichen"
+   ],
    "ecritHorsPorte": [
     "kv:state:antraege"
    ],
@@ -35493,6 +35496,9 @@
     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3"
    ],
    "gestesCompte": 259,
+   "nomSigne": [
+    "anwesenheit.fahrtStatusMelden"
+   ],
    "ecritHorsPorte": [
     "kv:state:anwesen"
    ],
@@ -35516,6 +35522,11 @@
     "2026-11-28|verwaltung|funktion|verwaltung-stamm-nouveau-mitarbeiter#v3"
    ],
    "gestesCompte": 2,
+   "nomSigne": [
+    "stammdaten.mitarbeiterAendern",
+    "stammdaten.mitarbeiterEntfernen",
+    "stammdaten.neuerMitarbeiterMitSpur"
+   ],
    "ecritHorsPorte": [
     "kv:app:stammdaten"
    ],
@@ -35533,6 +35544,9 @@
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-passwort#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "konto.passwortAendern"
+   ],
    "definiEn": [
     "src/legacy/App.jsx:21070"
    ],
@@ -35543,6 +35557,9 @@
     "2026-11-29|kraftstoff|funktion|kraftstoff-auswertung-berechnen#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "kraftstoffAuswertung.berechnen"
+   ],
    "ecritHorsPorte": [
     "kv:state:fuelwk"
    ],
@@ -35556,6 +35573,9 @@
     "2026-11-29|mitarbeiter|funktion|mitarbeiter-ln#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "ln.statusSetzen"
+   ],
    "ecritHorsPorte": [
     "kv:state:ln"
    ],
@@ -35596,6 +35616,9 @@
     "2026-11-29|mitarbeiter|funktion|mitarbeiter-problem-melden#v3"
    ],
    "gestesCompte": 14,
+   "nomSigne": [
+    "dispoNachricht.senden"
+   ],
    "ecritHorsPorte": [
     "kv:state:msgs"
    ],
@@ -35610,6 +35633,9 @@
     "2026-11-30|mitarbeiter|funktion|mitarbeiter-psa#v3"
    ],
    "gestesCompte": 2,
+   "nomSigne": [
+    "psa.melden"
+   ],
    "ecritHorsPorte": [
     "kv:state:psaq"
    ],
@@ -35623,6 +35649,9 @@
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-nachweise#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "qualifikation.registrieren"
+   ],
    "ecritHorsPorte": [
     "kv:state:qualis"
    ],
@@ -35646,6 +35675,14 @@
     "2026-11-29|kraftstoff|funktion|kraftstoff-parametres#v3"
    ],
    "gestesCompte": 12,
+   "nomSigne": [
+    "kraftstoffParameter.setzen",
+    "rechte.schreibrechtSetzen",
+    "rechte.schreibrechtZuruecksetzen",
+    "stammdaten.erstloginAbschliessen",
+    "stammdaten.mitarbeiterKontaktAendern",
+    "stammdaten.mitarbeiterProfilAendern"
+   ],
    "definiEn": [
     "src/legacy/App.jsx:2404"
    ],
@@ -35672,6 +35709,9 @@
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-verfuegbarkeit#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "verfuegbarkeit.setzen"
+   ],
    "ecritHorsPorte": [
     "kv:state:verf"
    ],
@@ -35685,6 +35725,9 @@
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-foto#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "profil.fotoAendern"
+   ],
    "ecritHorsPorte": [
     "kv:foto:*",
     "kv:foto:d:*"
@@ -35702,6 +35745,9 @@
     "2026-11-28|verwaltung|funktion|kunden-r6#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "kunde.stammdatenSpeichern"
+   ],
    "definiEn": [
     "src/modules/verwaltung/components/KundenStammdaten.jsx:115"
    ],
@@ -35722,6 +35768,9 @@
     "2026-11-30|lohn|funktion|lohn-pausenregeln#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "lohnKonfiguration.pauseSetzen"
+   ],
    "definiEn": [
     "src/modules/lohn/components/LohnBereich.jsx:1697"
    ],
@@ -35736,6 +35785,9 @@
     "2026-11-30|lohn|funktion|lohn-absenzen-lohn#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "lohnKonfiguration.absenzRegelSetzen"
+   ],
    "definiEn": [
     "src/modules/lohn/components/LohnBereich.jsx:1737"
    ],
@@ -35746,6 +35798,9 @@
     "2026-11-30|lohn|funktion|lohn-stundenloehne#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "lohnKonfiguration.satzSetzen"
+   ],
    "definiEn": [
     "src/modules/lohn/components/LohnBereich.jsx:1673"
    ],
@@ -35769,6 +35824,9 @@
     "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "lohnKonfiguration.zuschlagSetzen"
+   ],
    "definiEn": [
     "src/modules/lohn/components/LohnBereich.jsx:1682"
    ],
@@ -35783,6 +35841,9 @@
     "2026-11-29|unterkunft|funktion|unterkunft-msgs#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "dispoNachricht.senden"
+   ],
    "definiEn": [
     "src/legacy/App.jsx:13223"
    ],
@@ -35811,6 +35872,9 @@
     "2026-11-30|lohn|funktion|lohn-nachweis-azk#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "lohnKonfiguration.nachweisSatzSetzen"
+   ],
    "ecritHorsPorte": [
     "kv:state:nachweis"
    ],
@@ -35825,6 +35889,9 @@
     "2026-11-29|verwaltung|funktion|ko-r1#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "stammdaten.listeSchreiben"
+   ],
    "definiEn": [
     "src/legacy/App.jsx:18575",
     "src/legacy/App.jsx:18622"
@@ -37808,6 +37875,9 @@
     "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung"
    ],
    "gestesCompte": 2,
+   "nomSigne": [
+    "rechte.schreibrechtSetzen"
+   ],
    "definiEn": [
     "src/legacy/App.jsx:18004"
    ],
@@ -37833,6 +37903,9 @@
     "2026-12-16|master|schreibrecht-standard|kosten#stoerung"
    ],
    "gestesCompte": 2,
+   "nomSigne": [
+    "rechte.schreibrechtZuruecksetzen"
+   ],
    "definiEn": [
     "src/legacy/App.jsx:18007"
    ],
@@ -37860,6 +37933,9 @@
     "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "unterwegsMappe.fileAblegen"
+   ],
    "definiEn": [
     "src/lib/storage.js:666"
    ],
@@ -37883,6 +37959,9 @@
     "2026-12-01|mitarbeiter|unterkunft-problem|M09#v3"
    ],
    "gestesCompte": 2,
+   "nomSigne": [
+    "unterkunft.problemMelden"
+   ],
    "definiEn": [
     "src/modules/unterkunft/repository.js:2040"
    ],
@@ -37943,6 +38022,9 @@
     "2026-11-29|lnb|funktion|lnb-sakra-anschreiben#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "ln.sakraAnschreiben"
+   ],
    "definiEn": [
     "src/modules/ln/hooks.js:769"
    ],
@@ -38018,6 +38100,9 @@
     "2026-11-28|verwaltung|funktion|verwaltung-sperrregel#v3"
    ],
    "gestesCompte": 1,
+   "nomSigne": [
+    "verwaltung.dokumentRegelSetzen"
+   ],
    "definiEn": [
     "src/modules/verwaltung/repository.js:3304"
    ],

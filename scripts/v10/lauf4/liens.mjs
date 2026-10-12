@@ -6253,6 +6253,7 @@ Relevé.prototype.propLeser = function (name) {
 // ------------------------------------------------------------
 
 export const PLAN_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json";
+export const SIGNES_REL = "docs/AUTOPILOT/VT2609/LAUF-4/TORE-AUSSER-REGISTER.json";
 export const DREHBUCH_REL = "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch";
 
 /** Les jours écrits du Drehbuch : [{ datei, tag, quelle, gesten }]. */
@@ -6467,6 +6468,23 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
   const r = registre || JSON.parse(readFileSync(join(racine, ZIEL_REL), "utf8"));
   const tage = drehbuchLesen(racine);
   const imCode = anker || ankerImCode(racine);
+  // LES NOMS SIGNÉS DU 12.10. La coordination a signé un nom de domaine
+  // (`module.verbe`) pour chaque acte qui persiste sans porte, et six
+  // renommages depuis les noms que les gestes citaient. On les relie ici aux
+  // noms cités, pour que le lot qui renomme son geste sache quoi écrire.
+  const signes = { umbenennungen: {}, parSchreiber: new Map() };
+  const sPfad = join(racine, SIGNES_REL);
+  if (existsSync(sPfad)) {
+    try {
+      const t = JSON.parse(readFileSync(sPfad, "utf8"));
+      const ns = (t && t.namen_signiert) || {};
+      signes.umbenennungen = ns.umbenennungen || {};
+      for (const x of ns.namen || []) for (const m of String(x.schreiber || "").matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)) {
+        if (!signes.parSchreiber.has(m[1])) signes.parSchreiber.set(m[1], []);
+        if (!signes.parSchreiber.get(m[1]).includes(x.name)) signes.parSchreiber.get(m[1]).push(x.name);
+      }
+    } catch { /* un registre illisible ne casse pas la table */ }
+  }
   const parPorte = new Map();
   const parFait = new Map();
   for (const l of r.liens) {
@@ -6569,7 +6587,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         "la table ne nomme que des liens du registre et des gestes qui existent dans les fichiers de jour lus : rien n'y est inventé",
         "la fermeture par l'ANCRE d'une lecture a été mesurée puis écartée : l'ancre tombe le plus souvent dans une grande unité d'écran qui relit beaucoup, et rattachait 137 liens par lecture en moyenne (196 504 rattachements pour 1 435 lectures), ce qui ne prouve rien d'un lien en particulier ; la preuve d'aval se mesure en jouant, par la valeur que l'écran affiche",
         "les ancres qu'un geste relit et que le code d'aujourd'hui ne porte plus sont nommées dans ancresIntrouvables, avec les gestes qui les citent : une recette d'écran ne les trouvera pas (clause 546)",
-        "un nom de porte cité par un geste qui n'est ni une porte d'écriture ni une porte de lecture est rendu dans portesCiteesInconnues, avec ce qu'il écrit hors de toute porte quand c'est un setter de l'écran legacy",
+        "un nom de porte cité par un geste qui n'est ni une porte d'écriture ni une porte de lecture est rendu dans portesCiteesInconnues, avec ce qu'il écrit hors de toute porte quand c'est un setter de l'écran legacy, et avec le nom signé par la coordination (TORE-AUSSER-REGISTER.json) qui le remplace",
       ],
     },
     summe: {
@@ -6615,8 +6633,17 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       const durchKey = auf ? [...new Set(auf.schluessel.map((x) => "kv:" + x).flatMap((f) => parFait.get(f) || []))].sort(cmp) : [];
       const indirekt = [...new Set([...durchPorte, ...durchRpc, ...durchKey])].sort(cmp);
       const liens = [...new Set(fakten.flatMap((f) => parFait.get(f) || []))].sort(cmp);
+      // le nom signé qui remplace ce nom cité, quand la coordination en a posé un
+      const umbenannt = signes.umbenennungen[k];
+      const signiert = [...new Set([
+        ...(umbenannt && !/^refus/i.test(String(umbenannt)) ? [umbenannt] : []),
+        ...(signes.parSchreiber.get(k) || []),
+        ...(signes.parSchreiber.get(String(k).split(".").pop()) || []),
+      ])].sort();
       return [k, {
         gestes: v.sort().slice(0, 8), gestesCompte: v.length,
+        ...(signiert.length ? { nomSigne: signiert } : {}),
+        ...(umbenannt && /^refus/i.test(String(umbenannt)) ? { nomRefuse: String(umbenannt) } : {}),
         ...(fakten.length ? { ecritHorsPorte: fakten, orte: [...new Set([...horsPorte.flatMap((e) => e.orte.filter(passt).map((o) => o.datei + ":" + o.zeile)), ...innen.map((b) => b.datei + ":" + b.von)])].sort().slice(0, 4) } : {}),
         ...(liens.length ? { liensDuMemeFait: liens } : {}),
         ...(auf && auf.bereiche.length ? { definiEn: auf.bereiche.map((b) => b.datei + ":" + b.von) } : {}),
