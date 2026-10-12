@@ -27666,6 +27666,32 @@
         "texte": "La levée du constat suspendu de la ligne 96 : au rejeu machine libre les trois lectures « fonction lue \"\" » repassent vertes à l'identique ; la fonction d'un homme sur une carte posée s'affichait, c'est la mesure sous charge qui lisait du vide. Une mesure faite sous charge peut inventer un défaut ; la règle vit dans les leçons de l'écran.",
         "preuve": "rz-el-schicht : 11/11 PASS en 113 s machine libre, 11/11 FAIL en 275 s sous charge"
       }
+    },
+    {
+      "id": "DEF:VT2609#100",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 100",
+      "titel": "APRES UNE DERIVATION REELLE, DEUX SCHICHTEN SUR ONZE GRAPPES RESTENT « ANGEFORDERT » ALORS QUE LEUR DOCUMENT EXISTE, AVEC DES SIDS NON VIDES.",
+      "entscheidung": "ecarte",
+      "motif": {
+        "code": "retire",
+        "texte": "Constat posé par K0 (suite, 12.10.2026) sur un écart mesuré dans management.js/abgeleitet.js, SUSPENDU à la pose (piste non tranchée par économie) et LEVÉ par la ligne 102 du même fichier : une session sœur a trouvé la vraie cause en amont, dans demoData.js (des constantes ausfallRegel périmées), et une fois corrigée, plus le banc recadré sur ce que le Wortlaut 516 couvre réellement, les deux Schichten en cause rentrent dans la bonne case. Il n'accusait rien de vrai dans management.js ni abgeleitet.js.",
+        "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:102 — la levée, avec la vraie cause"
+      }
+    },
+    {
+      "id": "DEF:VT2609#102",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 102",
+      "titel": "LE CONSTAT PRECEDENT SUR L'APPARIEMENT PAR SID EST LEVE, ET IL N'ACCUSAIT RIEN DE VRAI DANS management.js NI abgeleitet.js.",
+      "entscheidung": "ecarte",
+      "motif": {
+        "code": "retire",
+        "texte": "Levée du constat de la ligne 100 : la vraie cause (demoData.js, constantes ausfallRegel périmées) était en amont de ce qui avait été mesuré, trouvée par une session sœur (commit 7d81c81ff sur v2-socle) ; le banc recadré sur ce que 516 couvre réellement passe 14/14, sans toucher management.js ni abgeleitet.js.",
+        "preuve": "commit 7d81c81ff ; src/lib/dokument/__tests__/wortlaut-516-ln-aus-echten-daten.test.js, 14/14 vert"
+      }
     }
   ],
   "kontrolle": {
