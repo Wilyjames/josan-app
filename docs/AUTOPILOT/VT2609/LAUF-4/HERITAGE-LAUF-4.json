@@ -27692,6 +27692,32 @@
         "texte": "Levée du constat de la ligne 100 : la vraie cause (demoData.js, constantes ausfallRegel périmées) était en amont de ce qui avait été mesuré, trouvée par une session sœur (commit 7d81c81ff sur v2-socle) ; le banc recadré sur ce que 516 couvre réellement passe 14/14, sans toucher management.js ni abgeleitet.js.",
         "preuve": "commit 7d81c81ff ; src/lib/dokument/__tests__/wortlaut-516-ln-aus-echten-daten.test.js, 14/14 vert"
       }
+    },
+    {
+      "id": "DEF:VT2609#103",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 103",
+      "titel": "UN mot ANGLAIS LITTERAL « undefined » PEINT DANS UN ECRAN DE DIAGNOSE, PAR UNE PREUVE GELEE, PAS PAR UN DEFAUT ENCORE VIVANT.",
+      "entscheidung": "ecarte",
+      "motif": {
+        "code": "retire",
+        "texte": "Constat posé par K0 sur scripts/v10/lauf4/banc/aufrufer.mjs (le mot « undefined » peint dans diagnose/GateSweepTafel par une preuve gelée du banc), corrigé à la source puis LEVÉ par la ligne 104 du même fichier : une session sœur a repris le même défaut, corrigé aufrufer.mjs plus précisément et régénéré les preuves gelées que je n'avais pas touchées.",
+        "preuve": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl:104 — la levée, avec audit-schirm-rendu.test.js 183/183"
+      }
+    },
+    {
+      "id": "DEF:VT2609#104",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 104",
+      "titel": "LE CONSTAT DE LA LIGNE 103 EST LEVE.",
+      "entscheidung": "ecarte",
+      "motif": {
+        "code": "retire",
+        "texte": "Levée du constat de la ligne 103 : le défaut (le mot undefined dans les preuves du banc) est corrigé à la source (aufrufer.mjs) et les preuves gelées (BEWEIS-BANC-2026-11-26.jsonl et 27) régénérées par une session sœur (commit 40da4bbda sur v2-socle) ; audit-schirm-rendu.test.js passe 183/183.",
+        "preuve": "commit 40da4bbda ; src/__tests__/audit-schirm-rendu.test.js, 183/183 vert"
+      }
     }
   ],
   "kontrolle": {
