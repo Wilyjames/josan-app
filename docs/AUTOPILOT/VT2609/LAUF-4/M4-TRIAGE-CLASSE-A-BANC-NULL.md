@@ -4,6 +4,23 @@ Mission : instruire les 736 écarts de classe A relevés par K3 sur les 28 `VERG
 grouper par porte et par clef d'oracle, juger chaque groupe (K2 / K3 / BEFUNDE). Socle : v2-socle
 `3b96d032b`.
 
+## Les chiffres, demandés par la coordination (13.10.2026)
+
+Sur les **787** écarts examinés (755 « banc null » + 32 « chemin d'oracle mal cité ») :
+
+| Catégorie | N | À qui, et quand |
+|---|---|---|
+| Bug du comparateur (`fuerEcran` ignoré) | **753** | K2 — **à re-trier entièrement après son correctif** de `vergleich.mjs` ; ce ne sont pas 753 défauts distincts, c'est UN défaut d'outillage qui en imite 753 |
+| Chemin d'oracle mal cité (préfixe `<fichier>#`) | **32** | K2 — même fichier (`pfadLesen`), correctif déjà connu, déjà confirmé par la coordination |
+| « Le banc ne joue pas le geste » (motif propre du comparateur, recherché explicitement) | **0** | ce motif précis n'apparaît NULLE PART dans les 787 — je le dis plutôt que de forcer un résultat dans cette case |
+| Vraie absence de l'app, confirmée (→ BEFUNDE) | **0** | aucune, à ce stade, n'est prouvée au-delà du doute : voir la section « 2 qui restent » |
+| Reste, non classé avec certitude | **2** | `vorschuss-antrag` (M07, M12) — ni `fuerEcran`, ni absence prouvée ; piste la plus probable : un écart de format texte sur le montant, pas creusé jusqu'au bout |
+
+**753 + 32 + 2 = 787.** Le « banc ne joue pas » et le « BEFUNDE confirmé » sont bien à zéro sur cette
+famille précise (le comparateur masquait tout) — ça ne veut pas dire que ces deux cases n'existeront
+jamais : une fois K2 corrigé, les 753 (et les 32) se rejoueront, et c'est SEULEMENT à ce second
+passage que certains pourraient basculer dans l'une de ces deux cases. Rien n'y est aujourd'hui.
+
 ## Le chiffre ne colle pas à 736, et voici pourquoi je ne l'ai pas forcé
 
 Comptage rigoureux, par motif exact dans les 28 `VERGLEICH-*.json`, klasse A :
