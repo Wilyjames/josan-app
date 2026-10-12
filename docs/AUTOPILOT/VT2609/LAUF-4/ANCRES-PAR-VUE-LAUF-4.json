@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T23:44:17.812Z",
+ "erzeugtAm": "2026-10-12T23:49:26.384Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 1954,
+  "ancresDansLeCode": 1950,
   "vues": 67,
   "ancresIntrouvables": 780,
   "avecCandidate": 264,
@@ -23,26 +23,6 @@
  },
  "parVue": {
   "*dispo": [
-   {
-    "anker": "' + String(anker).replace(/",
-    "datei": "src/modules/tutorial/TutorialSpieler.jsx",
-    "zeile": 30
-   },
-   {
-    "anker": "' + anker + '",
-    "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 82
-   },
-   {
-    "anker": "' + schritt.anker + '",
-    "datei": "src/modules/tutorial/TutorialSpieler.jsx",
-    "zeile": 121
-   },
-   {
-    "anker": "' + ziel + '",
-    "datei": "src/modules/tutorial/TutorialSpieler.jsx",
-    "zeile": 117
-   },
    {
     "anker": "akte.abschluss-oeffnen",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
@@ -2235,26 +2215,6 @@
    }
   ],
   "*ma": [
-   {
-    "anker": "' + String(anker).replace(/",
-    "datei": "src/modules/tutorial/TutorialSpieler.jsx",
-    "zeile": 30
-   },
-   {
-    "anker": "' + anker + '",
-    "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 82
-   },
-   {
-    "anker": "' + schritt.anker + '",
-    "datei": "src/modules/tutorial/TutorialSpieler.jsx",
-    "zeile": 121
-   },
-   {
-    "anker": "' + ziel + '",
-    "datei": "src/modules/tutorial/TutorialSpieler.jsx",
-    "zeile": 117
-   },
    {
     "anker": "glocke.infos-mehr",
     "datei": "src/modules/notifications/components/NotificationCenter.jsx",

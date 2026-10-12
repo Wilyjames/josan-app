@@ -225,7 +225,11 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     for (const p of planGeschrieben.sansGeste) if (!registre.portes[p.porte]) fehler.push(`sansGeste : porte inconnue ${p.porte}`);
     expect(fehler.slice(0, 20)).toEqual([]);
     expect(planGeschrieben.summe.liensOuverts + planGeschrieben.summe.liensSansGeste).toBe(registre.liens.length);
-    console.log(`⑨ même arbre (${ecart.drehbuchAujourdhui && ecart.drehbuchAujourdhui.gestes} gestes), table posée par un autre relevé (empreinte ${ecart.releveEcrit || "absente, la table précède cette mesure"} contre ${ecart.releveAujourdhui} ici) : chiffres qui bougent ${ecart.champsDifferents.join(" ; ") || "aucun"} ; cohérente avec son registre. La chaîne se relance chez le poseur.`);
+    // Le vert du cas 3 NOMME ce qu'il a excusé, à chaque fois : sans cela il
+    // se citerait plus tard comme une identité (condition de la coordination
+    // du 13.10). Et il ne vaut que dans une branche : `--plan --controle`,
+    // contrôle obligatoire avant chaque push de train, rend 1 ici.
+    console.log(`⑨ VERT PAR EXCEPTION, et voici ce qu'il excuse. Même arbre (${ecart.drehbuchAujourdhui && ecart.drehbuchAujourdhui.gestes} gestes), table posée par un autre relevé (empreinte ${ecart.releveEcrit || "absente, la table précède cette mesure"} contre ${ecart.releveAujourdhui} ici). Champs excusés : ${ecart.champsEnEcartTexte}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. Couverture identique (summe, parJour, parChaine, sansGeste), cohérence avec le registre vérifiée. Ce vert ne vaut que dans une branche : à la pose, --plan --controle rend 1 tant que la chaîne n'a pas tourné.`);
   });
 
   it("⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui", () => {
