@@ -6774,7 +6774,8 @@
     "motif": "l'ouverture d'un lien dans un autre profil est un geste du navigateur ; le banc juge le droit seulement"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "ouverture d'un lien externe depuis un écran P5 (« navigation ») sans adresse propre ni ancre d'action vérifiée"
    },
    "text": "Le lien ouvert sous un profil sans droit est refusé avec son motif"
   },
