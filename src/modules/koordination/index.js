@@ -58,6 +58,9 @@ export {
   berichtGelesenText, berichtGelesenNotif,
   berichteEingang, berichteZaehler,
   berichtAnlagen, aktiveAnlagen, anlageGroesse, darfAnlageEntfernen,
+  // 12.10.2026 (M6, bl-r2) : le refus NOMMÉ du retrait d'une pièce — les
+  // deux écrans le montrent au lieu d'escamoter le bouton.
+  anlageEntfernenRefus, ANLAGE_ENTFERNEN_REFUS,
   // 29.09.2026 (D3) — ce que le lecteur unique montre : les deux champs
   // neufs, le texte entier en paragraphes, les deux histoires (lu ≠ traité),
   // la pièce refusée qui dit pourquoi et la tâche liée qui ne recopie rien.
