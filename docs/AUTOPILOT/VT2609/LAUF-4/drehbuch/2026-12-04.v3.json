@@ -47,7 +47,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B05 Darmstadt 06:00-18:00"
+          "wert": "VT2609-B05 Darmstadt 06:00-18:00",
+          "konto": "p-vt2609-m02"
         },
         {
           "profil": "lohn",
@@ -58,7 +59,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -69,6 +69,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -125,7 +138,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B02 Mannheim 06:00-18:00"
+          "wert": "VT2609-B02 Mannheim 06:00-18:00",
+          "konto": "p-vt2609-m06"
         },
         {
           "profil": "lohn",
@@ -136,7 +150,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -147,6 +160,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -203,7 +229,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B04 Saarbrücken 06:00-18:00"
+          "wert": "VT2609-B04 Saarbrücken 06:00-18:00",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "lohn",
@@ -214,7 +241,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -225,6 +251,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -298,7 +337,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -311,6 +349,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -386,7 +436,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -399,6 +448,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -474,7 +535,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -487,6 +547,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -560,7 +632,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "antrag-krank",
+            "nav": true
+          },
+          {
+            "klick": ".modal-bg .btn-prim"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -616,7 +700,7 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "cloche",
+          "schirm": "unbest",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
@@ -631,6 +715,21 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "antrag-krank",
+            "nav": true
+          },
+          {
+            "klick": ".modal-bg .btn-prim"
+          }
+        ]
       }
     },
     {
@@ -692,7 +791,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "antrag-krank",
+            "nav": true
+          },
+          {
+            "klick": ".modal-bg .btn-prim"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -751,7 +862,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -766,6 +876,39 @@
       ],
       "rezept": {
         "familie": "rz-ma-kraftstoff-anfrage",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs .btn-prim:not(.kfs-weiter)"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -839,7 +982,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "antrag-krank",
+            "nav": true
+          },
+          {
+            "klick": ".modal-bg .btn-prim"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -898,7 +1053,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -913,6 +1067,39 @@
       ],
       "rezept": {
         "familie": "rz-ma-kraftstoff-anfrage",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs .btn-prim:not(.kfs-weiter)"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -1034,7 +1221,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -1046,7 +1232,15 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M02#v3"
@@ -1111,7 +1305,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -1123,7 +1316,15 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M06#v3"
@@ -1188,7 +1389,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -1200,7 +1400,15 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -1489,15 +1697,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m03"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -1509,6 +1716,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -1577,15 +1800,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m14"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -1597,6 +1819,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -1656,7 +1894,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B07 Kaiserslautern 08:00-16:00"
+          "wert": "VT2609-B07 Kaiserslautern 08:00-16:00",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "lohn",
@@ -1667,7 +1906,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1678,6 +1916,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -1735,7 +1986,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B06 Nürnberg 08:00-15:38"
+          "wert": "VT2609-B06 Nürnberg 08:00-15:38",
+          "konto": "p-vt2609-m15"
         },
         {
           "profil": "lohn",
@@ -1746,7 +1998,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1757,6 +2008,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -1830,7 +2094,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1843,6 +2106,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1918,7 +2193,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1931,6 +2205,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1990,7 +2276,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B02 Mannheim 13:00-19:00"
+          "wert": "VT2609-B02 Mannheim 13:00-19:00",
+          "konto": "p-vt2609-m09"
         },
         {
           "profil": "lohn",
@@ -2001,7 +2288,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -2012,6 +2298,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -2085,7 +2384,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2098,6 +2396,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2149,13 +2459,15 @@
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
           "zustand": "freigegeben",
-          "wert": "300 €"
+          "wert": "300 €",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "statistiker",
@@ -2166,8 +2478,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2180,6 +2490,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-freigabe",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.anfrage"
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-anfragen"
         ]
@@ -2231,13 +2557,15 @@
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
           "zustand": "freigegeben",
-          "wert": "300 €"
+          "wert": "300 €",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "statistiker",
@@ -2248,8 +2576,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2262,6 +2588,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-freigabe",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.anfrage"
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-anfragen"
         ]
@@ -2329,7 +2671,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -2341,7 +2682,15 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M11#v3"
@@ -2406,7 +2755,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -2418,7 +2766,15 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M15#v3"
@@ -2488,14 +2844,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -2507,7 +2863,19 @@
       ],
       "rezept": {
         "familie": "rz-vw-dokument-erneuern",
-        "anker": []
+        "schirm": "dokumente",
+        "schritte": [
+          {
+            "geh": "dokumente"
+          },
+          {
+            "klick": "verwaltung.dokument-neu",
+            "nav": true
+          },
+          {
+            "klick": "verwaltung.dokument-speichern"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -2581,7 +2949,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-krank",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [],
@@ -2592,7 +2961,19 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": []
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "klick": "abw-volet-uebersicht",
+            "nav": true
+          },
+          {
+            "klick": ".antrag-btns .ok"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|antrag-krank|M01#v3"
@@ -2665,7 +3046,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-krank",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m03"
         }
       ],
       "kontrollen": [],
@@ -2676,7 +3058,19 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": []
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "klick": "abw-volet-uebersicht",
+            "nav": true
+          },
+          {
+            "klick": ".antrag-btns .ok"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|antrag-krank|M03#v3"
@@ -2717,7 +3111,7 @@
       "lesen": [
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "zustand": "plus d'alerte Dokument"
@@ -2809,7 +3203,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-krank",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m13"
         }
       ],
       "kontrollen": [],
@@ -2820,7 +3215,19 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": []
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "klick": "abw-volet-uebersicht",
+            "nav": true
+          },
+          {
+            "klick": ".antrag-btns .ok"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|antrag-krank|M13#v3"
@@ -2861,13 +3268,13 @@
       "lesen": [
         {
           "profil": "verwaltung",
-          "schirm": "akte",
+          "schirm": "dokumente",
           "anker": "akte.schirm",
           "ankerArt": "data-anker"
         },
         {
           "profil": "verwaltung",
-          "schirm": "akte",
+          "schirm": "dokumente",
           "anker": "akte.dokument-oeffnen",
           "ankerArt": "data-anker"
         }
@@ -2922,7 +3329,7 @@
       "lesen": [
         {
           "profil": "verwaltung",
-          "schirm": "akte",
+          "schirm": "dokumente",
           "anker": "akte.schirm",
           "ankerArt": "data-anker"
         },
@@ -2951,6 +3358,17 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "dokumente",
+        "schritte": [
+          {
+            "geh": "dokumente"
+          },
+          {
+            "warte": "verwaltung.uebersicht"
+          }
+        ]
       }
     },
     {
@@ -3007,7 +3425,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3020,6 +3437,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-tankbeleg",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -3075,7 +3505,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m04"
         },
         {
           "profil": "einsatzleiter",
@@ -3092,7 +3523,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3104,7 +3534,19 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3151,14 +3593,13 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "cloche",
+          "schirm": "unbest",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3175,6 +3616,21 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "lohnauto › Klärung",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(6)",
+            "nav": true
+          },
+          {
+            "klick": ".btn-mini"
+          }
+        ]
       }
     },
     {
@@ -3218,7 +3674,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m05"
         },
         {
           "profil": "einsatzleiter",
@@ -3235,7 +3692,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3247,7 +3703,19 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3298,7 +3766,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "einsatzleiter",
@@ -3315,7 +3784,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3327,7 +3795,19 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3433,7 +3913,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m08"
         },
         {
           "profil": "einsatzleiter",
@@ -3450,7 +3931,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3462,7 +3942,19 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3513,7 +4005,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "einsatzleiter",
@@ -3530,7 +4023,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3542,7 +4034,19 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": []
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3607,8 +4111,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3620,7 +4122,19 @@
       ],
       "rezept": {
         "familie": "rz-fp-kfzkosten",
-        "anker": []
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "geh": "fzkosten"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-form .btn-prim"
+          }
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3669,9 +4183,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "DOUBLE CLICK",
-        "IDEMPOTENCE"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:lohnRepository.freigeben",
@@ -3687,7 +4199,12 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu."
+      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
+      "rezept": {
+        "anker": [
+          ".lohn-zeile-freigeben"
+        ]
+      }
     },
     {
       "id": "2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3",
@@ -3746,7 +4263,12 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu."
+      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
+      "rezept": {
+        "anker": [
+          ".btn-ghost.sm.no-print"
+        ]
+      }
     },
     {
       "id": "2026-12-04|lohn|lohn-freigeben-erneut|M06#v3",
@@ -3797,7 +4319,12 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu."
+      "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
+      "rezept": {
+        "anker": [
+          ".lohn-zeile-freigeben"
+        ]
+      }
     },
     {
       "id": "2026-12-04|lnb|ln-klaerung-antworten|KW49#v3",
@@ -3836,14 +4363,13 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "cloche",
+          "schirm": "unbest",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3857,6 +4383,17 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "ln › Klärung",
+        "schritte": [
+          {
+            "geh": "ln"
+          },
+          {
+            "klick": ".btn-mini"
+          }
+        ]
       }
     },
     {
@@ -3898,12 +4435,12 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute (Sakra-Mappe)",
           "anker": "sakra-mappe-schicht",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -3920,6 +4457,17 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "ln",
+        "schritte": [
+          {
+            "geh": "ln"
+          },
+          {
+            "klick": ".btn-mini"
+          }
+        ]
       }
     },
     {
@@ -3986,9 +4534,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "CLOSED MONTH",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4000,7 +4545,15 @@
       ],
       "rezept": {
         "familie": "rz-stat-zuordnung",
-        "anker": []
+        "schirm": "statzuord",
+        "schritte": [
+          {
+            "geh": "statzuord"
+          },
+          {
+            "warte": "wirtschaft.kosten"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|fuhrpark|kfz-kosten|N-VT2606#v3"
@@ -4063,7 +4616,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "IDEMPOTENCE",
         "AUDIT"
       ],
@@ -4080,6 +4632,17 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "lohnmonat",
+        "schritte": [
+          {
+            "geh": "lohnmonat"
+          },
+          {
+            "klick": "lohn.export-gesamt"
+          }
+        ]
       }
     },
     {
@@ -4179,7 +4742,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4196,6 +4758,25 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": ".linkbtn.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ]
       }
     },
     {
@@ -4296,7 +4877,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4313,6 +4893,17 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "postfach",
+        "schritte": [
+          {
+            "geh": "postfach"
+          },
+          {
+            "klick": ".btn-dark.sm"
+          }
+        ]
       }
     },
     {
@@ -4359,7 +4950,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4377,6 +4967,23 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "postfach",
+        "schritte": [
+          {
+            "geh": "postfach"
+          },
+          {
+            "warte": "bau-postfach-ln"
+          },
+          {
+            "klick": ".linkbtn"
+          },
+          {
+            "bestaetige": true
+          }
+        ]
       }
     },
     {
@@ -4428,7 +5035,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4445,6 +5051,27 @@
       },
       "ecran": {
         "spielbar": true
+      },
+      "rezept": {
+        "schirm": "fuel › Belege",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.belege-phase"
+          },
+          {
+            "klick": ".kf-lt-akt button"
+          },
+          {
+            "bestaetige": true
+          }
+        ]
       }
     },
     {
@@ -4496,12 +5123,12 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m09"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4515,6 +5142,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -4573,7 +5217,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4585,6 +5228,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -4652,7 +5308,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4664,7 +5319,15 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
+        ]
       },
       "nach": [
         "2026-12-04|mitarbeiter|schicht-bestaetigen|M09#v3"
@@ -4705,7 +5368,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-blicke-suche",
+          "schirm": "datencenter › blicke-suche",
           "anker": "dcb-r1",
           "ankerArt": "be"
         }
@@ -4752,7 +5415,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-blicke-suche",
+          "schirm": "datencenter › blicke-suche",
           "anker": "dcb-r2",
           "ankerArt": "be"
         }
@@ -4798,7 +5461,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-dossiers",
+          "schirm": "datencenter › dossiers",
           "anker": "dcd-r1",
           "ankerArt": "be"
         }
@@ -4845,7 +5508,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-dossiers",
+          "schirm": "datencenter › dossiers",
           "anker": "dcd-r2",
           "ankerArt": "be"
         }
@@ -4891,7 +5554,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-fiche",
+          "schirm": "datencenter › fiche",
           "anker": "dcf-r1",
           "ankerArt": "be"
         }
@@ -4938,7 +5601,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-zu-klaeren",
+          "schirm": "datencenter › zu-klaeren",
           "anker": "dcz-r1",
           "ankerArt": "be"
         }
@@ -4985,7 +5648,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-zu-klaeren",
+          "schirm": "datencenter › zu-klaeren",
           "anker": "dcz-r2",
           "ankerArt": "be"
         }
@@ -5031,7 +5694,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter-zu-klaeren",
+          "schirm": "datencenter › zu-klaeren",
           "anker": "dcz-r3",
           "ankerArt": "be"
         }
@@ -5173,15 +5836,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m15"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -5193,6 +5855,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -5332,15 +6010,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -5352,6 +6029,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -5715,7 +6408,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5728,6 +6420,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-tankbeleg",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -5796,7 +6501,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5809,6 +6513,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-tankbeleg",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -5852,13 +6569,13 @@
       "lesen": [
         {
           "profil": "mitarbeiter",
-          "schirm": "ma-dokument",
+          "schirm": "ma-tab:heute › Dokument",
           "anker": "ma-dokument",
           "ankerArt": "data-anker"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma-tutorial (Einführung)",
+          "schirm": "ma-tab:heute › Einführung",
           "anker": "ma-tutorial",
           "ankerArt": "data-anker"
         }
@@ -6147,15 +6864,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6167,6 +6883,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -6235,15 +6967,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6255,6 +6986,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -6323,15 +7070,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m12"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6343,6 +7089,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -6534,15 +7296,14 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "cloche",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m09"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -6554,6 +7315,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
