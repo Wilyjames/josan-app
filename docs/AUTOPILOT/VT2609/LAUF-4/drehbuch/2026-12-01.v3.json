@@ -5559,7 +5559,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "unterkunftRepository.belegen : aucune ancre d'action vérifiée sur l'écran d'attribution de lit"
    },
    "text": "T9 ⑤ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence"
   },
@@ -7620,7 +7621,8 @@
     "motif": "l'appel 112 est un lien téléphonique du navigateur"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "déjà banc.spielbar:false (appel téléphonique du navigateur) ; dispoNachricht.senden (MsgsView) n'a de toute façon aucune ancre réelle sur son bouton d'envoi (classe partagée « sendbtn »)"
    },
    "text": "Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible"
   },
@@ -7659,7 +7661,8 @@
     "motif": "la position est un service du navigateur"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "déjà banc.spielbar:false (position du navigateur) ; dispoNachricht.senden (MsgsView) n'a de toute façon aucune ancre réelle sur son bouton d'envoi (classe partagée « sendbtn »)"
    },
    "text": "Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible"
   },
@@ -7695,7 +7698,8 @@
     "motif": "la géolocalisation est un service du navigateur"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "scénario de géolocalisation refusée par le navigateur : aucune ancre d'action à nommer sans deviner"
    },
    "text": "Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible"
   },
