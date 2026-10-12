@@ -755,3 +755,60 @@ La décision de Wilfrid est appliquée et mesurée : **le socle est sain sans r�
 Des 6 fichiers et 9 essais rouges de la 1re quittance, il ne reste rien. Huit quittances, une
 carte des rouges et cinq contrôles ciblés y ont mené, sans qu'une seule ligne de code soit
 touchée depuis ce poste.
+
+## 23. Quittance 9 — tête `bb9451c96` : **la composition aurait signé un socle qui porte une régression**
+
+Passage complet unique, demandé pour obtenir un vert **sans composition**. Arbre vérifié à
+0 modif, build fait, `npm ci` exit 0. Tête réelle `bb9451c96` (21:24:59), dont le diff depuis
+`0a8d30c99` ne touche **qu'un seul fichier** : ce relevé lui-même (152 insertions), vérifié
+avant la mesure.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **1 rouge, 2239 verts, 3 sautés** (2243) |
+| Essais | **1 rouge, 31 454 verts, 9 sautés** (31 464) |
+| Durée | 703,15 s |
+
+### Le rouge est nouveau, et il ne serait jamais apparu sans ce passage
+
+`src/__tests__/lauf4/konversion-1-7.test.js` ⑥ — « le compte qui joue est celui du profil ;
+chaque lecteur lit par une ancre que l'app écrit » — rend **61 écarts** là où le banc en attend
+zéro. Les gestes de la Geschäftsführung portent le compte de rôle au lieu du compte du profil :
+
+```
+2026-11-26|gf|digest-lesen|morgen#v3 : p-rolle-chefin
+2026-11-26|gf|ziele-setzen|20#v3 : p-rolle-chefin
+2026-11-26|gf|vorschuss-entscheiden|M01#v3 : p-rolle-chefin
+… 61 au total
+```
+
+Ce fichier était **vert aux quittances 6, 7 et 8**, vérifié dans leurs rapports JSON. Bisect sur
+trois têtes, le banc joué seul sur arbre propre à chaque fois :
+
+| Tête | Résultat |
+| --- | --- |
+| `d7e24444e` (quittance 8) | **8/8 vert** |
+| `0a8d30c99` (re-dérivation de l'oracle, portes 5 et 6) | **1 rouge** |
+| `bb9451c96` (= `0a8d30c99` + ce document) | **1 rouge** |
+
+**`0a8d30c99` a donc introduit la régression**, et ce n'est pas ce document : `0a8d30c99` ne le
+contient pas et est déjà rouge. Le rouge est déterministe : reproduit hors suite, sur arbre
+propre, sur deux têtes.
+
+### Pourquoi la §22 ne pouvait pas le voir, et pourquoi sa réserve comptait
+
+La §22 mesurait le périmètre de la re-dérivation — les sept lecteurs de l'oracle — et les
+donnait tous verts, ce qu'ils sont toujours. `konversion-1-7` n'en fait pas partie : il lit les
+jours régénérés, que la re-dérivation a réécrits. La §22 disait « ce vert porte sur le périmètre
+de la re-dérivation, non sur la tête entière » et refusait de signer la composition. **C'était
+la bonne prudence** : la composition aurait déclaré sain un socle qui porte 61 écarts de compte.
+
+Onze minutes de suite complète ont donc acheté exactement ce qu'elles devaient acheter.
+
+### Lecture pour la coordination
+
+Le socle n'est pas vert sur sa tête. Un seul rouge, déterministe, nommé, localisé à
+`0a8d30c99` : la re-dérivation a posé le compte de rôle `p-rolle-chefin` sur 61 gestes `gf` là
+où le banc exige le compte du profil. Ce n'est pas un artefact de ligne ni un littéral : c'est
+le contenu des jours. À K3, qui tient la dérivation. Rien d'autre ne retient le test.
