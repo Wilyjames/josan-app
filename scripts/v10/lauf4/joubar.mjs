@@ -31,7 +31,8 @@ import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, QUELLEN, WINTERTAGE, FENSTER, RACINE } from "./geste-schema.mjs";
 import { ordneTag, fensterTage } from "./ecran/tagesplan.mjs";
 import { pruefeGesteAmSchirm, inventarLesen } from "./ecran/pruefen.mjs";
-import { katalogLesen } from "./ecran/rezepte.mjs";
+import { katalogLesen, rezeptFuerGeste } from "./ecran/rezepte.mjs";
+import { nurTrockenSpielbar } from "./ecran/schritte.mjs";
 
 export const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json";
 
@@ -49,9 +50,12 @@ export const URSACHEN = Object.freeze([
   ["onglet du Mitarbeiter sans adresse", "onglet sans adresse"],
   [/écran non nommé|écran illisible/, "schirm illisible"],
   [/aucune porte connue pour l'écran P5|qui n'est ni une vue ni un onglet/, "porte P5 inconnue"],
-  ["recette à écrire", "recette à écrire"],
   ["exige des valeurs que le geste ne porte pas", "gabarit sans valeurs"],
-  ["aucune recette", "aucune recette"],
+  // Une seule phrase du juge (rezeptFehlt, ecran/rezepte.mjs) couvre ce qui
+  // reste jouable à blanc et ce qui ne l'est pas du tout : on ne les sépare
+  // plus sur le texte (il a changé une fois déjà, le 12.10) ; nurTrocken
+  // (via nurTrockenSpielbar) dit lequel des deux, à côté du compte des causes.
+  ["aucune recette d'écran", "aucune recette"],
   [/sorte inconnue/, "pas de sorte inconnue"],
   [/^pas \d+ : (klick|doppelklick|fuelle|waehle|warte|lies) sans ancre/, "pas sans ancre"],
   [/^pas \d+ : (fuelle sans wert|waehle sans text|geh sans écran)/, "pas incomplet"],
@@ -124,9 +128,14 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
       const fehler = pruefeGesteAmSchirm(g, { inventar, katalog });
       if (!fehler.length) { eimer.spielbar++; continue; }
       eimer.fehlerhaft++;
-      // La même règle que le juge (pruefeTag) : la seule faute « recette à
-      // écrire » laisse le geste jouable à blanc, pas au jeu réel.
-      if (fehler.length === 1 && fehler[0].startsWith("recette à écrire")) eimer.nurTrocken++;
+      // La même règle que le juge (pruefeTag, pruefen.mjs) : la SEULE faute
+      // « aucune recette d'écran » dont le geste a ses ancres à blanc laisse
+      // le geste jouable à blanc, pas au jeu réel. On appelle la même
+      // fonction (nurTrockenSpielbar) plutôt que de deviner sur la phrase :
+      // le 12.10 au matin, le juge a changé son texte sans prévenir, et une
+      // mesure par motif de la phrase se serait tue en silence (nurTrocken
+      // tombé à 0 sans faute levée).
+      if (fehler.length === 1 && nurTrockenSpielbar(g, katalog, rezeptFuerGeste)) eimer.nurTrocken++;
       for (const satz of fehler) zaehle(eimer, satz);
     }
     for (const [q, n] of schemaProTag.get(tag) || []) (quellen[q] || (quellen[q] = leererEimer())).schema = n;
