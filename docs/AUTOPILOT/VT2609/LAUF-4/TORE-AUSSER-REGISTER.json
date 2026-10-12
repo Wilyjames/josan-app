@@ -176,8 +176,8 @@
     ]
   },
   "stand": {
-    "gesamt": 45,
-    "etage_ecran": 10,
+    "gesamt": 40,
+    "etage_ecran": 5,
     "domaene_fehlt": 35
   },
   "tore": [
@@ -195,36 +195,6 @@
       "genannt_von": [
         "2026-12-14.woche3.json"
       ],
-      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
-    },
-    {
-      "tor": "App.savePassword",
-      "klasse": "etage-ecran",
-      "genannt_von": [],
-      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
-    },
-    {
-      "tor": "App.setQualis",
-      "klasse": "etage-ecran",
-      "genannt_von": [],
-      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
-    },
-    {
-      "tor": "App.setStammdaten",
-      "klasse": "etage-ecran",
-      "genannt_von": [],
-      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
-    },
-    {
-      "tor": "App.setVerf",
-      "klasse": "etage-ecran",
-      "genannt_von": [],
-      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
-    },
-    {
-      "tor": "App.upFoto",
-      "klasse": "etage-ecran",
-      "genannt_von": [],
       "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
     },
     {
