@@ -608,9 +608,31 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // comme autant de défauts. Le lecteur ÉCRIT les avis : monde jetable, puis le monde est rebâti.
     const WA = await mondeMitLohn(DATENSATZ.periode.bis);
     o.dokumentAblauf = await dokumentAblaufMessen(WA, DATENSATZ.periode.bis);
-    const ech = DATENSATZ.stagingPersonen.dokumentEcheancen;
-    expect(o.dokumentAblauf.fremdeFichen.anzahl, "un avis par échéance mesurée au staging").toBe(ech.length);
-    for (const x of o.dokumentAblauf.fremdeFichen.je) expect(x.avis, `${x.fiche} · ${x.echeance}`).toBe(1);
+    // Et le MÊME relevé au dernier jour de la fenêtre élargie : un palier franchi entre le 16.12 et
+    // le 07.01 ne sonne qu'une fois, et c'est ce jour-là que la phase F le verra. Monde neuf, parce
+    // que la porte garde ce qu'elle a déjà envoyé (`dok-ablauf:<dok>:<date>:<palier>` se relit).
+    const WB = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.dokumentAblaufErweitert = await dokumentAblaufMessen(WB, DATENSATZ.woche3.fensterErweitert.bis);
+    for (const x of o.dokumentAblaufErweitert.fremdeFichen.je) {
+      expect(x.avis, `fenêtre élargie · ${x.fiche} · ${x.echeance}`).toBe(x.regel.avis);
+    }
+    expect(o.dokumentAblaufErweitert.am, "la fenêtre élargie finit au dernier jour d'hiver").toBe("2027-01-07");
+    // Le relevé du sol est la source : chaque échéance qu'il porte doit avoir sa ligne mesurée.
+    expect(o.dokumentAblauf.fremdeFichen.je.map((x) => x.fiche),
+      "chaque échéance du relevé du staging a sa ligne, et aucune de plus")
+      .toEqual(DATENSATZ.stagingPersonen.dokumentEcheancen.map((e) => e.fiche));
+    // 12.10.2026 au soir — JUGÉ PAR LA RÈGLE DE L'APP, plus par un « un avis par échéance » en dur.
+    // La porte n'émet qu'un avis par appel et par document, celui du palier courant. L'attendu de
+    // chaque échéance est donc ce que `warnStufe` dit de ses paliers au jour mesuré : juste pour les
+    // sept d'aujourd'hui, et juste encore quand le relevé du J0 (porte 5 §5) en apportera d'autres,
+    // y compris une échéance trop loin pour tout palier, qui attendra zéro avis.
+    for (const x of o.dokumentAblauf.fremdeFichen.je) {
+      expect(x.avis, `${x.fiche} · ${x.echeance} · ${x.type} · paliers ${x.regel.paliere.join("/")}`)
+        .toBe(x.regel.avis);
+      if (x.regel.stufe !== null) expect(x.stufen, `${x.fiche} : le palier mesuré est celui de la règle`).toEqual([x.regel.stufe]);
+    }
+    expect(o.dokumentAblauf.fremdeFichen.anzahl, "la somme des avis attendus par la règle")
+      .toBe(o.dokumentAblauf.fremdeFichen.je.reduce((a, x) => a + x.regel.avis, 0));
     expect(o.dokumentAblauf.welt.je.map((x) => x.maId), "et les deux pièces des quinze qui expirent dans la fenêtre").toEqual(["m06", "m12"]);
     expect(o.dokumentAblauf.sonstige.woher, "un seul avis hors du monde : celui de la démonstration").toEqual(["dn07"]);
 

@@ -16,6 +16,7 @@ import { bueroRepository, bueroLohnMonat, bueroSoll } from "../../../modules/loh
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
+import { warnStufe, WARNUNG_STANDARD } from "../../../modules/verwaltung/logic.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
 import { kaestenDerWoche } from "../../../modules/ln/management.js";
 import { baustellenBasis, rentabilitaetJeBaustelle } from "../../../modules/statistik/logic.js";
@@ -575,6 +576,21 @@ export async function dokumentAblaufMessen(W, now) {
   // On rattache donc par le document, et non par un nom — les fiches étrangères sont anonymes.
   const maVonDok = new Map((u.maDokumente || []).map((d) => [d.id, d.mitarbeiterId]));
   const typVonDok = new Map((u.maDokumente || []).map((d) => [d.id, ((u.dokumentTypen || []).find((t) => t.id === d.typId) || {}).name || null]));
+  // 12.10.2026 au soir — L'ATTENDU SE CALCULE PAR LA RÈGLE DE L'APP, il ne se suppose pas. La porte
+  // n'émet qu'UN avis par appel et par document, celui du palier courant (`warnStufe`, paliers par
+  // défaut [30, 7] jours, redéfinissables par type). La première dérivation attendait « un avis par
+  // échéance » en dur : c'était juste pour les sept échéances du 29.11 au 12.12, et faux dès que le
+  // relevé du J0 (porte 5 §5, option 3) apportera une échéance trop loin pour tout palier, ou un
+  // type dont les paliers ne portent pas 30. On lit donc les paliers du type et on demande à la
+  // fonction de l'app ce qu'elle dit, échéance par échéance.
+  const stufenVonTyp = new Map((u.dokumentTypen || []).map((t) =>
+    [t.name, (t.warnungTage && t.warnungTage.length ? t.warnungTage : WARNUNG_STANDARD).map(Number)]));
+  const jetzt = new Date(`${now}T08:00:00`);
+  const regelSagt = (e) => {
+    const st = stufenVonTyp.get(e.type_piece) || [...WARNUNG_STANDARD];
+    const s = warnStufe(e.echeance, st, jetzt);
+    return { paliere: st, stufe: s === null ? null : String(s), avis: s === null ? 0 : 1 };
+  };
   const alle = (await notificationsRepository.list({ art: "dispo", drole: "verwaltung" })) || [];
   const ab = alle.filter((m) => m.typ === "dokument_ablauf");
   const fremd = new Map(((DATENSATZ.stagingPersonen || {}).dokumentEcheancen || []).map((e) => [e.maId, e]));
@@ -594,12 +610,14 @@ export async function dokumentAblaufMessen(W, now) {
     fremdeFichen: { anzahl: nach.fremd.length, erwartet: fremd.size,
       je: [...fremd.values()].map((e) => {
         const a = nach.fremd.filter((x) => x.maId === e.maId);
+        const r = regelSagt(e);
         return { maId: e.maId, fiche: e.fiche, echeance: e.echeance, type: e.type_piece,
-          avis: a.length, stufen: a.map((x) => x.stufe).sort(), datum: [...new Set(a.map((x) => x.datum))] };
+          avis: a.length, stufen: a.map((x) => x.stufe).sort(), datum: [...new Set(a.map((x) => x.datum))],
+          regel: r };
       }) },
     welt: { anzahl: nach.welt.length, je: nach.welt.map((x) => ({ maId: x.maId, datum: x.datum, stufe: x.stufe, typ: x.typ })).sort((a, b) => a.maId.localeCompare(b.maId)) },
     sonstige: { anzahl: nach.sonstige.length, woher: nach.sonstige.map((x) => x.id) },
-    _: "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les sept échéances mesurées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen) ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un).",
+    _: "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les échéances relevées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen), chacune avec `regel`, ce que la fonction de l'app (`warnStufe`) dit du palier courant au jour `am` ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un).",
   };
 }
 
