@@ -1,0 +1,1574 @@
+{
+ "verwaltungRepository.dokumentAnfordern": {
+  "etat": "RESOLU",
+  "anker": "verwaltung.dokument-anfordern",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:127",
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.dokumentTypEndgueltigLoeschen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:66",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:857",
+   "src/modules/verwaltung/hooks.js:66",
+   "src/modules/verwaltung/hooks.js:66"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.dokumentTypWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:65",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:848",
+   "src/modules/verwaltung/hooks.js:65",
+   "src/modules/verwaltung/hooks.js:65"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.dokumentWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:94",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:1324",
+   "src/modules/verwaltung/hooks.js:94",
+   "src/modules/verwaltung/hooks.js:94"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.kostenWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:130",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:2265",
+   "src/modules/verwaltung/hooks.js:130",
+   "src/modules/verwaltung/hooks.js:130"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.psaArtikelLoeschen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:133",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:2515",
+   "src/modules/verwaltung/hooks.js:133",
+   "src/modules/verwaltung/hooks.js:133"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.psaArtikelWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:134",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:2745",
+   "src/modules/verwaltung/hooks.js:134",
+   "src/modules/verwaltung/hooks.js:134"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.psaBestellungWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:138",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:2769",
+   "src/modules/verwaltung/hooks.js:138",
+   "src/modules/verwaltung/hooks.js:138"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.schulungWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:116",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:1556",
+   "src/modules/verwaltung/hooks.js:116",
+   "src/modules/verwaltung/hooks.js:116"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.uebertragVerfallBuchen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:103",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:1667",
+   "src/modules/verwaltung/hooks.js:103",
+   "src/modules/verwaltung/hooks.js:103"
+  ],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.urlaubStornieren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:13102",
+  "autresAppels": [],
+  "modul": "verwaltung"
+ },
+ "verwaltungRepository.urlaubVorlageEntfernen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/hooks.js:102",
+  "autresAppels": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx:1769",
+   "src/modules/verwaltung/hooks.js:102",
+   "src/modules/verwaltung/hooks.js:102"
+  ],
+  "modul": "verwaltung"
+ },
+ "zeitbefundRepository.abrechnungSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/zeitbefund/components/Zeiterfassung.jsx:396",
+  "autresAppels": [
+   "src/modules/zeitbefund/components/Zeiterfassung.jsx:396",
+   "src/modules/zeitbefund/components/Zeiterfassung.jsx:396"
+  ],
+  "modul": "zeitbefund"
+ },
+ "zeitbefundRepository.abrechnungZuruecknehmen": {
+  "etat": "RESOLU",
+  "anker": "ze-abr-zurueck",
+  "preuve": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1505",
+  "modul": "zeitbefund"
+ },
+ "zeitbefundRepository.abwesenheitEintragen": {
+  "etat": "RESOLU",
+  "anker": "ze-abwesenheit",
+  "preuve": "src/modules/zeitbefund/components/Zeiterfassung.jsx:926",
+  "modul": "zeitbefund"
+ },
+ "zeitbefundRepository.abwesenheitZuruecknehmen": {
+  "etat": "RESOLU",
+  "anker": "ze-ruecknahme",
+  "preuve": "src/modules/zeitbefund/components/Zeiterfassung.jsx:930",
+  "modul": "zeitbefund"
+ },
+ "zeitbefundRepository.durchfuehrungSetzen": {
+  "etat": "RESOLU",
+  "anker": "ze-kasten-durchgefuehrt",
+  "preuve": "src/modules/zeitbefund/components/Zeiterfassung.jsx:862",
+  "modul": "zeitbefund"
+ },
+ "zeitbefundRepository.korrekturAlsGelesen": {
+  "etat": "RESOLU",
+  "anker": "ze-abr-gesehen",
+  "preuve": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1413",
+  "modul": "zeitbefund"
+ },
+ "zeitbefundRepository.korrigieren": {
+  "etat": "RESOLU",
+  "anker": "ze-korrektur",
+  "preuve": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1145",
+  "modul": "zeitbefund"
+ },
+ "zeitbefundRepository.qualifizierungZuruecknehmen": {
+  "etat": "RESOLU",
+  "anker": "ze-ruecknahme",
+  "preuve": "src/modules/zeitbefund/components/Zeiterfassung.jsx:930",
+  "modul": "zeitbefund"
+ },
+ "koordinationRepository.berichtAnlageEntfernen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/koordination/hooks.js:106",
+  "autresAppels": [
+   "src/modules/koordination/components/GfCockpit.jsx:851",
+   "src/modules/koordination/components/TeamleiterBereich.jsx:273",
+   "src/modules/koordination/hooks.js:106",
+   "src/modules/koordination/hooks.js:106"
+  ],
+  "modul": "koordination"
+ },
+ "koordinationRepository.berichtGelesen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/koordination/hooks.js:99",
+  "autresAppels": [
+   "src/modules/koordination/hooks.js:99",
+   "src/modules/koordination/hooks.js:99"
+  ],
+  "modul": "koordination"
+ },
+ "koordinationRepository.berichtStatusSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/koordination/hooks.js:98",
+  "autresAppels": [
+   "src/modules/koordination/components/GfCockpit.jsx:766",
+   "src/modules/koordination/components/TeamleiterBereich.jsx:233",
+   "src/modules/koordination/hooks.js:98",
+   "src/modules/koordination/hooks.js:98"
+  ],
+  "modul": "koordination"
+ },
+ "koordinationRepository.entscheidungAblehnen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/koordination/hooks.js:115",
+  "autresAppels": [
+   "src/modules/koordination/hooks.js:115",
+   "src/modules/koordination/hooks.js:115"
+  ],
+  "modul": "koordination"
+ },
+ "koordinationRepository.entscheidungAufschubZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/koordination/hooks.js:116",
+  "autresAppels": [
+   "src/modules/koordination/hooks.js:116",
+   "src/modules/koordination/hooks.js:116",
+   "src/modules/smart/dossierRepository.js:226"
+  ],
+  "modul": "koordination"
+ },
+ "koordinationRepository.entscheidungSchliessen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/koordination/hooks.js:110",
+  "autresAppels": [
+   "src/modules/koordination/hooks.js:110",
+   "src/modules/koordination/hooks.js:110",
+   "src/modules/smart/dossierRepository.js:179"
+  ],
+  "modul": "koordination"
+ },
+ "koordinationRepository.entscheidungVertagen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/koordination/hooks.js:114",
+  "autresAppels": [
+   "src/modules/koordination/hooks.js:114",
+   "src/modules/koordination/hooks.js:114",
+   "src/modules/smart/dossierRepository.js:158"
+  ],
+  "modul": "koordination"
+ },
+ "koordinationRepository.entscheidungZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/koordination/hooks.js:111",
+  "autresAppels": [
+   "src/modules/koordination/hooks.js:111",
+   "src/modules/smart/dossierRepository.js:224"
+  ],
+  "modul": "koordination"
+ },
+ "notationRepository.bewertungEinmalig": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notation/hooks.js:50",
+  "autresAppels": [
+   "src/modules/notation/hooks.js:50",
+   "src/modules/durchfuehrung/repository.js:403",
+   "src/modules/notation/hooks.js:50"
+  ],
+  "modul": "notation"
+ },
+ "notationRepository.bewertungZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/durchfuehrung/repository.js:118",
+  "autresAppels": [],
+  "modul": "notation"
+ },
+ "notationRepository.ereignisEntscheiden": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notation/hooks.js:60",
+  "autresAppels": [
+   "src/modules/notation/components/StellungnahmeBereich.jsx:693",
+   "src/modules/notation/components/StellungnahmeBereich.jsx:806",
+   "src/modules/notation/hooks.js:60",
+   "src/modules/notation/hooks.js:60"
+  ],
+  "modul": "notation"
+ },
+ "notationRepository.puenktlichkeitBuchen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notation/hooks.js:51",
+  "autresAppels": [
+   "src/modules/notation/hooks.js:51",
+   "src/modules/antraege/repository.js:1475",
+   "src/modules/antraege/repository.js:1560",
+   "src/modules/notation/hooks.js:51"
+  ],
+  "modul": "notation"
+ },
+ "notationRepository.puenktlichkeitStornieren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notation/hooks.js:55",
+  "autresAppels": [
+   "src/modules/notation/hooks.js:55",
+   "src/modules/antraege/repository.js:1558",
+   "src/modules/notation/hooks.js:55"
+  ],
+  "modul": "notation"
+ },
+ "notationRepository.regelnSpeichern": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notation/hooks.js:47",
+  "autresAppels": [
+   "src/modules/notation/hooks.js:47"
+  ],
+  "modul": "notation"
+ },
+ "notationRepository.regelnZuruecksetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notation/hooks.js:48",
+  "autresAppels": [
+   "src/modules/notation/components/StellungnahmeBereich.jsx:739",
+   "src/modules/notation/hooks.js:48",
+   "src/modules/notation/hooks.js:48"
+  ],
+  "modul": "notation"
+ },
+ "notationRepository.stellungnahmeLoeschen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notation/hooks.js:69",
+  "autresAppels": [
+   "src/modules/notation/components/StellungnahmeBereich.jsx:769",
+   "src/modules/notation/hooks.js:69",
+   "src/modules/notation/hooks.js:69"
+  ],
+  "modul": "notation"
+ },
+ "notationRepository.stellungnahmeStatus": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notation/hooks.js:64",
+  "autresAppels": [
+   "src/modules/notation/components/StellungnahmeBereich.jsx:660",
+   "src/modules/notation/hooks.js:64",
+   "src/modules/notation/hooks.js:64"
+  ],
+  "modul": "notation"
+ },
+ "notificationsRepository.ablehnungGrundKorrigieren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notifications/hooks.js:118",
+  "autresAppels": [
+   "src/modules/notifications/components/NotificationBell.jsx:208",
+   "src/modules/notifications/hooks.js:118",
+   "src/modules/notifications/hooks.js:118"
+  ],
+  "modul": "notifications"
+ },
+ "notificationsRepository.erinnern": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notifications/hooks.js:97",
+  "autresAppels": [
+   "src/modules/notifications/hooks.js:97"
+  ],
+  "modul": "notifications"
+ },
+ "notificationsRepository.letzteLesemarkierungZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notifications/hooks.js:113",
+  "autresAppels": [
+   "src/modules/notifications/components/NotificationBell.jsx:221",
+   "src/modules/notifications/hooks.js:113",
+   "src/modules/notifications/hooks.js:113"
+  ],
+  "modul": "notifications"
+ },
+ "notificationsRepository.markAlleGelesen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notifications/hooks.js:90",
+  "autresAppels": [
+   "src/modules/notifications/hooks.js:90",
+   "src/modules/notifications/hooks.js:90"
+  ],
+  "modul": "notifications"
+ },
+ "notificationsRepository.zurueckziehen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/notifications/aufraeumen.js:114",
+  "autresAppels": [
+   "src/modules/notifications/components/NotificationBell.jsx:189",
+   "src/legacy/App.jsx:8793",
+   "src/legacy/App.jsx:8842",
+   "src/lib/audit/nichtkonformitaeten.js:771",
+   "src/lib/dienste.js:84",
+   "src/lib/ketten/repository.js:921",
+   "src/modules/antraege/repository.js:219",
+   "src/modules/antraege/repository.js:697",
+   "src/modules/antraege/repository.js:869",
+   "src/modules/antraege/repository.js:930",
+   "src/modules/antraege/repository.js:1197",
+   "src/modules/antraege/repository.js:1287",
+   "src/modules/datencenter/registerRepository.js:150",
+   "src/modules/durchfuehrung/repository.js:65",
+   "src/modules/durchfuehrung/repository.js:73",
+   "src/modules/fahrgemeinschaft/repository.js:1097",
+   "src/modules/koordination/repository.js:118",
+   "src/modules/kraftstoff/repository.js:735",
+   "src/modules/ln/dossierRepository.js:187",
+   "src/modules/notation/repository.js:109",
+   "src/modules/notation/repository.js:368",
+   "src/modules/notation/repository.js:496",
+   "src/modules/notation/repository.js:691",
+   "src/modules/notation/repository.js:859",
+   "src/modules/notation/repository.js:881",
+   "src/modules/notifications/aufraeumen.js:114",
+   "src/modules/notifications/components/NotificationBell.jsx:189",
+   "src/modules/projekte/repository.js:414",
+   "src/modules/todo/repository.js:148",
+   "src/modules/unterkunft/repository.js:846",
+   "src/modules/unterkunft/repository.js:908",
+   "src/modules/unterkunft/repository.js:996",
+   "src/modules/unterkunft/repository.js:1007",
+   "src/modules/verwaltung/funktionenRepository.js:203"
+  ],
+  "modul": "notifications"
+ },
+ "notificationsRepository.zurueckziehenAlle": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/chat/repository.js:689",
+  "autresAppels": [
+   "src/modules/diagnose/components/DiagnoseView.jsx:190",
+   "src/modules/fahrgemeinschaft/repository.js:583",
+   "src/modules/material/components/MaterialWaechter.jsx:144",
+   "src/modules/material/components/MaterialWaechter.jsx:158",
+   "src/modules/verwaltung/repository.js:2398",
+   "src/modules/verwaltung/repository.js:3395"
+  ],
+  "modul": "notifications"
+ },
+ "fahrgemeinschaftenRepository.aktualitaetPruefen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:62",
+  "autresAppels": [
+   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:62",
+   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:62"
+  ],
+  "modul": "fahrgemeinschaft"
+ },
+ "fahrgemeinschaftenRepository.fahrerAusgefallen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/fahrgemeinschaft/repository.js:1037",
+  "modul": "fahrgemeinschaft"
+ },
+ "fahrgemeinschaftenRepository.fahrerZurueck": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/fahrgemeinschaft/repository.js:1074",
+  "modul": "fahrgemeinschaft"
+ },
+ "fahrgemeinschaftenRepository.mitarbeiterEntfernt": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/repository.js:1131",
+  "autresAppels": [],
+  "modul": "fahrgemeinschaft"
+ },
+ "fahrgemeinschaftenRepository.statusSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486",
+  "autresAppels": [
+   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:563",
+   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:592",
+   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486",
+   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:563",
+   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:592"
+  ],
+  "modul": "fahrgemeinschaft"
+ },
+ "fahrgemeinschaftenRepository.stornoKaskade": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:8820",
+  "autresAppels": [],
+  "modul": "fahrgemeinschaft"
+ },
+ "unterkunftEntscheidungRepository.entscheidungZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:446",
+  "autresAppels": [
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:446"
+  ],
+  "modul": "unterkunft"
+ },
+ "unterkunftEntscheidungRepository.kandidatEntfernen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:412",
+  "autresAppels": [
+   "src/modules/unterkunft/components/UnterkunftWaechter.jsx:168",
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:408",
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:412",
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1275",
+   "src/modules/unterkunft/components/UnterkunftWaechter.jsx:168",
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:412",
+   "src/modules/unterkunft/components/UnterkunftWaechter.jsx:168"
+  ],
+  "modul": "unterkunft"
+ },
+ "unterkunftEntscheidungRepository.rueckblickSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:434",
+  "autresAppels": [
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:434",
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:434"
+  ],
+  "modul": "unterkunft"
+ },
+ "unterkunftEntscheidungRepository.schrittSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:422",
+  "autresAppels": [
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:422",
+   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:422"
+  ],
+  "modul": "unterkunft"
+ },
+ "nichtkonformitaetenRepository.erklaerungAnfordern": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/lib/audit/nichtkonformitaeten.js:716",
+  "modul": "lib"
+ },
+ "nichtkonformitaetenRepository.erklaerungZurueckziehen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/lib/audit/nichtkonformitaeten.js:755",
+  "modul": "lib"
+ },
+ "nichtkonformitaetenRepository.korrekturMelden": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/lib/audit/nichtkonformitaeten.js:625",
+  "modul": "lib"
+ },
+ "nichtkonformitaetenRepository.massnahmeZurueckziehen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/lib/audit/nichtkonformitaeten.js:596",
+  "modul": "lib"
+ },
+ "nichtkonformitaetenRepository.wiedereroeffnen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/lib/audit/nichtkonformitaeten.js:822",
+  "modul": "lib"
+ },
+ "dossierRepository.abgleichen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:86",
+  "autresAppels": [
+   "src/modules/smart/hooks.js:86",
+   "src/lib/demo/smart.demodata.js:155",
+   "src/modules/smart/hooks.js:86"
+  ],
+  "modul": "smart"
+ },
+ "dossierRepository.anlegen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:85",
+  "autresAppels": [
+   "src/lib/demo/smart.demodata.js:114",
+   "src/lib/demo/smart.demodata.js:124",
+   "src/lib/demo/smart.demodata.js:133",
+   "src/lib/demo/smart.demodata.js:151",
+   "src/modules/smart/hooks.js:85"
+  ],
+  "modul": "smart"
+ },
+ "dossierRepository.aufschieben": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:87",
+  "autresAppels": [
+   "src/modules/smart/hooks.js:87",
+   "src/lib/demo/smart.demodata.js:127",
+   "src/modules/smart/hooks.js:87"
+  ],
+  "modul": "smart"
+ },
+ "dossierRepository.entscheiden": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:88",
+  "autresAppels": [
+   "src/lib/demo/smart.demodata.js:116",
+   "src/lib/demo/smart.demodata.js:135",
+   "src/modules/smart/hooks.js:88"
+  ],
+  "modul": "smart"
+ },
+ "dossierRepository.ketteVermerken": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:92",
+  "autresAppels": [
+   "src/modules/smart/hooks.js:92",
+   "src/modules/smart/hooks.js:92"
+  ],
+  "modul": "smart"
+ },
+ "dossierRepository.loesungBestaetigen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:89",
+  "autresAppels": [
+   "src/modules/smart/hooks.js:89",
+   "src/modules/smart/hooks.js:89"
+  ],
+  "modul": "smart"
+ },
+ "dossierRepository.weitergeben": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:91",
+  "autresAppels": [
+   "src/modules/smart/hooks.js:91",
+   "src/lib/demo/smart.demodata.js:118",
+   "src/modules/smart/hooks.js:91"
+  ],
+  "modul": "smart"
+ },
+ "dossierRepository.wiederOeffnen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:90",
+  "autresAppels": [
+   "src/modules/smart/hooks.js:90"
+  ],
+  "modul": "smart"
+ },
+ "kettenRepository.freigeben": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ketten/components/ErsatzKetteHost.jsx:108",
+  "autresAppels": [],
+  "modul": "lib"
+ },
+ "kettenRepository.schrittAusfuehren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ketten/components/ErsatzKetteHost.jsx:109",
+  "autresAppels": [],
+  "modul": "lib"
+ },
+ "kettenRepository.schrittWiederholen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/lib/ketten/repository.js:879",
+  "modul": "lib"
+ },
+ "kettenRepository.schrittZurueckziehen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ketten/components/ErsatzKetteHost.jsx:111",
+  "autresAppels": [],
+  "modul": "lib"
+ },
+ "kettenRepository.starten": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ketten/components/ErsatzKetteHost.jsx:107",
+  "autresAppels": [],
+  "modul": "lib"
+ },
+ "kettenRepository.vorbereiten": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/lib/demo/zwillingKette.demodata.js:53",
+  "autresAppels": [
+   "src/modules/ketten/components/ErsatzKetteHost.jsx:99",
+   "src/modules/ketten/components/ErsatzKetteHost.jsx:105"
+  ],
+  "modul": "lib"
+ },
+ "auditMappeRepository.befundSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/lib/demo/auditMappe.demodata.js:69",
+  "autresAppels": [],
+  "modul": "data"
+ },
+ "auditMappeRepository.gleisSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/lib/demo/auditMappe.demodata.js:78",
+  "autresAppels": [
+   "src/lib/demo/auditMappe.demodata.js:83"
+  ],
+  "modul": "data"
+ },
+ "auditMappeRepository.umfangSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/lib/demo/auditMappe.demodata.js:61",
+  "autresAppels": [],
+  "modul": "data"
+ },
+ "auditMappeRepository.wiederherstellen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/data/repositories/auditMappe.js:320",
+  "modul": "data"
+ },
+ "auditMappeRepository.zurueckziehen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/lib/demo/auditMappe.demodata.js:55",
+  "autresAppels": [],
+  "modul": "data"
+ },
+ "sonstigeAntraegeRepository.antragLoeschen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/antraege/hooks.js:45",
+  "autresAppels": [
+   "src/modules/antraege/hooks.js:45",
+   "src/modules/antraege/hooks.js:45"
+  ],
+  "modul": "antraege"
+ },
+ "sonstigeAntraegeRepository.antragWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/antraege/hooks.js:66",
+  "autresAppels": [
+   "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:322",
+   "src/modules/antraege/hooks.js:66",
+   "src/modules/antraege/hooks.js:66"
+  ],
+  "modul": "antraege"
+ },
+ "sonstigeAntraegeRepository.genehmigungZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/antraege/hooks.js:58",
+  "autresAppels": [
+   "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:118",
+   "src/modules/antraege/hooks.js:58",
+   "src/modules/antraege/hooks.js:58"
+  ],
+  "modul": "antraege"
+ },
+ "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/antraege/hooks.js:68",
+  "autresAppels": [
+   "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:150",
+   "src/modules/antraege/hooks.js:68",
+   "src/modules/antraege/hooks.js:68"
+  ],
+  "modul": "antraege"
+ },
+ "dokumentAblage.entwurfAnlegen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/lib/demo/dokumente.demodata.js:69",
+  "autresAppels": [
+   "src/lib/demo/dokumente.demodata.js:122",
+   "src/lib/demo/kontrolle.demodata.js:40"
+  ],
+  "modul": "lib"
+ },
+ "dokumentAblage.exportieren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/phasec/PhaseCSchirme.jsx:674",
+  "autresAppels": [
+   "src/modules/phasec/PhaseCSchirme.jsx:802"
+  ],
+  "modul": "lib"
+ },
+ "dokumentAblage.geteilt": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/phasec/PhaseCSchirme.jsx:595",
+  "autresAppels": [],
+  "modul": "lib"
+ },
+ "dokumentAblage.rueckgabe": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/phasec/PhaseCSchirme.jsx:830",
+  "autresAppels": [
+   "src/modules/phasec/PhaseCSchirme.jsx:972"
+  ],
+  "modul": "lib"
+ },
+ "dokumentAblage.speichern": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/lib/dokument/ablage.js:563",
+  "modul": "lib"
+ },
+ "dokumentAblage.versionAnlegen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/phasec/PhaseCSchirme.jsx:831",
+  "autresAppels": [
+   "src/modules/phasec/PhaseCSchirme.jsx:973"
+  ],
+  "modul": "lib"
+ },
+ "dokumentAblage.zustand": {
+  "etat": "RESOLU",
+  "anker": "ln-postfach.archivieren",
+  "preuve": "src/modules/ln/components/LnPostfach.jsx:643",
+  "modul": "lib"
+ },
+ "dokumentregisterZeigerRepository.vorschlagVerwerfen": {
+  "etat": "RESOLU",
+  "anker": "datencenter.vorschlag.verwerfen",
+  "preuve": "src/modules/datencenter/components/DatencenterSituationen.jsx:126",
+  "modul": "datencenter"
+ },
+ "dokumentregisterZeigerRepository.zeigerSchliessen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/datencenter/planAusfuehrung.js:58",
+  "autresAppels": [],
+  "modul": "datencenter"
+ },
+ "dokumentregisterZeigerRepository.zeigerSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/datencenter/planAusfuehrung.js:62",
+  "autresAppels": [
+   "src/modules/datencenter/vorschlagLauf.js:73"
+  ],
+  "modul": "datencenter"
+ },
+ "dokumentregisterZeigerRepository.zeigerSetzenViele": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/datencenter/registerSaat.js:195",
+  "autresAppels": [],
+  "modul": "datencenter"
+ },
+ "dokumentregisterZeigerRepository.zeigerWiederOeffnen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/datencenter/registerRepository.js:425",
+  "modul": "datencenter"
+ },
+ "befundRepository.aufgabeVerknuepfen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/statistik/components/Wirtschaft.jsx:603",
+  "autresAppels": [
+   "src/modules/statistik/components/Wirtschaft.jsx:603",
+   "src/modules/statistik/components/Wirtschaft.jsx:603"
+  ],
+  "modul": "statistik"
+ },
+ "befundRepository.befundAbschliessen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/statistik/components/Wirtschaft.jsx:621",
+  "autresAppels": [
+   "src/modules/statistik/components/Wirtschaft.jsx:621",
+   "src/modules/statistik/components/Wirtschaft.jsx:621"
+  ],
+  "modul": "statistik"
+ },
+ "befundRepository.befundWiedereroeffnen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/statistik/befunde.js:234",
+  "modul": "statistik"
+ },
+ "befundRepository.befundZuruecknehmen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/statistik/befunde.js:168",
+  "modul": "statistik"
+ },
+ "materialRepository.bewegungenLeeren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/material/hooks.js:77",
+  "autresAppels": [
+   "src/modules/material/components/MaterialVerfolgung.jsx:495",
+   "src/modules/material/hooks.js:77",
+   "src/modules/material/hooks.js:77"
+  ],
+  "modul": "material"
+ },
+ "materialRepository.verbrauchBuchen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/material/hooks.js:63",
+  "autresAppels": [
+   "src/modules/material/hooks.js:63",
+   "src/modules/material/hooks.js:63"
+  ],
+  "modul": "material"
+ },
+ "materialRepository.verbrauchZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/material/hooks.js:65",
+  "autresAppels": [
+   "src/modules/material/hooks.js:65",
+   "src/modules/material/hooks.js:65"
+  ],
+  "modul": "material"
+ },
+ "materialRepository.verbrauchsartSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/material/hooks.js:75",
+  "autresAppels": [
+   "src/modules/material/hooks.js:75",
+   "src/modules/material/hooks.js:75"
+  ],
+  "modul": "material"
+ },
+ "dateienRepository.fotoLoeschen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/dateien/components/BaustellenPostfach.jsx:811",
+  "autresAppels": [
+   "src/modules/dateien/components/BaustellenPostfach.jsx:811",
+   "src/modules/dateien/components/BaustellenPostfach.jsx:811"
+  ],
+  "modul": "dateien"
+ },
+ "dateienRepository.fotoVerschieben": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/dateien/components/BaustellenPostfach.jsx:886",
+  "autresAppels": [
+   "src/modules/dateien/components/BaustellenPostfach.jsx:886",
+   "src/modules/dateien/components/BaustellenPostfach.jsx:886"
+  ],
+  "modul": "dateien"
+ },
+ "dateienRepository.fotoWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/dateien/components/BaustellenPostfach.jsx:846",
+  "autresAppels": [
+   "src/modules/dateien/components/BaustellenPostfach.jsx:846",
+   "src/modules/dateien/components/BaustellenPostfach.jsx:846"
+  ],
+  "modul": "dateien"
+ },
+ "dateienRepository.statusSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/anschlaege/repository.js:305",
+  "autresAppels": [
+   "src/modules/datencenter/repository.js:286"
+  ],
+  "modul": "dateien"
+ },
+ "lnManagementRepository.dateiWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:513",
+  "autresAppels": [
+   "src/modules/ln/components/LnManagementView.jsx:1386",
+   "src/modules/ln/hooks.js:513",
+   "src/modules/ln/hooks.js:513"
+  ],
+  "modul": "ln"
+ },
+ "lnManagementRepository.tankbelegDateiLoeschen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:835",
+  "autresAppels": [
+   "src/modules/ln/components/LnManagementView.jsx:1406",
+   "src/modules/ln/components/LnManagementView.jsx:1636",
+   "src/modules/ln/hooks.js:835",
+   "src/modules/dateien/components/BaustellenPostfach.jsx:1018",
+   "src/modules/ln/hooks.js:835"
+  ],
+  "modul": "ln"
+ },
+ "lnManagementRepository.tankbelegMehrfachZuordnen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:925",
+  "autresAppels": [
+   "src/modules/ln/hooks.js:944",
+   "src/modules/ln/hooks.js:925",
+   "src/modules/ln/hooks.js:944",
+   "src/modules/dateien/components/BaustellenPostfach.jsx:349",
+   "src/modules/ln/hooks.js:925",
+   "src/modules/ln/hooks.js:944"
+  ],
+  "modul": "ln"
+ },
+ "lnManagementRepository.tankbelegZuordnungFreigeben": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:897",
+  "autresAppels": [
+   "src/modules/ln/components/LnManagementView.jsx:1683",
+   "src/modules/ln/hooks.js:897",
+   "src/modules/ln/hooks.js:897"
+  ],
+  "modul": "ln"
+ },
+ "lnManagementRepository.tankbelegZuordnungVerwerfen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:912",
+  "autresAppels": [
+   "src/modules/ln/components/LnManagementView.jsx:1685",
+   "src/modules/ln/hooks.js:912",
+   "src/modules/ln/hooks.js:912"
+  ],
+  "modul": "ln"
+ },
+ "lnPostfachRepository.ausnahmeSetzen": {
+  "etat": "RESOLU",
+  "anker": "ln-postfach.ausnahme-setzen",
+  "preuve": "src/modules/ln/components/LnPostfach.jsx:1041",
+  "modul": "ln"
+ },
+ "lnPostfachRepository.ausnahmeZuruecknehmen": {
+  "etat": "RESOLU",
+  "anker": "ln-postfach.ausnahme-zuruecknehmen",
+  "preuve": "src/modules/ln/components/LnPostfach.jsx:1046",
+  "modul": "ln"
+ },
+ "lnPostfachRepository.erwartungZuruecknehmen": {
+  "etat": "RESOLU",
+  "anker": "ln-postfach.erw-zuruecknehmen",
+  "preuve": "src/modules/ln/components/LnPostfach.jsx:1036",
+  "modul": "ln"
+ },
+ "chatRepository.abteilungPosteingang": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/chat/hooks.js:109",
+  "autresAppels": [
+   "src/modules/chat/hooks.js:109",
+   "src/modules/chat/hooks.js:109"
+  ],
+  "modul": "chat"
+ },
+ "chatRepository.archivieren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/chat/components/DispoPosteingang.jsx:82",
+  "autresAppels": [
+   "src/modules/chat/components/DispoPosteingang.jsx:82"
+  ],
+  "modul": "chat"
+ },
+ "chatRepository.bloeckeVerschieben": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:8398",
+  "autresAppels": [],
+  "modul": "chat"
+ },
+ "chatRepository.lesungZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/chat/hooks.js:68",
+  "autresAppels": [
+   "src/modules/chat/hooks.js:68"
+  ],
+  "modul": "chat"
+ },
+ "chatRepository.reaktivieren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/chat/components/DispoPosteingang.jsx:89",
+  "autresAppels": [
+   "src/modules/chat/components/DispoPosteingang.jsx:89",
+   "src/modules/chat/components/DispoPosteingang.jsx:89"
+  ],
+  "modul": "chat"
+ },
+ "dokumentationRepository.archivMitBelegen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/dokumentation/components/DokumentationBereich.jsx:146",
+  "autresAppels": [
+   "src/modules/dokumentation/components/DokumentationBereich.jsx:146",
+   "src/modules/dokumentation/components/DokumentationBereich.jsx:146"
+  ],
+  "modul": "dokumentation"
+ },
+ "dokumentationRepository.archivieren": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/dokumentation/repository.js:1031",
+  "modul": "dokumentation"
+ },
+ "dokumentationRepository.monatArchivieren": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/abschluss/repository.js:291",
+  "autresAppels": [],
+  "modul": "dokumentation"
+ },
+ "dokumentationRepository.postfachArchiv": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/dokumentation/components/DokumentationBereich.jsx:453",
+  "autresAppels": [
+   "src/modules/dokumentation/components/DokumentationBereich.jsx:453",
+   "src/modules/dokumentation/components/DokumentationBereich.jsx:453"
+  ],
+  "modul": "dokumentation"
+ },
+ "dokumentationRepository.senden": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/dokumentation/components/DokumentationBereich.jsx:188",
+  "autresAppels": [
+   "src/modules/dokumentation/components/DokumentationBereich.jsx:188"
+  ],
+  "modul": "dokumentation"
+ },
+ "lnDossierRepository.phaseSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/components/LnDossier.jsx:180",
+  "autresAppels": [
+   "src/legacy/App.jsx:14498"
+  ],
+  "modul": "ln"
+ },
+ "lnDossierRepository.phaseZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:14499",
+  "autresAppels": [],
+  "modul": "ln"
+ },
+ "bueroRepository.konditionEntfernen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/lohn/components/BueroTab.jsx:418",
+  "autresAppels": [
+   "src/modules/lohn/components/BueroTab.jsx:418",
+   "src/modules/lohn/components/BueroTab.jsx:418"
+  ],
+  "modul": "lohn"
+ },
+ "bueroRepository.wiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/lohn/components/BueroTab.jsx:760",
+  "autresAppels": [
+   "src/modules/lohn/components/BueroTab.jsx:760"
+  ],
+  "modul": "lohn"
+ },
+ "distanzRepository.adresseGeaendert": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/einsatzsteuerung/logic.js:2690",
+  "autresAppels": [
+   "src/legacy/App.jsx:8621",
+   "src/legacy/App.jsx:18196"
+  ],
+  "modul": "einsatzsteuerung"
+ },
+ "distanzRepository.entfernenWo": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/einsatzsteuerung/saat.js:309",
+  "autresAppels": [
+   "src/modules/einsatzsteuerung/saat.js:309"
+  ],
+  "modul": "einsatzsteuerung"
+ },
+ "distanzRepository.setzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx:63",
+  "autresAppels": [
+   "src/lib/demo/unterkunftPruefung.demodata.js:218",
+   "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx:63",
+   "src/modules/unterkunft/components/UnterkunftBereich.jsx:272"
+  ],
+  "modul": "einsatzsteuerung"
+ },
+ "distanzRepository.setzenViele": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/einsatzsteuerung/components/GeoLauf.jsx:192",
+  "autresAppels": [
+   "src/modules/einsatzsteuerung/saat.js:297",
+   "src/modules/einsatzsteuerung/components/GeoLauf.jsx:192",
+   "src/modules/einsatzsteuerung/saat.js:297",
+   "src/modules/einsatzsteuerung/components/GeoLauf.jsx:192",
+   "src/modules/einsatzsteuerung/saat.js:297"
+  ],
+  "modul": "einsatzsteuerung"
+ },
+ "dokumentregisterRepository.ablegen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/datencenter/registerRepository.js:221",
+  "modul": "datencenter"
+ },
+ "dokumentregisterRepository.ablegenViele": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/datencenter/registerSaat.js:188",
+  "autresAppels": [],
+  "modul": "datencenter"
+ },
+ "dokumentregisterRepository.ficheZuruecknehmen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/datencenter/registerRepository.js:268",
+  "modul": "datencenter"
+ },
+ "fahrgemeinschaftRepository.aendern": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:186",
+  "autresAppels": [
+   "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:186"
+  ],
+  "modul": "fahrgemeinschaft"
+ },
+ "fahrgemeinschaftRepository.fahrerZurueck": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/fahrgemeinschaft/repository.js:478",
+  "modul": "fahrgemeinschaft"
+ },
+ "fahrgemeinschaftRepository.mitarbeiterEntfernt": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/verwaltung/repository.js:1127",
+  "autresAppels": [],
+  "modul": "fahrgemeinschaft"
+ },
+ "lohnRepository.konditionenZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+  "autresAppels": [
+   "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
+   "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
+  ],
+  "modul": "lohn"
+ },
+ "lohnRepository.vmaRegelSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/lohn/components/LohnBereich.jsx:1852",
+  "autresAppels": [
+   "src/modules/lohn/components/LohnBereich.jsx:1852",
+   "src/modules/lohn/components/LohnBereich.jsx:1852"
+  ],
+  "modul": "lohn"
+ },
+ "unterkunftZahlungRepository.klaerung": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:123",
+  "autresAppels": [
+   "src/modules/unterkunft/components/UnterkunftVertraege.jsx:123",
+   "src/modules/unterkunft/components/UnterkunftVertraege.jsx:278",
+   "src/modules/unterkunft/components/UnterkunftVertraege.jsx:279",
+   "src/modules/unterkunft/components/UnterkunftVertraege.jsx:123"
+  ],
+  "modul": "unterkunft"
+ },
+ "unterkunftZahlungRepository.planErzeugen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:70",
+  "autresAppels": [
+   "src/modules/unterkunft/components/UnterkunftVertraege.jsx:70",
+   "src/modules/unterkunft/components/UnterkunftVertraege.jsx:297",
+   "src/lib/demoWeltRest.js:149",
+   "src/modules/unterkunft/components/UnterkunftVertraege.jsx:70"
+  ],
+  "modul": "unterkunft"
+ },
+ "unterkunftZahlungRepository.planen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/unterkunft/repository.js:1342",
+  "modul": "unterkunft"
+ },
+ "anschlaegeRepository.lesungZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/anschlaege/hooks.js:194",
+  "autresAppels": [
+   "src/modules/anschlaege/hooks.js:194"
+  ],
+  "modul": "anschlaege"
+ },
+ "anschlaegeRepository.loeschen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/anschlaege/hooks.js:149",
+  "autresAppels": [
+   "src/modules/anschlaege/hooks.js:149"
+  ],
+  "modul": "anschlaege"
+ },
+ "todoRepository.aufgabeErinnerungenSenden": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/todo/repository.js:97",
+  "modul": "todo"
+ },
+ "todoRepository.aufgabeErinnerungenZuruecknehmen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/todo/repository.js:131",
+  "modul": "todo"
+ },
+ "rechnungRepository.ablehnen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:995",
+  "autresAppels": [
+   "src/modules/ln/hooks.js:995"
+  ],
+  "modul": "ln"
+ },
+ "rechnungRepository.vorschlagWiederherstellen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:1004",
+  "autresAppels": [
+   "src/modules/ln/hooks.js:1004",
+   "src/modules/ln/hooks.js:1004"
+  ],
+  "modul": "ln"
+ },
+ "woerterbuchRepository.ablehnen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:32",
+  "autresAppels": [
+   "src/modules/smart/hooks.js:32"
+  ],
+  "modul": "smart"
+ },
+ "woerterbuchRepository.annehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:31",
+  "autresAppels": [
+   "src/lib/demo/smart.demodata.js:187",
+   "src/modules/smart/hooks.js:31"
+  ],
+  "modul": "smart"
+ },
+ "woerterbuchRepository.vorschlagen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/smart/hooks.js:30",
+  "autresAppels": [
+   "src/lib/demo/smart.demodata.js:185",
+   "src/lib/demo/smart.demodata.js:188",
+   "src/modules/smart/hooks.js:30"
+  ],
+  "modul": "smart"
+ },
+ "faelleRepository.antworten": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:11433",
+  "autresAppels": [],
+  "modul": "einsatzsteuerung"
+ },
+ "faelleRepository.entfernenWo": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/einsatzsteuerung/components/SaatPanel.jsx:296",
+  "autresAppels": [
+   "src/modules/einsatzsteuerung/components/SaatPanel.jsx:296"
+  ],
+  "modul": "einsatzsteuerung"
+ },
+ "lohnKlaerungRepository.verwerfenZuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/lohn/components/KlaerungTab.jsx:493",
+  "autresAppels": [
+   "src/modules/lohn/components/KlaerungTab.jsx:493",
+   "src/modules/lohn/components/KlaerungTab.jsx:493"
+  ],
+  "modul": "lohn"
+ },
+ "rueckRepository.abwesenheitAbgleichen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:7556",
+  "autresAppels": [],
+  "modul": "bestaetigung"
+ },
+ "rueckRepository.zuruecknehmen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/bestaetigung/befehle.js:326",
+  "autresAppels": [
+   "src/modules/bestaetigung/befehle.js:326"
+  ],
+  "modul": "bestaetigung"
+ },
+ "lehrenRepository.lehreSchreiben": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/lib/demo/erfahrung.demodata.js:56",
+  "autresAppels": [
+   "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:411"
+  ],
+  "modul": "lib"
+ },
+ "lehrenRepository.lehreWiederoeffnen": {
+  "etat": "RESOLU",
+  "anker": "erfahrung.lehre-wiederoeffnen",
+  "preuve": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350",
+  "modul": "lib"
+ },
+ "fgVorschlagRepository.entfernen": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/fahrgemeinschaft/repository.js:688",
+  "modul": "fahrgemeinschaft"
+ },
+ "projekteRepository.varianteVerwerfen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/projekte/components/MachbarkeitPanel.jsx:402",
+  "autresAppels": [
+   "src/modules/projekte/components/MachbarkeitPanel.jsx:402",
+   "src/modules/projekte/components/MachbarkeitPanel.jsx:402"
+  ],
+  "modul": "projekte"
+ },
+ "planungRepository.vormerkenWeek": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:2356",
+  "autresAppels": [],
+  "modul": "data"
+ },
+ "baremRepository.wechseln": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:7624",
+  "autresAppels": [
+   "src/legacy/App.jsx:11124"
+  ],
+  "modul": "einsatzsteuerung"
+ },
+ "kanalRepository.pinnen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:1197",
+  "autresAppels": [
+   "src/modules/ln/components/SakraKanal.jsx:61",
+   "src/modules/ln/hooks.js:1197",
+   "src/modules/ln/hooks.js:1197"
+  ],
+  "modul": "ln"
+ },
+ "unterkunftRepository.tagSetzen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:10638",
+  "autresAppels": [],
+  "modul": "unterkunft"
+ },
+ "bestaetigungRepository.bloeckeVerschieben": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:8410",
+  "autresAppels": [],
+  "modul": "bestaetigung"
+ },
+ "datencenterRepository.einstellungenSpeichern": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/datencenter/hooks.js:178",
+  "autresAppels": [
+   "src/modules/datencenter/hooks.js:179",
+   "src/modules/datencenter/hooks.js:178",
+   "src/modules/datencenter/hooks.js:179"
+  ],
+  "modul": "datencenter"
+ },
+ "unterkunftZuordnungRepository.aendern": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:61",
+  "autresAppels": [
+   "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:61"
+  ],
+  "modul": "unterkunft"
+ },
+ "durchfuehrungRepository.sakraMeldung": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/legacy/App.jsx:20650",
+  "autresAppels": [],
+  "modul": "durchfuehrung"
+ },
+ "lnAnfrageRepository.erledigen": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/ln/hooks.js:691",
+  "autresAppels": [
+   "src/modules/ln/hooks.js:733",
+   "src/modules/ln/hooks.js:691",
+   "src/modules/ln/hooks.js:733",
+   "src/modules/ln/hooks.js:691",
+   "src/modules/ln/hooks.js:733"
+  ],
+  "modul": "ln"
+ },
+ "dokumentkatalogRepository.katalogBeobachten": {
+  "etat": "CHAINE_NON_RESOLUE",
+  "anker": null,
+  "appel": "src/modules/datencenter/nachweisPaketVorbereiten.js:120",
+  "autresAppels": [
+   "src/modules/datencenter/nachweisPaketVorbereiten.js:120",
+   "src/modules/datencenter/nachweisPaketVorbereiten.js:120"
+  ],
+  "modul": "datencenter"
+ },
+ "unterkunftVertragRepository.aendern": {
+  "etat": "SANS_ANCRE_DANS_L_APP",
+  "anker": null,
+  "porteDefinie": "src/modules/unterkunft/repository.js:1228",
+  "modul": "unterkunft"
+ }
+}
