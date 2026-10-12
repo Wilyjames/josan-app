@@ -1,0 +1,17 @@
+{
+  "familie": "tor-verwaltungRepository-kostenSpeichern",
+  "schirm": "kosten",
+  "braucht": ["kategorie", "bezeichnung", "betrag", "datum", "verteilungsregel", "baustelle"],
+  "toren": ["verwaltungRepository.kostenSpeichern"],
+  "schritte": [
+    { "klick": ".kos-bereich button.kos-akt", "nav": true },
+    { "waehle": ".kos-bereich .fp-form label.lbl:has-text(\"Kategorie\") .jw-knopf", "wert": "$eingabe.kategorie" },
+    { "fuelle": ".kos-bereich .fp-form label.lbl:has-text(\"Bezeichnung\") input.inp", "wert": "$eingabe.bezeichnung" },
+    { "fuelle": ".kos-bereich .fp-form input.kos-betrag", "wert": "$eingabe.betrag" },
+    { "fuelle": ".kos-bereich .fp-form label.lbl:has-text(\"Datum\") input[type=date]", "wert": "$eingabe.datum" },
+    { "waehle": ".kos-bereich .fp-form label.lbl:has-text(\"Verteilung\") .jw-knopf", "wert": "$eingabe.verteilungsregel" },
+    { "waehle": ".kos-bereich .fp-form label.lbl:has-text(\"für direkte Zuordnung\") .jw-knopf", "wert": "$eingabe.baustelle" },
+    { "klick": ".kos-bereich button.fp-einst-btn" }
+  ],
+  "anmerkung": "Écran kosten → KostenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:2874), section.sec.kos-bereich (l.2070). Aucun champ du formulaire n'a d'ancre data-anker/data-testid : sélecteurs CSS bornés à .kos-bereich .fp-form. « ＋ Kostenposition » = button.kos-akt (l.2074-2075 ; ouvre le formulaire, n'écrit rien ; kategorie \"steuern\", verteilungsregel \"pro_kopf_tag\", fahrzeugId/mitarbeiterId \"\" par défaut). Kategorie * : JosanWahl dans label.lbl « Kategorie » (l.2133-2135), options data-wert = KOSTEN_KATEGORIEN (src/modules/verwaltung/logic.js:1309 ; JosanWahl.jsx:216-217 pose data-wert). Bezeichnung : input.inp dans label « Bezeichnung » (l.2139-2140). Betrag : input.kos-betrag (l.2142, classe propre au formulaire). Datum : DatumFeld = input[type=date] (l.2143-2144 ; src/components/DatumFeld.jsx:86-87). Verteilung : JosanWahl label « Verteilung » (l.2145-2147, valeurs KOSTEN_VERTEILUNG logic.js:1310). Baustelle : JosanWahl label « Baustelle (optional, für direkte Zuordnung) » (l.2149-2153, valeurs = noms des chantiers actifs, App.jsx:6029) — visée par « für direkte Zuordnung » parce que le libellé de Verteilung « Direkt (Baustelle/global) » (logic.js:1337) contient aussi « Baustelle ». Speichern : button.btn-prim.fp-einst-btn (l.2180) → vw.kostenSpeichern({ ...form, betrag }) (l.2045). Fahrzeug, Mitarbeiter et Freie Kategorie restent à leur défaut \"\" (l.2075), ce que portent TOUTES les variantes de cette porte (fahrzeugId \"\", mitarbeiterId \"\", kategorieFrei \"\", kategorie verpflegung). Recette de la maison : scripts/v10/schirm/proben/be/verwaltung-3.mjs:1280-1312 (kostenAnlegen : ＋ Kostenposition, Kategorie, Bezeichnung, Betrag, Datum, Verteilung par valeur, Speichern)."
+}
