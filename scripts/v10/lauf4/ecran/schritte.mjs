@@ -156,6 +156,19 @@ export function trockenSchritte(g) {
 }
 
 /**
+ * « Ce geste ne se joue qu'à blanc » : il a une porte, il n'a pas de pas
+ * (ni propres, ni par sa famille), et il nomme au moins une ancre. Le juge
+ * compte ces gestes PAR LES FAITS, et non en reconnaissant le texte d'un
+ * refus : le refus peut se reformuler sans fausser un compte. PURE.
+ */
+export function nurTrockenSpielbar(g, katalog = null, suche = null) {
+  if (!g || g.tor === null || g.tor === undefined) return false;
+  if (g.erwartet && g.erwartet.ergebnis === "refus") return false;
+  if (schritteFuer(g, katalog, suche)) return false;
+  return !!trockenSchritte(g);
+}
+
+/**
  * Avant le premier clic, les ancres du geste sont confrontées au balisage
  * que le banc a rendu pour le même écran, le même rôle et le même jour
  * (concept §4.2, premier changement de méthode). `bancAnker` est la table

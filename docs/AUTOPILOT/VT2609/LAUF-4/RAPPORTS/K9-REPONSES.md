@@ -24,6 +24,33 @@ Wortlaut 540 et 541. Écrit le 12.10.2026 sur la branche `lauf4-k9-ecran`. Ce fi
 
 Le dossier `rezepte/` naît **vide**, et c'est voulu : un gabarit faux cliquerait et écrirait dans le monde du test, il est donc pire qu'un gabarit absent. Pour mesurer ce qu'une famille débloque, avant tout navigateur : `node scripts/v10/lauf4/ecran/pruefen.mjs --rezepte scripts/v10/lauf4/ecran/rezepte`.
 
+## 1 bis. Un geste sans recette d'écran : refus nommé, pas d'improvisation
+
+Troisième demande du dirigeant de la phase F (12.10). Un exécuteur générique qui devine un clic est **pire** qu'un exécuteur qui s'arrête : il clique dans le monde du test, et son vert ne veut plus rien dire. Il n'y a donc que les trois chemins du §1, et quand aucun ne mène à des pas, le refus dit lequel a été essayé, pourquoi il n'a pas abouti, et quoi écrire. Un seul endroit l'écrit (`rezeptFehlt`, dans `rezepte.mjs`), et **le joueur et le juge le disent mot pour mot**, pour que le lot qui écrit le geste n'ait pas à lire un BEWEIS :
+
+```
+aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ;
+rezept.familie non nommée ; aucun gabarit ne déclare la porte
+koordinationRepository.berichtGelesen. L'exécuteur générique ne devine pas un
+geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte,
+ni en lisant une recette de la maison au vol). À écrire : poser rezept.familie
+sur le geste, ou ses pas dans rezept.schritte. Et il ne nomme pas une seule
+ancre : même à blanc, il ne se traverse pas.
+```
+
+**Les quatre improvisations sont nommées dans le refus lui-même**, pour qu'on ne les propose plus : par l'id du geste, par les mots de son `text`, par le nom de sa porte (hors du cas où **un seul** gabarit la déclare), et par la lecture au vol d'une recette puppeteer de la maison. Une recette de la maison n'est pas une liste de pas ; la lire au vol serait deviner.
+
+Quatre cas, et chacun dit autre chose :
+
+| Ce que le geste porte | Ce que le refus dit |
+|---|---|
+| Rien | Les trois chemins essayés, et « poser `rezept.familie`, ou ses pas » |
+| Une famille absente du catalogue | Le gabarit à écrire, avec son chemin (`rezepte/<famille>.json`), et les familles chargées. Il ne retombe **pas** sur la recherche par la porte : une famille nommée et inconnue n'est pas une invitation à choisir |
+| Une porte que deux gabarits déclarent | Lesquels, et « on ne choisit pas » |
+| Des ancres mais aucun pas | Qu'elles suffisent au jeu à blanc, pas au jeu réel |
+
+Et le compte du juge ne dépend plus du **texte** du refus : « ce geste ne se joue qu'à blanc » se décide par les faits (une porte, aucun pas trouvé, au moins une ancre nommée), par `nurTrockenSpielbar`. Un refus peut donc se reformuler sans fausser un compte, ce qui n'était pas vrai le matin du 12.10 : le juge reconnaissait le refus à ses premiers mots.
+
 ## 2. Les écrans P5 : le lecteur nomme l'écran, le joueur ouvre
 
 **La règle.** On ne donne pas d'adresse à un écran P5, et **les 540 lecteurs n'ont rien à reprendre.** Deux raisons : donner une adresse à un P5 voudrait dire changer l'app (la clause 407 adresse les vues, les sept onglets du Mitarbeiter et trois sortes de choses ouvertes, pas les volets d'un écran), ce que ce lot ne fait pas ; et l'app dit déjà où est la porte de chaque P5, dans `src/diagnose/schirme-nach-abbildung.json` (`tueren[].sicht`, la vue hôte ; `tueren[].anker`, les ancres du volet). `p5.mjs` lit cette table, le joueur arrive par la vue hôte et ouvre le volet par ces ancres, en essayant chacune.
@@ -98,15 +125,16 @@ Les cinq chemins d'écriture que M3 avait mesurés sont donc fermés, mais ce n'
 
 ## 3. Ce que le juge dit aujourd'hui, pour router le reste
 
-`node scripts/v10/lauf4/ecran/pruefen.mjs`, sur les 21 jours du socle : **3 825 gestes, 1 364 jouables pour de bon, 836 de plus à blanc, 2 118 à reprendre, zéro faute de schéma.** Les causes du reste, par poids, et chacune se voit sans navigateur :
+`node scripts/v10/lauf4/ecran/pruefen.mjs`, sur les 21 jours du socle, **mesuré le 12.10 après la pose des neuf faits de K4** (le Drehbuch est passé de 3 825 à 7 265 gestes ; les chiffres d'avant sont donc caducs) : **7 265 gestes, 1 722 jouables pour de bon, 1 221 de plus à blanc, 5 147 à reprendre, zéro faute de schéma.** Les causes du reste, par poids, et chacune se voit sans navigateur :
 
 | Occurrences | Cause | Pour qui |
 |---|---|---|
-| 1 052 | une porte sans pas, mais avec sa famille ou ses ancres ; 836 gestes n'ont QUE cette faute et passent donc déjà à blanc | un gabarit de famille les joue (§1) |
-| 816 | une porte sans un seul pas et sans aucune ancre nommée | les lots de gestes : poser `rezept.familie`, puis un gabarit par famille (§1) |
-| 310 | un lecteur `mitarbeiter` dont le geste ne nomme aucun homme | les lots de gestes : `eingabe.maId`, ou l'id du geste en « …|M03 » |
-| 193 | un essai interdit sans ancre d'action | les lots de gestes : `rezept.anker`, ou ses pas |
-| 148 et 148 | `WRONG ACTOR` sans `eingabe.basis` (la cause est dite deux fois : l'essai par la base, et le contrôle) | les lots de gestes : nommer la table ou la rpc de la porte |
-| 19 | un écran qui n'est ni vue, ni onglet, ni P5 | les lots de gestes (§2, dernière ligne) |
+| 3 520 | un écran nommé en forme maison dont la tête ne se résout pas (102 têtes distinctes, les plus lourdes `Leistungsnachweise` 364, `Unterkunft` 226, `Lohn (automatisch)` 193) | **K9** : 39 de ces 102 têtes sont le TITRE exact d'une vue de l'app (2 401 occurrences) et se résoudront par le registre ; le reste se répartit entre des têtes qui sont l'id d'une vue écrit en capitale (`Projekte`, `Statistik`, `Profil`, `Akte`, `Chat`, `Plan`) et des têtes qui disent elles-mêmes « aucun écran : … » (une centaine d'occurrences), lesquelles reviennent aux lots de gestes : un geste sans écran porte `ecran.spielbar: false` et son motif |
+| 1 930 | une porte sans un seul pas et sans aucune ancre nommée | les lots de gestes : poser `rezept.familie`, puis un gabarit par famille (§1) |
+| 1 851 | un essai interdit sans ancre d'action | les lots de gestes : `rezept.anker`, ou ses pas |
+| 1 331 | une porte sans pas mais avec ses ancres : ces gestes passent déjà à blanc | un gabarit de famille les joue pour de bon (§1) |
+| 899 et 883 | `essai par la base` sans table ni rpc nommée, et `WRONG ACTOR` sans `eingabe.basis` | les lots de gestes : nommer la table ou la rpc de la porte |
+| 804 | un id d'écran hors de l'inventaire, dont **789 fois `glocke`** | **K9** : `glocke` est la cloche de la coque, déjà connue sous le nom `cloche` (aucune arrivée, panneau par `schale-glocke-knopf`) ; les 15 autres sont `ma` (9), `baustellen`, `bericht`, `daten`, `dispo`, `renta`, `zeit`, qui reviennent aux lots de gestes |
+| 135 | un lecteur `mitarbeiter` dont le geste ne nomme aucun homme | les lots de gestes : `eingabe.maId`, ou l'id du geste en « …\|M03 » |
 
 Ces nombres comptent les CAUSES, non les gestes : un geste peut en porter plusieurs. Le juge les rend geste par geste, avec l'id, à chaque lancement.

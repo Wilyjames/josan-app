@@ -46,7 +46,7 @@ import {
   refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten,
 } from "./seite.mjs";
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
-import { katalogLesen, rezeptFuerGeste } from "./rezepte.mjs";
+import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
 import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
@@ -463,7 +463,10 @@ export class Spieler {
         } else aktionsFehler = { ursache: v.ursache, grund: v.grund };
       } else if (g.tor !== null) {
         if (!schritte) {
-          aktionsFehler = { ursache: "rezept", grund: "aucune recette : ni rezept.schritte, ni eingabe.schritte (l'exécuteur générique ne devine pas un geste)" };
+          // REFUS NOMMÉ, PAS D'IMPROVISATION : le même texte que le juge rend
+          // sans navigateur, pour que le lot qui écrit le geste sache quoi
+          // écrire sans lire le BEWEIS à la loupe (rezepte.mjs).
+          aktionsFehler = rezeptFehlt(g, this.katalog);
         } else {
           const z = await this.zumSchirm(e, (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm), g);
           if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund };

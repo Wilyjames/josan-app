@@ -176,6 +176,14 @@ Les pas :
 
 Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
 
+### Un geste sans recette d'écran : refus nommé, pas d'improvisation
+
+Un exécuteur générique qui devine un clic est pire qu'un exécuteur qui s'arrête : il clique dans le monde du test, et son vert ne veut plus rien dire. Quand aucun des trois chemins ci-dessus ne mène à des pas, le geste est **refusé**, cause `rezept`, classe I, et le refus (`rezeptFehlt`) dit lequel a été essayé, pourquoi il n'a pas abouti, et quoi écrire. **Le joueur et le juge le disent mot pour mot** : `pruefen.mjs` rend le même texte, sans navigateur.
+
+Les quatre improvisations sont nommées dans le refus lui-même, pour qu'on ne les propose plus : par l'id du geste, par les mots de son `text`, par le nom de sa porte (hors du cas où **un seul** gabarit la déclare), et par la lecture au vol d'une recette puppeteer de la maison. Une famille nommée et inconnue n'est pas une invitation à choisir : le joueur ne retombe pas sur la recherche par la porte. Une valeur `braucht` qui manque ne devient jamais du vide. Et un geste qui ne nomme pas une seule ancre ne se traverse **même pas à blanc** : le refus le dit.
+
+Le compte du juge ne dépend pas du texte du refus : « ce geste ne se joue qu'à blanc » se décide par les faits (une porte, aucun pas trouvé, au moins une ancre), par `nurTrockenSpielbar`. Un refus peut donc se reformuler sans fausser un compte.
+
 ### Un écran P5 n'a pas d'adresse, il a une porte
 
 Réponse au constat du lot M3 (phase H, 12.10) : 42 des 52 écrans P5 n'ont aucune adresse, et 540 lecteurs en nomment un. **La règle est « un lecteur nomme l'écran, et le joueur ouvre » ; les lots de gestes n'ont rien à réécrire.** Donner une adresse à un P5 voudrait dire changer l'app : la clause 407 en donne une aux vues, aux sept onglets du Mitarbeiter et à trois sortes de choses ouvertes, pas aux volets d'un écran. Mais l'app dit elle-même où est la porte de chacun (`src/diagnose/schirme-nach-abbildung.json` : `tueren[].sicht`, la vue hôte, et `tueren[].anker`, les ancres du volet), et `p5.mjs` lit cette table :
