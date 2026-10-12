@@ -26,6 +26,22 @@ export const DREHBUCH_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4"
 /** La fenêtre : trois semaines, du jeudi 26.11 au mercredi 16.12.2026 (clause 542). */
 export const FENSTER = Object.freeze({ von: "2026-11-26", bis: "2026-12-16", j0: "2026-11-25" });
 
+/**
+ * Les jours d'hiver ciblés, après les 21 jours (décision de Wilfrid du 11.10.2026
+ * au soir, après la clause 546 : « 21 jours avec les jours d'hiver ciblés »).
+ * Ils ne jouent que ce qui n'arrive jamais avant le 16.12 : Noël et ses Feiertage
+ * (le 26.12 tombe un samedi), la fin de l'année, la reprise et le changement
+ * d'année (report d'Urlaub, conditions datées du 01.01), la clôture de décembre
+ * au troisième jour ouvré comme celle de novembre le 03.12, et une correction
+ * après cette seconde clôture. Les jours entre deux ne sont pas joués.
+ */
+export const WINTERTAGE = Object.freeze([
+  "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-04", "2027-01-06", "2027-01-07",
+]);
+
+/** Un jour appartient au test : dans les 21 jours, ou l'un des jours d'hiver ciblés. */
+export const imFenster = (tag) => (tag >= FENSTER.von && tag <= FENSTER.bis) || WINTERTAGE.includes(tag);
+
 /** Les sources d'un fichier de jour ; chacune appartient à UN lot. */
 export const QUELLEN = Object.freeze([
   "v3",          // conversion des 1 164 gestes en prose du Drehbuch v3 (jours 1 à 14)
@@ -89,8 +105,8 @@ export function pruefeGeste(g, ort = "") {
   if (!g || typeof g !== "object") { nenne("le geste n'est pas un objet"); return f; }
   for (const k of ["id", "tag", "uhr", "akteur", "quelle", "text", "erwartet", "deckt"])
     if (g[k] === undefined || g[k] === null || g[k] === "") nenne(`champ obligatoire absent : ${k}`);
-  if (g.tag && (!DATUM.test(g.tag) || g.tag < FENSTER.von || g.tag > FENSTER.bis))
-    nenne(`tag hors de la fenêtre ${FENSTER.von} à ${FENSTER.bis} : ${g.tag}`);
+  if (g.tag && (!DATUM.test(g.tag) || !imFenster(g.tag)))
+    nenne(`tag hors de la fenêtre ${FENSTER.von} à ${FENSTER.bis} et des jours d'hiver ciblés : ${g.tag}`);
   if (g.uhr && (!UHR.test(g.uhr) || !g.uhr.startsWith(g.tag || "?")))
     nenne(`uhr doit être « AAAA-MM-JJTHH:MM » du même jour que tag : ${g.uhr}`);
   if (g.id && g.tag && !String(g.id).startsWith(g.tag + "|")) nenne("l'id commence par le tag et une barre");
@@ -108,11 +124,19 @@ export function pruefeGeste(g, ort = "") {
     const art = String(d).split(":")[0];
     if (!DECKT_ARTEN.includes(art)) nenne(`élément couvert de sorte inconnue : ${d}`);
   }
-  for (const k of g.kontrollen || []) if (!KONTROLLEN.includes(k)) nenne(`contrôle inconnu : ${k}`);
-  for (const l of g.lesen || []) {
+  // Relevé de K11 (second point) : un objet à la place d'une liste levait une
+  // TypeError au lieu d'une faute nommée — le schéma plantait sans juger.
+  if (g.kontrollen !== undefined && !Array.isArray(g.kontrollen))
+    nenne(`kontrollen est une liste ; reçu : ${JSON.stringify(g.kontrollen)}`);
+  else for (const k of g.kontrollen || []) if (!KONTROLLEN.includes(k)) nenne(`contrôle inconnu : ${k}`);
+  if (g.lesen !== undefined && !Array.isArray(g.lesen))
+    nenne(`lesen est une liste de lecteurs ; reçu : ${JSON.stringify(g.lesen)}`);
+  else for (const l of g.lesen || []) {
     if (!l || !l.profil || !l.schirm || !l.anker) nenne("chaque lecteur nomme profil, schirm et anker");
     else if (!PROFILE.includes(l.profil)) nenne(`profil de lecteur inconnu : ${l.profil}`);
   }
+  if (g.nach !== undefined && !Array.isArray(g.nach))
+    nenne(`nach est une liste d'ids ; reçu : ${JSON.stringify(g.nach)}`);
   if (g.kette && !/^T([1-9]|1[0-7])$/.test(g.kette)) nenne(`chaîne inconnue : ${g.kette} (T1 à T17)`);
   if (g.kette && !(Number.isInteger(g.glied) && g.glied > 0)) nenne("glied est un entier positif quand kette est posé");
   for (const seite of ["banc", "ecran"]) {
@@ -157,7 +181,7 @@ export function liesDrehbuch(dir = DREHBUCH_DIR) {
   for (const g of gesten) if (g && g.id) ids.set(g.id, (ids.get(g.id) || 0) + 1);
   for (const [id, n] of ids) if (n > 1) fehler.push(`id en double (${n} fois) : ${id}`);
   const parId = new Map(gesten.filter((g) => g && g.id).map((g) => [g.id, g]));
-  for (const g of gesten) for (const v of (g && g.nach) || []) {
+  for (const g of gesten) for (const v of (g && Array.isArray(g.nach) && g.nach) || []) {
     const vor = parId.get(v);
     if (!vor) fehler.push(`[${g.id}] nach renvoie à un geste absent : ${v}`);
     else if (vor.uhr > g.uhr) fehler.push(`[${g.id}] nach renvoie à un geste plus tardif : ${v}`);

@@ -62,20 +62,47 @@ const r2 = (x) => Math.round(x * 100) / 100;
 //       src/lib/__tests__/wortlaut-479-fz-125-die-nacht-auf-dem-feiertag.test.js
 //       (WELT.md §7.2).
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  11.10.2026 · LAUF 4 — LA FENÊTRE PASSE À VINGT ET UN JOURS, du jeudi 26.11
+//  au mercredi 16.12.2026 (concept LAUF 4, §12 décision 1 ; Wortlaut 542).
+//  Ce qui était vrai le reste, et ce bloc le garde par construction :
+//    · les quatorze premiers jours sont ceux du LAUF 3, jeton pour jeton ;
+//    · le mois change au sixième jour (01.12), novembre se clôt au huitième
+//      (03.12, geste du Lohn, pas un fait du sol) ;
+//    · les sept chantiers B01 à B07 finissent le 09.12 (BAUSTELLEN_ENDE) :
+//      aucune Schicht ne se pose sur eux après ce jour, et les Rechnungen
+//      gardent leur Leistungszeitraum du 26.11 au 09.12.
+//  La troisième semaine (10.12 au 16.12) est l'acte A4, plus bas. Le
+//  Drehbuch v3 (DREHBUCH-14-TAGE.json) reste le Drehbuch des quatorze jours :
+//  sa fenêtre est `periodeLauf3` dans le sol, et le banc du Drehbuch la lit là.
+// ------------------------------------------------------------
 const TAGE = ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02",
-  "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"];
+  "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09",
+  "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"];
+/** Les quatorze jours du LAUF 3 : la fenêtre du Drehbuch v3, gardée telle quelle. */
+const TAGE_LAUF3 = TAGE.slice(0, 14);
+/** Le dernier jour de travail des sept chantiers semés (Projekte VT2609-B01 à B07, Leistungszeitraum
+ *  du 26.11 au 09.12). Un fait du sol, et non « le dernier jour de la fenêtre » : depuis le LAUF 4 les
+ *  deux ne coïncident plus, et ce qui lisait l'un pour l'autre se trompait d'une semaine. */
+const BAUSTELLEN_ENDE = "2026-12-09";
 /** `null`, et non une date hors fenêtre : un `FEIERTAG` posé hors fenêtre se comparerait VRAI au
- *  `folge` vide que `nachtZuschlag` rend au dernier jour, et majorerait une nuit sans raison. */
+ *  `folge` vide que `nachtZuschlag` rend au dernier jour, et majorerait une nuit sans raison.
+ *  La troisième semaine n'en porte pas non plus : ni la Hesse ni le Bade-Wurtemberg n'ont de jour
+ *  férié entre le 10 et le 16.12.2026. */
 const FEIERTAG = null;
-const SONNTAGE = new Set(["2026-11-29", "2026-12-06"]);
+const SONNTAGE = new Set(["2026-11-29", "2026-12-06", "2026-12-13"]);
 /** Les samedis travaillés SANS majoration (la règle Samstagszuschlag est inactive) : le `fall` de la
  *  Schicht le DIT, pour qu'un samedi à 0 € de Zuschlag ne se lise pas comme un oubli. En septembre
- *  ce jour était écrit en dur (« 2026-09-26 ») et le second samedi, le 03.10, portait le Feiertag. */
-const SAMSTAGE = new Set(["2026-11-28", "2026-12-05"]);
+ *  ce jour était écrit en dur (« 2026-09-26 ») et le second samedi, le 03.10, portait le Feiertag.
+ *  Le samedi 12.12 et le dimanche 13.12 sont des jours du calendrier, pas des jours travaillés : les
+ *  chantiers sont finis. Le sol les nomme quand même, parce qu'un jour de la fenêtre se lit dans le
+ *  sol et jamais dans une liste recopiée ailleurs. */
+const SAMSTAGE = new Set(["2026-11-28", "2026-12-05", "2026-12-12"]);
 const PHASEN = [
   { id: "A1", name: "CONSTRUIRE", von: "2026-11-26", bis: "2026-11-30" },
   { id: "A2", name: "PERTURBER", von: "2026-12-01", bis: "2026-12-05" },
   { id: "A3", name: "EXPLIQUER ET CLÔTURER", von: "2026-12-06", bis: "2026-12-09" },
+  { id: "A4", name: "FINIR ET RECOMMENCER", von: "2026-12-10", bis: "2026-12-16" },
 ];
 const ABSCHNITTE = [
   { nr: 1, von: "2026-11-26", bis: "2026-11-30" },
@@ -202,23 +229,186 @@ const MITARBEITER = [
 // pas un choix : la dérivation cherche sa Schicht « justierbar » parmi les
 // journées pleines 06:00-18:00 d'une cellule, et une demi-journée de double
 // n'en est pas une. B07 n'aurait plus eu aucune Schicht ajustable.
+//
+// 11.10.2026 · LAUF 4, LA TROISIÈME SEMAINE (colonnes 15 à 21, du jeudi 10.12
+// au mercredi 16.12) — CE QUE LES HOMMES FONT QUAND LES CHANTIERS SONT FINIS.
+// Aucun jeton de Schicht (H, S, D, N, A…) : les sept chantiers ont fini le
+// 09.12, et le générateur le refuse (BAUSTELLEN_ENDE, plus bas). Restent les
+// jetons qui ne coûtent rien aux chantiers et qui font vivre la paie de
+// décembre après la clôture de novembre (le Lohn-Monat les paie au Grundlohn,
+// le Statistik ne les voit pas : relevé du 11.10 dans le RAPPORT K3) :
+//   · U, le Resturlaub d'avant les fêtes, du lundi 14 au mercredi 16.12, pour
+//     six hommes (un Antrag chacun, trois jours ouvrés) ;
+//   · K, deux Krankmeldungen le lundi 14.12 : M02 deux jours (Vollzeit, payé),
+//     M12 un jour (Teilzeit : non payé, n° 64, rejoué en décembre) ;
+//   · P, la Baustelleneinweisung du nouvel Auftrag (WOCHE3) le mardi 15.12,
+//     pour son équipe : M04, M06, M09, M10 ;
+//   · b, quatre journées de bureau contrôlées : M14 le 10.12 (la Panne de B06
+//     et son véhicule), M03 et M11 le 11.12 (les Abnahmen de B01 et B03, le
+//     Nachtrag de B03), M09 le 14.12 (le plan du nouvel Auftrag avec le
+//     Projektmanager) ;
+//   · « - » partout ailleurs : le jeudi et le vendredi sont les jours de
+//     l'Abnahme, de l'Auszug et des véhicules rendus (gestes de la Verwaltung,
+//     de l'Unterkunft et du Fuhrpark, dans le Drehbuch), le week-end est chômé.
+// M15 garde sa fin du LAUF 3 (dernier jour travaillé le 06.12, lit libéré le
+// 07.12) et reste ENTIER : l'Austritt de la troisième semaine se joue sur une
+// personne U310, hors de ce monde (concept LAUF 4, §12 décision 4 ; WOCHE3).
 const PLAN = {
-  //     26    27    28    29    30    01    02    03    04    05    06    07    08    09
-  m01: ["B", "S", "H", "S", "S", "H", "P", "B", "K", "H", "H", "U", "AS", "AH"],
-  m02: ["H", "B", "H", "H", "H9", "P", "K", "B", "H", "H", "H", "U", "H", "AH"],
-  m03: ["B", "H", "H", "H", "H", "P", "H", "N", "K", "H", "H", "B", "U", "AH"],
-  m04: ["D", "B", "H", "H", "S", "S", "S", "B", "P", "S", "AS", "K", "U", "AH"],
-  m05: ["B", "S", "H", "S", "H", "K", "H", "B", "P", "H", "S", "AS", "U", "AH"],
-  m06: ["H", "B", "H", "H", "K", "H", "P", "B", "H", "H", "H", "U", "H", "AH"],
-  m07: ["H", "B", "H", "H", "S", "K", "S", "B", "P", "H", "H", "U", "AS", "AH"],
-  m08: ["H", "B", "H", "H", "H9", "H", "K", "B", "P", "H", "H", "U", "H", "AH"],
-  m09: ["H", "B", "H", "H", "S", "N", "K", "P", "B", "H", "H", "U", "AS", "AH"],
-  m10: ["B", "K", "-", "S", "H", "D", "S", "B", "P", "S", "H", "U", "AS", "AH"],
-  m11: ["H", "B", "H", "H", "H", "K", "P", "B", "AS", "H", "H", "U", "S", "AH"],
-  m12: ["H", "B", "H", "H", "H", "P", "K", "B", "H", "H", "H", "U", "H", "AH"],
-  m13: ["H", "B", "H", "H", "H", "H", "P", "B", "K", "H", "H", "U", "H", "AH"],
-  m14: ["H", "B", "H", "H", "H13", "K", "P", "N", "-", "H", "H", "U", "B", "AH"],
-  m15: ["H", "B", "H", "H", "U", "K", "P", "B", "AH", "H", "H", "-", "-", "-"],
+  //     26    27    28    29    30    01    02    03    04    05    06    07    08    09   | 10   11   12   13   14   15   16
+  m01: ["B", "S", "H", "S", "S", "H", "P", "B", "K", "H", "H", "U", "AS", "AH", "-", "-", "-", "-", "U", "U", "U"],
+  m02: ["H", "B", "H", "H", "H9", "P", "K", "B", "H", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "K", "K", "-"],
+  m03: ["B", "H", "H", "H", "H", "P", "H", "N", "K", "H", "H", "B", "U", "AH", "-", "b", "-", "-", "U", "U", "U"],
+  m04: ["D", "B", "H", "H", "S", "S", "S", "B", "P", "S", "AS", "K", "U", "AH", "-", "-", "-", "-", "-", "P", "-"],
+  m05: ["B", "S", "H", "S", "H", "K", "H", "B", "P", "H", "S", "AS", "U", "AH", "-", "-", "-", "-", "U", "U", "U"],
+  m06: ["H", "B", "H", "H", "K", "H", "P", "B", "H", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "-", "P", "-"],
+  m07: ["H", "B", "H", "H", "S", "K", "S", "B", "P", "H", "H", "U", "AS", "AH", "-", "-", "-", "-", "U", "U", "U"],
+  m08: ["H", "B", "H", "H", "H9", "H", "K", "B", "P", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "U", "U", "U"],
+  m09: ["H", "B", "H", "H", "S", "N", "K", "P", "B", "H", "H", "U", "AS", "AH", "-", "-", "-", "-", "b", "P", "-"],
+  m10: ["B", "K", "-", "S", "H", "D", "S", "B", "P", "S", "H", "U", "AS", "AH", "-", "-", "-", "-", "-", "P", "-"],
+  m11: ["H", "B", "H", "H", "H", "K", "P", "B", "AS", "H", "H", "U", "S", "AH", "-", "b", "-", "-", "-", "-", "-"],
+  m12: ["H", "B", "H", "H", "H", "P", "K", "B", "H", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "K", "-", "-"],
+  m13: ["H", "B", "H", "H", "H", "H", "P", "B", "K", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "U", "U", "U"],
+  m14: ["H", "B", "H", "H", "H13", "K", "P", "N", "-", "H", "H", "U", "B", "AH", "b", "-", "-", "-", "-", "-", "-"],
+  m15: ["H", "B", "H", "H", "U", "K", "P", "B", "AH", "H", "H", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"],
+};
+// Le garde : après BAUSTELLEN_ENDE, seuls les jetons sans Schicht sont permis. Un jeton de chantier
+// dans la troisième semaine serait un chantier qui ne finit pas quand le sol le dit.
+for (const [maId, jetons] of Object.entries(PLAN)) jetons.forEach((j, i) => {
+  if (TAGE[i] > BAUSTELLEN_ENDE && !["-", "K", "U", "P", "b"].includes(j))
+    throw new Error(`${maId} ${TAGE[i]} : jeton « ${j} » après la fin des chantiers (${BAUSTELLEN_ENDE})`);
+});
+
+// ------------------------------------------------------------
+//  11.10.2026 · LAUF 4 — LA TROISIÈME SEMAINE, EN DONNÉES (acte A4).
+//
+//  Une valeur, un écrivain : chaque date et chaque objet de la troisième
+//  semaine est écrit ICI, une fois, et le calendrier (kalender.js), l'oracle
+//  et les lots de conversion le lisent dans le sol. Chaque entrée dit si
+//  elle est JOUÉE par le calendrier (`spielt: true`, donc dans l'oracle) ou
+//  seulement DÉCRITE (`spielt: false`) : ce que le Drehbuch jouera et dont
+//  l'oracle dit seulement l'effet attendu (souvent : aucun euro en 2026).
+//
+//  LA RÈGLE QUI COMMANDE TOUT, mesurée avant d'écrire (relevé du 11.10,
+//  RAPPORT K3) : la troisième semaine ne pose AUCUN euro sur l'année 2026
+//  des chantiers. Les sept chantiers sont finis et facturés pour tout leur
+//  Leistungszeitraum (189 300 €, cahier §4 F) ; une Schicht planifiée en 2026
+//  sur un chantier nouveau, même non confirmée et sans un centime, ouvre une
+//  ligne de Rentabilität pour 2026 (statistik/logic.js:657) et un huitième
+//  chantier au Wirtschaftsbuch ; une « réservation » de Material coûte le
+//  jour même (sammler.js:65, `geplantFuer` n'est qu'une étiquette). Le
+//  nouvel Auftrag commence donc en 2027, et son Material se réserve dans le
+//  plan, pas au magasin.
+// ------------------------------------------------------------
+const B08_SCHICHTEN = [];
+for (const datum of ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"])
+  for (const [maId, funktion] of [["m04", "250 BAE"], ["m06", "250 BAE"], ["m09", "250 BAE"], ["m10", "200 ARB"]])
+    B08_SCHICHTEN.push({ datum, maId, funktion, von: "06:00", bis: "18:00" });
+const ERGAENZUNG_PFAD = fileURLToPath(new URL("../../../../docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json", import.meta.url));
+/** Les taux datés du complément du LAUF 3 (state:lohnkonditionen), LUS dans le complément et non recopiés. */
+const ERGAENZUNG_KONDITIONEN = (() => {
+  const e = JSON.parse(readFileSync(ERGAENZUNG_PFAD, "utf8"));
+  const v = e.dump && e.dump["state:lohnkonditionen"];
+  return typeof v === "string" ? JSON.parse(v) : (v || []);
+})();
+/** 11.10.2026 · LAUF 4 — LES GRUNDLÖHNE QUE LE STAGING PORTE. Le semis de septembre
+ *  (WELT-D0-DUMP.json, « J0 · 2026-09-23 ») a posé au staging les Grundlöhne de la fenêtre de
+ *  septembre ; la régénération du LAUF 3 (08.10, 56874f503) a choisi d'autres Grundlöhne pour que
+ *  la fenêtre du 26.11, sans Feiertag, rende les cibles du cahier, et WELT.md §7 bis dit qu'ils ne
+ *  sont pas resemés. Le complément du LAUF 3, relu au staging le 08.10, le confirme pour M03 et M08
+ *  (45,60 €). Les deux listes sont LUES ici, jamais recopiées : l'oracle en dérive l'écart. */
+const SEMIS_PFAD = fileURLToPath(new URL("../../../../docs/AUTOPILOT/VT2609/WELT-D0-DUMP.json", import.meta.url));
+const STAGING_GRUNDLOEHNE = (() => {
+  const d = JSON.parse(readFileSync(SEMIS_PFAD, "utf8"));
+  if (d.stand !== "J0 · 2026-09-23") throw new Error(`${SEMIS_PFAD} n'est plus le semis de septembre (stand « ${d.stand} ») : `
+    + "le banc _semis-export l'a réécrit. git checkout -- docs/AUTOPILOT/VT2609/WELT-D0-DUMP.json, puis régénérer.");
+  const ls = typeof d.dump["state:lohnsaetze"] === "string" ? JSON.parse(d.dump["state:lohnsaetze"]) : d.dump["state:lohnsaetze"];
+  return Object.fromEntries(Object.entries(ls.loehne || {}).map(([id, r]) => [id, r.std]));
+})();
+for (const k of ERGAENZUNG_KONDITIONEN.filter((x) => x.gueltigAb === TAGE[0]))
+  if (STAGING_GRUNDLOEHNE[k.mitarbeiterId] !== k.wert)
+    throw new Error(`le complément pose ${k.mitarbeiterId} à ${k.wert} € au ${k.gueltigAb}, le semis de septembre à ${STAGING_GRUNDLOEHNE[k.mitarbeiterId]} € : les deux lectures du staging ne disent plus la même chose`);
+/** Les taux datés du complément, REBASÉS sur le sol : le complément voulait « M03 monte de 2,40 €,
+ *  M08 baisse de 1,20 €, au 01.12 » (WELT.md §7 bis) à partir du Grundlohn du staging ; rebasés, ils
+ *  font la même hausse et la même baisse à partir du Grundlohn du sol. Le premier taux de chaque
+ *  homme (au 26.11) devient son Grundlohn du sol : novembre ne bouge pas. */
+const konditionenRebasiert = () => {
+  const out = [];
+  for (const id of [...new Set(ERGAENZUNG_KONDITIONEN.map((k) => k.mitarbeiterId))]) {
+    const reihe = ERGAENZUNG_KONDITIONEN.filter((k) => k.mitarbeiterId === id).sort((a, b) => a.gueltigAb.localeCompare(b.gueltigAb));
+    const sol = grundloehne[id];
+    for (const k of reihe) out.push({ mitarbeiterId: id, art: k.art, schluessel: k.schluessel, wert: r2(sol + (k.wert - reihe[0].wert)), gueltigAb: k.gueltigAb });
+  }
+  return out;
+};
+/** 11.10.2026 · LAUF 4, relevé du staging par la coordination (branche lauf4-m2-phase-e,
+ *  RAPPORTS/M2-PHASE-E.md §2.4, §3, §5 ; D0-LAUF-4.json, vergleich_532.fiches) — deux faits du J0
+ *  que le banc doit porter pour compter comme l'écran :
+ *   1. le plan du jeudi 26.11 est DÉJÀ au staging (les courses du jour 1 du LAUF 3) ; le J0 du
+ *      LAUF 4 défait les quatre lignes en trop par leur Rückweg et garde les seize du Drehbuch v3 :
+ *      au J0 le banc pose donc le plan de ce jour-là, sans Bestätigung ni Durchführung ;
+ *   2. le staging porte 120 fiches de Mitarbeiter et non quinze : trois fiches d'essai d'avant le
+ *      LAUF 3 (« BE-Probe Verwaltung », deux personnes U310) et 102 fiches de l'import FIT ELBA du
+ *      09.10, actives et planifiables, dont 84 avec un elbaId, sans Stundenlohn (18 taux au staging).
+ *      Décision de la coordination : rien n'est supprimé au staging ; le banc les porte ANONYMES —
+ *      ni nom réel, ni téléphone, ni adresse dans le dépôt, seulement le nombre et la forme. Aucune
+ *      n'a de Schicht ni d'absence dans la fenêtre : aucune n'a de ligne de paie, l'argent ne bouge pas. */
+const J0_PLAN_BIS = "2026-11-26";
+const STAGING_PERSONEN = {
+  quelle: "LAUF-4/SCHNAPPSCHUSS-STAGING-2026-10-12.json (tabellen.fiches : bloc 120, 193 lignes avec clef, 73 sans fiche toutes inactives) et RAPPORTS/M2-PHASE-E.md §5 point 2",
+  fichen: 120,
+  essai: [
+    { id: "be-probe-verwaltung", name: "BE-Probe Verwaltung", personalnr: "P-BE-PROBE", funktionen: [] },
+    { id: "u310-a", name: "U310 Person A", personalnr: "P-U310-A", funktionen: ["100 SI", "150 SA"] },
+    { id: "u310-b", name: "U310 Person B", personalnr: "P-U310-B", funktionen: ["150 SA"] },
+  ],
+  fit: { anzahl: 102, mitElbaId: 84, aktiv: true, planbarAmStaging: true },
+};
+const anonymePersonen = () => [
+  ...STAGING_PERSONEN.essai.map((p) => ({ ...p, quelle: "essai" })),
+  ...Array.from({ length: STAGING_PERSONEN.fit.anzahl }, (_, i) => {
+    const n = String(i + 1).padStart(3, "0");
+    return { id: `fit-anon-${n}`, name: `FIT Anonym ${n}`, personalnr: `FIT-ANON-${n}`, funktionen: ["100 SI"],
+      ...(i < STAGING_PERSONEN.fit.mitElbaId ? { elbaId: `ELBA-ANON-${n}` } : {}), quelle: "fit-elba" };
+  }),
+];
+const WOCHE3 = {
+  _: "La troisième semaine (acte A4, du 10.12 au 16.12.2026) : chaque objet une fois, avec sa date. `spielt: true` = joué par kalender.js, donc dans l'oracle ; `spielt: false` = décrit pour le Drehbuch, l'oracle dit son effet attendu.",
+  unterweisung: "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)",
+  abnahmen: { spielt: false, porte: "koordinationRepository.todoSpeichern puis todoStatus « geprueft » (l'Endabnahme d'une Aufgabe : l'app n'a pas d'Abnahme de chantier)",
+    effet: "aucun euro", liste: [
+      { baustelle: "B01", datum: "2026-12-10" }, { baustelle: "B02", datum: "2026-12-10" }, { baustelle: "B03", datum: "2026-12-11" },
+      { baustelle: "B04", datum: "2026-12-10" }, { baustelle: "B05", datum: "2026-12-11" }, { baustelle: "B06", datum: "2026-12-10" },
+      { baustelle: "B07", datum: "2026-12-11" }] },
+  schlussrechnung: { spielt: false,
+    effet: "aucun euro : chacun des sept chantiers est facturé pour tout son Leistungszeitraum (26.11 au 09.12) par les huit Rechnungen du sol, la dernière le 08.12. Une Rechnung de plus sur B01 à B07 compterait le même euro deux fois.",
+    porte: "statistikRepository.rechnungZeitraumSetzen (le Leistungszeitraum relu et accepté) ; l'app ne connaît ni Schluss- ni Abschlagsrechnung (grep : 0)" },
+  auszug: { spielt: true, datum: "2026-12-10", porte: "unterkunftRepository.freigeben", bis: BAUSTELLEN_ENDE,
+    effet: "aucun euro (les loyers se répartissent par les Zuordnungen, jamais par les Belegungen) ; aucune Belegung ouverte au-delà du 09.12" },
+  fahrzeugeFrei: { spielt: true, datum: "2026-12-11", porte: "fuhrparkRepository.zuordnen (mitarbeiterId null)",
+    ausser: ["vt2609-fz-02"], warum: "le Kombi Mannheim reste à M09, qui conduit l'équipe du nouvel Auftrag", effet: "aucun euro" },
+  monatsabschluss: { spielt: true, monat: "2026-11", datum: "2026-12-03", rolle: "lohn",
+    porte: "abschlussRepository.schliessen et bueroRepository.monatSchliessen", effet: "aucun euro : le Lohn-Monat se recalcule, la clôture verrouille les écritures datées de novembre" },
+  auftrag: {
+    spielt: true, key: "B08", name: "VT2609-B08 Ludwigshafen", kunde: "DB InfraGO · RB Südwest", anr: "A9001008",
+    adresse: "Berliner Platz 1, 67059 Ludwigshafen am Rhein", warumKunde: "un des sept Kunden semés, et le seul qui porte déjà deux chantiers (B02, B07) : sa fiche dit « ein Kunde, zwei Baustellen »",
+    machbarkeit: { spielt: false, datum: "2026-12-10", porte: "machbarkeit() (calcul pur) puis projekteRepository.varianteSpeichern sous le Projektmanager, varianteAnnehmen sous la GF" },
+    projekt: { datum: "2026-12-11", porte: "projekteRepository.anlegen", akteur: "projektmanager", budget: 14500 },
+    planung: { datum: "2026-12-14", porte: "planungRepository.writeWeek", akteur: "einsatzleiter" },
+    leistungszeitraum: { von: "2027-01-04", bis: "2027-01-08" },
+    warumJanuar: "la semaine suivante de l'entreprise après la fin du test et la pause des fêtes (concept §12 décision 1 : elle s'arrête avant les fêtes, qui fausseraient le plan) ; et une Schicht planifiée en 2026 ouvrirait une ligne de chantier de 2026",
+    team: ["m04", "m06", "m09", "m10"], fahrzeug: "vt2609-fz-02",
+    unterkunft: { unterkunftId: "vt2609-uk-01", von: "2027-01-04", bis: "2027-01-08", geplant: 4, datum: "2026-12-14", porte: "unterkunftZuordnungRepository.anlegen" },
+    material: { spielt: false, regel: "réservé dans les lignes « mat » du Kasten (lib/woche.js:233), jamais par bewegungBuchen avec geplantFuer, qui coûte le jour même" },
+    schichten: B08_SCHICHTEN,
+  },
+  einstellung: { spielt: false, datum: "2026-12-10", porte: "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
+    regel: "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre" },
+  austritt: { spielt: false, person: "u310-b", name: "U310 Person B", personalnr: "P-U310-B", datum: "2026-12-15", grund: "Austritt",
+    porte: "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
+    regel: "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché" },
+  satzDatiert: { spielt: false, quelle: "docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json, state:lohnkonditionen",
+    regel: "variante dérivée par l'oracle (orakel.json#varianteSatzDatiert), sur les taux REBASÉS (`konditionen`) : même hausse (M03 +2,40 €) et même baisse (M08 −1,20 €) au 01.12 que le complément, à partir du Grundlohn du sol. Elle vaut dès que le staging porte ces taux, au J0 ou par un geste du Lohn en décembre (porte : lohnRepository.konditionenSetzen ; refusée pour un gueltigAb dans novembre clos)",
+    konditionenErgaenzung: ERGAENZUNG_KONDITIONEN.map((k) => ({ mitarbeiterId: k.mitarbeiterId, art: k.art, schluessel: k.schluessel, wert: k.wert, gueltigAb: k.gueltigAb })) },
 };
 
 // ------------------------------------------------------------
@@ -236,7 +426,7 @@ function bauen() {
   let zuweisungen = 0;
   for (const m of MITARBEITER) {
     const jetons = PLAN[m.id];
-    if (jetons.length !== 14) throw new Error(`${m.nr} : ${jetons.length} jetons au lieu de 14`);
+    if (jetons.length !== TAGE.length) throw new Error(`${m.nr} : ${jetons.length} jetons au lieu de ${TAGE.length}`);
     const zellen = Object.entries(m.zellen).map(([k, [bs, ziel]]) => ({ k, bs, ziel }));
     const zelle = (k) => { const z = zellen.find((x) => x.k === k); if (!z) throw new Error(`${m.nr} : cellule ${k} inconnue`); return z; };
     const sonder = []; const abwesenheit = []; const buero = []; const ausgleich = [];
@@ -260,9 +450,17 @@ function bauen() {
       const istSonntag = SONNTAGE.has(datum); const istFeiertag = datum === FEIERTAG;
       const fall = istFeiertag ? "FEIERTAG → FZ" : istSonntag ? "SONNTAG → SZ" : SAMSTAGE.has(datum) ? "Samstag (kein SZ)" : undefined;
       if (jeton === "-") return;
-      if (jeton === "K") { abwesenheit.push({ typ: "krank", von: datum, bis: datum, grund: "Krankmeldung mit AU" }); return; }
-      if (jeton === "U") { abwesenheit.push({ typ: "urlaub", von: datum, bis: datum, grund: "Urlaubsantrag" }); return; }
-      if (jeton === "P") { abwesenheit.push({ typ: "up", von: datum, bis: datum, grund: "Sicherheitsunterweisung (UP)" }); return; }
+      // 11.10.2026 · LAUF 4 : deux jetons d'absence du même type qui se suivent sont UNE absence
+      // (un Urlaubsantrag du 14 au 16.12, pas trois), comme un homme la demande. Les quatorze jours
+      // du LAUF 3 n'en portent aucun (mesuré) : rien n'y change.
+      const absenz = (typ, grund) => {
+        const vorher = abwesenheit[abwesenheit.length - 1];
+        if (i > 0 && vorher && vorher.typ === typ && vorher.bis === TAGE[i - 1] && PLAN[m.id][i - 1] === jeton) { vorher.bis = datum; return; }
+        abwesenheit.push({ typ, von: datum, bis: datum, grund });
+      };
+      if (jeton === "K") { absenz("krank", "Krankmeldung mit AU"); return; }
+      if (jeton === "U") { absenz("urlaub", "Urlaubsantrag"); return; }
+      if (jeton === "P") { absenz("up", datum > BAUSTELLEN_ENDE ? WOCHE3.unterweisung : "Sicherheitsunterweisung (UP)"); return; }
       if (jeton === "b") { buero.push({ datum, von: "08:00", bis: "12:00" }); return; }
       if (jeton === "B") {
         buero.push({ datum, von: "08:00", bis: "12:00" });
@@ -726,8 +924,27 @@ const datensatz = {
   // 08.10.2026 · LAUF 3 : la fenêtre nomme ses dimanches et ses samedis dans le SOL. Avant, le
   // banc et la dérivation les recopiaient chacun de son côté, et un changement de fenêtre laissait
   // deux listes derrière lui. Une valeur, un écrivain.
-  periode: { von: TAGE[0], bis: TAGE[TAGE.length - 1], monate: ["2026-11", "2026-12"], tage: 14,
+  periode: { von: TAGE[0], bis: TAGE[TAGE.length - 1], monate: ["2026-11", "2026-12"], tage: TAGE.length,
     sonntage: [...SONNTAGE], samstage: [...SAMSTAGE] },
+  // 11.10.2026 · LAUF 4 : la fenêtre du LAUF 3, MOT POUR MOT telle que `periode` la disait le 08.10.
+  // C'est celle du Drehbuch v3 (DREHBUCH-14-TAGE.json), que les lots de conversion K5 et K6
+  // convertissent jour par jour : elle ne doit pas bouger quand la fenêtre du monde s'allonge.
+  periodeLauf3: { von: TAGE_LAUF3[0], bis: TAGE_LAUF3[TAGE_LAUF3.length - 1], monate: ["2026-11", "2026-12"], tage: TAGE_LAUF3.length,
+    sonntage: [...SONNTAGE].filter((d) => TAGE_LAUF3.includes(d)), samstage: [...SAMSTAGE].filter((d) => TAGE_LAUF3.includes(d)) },
+  baustellenEnde: BAUSTELLEN_ENDE,
+  // 12.10.2026 · LAUF 4 : l'instantané réel du J0 (lot K15, DIAGNOSE-D0-LAUF4.json) mesure la
+  // semaine KW 48 du staging : treize Kästen et VINGT lignes de personnes, toutes du seul 26.11.
+  // Quatre ne sont pas au Drehbuch v3 (les courses du jour 1 du LAUF 3) et le J0 les défait par leur
+  // Rückweg : le banc porte donc les SEIZE du Drehbuch, l'état d'après le J0.
+  j0Plan: { bis: J0_PLAN_BIS, zeilenDrehbuch: 16, zeilenAmStaging: 20, kaestenAmStaging: 13,
+    quelle: "LAUF-4/DIAGNOSE-D0-LAUF4.json (semaines, 23.11-29.11.26) ; RAPPORTS/M2-PHASE-E.md §2.4 et §4" },
+  stagingPersonen: { ...STAGING_PERSONEN, personen: anonymePersonen() },
+  woche3: { ...WOCHE3, satzDatiert: { ...WOCHE3.satzDatiert, konditionen: konditionenRebasiert() } },
+  // 11.10.2026 · LAUF 4 : les Grundlöhne du staging (semis de septembre) contre ceux du sol. L'oracle
+  // en dérive la variante `varianteGrundlohnStaging` : ce que l'écran montrera tant que le staging
+  // n'a pas les Grundlöhne du sol.
+  stagingGrundloehne: { quelle: "docs/AUTOPILOT/VT2609/WELT-D0-DUMP.json (semis de septembre, stand « J0 · 2026-09-23 ») ; M03 et M08 confirmés au staging le 08.10 par WELT-LAUF3-ERGAENZUNG.json",
+    je: Object.fromEntries(MITARBEITER.map((m) => [m.id, { staging: STAGING_GRUNDLOEHNE[m.id], sol: grundloehne[m.id] }])) },
   phasen: PHASEN, abschnitte: ABSCHNITTE,
   regeln: { arrondi_lohnkonfig: "none", nurBestaetigt: true, taux_multiples_de: 0.4, dokumentRegel: "auch_fehlend" },
   profile: [

@@ -1851,7 +1851,7 @@ export const GESTE = {
       const sec = [...document.querySelectorAll("section.sec")]
         .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
       const sel = sec && sec.querySelector(".sec-h select.inp");
-      const opt = sel && sel.selectedOptions && sel.selectedOptions[0];
+      const opt = sel ? (sel.selectedOptions && sel.selectedOptions[0]) : (sec && sec.querySelector(".sec-h .jw-knopf .jw-wert") ? { text: sec.querySelector(".sec-h .jw-knopf .jw-wert").textContent } : null);
       return { wert: sel ? sel.value : null, name: opt ? n(opt.text) : null };
     });
     const geklickt = await page.evaluate((person) => {
@@ -1875,14 +1875,18 @@ export const GESTE = {
       grund: geklickt.grund };
 
     // L EFFET, jamais le clic : le select du dossier porte LE NOM de la ligne.
+    // 09.10.2026, audit lot 1 : ce choix est une JosanWahl
+    // (`verwaltung.ma-wahl`, VerwaltungBereich.jsx l.395) ; `.sec-h
+    // select.inp` rendait null et le saut, pourtant fait, se lisait comme un
+    // defaut de l app. Le nom se lit desormais au bouton (`.jw-wert`).
     const nachher = await abwarten(page, (person) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll("section.sec")]
         .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
       const sel = sec && sec.querySelector(".sec-h select.inp");
-      const opt = sel && sel.selectedOptions && sel.selectedOptions[0];
+      const opt = sel ? (sel.selectedOptions && sel.selectedOptions[0]) : (sec && sec.querySelector(".sec-h .jw-knopf .jw-wert") ? { text: sec.querySelector(".sec-h .jw-knopf .jw-wert").textContent } : null);
       const name = opt ? n(opt.text) : null;
-      return name === person ? { wert: sel.value, name } : null;
+      return name === person ? { wert: sel ? sel.value : null, name } : null;
     }, cible.person, 15);
     if (!nachher) {
       const jetzt = await page.evaluate(() => {
@@ -1890,7 +1894,7 @@ export const GESTE = {
         const sec = [...document.querySelectorAll("section.sec")]
           .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
         const sel = sec && sec.querySelector(".sec-h select.inp");
-        const opt = sel && sel.selectedOptions && sel.selectedOptions[0];
+        const opt = sel ? (sel.selectedOptions && sel.selectedOptions[0]) : (sec && sec.querySelector(".sec-h .jw-knopf .jw-wert") ? { text: sec.querySelector(".sec-h .jw-knopf .jw-wert").textContent } : null);
         return { wert: sel ? sel.value : null, name: opt ? n(opt.text) : null };
       });
       return { statut: "FAIL", lu: { ...radare, ecran: wo, geklickt, vorher, jetzt },

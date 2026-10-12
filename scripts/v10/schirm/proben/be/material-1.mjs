@@ -132,7 +132,7 @@ import {
 import { naviZu } from "../_a9-navi.mjs";
 // CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
 // choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
-import { wocheLesen, wocheSetzen } from "../_hauswahl.mjs";
+import { wocheLesen, wocheSetzen, waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Tout ce que ce lot fabrique porte le prefixe
@@ -333,28 +333,53 @@ const sektionenLesen = (page) => page.evaluate(() => [...document.querySelectorA
 // ------------------------------------------------------------
 //  LES BLOCS DE L ONGLET « WOCHE » ET LEURS POSITIONS
 // ------------------------------------------------------------
-const bloeckeLesen = (page) => page.evaluate(() => {
+// AUDIT DU 08.10.2026 (lot 1) · LA TABLE A GAGNE UNE COLONNE, ET SES LISTES
+// SONT DES JOSANWAHL. App.jsx l.15105 : « Tag · Datum | Material | Menge |
+// Box | Status | Standort | × » ; la colonne « Box » (UPDATE 15) est venue
+// s intercaler apres la Menge. Les rangs fixes d avant (status 3, standort 4,
+// croix 5) lisaient la Box comme un Status, la cellule Status comme le
+// Standort : la Standort relue etait vide (FAIL faux « attendu Lager
+// BE-Regal 3 »), et « standort » s ecrivait dans la liste du Status. Les
+// cellules se reconnaissent desormais par ce qu elles PORTENT : le Status par
+// son ancre `mat.position-status` (ou, forme native, la seconde liste de la
+// ligne), le Standort a la cellule qui suit, la croix par sa classe. Le Tag
+// et le Status sont des JosanWahl (l.15107, l.15133) : leur choix se lit sur
+// le bouton ; le Tag rend son RANG dans DAYS_S (src/lib/dates.js l.4, libelles
+// non traduits ici), qui EST sa valeur.
+const MAT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const bloeckeLesen = (page) => page.evaluate((tage) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const wahlText = (td) => { const w = td ? td.querySelector(".jw-knopf .jw-wert") : null; return w ? n(w.innerText) : null; };
   return [...document.querySelectorAll("section.sec")].map((s, i) => {
     const zeilen = [...s.querySelectorAll("table.tbl tbody tr")].map((tr) => {
       const tds = [...tr.querySelectorAll("td")];
       const sel = tds[0] ? tds[0].querySelector("select") : null;
+      const tagText = sel ? null : wahlText(tds[0]);
       const name = tds[1] ? tds[1].querySelector("input") : null;
       const menge = tds[2] ? tds[2].querySelector("input") : null;
-      const stat = tds[3] ? tds[3].querySelector("select") : null;
-      const ort = tds[4] ? tds[4].querySelector("input") : null;
+      let si = tds.findIndex((td) => td.querySelector('[data-anker="mat.position-status"]'));
+      if (si < 0) si = tds.findIndex((td, k) => k > 0 && td.querySelector("select"));
+      if (si < 0) si = 3;
+      const statusTd = tds[si];
+      const stat = statusTd ? statusTd.querySelector("select") : null;
+      const statText = stat ? null : wahlText(statusTd);
+      const ort = tds[si + 1] ? tds[si + 1].querySelector("input") : null;
       return {
-        tag: sel ? sel.value : null,
-        tagLabel: sel && sel.selectedOptions[0] ? n(sel.selectedOptions[0].text) : "",
+        tag: sel ? sel.value : (tagText != null && tage.indexOf(tagText) >= 0 ? String(tage.indexOf(tagText)) : null),
+        tagLabel: sel && sel.selectedOptions[0] ? n(sel.selectedOptions[0].text) : (tagText || ""),
         datum: tds[0] ? n((tds[0].querySelector(".fns") || {}).innerText) : "",
         name: name ? name.value : "",
         menge: menge ? menge.value : "",
-        status: stat ? stat.value : "",
-        statusLabel: stat && stat.selectedOptions[0] ? n(stat.selectedOptions[0].text) : "",
-        herkunft: tds[3] ? n((tds[3].querySelector(".fns") || {}).innerText) : "",
+        // Sur la JosanWahl, « Automatisch: … » est l option VIDE (l.15134) : le
+        // statut choisi par un homme est alors « ».
+        status: stat ? stat.value : (statText && !/:/.test(statText) ? statText : ""),
+        statusLabel: stat && stat.selectedOptions[0] ? n(stat.selectedOptions[0].text) : (statText || ""),
+        herkunft: statusTd ? n((statusTd.querySelector(".fns") || {}).innerText) : "",
         standort: ort ? ort.value : "",
         standortPlatzhalter: ort ? ort.placeholder : "",
-        loeschen: !!(tds[5] && tds[5].querySelector("button.edp-del")),
+        boxen: si === 4 && tds[3] && tds[3].querySelector("input") ? tds[3].querySelector("input").value : null,
+        statusSpalte: si,
+        loeschen: !!tr.querySelector("button.edp-del"),
       };
     });
     return {
@@ -368,7 +393,7 @@ const bloeckeLesen = (page) => page.evaluate(() => {
       leer: !!s.querySelector(".empty"),
     };
   });
-});
+}, MAT_TAGE);
 
 /** Ajoute une position vide au bloc `bi` et attend que la ligne PARAISSE.
  *  On mesure le nombre de lignes, jamais le clic. */
@@ -396,8 +421,38 @@ async function positionAnlegen(page, bi) {
  *  Les champs de texte sont des `StabilesFeld` : ils n ecrivent au magasin
  *  qu apres l evenement `input`, et rendent la verite du magasin au blur. */
 async function positionSetzen(page, bi, zi, feld, wert) {
-  const spalte = { tag: 0, name: 1, menge: 2, status: 3, standort: 4 }[feld];
-  if (spalte == null) return { ok: false, grund: `champ inconnu « ${feld} »` };
+  if (!["tag", "name", "menge", "status", "standort"].includes(feld)) return { ok: false, grund: `champ inconnu « ${feld} »` };
+  // Audit lot 1 : la cellule se trouve par ce qu elle porte (voir bloeckeLesen),
+  // et une liste de la maison se pose par waehlen() — le Tag par son RANG
+  // (sa valeur), le Status n est pas pose par ce lot (aucune ecriture ne le
+  // demande) et sur la forme de la maison il est refuse avec son motif.
+  const lage = await page.evaluate(({ bi, zi, feld }) => {
+    const s = [...document.querySelectorAll("section.sec")][bi];
+    const tr = s ? [...s.querySelectorAll("table.tbl tbody tr")][zi] : null;
+    if (!tr) return { ok: false, grund: "la ligne n est plus rendue" };
+    const tds = [...tr.querySelectorAll("td")];
+    let si = tds.findIndex((td) => td.querySelector('[data-anker="mat.position-status"]'));
+    if (si < 0) si = tds.findIndex((td, k) => k > 0 && td.querySelector("select"));
+    if (si < 0) si = 3;
+    const spalte = { tag: 0, name: 1, menge: 2, status: si, standort: si + 1 }[feld];
+    const td = tds[spalte];
+    document.querySelectorAll("[data-be-ziel=\"mat-zelle\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    if (td && td.querySelector(".jw-knopf") && !td.querySelector("select")) {
+      td.setAttribute("data-be-ziel", "mat-zelle");
+      return { ok: true, hauswahl: true, spalte };
+    }
+    return { ok: true, spalte };
+  }, { bi, zi, feld });
+  if (!lage.ok) return lage;
+  if (lage.hauswahl) {
+    if (feld !== "tag") return { ok: false, grund: `le champ « ${feld} » est une liste de la maison dont la valeur n est pas lisible : ce lot ne le pose pas` };
+    const rang = Number(wert);
+    if (!(rang >= 0 && rang < MAT_TAGE.length)) return { ok: false, grund: `le Tag « ${wert} » n est pas un rang de DAYS_S` };
+    const r = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"mat-zelle\"]", index: 0 }, rang, { marke: "mat-tag" });
+    await warten(500);
+    return r.ok ? { ok: true, text: r.text } : { ok: false, grund: r.grund };
+  }
+  const spalte = lage.spalte;
   const r = await page.evaluate(({ bi, zi, spalte, wert }) => {
     const s = [...document.querySelectorAll("section.sec")][bi];
     const tr = s ? [...s.querySelectorAll("table.tbl tbody tr")][zi] : null;
@@ -726,15 +781,40 @@ async function artikelFormOeffnen(page, { name = null } = {}) {
  *  On vise la POSITION, jamais l etiquette : elle est traduite. */
 const artikelFormLesen = (page) => page.evaluate(() => [...document.querySelectorAll(".fp-form > label.lbl")].map((l) => {
   const el = l.querySelector("input, select");
+  const jw = el ? null : l.querySelector(".jw-knopf .jw-wert");   // audit lot 1 : liste de la maison
   return {
     etikett: (l.childNodes[0] ? String(l.childNodes[0].textContent || "") : "").replace(/\s+/g, " ").trim(),
-    art: el ? el.tagName.toLowerCase() : null,
+    art: el ? el.tagName.toLowerCase() : (jw ? "hauswahl" : null),
     typ: el ? (el.getAttribute("type") || "") : "",
-    wert: el ? el.value : null,
+    wert: el ? el.value : (jw ? String(jw.textContent || "").replace(/\s+/g, " ").trim() : null),
   };
 }));
 
+// AUDIT DU 08.10.2026 (lot 1) : Kategorie (champ 1) et Lager (champ 8) sont
+// des JosanWahl (App.jsx l.15290 et l.15305) ; `l.querySelector("input,
+// select")` ne trouvait rien et TOUT article sortait FAIL « le champ n° 1
+// manque ». Leur valeur se pose par son RANG, recopie des catalogues de
+// material/logic.js (MAT_KATEGORIEN l.193, MAT_LAGER l.212), et se relit sur
+// le bouton.
+const MAT_KATEGORIEN = ["erdungsgarnitur", "atws_komponenten", "sh2_scheiben", "el6_signale", "lf_signale",
+  "feste_absperrung", "buep", "atws", "absperrung", "signalmittel", "werkzeug", "verbrauch", "buero_it", "buero_moebel", "sonstiges"];
+const MAT_LAGER_KEYS = ["baustelle", "buero"];
 async function artikelFormSetzen(page, feldIndex, wert) {
+  const hauswahl = await page.evaluate((feldIndex) => {
+    const l = [...document.querySelectorAll(".fp-form > label.lbl")][feldIndex];
+    document.querySelectorAll("[data-be-ziel=\"mat-artikel-feld\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    if (!l || l.querySelector("input, select") || !l.querySelector(".jw-knopf")) return false;
+    l.setAttribute("data-be-ziel", "mat-artikel-feld");
+    return true;
+  }, feldIndex);
+  if (hauswahl) {
+    const katalog = feldIndex === 1 ? MAT_KATEGORIEN : feldIndex === 8 ? MAT_LAGER_KEYS : null;
+    const rang = katalog ? katalog.indexOf(String(wert)) : -1;
+    if (rang < 0) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte par la liste n° ${feldIndex} (liste de la maison)` };
+    const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"mat-artikel-feld\"]", index: 0 }, rang, { marke: `mat-artikel-${feldIndex}` });
+    await warten(200);
+    return w.ok ? { ok: true, text: w.text } : { ok: false, grund: w.grund };
+  }
   const r = await page.evaluate(({ feldIndex, wert }) => {
     const l = [...document.querySelectorAll(".fp-form > label.lbl")][feldIndex];
     const el = l ? l.querySelector("input, select") : null;
@@ -886,6 +966,10 @@ const verlaufLesen = (page) => page.evaluate(() => {
     datumWert: filter ? ((filter.querySelector(".datum-feld input[type=date]") || {}).value ?? null) : null,
     suche: filter ? (filter.querySelector("input.search") || {}).value ?? null : null,
     statusWahl: filter ? (filter.querySelector("select") || {}).value ?? null : null,
+    // Audit lot 1 : le filtre de statut est une JosanWahl (App.jsx l.15190) ;
+    // son choix se lit sur le bouton, ses options feuille ouverte.
+    statusHauswahl: !!(filter && !filter.querySelector("select") && filter.querySelector(".jw-knopf")),
+    statusText: filter ? n(filter.querySelector(".jw-knopf .jw-wert")) : "",
     statusOptionen: filter ? [...(filter.querySelector("select") || { options: [] }).options].map((o) => o.value) : [],
     // La colonne Status de la table rend `tt(v.status)` — un LIBELLE traduit
     // (App.jsx l.10296) ; les options du selecteur portent la VALEUR brute.
@@ -1556,6 +1640,14 @@ export const GESTE = {
     //  quand meme PASS. On apparie donc par le TEXTE de l option, et une
     //  epreuve qui ne peut pas etre jouee rend BLOCKED, jamais PASS.
     const sichtbareStatus = [...new Set(alle.zeilen.map((z) => norm(z.status)).filter((s) => s && s !== "–"))];
+    // AUDIT DU 08.10.2026 (lot 1) : sur la JosanWahl (App.jsx l.15190), les
+    // options se lisent feuille ouverte ; rang 0 = « alle Status » (la valeur
+    // vide), et la « valeur » d une option devient « #<rang> ».
+    const STATUS_WAHL = { innerhalb: { sel: ".plan-toolbar", index: 1 }, index: 0 };
+    if (alle.statusHauswahl) {
+      const o2 = await wahlOptionenLesen(page, STATUS_WAHL);
+      alle.statusOptionenVoll = o2.ok ? o2.optionen.map((x, j) => ({ wert: j === 0 ? "" : `#${j}`, text: x.text })) : [];
+    }
     const paar = alle.statusOptionenVoll
       .filter((op) => op.wert)
       .find((op) => sichtbareStatus.some((s) => s.toLowerCase() === norm(op.text).toLowerCase()));
@@ -1568,18 +1660,25 @@ export const GESTE = {
     }
     const wert = paar.wert;
     const etikett = paar.text;
-    await page.evaluate((v) => {
-      const b = [...document.querySelectorAll(".plan-toolbar")][1];
-      const s = b ? b.querySelector("select") : null;
-      if (!s) return;
-      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, v);
-      s.dispatchEvent(new Event("change", { bubbles: true }));
-    }, wert);
+    if (alle.statusHauswahl) {
+      const w = await waehlen(page, null, STATUS_WAHL, Number(String(wert).slice(1)), { marke: "mat-verlauf-status" });
+      if (!w.ok) return { statut: "FAIL", lu: { gesamt, gewuenscht: etikett, wahl: w.grund }, grund: `le filtre de statut ne prend pas « ${etikett} » : ${w.grund}` };
+    } else {
+      await page.evaluate((v) => {
+        const b = [...document.querySelectorAll(".plan-toolbar")][1];
+        const s = b ? b.querySelector("select") : null;
+        if (!s) return;
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, v);
+        s.dispatchEvent(new Event("change", { bubbles: true }));
+      }, wert);
+    }
     await warten(1000);
     const nachStatus = await verlaufLesen(page);
-    if (norm(nachStatus.statusWahl) !== norm(wert)) {
-      return { statut: "FAIL", lu: { gesamt, gewuenscht: wert, gelesen: nachStatus.statusWahl },
-        grund: `le selecteur de statut ne garde pas la valeur « ${wert} » (il rend « ${nachStatus.statusWahl} »)` };
+    const gehalten = alle.statusHauswahl ? norm(nachStatus.statusText) === norm(etikett) : norm(nachStatus.statusWahl) === norm(wert);
+    if (!gehalten) {
+      const gelesen = alle.statusHauswahl ? nachStatus.statusText : nachStatus.statusWahl;
+      return { statut: "FAIL", lu: { gesamt, gewuenscht: alle.statusHauswahl ? etikett : wert, gelesen },
+        grund: `le selecteur de statut ne garde pas la valeur « ${alle.statusHauswahl ? etikett : wert} » (il rend « ${gelesen} »)` };
     }
     const fremde = nachStatus.zeilen.filter((z) => norm(z.status).toLowerCase() !== norm(etikett).toLowerCase());
     const statusProbe = { gewaehlt: wert, etikett, treffer: zahlAus(nachStatus.pille),
@@ -1594,14 +1693,17 @@ export const GESTE = {
         grund: `le filtre de statut « ${wert} » ne rend AUCUNE ligne alors que le libelle « ${etikett} » etait `
           + "affiche dans la colonne Status avant le filtrage" };
     }
-    // on relache le filtre
-    await page.evaluate(() => {
-      const b = [...document.querySelectorAll(".plan-toolbar")][1];
-      const s = b ? b.querySelector("select") : null;
-      if (!s) return;
-      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, "");
-      s.dispatchEvent(new Event("change", { bubbles: true }));
-    });
+    // on relache le filtre (rang 0 « alle Status » sur la liste de la maison)
+    if (alle.statusHauswahl) await waehlen(page, null, STATUS_WAHL, 0, { marke: "mat-verlauf-status-alle" });
+    else {
+      await page.evaluate(() => {
+        const b = [...document.querySelectorAll(".plan-toolbar")][1];
+        const s = b ? b.querySelector("select") : null;
+        if (!s) return;
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, "");
+        s.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
     await warten(800);
 
     // 2. RECHERCHE : un terme reel, puis un terme impossible (le bord nomme).

@@ -161,7 +161,15 @@
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { feldSetzen, toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 import { fensterPruefen } from "./_schluss-fenster.mjs";
+
+// AUDIT DU 08.10.2026 (lot 1) : la Sammel-Rückgabe porte deux sortes de
+// listes de la maison (MaterialVerfolgung.jsx l.839 la Baustelle, l.864
+// l exception de chaque ligne). Les exceptions suivent AUSNAHME_ARTEN
+// (material/bestandslage.js l.192), apres « alles zurück » (valeur vide) :
+// leur RANG est la clef, leur valeur n est pas dans le DOM.
+const AUSNAHME_ARTEN = ["fehlt", "defekt", "verweigert", "verloren", "transfer"];
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Tout ce que ce lot fabrique porte le prefixe
@@ -581,7 +589,7 @@ const offenePositionen = (page) => page.evaluate(() => {
   const items = [...sec.querySelectorAll(".kf-liste > .kf-item")];
   return {
     titel: n((sec.querySelector(".sec-t") || {}).innerText),
-    sammelWahl: !!sec.querySelector("select.w-text"),
+    sammelWahl: !!sec.querySelector("select.w-text, .jw.w-text"),   // audit lot 1 : les deux formes
     zeilen: items.map((it, i) => {
       const chipBs = it.querySelector(".kf-chip.blau");
       const zeile = it.querySelector(".kf-item-z span");
@@ -1295,7 +1303,28 @@ export const GESTE = {
     for (const z of liste.zeilen) proOrt[z.baustelle] = (proOrt[z.baustelle] || 0) + 1;
     const ort = Object.keys(proOrt).sort((a, b) => proOrt[b] - proOrt[a])[0];
 
-    const gesetzt = await page.evaluate((ort) => {
+    // Audit lot 1 : sur la JosanWahl, la Baustelle se trouve dans les options
+    // lues feuille ouverte, par la MEME egalite sans casse, puis se pose par
+    // son rang.
+    const SAMMEL_WAHL = "[data-be-ziel=\"mat-sammel\"] > .jw-knopf";
+    const sammelHauswahl = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sec = [...document.querySelectorAll("section.sec")]
+        .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "↩");
+      document.querySelectorAll("[data-be-ziel=\"mat-sammel\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+      const jw = sec && !sec.querySelector("select.w-text") ? sec.querySelector(".jw.w-text") : null;
+      if (jw) jw.setAttribute("data-be-ziel", "mat-sammel");
+      return !!jw;
+    });
+    const gesetzt = sammelHauswahl ? await (async () => {
+      const o = await wahlOptionenLesen(page, SAMMEL_WAHL);
+      if (!o.ok) return false;
+      const nn = (s) => String(s || "").replace(/\s+/g, " ").trim().toUpperCase();
+      const rang = o.optionen.findIndex((x) => nn(x.text) === nn(ort));
+      if (rang < 0) return false;
+      const r = await waehlen(page, null, SAMMEL_WAHL, rang, { marke: "mat-sammel-ort" });
+      return !!r.ok;
+    })() : await page.evaluate((ort) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll("section.sec")]
         .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "↩");
@@ -1328,8 +1357,13 @@ export const GESTE = {
         text: n(z.innerText).slice(0, 160),
         chip: n((z.querySelector(".kf-chip") || {}).innerText),
         chipOrange: !!z.querySelector(".kf-chip.orange"),
-        arten: [...(z.querySelector("select.inp") || { options: [] }).options].map((op) => op.value),
-        gewaehlt: (z.querySelector("select.inp") || {}).value || "",
+        // Audit lot 1 : sur la JosanWahl, les « arten » sont celles du code
+        // (la liste est fixe : « alles zurück » puis AUSNAHME_ARTEN), et le
+        // choix se lit sur le bouton (libelle traduit).
+        arten: z.querySelector("select.inp") ? [...z.querySelector("select.inp").options].map((op) => op.value)
+          : (z.querySelector(".jw-knopf") ? ["", "fehlt", "defekt", "verweigert", "verloren", "transfer"] : []),
+        gewaehlt: z.querySelector("select.inp") ? (z.querySelector("select.inp").value || "")
+          : n((z.querySelector(".jw-knopf .jw-wert") || {}).innerText),
       }));
       const btn = p.querySelector("button.btn-prim");
       return {
@@ -1355,6 +1389,20 @@ export const GESTE = {
     // s ecrit. Une ligne apres l autre — le panneau se recalcule a chaque
     // changement (`rueckgabeAusnahme`, l.503).
     for (let i = 0; i < panelVor.zeilen.length; i++) {
+      // Audit lot 1 : sur la JosanWahl, « fehlt » est le rang 1 (apres « alles
+      // zurück »), dans la ligne n° i du panneau bleu.
+      const zeileHauswahl = await page.evaluate((i) => {
+        const p = document.querySelector(".kf-item.blau");
+        const z = p ? [...p.querySelectorAll(".kf-item-z")][i] : null;
+        return !!(z && !z.querySelector("select.inp") && z.querySelector(".jw-knopf"));
+      }, i);
+      if (zeileHauswahl) {
+        const r = await waehlen(page, null, { innerhalb: { sel: ".kf-item.blau .kf-item-z", index: i }, index: 0 },
+          1 + AUSNAHME_ARTEN.indexOf("fehlt"), { marke: `mat-sammel-ausnahme-${i}` });
+        if (!r.ok) return { statut: "FAIL", lu: { ort, panel: panelVor, ligne: i, wahl: r.grund }, grund: "impossible de poser l exception « fehlt » sur la ligne n° " + i };
+        await warten(350);
+        continue;
+      }
       const ok = await page.evaluate((i) => {
         const p = document.querySelector(".kf-item.blau");
         const z = p ? [...p.querySelectorAll(".kf-item-z")][i] : null;
