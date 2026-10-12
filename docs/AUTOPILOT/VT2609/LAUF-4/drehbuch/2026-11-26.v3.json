@@ -13653,7 +13653,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "rezept.anker « master-mois-reouvrir » ne correspond à aucune ancre réelle (src/modules/abschluss/components/MonatsAbschluss.jsx n'a aucun data-anker) ; aucune autre vérifiée"
    },
    "id": "2026-11-26|master|funktion|master-mois-reouvrir#v3",
    "uhr": "2026-11-26T13:08",
