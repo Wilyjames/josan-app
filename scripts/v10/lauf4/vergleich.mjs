@@ -83,6 +83,41 @@ export function wertGleich(a, b) {
   return norm(a) === norm(b);
 }
 
+// ------------------------------------------------------------
+//  UNE CITATION D'ORACLE NOMME SON DOCUMENT, PUIS SON CHEMIN (12.10.2026)
+// ------------------------------------------------------------
+//  Le Drehbuch cite une valeur attendue par « orakel.json#lohnJeMonat.2026-11 » :
+//  le DOCUMENT avant le `#`, le CHEMIN après. Le comparateur passait la
+//  citation entière à `pfadLesen`, qui découpe sur [./] : il cherchait donc
+//  `orakel.orakel` et ne trouvait rien, puis écrivait « l'oracle ne porte pas
+//  le chemin », une classe A qui accusait l'oracle d'un manque dont il
+//  n'était pas coupable. Mesure du 12.10 (K3 l'a vue ligne à ligne, et je l'ai
+//  refaite) : `pfadLesen(orakel, "orakel.json#lohnJeMonat.2026-11")` rend
+//  `{ gefunden: false }`, et `pfadLesen(orakel, "lohnJeMonat.2026-11")` rend
+//  `{ gefunden: true, wert: 43605.48 }`, le soll exact. Trente-deux lignes
+//  tombaient là.
+//
+//  LA PRUDENCE QUI MANQUE À UN SIMPLE « COUPE AVANT LE # » : sur les 65
+//  citations du Drehbuch, 64 nomment `orakel.json` mais UNE nomme
+//  `src/diagnose/gate-sweep.json`. Couper aveuglément ferait lire
+//  « summe.rot » DANS l'oracle, qui ne le porte pas, et l'accuserait de
+//  nouveau. On lit donc le document, et on ne cherche dans l'oracle que ce
+//  qui s'y réfère ; une citation vers un autre document laisse l'attendu à la
+//  valeur ÉCRITE du geste, et le dit.
+// ------------------------------------------------------------
+const ORAKEL_DOKUMENT = /(^|\/)orakel\.json$/;
+/** Le document et le chemin d'une citation ; `imOrakel` dit lequel. */
+export function zitatLesen(zitat) {
+  const t = String(zitat || "").trim();
+  if (!t) return { dokument: null, pfad: null, imOrakel: false };
+  const i = t.indexOf("#");
+  if (i < 0) return { dokument: null, pfad: t, imOrakel: true };
+  const dokument = t.slice(0, i).trim();
+  const pfad = t.slice(i + 1).trim();
+  return { dokument: dokument || null, pfad: pfad || null,
+    imOrakel: !dokument || ORAKEL_DOKUMENT.test(dokument) };
+}
+
 /** Lit `a.b.c` (ou `a/b/c`, ou `a[0]`) dans un objet ; rend { gefunden, wert }. */
 export function pfadLesen(obj, pfad) {
   const teile = String(pfad || "").replace(/\[(\d+)\]/g, ".$1").split(/[./]/).filter(Boolean);
@@ -123,8 +158,10 @@ function orakelWerte(geste, orakel) {
   const out = [];
   for (const w of (geste.erwartet && geste.erwartet.werte) || []) {
     const e = { was: w.was, wert: w.wert !== undefined ? w.wert : null, orakel: w.orakel || null };
-    if (w.orakel && orakel) {
-      const r = pfadLesen(orakel, w.orakel);
+    const z = zitatLesen(w.orakel);
+    e.orakelDokument = z.dokument;
+    if (z.pfad && orakel && z.imOrakel) {
+      const r = pfadLesen(orakel, z.pfad);
       e.orakelGefunden = r.gefunden;
       e.orakelWert = r.gefunden ? r.wert : null;
     }
@@ -137,7 +174,13 @@ function orakelWerte(geste, orakel) {
 
 const wertVon = (liste, was) => {
   const t = (liste || []).find((x) => x && norm(x.was) === norm(was));
-  return t ? { gefunden: true, wert: t.wert !== undefined ? t.wert : t.gelesen } : { gefunden: false, wert: undefined };
+  return t ? { gefunden: true, wert: t.wert !== undefined ? t.wert : t.gelesen,
+    // Le joueur marque `fuerEcran` une valeur qu'il n'a RIEN à chiffrer : le
+    // geste ne nomme pas l'écran qui la montre, ou cet écran n'a aucun
+    // magasin. Ce n'est pas une valeur lue et fausse, c'est une valeur PAS
+    // ENCORE MESURÉE, et la classe de ce qui attend un témoin est OFFEN.
+    fuerEcran: t.fuerEcran === true }
+    : { gefunden: false, wert: undefined, fuerEcran: false };
 };
 
 /** Le refus vu par l'écran : la base d'abord (l'essai qui tranche, §4.2), puis l'action. */
@@ -179,13 +222,37 @@ export function vergleicheGeste(geste, banc, ecran, orakel) {
   const bancIst = banc.ergebnis && banc.ergebnis.erhalten;
   if (soll && bancIst && soll !== bancIst)
     return r("A", `l'oracle attend « ${soll} », le banc obtient « ${bancIst} »${banc.ergebnis.motif ? ` (${banc.ergebnis.motif})` : ""}`);
+  // ============================================================
+  //  UNE VALEUR QUE LE BANC N'AVAIT RIEN À CHIFFRER N'EST PAS UN ÉCART
+  //  (12.10.2026, mesure de K3 sur les 28 VERGLEICH)
+  //
+  //  Mes deux outils se contredisaient. Le joueur écrit, sur la ligne de
+  //  preuve, `fuerEcran: true` quand le geste cite une valeur sans nommer
+  //  l'écran qui la montre (ou quand cet écran n'a aucun magasin) : il dit
+  //  « je n'ai rien à chiffrer ici, cette valeur se relit à l'écran », et le
+  //  geste reste PASS. Le comparateur, lui, lisait `wert: null` et prononçait
+  //  une classe A : « la logique, le banc diffère de l'oracle ». 1 307 lignes
+  //  des 28 jours accusaient ainsi une divergence là où AUCUNE valeur n'avait
+  //  été lue. K3 l'a établi en relisant les 28 fichiers : zéro ligne où
+  //  l'oracle et le banc portent tous DEUX une valeur, et différente.
+  //
+  //  La classe de ce qui attend un témoin est OFFEN, et c'est écrit dans ma
+  //  propre table (`KLASSEN`). Une valeur marquée `fuerEcran` laisse donc le
+  //  geste OUVERT jusqu'à ce que l'écran parle, et le motif nomme les valeurs
+  //  en attente pour que la phase F sache quoi mesurer.
+  // ============================================================
+  const fuerEcran = [];
   for (const w of werte) {
-    if (w.orakel && w.orakelGefunden === false) return r("A", `l'oracle ne porte pas le chemin « ${w.orakel} » cité par « ${w.was} »`);
+    if (w.orakel && w.orakelGefunden === false) return r("A", `l'oracle ne porte pas le chemin « ${zitatLesen(w.orakel).pfad} » cité par « ${w.was} » (${w.orakel})`);
     if (w.soll == null) continue;
     const b = wertVon(banc.werte, w.was);
+    if (b.gefunden && b.fuerEcran) { fuerEcran.push(w.was); continue; }
     if (!b.gefunden) return r("A", `le banc n'a pas lu « ${w.was} »`);
     if (!wertGleich(b.wert, w.soll)) return r("A", `« ${w.was} » : oracle ${JSON.stringify(w.soll)}, banc ${JSON.stringify(b.wert)}`);
   }
+  if (fuerEcran.length && banc.verdict === "PASS")
+    return r(null, `le banc n'a rien à chiffrer pour ${fuerEcran.map((x) => `« ${x} »`).join(", ")} : ces valeurs se relisent à l'écran`,
+      { fehlt: "ecran", fuerEcran });
   if (banc.verdict && banc.verdict !== "PASS")
     return r("A", `le banc juge le geste ${banc.verdict} : ${banc.motif || "sans motif"}`);
 

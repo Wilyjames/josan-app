@@ -341,3 +341,48 @@ describe("LAUF 4 · banc · la durée", () => {
     console.log(`[LAUF 4 · banc] 26.11 : ${TAG1.zeilen.length} gestes, ${essais} essais, ${TAG1.dauer.gesten_ms} ms ; 27.11 : ${TAG2.zeilen.length} gestes, ${TAG2.dauer.gesamt_ms} ms`);
   });
 });
+
+// ------------------------------------------------------------
+//  L'ARGENT SE COMPARE AU CENTIME (12.10.2026)
+// ------------------------------------------------------------
+//  Le Drehbuch écrit l'argent comme l'écran l'écrit (« 250,00 € », 213 valeurs
+//  sur les 28 jours) et la maison le garde en nombre (`betrag: 250`). Le
+//  lecteur découpait le soll sur la virgule et cherchait « 00 € » : la ligne
+//  ne gagnait jamais, porte verte et montant écrit. Les deux dernières
+//  différences de valeur des 28 jours naissaient là. Ces témoins tiennent la
+//  règle dans les deux sens : un montant se rencontre quelle que soit la forme
+//  de son écriture, et un nombre NU n'est pas un montant (le soll « 3 » d'un
+//  compte de lignes ne doit pas se comparer au centime contre un prix).
+describe("LAUF 4 · banc · l'argent, dans les deux formes de son écriture", () => {
+  it("lit un montant écrit comme l'écran l'écrit, et seulement lui", async () => {
+    const { alsGeld } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    expect(alsGeld("250,00 €")).toBe(250);
+    expect(alsGeld("1.250,50 €")).toBe(1250.5);
+    expect(alsGeld("250 €")).toBe(250);
+    expect(alsGeld("-42,10 €")).toBe(-42.1);
+    // Un nombre nu et un texte sans € ne sont pas des montants.
+    expect(alsGeld(250)).toBe(null);
+    expect(alsGeld("3")).toBe(null);
+    expect(alsGeld("beantragt")).toBe(null);
+    expect(alsGeld(null)).toBe(null);
+  });
+
+  it("le Vorschuss de 250 déposé se relit sous « 250,00 € »", async () => {
+    const { leserVon } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    const { sonstigeAntraegeRepository } = await import("../../lib/../modules/antraege/repository.js");
+    const { setGlobalDemo } = await import("../../lib/storage.js");
+    setGlobalDemo(false);
+    await sonstigeAntraegeRepository.antragStellen({
+      typ: "vorschuss", name: "Témoin Argent", mitarbeiterId: "mGeld", betrag: 250, grund: "témoin du centime",
+    });
+    const leser = leserVon("ma-tab:antr");
+    expect(typeof leser).toBe("function");
+    const ctx = { akteur: { maId: "mGeld" }, geste: { akteur: { konto: "p-mGeld" } } };
+    const r = await leser({ profil: "mitarbeiter", schirm: "ma-tab:antr", wert: "250,00 €", maId: "mGeld" }, ctx);
+    expect(r.gefunden, r.motif || "").toBe(true);
+    // Et un montant que personne ne porte dit lesquels il a vus.
+    const faux = await leser({ profil: "mitarbeiter", schirm: "ma-tab:antr", wert: "999,00 €", maId: "mGeld" }, ctx);
+    expect(faux.gefunden).toBe(false);
+    expect(faux.motif).toMatch(/montants vus : .*250,00 €/);
+  });
+});
