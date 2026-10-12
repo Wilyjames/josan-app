@@ -5474,6 +5474,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Jonas Weber\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -5545,6 +5555,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Oliver Grant\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -5698,6 +5718,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Kamil Nowak\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -5769,6 +5799,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Ioana Dumitru\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -5840,6 +5880,16 @@
         "familie": "rz-lohn-vorschuss-abziehen",
         "anker": [
           "lohn.export-gesamt"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": "tr:has-text(\"Stefan Huber\") button.btn-prim.sm"
+          }
         ]
       },
       "banc": {
@@ -6104,6 +6154,31 @@
           "teamleiter-postfach",
           "chefin-lohn-export",
           "master-lupe-datei"
+        ],
+        "schirm": "dokumentation",
+        "schritte": [
+          {
+            "waehle": "label:has-text(\"Abteilung\") button.jw-knopf",
+            "text": "Lohnbuchhaltung"
+          },
+          {
+            "waehle": "label:has-text(\"Zeitraum\") button.jw-knopf",
+            "text": "Monat"
+          },
+          {
+            "fuelle": "label:has-text(\"Datum\") input[type=\"date\"]",
+            "wert": "2026-11-01"
+          },
+          {
+            "klick": "dokumentation.anzeigen"
+          },
+          {
+            "waehle": "label:has-text(\"Senden an\") button.jw-knopf",
+            "text": "Teamleiter"
+          },
+          {
+            "klick": "label:has-text(\"Senden an\") + button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -6116,7 +6191,8 @@
       "glied": 6,
       "ankerProsa": [
         "dokumentation"
-      ]
+      ],
+      "notiz": "Un seul des trois envois (teamleiter/chefin/master) : le pas générique répété avec un autre choix de « Senden an » couvre les deux autres (DokumentationBereich.jsx:390-397, un envoi par destinataire)."
     },
     {
       "id": "2026-12-09|lohn|t5-9-vorschuesse-retenus|2026-12#v3",
@@ -7574,8 +7650,21 @@
         "anker": [
           "lnb-akzeptieren",
           "statistik.wirtschaft"
+        ],
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": ".ln-card-z .linkbtn"
+          },
+          {
+            "klick": ".ln-card-actions .btn-mini.green"
+          },
+          {
+            "bestaetige": true
+          }
         ]
-      }
+      },
+      "notiz": "Modèle d'un des sept cycles de l'Abschnitt 3 (eingabe ne nomme aucune Baustelle) : le pas générique joue la première carte « eingereicht » éligible, répété pour les six autres."
     },
     {
       "id": "2026-12-09|einsatzleiter|durchfuehrung|M09#v3",

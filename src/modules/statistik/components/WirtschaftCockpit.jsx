@@ -715,7 +715,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
         </div>
         <div className="sec-b">
           {meine.map((e) => (
-            <div key={e.id} className="uk-karte">
+            <div key={e.id} className="uk-karte" data-anker={"entscheidung." + e.id}>
               <div className="uk-kopf">
                 <b className="uk-name">{e.massnahme}</b>
                 <span className={"wchip " + (e.status === "Wirkung bestätigt" ? "green"
