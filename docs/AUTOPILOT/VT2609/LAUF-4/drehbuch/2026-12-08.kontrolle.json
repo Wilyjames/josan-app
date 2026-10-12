@@ -1,0 +1,4049 @@
+{
+ "tag": "2026-12-08",
+ "quelle": "kontrolle",
+ "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
+ "gesten": [
+  {
+   "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:00",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "",
+    "von": "Marco Lenz",
+    "drole": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Grund ist Pflicht.",
+    "quelle": "src/lib/erfahrung/lehren.js:99"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "anker": "erfahrung.lehre-schliessen"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "ergebnis": "refus",
+     "motif": "Grund ist Pflicht.",
+     "quelle": "src/lib/erfahrung/lehren.js:99",
+     "erwartung": "G0 contredit par la source : sans motif la porte refuse la clôture, la carte exige aussi le motif (boîte frage, champ Pflicht)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen#MISSING REASON",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "MISSING REASON (G0) de lehrenRepository.lehreSchliessen : G0 contredit par la source : sans motif la porte refuse la clôture, la carte exige aussi le motif (boîte frage, champ Pflicht)",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:01",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
+    "von": "Marco Lenz",
+    "drole": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "anker": "erfahrung.lehre-schliessen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "lehre_geschlossen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "lehre_geschlossen"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:173",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Diese Lehre ist schon geschlossen.",
+      "quelle": "src/lib/erfahrung/lehren.js:101"
+     },
+     "gelesen": "un seul événement geschlossen, une seule ligne lehre_geschlossen et une seule cloche (id stable avec le rang)"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:173",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée sur une leçon déjà close, la porte refuse schon_geschlossen : aucun second événement, aucune seconde ligne, aucune seconde cloche",
+     "quelle": "src/lib/erfahrung/repository.js:174"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:181",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "lehre_geschlossen",
+     "quelle": "src/lib/erfahrung/repository.js:181"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:184",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:teamleiter"
+     ]
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen#GOOD ACTOR",
+    "kontrolle:lehrenRepository.lehreSchliessen#DOUBLE CLICK",
+    "kontrolle:lehrenRepository.lehreSchliessen#IDEMPOTENCE",
+    "kontrolle:lehrenRepository.lehreSchliessen#AUDIT",
+    "kontrolle:lehrenRepository.lehreSchliessen#NOTIFICATION",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz : la clôture motivée d'une leçon : un événement geschlossen avec son rang, la leçon reste au magasin avec son texte et sa source (lehrenRepository.lehreSchliessen), passage du geste",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:02",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
+    "von": "Qualitätsmanagement",
+    "drole": "qm"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "anker": "erfahrung.lehre-schliessen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen#WRONG ACTOR",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente lehrenRepository.lehreSchliessen : refus, l'action est visible et refusée",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:03",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : second onglet, même clôture",
+    "von": "Bettina Rau",
+    "drole": "chefin",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Diese Lehre ist schon geschlossen.",
+    "quelle": "src/lib/erfahrung/lehren.js:101",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:289"
+     },
+     {
+      "was": "état final",
+      "wert": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "anker": "erfahrung.lehre-schliessen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "anker": "erfahrung.lehre-schliessen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:180",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Diese Lehre ist schon geschlossen.",
+     "quelle": "src/lib/erfahrung/lehren.js:101",
+     "kollision": {
+      "motif": "Kollision: {key}",
+      "quelle": "src/supabase.js:289",
+      "reprise": "src/lib/storage.js:1505"
+     },
+     "endzustand": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen#STALE VERSION/CAS",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lehrenRepository.lehreSchliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:04",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
+   "tor": "lehrenRepository.lehreSchreiben",
+   "eingabe": {
+    "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
+    "bereich": "ln",
+    "geltung": {
+     "kunde": "DB InfraGO · RB Mitte"
+    },
+    "aktion": "kontakt_unterschrift",
+    "quelle": {
+     "verlaufIds": [
+      "<id d'une ligne du Verlauf : retour « Unterschrift fehlt » d'un LN de B01>"
+     ]
+    },
+    "von": "Marco Lenz",
+    "drole": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "anker": "erfahrung.festhalten-speichern"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "lehre_festgehalten"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "MISSING REASON",
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:143",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule leçon dans state:lehren (son id est déterministe) et une seule ligne lehre_festgehalten ; le second appel rend la même leçon avec neu false et unveraendert true"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:155",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "l'identifiant d'une leçon est déterministe (écran, portée, texte) : rejouer « Lehre festhalten » rend la même leçon (neu false, unveraendert true), sans seconde ligne au magasin ni au Verlauf",
+     "quelle": "src/lib/erfahrung/repository.js:143"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:155",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "lehre_festgehalten",
+     "quelle": "src/lib/erfahrung/repository.js:155"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "G0 : la porte ne prend aucun motif (elle écrit, elle ne défait rien) ; la leçon se tient sans motif et la carte Erfahrung n'en demande pas"
+    },
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucune cloche ne part ; après la leçon les cloches des profils qui portent les écrans de préparation (teamleiter, lnb, master, gf, qm) restent sans avis de ce geste, la leçon se lit dans erfahrung.lehren"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchreiben#GOOD ACTOR",
+    "kontrolle:lehrenRepository.lehreSchreiben#DOUBLE CLICK",
+    "kontrolle:lehrenRepository.lehreSchreiben#IDEMPOTENCE",
+    "kontrolle:lehrenRepository.lehreSchreiben#AUDIT",
+    "kontrolle:lehrenRepository.lehreSchreiben#MISSING REASON",
+    "kontrolle:lehrenRepository.lehreSchreiben#NOTIFICATION",
+    "tor:lehrenRepository.lehreSchreiben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz : une leçon du Erfahrungsgedächtnis (state:lehren) : texte, écran, portée, action, source, auteur ; elle ne se réécrit pas (lehrenRepository.lehreSchreiben), passage du geste",
+   "funktion": [
+    "U|erfahrung-karte|erf-r3"
+   ]
+  },
+  {
+   "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchreiben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:05",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
+   "tor": "lehrenRepository.lehreSchreiben",
+   "eingabe": {
+    "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
+    "bereich": "ln",
+    "geltung": {
+     "kunde": "DB InfraGO · RB Mitte"
+    },
+    "aktion": "kontakt_unterschrift",
+    "quelle": {
+     "verlaufIds": [
+      "<id d'une ligne du Verlauf : retour « Unterschrift fehlt » d'un LN de B01>"
+     ]
+    },
+    "von": "Qualitätsmanagement",
+    "drole": "qm"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "anker": "erfahrung.festhalten-speichern"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchreiben#WRONG ACTOR",
+    "tor:lehrenRepository.lehreSchreiben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente lehrenRepository.lehreSchreiben : refus, l'action est visible et refusée",
+   "funktion": [
+    "U|erfahrung-karte|erf-r3"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchreiben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:06",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
+   "tor": "lehrenRepository.lehreSchreiben",
+   "eingabe": {
+    "text": "Die Materialliste vor dem Versand des Leistungsnachweises prüfen",
+    "bereich": "ln",
+    "geltung": {
+     "kunde": "DB InfraGO · RB Mitte"
+    },
+    "aktion": null,
+    "quelle": {
+     "verlaufIds": [
+      "<id d'une ligne du Verlauf : retour « Unterschrift fehlt » d'un LN de B01>"
+     ]
+    },
+    "von": "Bettina Rau",
+    "drole": "chefin",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:289"
+     },
+     {
+      "was": "état final",
+      "wert": "state:lehren porte les deux leçons, celle du premier onglet et celle du second : la porte relit la liste fraîche à la reprise et y ajoute sa leçon, rien n'est perdu"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "anker": "erfahrung.festhalten-speichern"
+    },
+    {
+     "profil": "gf",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "anker": "erfahrung.festhalten-speichern"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:154",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "motif": "Kollision: {key}",
+      "quelle": "src/supabase.js:289",
+      "reprise": "src/lib/storage.js:1505"
+     },
+     "endzustand": "state:lehren porte les deux leçons, celle du premier onglet et celle du second : la porte relit la liste fraîche à la reprise et y ajoute sa leçon, rien n'est perdu"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchreiben#STALE VERSION/CAS",
+    "tor:lehrenRepository.lehreSchreiben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lehrenRepository.lehreSchreiben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "funktion": [
+    "U|erfahrung-karte|erf-r3"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:07",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "eingabe": {
+    "drole": "teamleiter",
+    "akteur": "Marco Lenz",
+    "schreibRechte": null,
+    "now": "2026-12-08T07:30:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "aufgabe_erinnert"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "aufgabe_erinnerung"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "AUDIT",
+    "NOTIFICATION",
+    "MISSING REASON",
+    "IDEMPOTENCE"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:97",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:115",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule cloche de rappel (id stable, la réémission identique ne touche rien), une seule entrée au registre state:aufgabenerinnerung et une seule ligne aufgabe_erinnert ; le second appel, joué après le premier, trouve le jour déjà au registre (neu 0)"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:118",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "aufgabe_erinnert",
+     "quelle": "src/modules/todo/repository.js:118"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:112",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:lohn"
+     ]
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "G0 : la relance ne défait rien et n'a aucun champ grund ; l'appel sans motif passe"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "ohne",
+     "grund": "I0",
+     "bedeutung": "Das Tor schreibt den Schlüssel als Ganzes (Regel, Satz, Woche, ganze Karte): eine Wiederholung ersetzt, sie häuft nichts an",
+     "ergebnis": "ok",
+     "erwartung": "I0 : répéter la relance le même jour : le registre garde une seule entrée par tâche (le jour est remplacé, rien ne s'accumule), la cloche à id stable est rendue à l'identique et aucune seconde ligne aufgabe_erinnert n'est écrite"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#GOOD ACTOR",
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#DOUBLE CLICK",
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#AUDIT",
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#NOTIFICATION",
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#MISSING REASON",
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#IDEMPOTENCE",
+    "tor:todoRepository.aufgabeErinnerungenSenden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz : les rappels d'Aufgaben échues : une cloche par tâche au seul porteur (id stable aufgabe:{id}:erinnerung), le registre state:aufgabenerinnerung et la ligne aufgabe_erinnert. Suppose une Aufgabe ouverte du Lohn (besitzerRolle lohn) dont la Frist du 07.12 est dépassée (todoRepository.aufgabeErinnerungenSenden), passage du geste"
+  },
+  {
+   "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:08",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "eingabe": {
+    "drole": "mitarbeiter",
+    "akteur": "Marco Lenz",
+    "schreibRechte": null,
+    "now": "2026-12-08T07:30:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+    "quelle": null
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:99",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+     "quelle": null,
+     "sieht": false,
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#WRONG ACTOR",
+    "tor:todoRepository.aufgabeErinnerungenSenden"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. koordination est ouvert aux quinze profils de bureau : la porte ne juge ni auteur, ni propriétaire, ni destinataire (la relance va au porteur de chaque tâche, quel que soit l'appelant) et ne refuse aucun profil réel par défaut ; seul le retrait du droit « Aufgaben & Berichte » dans les Stammdaten la fait refuser (LIVE RIGHT REMOVED)"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "mitarbeiter (sans le droit) tente todoRepository.aufgabeErinnerungenSenden : refus, l'action est absente de son écran",
+   "nach": [
+    "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:09",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "eingabe": {
+    "drole": "einsatzleiter",
+    "akteur": "Marek Wolf",
+    "schreibRechte": null,
+    "now": "2026-12-08T07:30:00.000Z",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Kollision: {k}",
+    "quelle": "src/supabase.js:289",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:289"
+     },
+     {
+      "was": "état final",
+      "wert": "le registre porte l'écriture de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    },
+    {
+     "profil": "gf",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:117",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Kollision: {k}",
+     "quelle": "src/supabase.js:289",
+     "kollision": {
+      "motif": "Kollision: {key}",
+      "quelle": "src/supabase.js:289",
+      "reprise": "src/lib/storage.js:1505"
+     },
+     "endzustand": "le registre porte l'écriture de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#STALE VERSION/CAS",
+    "tor:todoRepository.aufgabeErinnerungenSenden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit todoRepository.aufgabeErinnerungenSenden depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "nach": [
+    "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:10",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
+   "tor": "stammdaten.rechtUmschalten",
+   "eingabe": {
+    "bereich": "erfahrung",
+    "rolle": "chefin",
+    "an": false
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht entzogen"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+   },
+   "text": "Le Master retire le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau pendant que son écran est ouvert"
+  },
+  {
+   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:11",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
+    "von": "Bettina Rau",
+    "drole": "chefin"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "anker": "erfahrung.lehre-schliessen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "gf",
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen#LIVE RIGHT REMOVED",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+   },
+   "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreSchliessen : refus",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:12",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
+   "tor": "lehrenRepository.lehreSchreiben",
+   "eingabe": {
+    "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
+    "bereich": "ln",
+    "geltung": {
+     "kunde": "DB InfraGO · RB Mitte"
+    },
+    "aktion": "kontakt_unterschrift",
+    "quelle": {
+     "verlaufIds": [
+      "<id d'une ligne du Verlauf : retour « Unterschrift fehlt » d'un LN de B01>"
+     ]
+    },
+    "von": "Bettina Rau",
+    "drole": "chefin"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "anker": "erfahrung.festhalten-speichern"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "gf",
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchreiben#LIVE RIGHT REMOVED",
+    "tor:lehrenRepository.lehreSchreiben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+   },
+   "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreSchreiben : refus",
+   "funktion": [
+    "U|erfahrung-karte|erf-r3"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:13",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : die Lehre gilt wieder",
+    "von": "Bettina Rau",
+    "drole": "chefin"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "anker": "erfahrung.lehre-wiederoeffnen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "gf",
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#LIVE RIGHT REMOVED",
+    "tor:lehrenRepository.lehreWiederoeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+   },
+   "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreWiederoeffnen : refus",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|master|rechte-rueckgabe|erfahrung|gf#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:14",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
+   "tor": "stammdaten.rechtUmschalten",
+   "eingabe": {
+    "bereich": "erfahrung",
+    "rolle": "chefin",
+    "an": true
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht erhalten"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
+   },
+   "text": "Le Master rend le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau",
+   "nach": [
+    "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
+    "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
+    "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:15",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
+   "tor": "stammdaten.rechtUmschalten",
+   "eingabe": {
+    "bereich": "koordination",
+    "rolle": "einsatzleiter",
+    "an": false
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht entzogen"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master retire le droit « Aufgaben & Berichte » à Marek Wolf pendant que son écran est ouvert"
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:16",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1770)",
+   "tor": "koordinationRepository.berichtAnlageEntfernen",
+   "eingabe": {
+    "id": "vt2609-bericht-einsatzleiter-02",
+    "anlageId": "file-vt2609-lage-b05",
+    "akteur": "Marek Wolf",
+    "rolle": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen",
+     "anker": "einsatzleiter-todos-ziele-bericht"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.berichtAnlageEntfernen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.berichtAnlageEntfernen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.berichtAnlageEntfernen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtAnlageEntfernen : refus",
+   "funktion": [
+    "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
+    "U|bericht-leser|bl-r2"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:17",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1759)",
+   "tor": "koordinationRepository.berichtArchivieren",
+   "eingabe": {
+    "id": "vt2609-bericht-fuhrpark-01",
+    "rolle": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Berichte › 🗂 Archivieren",
+     "anker": "chefin-bericht-archivieren"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.berichtArchivieren",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.berichtArchivieren#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.berichtArchivieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtArchivieren : refus",
+   "funktion": [
+    "BE|gf|chefin-bericht-archivieren",
+    "BE|teamleiter|teamleiter-berichte-archiv"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:18",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1764)",
+   "tor": "koordinationRepository.berichtGelesen",
+   "eingabe": {
+    "id": "vt2609-bericht-material-01",
+    "akteur": "Marek Wolf",
+    "rolle": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli)",
+     "anker": "bericht-leser"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.berichtGelesen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1349",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.berichtGelesen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.berichtGelesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtGelesen : refus",
+   "funktion": [
+    "BE|teamleiter|teamleiter-berichte-lesen",
+    "BE|gf|chefin-bericht-lesen"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:19",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1786)",
+   "tor": "koordinationRepository.berichtLoeschen",
+   "eingabe": {
+    "id": "vt2609-bericht-statistiker-01",
+    "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Berichte › 🗑 Bericht löschen",
+     "anker": "chefin-bericht-loeschen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.berichtLoeschen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.berichtLoeschen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.berichtLoeschen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtLoeschen : refus",
+   "funktion": [
+    "BE|gf|chefin-bericht-loeschen"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:20",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1757)",
+   "tor": "koordinationRepository.berichtSpeichern",
+   "eingabe": {
+    "abteilung": "einsatzleiter",
+    "titel": "Tageslage 26.11. Einsatzleitung",
+    "text": "Die Schichten der Woche sind geplant, die Rückmeldungen der Mitarbeiter laufen.",
+    "periode": "tag",
+    "datum": "2026-11-26",
+    "autor": "Marek Wolf",
+    "clientRequestId": "r-vt2609-bericht-einsatzleiter-01",
+    "baustelle": "VT2609-B05",
+    "sid": "",
+    "anlagen": []
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Meine Aufgaben › Bericht an die Leitung › ＋ Bericht",
+     "anker": "einsatzleiter-todos-ziele-bericht"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.berichtSpeichern",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.berichtSpeichern#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.berichtSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtSpeichern : refus",
+   "funktion": [
+    "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
+    "BE|teamleiter|teamleiter-berichte-lesen"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:21",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1763)",
+   "tor": "koordinationRepository.berichtStatusSetzen",
+   "eingabe": {
+    "id": "vt2609-bericht-lohn-01",
+    "status": "in_bearbeitung",
+    "akteur": "Marek Wolf",
+    "rolle": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung",
+     "anker": "bericht-leser-status-in_bearbeitung"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.berichtStatusSetzen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.berichtStatusSetzen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.berichtStatusSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtStatusSetzen : refus",
+   "funktion": [
+    "BE|teamleiter|teamleiter-berichte-lesen",
+    "BE|gf|chefin-bericht-lesen"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:22",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1760)",
+   "tor": "koordinationRepository.berichtWiederherstellen",
+   "eingabe": {
+    "id": "vt2609-bericht-fuhrpark-01",
+    "grund": "Bericht ist noch in Bearbeitung",
+    "rolle": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Berichte › Archiv › Bericht wiederherstellen",
+     "anker": "chefin-bericht-wiederherstellen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.berichtWiederherstellen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.berichtWiederherstellen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.berichtWiederherstellen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtWiederherstellen : refus",
+   "funktion": [
+    "BE|gf|chefin-bericht-wiederherstellen",
+    "BE|teamleiter|teamleiter-berichte-archiv"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:23",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1784)",
+   "tor": "koordinationRepository.entscheidungAblehnen",
+   "eingabe": {
+    "id": "material_nicht_bereit:VT2609-B04",
+    "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
+    "wer": "Marek Wolf",
+    "regel": "material_nicht_bereit",
+    "sid": null,
+    "baustelle": "VT2609-B04",
+    "besitzer": "material",
+    "text": "Material nicht bereit"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.entscheidungAblehnen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.entscheidungAblehnen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.entscheidungAblehnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungAblehnen : refus",
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1785)",
+   "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+   "eingabe": {
+    "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
+    "grund": "Der Lieferschein ist doch schon da",
+    "wer": "Marek Wolf"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report)",
+     "anker": "dossier.tor"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.entscheidungAufschubZuruecknehmen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.entscheidungAufschubZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungAufschubZuruecknehmen : refus",
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:25",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1775)",
+   "tor": "koordinationRepository.entscheidungSchliessen",
+   "eingabe": {
+    "id": "beleg_fehlt:VT2609-B03",
+    "regel": "beleg_fehlt",
+    "sid": null,
+    "baustelle": "VT2609-B03",
+    "besitzer": "kraftstoff",
+    "text": "Tankbeleg fehlt",
+    "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
+    "wer": "Marek Wolf",
+    "ziel": "fuel"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen",
+     "anker": "dossier.tor"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.entscheidungSchliessen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.entscheidungSchliessen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.entscheidungSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungSchliessen : refus",
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:26",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1782)",
+   "tor": "koordinationRepository.entscheidungVertagen",
+   "eingabe": {
+    "id": "ln_fehlt:VT2609-B02",
+    "bis": "2026-12-01",
+    "grund": "Der Lieferschein wird erst am Montag erwartet",
+    "wer": "Marek Wolf",
+    "regel": "ln_fehlt",
+    "sid": null,
+    "baustelle": "VT2609-B02",
+    "besitzer": "lnb",
+    "text": "LN fehlt",
+    "abdruck": "ln_fehlt|1|orange"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Entscheidungen › Dossier (Tiroir) › Aufschieben bis …",
+     "anker": "dossier.tor"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.entscheidungVertagen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.entscheidungVertagen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.entscheidungVertagen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungVertagen : refus",
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:27",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1776)",
+   "tor": "koordinationRepository.entscheidungZuruecknehmen",
+   "eingabe": {
+    "id": "beleg_fehlt:VT2609-B03",
+    "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
+    "wer": "Marek Wolf"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen",
+     "anker": "dossier.tor"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.entscheidungZuruecknehmen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.entscheidungZuruecknehmen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.entscheidungZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungZuruecknehmen : refus",
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:28",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1751)",
+   "tor": "koordinationRepository.todoLoeschen",
+   "eingabe": {
+    "id": "vt2609-aufg-lohn-01",
+    "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Alle Aufgaben › 🗑 (corbeille d'une tâche)",
+     "anker": "teamleiter-aufgabe-loeschen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.todoLoeschen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.todoLoeschen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.todoLoeschen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoLoeschen : refus",
+   "funktion": [
+    "BE|teamleiter|teamleiter-aufgabe-loeschen"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:29",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1750)",
+   "tor": "koordinationRepository.todoNachricht",
+   "eingabe": {
+    "id": "vt2609-aufg-einsatzleiter-01",
+    "von": "teamleiter",
+    "text": "Bitte die Bestätigung von M04 bis Montag nachreichen."
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Alle Aufgaben › 💬 Kommentare",
+     "anker": "teamleiter-aufgabe-kommentare"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.todoNachricht",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.todoNachricht#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.todoNachricht"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoNachricht : refus",
+   "funktion": [
+    "BE|teamleiter|teamleiter-aufgabe-kommentare"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1745)",
+   "tor": "koordinationRepository.todoOrganisation",
+   "eingabe": {
+    "id": "vt2609-aufg-einsatzleiter-01",
+    "organisationDeadline": "2026-11-30T00:00:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Meine Aufgaben › Organisation vorschlagen (Frist)",
+     "anker": "einsatzleiter-todos-meine-aufgaben"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.todoOrganisation",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.todoOrganisation#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.todoOrganisation"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisation : refus",
+   "funktion": [
+    "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:31",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746)",
+   "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+   "eingabe": {
+    "id": "vt2609-aufg-einsatzleiter-01"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Überwachung › Organisation akzeptieren",
+     "anker": "teamleiter-aufgabe-organisation"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.todoOrganisationAkzeptieren",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.todoOrganisationAkzeptieren#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.todoOrganisationAkzeptieren"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisationAkzeptieren : refus",
+   "funktion": [
+    "BE|teamleiter|teamleiter-aufgabe-organisation"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:32",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748)",
+   "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+   "eingabe": {
+    "id": "vt2609-aufg-einsatzleiter-01",
+    "wer": "chefin",
+    "grund": "Frist vom 30.11. war mit dem Wochenplan nicht abgestimmt"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Überwachung › Organisation zurücknehmen",
+     "anker": "chefin-organisation-zuruecknehmen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.todoOrganisationZurueckziehen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.todoOrganisationZurueckziehen#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.todoOrganisationZurueckziehen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisationZurueckziehen : refus",
+   "funktion": [
+    "BE|gf|chefin-organisation-zuruecknehmen",
+    "BE|teamleiter|teamleiter-aufgabe-organisation-zurueck"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:33",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749)",
+   "tor": "koordinationRepository.todoPruefungAufheben",
+   "eingabe": {
+    "id": "vt2609-aufg-einsatzleiter-02",
+    "wer": "chefin",
+    "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Alle Aufgaben › Prüfung aufheben",
+     "anker": "chefin-pruefung-aufheben"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.todoPruefungAufheben",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.todoPruefungAufheben#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.todoPruefungAufheben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoPruefungAufheben : refus",
+   "funktion": [
+    "BE|gf|chefin-pruefung-aufheben",
+    "BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:34",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743)",
+   "tor": "koordinationRepository.todoSpeichern",
+   "eingabe": {
+    "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
+    "besitzerRolle": "einsatzleiter",
+    "besitzerName": null,
+    "titel": "Keine kritische Schicht unbestätigt",
+    "beschreibung": "Ziel vom 26.11. : jede kritische Schicht der Woche ist bestätigt.",
+    "prioritaet": "wichtig",
+    "deadline": "2026-12-01T00:00:00.000Z",
+    "mitwirkende": [],
+    "dateien": [],
+    "quelle": "zugewiesen",
+    "zugewiesenVon": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Alle Aufgaben › ＋ Aufgabe zuweisen",
+     "anker": "teamleiter-aufgabe-zuweisen"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.todoSpeichern",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.todoSpeichern#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.todoSpeichern"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoSpeichern : refus",
+   "funktion": [
+    "BE|teamleiter|teamleiter-aufgabe-zuweisen",
+    "BE|gf|chefin-zuweisen"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:35",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1744)",
+   "tor": "koordinationRepository.todoStatus",
+   "eingabe": {
+    "id": "vt2609-aufg-einsatzleiter-01",
+    "status": "erledigt",
+    "rolle": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Meine Aufgaben › ✓ Erledigt",
+     "anker": "einsatzleiter-todos-meine-aufgaben"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.todoStatus",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.todoStatus#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.todoStatus"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoStatus : refus",
+   "funktion": [
+    "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
+    "BE|teamleiter|teamleiter-aufgabe-statut",
+    "BE|teamleiter|teamleiter-aufgabe-pruefung",
+    "BE|gf|chefin-aufgabe-pruefen"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:36",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1754)",
+   "tor": "koordinationRepository.zielRueckmelden",
+   "eingabe": {
+    "id": "vt2609-ziel-einsatzleiter-01",
+    "wer": "einsatzleiter",
+    "notiz": "Alle kritischen Schichten der Woche sind bestätigt."
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Meine Aufgaben › Ziele & Bericht › Rückmeldung",
+     "anker": "einsatzleiter-todos-ziele-bericht"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.zielRueckmelden",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.zielRueckmelden#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.zielRueckmelden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.zielRueckmelden : refus",
+   "funktion": [
+    "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:37",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1755)",
+   "tor": "koordinationRepository.zielStatus",
+   "eingabe": {
+    "id": "vt2609-ziel-einsatzleiter-01",
+    "status": "erreicht",
+    "wer": "Marek Wolf",
+    "rolle": "einsatzleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)",
+     "anker": "teamleiter-ziel-pruefung"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "koordinationRepository.zielStatus",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/koordination/repository.js:1797",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:koordinationRepository.zielStatus#LIVE RIGHT REMOVED",
+    "tor:koordinationRepository.zielStatus"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.zielStatus : refus",
+   "funktion": [
+    "BE|teamleiter|teamleiter-ziel-pruefung",
+    "BE|teamleiter|teamleiter-ziel-verdict-manuel",
+    "BE|gf|chefin-ziel-pruefen"
+   ],
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:38",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "eingabe": {
+    "drole": "einsatzleiter",
+    "akteur": "Marek Wolf",
+    "schreibRechte": null,
+    "now": "2026-12-08T07:30:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:99",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#LIVE RIGHT REMOVED",
+    "tor:todoRepository.aufgabeErinnerungenSenden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente todoRepository.aufgabeErinnerungenSenden : refus",
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:39",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "eingabe": {
+    "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+    "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
+    "akteur": "Marek Wolf",
+    "drole": "einsatzleiter",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:133",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "einsatzleiter",
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#LIVE RIGHT REMOVED",
+    "tor:todoRepository.aufgabeErinnerungenZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marek Wolf, droit retiré dans la même session, tente todoRepository.aufgabeErinnerungenZuruecknehmen : refus",
+   "nach": [
+    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|master|rechte-rueckgabe|koordination|einsatzleiter#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:40",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
+   "tor": "stammdaten.rechtUmschalten",
+   "eingabe": {
+    "bereich": "koordination",
+    "rolle": "einsatzleiter",
+    "an": true
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht erhalten"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master rend le droit « Aufgaben & Berichte » à Marek Wolf",
+   "nach": [
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+    "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:41",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai M2 : Clôture le 04.12",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-04T09:00:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "anker": "erfahrung.lehre-schliessen"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se clôt encore ; la porte note l'instant du geste mais ne lit aucun mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchliessen#CLOSED MONTH",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de lehrenRepository.lehreSchliessen : M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se clôt encore ; la porte note l'instant du geste mais ne lit aucun mois",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchreiben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:42",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
+   "tor": "lehrenRepository.lehreSchreiben",
+   "eingabe": {
+    "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
+    "bereich": "ln",
+    "geltung": {
+     "kunde": "DB InfraGO · RB Mitte"
+    },
+    "aktion": "kontakt_unterschrift",
+    "quelle": {
+     "verlaufIds": [
+      "<id d'une ligne du Verlauf : retour « Unterschrift fehlt » d'un LN de B01>"
+     ]
+    },
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-04T09:00:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "anker": "erfahrung.festhalten-speichern"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se tient encore ; la porte note l'instant du geste mais ne lit aucun mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchreiben#CLOSED MONTH",
+    "tor:lehrenRepository.lehreSchreiben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de lehrenRepository.lehreSchreiben : M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se tient encore ; la porte note l'instant du geste mais ne lit aucun mois",
+   "funktion": [
+    "U|erfahrung-karte|erf-r3"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:43",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "eingabe": {
+    "drole": "teamleiter",
+    "akteur": "Marco Lenz",
+    "schreibRechte": null,
+    "now": "2026-12-04T07:30:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : après la clôture de novembre du 03.12, la relance du 04.12 passe ; la porte n'écrit ni date de paie, ni mois, ni montant, seulement un registre de rappels et une cloche"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#CLOSED MONTH",
+    "tor:todoRepository.aufgabeErinnerungenSenden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de todoRepository.aufgabeErinnerungenSenden : M2 : après la clôture de novembre du 03.12, la relance du 04.12 passe ; la porte n'écrit ni date de paie, ni mois, ni montant, seulement un registre de rappels et une cloche",
+   "nach": [
+    "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:44",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai M2 : Réouverture le 04.12",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
+    "jetzt": "2026-12-04T09:00:00.000Z"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "anker": "erfahrung.lehre-wiederoeffnen"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se rouvre encore ; la porte note l'instant du geste mais ne lit aucun mois"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#CLOSED MONTH",
+    "tor:lehrenRepository.lehreWiederoeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de lehrenRepository.lehreWiederoeffnen : M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se rouvre encore ; la porte note l'instant du geste mais ne lit aucun mois",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:45",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "eingabe": {
+    "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+    "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
+    "akteur": "Marco Lenz",
+    "drole": "teamleiter",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "CLOSED MONTH"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "CLOSED MONTH",
+     "stand": "ohne",
+     "grund": "M2",
+     "bedeutung": "Das Tor schreibt weder Datum noch Monat noch Betrag: ein geschlossener Monat friert hier nichts ein",
+     "ergebnis": "ok",
+     "erwartung": "M2 : après la clôture de novembre du 03.12, retirer un rappel le 04.12 passe ; la porte n'écrit ni date de paie, ni mois, ni montant"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#CLOSED MONTH",
+    "tor:todoRepository.aufgabeErinnerungenZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "CLOSED MONTH (M2) de todoRepository.aufgabeErinnerungenZuruecknehmen : M2 : après la clôture de novembre du 03.12, retirer un rappel le 04.12 passe ; la porte n'écrit ni date de paie, ni mois, ni montant"
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:46",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "",
+    "von": "Marco Lenz",
+    "drole": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Grund ist Pflicht.",
+    "quelle": "src/lib/erfahrung/lehren.js:99"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "anker": "erfahrung.lehre-wiederoeffnen"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
+     "ergebnis": "refus",
+     "motif": "Grund ist Pflicht.",
+     "quelle": "src/lib/erfahrung/lehren.js:99",
+     "erwartung": "G0 contredit par la source : sans motif la porte refuse la réouverture, la carte exige aussi le motif (boîte frage, champ Pflicht)"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#MISSING REASON",
+    "tor:lehrenRepository.lehreWiederoeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "MISSING REASON (G0) de lehrenRepository.lehreWiederoeffnen : G0 contredit par la source : sans motif la porte refuse la réouverture, la carte exige aussi le motif (boîte frage, champ Pflicht)",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:47",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : die Lehre gilt wieder",
+    "von": "Marco Lenz",
+    "drole": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "anker": "erfahrung.lehre-wiederoeffnen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "lehre_wiedergeoeffnet"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "lehre_wiedergeoeffnet"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:197",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
+      "quelle": "src/lib/erfahrung/lehren.js:102"
+     },
+     "gelesen": "un seul événement wiedergeoeffnet, une seule ligne lehre_wiedergeoeffnet et une seule cloche (id stable avec le rang)"
+    },
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:197",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée sur une leçon déjà rouverte, la porte refuse nicht_geschlossen : aucun second événement, aucune seconde ligne, aucune seconde cloche",
+     "quelle": "src/lib/erfahrung/repository.js:198"
+    },
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:205",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "lehre_wiedergeoeffnet",
+     "quelle": "src/lib/erfahrung/repository.js:205"
+    },
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:208",
+     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "ergebnis": "ok",
+     "an": [
+      "dispo:teamleiter"
+     ]
+    },
+    {
+     "porte": "lehrenRepository.lehreSchliessen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran : lehrenRepository.lehreWiederoeffnen défait l'écriture de lehrenRepository.lehreSchliessen",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#GOOD ACTOR",
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#DOUBLE CLICK",
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#IDEMPOTENCE",
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#AUDIT",
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#NOTIFICATION",
+    "kontrolle:lehrenRepository.lehreSchliessen#RÜCKWEG",
+    "tor:lehrenRepository.lehreWiederoeffnen",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz : la réouverture motivée d'une leçon close : un événement wiedergeoeffnet avec son rang, la leçon réapparaît à la préparation (lehrenRepository.lehreWiederoeffnen), passage du geste",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
+    "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:48",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : die Lehre gilt wieder",
+    "von": "Qualitätsmanagement",
+    "drole": "qm"
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "anker": "erfahrung.lehre-wiederoeffnen"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:221",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": true,
+     "bereich": "erfahrung"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#WRONG ACTOR",
+    "tor:lehrenRepository.lehreWiederoeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement (sans le droit) tente lehrenRepository.lehreWiederoeffnen : refus, l'action est visible et refusée",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:49",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : second onglet, même réouverture",
+    "von": "Bettina Rau",
+    "drole": "chefin",
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
+    "quelle": "src/lib/erfahrung/lehren.js:102",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:289"
+     },
+     {
+      "was": "état final",
+      "wert": "la leçon porte un seul événement wiedergeoeffnet, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà active et refuse"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "anker": "erfahrung.lehre-wiederoeffnen"
+    },
+    {
+     "profil": "gf",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "anker": "erfahrung.lehre-wiederoeffnen"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:204",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
+     "quelle": "src/lib/erfahrung/lehren.js:102",
+     "kollision": {
+      "motif": "Kollision: {key}",
+      "quelle": "src/supabase.js:289",
+      "reprise": "src/lib/storage.js:1505"
+     },
+     "endzustand": "la leçon porte un seul événement wiedergeoeffnet, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà active et refuse"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#STALE VERSION/CAS",
+    "tor:lehrenRepository.lehreWiederoeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lehrenRepository.lehreWiederoeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:50",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "eingabe": {
+    "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+    "grund": "",
+    "akteur": "Marco Lenz",
+    "drole": "teamleiter",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?",
+    "quelle": "src/modules/todo/repository.js:137"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "MISSING REASON",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:137",
+     "erwartung": "sans motif : refus avec sa phrase",
+     "ergebnis": "refus",
+     "motif": "Grund ist Pflicht: warum wird die Erinnerung zurückgenommen?",
+     "quelle": "src/modules/todo/repository.js:137"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#MISSING REASON",
+    "tor:todoRepository.aufgabeErinnerungenZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz tente todoRepository.aufgabeErinnerungenZuruecknehmen sans motif : refus (le retrait motivé d'un rappel d'Aufgabe : l'entrée du registre state:aufgabenerinnerung est supprimée, la cloche aufgabe:{id}:erinnerung est retirée, la ligne aufgabe_erinnerung_zurueckgenommen est écrite)"
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:51",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "eingabe": {
+    "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+    "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
+    "akteur": "Marco Lenz",
+    "drole": "teamleiter",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "aufgabe_erinnerung_zurueckgenommen"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION",
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:131",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:145",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "zweiterAufruf": {
+      "ergebnis": "refus",
+      "motif": "Für diese Aufgabe steht keine Erinnerung offen",
+      "quelle": "src/modules/todo/repository.js:145"
+     },
+     "gelesen": "un seul retrait : une seule ligne aufgabe_erinnerung_zurueckgenommen et une seule suppression du registre ; le second appel ne retrouve plus l'aufgabeId au registre et lève"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:145",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "rejouée sur la même tâche, le registre ne porte plus l'aufgabeId : la porte lève au lieu d'annoncer un succès, rien n'est écrit ni retiré de plus",
+     "quelle": "src/modules/todo/repository.js:145"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:150",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "aufgabe_erinnerung_zurueckgenommen",
+     "quelle": "src/modules/todo/repository.js:150"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "N0 : aucun avis ne part ; la cloche de rappel du porteur (Sabine Krug, Lohn) est retirée (zurueckziehen) mais ni elle ni le Teamleiter (Marco Lenz) ne reçoivent un nouvel avis de ce retrait"
+    },
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "R0 : la porte défait le rappel posé par aufgabeErinnerungenSenden ; l'écran relit la tâche sans relance, le registre sans son entrée et le Verlauf avec la ligne de retrait"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#GOOD ACTOR",
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#DOUBLE CLICK",
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#IDEMPOTENCE",
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#AUDIT",
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#NOTIFICATION",
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#RÜCKWEG",
+    "tor:todoRepository.aufgabeErinnerungenZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz : le retrait motivé d'un rappel d'Aufgabe : l'entrée du registre state:aufgabenerinnerung est supprimée, la cloche aufgabe:{id}:erinnerung est retirée, la ligne aufgabe_erinnerung_zurueckgenommen est écrite (todoRepository.aufgabeErinnerungenZuruecknehmen), passage du geste",
+   "nach": [
+    "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+    "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:52",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "eingabe": {
+    "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+    "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
+    "akteur": "Marco Lenz",
+    "drole": "mitarbeiter",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+    "quelle": null
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:133",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
+     "quelle": null,
+     "sieht": false,
+     "bereich": "koordination"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#WRONG ACTOR",
+    "tor:todoRepository.aufgabeErinnerungenZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "aucun profil de la matrice n'est sans le droit koordination (src/lib/roles.js, SCHREIB_BEREICHE) ; la garde se tait devant une session Mitarbeiter (src/lib/torwache.js:77) : la porte appelée au banc accepterait. koordination est ouvert aux quinze profils de bureau : la porte ne juge ni auteur, ni propriétaire, ni destinataire (la relance va au porteur de chaque tâche, quel que soit l'appelant) et ne refuse aucun profil réel par défaut ; seul le retrait du droit « Aufgaben & Berichte » dans les Stammdaten la fait refuser (LIVE RIGHT REMOVED)"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "mitarbeiter (sans le droit) tente todoRepository.aufgabeErinnerungenZuruecknehmen : refus, l'action est absente de son écran",
+   "nach": [
+    "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:53",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
+   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "eingabe": {
+    "aufgabeId": "{id d'une seconde Aufgabe échue}",
+    "grund": "Second onglet : autre tâche, même raison",
+    "akteur": "Marek Wolf",
+    "drole": "einsatzleiter",
+    "schreibRechte": null,
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Kollision: {k}",
+    "quelle": "src/supabase.js:289",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: {key}",
+      "quelle": "src/supabase.js:289"
+     },
+     {
+      "was": "état final",
+      "wert": "le registre porte le seul retrait de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    },
+    {
+     "profil": "gf",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/todo/repository.js:147",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "refus",
+     "motif": "Kollision: {k}",
+     "quelle": "src/supabase.js:289",
+     "kollision": {
+      "motif": "Kollision: {key}",
+      "quelle": "src/supabase.js:289",
+      "reprise": "src/lib/storage.js:1505"
+     },
+     "endzustand": "le registre porte le seul retrait de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenZuruecknehmen#STALE VERSION/CAS",
+    "tor:todoRepository.aufgabeErinnerungenZuruecknehmen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit todoRepository.aufgabeErinnerungenZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "nach": [
+    "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-r2|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:54",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
+   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "eingabe": {
+    "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
+    "grund": "LAUF 4, essai Rückweg : Frist verlängert, Erinnerung falsch geworden",
+    "akteur": "Marco Lenz",
+    "drole": "teamleiter",
+    "schreibRechte": null
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+     "anker": "objekt"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "todoRepository.aufgabeErinnerungenSenden",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok",
+     "erwartung": "la source donne le chemin de retour du rappel à la porte sœur aufgabeErinnerungenZuruecknehmen (clause 232) : poser le rappel, le retirer avec son motif (registre et cloche retirés) ; l'écran relit la tâche sans relance",
+     "ueber": "todoRepository.aufgabeErinnerungenZuruecknehmen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:todoRepository.aufgabeErinnerungenSenden#RÜCKWEG",
+    "tor:todoRepository.aufgabeErinnerungenSenden"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de todoRepository.aufgabeErinnerungenSenden : la source donne le chemin de retour du rappel à la porte sœur aufgabeErinnerungenZuruecknehmen (clause 232) : poser le rappel, le retirer avec son motif (registre et cloche retirés) ; l'écran relit la tâche sans relance",
+   "nach": [
+    "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:55",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : die Lehre gilt wieder",
+    "von": "Marco Lenz",
+    "drole": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "anker": "erfahrung.lehre-wiederoeffnen"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreWiederoeffnen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R0",
+     "bedeutung": "Dieses Tor IST ein Rückweg",
+     "ergebnis": "ok",
+     "erwartung": "R0 : la porte défait la clôture posée par lehreSchliessen ; la leçon quitte erfahrung.geschlossen et reparaît dans erfahrung.lehren avec son motif de réouverture",
+     "ueber": "lehrenRepository.lehreSchliessen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreWiederoeffnen#RÜCKWEG",
+    "tor:lehrenRepository.lehreWiederoeffnen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R0) de lehrenRepository.lehreWiederoeffnen : R0 : la porte défait la clôture posée par lehreSchliessen ; la leçon quitte erfahrung.geschlossen et reparaît dans erfahrung.lehren avec son motif de réouverture",
+   "funktion": [
+    "U|erfahrung-karte|erf-r4"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T18:56",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {
+    "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+    "grund": "LAUF 4, essai : Lehre durch eine genauere ersetzt",
+    "von": "Marco Lenz",
+    "drole": "teamleiter"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "anker": "erfahrung.festhalten-speichern",
+     "zustand": "l'état d'avant le passage"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "lehrenRepository.lehreSchreiben",
+     "kontrolle": "RÜCKWEG",
+     "stand": "gruen",
+     "zeile": "src/lib/erfahrung/repository.js:undefined",
+     "erwartung": "le geste inverse remet l'état d'avant, relu à l'écran",
+     "ergebnis": "ok",
+     "ueber": "lehrenRepository.lehreSchliessen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:lehrenRepository.lehreSchreiben#RÜCKWEG",
+    "tor:lehrenRepository.lehreSchreiben"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Marco Lenz défait lehrenRepository.lehreSchreiben par lehrenRepository.lehreSchliessen : l'état d'avant revient",
+   "funktion": [
+    "U|erfahrung-karte|erf-r3"
+   ],
+   "nach": [
+    "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
+   ]
+  }
+ ]
+}
