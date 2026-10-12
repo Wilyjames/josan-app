@@ -3381,8 +3381,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
    "rezept": {
@@ -4832,8 +4831,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "text": "Session B périmée refusée (unterkunft)",
    "rezept": {
@@ -5228,12 +5226,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-02"
     },
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-04"
     }
    ],
@@ -5245,8 +5243,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "text": "Fin de mois : le Büro de novembre se relit au Büro-Kalender (saisie par exception)"
   },

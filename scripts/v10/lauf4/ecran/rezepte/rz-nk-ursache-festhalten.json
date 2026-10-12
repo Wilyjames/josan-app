@@ -1,0 +1,11 @@
+{
+  "familie": "rz-nk-ursache-festhalten",
+  "schirm": "abweichungen",
+  "braucht": [],
+  "toren": ["nichtkonformitaetenRepository.ursacheFesthalten"],
+  "schritte": [
+    { "warte": "nk.geste.ursache" },
+    { "klick": "nk.geste.ursache" }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx:409, bouton « Ursachen festhalten », rendu par le composant Geste qui porte data-anker={anker} (ligne 113) ; l'écran est abweichungen (confirmé par l'inventaire des 68 vues)."
+}

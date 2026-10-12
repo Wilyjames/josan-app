@@ -25,6 +25,34 @@
 const text = (x) => (x == null ? "" : typeof x === "string" ? x : x.text || x.message || x.code || JSON.stringify(x));
 
 // ------------------------------------------------------------
+//  UN REFUS PORTE SON LIBELLÉ **ET** SA RAISON (12.10.2026)
+// ------------------------------------------------------------
+//  Deux modules de la maison enveloppent le refus de la garde de matrice dans
+//  leur propre vocabulaire : `nichtkonformitaeten.js:896` et
+//  `dokument/ablage.js:1986` écrivent `verweigert: (grund) => refus(
+//  "keine_berechtigung", { grund })`. Le libellé devient générique
+//  (« Keine Berechtigung für diesen Schritt. ») mais la RAISON précise de la
+//  garde voyage avec, sous `grund` : « Keine Berechtigung: Rolle „Statistiker“
+//  darf im Bereich „Nichtkonformität abschließen“ nicht schreiben ».
+//
+//  Mon lecteur ne prenait que `text` et jetait `grund`. Les gestes de
+//  couverture de K10 citent, eux, la phrase de la garde (celle que
+//  `torWache` fabrique, torwache.js:80) : 644 gestes des 28 jours
+//  rougissaient « refus attendu pour X, obtenu Y » alors que l'app disait
+//  bel et bien X, deux champs plus loin. La maison passe la raison ; le banc
+//  la lit désormais, et le motif porte les deux formulations, séparées par
+//  « · », pour qu'un geste qui cite l'une OU l'autre se reconnaisse.
+// ------------------------------------------------------------
+function refusText(x) {
+  if (x == null || typeof x === "string") return text(x);
+  const teile = [x.text || x.message || null, x.grund || x.begruendung || null, x.code || null]
+    .map((t) => (t == null ? "" : String(t).trim()))
+    .filter(Boolean);
+  const eindeutig = [...new Set(teile)];
+  return eindeutig.length ? eindeutig.join(" · ") : text(x);
+}
+
+// ------------------------------------------------------------
 //  UNE PORTE QUI LIT LE NAVIGATEUR NE SE JOUE PAS AU BANC (12.10.2026)
 // ------------------------------------------------------------
 //  `backendFlag.setzeReadFrom` et `backendFlag.setzeRollenV2` ecrivent le
@@ -60,7 +88,7 @@ export function ergebnisLesen(wert, fehler) {
     return { ergebnis: "refus", motif: motifAusFehler(fehler), wert: null, art: fehler.kollision ? "kollision" : "exception" };
   }
   if (wert && typeof wert === "object" && !Array.isArray(wert)) {
-    if (wert.refus) return { ergebnis: "refus", motif: text(wert.refus), wert, art: "refus" };
+    if (wert.refus) return { ergebnis: "refus", motif: refusText(wert.refus), wert, art: "refus" };
     // 12.10.2026 — `{ leer: true }` EST UN REFUS. La règle du vide
     // (chat/repository.js:143, « A5 ») dit non à un message sans texte, et
     // n'écrit rien. Lu comme un « ok », il faisait passer pour joué un geste
@@ -68,7 +96,7 @@ export function ergebnisLesen(wert, fehler) {
     // ont compté PASS alors que le fil était resté muet (l'appel recevait un
     // seul objet là où la porte prend `(konvId, msg)`).
     if (wert.leer === true) return { ergebnis: "refus", motif: "message vide : la règle du vide refuse l'envoi", wert, art: "leer" };
-    if (wert.verboten) return { ergebnis: "refus", motif: text(wert.verboten), wert, art: "verboten" };
+    if (wert.verboten) return { ergebnis: "refus", motif: refusText(wert.verboten), wert, art: "verboten" };
     if (wert.verweigert === true) return { ergebnis: "refus", motif: text(wert.grund || wert.fehler || "verweigert"), wert, art: "verweigert" };
     if (wert.ok === false) {
       const grund = wert.fehler || wert.grund || wert.error
@@ -92,13 +120,30 @@ export async function aufrufen(fn, args) {
   }
 }
 
-/** Le motif obtenu dit-il le motif attendu ? Mot à mot, ou par expression « /…/i ». */
+/**
+ * Le motif obtenu dit-il le motif attendu ? Mot à mot, par expression
+ * « /…/i », ou avec les TROUS que le geste laisse dans la phrase de l'app.
+ *
+ * 12.10.2026 — UN GABARIT DANS UNE CITATION EST UN TROU, PAS UNE LETTRE. Des
+ * gestes citent la phrase de la maison en y laissant sa variable :
+ * « Büro-Monat {monat} ist bereits geschlossen. » L'app dit « Büro-Monat
+ * 2026-10 ist bereits geschlossen. » : la même phrase, le trou rempli. Exiger
+ * les accolades mot pour mot faisait rougir un geste qui citait JUSTE. Un
+ * `{…}` vaut donc « n'importe quoi ici », et le reste de la phrase doit
+ * correspondre exactement : le trou ne dispense de rien d'autre.
+ */
 export function motifPasst(erwartet, erhalten) {
   if (!erwartet) return true;
   const e = String(erwartet);
   const m = e.match(/^\/(.+)\/([a-z]*)$/);
   if (m) return new RegExp(m[1], m[2]).test(String(erhalten || ""));
-  return String(erhalten || "").toLowerCase().includes(e.toLowerCase());
+  const ist = String(erhalten || "").toLowerCase();
+  const soll = e.toLowerCase();
+  if (ist.includes(soll)) return true;
+  if (!/\{[^}]*\}/.test(soll)) return false;
+  // Le gabarit devient un joker, et le reste de la phrase est pris au mot.
+  const muster = soll.split(/\{[^}]*\}/).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\S]*?");
+  return new RegExp(muster).test(ist);
 }
 
 /** Un refus dit-il une collision de version ? (STALE VERSION/CAS) */
