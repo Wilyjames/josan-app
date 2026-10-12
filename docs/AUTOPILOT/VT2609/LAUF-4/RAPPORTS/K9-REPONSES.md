@@ -203,3 +203,52 @@ Mesuré sur les dix gestes du `J0-PLAN.json`, versés dans un dossier **hors du 
 
 **Et la vraie correction de la fenêtre n'est pas chez moi** : un mot dans `imFenster` (`geste-schema.mjs`) vaudrait pour tous les lots qui lisent le Drehbuch, au lieu d'un filtre dans les outils de l'écran. Tant qu'il n'est pas posé, le filtre évite au J0 d'être injouable pour une faute que son auteur avait nommée d'avance.
 
+## 5. La répétition générale à sec, et deux trouvailles pour la phase F
+
+Demande de la mobilisation du 12.10 : prouver le jeu à blanc sur ce qui est déjà vert, et rendre les BLOCKED et les SKIP par cause. Mesuré sur le socle `3b96d032b`.
+
+**Ce que je ne peux pas faire ici, et pourquoi.** Le jeu à blanc réel (`spielen.mjs --trocken`) demande trois choses qui vivent sur le PC de Wilfrid et nulle part ailleurs : la copie figée servie en local, les trente états de session, et un Chrome. Les obtenir depuis cette session cloud voudrait dire télécharger le paquet depuis le staging et se connecter avec les comptes de campagne, c'est-à-dire ouvrir un navigateur sur une adresse réelle : c'est précisément ce que la consigne interdit. **Les sorties 0 de `--trocken` se mesurent donc sur le PC, pas ici.**
+
+**Ce que j'ai fait à la place, et qui n'est pas un pis-aller** : `probe.mjs`, la répétition à sec **sans navigateur**. Elle joue les mêmes jours, le même ordre, le même exécuteur, sur la doublure. Elle prouve l'ordre du jour sur le vrai Drehbuch, un compte par acteur et par lecteur, l'arrivée sur chaque écran par les adresses de l'app (les P5 par leur porte), les pas résolus et joués, la garde réseau posée sur chaque contexte, une ligne BEWEIS par geste, et la cause de chaque rouge.
+
+**Et elle dit ce qu'elle ne prouve pas**, sinon elle ne vaudrait rien : la scène est construite **depuis le geste lui-même**, donc une ancre qui n'existe pas dans la vraie app passe, et une valeur fausse passe. **Tout rouge rendu ici est une faute du Drehbuch ou de l'exécuteur, jamais de l'app ; un vert ne dit rien de l'app.** C'est écrit dans le rapport lui-même, et un banc le garde.
+
+### ① Les sept jours du 10 au 16.12
+
+```
+node scripts/v10/lauf4/ecran/probe.mjs --ab 2026-12-10 --bis 2026-12-16
+```
+
+**748 gestes, 727 traversés (ANKER_OK), 13 SKIP annoncés, 8 BLOCKED.** Les huit sont tous du 15.12 et tous de cause `rezept` : ce sont les huit que le juge donne déjà à reprendre. **Zéro requête sortie, sur les sept jours.** Le code de sortie vaut 1 tant que ces huit n'ont pas leur recette. Les six autres jours passent entiers : 113, 123, 77, 71, 109 et 128 gestes traversés.
+
+### ③ Les 28 jours, par cause
+
+| Statut et cause | Gestes | Pour qui |
+|---|---|---|
+| `ANKER_OK` | 2 456 | traversés |
+| `BLOCKED` / `rezept` | 3 121 | les lots de gestes : `rezept.familie` puis un gabarit par famille (§1) |
+| `SKIP` / non jouable à l'écran | 1 455 | annoncés par le Drehbuch (`ecran.spielbar: false`), dont **242 pour un motif caduc, voir ci-dessous** |
+| `ANKER_FEHLT` / `objekt` | 204 | **201 ne sont pas des fautes** : le pas nomme un sélecteur CSS de descendance ou un `:nth-of-type` (97 sélecteurs distincts, par exemple `.wm-zelle.wm-neu.today .wm-slot` 30 fois, `.seg button:nth-of-type(4)` 27 fois) qu'une doublure ne peut porter sans maquetter le DOM de l'app. Ils se mesureront au PC. Les **3 autres sont de vraies fautes**, ci-dessous |
+
+Garde réseau sur les 28 jours : **0 requête abandonnée, 0 sortie** — à blanc l'exécuteur ne demande rien à personne. Sortie : `docs/AUTOPILOT/VT2609/LAUF-4/PROBE-TROCKEN.json`.
+
+### Trouvaille 1 : 236 gestes sont écartés pour un motif que ce lot a levé
+
+242 gestes portent `ecran.spielbar: false` avec ce motif : « lecteur sur un écran P5 sans chemin d'ouverture confirmé (`P5-A-OUVRIR.json` : hôte deviné du titre, « A CONFIRMER », `ouverture:null` pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié ». Le motif était juste le 12.10 au matin. Il ne l'est plus : l'app dit elle-même où est la porte de chaque P5 (`src/diagnose/schirme-nach-abbildung.json`), et c'est ce que `p5.mjs` lit (§2).
+
+**Mesuré : sur ces 242 gestes, 236 ont TOUS leurs lecteurs P5 résolus aujourd'hui.** Les six restants butent sur `buero-kalender` (neuf occurrences de lecteur), le seul P5 dont la porte nomme « kalender », qui n'est ni une vue ni un onglet. **Ces 236 gestes peuvent revenir en jeu**, et c'est la plus grosse réserve de gestes jouables que cette répétition ait trouvée. Le lot qui a posé ces `ecran.spielbar: false` peut les retirer ; pour les six, le lecteur doit nommer sa vue hôte (`<vue> › buero-kalender`).
+
+### Trouvaille 2 : trois lecteurs mettent une adresse d'écran là où va une ancre
+
+| Geste | Ce qui est écrit |
+|---|---|
+| `2026-11-27|k10-mitarbeiter-tache-mitarbeiter-tag-material-nicht-erhalten#deckung` | `{ schirm: "ma/heute", anker: "ma/heute" }` |
+| `2026-11-28|k10-mitarbeiter-tache-mitarbeiter-woche-ln-sakra-bereich#deckung` | `anker: "ma/antr"` |
+| `2026-11-29|k10-mitarbeiter-tache-mitarbeiter-woche-stellungnahme-erklaerung#deckung` | `anker: "ma/antr"` |
+
+L'ancre répète l'écran. Le joueur cherche donc `[data-anker="ma/heute"]`, qui n'existe dans aucune app. Pour le lot qui tient ces gestes : nommer l'ancre que le lecteur lit vraiment sur cet onglet.
+
+### ② Le J0
+
+Pas encore jouable : au socle `3b96d032b`, les dix gestes du `J0-PLAN.json` n'ont **ni `rezept`, ni `rezept.schritte`** (zéro sur dix), et leur `akteur.konto` est toujours « compte exact non relevé par M5 ». La fenêtre, elle, ne bloque plus (§4.3 : 0 faute de schéma, sortie 0 chez le juge). Dès que M5 pousse les pas et les comptes, la mesure est d'une commande, et je la rendrai.
+

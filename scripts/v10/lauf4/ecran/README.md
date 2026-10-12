@@ -27,6 +27,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `p5.mjs` | Les écrans P5 n'ont pas d'adresse : leur vue hôte et les ancres de leur porte, lues dans l'app |
 | `leseplan.mjs` | Qui lit quel P5, à quel passage, après quel geste : le plan de lecture de la fenêtre, pour la phase F |
 | `schirmnamen.mjs` | Les noms d'écran du Drehbuch, lus dans l'inventaire de l'app : l'id, le titre allemand, l'onglet, le P5, la cloche |
+| `probe.mjs` | La répétition à sec, SANS navigateur : des jours entiers joués sur la doublure, pour arriver au PC sans faute évitable |
 | `netz.mjs` | La garde réseau du jeu à blanc, scellée : seule la copie figée répond, tout le reste est abandonné et noté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
@@ -176,6 +177,24 @@ Les pas :
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
 
 Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
+
+### La répétition à sec, sans navigateur
+
+Le jeu à blanc réel (`spielen.mjs --trocken`) demande trois choses qui vivent sur le PC de Wilfrid et nulle part ailleurs : la copie figée servie en local, les trente états de session, et un Chrome. `probe.mjs` ne les remplace pas : il joue les **mêmes jours sur la doublure**, pour qu'on arrive au PC sans traîner une faute qui n'avait pas besoin d'un navigateur pour se voir.
+
+```
+node scripts/v10/lauf4/ecran/probe.mjs --ab 2026-12-10 --bis 2026-12-16
+node scripts/v10/lauf4/ecran/probe.mjs --tag 2026-12-14
+node scripts/v10/lauf4/ecran/probe.mjs                 # les 28 jours
+```
+
+**Ce qu'il prouve** : l'ordre du jour sur le vrai Drehbuch ; un compte par acteur et par lecteur, trois contextes au plus, l'état relu et réécrit ; l'arrivée sur l'écran de chaque geste et de chaque lecteur par les adresses de l'app (les P5 par leur porte) ; les pas résolus et joués dans l'ordre, aucun clic qui agit ; la garde réseau posée sur chaque contexte et **zéro requête sortie** ; une ligne BEWEIS par geste, et la cause de chaque rouge.
+
+**Ce qu'il ne prouve pas, et il faut le lire avant d'y croire** : la scène est construite **depuis le geste lui-même**. Chaque ancre que le geste nomme est déclarée présente, et chaque valeur attendue est déclarée telle quelle. Donc une ancre qui n'existe pas dans la vraie app passe ici, et une valeur fausse passe ici. **Tout rouge rendu par cette répétition est une faute du Drehbuch ou de l'exécuteur, jamais de l'app ; et un vert ne dit rien de l'app.**
+
+Un pas peut nommer un **sélecteur CSS** au lieu d'une ancre de la maison (`.btn-addp`, `.kf-entry.antr-vorschuss`) : l'exécuteur les accepte par construction, et la doublure porte une chaîne de classes sur un élément. Un sélecteur de descendance ou un `:nth-of-type` demanderait de maquetter le DOM de l'app, ce qui ferait de la répétition un décor : ceux-là sont **comptés à part** (`unlesbar` dans le rapport), et les gestes qui les nomment ne sont pas traversés ici.
+
+Mesuré le 12.10 au soir, sur le socle `3b96d032b` : **les sept jours du 10 au 16.12, 748 gestes, 727 traversés (ANKER_OK), 13 SKIP annoncés, 8 BLOCKED**, tous sur le 15.12 et tous de cause `rezept` (les huit que le juge donne déjà à reprendre). **Zéro requête sortie, sur les sept jours.** Le code de sortie vaut 1 tant que ces huit-là n'ont pas leur recette. La sortie est `docs/AUTOPILOT/VT2609/LAUF-4/PROBE-TROCKEN.json`.
 
 ### La garde réseau de la connexion, et les jours que les outils balaient
 
