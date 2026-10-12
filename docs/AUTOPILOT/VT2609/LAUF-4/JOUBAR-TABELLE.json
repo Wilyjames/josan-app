@@ -7,14 +7,14 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-12T20:57:56.921Z",
- "kopf": "9beeb96c38581010f256d42c878f6df9cd8a9450",
- "sockel": "105c65a0af05006ffc136bc5582039d15be5cdd8",
+ "gemessenAm": "2026-10-12T22:02:03.027Z",
+ "kopf": "d112e6a606e8d39adaade990b61855ed702612d8",
+ "sockel": "3b96d032be77f29e8b3090bea1e1c91e711e372a",
  "synthese": {
-  "text": "jouables 2657/7236 (36,7 %), à blanc 6 de plus (recette à écrire), écartés 1455, fautifs 3124, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7236,
-  "spielbar": 2657,
-  "prozent": 36.7,
+  "text": "jouables 2688/7267 (37 %), à blanc 6 de plus (recette à écrire), écartés 1455, fautifs 3124, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7267,
+  "spielbar": 2688,
+  "prozent": 37,
   "nurTrocken": 6,
   "ausgeschlossen": 1455,
   "fehlerhaft": 3124,
@@ -23,7 +23,7 @@
   "tageGesamt": 28,
   "tageFertig": 13,
   "tageLeer": 0,
-  "gestenGelesen": 7236,
+  "gestenGelesen": 7267,
   "ursachen": {
    "aucune recette": 1660,
    "essai interdit sans ancre": 1461,
@@ -90,8 +90,8 @@
     "ursachen": {}
    },
    "deckung": {
-    "gesamt": 791,
-    "spielbar": 788,
+    "gesamt": 822,
+    "spielbar": 819,
     "ausgeschlossen": 3,
     "fehlerhaft": 0,
     "nurTrocken": 0,
@@ -170,8 +170,8 @@
   },
   {
    "tag": "2026-11-27",
-   "gesamt": 540,
-   "spielbar": 100,
+   "gesamt": 541,
+   "spielbar": 101,
    "ausgeschlossen": 219,
    "fehlerhaft": 221,
    "nurTrocken": 0,
@@ -221,8 +221,8 @@
      }
     },
     "deckung": {
-     "gesamt": 38,
-     "spielbar": 38,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -233,8 +233,8 @@
   },
   {
    "tag": "2026-11-28",
-   "gesamt": 815,
-   "spielbar": 116,
+   "gesamt": 816,
+   "spielbar": 117,
    "ausgeschlossen": 248,
    "fehlerhaft": 451,
    "nurTrocken": 0,
@@ -282,8 +282,8 @@
      }
     },
     "deckung": {
-     "gesamt": 39,
-     "spielbar": 39,
+     "gesamt": 40,
+     "spielbar": 40,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -294,8 +294,8 @@
   },
   {
    "tag": "2026-11-29",
-   "gesamt": 817,
-   "spielbar": 139,
+   "gesamt": 818,
+   "spielbar": 140,
    "ausgeschlossen": 282,
    "fehlerhaft": 396,
    "nurTrocken": 0,
@@ -343,8 +343,8 @@
      }
     },
     "deckung": {
-     "gesamt": 39,
-     "spielbar": 39,
+     "gesamt": 40,
+     "spielbar": 40,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -355,8 +355,8 @@
   },
   {
    "tag": "2026-11-30",
-   "gesamt": 727,
-   "spielbar": 101,
+   "gesamt": 728,
+   "spielbar": 102,
    "ausgeschlossen": 237,
    "fehlerhaft": 389,
    "nurTrocken": 0,
@@ -404,8 +404,8 @@
      }
     },
     "deckung": {
-     "gesamt": 38,
-     "spielbar": 38,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -416,8 +416,8 @@
   },
   {
    "tag": "2026-12-01",
-   "gesamt": 216,
-   "spielbar": 73,
+   "gesamt": 217,
+   "spielbar": 74,
    "ausgeschlossen": 122,
    "fehlerhaft": 21,
    "nurTrocken": 0,
@@ -465,8 +465,8 @@
      }
     },
     "deckung": {
-     "gesamt": 38,
-     "spielbar": 38,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -477,8 +477,8 @@
   },
   {
    "tag": "2026-12-02",
-   "gesamt": 205,
-   "spielbar": 75,
+   "gesamt": 206,
+   "spielbar": 76,
    "ausgeschlossen": 80,
    "fehlerhaft": 50,
    "nurTrocken": 0,
@@ -528,8 +528,8 @@
      }
     },
     "deckung": {
-     "gesamt": 38,
-     "spielbar": 38,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -540,8 +540,8 @@
   },
   {
    "tag": "2026-12-03",
-   "gesamt": 443,
-   "spielbar": 213,
+   "gesamt": 444,
+   "spielbar": 214,
    "ausgeschlossen": 0,
    "fehlerhaft": 230,
    "nurTrocken": 0,
@@ -589,8 +589,8 @@
      }
     },
     "deckung": {
-     "gesamt": 39,
-     "spielbar": 39,
+     "gesamt": 40,
+     "spielbar": 40,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -601,8 +601,8 @@
   },
   {
    "tag": "2026-12-04",
-   "gesamt": 574,
-   "spielbar": 139,
+   "gesamt": 575,
+   "spielbar": 140,
    "ausgeschlossen": 0,
    "fehlerhaft": 435,
    "nurTrocken": 0,
@@ -652,8 +652,8 @@
      }
     },
     "deckung": {
-     "gesamt": 39,
-     "spielbar": 39,
+     "gesamt": 40,
+     "spielbar": 40,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -664,8 +664,8 @@
   },
   {
    "tag": "2026-12-05",
-   "gesamt": 208,
-   "spielbar": 172,
+   "gesamt": 210,
+   "spielbar": 174,
    "ausgeschlossen": 2,
    "fehlerhaft": 34,
    "nurTrocken": 0,
@@ -713,8 +713,8 @@
      }
     },
     "deckung": {
-     "gesamt": 39,
-     "spielbar": 39,
+     "gesamt": 41,
+     "spielbar": 41,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -725,8 +725,8 @@
   },
   {
    "tag": "2026-12-06",
-   "gesamt": 264,
-   "spielbar": 188,
+   "gesamt": 266,
+   "spielbar": 190,
    "ausgeschlossen": 3,
    "fehlerhaft": 73,
    "nurTrocken": 0,
@@ -772,8 +772,8 @@
      }
     },
     "deckung": {
-     "gesamt": 38,
-     "spielbar": 38,
+     "gesamt": 40,
+     "spielbar": 40,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -784,8 +784,8 @@
   },
   {
    "tag": "2026-12-07",
-   "gesamt": 234,
-   "spielbar": 123,
+   "gesamt": 236,
+   "spielbar": 125,
    "ausgeschlossen": 6,
    "fehlerhaft": 105,
    "nurTrocken": 0,
@@ -833,8 +833,8 @@
      }
     },
     "deckung": {
-     "gesamt": 37,
-     "spielbar": 37,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -845,8 +845,8 @@
   },
   {
    "tag": "2026-12-08",
-   "gesamt": 219,
-   "spielbar": 162,
+   "gesamt": 221,
+   "spielbar": 164,
    "ausgeschlossen": 5,
    "fehlerhaft": 52,
    "nurTrocken": 0,
@@ -894,8 +894,8 @@
      }
     },
     "deckung": {
-     "gesamt": 36,
-     "spielbar": 36,
+     "gesamt": 38,
+     "spielbar": 38,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -906,8 +906,8 @@
   },
   {
    "tag": "2026-12-09",
-   "gesamt": 233,
-   "spielbar": 188,
+   "gesamt": 235,
+   "spielbar": 190,
    "ausgeschlossen": 2,
    "fehlerhaft": 43,
    "nurTrocken": 6,
@@ -957,8 +957,8 @@
      }
     },
     "deckung": {
-     "gesamt": 37,
-     "spielbar": 37,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -969,8 +969,8 @@
   },
   {
    "tag": "2026-12-10",
-   "gesamt": 115,
-   "spielbar": 113,
+   "gesamt": 117,
+   "spielbar": 115,
    "ausgeschlossen": 2,
    "fehlerhaft": 0,
    "nurTrocken": 0,
@@ -997,8 +997,8 @@
      "ursachen": {}
     },
     "deckung": {
-     "gesamt": 37,
-     "spielbar": 37,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -1009,8 +1009,8 @@
   },
   {
    "tag": "2026-12-11",
-   "gesamt": 127,
-   "spielbar": 123,
+   "gesamt": 129,
+   "spielbar": 125,
    "ausgeschlossen": 4,
    "fehlerhaft": 0,
    "nurTrocken": 0,
@@ -1037,8 +1037,8 @@
      "ursachen": {}
     },
     "deckung": {
-     "gesamt": 37,
-     "spielbar": 35,
+     "gesamt": 39,
+     "spielbar": 37,
      "ausgeschlossen": 2,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -1049,8 +1049,8 @@
   },
   {
    "tag": "2026-12-12",
-   "gesamt": 78,
-   "spielbar": 77,
+   "gesamt": 80,
+   "spielbar": 79,
    "ausgeschlossen": 1,
    "fehlerhaft": 0,
    "nurTrocken": 0,
@@ -1077,8 +1077,8 @@
      "ursachen": {}
     },
     "deckung": {
-     "gesamt": 37,
-     "spielbar": 37,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -1089,8 +1089,8 @@
   },
   {
    "tag": "2026-12-13",
-   "gesamt": 72,
-   "spielbar": 71,
+   "gesamt": 74,
+   "spielbar": 73,
    "ausgeschlossen": 1,
    "fehlerhaft": 0,
    "nurTrocken": 0,
@@ -1117,8 +1117,8 @@
      "ursachen": {}
     },
     "deckung": {
-     "gesamt": 36,
-     "spielbar": 35,
+     "gesamt": 38,
+     "spielbar": 37,
      "ausgeschlossen": 1,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -1129,8 +1129,8 @@
   },
   {
    "tag": "2026-12-14",
-   "gesamt": 109,
-   "spielbar": 109,
+   "gesamt": 111,
+   "spielbar": 111,
    "ausgeschlossen": 0,
    "fehlerhaft": 0,
    "nurTrocken": 0,
@@ -1157,8 +1157,8 @@
      "ursachen": {}
     },
     "deckung": {
-     "gesamt": 37,
-     "spielbar": 37,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -1169,8 +1169,8 @@
   },
   {
    "tag": "2026-12-15",
-   "gesamt": 115,
-   "spielbar": 106,
+   "gesamt": 117,
+   "spielbar": 108,
    "ausgeschlossen": 1,
    "fehlerhaft": 8,
    "nurTrocken": 0,
@@ -1218,8 +1218,8 @@
      }
     },
     "deckung": {
-     "gesamt": 37,
-     "spielbar": 37,
+     "gesamt": 39,
+     "spielbar": 39,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,
@@ -1230,8 +1230,8 @@
   },
   {
    "tag": "2026-12-16",
-   "gesamt": 132,
-   "spielbar": 128,
+   "gesamt": 133,
+   "spielbar": 129,
    "ausgeschlossen": 4,
    "fehlerhaft": 0,
    "nurTrocken": 0,
@@ -1258,8 +1258,8 @@
      "ursachen": {}
     },
     "deckung": {
-     "gesamt": 37,
-     "spielbar": 37,
+     "gesamt": 38,
+     "spielbar": 38,
      "ausgeschlossen": 0,
      "fehlerhaft": 0,
      "nurTrocken": 0,

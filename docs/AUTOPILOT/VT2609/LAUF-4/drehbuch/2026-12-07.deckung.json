@@ -582,6 +582,39 @@
    }
   },
   {
+   "id": "2026-12-07|k10-einsatzleiter-nichtgetragen-einsatzleiter-plan-baustelle-supprimer#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T11:18",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:einsatzleiter-plan-baustelle-supprimer",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:einsatzleiter-plan-baustelle-supprimer",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/6"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:einsatzleiter-plan-baustelle-supprimer"
+   ],
+   "text": "Einsatzleitung fait : T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, l"
+  },
+  {
    "id": "2026-12-07|k10-qm-showroom#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T11:36",
@@ -834,6 +867,35 @@
     "material:tag:glocke-zu-erledigen"
    ],
    "text": "Materialwirtschaft fait : Cloche et Kompass chaque matin : traiter « Zu erledigen » (Material geplant, Rückgabe prüfen, Übergabe fehlgeschlagen ou abgelehnt, Mindestbestand unterschritte (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-07|k10-fahrgemeinschaft-nichtgetragen-experience#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T13:06",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-08/fahrgemeinschaft/0",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Fahrgemeinschaft consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
   },
   {
    "id": "2026-12-07|k10-gf-rentab#deckung",

@@ -799,6 +799,41 @@
    "text": "Materialwirtschaft ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-mitarbeiter-nichtgetragen-kontrolle-vorbereiten-r1#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T12:48",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#mitarbeiter/aufgaben/mitarbeiter:tag:kontrolle-vorbereiten-r1",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "heute",
+     "anker": "heute"
+    }
+   ],
+   "deckt": [
+    "ansicht:heute",
+    "funktion:kontrolle-vorbereiten-r1",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/19",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/26",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/21"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:tag:kontrolle-vorbereiten-r1"
+   ],
+   "text": "Mitarbeiter fait : Préparer la Baustellenkontrolle (bouton, une par chantier, la veille de l'Einsatzzeitraum) au nom du Mitarbeiter"
+  },
+  {
    "id": "2026-12-04|k10-gf-ueberwachung#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T13:06",
