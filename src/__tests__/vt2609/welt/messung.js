@@ -497,6 +497,50 @@ function wochenBeginn(woche) {
  *  complète, pas porte par porte (il a déjà choisi de ne rien resserrer avant le test).
  *
  *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
+/** 13.10.2026 · LAUF 4 — LES COMPTEURS JOUR PAR JOUR DES SCHULUNGEN ET DES BÜROTAGE (étage 1 de
+ *  l'ordre du 13.10). L'oracle portait leurs TOTAUX au dernier jour (19 et 34) et ne disait pas ce
+ *  que l'écran doit montrer AU JOUR où chacun tombe. Un compteur juste en fin de fenêtre peut être
+ *  faux au milieu, et c'est au milieu que la phase F regarde : chaque jour du Drehbuch lit un écran.
+ *
+ *  Rien n'est joué : les deux dépôts sont lus et répartis par leur DATE. Aucun identifiant n'entre
+ *  dans la mesure — le Bürotag porte un uuid tiré, et un oracle ne porte pas un nombre qui n'est
+ *  pas un fait. Ce qui entre : le compte du jour, le cumul, les heures, et QUI est concerné. */
+export function tagesZaehlerMessen(W) {
+  const [a1, m1, j1] = DATENSATZ.periode.von.split("-").map(Number);
+  const tage = [];
+  for (let d = new Date(a1, m1 - 1, j1); isoLokal(d) <= DATENSATZ.periode.bis; d.setDate(d.getDate() + 1))
+    tage.push(isoLokal(d));
+  const amTag = (liste, iso) => liste.filter((x) => String(x.datum || "").slice(0, 10) === iso);
+  const out = { _: "Ce que les deux compteurs doivent montrer CHAQUE jour de la fenêtre : le compte du jour, le cumul depuis le premier jour, les heures, et les hommes concernés. Lecture pure des deux dépôts, répartis par leur date ; aucun identifiant tiré n'y entre.",
+    von: DATENSATZ.periode.von, bis: DATENSATZ.periode.bis, tage: {} };
+  const sch = W.schulungen || [], bur = W.buero || [];
+  let kSch = 0, kBur = 0, kBurStd = 0, kSchStd = 0;
+  for (const iso of tage) {
+    const s2 = amTag(sch, iso), b2 = amTag(bur, iso);
+    const sStd = s2.reduce((n, x) => n + (+x.stundenProTag || 0), 0);
+    const bStd = b2.reduce((n, x) => n + (+x.stunden || 0), 0);
+    kSch += s2.length; kBur += b2.length; kBurStd = E2(kBurStd + bStd); kSchStd = E2(kSchStd + sStd);
+    out.tage[iso] = {
+      schulungen: { neu: s2.length, kumuliert: kSch, stunden: E2(sStd), stundenKumuliert: kSchStd,
+        maIds: s2.map((x) => x.mitarbeiterId).sort(),
+        themen: [...new Set(s2.map((x) => x.thema))].sort() },
+      buero: { neu: b2.length, kumuliert: kBur, stunden: E2(bStd), stundenKumuliert: kBurStd,
+        maIds: b2.map((x) => x.maId).sort(),
+        geprueft: b2.filter((x) => x.geprueft).length },
+    };
+  }
+  // Les totaux, et la preuve que la répartition ne perd rien : la somme des jours égale le dépôt.
+  out.summe = { tage: tage.length,
+    schulungen: kSch, schulungenImDepot: sch.length, schulungStunden: kSchStd,
+    bueroTage: kBur, bueroTageImDepot: bur.length, bueroStunden: kBurStd,
+    ausserhalbDerPeriode: { schulungen: sch.length - kSch, buero: bur.length - kBur } };
+  out.jeMitarbeiter = Object.fromEntries(DATENSATZ.mitarbeiter.map((m) => [m.id, {
+    schulungen: sch.filter((x) => x.mitarbeiterId === m.id).length,
+    bueroTage: bur.filter((x) => x.maId === m.id).length,
+    bueroStunden: E2(bur.filter((x) => x.maId === m.id).reduce((n, x) => n + (+x.stunden || 0), 0)) }]));
+  return out;
+}
+
 /** 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027, CE QU'ELLE CONTIENT ET LA PREUVE DE SON ZÉRO EURO
  *  (étage 2 de l'ordre du 13.10). C'est la garde de la décision que Wilfrid a confirmée : le
  *  nouvel Auftrag se PLANIFIE dans la fenêtre et se TRAVAILLE en 2027. L'oracle disait que le plan

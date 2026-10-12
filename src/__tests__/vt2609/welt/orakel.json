@@ -3847,6 +3847,558 @@
       "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
     }
   },
+  "tagesZaehler": {
+    "_": "Ce que les deux compteurs doivent montrer CHAQUE jour de la fenêtre : le compte du jour, le cumul depuis le premier jour, les heures, et les hommes concernés. Lecture pure des deux dépôts, répartis par leur date ; aucun identifiant tiré n'y entre.",
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "tage": {
+      "2026-11-26": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 4,
+          "kumuliert": 4,
+          "stunden": 16,
+          "stundenKumuliert": 16,
+          "maIds": [
+            "m01",
+            "m03",
+            "m05",
+            "m10"
+          ],
+          "geprueft": 4
+        }
+      },
+      "2026-11-27": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 11,
+          "kumuliert": 15,
+          "stunden": 44,
+          "stundenKumuliert": 60,
+          "maIds": [
+            "m02",
+            "m04",
+            "m06",
+            "m07",
+            "m08",
+            "m09",
+            "m11",
+            "m12",
+            "m13",
+            "m14",
+            "m15"
+          ],
+          "geprueft": 11
+        }
+      },
+      "2026-11-28": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-11-29": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-11-30": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-01": {
+        "schulungen": {
+          "neu": 3,
+          "kumuliert": 3,
+          "stunden": 24,
+          "stundenKumuliert": 24,
+          "maIds": [
+            "m02",
+            "m03",
+            "m12"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-02": {
+        "schulungen": {
+          "neu": 6,
+          "kumuliert": 9,
+          "stunden": 48,
+          "stundenKumuliert": 72,
+          "maIds": [
+            "m01",
+            "m06",
+            "m11",
+            "m13",
+            "m14",
+            "m15"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-03": {
+        "schulungen": {
+          "neu": 1,
+          "kumuliert": 10,
+          "stunden": 8,
+          "stundenKumuliert": 80,
+          "maIds": [
+            "m09"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 12,
+          "kumuliert": 27,
+          "stunden": 48,
+          "stundenKumuliert": 108,
+          "maIds": [
+            "m01",
+            "m02",
+            "m04",
+            "m05",
+            "m06",
+            "m07",
+            "m08",
+            "m10",
+            "m11",
+            "m12",
+            "m13",
+            "m15"
+          ],
+          "geprueft": 12
+        }
+      },
+      "2026-12-04": {
+        "schulungen": {
+          "neu": 5,
+          "kumuliert": 15,
+          "stunden": 40,
+          "stundenKumuliert": 120,
+          "maIds": [
+            "m04",
+            "m05",
+            "m07",
+            "m08",
+            "m10"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 28,
+          "stunden": 4,
+          "stundenKumuliert": 112,
+          "maIds": [
+            "m09"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-05": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 28,
+          "stunden": 0,
+          "stundenKumuliert": 112,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-06": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 28,
+          "stunden": 0,
+          "stundenKumuliert": 112,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-07": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 29,
+          "stunden": 4,
+          "stundenKumuliert": 116,
+          "maIds": [
+            "m03"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-08": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 30,
+          "stunden": 4,
+          "stundenKumuliert": 120,
+          "maIds": [
+            "m14"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-09": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 30,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-10": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 31,
+          "stunden": 4,
+          "stundenKumuliert": 124,
+          "maIds": [
+            "m14"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-11": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 2,
+          "kumuliert": 33,
+          "stunden": 8,
+          "stundenKumuliert": 132,
+          "maIds": [
+            "m03",
+            "m11"
+          ],
+          "geprueft": 2
+        }
+      },
+      "2026-12-12": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 33,
+          "stunden": 0,
+          "stundenKumuliert": 132,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-13": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 33,
+          "stunden": 0,
+          "stundenKumuliert": 132,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-14": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 34,
+          "stunden": 4,
+          "stundenKumuliert": 136,
+          "maIds": [
+            "m09"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-15": {
+        "schulungen": {
+          "neu": 4,
+          "kumuliert": 19,
+          "stunden": 32,
+          "stundenKumuliert": 152,
+          "maIds": [
+            "m04",
+            "m06",
+            "m09",
+            "m10"
+          ],
+          "themen": [
+            "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 34,
+          "stunden": 0,
+          "stundenKumuliert": 136,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-16": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 19,
+          "stunden": 0,
+          "stundenKumuliert": 152,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 34,
+          "stunden": 0,
+          "stundenKumuliert": 136,
+          "maIds": [],
+          "geprueft": 0
+        }
+      }
+    },
+    "summe": {
+      "tage": 21,
+      "schulungen": 19,
+      "schulungenImDepot": 19,
+      "schulungStunden": 152,
+      "bueroTage": 34,
+      "bueroTageImDepot": 34,
+      "bueroStunden": 136,
+      "ausserhalbDerPeriode": {
+        "schulungen": 0,
+        "buero": 0
+      }
+    },
+    "jeMitarbeiter": {
+      "m01": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m02": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m03": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m04": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m05": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m06": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m07": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m08": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m09": {
+        "schulungen": 2,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m10": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m11": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m12": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m13": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m14": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m15": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      }
+    }
+  },
   "woche2027": {
     "_": "La semaine de 2027 du nouvel Auftrag : son contenu lu dans la planification, et la preuve que pas un euro de 2026 n'en vient. Le zéro tient par l'ÉTAT des Schichten (planifiées, pas constatées), par le MOIS (janvier 2027 n'est pas un mois de paie du lauf) et par l'ANNÉE (l'ancre de la Rentabilität est le dernier jour du lauf). Lecture pure.",
     "auftrag": {

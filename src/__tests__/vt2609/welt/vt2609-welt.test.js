@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -548,6 +548,15 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(w.tage["2027-01-06"].laender).toEqual(["BW", "BY", "ST"]);
     expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
+  });
+
+  it("les compteurs des Schulungen et des Bürotage disent juste CHAQUE jour, pas seulement au dernier", () => {
+    // 13.10.2026 · LAUF 4 — lecture pure. Un total juste en fin de fenêtre peut être faux au milieu.
+    const t = tagesZaehlerMessen(W);
+    expect(t).toEqual(ORAKEL.tagesZaehler);
+    expect(t.summe.schulungen, "rien n'est perdu en répartissant par date").toBe(t.summe.schulungenImDepot);
+    expect(t.summe.bueroTage).toBe(t.summe.bueroTageImDepot);
+    expect(t.tage["2026-11-30"].schulungen.kumuliert, "au 30.11 l'écran montre zéro Schulung, pas dix-neuf").toBe(0);
   });
 
   it("la semaine de 2027 porte ses vingt Schichten et pas un euro de 2026", async () => {

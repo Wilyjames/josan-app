@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,37 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 13.10.2026 · LAUF 4 — LES COMPTEURS JOUR PAR JOUR (étage 1). L'oracle portait les totaux du
+    // dernier jour, 19 Schulungen et 34 Bürotage, et ne disait pas ce que l'écran doit montrer AU
+    // JOUR où chacun tombe. Un compteur juste en fin de fenêtre peut être faux au milieu, et c'est
+    // au milieu que la phase F regarde : chaque jour du Drehbuch lit un écran.
+    o.tagesZaehler = tagesZaehlerMessen(W);
+    const tz = o.tagesZaehler;
+    expect(tz.summe.tage, "les vingt et un jours de la fenêtre").toBe(21);
+    // L'invariant qui vaut la mesure : répartir par date ne doit RIEN perdre ni rien inventer.
+    expect(tz.summe.schulungen, "la somme des jours égale le dépôt des Schulungen").toBe(tz.summe.schulungenImDepot);
+    expect(tz.summe.bueroTage, "la somme des jours égale le dépôt des Bürotage").toBe(tz.summe.bueroTageImDepot);
+    expect(tz.summe.ausserhalbDerPeriode, "et rien ne tombe hors de la fenêtre").toEqual({ schulungen: 0, buero: 0 });
+    // Les deux totaux que l'oracle portait déjà, lus là où ils sont écrits : le jalon du dernier
+    // jour les porte tous les deux (`o.welt` ne compte que les Bürotage).
+    const jBis = o.jalons[DATENSATZ.periode.bis].welt;
+    expect([tz.summe.schulungen, tz.summe.bueroTage], "la répartition par jour retombe sur le jalon du 16.12")
+      .toEqual([jBis.schulungen, jBis.bueroTage]);
+    expect(tz.summe.bueroTage, "et sur le compteur de la section welt").toBe(o.welt.bueroTage);
+    expect([tz.summe.schulungStunden, tz.summe.bueroStunden], "et leurs heures, mesurées").toEqual([152, 136]);
+    // Le cumul ne décroît jamais, et le dernier jour porte le total : sans cela un jalon mentirait.
+    let vorSch = 0, vorBur = 0;
+    for (const [iso, x] of Object.entries(tz.tage)) {
+      expect(x.schulungen.kumuliert >= vorSch, `${iso} : le cumul des Schulungen ne décroît pas`).toBe(true);
+      expect(x.buero.kumuliert >= vorBur, `${iso} : le cumul des Bürotage ne décroît pas`).toBe(true);
+      vorSch = x.schulungen.kumuliert; vorBur = x.buero.kumuliert;
+    }
+    expect([vorSch, vorBur], "le dernier jour porte les totaux").toEqual([tz.summe.schulungen, tz.summe.bueroTage]);
+    // Ce que le milieu de la fenêtre doit montrer, et que le total du dernier jour ne dit pas : au
+    // 30.11 aucune Schulung n'a encore eu lieu, alors que la fenêtre en comptera dix-neuf.
+    expect(tz.tage["2026-11-30"].schulungen.kumuliert, "au 30.11 l'écran doit montrer zéro Schulung").toBe(0);
+    expect(tz.tage["2026-11-30"].buero.kumuliert, "et quinze Bürotage").toBe(15);
 
     // 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027 ET SON ZÉRO EURO (étage 2). Garde de la décision
     // que Wilfrid a confirmée : le nouvel Auftrag se planifie dans la fenêtre, se travaille en 2027.
