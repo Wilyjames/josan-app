@@ -121,9 +121,16 @@ describe("ce qui reste, mesuré et nommé", () => {
     const v = await vorkommen(".td-cal-d.aus .td-cal-n");
     expect(v.length).toBe(1);
     const d = Object.fromEntries(v[0].decls.map((x) => [x.prop, x.wert]));
-    // Deux facteurs, dont un que mon résolveur ne compose pas.
-    expect(d.opacity).toBe(".6");
-    expect(d.color).toBeTruthy();
+    // CE CAS A ÉTÉ RÉÉCRIT LE MÊME JOUR, et la raison vaut d'être gardée : il
+    // épinglait l'`opacity:.6` comme un reste-à-faire, et le lot suivant l'a
+    // retirée. Un cas qui décrit ce qu'il reste à faire se périme par son
+    // propre achèvement. Ce qui reste vrai, et qui est la leçon durable :
+    // `.aus` n'est PAS un contrôle désactivé que WCAG 1.4.3 exempterait, donc
+    // son seuil est bien 4,5 et non zéro. Vérifié au JSX (`!z.imMonat`, un
+    // jour hors du mois, dont le bouton garde son onClick).
+    expect(d.opacity, "l'opacité est revenue : elle rendait le vrai ratio 1,68")
+      .toBeUndefined();
+    expect(d.color).toBe("var(--tx-muted)");
   });
 
   it("la barre du calendrier est sombre dans LES DEUX thèmes", async () => {

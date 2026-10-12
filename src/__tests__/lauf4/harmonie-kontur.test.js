@@ -138,10 +138,10 @@ describe("La ligne ouverte du fil : barre latérale au lieu de voile", () => {
 describe("Le pont `--tc`, posé et encore inerte", () => {
   it("le taux d'éclaircissement vit à UN seul endroit", async () => {
     const R = resolveur(await feuilleJetzt());
-    expect(R.jeton("--tc-aufhellung", "hell")).toBe("55%");
+    expect(R.jeton("--tc-aufhellung", "hell")).toBe("79%"); // 12.10 soir : mesure M3 (tc-aufhellung.mjs), la plus petite eclaircie au-dessus de 3:1
     // Déclaré au :root de l'écran, pas dans une @media print — la faute que
     // j'ai payée en posant --auf-akzent.
-    expect(R.jeton("--tc-aufhellung", "dunkel")).toBe("55%");
+    expect(R.jeton("--tc-aufhellung", "dunkel")).toBe("79%"); // meme mesure : un seul endroit, une seule valeur
   });
 
   it("la règle sombre lit `--tc` et ne nomme aucune teinte", async () => {

@@ -580,6 +580,7 @@ td.r,th.r{white-space:nowrap}
 .wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
 .wax-kopiert{margin:10px 20px 0;font-weight:var(--fw-stark)}
 .wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
+.wax-bilder{display:flex;flex-direction:column;gap:12px}
 button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
 .wax-time{display:block;text-align:right;font-size:var(--fs-xxs);color:#4a9c6b;font-weight:800;margin-top:3px}
@@ -1369,9 +1370,11 @@ html{scroll-behavior:smooth}
    melange uniforme preserve la TEINTE, donc les six restent reconnaissables
    entre elles, ce qui est la contrainte de sens.
    LE TAUX VIT A UN SEUL ENDROIT (--tc-aufhellung, declare au :root) : regle
-   une fois, il vaut pour les deux marqueurs. Sa valeur est PROVISOIRE et
-   attend la mesure de M3 sur les fonds finaux : la plus petite qui mette
-   les six au-dessus de 3:1 en les gardant distinguables.
+   une fois, il vaut pour les deux marqueurs. Sa valeur est MESUREE par
+   l outil de M3 (scripts/v10/lauf4/harmonie/tc-aufhellung.mjs) : la plus
+   petite eclaircie qui mette les six au-dessus de 3:1 sur le fond sombre
+   en les gardant distinguables ; l outil rejoue la regle, le chiffre vit
+   au :root seul.
    CES DEUX REGLES SONT INERTES tant que les cinq ponts d App.jsx ne sont
    pas poses : le style en ligne gagne sur elles, donc rien ne change a
    l ecran en attendant, et rien ne casse. */
@@ -3166,7 +3169,24 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-cal-d{position:relative;min-height:52px;border:1px solid ${C.lineSoft};background:#fff;cursor:pointer;padding:4px 5px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .td-cal-d:hover{background:${C.shell}}
 .td-cal-d.aus{background:#FAFAF8;color:var(--tx-muted)}
-.td-cal-d.aus .td-cal-n{color:${C.slate2};opacity:.6}
+/* 12.10.2026 · LAUF 4, phase D · LE JOUR HORS DU MOIS : C ETAIT L OPACITE,
+   PAS LA TEINTE. M3 relevait 2,52, et c est le contraste de la teinte SEULE ;
+   l opacite de 60 % se compose par-dessus, et le vrai chiffre est 1,68. La
+   composition est deterministe, donc je l ai calculee a la main : aucune
+   couleur ne passe le seuil derriere cette opacite (le meilleur candidat de
+   la maison, --tx-body, tombe a 2,93). C est donc l opacite qui part, et l
+   atténuation se fait par la COULEUR seule.
+   LA HIERARCHIE EST GARDEE, et c est ce qui rend le geste honnete : le jour
+   DU mois reste le plus affirme (--tx-body, 7,83) et celui qui n en est pas
+   s adoucit (--tx-muted, 5,62). Les deux passent, et on voit encore lequel
+   est lequel.
+   ET CE N EST PAS UN CONTROLE DESACTIVE, que WCAG 1.4.3 exempterait : le JSX
+   le pose sur la negation de z.imMonat, un jour hors du mois affiche, et son
+   bouton garde son onClick. Verifie avant de le croire.
+   (Troisieme accent grave inverse mange par ce gabarit aujourd hui : un
+   commentaire de cette feuille n en porte AUCUN, jamais.)
+   Preuve : src/__tests__/lauf4/harmonie-kalender.test.js */
+.td-cal-d.aus .td-cal-n{color:var(--tx-muted)}
 .td-cal-d.heute{outline:2px solid ${C.prim};outline-offset:-2px}
 .td-cal-d.sel{background:#E7EEF6}
 .td-cal-d.hat{border-left:3px solid ${C.blue}}
@@ -9342,7 +9362,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
     premier besoin. PROVISOIRE : M3 mesure la plus petite valeur qui mette
     les six teintes au-dessus de 3:1 sur #1B222D en les gardant
     distinguables entre elles. */
- --tc-aufhellung:55%;
+ --tc-aufhellung:79%;
  --fokus:${C.prim};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
@@ -9871,10 +9891,18 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ef-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
 .ef-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
 .ef-w{color:${C.ink}}
-/* 12.10.2026 · phase D (M3 : .ef-offen 8 fois, 2,46 en SOMBRE sur le bleu
-   nuit #13233A). C.amber est la teinte CLAIRE de l avertissement, posee sans
-   reprise : --st-warn porte les deux (#8A5119 en clair, 5,64 ; #D9A05B en
-   sombre, 6,87). */
+/* 12.10.2026 · phase D (M3 : .ef-offen 8 fois, sous le seuil en SOMBRE sur le
+   bleu nuit de la coque). La teinte CLAIRE de l avertissement y etait posee
+   sans reprise ; le jeton --st-warn porte les deux themes, et les deux
+   passent AA.
+   CE COMMENTAIRE NE PORTE AUCUNE VALEUR, ET C EST LA SECONDE FOIS QUE JE L
+   APPRENDS LE MEME JOUR. Le banc du bloc D1 balaie la SOURCE BRUTE, sans
+   retirer les commentaires : trois hex ecrits dans cette prose l ont fait
+   rougir, alors que la regle cite le jeton depuis le debut. J avais tire la
+   regle le matin meme, apres la meme faute sur le quartier du LN-Postfach,
+   et je ne l avais pas appliquee au commit suivant. Un commentaire EXPLIQUE
+   une mesure, il ne la recopie pas : les chiffres vivent au banc et au
+   journal, pas dans la feuille. */
 .ef-offen{color:var(--st-warn);font-style:italic}
 .ef-mono{font-family:${FONT_MONO};font-size:var(--fs-sm)}
 .ef-schicht{font-weight:700;color:${C.primDeep}}
