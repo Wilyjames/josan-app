@@ -149,8 +149,15 @@
       "text": "Le dimanche, le Master télécharge la sauvegarde complète de la semaine ; la trace va au Verlauf et la cloche à la Geschäftsführung, qui répond de la donnée qui sort",
       "rezept": {
         "familie": "backup-woche",
-        "anker": [
-          "verlauf.liste"
+        "schirm": "verlauf",
+        "schritte": [
+          {
+            "klick": "master-backup-herunterladen"
+          }
+        ],
+        "quelle": "fiche BE|master|master-backup-herunterladen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "master-backup-herunterladen"
         ]
       }
     },
@@ -663,7 +670,20 @@
         "bestaetigung › fahrgemeinschaft",
         "bestaetigung › kraftstoff"
       ],
-      "text": "Sarah Collins confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent"
+      "text": "Sarah Collins confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
+      "rezept": {
+        "familie": "woche-bestaetigen",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-ganze-woche"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-ganze-woche"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -834,8 +854,18 @@
       "text": "Léa Martin confirme d'abord, sur sa carte, la Schicht du lundi 14.12, la première de B08",
       "rezept": {
         "familie": "schicht-bestaetigen",
-        "anker": [
-          "mitarbeiter-ganze-woche"
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-schicht-bestaetigen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+        "ankerVorschlag": [
+          "mitarbeiter-schicht-bestaetigen"
         ]
       }
     },
@@ -969,7 +999,20 @@
         "bestaetigung › fahrgemeinschaft",
         "bestaetigung › kraftstoff"
       ],
-      "text": "Léa Martin confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent"
+      "text": "Léa Martin confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
+      "rezept": {
+        "familie": "woche-bestaetigen",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-ganze-woche"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-ganze-woche"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1205,8 +1248,15 @@
       "text": "Tobias Reim écrit à l'Einsatzleitung : il viendra de Mannheim avec sa propre voiture et demande comment obtenir son carburant",
       "rezept": {
         "familie": "chat-einsatzleitung",
-        "anker": [
-          "chat-abt-karte"
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-chat-schicht"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-schicht de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Chat › Team-Chat par Schicht (groupe et privé) »",
+        "ankerVorschlag": [
+          "mitarbeiter-chat-schicht"
         ]
       }
     },
@@ -1292,7 +1342,20 @@
       "liens": [
         "chat › notifications"
       ],
-      "text": "L'Einsatzleitung répond à Tobias Reim dans son fil : il vient par ses propres moyens, il confirme d'abord sa semaine, le carburant se demande lundi depuis la Schicht"
+      "text": "L'Einsatzleitung répond à Tobias Reim dans son fil : il vient par ses propres moyens, il confirme d'abord sa semaine, le carburant se demande lundi depuis la Schicht",
+      "rezept": {
+        "familie": "chat-antwort",
+        "schirm": "msgs",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-msgs-envoyer"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-msgs-envoyer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "einsatzleiter-msgs-envoyer"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1571,9 +1634,13 @@
       "text": "Le dimanche soir, une seule personne de B08 n'a pas confirmé : l'Einsatzleitung relance Tobias Reim depuis l'Unbestätigt-Board",
       "rezept": {
         "familie": "unbest-erinnern",
-        "anker": [
-          "einsatzleiter-unbest-board-lecture"
-        ]
+        "schirm": "bestaetigungen",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-unbest-board-lecture"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-unbest-board-lecture de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Bestätigungen › Unbestätigt-Board ; qui n'a pas confirmé »"
       }
     },
     {
@@ -1659,9 +1726,15 @@
       "text": "Tobias Reim lit la réponse de l'Einsatzleitung et la relance : il sait qu'il doit confirmer avant de demander son carburant",
       "rezept": {
         "familie": "chat-antwort-lesen",
-        "anker": [
-          "chat-abt-karte",
-          "schale-glocke-panel"
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-chat-dispo"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-dispo de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-chat-dispo"
         ]
       }
     },
@@ -1806,8 +1879,15 @@
       "text": "Tobias Reim confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
       "rezept": {
         "familie": "woche-bestaetigen",
-        "anker": [
-          "ma-antrag-kraftstoff"
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-ganze-woche"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-ganze-woche"
         ]
       }
     },
