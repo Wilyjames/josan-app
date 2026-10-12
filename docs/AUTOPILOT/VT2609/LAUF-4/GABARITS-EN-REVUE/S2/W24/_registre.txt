@@ -23,7 +23,10 @@
     "etat": "ecrit",
     "note": "braucht volontairement vide : ouvrir le Kasten visé par $eingabe.kasten aurait régressé la variante ohne-r2 (kasten==='' , ok) en « exige des valeurs » — voir anmerkung du gabarit."
   },
-  "planungRepository.writeIndex": { "etat": "en-cours" },
+  "planungRepository.writeIndex": {
+    "etat": "ecrit",
+    "note": "La variante import-kw49 (datei/woche/zeilen/quelle) n'est pas rejouée fidèlement par ce gabarit (pas de pas d'upload dans schritte.mjs) ; le juge statique ne le détecte pas (sans navigateur ni base, pruefen.mjs:9). Risque métier non structurel : « Zielwoche existiert bereits » (App.jsx:2646) selon la fenêtre déjà chargée — non vérifiable statiquement."
+  },
   "planungRepository.praesenzVerlassen": {
     "etat": "ecrit",
     "note": "L'écran plan se quitte vers 'datencenter' : le démontage de l'effet (App.jsx:7006) appelle praesenzVerlassen — contrairement à vormerkenWeek, ce porte N'EST PAS limité à pagehide."
@@ -45,6 +48,16 @@
     "note": "Même obstacle d'accès au dossier précis que wiederOeffnen (voir sa note). Le geste lui-même, une fois sur le dossier, est clair : DossierSchirm.jsx:208 ([data-anker=\"dossier.geste\"][data-geste=\"weitergeben\"]), puis JosanWahl SANS data-anker (ligne 225, props anker absente) donc sélecteur .ds-bestaetigung .jw-knopf (une seule JosanWahl visible dans ce panneau) avec waehle wert=$eingabe.an, puis [data-anker=\"dossier.ja\"].",
     "recette": "{ \"klick\": \"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"weitergeben\\\"]\" }, { \"waehle\": \".ds-bestaetigung .jw-knopf\", \"wert\": \"$eingabe.an\" }, { \"klick\": \"dossier.ja\" }."
   },
-  "planungRepository.writeWeek": { "etat": "en-cours" },
-  "planungRepository.writeWeekZusammengefuehrt": { "etat": "en-cours" }
+  "planungRepository.writeWeek": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "Appelants UI : copyWeek (bouton « Woche kopieren → +7 Tage », App.jsx:10873, via persistAll) et addWeek (nécessite une date neuve saisie — ne peut être rempli sans la figer en dur, règle 4) ; laufendeWocheAnlegen (src/lib/laufendeWoche.js:84-104) se déclenche AU CHARGEMENT de page, sans clic. PIÈGE RÜCKWEG décisif (règle 5bis) : la variante ok 2026-11-26|einsatzleiter|ohne-s3|planungRepository.vormerkenWeek#kontrolle porte tor=writeWeek mais son vrai chemin est une frappe + debounce 400ms + pagehide → le notaire vormerkenWeek (App.jsx:2356), jamais « Woche kopieren ». Un gabarit fixe cliquerait donc au mauvais endroit pour cette variante ok.",
+    "recette": "pour les variantes aller directes seulement (passage, ohne-r2, ohne-m2) : {\"geh\":\"plan\"},{\"klick\":\"button.btn-ghost:has-text(\\\"Woche kopieren → +7 Tage\\\")\"} (App.jsx:10873, 2641-2690, 2259-2266)."
+  },
+  "planungRepository.writeWeekZusammengefuehrt": {
+    "etat": "non",
+    "cause": "iii+iv",
+    "note": "C'est la vraie porte d'auto-save (mut→updateWeek→saveWeekDebounced→schreiben, App.jsx:2340-2341,2363,2384-2386), appelée par ≥8 familles de gestes UI incompatibles entre elles (schicht-setzen [85/107, rezeptAnker wochenplan.zeile + k2-gemeldet-feld], kasten-material-aendern [wochenplan.material], tag-dupliquer [kasten.tag-duplizieren], assistent-delegation/befehl-r1 [écran assistant], zeile-loeschen/wiederherstellen, cas-sitzung). Même la famille dominante exige de calculer l'écart jour-de-semaine depuis $eingabe.datum pour choisir la bonne cellule — $eingabe ne fait aucune arithmétique (règle 4). RÜCKWEG supplémentaire : 2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle (tor=writeWeekZusammengefuehrt, vrai chemin = écran PlanKonflikte, App.jsx:11825).",
+    "recette": "pour la seule famille dominante, SI l'interpolation de date existait : {\"geh\":\"plan\"},{\"fuelle\":\".fsearch-bar input\",\"wert\":\"$eingabe.baustelle\"},{\"klick\":\"wochenplan.zeile\",\"nav\":true},{\"fuelle\":\"[data-tag=${jourDepuis(eingabe.datum)}] [data-anker=\\\"k2-gemeldet-feld\\\"]\",\"wert\":\"$eingabe.maId\"} — ${jourDepuis(...)} est l'obstacle exact, non interpolable."
+  }
 }
