@@ -152,7 +152,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2256);   // 12.10 au soir, sur les 28 jours (les sept jours d'hiver compris depuis ce soir)
-    expect(r.nurTrocken).toBe(101);
+    expect(r.spielbar).toBe(2653); // 12.10 tard : le train des conversions (K5/K6/K10, recettes posees)
+    expect(r.nurTrocken).toBe(7); // 12.10 tard : les a-blanc tombent de 101 a 6, meme compte que joubar
   });
 });
