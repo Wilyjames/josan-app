@@ -79,9 +79,17 @@ function main() {
     // ce qu'il contient est exactement le chiffre périmé que la maison refuse.
     const sorten = {};
     for (const e of restent) { const p = e.element.split(":")[0]; sorten[p] = (sorten[p] || 0) + 1; }
+    // `sorties` est un JOURNAL qui s'ajoute, jamais un champ qu'on réécrit : un
+    // tour sans rien à sortir ne doit pas effacer la preuve d'un tour d'avant
+    // (mesuré ici même, le 13.10 : un premier essai avait écrasé la trace du
+    // 12.10 avec un tableau vide). On n'ajoute une entrée que s'il y a quelque
+    // chose à dire.
+    const jour = new Date().toISOString().slice(0, 10);
+    const sorties = Array.isArray(liste.sorties) ? [...liste.sorties] : [];
+    if (sortent.length) sorties.push({ quand: jour, elements: sortent });
     const neu = { ...liste, gemessen: new Date().toISOString().slice(0, 16), elemente: restent,
       summe: { ...(liste.summe || {}), gesten: gestenTotal, gestenMorts, elemente: restent.length, sorten },
-      sortis_ce_tour: sortent };
+      sorties };
     writeFileSync(LISTE_PFAD, JSON.stringify(neu, null, 1) + "\n", "utf8");
     console.log(`Écrit : ${LISTE_PFAD} (${restent.length} éléments restants).`);
   } else {

@@ -1,116 +1,153 @@
 {
   "tag": "2026-12-13",
-  "kopf": "e3ae3658c",
+  "kopf": "2fc36a669",
   "gemessenAm": "2026-12-13T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-12.json",
-  "joubar": {
-    "gesamt": 70,
-    "spielbar": 53,
+  "banc": {
+    "gesamt": 72,
+    "spielbar": 72,
     "ausgeschlossen": 0,
-    "fehlerhaft": 17,
     "ordnung": 0
   },
-  "gespielt": 53,
+  "schirm": {
+    "spielbar": 58,
+    "ausgeschlossen": 1,
+    "fehlerhaft": 13,
+    "ursachen": {
+      "essai interdit sans ancre": 13,
+      "basis fautif": 13,
+      "WRONG ACTOR sans basis": 13
+    }
+  },
+  "gespielt": 72,
   "summe": {
-    "MONDE": 24,
-    "FAIL": 9,
-    "PASS": 19,
+    "MONDE": 26,
+    "FAIL": 11,
+    "PASS": 34,
     "NICHT_SPIELBAR": 1
   },
   "dauer": {
-    "aufbau_ms": 159,
-    "gesten_ms": 3482,
-    "gesamt_ms": 3641
+    "aufbau_ms": 361,
+    "gesten_ms": 24784,
+    "gesamt_ms": 25145
   },
   "klassen": {
-    "MONDE": 24,
-    "FAIL": 9,
+    "MONDE": 26,
+    "FAIL": 11,
     "NICHT_SPIELBAR": 1
   },
   "ecarts": [
     {
-      "id": "2026-12-13|master|diagnose-sonntag|KW51#woche3",
+      "id": "2026-12-13|master|diagnose-sonntag|KW01-2027#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles lus, aucun fehler » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « 3 » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « aucun lohn_cent »"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles lus, aucun fehler » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « 4 » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « aucun lohn_cent »"
     },
     {
       "id": "2026-12-13|master|backup-woche|KW50#woche3",
       "tor": "backupHerunterladen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : gfcockpit (4 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)) ; cloche Geschäftsführung (4 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen))"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : (index || []) is not iterable"
     },
     {
-      "id": "2026-12-13|gf|lage-kompass|KW51#woche3",
+      "id": "2026-12-13|gf|lage-kompass|KW01-2027#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "12 ligne(s) au cloche, aucune ne porte « Woche : B08 démarre le 14.12 » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
+      "zitat": "71 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "12 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
+      "zitat": "71 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
     },
     {
-      "id": "2026-12-13|gf|digest|KW51#woche3",
+      "id": "2026-12-13|gf|digest|KW01-2027#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Schicht nicht bestätigt · 3 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « identique à la Lage » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)"
+      "zitat": "16 ligne(s) au cockpit de la GF, aucune ne porte « Schicht nicht bestätigt · 4 » (états vus : neu, offen) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « identique à la Lage » (états vus : neu, offen) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)"
+    },
+    {
+      "id": "2026-12-13|k10-mitarbeiter-refus-heute-nichtkonformitaetenrepository-erfassen#deckung",
+      "tor": "nichtkonformitaetenRepository.erfassen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Nur-Lese-Modus: nichts wird geschrieben. (src/modules/audit/components/MaAbweichungMelden.jsx:94-95 et :151 : bouton d'envoi inerte quand nurLesen est vrai) », obtenu « Unbekannte Herkunft: eine Nichtkonformität ohne nachvollziehbare Quelle wird nicht erfasst. · unbekannte_herkunft »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M04#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M04#woche3",
+      "tor": "bestaetigungRepository.wocheBestaetigen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-13|gf|assistent-tageslage|2026-12-14#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « les mêmes trois noms au Kasten VT2609-B08 Heidelberg le Mo 14.12 »"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
-      "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M11#woche3",
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M09#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Sarah Collins le 2026-12-13 au plan ; aucune Schicht de Sarah Collins le 2026-12-13 au plan"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
-      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M11#woche3",
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M09#woche3",
       "tor": "bestaetigungRepository.wocheBestaetigen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Sarah Collins à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
-      "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M08#woche3",
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M06#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Léa Martin le 2026-12-13 au plan ; aucune Schicht de Léa Martin le 2026-12-13 au plan"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
-      "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2026-12-14-M08#woche3",
+      "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2027-01-04-M06#woche3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Léa Martin le 2026-12-13 (06:00-16:00) au plan"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
-      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M08#woche3",
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M06#woche3",
       "tor": "bestaetigungRepository.wocheBestaetigen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Léa Martin à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
-      "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M10#woche3",
+      "id": "2026-12-13|k10-mitarbeiter-refus-antr-kraftstoffrepository-einreichen#deckung",
+      "tor": "kraftstoffRepository.einreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M10#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Tobias Reim le 2026-12-13 au plan ; aucune Schicht de Tobias Reim le 2026-12-13 au plan"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-13|mitarbeiter|kraftstoff-vor-bestaetigung|B08-M10#woche3",
@@ -127,6 +164,13 @@
       "zitat": "Chat : le geste ne nomme pas la conversation"
     },
     {
+      "id": "2026-12-13|k10-lnb-refus-lohn#deckung",
+      "tor": "lohnKlaerungRepository.anlegen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
+    },
+    {
       "id": "2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3",
       "tor": "chatRepository.dispoSenden",
       "verdict": "FAIL",
@@ -134,28 +178,28 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : keinRecht"
     },
     {
-      "id": "2026-12-13|einsatzleiter|plan-checkliste-lesen|KW51-B08#woche3",
+      "id": "2026-12-13|einsatzleiter|plan-checkliste-lesen|KW01-2027-B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kasten B08, trois lignes » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « cinq positions » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « information de la Fahrgemeinschaft » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « deux lignes offen, une geplant · nicht bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « une ligne par article planifié avec son Eigentum »"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-13|einsatzleiter|fuhrpark-lesen|KA-VT2603#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 ouverte » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt B08 du 14.12 inchangée »"
+      "zitat": "7 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 ouverte » (états vus : offen) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt B08 du 04.01 inchangée »"
     },
     {
-      "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW51-M10#woche3",
+      "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
       "tor": "rueckRepository.erinnern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen ») ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (500 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))"
+      "zitat": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (461 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))"
     },
     {
-      "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-1512-M16#stoerung",
+      "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
       "tor": "planungRepository.writeWeek",
       "verdict": "MONDE",
       "klasse": null,
@@ -173,7 +217,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 6 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 15 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)"
     },
     {
       "id": "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung",
@@ -187,123 +231,90 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : erledigt, offen)"
+      "zitat": "9 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen, erledigt)"
     },
     {
-      "id": "2026-12-13|einsatzleiter|aufgabe-lesen|M16#stoerung",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "199 ligne(s) au cloche, aucune ne porte « Aufgabe » (états vus : ungelesen, gelesen)"
-    },
-    {
-      "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-1512-M16#stoerung",
+      "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung",
       "tor": "planungRepository.writeWeek",
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
     },
     {
-      "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-1512#stoerung",
+      "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-0401#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen »"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-13|teamleiter|glocke-lesen|plan-B08#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer »"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
       "tor": "chatRepository.alsGelesen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « 0 non lu ») ; ma:chat (0 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée ») ; msgs (0 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu »)"
+      "zitat": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « 0 non lu » (états vus : gesendet)) ; ma:chat (3 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée » (états vus : gesendet)) ; msgs (3 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu » (états vus : gesendet))"
     },
     {
-      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M10#woche3",
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M10#woche3",
       "tor": "bestaetigungRepository.wocheBestaetigen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
-      "id": "2026-12-13|einsatzleiter|unbest-lesen|KW51-B08#woche3",
+      "id": "2026-12-13|einsatzleiter|unbest-lesen|KW01-2027-B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 0 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt »"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-13|einsatzleiter|kontrolle-vorbereiten|B08#woche3",
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
     },
     {
       "id": "2026-12-13|einsatzleiter|kontrolle-nochmal|B08#woche3",
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
     },
     {
       "id": "2026-12-13|qm|kontrolle-refus|B08#woche3",
       "tor": "dokumentAblage.nachfuehren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 »)"
+      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan) ; plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan)"
     },
     {
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "500 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 500 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+      "zitat": "462 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 462 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
     }
   ],
   "injouables": {
     "ausgeschlossen": 0,
-    "fehlerhaft": {
-      "essai interdit sans ancre": 17,
-      "basis fautif": 17,
-      "WRONG ACTOR sans basis": 17
-    },
-    "beispiele": [
-      {
-        "id": "2026-12-13|k10-mitarbeiter-refus-heute-nichtkonformitaetenrepository-erfassen#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      },
-      {
-        "id": "2026-12-13|k10-projektmanager-refus-fahrgemeinschaft#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      },
-      {
-        "id": "2026-12-13|k10-fahrgemeinschaft-refus-entscheidung#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      },
-      {
-        "id": "2026-12-13|k10-verwaltung-refus-nichtkonformitaet-abschluss#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      },
-      {
-        "id": "2026-12-13|k10-mitarbeiter-refus-antr-kraftstoffrepository-einreichen#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      }
-    ]
+    "beispiele": []
   },
   "vergleich": {
     "PASS": 0,
-    "A": 9,
+    "A": 11,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 24,
-    "OFFEN": 37
+    "M": 26,
+    "OFFEN": 35
   }
 }

@@ -5102,7 +5102,11 @@
             "geh": "psakleidung"
           },
           {
-            "klick": ".sec button.btn-ghost.sm"
+            "klick": "[data-testid^=\"psa-lieferung-zurueck-\"]"
+          },
+          {
+            "fuelle": ".frage-box textarea.frage-voll",
+            "wert": "$eingabe.grund"
           },
           {
             "bestaetige": true

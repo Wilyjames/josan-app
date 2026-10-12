@@ -25,7 +25,8 @@
       "kontrollen": [ "RÜCKWEG", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|ligne-hors-drehbuch-retrait", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge ; ce geste ne corrige que le STAGING reel avant l'ecran" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/legacy/App.jsx:9566 delP(bi,pi,d) : le bouton de la corbeille (App.jsx:10682, <button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>x</button>) n'a ni data-anker ni data-testid. Le seul repere du Kasten est le champ de nom voisin (NamensWahl anker=\"k2-gemeldet\", App.jsx:10561), partage par TOUTES les lignes de TOUS les Kaesten (pas unique par pi) : il situe l'ecran, jamais la ligne a retirer. Aucune ancre reelle ne couvre ce pas : excusee plutot qu'inventee." },
+      "rezept": { "anker": ["k2-gemeldet"], "quelle": "App.jsx:10561 (NamensWahl anker=\"k2-gemeldet\") : seule ancre reelle de ce Kasten (verifiee sur le socle 3b96d032b) ; elle verifie que l'ecran du Kasten est atteint, elle ne designe pas la ligne a retirer." },
       "text": "Einsatzleiter retire par la corbeille de la cellule la ligne M01/B05 06:00-18:00, laissee par un tour precedent du jour 1 du LAUF 3 (Kasten 0, 26.11.2026)."
     },
     {
@@ -41,7 +42,8 @@
       "kontrollen": [ "RÜCKWEG", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|ligne-hors-drehbuch-retrait", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge ; ce geste ne corrige que le STAGING reel avant l'ecran" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/legacy/App.jsx:9566 delP(bi,pi,d) : le bouton de la corbeille (App.jsx:10682, <button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>x</button>) n'a ni data-anker ni data-testid. Le seul repere du Kasten est le champ de nom voisin (NamensWahl anker=\"k2-gemeldet\", App.jsx:10561), partage par TOUTES les lignes de TOUS les Kaesten (pas unique par pi) : il situe l'ecran, jamais la ligne a retirer. Aucune ancre reelle ne couvre ce pas : excusee plutot qu'inventee." },
+      "rezept": { "anker": ["k2-gemeldet"], "quelle": "App.jsx:10561 (NamensWahl anker=\"k2-gemeldet\") : seule ancre reelle de ce Kasten (verifiee sur le socle 3b96d032b) ; elle verifie que l'ecran du Kasten est atteint, elle ne designe pas la ligne a retirer." },
       "text": "Einsatzleiter retire la ligne M03/B01 06:00-12:00 (Kasten 1), laissee par un tour precedent du jour 1 du LAUF 3 (26.11.2026)."
     },
     {
@@ -58,7 +60,8 @@
       "kontrollen": [ "RÜCKWEG", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|ligne-hors-drehbuch-retrait", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge ; ce geste ne corrige que le STAGING reel avant l'ecran" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/legacy/App.jsx:9566 delP(bi,pi,d) : le bouton de la corbeille (App.jsx:10682, <button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>x</button>) n'a ni data-anker ni data-testid. Le seul repere du Kasten est le champ de nom voisin (NamensWahl anker=\"k2-gemeldet\", App.jsx:10561), partage par TOUTES les lignes de TOUS les Kaesten (pas unique par pi) : il situe l'ecran, jamais la ligne a retirer. Aucune ancre reelle ne couvre ce pas : excusee plutot qu'inventee." },
+      "rezept": { "anker": ["k2-gemeldet"], "quelle": "App.jsx:10561 (NamensWahl anker=\"k2-gemeldet\") : seule ancre reelle de ce Kasten (verifiee sur le socle 3b96d032b) ; elle verifie que l'ecran du Kasten est atteint, elle ne designe pas la ligne a retirer." },
       "text": "Einsatzleiter retire la ligne M05/B01 06:00-12:00 (Kasten 1), laissee par un tour precedent du jour 1 du LAUF 3 (26.11.2026)."
     },
     {
@@ -74,7 +77,8 @@
       "kontrollen": [ "RÜCKWEG", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|ligne-hors-drehbuch-retrait", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge ; ce geste ne corrige que le STAGING reel avant l'ecran" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/legacy/App.jsx:9566 delP(bi,pi,d) : le bouton de la corbeille (App.jsx:10682, <button className=\"edp-del\" onClick={()=>delP(bi,pi,d)}>x</button>) n'a ni data-anker ni data-testid. Le seul repere du Kasten est le champ de nom voisin (NamensWahl anker=\"k2-gemeldet\", App.jsx:10561), partage par TOUTES les lignes de TOUS les Kaesten (pas unique par pi) : il situe l'ecran, jamais la ligne a retirer. Aucune ancre reelle ne couvre ce pas : excusee plutot qu'inventee." },
+      "rezept": { "anker": ["k2-gemeldet"], "quelle": "App.jsx:10561 (NamensWahl anker=\"k2-gemeldet\") : seule ancre reelle de ce Kasten (verifiee sur le socle 3b96d032b) ; elle verifie que l'ecran du Kasten est atteint, elle ne designe pas la ligne a retirer." },
       "text": "Einsatzleiter retire la seule ligne du Kasten 5/B02 (M06, sans heure ni fonction), laissee par un tour precedent du jour 1 du LAUF 3 (26.11.2026)."
     },
     {
@@ -90,7 +94,8 @@
       "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
       "text": "Einsatzleiter reprend la confirmation de Schicht de M01 pour la semaine du 23.11, posee par un tour precedent du jour 1 du LAUF 3."
     },
     {
@@ -106,7 +111,8 @@
       "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
       "text": "Einsatzleiter reprend la confirmation de Schicht ET la Wochenbestätigung de M02 pour la semaine du 23.11, un seul appel effacant les deux (meme cle de semaine)."
     },
     {
@@ -122,7 +128,8 @@
       "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
       "text": "Einsatzleiter reprend la confirmation de Schicht de M03 pour la semaine du 23.11, posee par un tour precedent du jour 1 du LAUF 3."
     },
     {
@@ -138,7 +145,8 @@
       "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
       "text": "Einsatzleiter reprend la confirmation de Schicht de M04 pour la semaine du 23.11, posee par un tour precedent du jour 1 du LAUF 3."
     },
     {
@@ -154,7 +162,8 @@
       "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|einsatzleiter|bestaetigung-zuruecknehmen", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/bestaetigung/repository.js:349 bestaetigungRepository.zuruecknehmen(tag,name,grund) : dans src/legacy/App.jsx (WhatsAppExport, vue view===\"wa\"), ni la ligne de la personne (bouton className=\"wax-row\", App.jsx:12750) ni le bouton qui l'ouvre (App.jsx:12769, onClick={()=>rueckName(cur)}) ne portent de data-anker ou data-testid. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker ni anker= trouvee autour du board WhatsAppExport (App.jsx:12420-12800, grep exhaustif) : le gabarit reste absent plutot que faux." },
       "text": "Einsatzleiter reprend la confirmation de Schicht de M05 pour la semaine du 23.11, posee par un tour precedent du jour 1 du LAUF 3."
     },
     {
@@ -170,7 +179,8 @@
       "kontrollen": [ "RÜCKWEG", "MISSING REASON", "GOOD ACTOR" ],
       "deckt": [ "funktion:J0|gf|vorschuss-ablehnen", "kontrolle:RÜCKWEG" ],
       "banc": { "spielbar": false, "motif": "le monde en memoire du banc part vierge" },
-      "ecran": { "spielbar": true },
+      "ecran": { "spielbar": false, "motif": "porte src/modules/antraege/repository.js:447 antragBearbeiten({id,status:'abgelehnt',notiz,bearbeitetVon}) : dans src/modules/antraege/components/SonstigeAntraegeBereich.jsx (vue view===\"antr\"), aucun element du composant ne porte data-anker (grep exhaustif, 0 resultat) ; le bouton Ablehnen (l.221-224, onClick={() => wrap(\"abgelehnt\")}) et le champ notiz qu'il exige (l.201) n'en ont pas. Aucune ancre reelle ne couvre ce pas, meme a blanc : excusee plutot qu'inventee." },
+      "rezept": { "anker": [], "quelle": "aucune ancre data-anker dans tout SonstigeAntraegeBereich.jsx (grep exhaustif, 0 resultat) : le gabarit reste absent plutot que faux." },
       "text": "Gf rejette avec motif le Vorschuss de 300 EUR de M01 (id i50wzu2), depose par un tour precedent du jour 1 du LAUF 3 ; l'objet reste visible au statut « abgelehnt », aucune porte ne l'efface."
     }
   ],

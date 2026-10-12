@@ -27,6 +27,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `p5.mjs` | Les écrans P5 n'ont pas d'adresse : leur vue hôte et les ancres de leur porte, lues dans l'app |
 | `leseplan.mjs` | Qui lit quel P5, à quel passage, après quel geste : le plan de lecture de la fenêtre, pour la phase F |
 | `schirmnamen.mjs` | Les noms d'écran du Drehbuch, lus dans l'inventaire de l'app : l'id, le titre allemand, l'onglet, le P5, la cloche |
+| `probe.mjs` | La répétition à sec, SANS navigateur : des jours entiers joués sur la doublure, pour arriver au PC sans faute évitable |
 | `netz.mjs` | La garde réseau du jeu à blanc, scellée : seule la copie figée répond, tout le reste est abandonné et noté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
@@ -172,10 +173,44 @@ Les pas :
 | `{ "waehle": "<ancre>", "text": "…" }` | Une liste, JosanWahl ou native ; ou `"rang": n`, ou `"wert": "…"` (le `data-wert` de l'option) | arrêt |
 | `{ "taste": "Enter" }` | Une touche | arrêt |
 | `{ "bestaetige": true }` | La boîte de question de l'app : le mot demandé, puis le bouton principal | arrêt |
+| `{ "lade": "<ancre>", "name": "<nom.pdf>", "typ": "<type mime>" }` | Déposer un fichier dans un `input[type=file]`, même caché | n'agit pas à blanc |
+| `{ "zeichne": "<ancre>" }` | Un trait, pour une signature sur canvas | n'agit pas à blanc |
 | `{ "warte": "<ancre>" }` | Attendre une ancre | joué |
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
 
 Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
+
+**Et `${eingabe.<chemin>}` s'interpole À L'INTÉRIEUR de la chaîne**, depuis le 12.10 au soir. Mesure de CET : sur quinze portes sondées, treize étaient bloquées par la **structure** et non par les ancres, parce qu'une ligne de liste se vise par un sélecteur composé — `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]` (`WoerterbuchSchirm.jsx:56-64`), `mlv-storno-${eingabe.id}` (`MaterialLageVerbrauch.jsx:421-437`) — et la forme entière ne valait que pour une chaîne entière. Les deux formes coexistent, et elles ne font pas la même chose : `"$eingabe.n"` **garde le type** de la valeur (un nombre reste un nombre), `"${eingabe.n}"` rend une chaîne.
+
+`zustand` se résout comme l'ancre et la valeur, ce qui fait servir **un seul gabarit au retrait et à la rendue** (`{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`, la case cochée avant le clic, décochée après), et l'état attendu se dit dans les deux sens : `checked` comme `unchecked` (de même `unselected`, `unpressed`, `unexpanded`), lus dans les attributs et jamais dans un mot seul.
+
+**Un chemin cité qui ne se lit pas ne devient jamais du vide** : une ancre à trou cliquerait la mauvaise ligne, ou rien, et on appellerait ça un vert. Trois gardes : `pruefeSchritte` le dit **avant le premier clic** quand on lui donne `eingabe` ; le joueur transforme le refus en cause `rezept` au lieu de lever au milieu du geste ; et `fehlendeWerte` compte les chemins cités **en plus** de `braucht`, si bien qu'un gabarit qui cite `${eingabe.id}` l'exige sans que son auteur ait à le répéter.
+
+### Ce qui est servi est confronté au manifeste, avant toute mesure
+
+`manifestPruefen` vérifie la copie **sur le disque**, et ne dit rien de ce qu'un serveur répond. Un Vite oublié sur le port, une copie d'avant, ou un serveur lancé depuis un autre arbre répondent tout aussi bien sur `lauf4.staging.localhost:4609` — et on signerait un vert sur l'app de quelqu'un d'autre. La fenêtre Plugin l'a payé le 13.10 sur son propre terrain : son volet d'aperçu, lancé par NOM, servait l'arbre du checkout principal, **1 477 670 octets contre 1 628 911 attendus**, et quatre marqueurs à zéro occurrence.
+
+Son terrain n'est pas celui de ce lot (un Vite avec `?dev=dispo`, pas la copie figée : `?dev=dispo` y est mort, le build de production fermant `harnischKonto` par `import.meta.env.DEV`), mais la discipline l'est : **on vérifie par marqueur AVANT de mesurer.** Et comme la copie est figée, le marqueur est le meilleur possible — le sha256 du **morceau d'entrée tel qu'il est servi**, confronté à `KOPIE-MANIFEST.json`. Le joueur le fait **avant d'ouvrir un navigateur**, et refuse de démarrer sinon, en nommant les deux empreintes.
+
+Deux autres précautions tiennent déjà, et il vaut la peine de dire pourquoi : « Profil wählen » n'est pas l'app, donc `ankommen` traverse cette porte quand une seule tuile s'offre et **refuse de deviner** quand il y en a plusieurs (`« Profil wählen » offre N tuiles : le profil à choisir n'est pas nommé`) ; et le premier chargement se paie avant la montre, avec son budget propre (`--erste-ms`, 180 000 par défaut, là où 90 s était un pari — la fenêtre Plugin a mesuré 110 s pour un premier chargement, sur un Vite à froid et non sur la copie servie depuis le disque).
+
+### La répétition à sec, sans navigateur
+
+Le jeu à blanc réel (`spielen.mjs --trocken`) demande trois choses qui vivent sur le PC de Wilfrid et nulle part ailleurs : la copie figée servie en local, les trente états de session, et un Chrome. `probe.mjs` ne les remplace pas : il joue les **mêmes jours sur la doublure**, pour qu'on arrive au PC sans traîner une faute qui n'avait pas besoin d'un navigateur pour se voir.
+
+```
+node scripts/v10/lauf4/ecran/probe.mjs --ab 2026-12-10 --bis 2026-12-16
+node scripts/v10/lauf4/ecran/probe.mjs --tag 2026-12-14
+node scripts/v10/lauf4/ecran/probe.mjs                 # les 28 jours
+```
+
+**Ce qu'il prouve** : l'ordre du jour sur le vrai Drehbuch ; un compte par acteur et par lecteur, trois contextes au plus, l'état relu et réécrit ; l'arrivée sur l'écran de chaque geste et de chaque lecteur par les adresses de l'app (les P5 par leur porte) ; les pas résolus et joués dans l'ordre, aucun clic qui agit ; la garde réseau posée sur chaque contexte et **zéro requête sortie** ; une ligne BEWEIS par geste, et la cause de chaque rouge.
+
+**Ce qu'il ne prouve pas, et il faut le lire avant d'y croire** : la scène est construite **depuis le geste lui-même**. Chaque ancre que le geste nomme est déclarée présente, et chaque valeur attendue est déclarée telle quelle. Donc une ancre qui n'existe pas dans la vraie app passe ici, et une valeur fausse passe ici. **Tout rouge rendu par cette répétition est une faute du Drehbuch ou de l'exécuteur, jamais de l'app ; et un vert ne dit rien de l'app.**
+
+Un pas peut nommer un **sélecteur CSS** au lieu d'une ancre de la maison (`.btn-addp`, `.kf-entry.antr-vorschuss`) : l'exécuteur les accepte par construction, et la doublure porte une chaîne de classes sur un élément. Un sélecteur de descendance ou un `:nth-of-type` demanderait de maquetter le DOM de l'app, ce qui ferait de la répétition un décor : ceux-là sont **comptés à part** (`unlesbar` dans le rapport), et les gestes qui les nomment ne sont pas traversés ici.
+
+Mesuré le 12.10 au soir, sur le socle `0e7437f88` : **les sept jours du 10 au 16.12, 761 gestes, 740 traversés (ANKER_OK), 13 SKIP annoncés, 8 BLOCKED**, tous sur le 15.12 et tous de cause `rezept` (les huit que le juge donne déjà à reprendre). **Zéro requête sortie, sur les sept jours.** Sur les 28 jours : 7 267 gestes, 2 487 traversés, 3 121 BLOCKED/`rezept`, 1 455 SKIP annoncés, 204 ANKER_FEHLT, et zéro requête sortie. Le code de sortie vaut 1 tant que ces huit-là n'ont pas leur recette. La sortie est `docs/AUTOPILOT/VT2609/LAUF-4/PROBE-TROCKEN.json`.
 
 ### La garde réseau de la connexion, et les jours que les outils balaient
 
@@ -198,6 +233,8 @@ Mesuré sur les dix gestes du `J0-PLAN.json` de M5 : **zéro faute de schéma** 
 Un exécuteur générique qui devine un clic est pire qu'un exécuteur qui s'arrête : il clique dans le monde du test, et son vert ne veut plus rien dire. Quand aucun des trois chemins ci-dessus ne mène à des pas, le geste est **refusé**, cause `rezept`, classe I, et le refus (`rezeptFehlt`) dit lequel a été essayé, pourquoi il n'a pas abouti, et quoi écrire. **Le joueur et le juge le disent mot pour mot** : `pruefen.mjs` rend le même texte, sans navigateur.
 
 Les quatre improvisations sont nommées dans le refus lui-même, pour qu'on ne les propose plus : par l'id du geste, par les mots de son `text`, par le nom de sa porte (hors du cas où **un seul** gabarit la déclare), et par la lecture au vol d'une recette puppeteer de la maison. Une famille nommée et inconnue n'est pas une invitation à choisir : le joueur ne retombe pas sur la recherche par la porte. Une valeur `braucht` qui manque ne devient jamais du vide. Et un geste qui ne nomme pas une seule ancre ne se traverse **même pas à blanc** : le refus le dit.
+
+**L'ancre de l'action retombe sur le gabarit de la porte.** Un essai interdit engendré n'hérite pas de l'ancre du geste de scénario qui joue la même porte : son générateur ne la lui recopie pas. Depuis le 12.10 au soir, `aktionsAnker` la cherche en dernier recours dans le gabarit de sa famille ou de sa porte (`ecran/rezepte/`). Ce n'est pas une devinette : un gabarit qui déclare une porte dans son champ `toren` DIT que ses pas la jouent, le geste garde le dernier mot avec sa propre ancre, et deux gabarits qui se disputent une porte n'en fournissent aucune. La faute nomme désormais ses trois sources.
 
 Le compte du juge ne dépend pas du texte du refus : « ce geste ne se joue qu'à blanc » se décide par les faits (une porte, aucun pas trouvé, au moins une ancre), par `nurTrockenSpielbar`. Un refus peut donc se reformuler sans fausser un compte.
 
@@ -227,6 +264,12 @@ L'échelle **enrichit, elle ne refuse pas** : l'autorité de ce qui est adressab
 | `QR-Verfolgung` | Que l'app n'en connaît ni l'id, ni le titre, ni l'onglet, ni l'écran P5 |
 
 Mesuré avant et après la pose, dans la même mesure : **9 577 noms résolus sur 13 942 (68,7 %) avant, 13 218 après (94,8 %)**, soit 3 641 noms gagnés et **aucun perdu** (l'id passe en premier, donc rien de ce qui se résolvait ne s'est cassé). Les 724 qui restent tiennent sur **cinq refus nommés** : 192 occurrences où le geste dit lui-même qu'il n'y a pas d'écran (24 formulations), et 532 sur **25 noms distincts**. Le premier refus couvre ces deux cas, d'où six lignes pour cinq raisons : 192 où le geste dit lui-même qu'il n'y a pas d'écran (ils doivent porter `ecran.spielbar: false`), 316 sur 18 noms que l'app ne connaît pas, 118 sections de menu, 43 débuts de titre, 34 titres ambigus, 21 onglets nommés sous un autre profil.
+
+**Déposer un fichier, et signer.** Le DSL n'avait ni dépôt ni trait, et 62 gestes en dépendaient (`belegEinreichen` 35, `dokumentAblage.unterschreiben` 13, `urlaubVorlageSetzen` 8, `belegErgaenzen` 6). `{ "lade": "<ancre>", "name": "Urlaubsantrag-Vorlage-2026.pdf" }` pose le fichier dans le champ **sans boîte de dialogue du système**, et sans chercher un élément visible : l'app cache ses `input[type=file]` derrière un bouton, et un champ caché ne se clique pas. **Le fichier est fabriqué en mémoire** : le geste nomme le nom et le type, l'exécuteur fabrique le plus petit contenu valide de ce type (un PDF d'une page, un PNG de 1×1, sinon du texte). Rien à versionner, rien à trouver sur le PC. `{ "zeichne": "<ancre>" }` trace le plus court trait qui compte comme une signature, en travers du quart central de l'élément, parce qu'un clic ne laisse rien sur un canvas. Les deux **agissent**, donc ne se jouent jamais à blanc.
+
+**Le double clic quand une confirmation suit.** `DOUBLE CLICK` faisait un vrai double clic sur le dernier clic qui agit. Quand ce clic ouvre une boîte de question, le second clic tombe sur le voile de la boîte, et ce voile l'**annule** (`.modal-bg` rend `onAbbrechen` quand la cible est lui-même, `Bestaetigen.jsx:76-77`) : le geste se terminait par une annulation, et on l'appelait un double clic joué. Quand un pas `bestaetige` suit le clic, le « deux fois » se joue donc en **rejouant le clic et sa confirmation** — ce que le contrôle veut savoir de toute façon : une seconde demande, confirmée, double-t-elle le fait ? Quand le dernier clic qui agit est déjà celui de la boîte, rien ne change : c'est bien un vrai double clic.
+
+**`braucht` ne se juge que sur les pas qui seront joués.** Un essai interdit ne joue jamais les pas du gabarit : `verbotSpielen` ne prend que les pas propres du geste et l'ancre de l'action. Lui réclamer les valeurs du gabarit le faisait tomber de jouable à fautif pour des pas que personne ne jouera. Et **une chaîne vide n'est pas une absence** : un contrôle `MISSING REASON` porte exprès `grund: ""` pour prouver que l'app refuse sans motif.
 
 ### Un écran P5 n'a pas d'adresse, il a une porte
 
@@ -300,6 +343,8 @@ Le joueur relit la page dans l'ordre et rend la première cause qui manque : `si
 | `--basis-loeschen` | Permettre un DELETE sans annulation constatée |
 | `--fortsetzen` | Reprendre un jour |
 | `--timeout-ms N` | Le délai des assertions qui réessaient (15 000 par défaut) |
+| `--erste-ms N` | Le budget du PREMIER chargement de l'app (180 000 par défaut) : il se paie avant la montre |
+| `--kopie D` | Le dossier de la copie figée, pour confronter au manifeste ce que le serveur sert |
 
 ## Les bancs
 

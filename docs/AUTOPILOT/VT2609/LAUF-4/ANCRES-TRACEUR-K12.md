@@ -1,0 +1,235 @@
+# Le traceur industrialisé sur les 171 portes sans ancre connue (ANCRES-ESSAIS-INTERDITS-K12.md)
+
+12.10.2026. Réponse à la réattribution de la coordination (fenêtre « État du test ») après le renfort conversion du 04.12 : industrialiser le traceur « handler JSX → data-anker réel » sur les 171 portes de `ANCRES-ESSAIS-INTERDITS-K12.md`, au socle (toute la chaîne de modules, pas un seul jour). Le traceur reste en LECTURE : il ne pose rien dans l'app ni dans un Drehbuch, il PROUVE ou il dit « non prouvé ».
+
+Base : `origin/v2-socle` à `0e7437f88`, branche `lauf4-k16v-video`. Le traceur et son journal de travail vivent dans mon scratchpad, hors dépôt ; seul ce document et le JSON qui l'accompagne (`ANCRES-TRACEUR-K12.json`) sont livrés.
+
+## Les 33 « sans ancre dans l'app » — famille « écrans à construire » (décision de Wilfrid)
+
+Vérifié à la main, élargi à tout `src/` : aucun écran n'appelle ces 33 portes (certaines n'ont qu'un semis/migration, qu'un passage automatique, ou qu'un composant jamais importé comme appelant). Ce ne sont pas des ancres à chercher plus longtemps ; la coordination les route comme la même famille que les 17 jamais câblés de l'après-test. Une ligne chacune, pour lire la décision d'un regard.
+
+| Porte | Module | Le geste voudrait… | Porte définie (fichier:ligne) |
+|---|---|---|---|
+| `auditMappeRepository.befundSetzen` | data | Enregistrer le constat (stand) d'un point d'audit sur une pièce de la Mappe (betra, sicherungsplan, kontrolle, matériel) | `src/data/repositories/auditMappe.js:229` |
+| `auditMappeRepository.gleisSetzen` | data | Enregistrer la Gleissicherung d'une Baustelle dans la Mappe d'audit (plan attendu/posé, postes et habilitations) | `src/data/repositories/auditMappe.js:257` |
+| `auditMappeRepository.umfangSetzen` | data | Fixer le périmètre d'une Mappe d'audit (les Baustellen, la période) | `src/data/repositories/auditMappe.js:192` |
+| `auditMappeRepository.wiederherstellen` | data | Rétablir une Mappe d'audit retirée ; le motif du retrait reste au Verlauf | `src/data/repositories/auditMappe.js:320` |
+| `auditMappeRepository.zurueckziehen` | data | Retirer une Mappe d'audit créée par erreur, avec motif | `src/data/repositories/auditMappe.js:300` |
+| `befundRepository.befundWiedereroeffnen` | statistik | Rouvrir un Befund clos, motif obligatoire | `src/modules/statistik/befunde.js:234` |
+| `befundRepository.befundZuruecknehmen` | statistik | Retirer un Befund posé à tort ; il reste marqué, jamais effacé | `src/modules/statistik/befunde.js:168` |
+| `distanzRepository.entfernenWo` | einsatzsteuerung | Retirer en masse les distances correspondant à un filtre donné, motif obligatoire | `src/modules/einsatzsteuerung/repository.js:319` |
+| `dokumentAblage.speichern` | lib | Mettre à jour un brouillon de fiche déjà composée (refuse un document figé/signé) | `src/lib/dokument/ablage.js:563` |
+| `dokumentationRepository.archivieren` | dokumentation | Archiver une Dokumentation (dépose le PDF au Datencenter) | `src/modules/dokumentation/repository.js:1031` |
+| `dokumentregisterRepository.ablegen` | datencenter | Déposer une fiche au registre de documents (rejoué = complète, ne recrée rien) | `src/modules/datencenter/registerRepository.js:221` |
+| `dokumentregisterRepository.ablegenViele` | datencenter | Déposer plusieurs fiches au registre en un seul passage (le semis les y range) | `src/modules/datencenter/registerRepository.js:297` |
+| `dokumentregisterRepository.ficheZuruecknehmen` | datencenter | Retirer une fiche du registre, motif obligatoire | `src/modules/datencenter/registerRepository.js:268` |
+| `dokumentregisterZeigerRepository.zeigerSchliessen` | datencenter | Clôturer un rattachement (Zeiger) entre une pièce et son dossier, motif obligatoire | `src/modules/datencenter/planAusfuehrung.js:58` |
+| `dokumentregisterZeigerRepository.zeigerSetzen` | datencenter | Poser un rattachement (Zeiger) entre une pièce du registre et un dossier | `src/modules/datencenter/registerRepository.js:348` |
+| `dokumentregisterZeigerRepository.zeigerSetzenViele` | datencenter | Poser plusieurs rattachements (Zeiger) en un seul passage (le semis les y range) | `src/modules/datencenter/registerRepository.js:484` |
+| `dokumentregisterZeigerRepository.zeigerWiederOeffnen` | datencenter | Rouvrir un rattachement (Zeiger) clos, motif obligatoire | `src/modules/datencenter/registerRepository.js:425` |
+| `fahrgemeinschaftRepository.fahrerZurueck` | fahrgemeinschaft | Annuler un constat « conducteur absent », le conducteur reprend sa place | `src/modules/fahrgemeinschaft/repository.js:478` |
+| `fahrgemeinschaftenRepository.fahrerAusgefallen` | fahrgemeinschaft | Signaler un conducteur absent (variante du profil fahrgemeinschaft) | `src/modules/fahrgemeinschaft/repository.js:1037` |
+| `fahrgemeinschaftenRepository.fahrerZurueck` | fahrgemeinschaft | Annuler le constat « conducteur absent » (variante du profil fahrgemeinschaft), notification incluse | `src/modules/fahrgemeinschaft/repository.js:1074` |
+| `fgVorschlagRepository.entfernen` | fahrgemeinschaft | Retirer une proposition de covoiturage, motif obligatoire | `src/modules/fahrgemeinschaft/repository.js:688` |
+| `kettenRepository.schrittWiederholen` | lib | Reprendre une étape de chaîne échouée ou bloquée, sans recréer le remplacement | `src/lib/ketten/repository.js:879` |
+| `koordinationRepository.entscheidungAblehnen` | koordination | Rejeter la décision attendue sur un fait (le refus formel, distinct de reporter ou clôturer) | `src/modules/koordination/hooks.js:115` |
+| `materialRepository.verbrauchsartSetzen` | material | Marquer un article consommé comme durable, soldé, ou revenir au défaut (non précisé) | `src/modules/material/hooks.js:75` |
+| `nichtkonformitaetenRepository.erklaerungAnfordern` | lib | Demander une explication à une personne sur une non-conformité | `src/lib/audit/nichtkonformitaeten.js:716` |
+| `nichtkonformitaetenRepository.erklaerungZurueckziehen` | lib | Retirer une demande d'explication pas encore répondue, motif obligatoire | `src/lib/audit/nichtkonformitaeten.js:755` |
+| `nichtkonformitaetenRepository.korrekturMelden` | lib | Déclarer qu'une correction a été faite (ne dit pas si elle a marché, ne ferme rien) | `src/lib/audit/nichtkonformitaeten.js:625` |
+| `nichtkonformitaetenRepository.massnahmeZurueckziehen` | lib | Retirer une mesure corrective déclarée, motif obligatoire | `src/lib/audit/nichtkonformitaeten.js:596` |
+| `nichtkonformitaetenRepository.wiedereroeffnen` | lib | Rouvrir une non-conformité clôturée, motif obligatoire | `src/lib/audit/nichtkonformitaeten.js:822` |
+| `todoRepository.aufgabeErinnerungenSenden` | todo | Envoyer les rappels dus pour les tâches en retard | `src/modules/todo/repository.js:97` |
+| `todoRepository.aufgabeErinnerungenZuruecknehmen` | todo | Retirer un rappel envoyé par erreur, motif obligatoire | `src/modules/todo/repository.js:131` |
+| `unterkunftVertragRepository.aendern` | unterkunft | Modifier un contrat de logement existant (patch de champs) | `src/modules/unterkunft/repository.js:1228` |
+| `unterkunftZahlungRepository.planen` | unterkunft | Planifier un paiement de logement pour un mois (anti-doublon par contrat+mois) | `src/modules/unterkunft/repository.js:1342` |
+
+## Le compte, sur les 171
+
+| État | Portes | Ce que ça veut dire |
+|---|---|---|
+| **RÉSOLU** | 41 | Ancre vérifiée en source, à la main, preuve `fichier:ligne` |
+| **CHAÎNE NON RÉSOLUE** | 97 | Un appel réel de la porte existe (fichier:ligne donné) ; 49 déjà vérifiées à la main (constat écrit — le plus souvent « bouton réel, aucune ancre posée »), 48 restantes au même traitement |
+| **SANS ANCRE DANS L'APP** | 33 | Aucun appel de cette porte nulle part dans `src/`, même élargi à tout l'arbre : famille « écrans à construire », routée ci-dessus |
+
+Le fichier `ANCRES-TRACEUR-K12.json` porte les 171 entrées complètes. Les tableaux ci-dessous en sont la vue lisible.
+
+## Ce que le traceur fait, et comment il a été tenu honnête
+
+Pour chaque porte, le traceur part de `src/diagnose/gate-sweep.json` (repository, module, fichier, ligne de la définition), cherche l'appel réel de cette fonction dans le module (puis, à défaut, dans tout `src/`), remonte de gestionnaire en gestionnaire (`onClick={…}`, prop transmise `x={handler}`, clé d'objet `onX: handler`) jusqu'au premier `data-anker` ou `anker=` rencontré, et rend soit une ancre, soit la trace de ce qu'il a essayé.
+
+**Trois fautes trouvées DANS LE TRACEUR LUI-MÊME en le vérifiant à la main, corrigées avant toute livraison :**
+
+1. Un gestionnaire choisi par PROXIMITÉ DE TEXTE plutôt que par CONTENANCE RÉELLE : un appel vraiment en ligne (sans nom), proche d'un gestionnaire nommé plus haut mais SANS lien avec lui, se faisait attribuer l'ancre de ce gestionnaire étranger (`verwaltungRepository.dokumentWiederherstellen` aurait pris l'ancre de `dokumentPruefen`). Corrigé : un gestionnaire ne compte que si son appel tombe VRAIMENT entre ses accolades (comptées, pas devinées).
+2. Un ternaire `condition ? null : gestionnaire` lu comme une transmission `clé: gestionnaire`, avec `null` pris pour le nom de la clé, puis `null` retracé comme un identifiant JSX (il l'est, partout) : `baremRepository.wechseln` se faisait attribuer une ancre sans rapport. Corrigé : les mots clés JS (`null`, `undefined`, `true`…) sont exclus.
+3. Un verbe partagé par PLUSIEURS repositories (`aendern` : sept repositories, `freigeben` : cinq, `speichern` : trois — mesuré dans `gate-sweep.json`) : une recherche élargie à tout le module, faute de l'appel exact, empruntait le bouton d'un AUTRE repository portant le même verbe. Corrigé : un verbe partagé ne se cherche plus qu'au mot pour mot `repository.fonction(` ; seul un verbe UNIQUE à un seul repository peut passer par un alias de la maison (`vw.` pour `verwaltungRepository`, confirmé dans `src/modules/verwaltung/hooks.js`).
+
+Chaque porte retenue « RÉSOLUE » a en plus été relue à la main, source ouverte, après ce nettoyage — pas seulement passée par l'outil. Pour les « chaîne non résolue » déjà vérifiées, quatre constats reviennent : (a) le bouton réel existe mais ne porte aujourd'hui NI `data-anker` NI `data-testid` — rien ne s'est perdu, rien n'a jamais été posé ; (b) la porte n'a pas de clic propre, elle arrive en EFFET SECONDAIRE d'un autre geste déjà ancré (dupliquer un jour, retirer un salarié, clôturer un mois, affecter un LN depuis le Datencenter) ; (c) `data-geste` existe sur le bouton mais n'est PAS une forme que le juge reconnaît (seuls `data-anker`, `data-testid` et `#id` le sont) ; (d) PLUSIEURS portes partagent le MÊME bouton réel, quand une action d'écran déclenche en cascade plusieurs portes de repositories différents (les six gestes `dossierRepository` et les quatre `koordinationRepository.entscheidung*` qu'ils entraînent partagent tous le bouton générique `dossier.geste`, disambigué par `data-geste`).
+
+### Portes résolues, ancre vérifiée en source
+
+| Porte | Ancre | Preuve (fichier:ligne) |
+|---|---|---|
+| `befundRepository.aufgabeVerknuepfen` | `wirtschaft.befund.aufgabe` | `src/modules/statistik/components/Wirtschaft.jsx:605` |
+| `befundRepository.befundAbschliessen` | `wirtschaft.befund.abschliessen` | `src/modules/statistik/components/Wirtschaft.jsx:625` |
+| `distanzRepository.adresseGeaendert` | `kasten-adresse` | `src/legacy/App.jsx:9768 (ankerName sur GeduldigesFeld, forwarded en data-anker, src/components/GeduldigesFeld.jsx:114)` |
+| `dokumentAblage.exportieren` | `dokument.pdf` | `src/modules/dateien/components/DokumentAnsicht.jsx:967` |
+| `dokumentAblage.rueckgabe` | `dokument.rueckgabe-waehlen` | `src/modules/dateien/components/DokumentAnsicht.jsx:1575` |
+| `dokumentAblage.versionAnlegen` | `dokument.neue-version` | `src/modules/dateien/components/DokumentAnsicht.jsx:1010` |
+| `dokumentAblage.zustand` | `ln-postfach.archivieren` | `src/modules/ln/components/LnPostfach.jsx:643` |
+| `dokumentregisterZeigerRepository.vorschlagVerwerfen` | `datencenter.vorschlag.verwerfen` | `src/modules/datencenter/components/DatencenterSituationen.jsx:126` |
+| `dossierRepository.aufschieben` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="aufschieben"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4898` |
+| `dossierRepository.entscheiden` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="entscheiden"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4897` |
+| `dossierRepository.ketteVermerken` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="kette"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4903` |
+| `dossierRepository.loesungBestaetigen` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="loesung"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4899` |
+| `dossierRepository.weitergeben` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="weitergeben"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4901` |
+| `dossierRepository.wiederOeffnen` | `dossier.geste` | `src/modules/smart/components/DossierSchirm.jsx:208 (data-geste="wieder"), confirmé par dossier.ja (ligne 240), appelé App.jsx:4900` |
+| `kettenRepository.starten` | `kette.start` | `src/modules/ketten/components/ErsatzVorbereiten.jsx:303` |
+| `kettenRepository.vorbereiten` | `kette.dossier-oeffnen` | `src/modules/ketten/components/ErsatzKetteHost.jsx:98` |
+| `koordinationRepository.berichtAnlageEntfernen` | `bericht-leser-anlage-entfernen` | `src/modules/koordination/components/BerichtLeser.jsx:401` |
+| `koordinationRepository.berichtGelesen` | `gf.bericht-lesen` | `src/modules/koordination/components/GfCockpit.jsx:881` |
+| `koordinationRepository.berichtStatusSetzen` | `data-testid="bericht-setz-"+status (paramétrée)` | `src/modules/koordination/components/BerichtEingang.jsx:112` |
+| `koordinationRepository.entscheidungAufschubZuruecknehmen` | `dossier.geste` | `effet du geste wiederOeffnen (dossier.geste, data-geste="wieder") : src/modules/smart/dossierRepository.js:226 appelle cette porte en cascade` |
+| `koordinationRepository.entscheidungSchliessen` | `dossier.geste` | `effet du geste entscheiden (dossier.geste, data-geste="entscheiden") : src/modules/smart/dossierRepository.js:179 appelle cette porte en cascade` |
+| `koordinationRepository.entscheidungVertagen` | `dossier.geste` | `effet du geste aufschieben (dossier.geste, data-geste="aufschieben") : src/modules/smart/dossierRepository.js:158 appelle cette porte en cascade` |
+| `koordinationRepository.entscheidungZuruecknehmen` | `dossier.geste` | `effet du geste wiederOeffnen (dossier.geste, data-geste="wieder") : src/modules/smart/dossierRepository.js:224 appelle cette porte en cascade` |
+| `lehrenRepository.lehreSchreiben` | `erfahrung.festhalten-speichern` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277` |
+| `lehrenRepository.lehreWiederoeffnen` | `erfahrung.lehre-wiederoeffnen` | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350` |
+| `lnDossierRepository.phaseSetzen` | `lnd-phase-setzen` | `src/modules/ln/components/LnDossier.jsx:519` |
+| `lnDossierRepository.phaseZuruecknehmen` | `lnd-phase-zurueck` | `src/modules/ln/components/LnDossier.jsx:522` |
+| `lnPostfachRepository.ausnahmeSetzen` | `ln-postfach.ausnahme-setzen` | `src/modules/ln/components/LnPostfach.jsx:1041` |
+| `lnPostfachRepository.ausnahmeZuruecknehmen` | `ln-postfach.ausnahme-zuruecknehmen` | `src/modules/ln/components/LnPostfach.jsx:1046` |
+| `lnPostfachRepository.erwartungZuruecknehmen` | `ln-postfach.erw-zuruecknehmen` | `src/modules/ln/components/LnPostfach.jsx:1036` |
+| `lohnRepository.konditionenZuruecknehmen` | `kondition.ruecknahme-los` | `src/modules/lohn/components/KonditionenGueltigAb.jsx:337` |
+| `materialRepository.verbrauchBuchen` | `mlv-neu-buchen` | `src/modules/material/components/MaterialLageVerbrauch.jsx:379` |
+| `materialRepository.verbrauchZuruecknehmen` | `mlv-storno-ok-"+id (paramétrée)` | `src/modules/material/components/MaterialLageVerbrauch.jsx:426` |
+| `verwaltungRepository.dokumentAnfordern` | `verwaltung.dokument-anfordern` | `src/modules/verwaltung/components/VerwaltungBereich.jsx:127` |
+| `zeitbefundRepository.abrechnungZuruecknehmen` | `ze-abr-zurueck` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:1505` |
+| `zeitbefundRepository.abwesenheitEintragen` | `ze-abwesenheit` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:926` |
+| `zeitbefundRepository.abwesenheitZuruecknehmen` | `ze-ruecknahme` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:930` |
+| `zeitbefundRepository.durchfuehrungSetzen` | `ze-kasten-durchgefuehrt` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:862` |
+| `zeitbefundRepository.korrekturAlsGelesen` | `ze-abr-gesehen` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:1413` |
+| `zeitbefundRepository.korrigieren` | `ze-korrektur` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:1145` |
+| `zeitbefundRepository.qualifizierungZuruecknehmen` | `ze-ruecknahme` | `src/modules/zeitbefund/components/Zeiterfassung.jsx:930` |
+
+## 97 portes à chaîne non résolue
+
+49 vérifiées à la main (constat écrit) ; 48 attendent leur tour, même méthode, par paquets de 20-30.
+
+### Vérifiées
+
+| Porte | Module | Appel (fichier:ligne) | Constat |
+|---|---|---|---|
+| `anschlaegeRepository.lesungZuruecknehmen` | anschlaege | `src/modules/anschlaege/hooks.js:194` | bouton réel (↩), MaAnschlaege.jsx:136 et SchwarzesBrett.jsx:424 — aucune ancre posée |
+| `anschlaegeRepository.loeschen` | anschlaege | `src/modules/anschlaege/hooks.js:149` | bouton réel (×), SchwarzesBrett.jsx:323 — aucune ancre posée |
+| `baremRepository.wechseln` | einsatzsteuerung | `src/legacy/App.jsx:7624` | deux boutons réels (sélecteur de stratégie App.jsx:11101, et « Speichern » de BaremEditor.jsx:139) — ni l'un ni l'autre ne porte d'ancre |
+| `bestaetigungRepository.bloeckeVerschieben` | bestaetigung | `src/legacy/App.jsx:8410` | effet secondaire de la duplication d'un jour du plan (⧉, ancre wochenplan.duplizieren) — pas un clic propre |
+| `bueroRepository.konditionEntfernen` | lohn | `src/modules/lohn/components/BueroTab.jsx:418` | bouton réel, BueroTab.jsx:418 — aucune ancre posée |
+| `bueroRepository.wiederherstellen` | lohn | `src/modules/lohn/components/BueroTab.jsx:760` | bouton réel (↩ Wiederherstellen), BueroTab.jsx:759-763 — aucune ancre posée |
+| `chatRepository.abteilungPosteingang` | chat | `src/modules/chat/hooks.js:109` | hook de LECTURE (useQuery) — pas une action à bouton, hors champ pour une ancre d'action |
+| `chatRepository.archivieren` | chat | `src/modules/chat/components/DispoPosteingang.jsx:82` | bouton réel (🗃 Archivieren), DispoPosteingang.jsx:156 — aucune ancre posée |
+| `chatRepository.bloeckeVerschieben` | chat | `src/legacy/App.jsx:8398` | effet secondaire de la duplication d'un jour du plan (⧉, ancre wochenplan.duplizieren) — pas un clic propre |
+| `chatRepository.lesungZuruecknehmen` | chat | `src/modules/chat/hooks.js:68` | bouton réel (↩ gelesen), MaChatSchichten.jsx:467 — aucune ancre posée |
+| `chatRepository.reaktivieren` | chat | `src/modules/chat/components/DispoPosteingang.jsx:89` | bouton réel (↩ Wieder öffnen), DispoPosteingang.jsx:154 — aucune ancre posée |
+| `dateienRepository.fotoLoeschen` | dateien | `src/modules/dateien/components/BaustellenPostfach.jsx:811` | bouton réel (🗑 entfernen), BaustellenPostfach.jsx:1327 — aucune ancre posée |
+| `dateienRepository.fotoVerschieben` | dateien | `src/modules/dateien/components/BaustellenPostfach.jsx:886` | ancre dynamique data-testid="foto-verschieben-"+id (paramétrée par photo), BaustellenPostfach.jsx:1348 |
+| `dateienRepository.fotoWiederherstellen` | dateien | `src/modules/dateien/components/BaustellenPostfach.jsx:846` | ancre dynamique data-testid="foto-zurueck-"+id (paramétrée par photo), BaustellenPostfach.jsx:1371 |
+| `dateienRepository.statusSetzen` | dateien | `src/modules/anschlaege/repository.js:305` | chaîne longue (deux passe-plats, anschlaege/repository.js puis datencenter/repository.js) — non suivie jusqu'au bout dans ce paquet |
+| `datencenterRepository.einstellungenSpeichern` | datencenter | `src/modules/datencenter/hooks.js:178` | boutons réels (tri du Datencenter), DatencenterView.jsx:470-476 — aucune ancre posée |
+| `distanzRepository.setzen` | einsatzsteuerung | `src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx:63` | bouton réel (Speichern), DistanzKorrektur.jsx:107 — aucune ancre posée |
+| `distanzRepository.setzenViele` | einsatzsteuerung | `src/modules/einsatzsteuerung/components/GeoLauf.jsx:192` | bouton réel (Matrix füllen), GeoLauf.jsx:227 — aucune ancre posée |
+| `dokumentAblage.entwurfAnlegen` | lib | `src/lib/demo/dokumente.demodata.js:69` | pas de déclencheur direct dans l'app réelle — seuls des générateurs de données de démo l'appellent ; dans l'app, l'Entwurf naît automatiquement du plan (checkliste, LN, Kontrolle), jamais d'un bouton nommé |
+| `dokumentAblage.geteilt` | lib | `src/modules/phasec/PhaseCSchirme.jsx:595` | effet secondaire du partage réussi (bouton dokument.whatsapp) — pas son propre clic |
+| `dokumentationRepository.archivMitBelegen` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:146` | bouton réel ("Mit Belegen herunterladen (ZIP)"), DokumentationBereich.jsx:381 — aucune ancre posée |
+| `dokumentationRepository.monatArchivieren` | dokumentation | `src/modules/abschluss/repository.js:291` | effet secondaire de la clôture du mois (abschlussRepository), pas un clic propre |
+| `dokumentationRepository.postfachArchiv` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:453` | bouton réel ("Postfach herunterladen"), DokumentationBereich.jsx:467 — aucune ancre posée |
+| `dokumentationRepository.senden` | dokumentation | `src/modules/dokumentation/components/DokumentationBereich.jsx:188` | bouton réel ("Senden"), DokumentationBereich.jsx:396 — aucune ancre posée |
+| `dokumentkatalogRepository.katalogBeobachten` | datencenter | `src/modules/datencenter/nachweisPaketVorbereiten.js:120` | notation passive/automatique à l'ouverture d'un paquet de preuves — pas un clic |
+| `dossierRepository.abgleichen` | smart | `src/modules/smart/hooks.js:86` | effet automatique (useEffect de réconciliation du monde), pas un clic |
+| `dossierRepository.anlegen` | smart | `src/modules/smart/hooks.js:85` | effet automatique (useEffect, création depuis un fait détecté), pas un clic |
+| `durchfuehrungRepository.sakraMeldung` | durchfuehrung | `src/legacy/App.jsx:20650` | bouton réel (App.jsx:20650, icône + statut) — aucune ancre posée (la première attribution automatique, à l'ancre d'un bouton sans rapport, a été corrigée — voir les trois fautes du traceur) |
+| `faelleRepository.antworten` | einsatzsteuerung | `src/legacy/App.jsx:11433` | bouton réel ("Antworten"), App.jsx:11433-11437 — aucune ancre posée |
+| `faelleRepository.entfernenWo` | einsatzsteuerung | `src/modules/einsatzsteuerung/components/SaatPanel.jsx:296` | seul appelant : le panneau de semis caché (SaatPanel.jsx, visible seulement avec ?saat=1) — zéro ancre dans tout ce panneau |
+| `fahrgemeinschaftRepository.aendern` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:186` | bouton réel ("Speichern"), FahrgemeinschaftBereich.jsx:474 — aucune ancre posée |
+| `fahrgemeinschaftRepository.mitarbeiterEntfernt` | fahrgemeinschaft | `src/modules/verwaltung/repository.js:1127` | effet secondaire du retrait d'un salarié (Verwaltung), pas un clic propre |
+| `fahrgemeinschaftenRepository.aktualitaetPruefen` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:62` | effet automatique (useEffect relancé par jour/plan/Fuhrpark), pas un clic |
+| `fahrgemeinschaftenRepository.mitarbeiterEntfernt` | fahrgemeinschaft | `src/modules/verwaltung/repository.js:1131` | effet secondaire du retrait d'un salarié (Verwaltung), pas un clic propre |
+| `fahrgemeinschaftenRepository.statusSetzen` | fahrgemeinschaft | `src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:486` | boutons réels (wieder-aktivieren/beenden/Problem melden), FgVorschlaege.jsx:482-592 — portent `data-geste` mais AUCUN `data-anker` ni `data-testid` (data-geste n'est pas une forme reconnue par le juge) |
+| `fahrgemeinschaftenRepository.stornoKaskade` | fahrgemeinschaft | `src/legacy/App.jsx:8820` | effet secondaire automatique (cascade au changement de statut d'une Schicht), pas un clic propre |
+| `kanalRepository.pinnen` | ln | `src/modules/ln/hooks.js:1197` | boutons réels (📌), SakraKanal.jsx:118 et 140 — aucune ancre posée |
+| `kettenRepository.freigeben` | lib | `src/modules/ketten/components/ErsatzKetteHost.jsx:108` | bouton réel ("Ja"), ErsatzVorbereiten.jsx:246 — aucune ancre posée |
+| `kettenRepository.schrittAusfuehren` | lib | `src/modules/ketten/components/ErsatzKetteHost.jsx:109` | bouton réel, ErsatzVorbereiten.jsx:250 — aucune ancre posée |
+| `kettenRepository.schrittZurueckziehen` | lib | `src/modules/ketten/components/ErsatzKetteHost.jsx:111` | bouton réel, ErsatzVorbereiten.jsx:255 — aucune ancre posée |
+| `lnAnfrageRepository.erledigen` | ln | `src/modules/ln/hooks.js:691` | effet secondaire automatique (deux cascades : affectation depuis le Datencenter, upload d'un LN) — pas un clic propre |
+| `lnManagementRepository.dateiWiederherstellen` | ln | `src/modules/ln/hooks.js:513` | bouton réel (↩ Wiederherstellen), LnManagementView.jsx:1385 — aucune ancre posée |
+| `lnManagementRepository.tankbelegDateiLoeschen` | ln | `src/modules/ln/hooks.js:835` | boutons réels (🗑 löschen / Datei löschen), LnManagementView.jsx:1406 et 1636 — aucune ancre posée |
+| `lnManagementRepository.tankbelegMehrfachZuordnen` | ln | `src/modules/ln/hooks.js:925` | aucun appelant .jsx trouvé — seul le passe-plat hooks.js existe |
+| `lnManagementRepository.tankbelegZuordnungFreigeben` | ln | `src/modules/ln/hooks.js:897` | bouton réel (✓ freigeben), LnManagementView.jsx:1683 — aucune ancre posée |
+| `lnManagementRepository.tankbelegZuordnungVerwerfen` | ln | `src/modules/ln/hooks.js:912` | bouton réel (✕ verwerfen), LnManagementView.jsx:1685 — aucune ancre posée |
+| `lohnKlaerungRepository.verwerfenZuruecknehmen` | lohn | `src/modules/lohn/components/KlaerungTab.jsx:493` | bouton réel (↩ Fall wieder öffnen), KlaerungTab.jsx:497 — aucune ancre posée |
+| `lohnRepository.vmaRegelSetzen` | lohn | `src/modules/lohn/components/LohnBereich.jsx:1852` | bouton réel ("VMA-Regel speichern"), LohnBereich.jsx:2120 — aucune ancre posée |
+| `materialRepository.bewegungenLeeren` | material | `src/modules/material/hooks.js:77` | bouton réel ("Zurücksetzen", avec confirmation), MaterialVerfolgung.jsx:495 — aucune ancre posée |
+
+### Restantes (prochains paquets)
+
+| Porte | Module | Premier appel (fichier:ligne) |
+|---|---|---|
+| `notationRepository.bewertungEinmalig` | notation | `src/modules/notation/hooks.js:50` |
+| `notationRepository.bewertungZuruecknehmen` | notation | `src/modules/durchfuehrung/repository.js:118` |
+| `notationRepository.ereignisEntscheiden` | notation | `src/modules/notation/hooks.js:60` |
+| `notationRepository.puenktlichkeitBuchen` | notation | `src/modules/notation/hooks.js:51` |
+| `notationRepository.puenktlichkeitStornieren` | notation | `src/modules/notation/hooks.js:55` |
+| `notationRepository.regelnSpeichern` | notation | `src/modules/notation/hooks.js:47` |
+| `notationRepository.regelnZuruecksetzen` | notation | `src/modules/notation/hooks.js:48` |
+| `notationRepository.stellungnahmeLoeschen` | notation | `src/modules/notation/hooks.js:69` |
+| `notationRepository.stellungnahmeStatus` | notation | `src/modules/notation/hooks.js:64` |
+| `notificationsRepository.ablehnungGrundKorrigieren` | notifications | `src/modules/notifications/hooks.js:118` |
+| `notificationsRepository.erinnern` | notifications | `src/modules/notifications/hooks.js:97` |
+| `notificationsRepository.letzteLesemarkierungZuruecknehmen` | notifications | `src/modules/notifications/hooks.js:113` |
+| `notificationsRepository.markAlleGelesen` | notifications | `src/modules/notifications/hooks.js:90` |
+| `notificationsRepository.zurueckziehen` | notifications | `src/modules/notifications/aufraeumen.js:114` |
+| `notificationsRepository.zurueckziehenAlle` | notifications | `src/modules/chat/repository.js:689` |
+| `planungRepository.vormerkenWeek` | data | `src/legacy/App.jsx:2356` |
+| `projekteRepository.varianteVerwerfen` | projekte | `src/modules/projekte/components/MachbarkeitPanel.jsx:402` |
+| `rechnungRepository.ablehnen` | ln | `src/modules/ln/hooks.js:995` |
+| `rechnungRepository.vorschlagWiederherstellen` | ln | `src/modules/ln/hooks.js:1004` |
+| `rueckRepository.abwesenheitAbgleichen` | bestaetigung | `src/legacy/App.jsx:7556` |
+| `rueckRepository.zuruecknehmen` | bestaetigung | `src/modules/bestaetigung/befehle.js:326` |
+| `sonstigeAntraegeRepository.antragLoeschen` | antraege | `src/modules/antraege/hooks.js:45` |
+| `sonstigeAntraegeRepository.antragWiederherstellen` | antraege | `src/modules/antraege/hooks.js:66` |
+| `sonstigeAntraegeRepository.genehmigungZuruecknehmen` | antraege | `src/modules/antraege/hooks.js:58` |
+| `sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen` | antraege | `src/modules/antraege/hooks.js:68` |
+| `unterkunftEntscheidungRepository.entscheidungZuruecknehmen` | unterkunft | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:446` |
+| `unterkunftEntscheidungRepository.kandidatEntfernen` | unterkunft | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:412` |
+| `unterkunftEntscheidungRepository.rueckblickSetzen` | unterkunft | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:434` |
+| `unterkunftEntscheidungRepository.schrittSetzen` | unterkunft | `src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:422` |
+| `unterkunftRepository.tagSetzen` | unterkunft | `src/legacy/App.jsx:10638` |
+| `unterkunftZahlungRepository.klaerung` | unterkunft | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:123` |
+| `unterkunftZahlungRepository.planErzeugen` | unterkunft | `src/modules/unterkunft/components/UnterkunftVertraege.jsx:70` |
+| `unterkunftZuordnungRepository.aendern` | unterkunft | `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:61` |
+| `verwaltungRepository.dokumentTypEndgueltigLoeschen` | verwaltung | `src/modules/verwaltung/hooks.js:66` |
+| `verwaltungRepository.dokumentTypWiederherstellen` | verwaltung | `src/modules/verwaltung/hooks.js:65` |
+| `verwaltungRepository.dokumentWiederherstellen` | verwaltung | `src/modules/verwaltung/hooks.js:94` |
+| `verwaltungRepository.kostenWiederherstellen` | verwaltung | `src/modules/verwaltung/hooks.js:130` |
+| `verwaltungRepository.psaArtikelLoeschen` | verwaltung | `src/modules/verwaltung/hooks.js:133` |
+| `verwaltungRepository.psaArtikelWiederherstellen` | verwaltung | `src/modules/verwaltung/hooks.js:134` |
+| `verwaltungRepository.psaBestellungWiederherstellen` | verwaltung | `src/modules/verwaltung/hooks.js:138` |
+| `verwaltungRepository.schulungWiederherstellen` | verwaltung | `src/modules/verwaltung/hooks.js:116` |
+| `verwaltungRepository.uebertragVerfallBuchen` | verwaltung | `src/modules/verwaltung/hooks.js:103` |
+| `verwaltungRepository.urlaubStornieren` | verwaltung | `src/legacy/App.jsx:13102` |
+| `verwaltungRepository.urlaubVorlageEntfernen` | verwaltung | `src/modules/verwaltung/hooks.js:102` |
+| `woerterbuchRepository.ablehnen` | smart | `src/modules/smart/hooks.js:32` |
+| `woerterbuchRepository.annehmen` | smart | `src/modules/smart/hooks.js:31` |
+| `woerterbuchRepository.vorschlagen` | smart | `src/modules/smart/hooks.js:30` |
+| `zeitbefundRepository.abrechnungSetzen` | zeitbefund | `src/modules/zeitbefund/components/Zeiterfassung.jsx:396` |
+
+## Ce que la coordination peut faire de chaque état
+
+- **RÉSOLU** : la ligne est prête à entrer dans le générateur K4 (inheritance par porte) ou dans un gabarit `scripts/v10/lauf4/ecran/rezepte/<famille>.json` — l'ancre et sa preuve sont données, rien à rechercher de plus.
+- **CHAÎNE NON RÉSOLUE, vérifiée** : le constat dit précisément ce qui manque — un bouton réel sans la moindre ancre, un effet secondaire d'un geste déjà ancré, ou une ancre dynamique déjà posée (`data-testid="foto-verschieben-"+id`).
+- **CHAÎNE NON RÉSOLUE, restante** : le fichier et la ligne de l'appel réel raccourcissent la recherche à UNE lecture ciblée. Prochains paquets, même méthode.
+- **SANS ANCRE DANS L'APP** : routées par Wilfrid comme écrans à construire, pas comme ancres à chercher.
+
+## Ce qui n'a pas été touché
+
+Aucun fichier de `scripts/v10/lauf4/ecran/rezepte/`, aucun Drehbuch, aucun fichier d'app : le traceur a seulement lu. Rien n'a été écrit hors de ce document et de son JSON.
