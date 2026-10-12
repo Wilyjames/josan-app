@@ -716,6 +716,35 @@
    "text": "Materialwirtschaft ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-master-nichtgetragen-experience#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T12:06",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-06/master/2",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Administrator consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
+  },
+  {
    "id": "2026-11-27|k10-master-konto#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T12:24",
