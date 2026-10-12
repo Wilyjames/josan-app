@@ -963,6 +963,36 @@
    "text": "Fahrgemeinschaft essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « abwesenheiten » : refusé."
   },
   {
+   "id": "2026-12-05|k10-teamleiter-nichtgetragen-cloches#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T15:18",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/teamleiter/0",
+    "ansicht:lage",
+    "kette:T7"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter relit sur sa Lage les faits qu'un maillon de chaîne (T7) lui a adressés : chacun nomme son objet et s'ouvre sur lui."
+  },
+  {
    "id": "2026-12-05|k10-einsatzleiter-refus-nichtkonformitaet-abschluss#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T15:54",
