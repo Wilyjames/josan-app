@@ -395,3 +395,41 @@ nomme comme tel.
 jour : `node scripts/v10/lauf4/harmonie/p5-ancres-vivantes.mjs` (et
 `--controle` pour éprouver l'instrument lui-même), puis le relevé des quatre
 marqueurs sur l'arbre joué. Ne recopiez pas ce tableau : mesurez-le.
+
+---
+
+## 12. Où lit-on la loi, et qui gagne en cas d'écart
+
+Ce brief est une **commodité** : il doit rester lisible seul par une fenêtre qui
+n'a pas le reste sous la main. Mais l'autorité est le document de doctrine
+d'écran, `docs/AUTOPILOT/VT2609/LAUF-4/P5-ARRIERE-PLAN-DE-LECTURE.md` (tête
+`552b8ad8b` sur `lauf4-adjointe-doctrine-ecran`). **En cas d'écart entre ce
+brief et lui, c'est lui qui gagne** — et me le dire, que je corrige la copie
+plutôt que de la laisser dériver.
+
+| ici | là-bas |
+|---|---|
+| §2 la grille des trois barres | section **A** |
+| §8 les outils et leur forme d'appel, et l'état des quatre trous | section **B** |
+| §4 ce qu'on ne clique pas, les dix-huit verbes | section **C** |
+| §4 les six ancres-panneaux | section **D** |
+| §4 l'écriture au montage | section **E** |
+| §4 les trois verdicts d'ancre et l'hygiène du voile | section **F** |
+| §10 les chiffres de cadrage | section **G** |
+
+**Et un verrou à lire avant de lancer quoi que ce soit** : la section B numérote
+l'état des quatre trous de la garde de provenance **au socle**. Au 13.10, deux
+des quatre correctifs sont au socle (`5f3206aed`, `2bfcb709b`) et **deux ne le
+sont pas** (`05cf29a99`, `641174e1a`). Une fenêtre qui appelle
+`paquet-servi.mjs` **depuis le socle** obtient donc encore un outil qui plante
+sur un Vite de développement, dont l'autocontrôle peut rendre un vert à vide,
+qui refuse un paquet correctement identifié au cloud, et qui déclare fiable un
+zéro tiré d'un graphe vide. **Vérifier avant de jouer** :
+
+```bash
+node scripts/v10/lauf4/harmonie/paquet-servi.mjs --selbsttest
+```
+
+S'il n'annonce pas **onze cas** et qu'il ne les joue pas tous, l'outil n'est pas
+celui de ce brief : la version complète est sur `claude/lauf4-m3-phase-d-d97f3c`
+à `641174e1a`.
