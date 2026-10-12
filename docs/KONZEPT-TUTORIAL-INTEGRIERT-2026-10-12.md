@@ -86,7 +86,7 @@ Le drapeau `josan:tutorial:integriert` (localStorage, sous le préfixe béni `jo
 
 ## 9 Questions ouvertes pour Wilfrid
 
-TRANCHÉES par Wilfrid le 12.10.2026, toutes les cinq ; les réponses sont au §10. Les questions restent écrites ici pour le chemin de la décision.
+TRANCHÉES le 12.10.2026, toutes les cinq, par DEUX voies du même jour : Wilfrid a répondu directement à cette session (§10, « tranche tout selon tes vorschlag..le 4 doit etre sur tout appareil »), et il a délégué les mêmes questions à la coordination (« Les 4 question tutoriel tranche toi mm »), qui a tranché dans `docs/AUTOPILOT/VT2609/LAUF-4/K16-PHASE2-ENTSCHEIDUNGEN.md`, au socle. Le §11 compose les deux et NOMME les deux écarts, au lieu d'en effacer un. Les questions restent écrites ici pour le chemin de la décision.
 
 1. Le Drehbuch du LAUF 4 joue la page actuelle les 29.11 et 04.12. La suppression (phase 2) vient-elle avant le LAUF 4 (alors ces deux journées se réécrivent sur la forme intégrée) ou après le 16.12 ?
 2. L'anneau de progression du profil entier (« Alle Kapitel gesehen ») : où vit-il sans la page ? Proposition : dans la feuille locale, une ligne « ton profil : x / y » qui ouvre la liste des modules.
@@ -107,3 +107,19 @@ LECTURE DU « 4 », écrite pour qu'elle se vérifie. La liste remise à Wilfrid
    RÉSERVE MESURÉE, qui va avec cette décision : les joueurs automatiques doivent pouvoir l'éteindre, sinon une feuille surgie masque les écrans qu'ils mesurent (c'est la raison écrite de la restriction d'aujourd'hui, `TutorialHost.jsx`, `erstesMalHier`). Les recettes d'écran ouvrent `http://localhost:4173`, ou `https://josan-cockpit.de` en `--produktion` (`scripts/v10/schirm/schirm.mjs`, `BASE`). La règle devient donc : l'invitation se montre PARTOUT, sauf si l'adresse porte `?tutorial=aus`, que les joueurs posent. Un seul critère, lisible, et un banc peut le vérifier.
 
 Les quatre décisions s'exécutent en PHASE 2 : la phase 1 ne touche pas l'invitation d'aujourd'hui, drapeau fermé et rendu inchangé pendant l'audit d'harmonie (lot M3).
+
+## 11 La composition des deux décisions (12.10.2026)
+
+Deux décisions du même jour, toutes deux de Wilfrid : la sienne, dite à cette session (§10), et celle qu'il a déléguée à la coordination (`K16-PHASE2-ENTSCHEIDUNGEN.md`). Elles concordent sur l'essentiel ; ce qui diverge est nommé ici, sans qu'aucune parole soit effacée.
+
+CE QUI CONCORDE, et qui est donc arrêté :
+
+1. La phase 2 ne s'ouvre pas pendant le LAUF 4. La coordination précise le déclencheur, ADOPTÉ : la vague d'après-test (`APRES-TEST-WELLE.md`, famille 8), rien avant le bilan de K13. Motif identique au §10 : le test mesure des écrans ; déplacer l'amorce sous les instruments mêlerait deux causes.
+2. La vue d'un profil se DÉRIVE du registre, aucune liste écrite à la main. C'est déjà le mécanisme livré en phase 1 (`src/lib/tutorial/sichtRegister.js`), et son banc le prouve chapitre par chapitre.
+3. L'aide se montre au point d'aide du module, jamais en chrome permanent sur l'écran de travail. La coordination ajoute deux précisions, ADOPTÉES : l'anneau est par MODULE, et il DISPARAÎT à 100 pour cent, parce qu'un tutoriel fini ne décore pas.
+4. L'invitation de la première fois est un PULSE sur le bouton d'aide, jamais un modal ; ignorée une fois, elle s'éteint. Précision ADOPTÉE, et elle résout la réserve du §10 : un halo sur un bouton ne masque aucun écran, donc les joueurs de recette ne sont plus aveuglés par une feuille surgie, et le frein `?tutorial=aus` n'est plus nécessaire pour l'invitation (il reste utile pour éteindre toute animation dans une mesure d'harmonie).
+
+LES DEUX ÉCARTS, nommés pour que Wilfrid les réduise s'il le veut :
+
+5. LA GESCHÄFTSFÜHRUNG. Le §10 garde la vue transversale pour le master ET la chefin ; le document de la coordination ne la donne qu'au master. Le code d'aujourd'hui donne les deux (`ALLES_SEHEN = ["master", "chefin"]`, TutorialHost.jsx:43), au titre du Wortlaut 360. TENU EN ATTENDANT : les deux, comme le code et comme le §10 ; retirer la chefin retirerait un Wortlaut, ce qu'un lot ne fait pas de lui-même.
+6. LA PORTÉE DE « POUR CE COMPTE ». La coordination veut l'invitation éteinte « pour ce module pour ce compte » ; Wilfrid veut l'invitation « sur tout appareil ». Mesuré : la mémoire d'aujourd'hui est une clé d'appareil (`josan:tutorial:angeboten`, localStorage, welt.js:21), et le Tutorial n'écrit RIEN vers le serveur (invariant du mode Übung). La forme retenue est donc une clé par module et par compte, SUR CET APPAREIL : le pulse se montre sur chaque appareil que la personne ouvre, et s'éteint là où elle l'a ignoré. Dire « éteint pour toujours » sans nommer l'appareil serait promettre une écriture serveur que l'invariant interdit.
