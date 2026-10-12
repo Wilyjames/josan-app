@@ -7,7 +7,7 @@ dont `tor` vaut cette porte (`rezeptFuerGeste`, `../rezepte.mjs`). Ce fichier n'
 pour écrire un gabarit qui ne clique pas à côté. « Fautes » = « aucune recette » + « essai interdit sans
 ancre » sur la fenêtre, au juge, à la mesure du relevé.
 
-Portes relevées : 304 ; gabarit écrit : 26 ; sans gabarit : 278.
+Portes relevées : 304 ; gabarit écrit : 28 ; sans gabarit : 276.
 
 ## Les causes
 
@@ -25,7 +25,7 @@ Portes relevées : 304 ; gabarit écrit : 26 ; sans gabarit : 278.
 | (iii) | 72 | 5 | 463 |
 | (iv) | 131 | 8 | 864 |
 | (v) | 26 | 17 | 135 |
-| (vi) | 73 | 21 | 425 |
+| (vi) | 71 | 19 | 415 |
 
 « Seul obstacle » : la porte s'écrit dès que celui-là tombe. Une porte peut cumuler plusieurs obstacles.
 
@@ -247,8 +247,6 @@ marquant la valeur à interpoler.
 | `zeitbefundRepository.qualifizierungZuruecknehmen` | 6 | vi | même pile d annulation de session (Zeiterfassung.jsx:560-575) |  |
 | `backup.adminProtokolleLoeschen` | 5 | vi (gabarit prêt, retenu) | action destructrice : gabarit relu et prêt, retenu ; posé quand K4 aura re-tagué ses essais d écran en séance finale du 07.01 (décision de la coordination du 13.10) | `klick .mat-admin-danger button.btn-mini.red:has-text("Nur Protokolle leeren") ; fuelle .frage-box textarea.frage-voll $eingabe.grund ; bestaetige` |
 | `backup.dashboardsZuruecksetzen` | 5 | vi (gabarit prêt, retenu) | action destructrice : gabarit relu et prêt, retenu ; posé quand K4 aura re-tagué ses essais d écran en séance finale du 07.01 (décision de la coordination du 13.10) | `klick .mat-admin-danger button.btn-mini.red:has-text("Alle Dashboards zurücksetzen") ; fuelle .frage-box textarea.frage-voll $eingabe.grund ; bestaetige` |
-| `bueroRepository.eintragen` | 5 | vi (gabarit prêt, retenu) | défaut de l app : la porte relit les seules lignes vivantes (_roh.liste) puis réécrit tout state:buero, ce qui vide la corbeille du Büro (src/modules/lohn/buero.js:232-233 ; même défaut l.374, 406-418, 468) ; gabarit relu et prêt, retenu en attendant la correction du défaut ou la décision de la coordination |  |
-| `bueroRepository.monatPruefen` | 5 | vi (gabarit prêt, retenu) | action de masse (valide toutes les écritures ouvertes du mois, buero.js:404-418) ET défaut de l app : la porte relit les seules lignes vivantes (_roh.liste) puis réécrit tout state:buero, ce qui vide la corbeille du Büro (src/modules/lohn/buero.js:232-233 ; même défaut l.374, 406-418, 468) ; gabarit relu et prêt, retenu en attendant la correction du défaut ou la décision de la coordination |  |
 | `bueroRepository.pruefen` | 5 | ii+iv | eingabe.id est un texte de remplacement (« <id de la ligne Büro de m01 du 26.11, rendue par eintragen> »), sans maId/datum/monat ; lignes sans id (BueroTab.jsx:601-603), « Validieren » = button.btn-mini par ligne dans td[data-lbl=Validiert] (l.625, 648-652). (Effet de bord à noter le jour où il s'écrira : pruefen vide aussi la corbeille, buero.js:374-379.) | `schirm lohnauto ; klick .lohn-bar .seg2 button:has-text("Büro") (nav, LohnBereich.jsx:2303-2310) ; fuelle .kf-lt .sec-h input[type="month"] ← $eingabe.monat (BueroTab.jsx:478) ; klick tr[data-id="${eingabe.id}"] td[data-lbl="Validiert"] button.btn-mini (l.649-652) — braucht [id, monat] ; exige data-id sur le <tr>` |
 | `bueroRepository.wiederherstellen` | 5 | ii+iv | eingabe.id est un texte de remplacement (« <id de la ligne Büro de m05 du 26.11, jetée par loeschen> »), sans monat ; les lignes de la corbeille (.uk-karte « 🗑 Papierkorb », BueroTab.jsx:746-766) sont des div.rowbtns sans id, « ↩ Wiederherstellen » = button.btn-mini par ligne (l.758-763), sans question ; la corbeille du mois peut porter plusieurs lignes. | `schirm lohnauto ; klick .lohn-bar .seg2 button:has-text("Büro") (nav, LohnBereich.jsx:2303-2310) ; fuelle .kf-lt .sec-h input[type="month"] ← $eingabe.monat (BueroTab.jsx:478) ; klick .uk-karte:has-text("Papierkorb") .rowbtns[data-id="${eingabe.id}"] button.btn-mini (l.751, 759-763) — braucht [id, monat] ; exige data-id sur la ligne de corbeille` |
 | `dokumentAblage.anManagerZurueck` | 5 | i | Le document ne se vise que par son id posé en attribut : bouton « Öffnen » de la Sakra-Mappe [data-anker="sakra-mappe-dokument-oeffnen"][data-dokument=d.id] (src/components/SakraMappe.jsx:428-433 ; aussi la liste « Zur Unterschrift », li[data-anker="sakra-mappe-zu-dokument"][data-dokument] l.169-170 > button sakra-mappe-zu-oeffnen l.198-203), ouvert par onDokument=setMaDokId (src/legacy/App.jsx:19643-19650, MaDokument l.19678-19681) ; la Mappe du jour peut porter plusieurs documents, aucun premier visible garanti. eingabe.id est réel (dok-vt2609-ln-b01-kw48) ; eingabe.gabarit est un texte de remplacement mais l'écran ne le lit pas (il calcule le sien). Doute : la variante refus einsatzleiter (ohne-v1) nomme le même chemin « Mitarbeiter › Heute › Dokument », alors que l'Einsatzleiter rend aussi le document par le Datencenter (src/modules/phasec/PhaseCSchirme.jsx:644-648, 818). | `schirm ma/heute ; klick [data-anker="sakra-mappe-dokument-oeffnen"][data-dokument="${eingabe.id}"] (nav) ; warte dokument.zurueck-an-manager ; klick dokument.zurueck-an-manager (src/modules/dateien/components/DokumentAnsicht.jsx:990-996, data-testid dka-zurueck-manager ; MaDokument.jsx:337-357 → dokumentAblage.anManagerZurueck) — braucht [id]` |
@@ -317,8 +315,10 @@ marquant la valeur à interpoler.
 
 ## Les portes qui ont leur gabarit
 
+- `bueroRepository.eintragen` (5 fautes)
 - `bueroRepository.konditionEntfernen` (6 fautes)
 - `bueroRepository.monatOeffnen` (6 fautes)
+- `bueroRepository.monatPruefen` (5 fautes)
 - `bueroRepository.monatSchliessen` (5 fautes)
 - `dokumentAblage.nachfuehren` (6 fautes)
 - `fahrgemeinschaftenRepository.aktualitaetPruefen` (5 fautes)
