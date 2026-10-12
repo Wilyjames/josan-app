@@ -354,16 +354,46 @@ Object.assign(LESER, {
 
   // LE KRAFTSTOFF (modules/kraftstoff/repository.js:495, `uebersicht`) : la
   // demande d'un homme et son statut, tels que le Leitstand les montre.
+  // 12.10.2026 — DEUX LIGNES PAR DEMANDE, ET C'EST CE QUE L'ÉCRAN MONTRE.
+  //
+  //  Les huit seules lignes où l'oracle et le banc portaient tous deux une
+  //  valeur différente étaient six Tankbelege : l'oracle cite le montant du
+  //  BELEG (le ticket : 250, 300, 200 €) et mon lecteur rendait celui de la
+  //  DEMANDE (300, 400, 230 €). Les deux chiffres sont justes, ce sont deux
+  //  choses : l'argent libéré et l'argent dépensé, et c'est tout le sujet du
+  //  module (la différence fait le Lohnabzug). Le Leitstand affiche les deux
+  //  lignes ; le lecteur en rend donc deux, chacune avec son montant, et un
+  //  geste qui lit « Tankbeleg nr 1 » trouve la sienne.
   async fuel(l, ctx) {
     const z = zielVon(l, ctx);
     const u = await kraftstoffRepository.uebersicht(z.maId || null);
-    return zeileSuchen(u.anfragen || [], l.wert ?? l.zustand, (a) => ({
-      wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
-      zustand: { code: a.status, label: a.status },
-      felder: { name: a.maName || a.name, status: a.status, grund: a.grund, anr: a.anr,
-        betragVorschlag: a.betragVorschlag, betragFreigegeben: a.betragFreigegeben,
-        beleg: a.beleg && a.beleg.belegBetrag },
-    }), "Kraftstoff-Leitstand");
+    const lignes = [];
+    for (const a of u.anfragen || []) {
+      lignes.push({ art: "anfrage", a });
+      if (a.beleg) lignes.push({ art: "beleg", a, b: a.beleg });
+    }
+    return zeileSuchen(lignes, l.wert ?? l.zustand, (x) => {
+      const a = x.a;
+      const gemein = { name: a.maName || a.name, status: a.status, grund: a.grund, anr: a.anr,
+        betragVorschlag: a.betragVorschlag, betragFreigegeben: a.betragFreigegeben };
+      if (x.art === "beleg") {
+        const b = x.b;
+        return { wert: b.belegBetrag ?? b.betrag ?? null,
+          zustand: { code: b.status || "beleg", label: b.status || "Tankbeleg" },
+          felder: { ...gemein, art: "Tankbeleg", belegBetrag: b.belegBetrag ?? null,
+            ocrBetrag: b.ocrBetrag ?? null, betragFinal: b.betragFinal ?? null,
+            geprueftVon: b.geprueftVon || null, tankstelle: b.tankstelle || null },
+        };
+      }
+      // Le montant du BELEG ne reste PAS dans les champs de la demande : les
+      // deux lignes se concurrenceraient, et celle de la demande gagnerait en
+      // portant le chiffre de l'autre. Mesuré : « Tankbeleg nr 1 » lisait 300
+      // (la demande) parce que 250 (le ticket) traînait dans ses champs.
+      return { wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
+        zustand: { code: a.status, label: a.status },
+        felder: { ...gemein, art: "Anfrage" },
+      };
+    }, "Kraftstoff-Leitstand");
   },
 
   // LES ABZÜGE DU MOIS (kraftstoff `lohnabzuege`, repository.js:2023, et les
