@@ -13406,7 +13406,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
       <button className={"tchip"+(fTopic===""?" on":"")} onClick={()=>setFTopic("")}>{tt("Alle")}</button>
       {allowed.map(t=>{const u=unreadTopic(t);
         return(<button key={t} className={"tchip"+(fTopic===t?" on":"")} style={{"--tc":TOPIC_C[t]}} onClick={()=>setFTopic(fTopic===t?"":t)}>
-          <i style={{background:TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
+          <i style={{"--tc":TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
       <span className="grow"/>
       {allTopics&&<button className="btn-ghost sm" onClick={broadcast}>{tt("📢 An ALLE")}</button>}
     </div>
@@ -13460,7 +13460,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
             <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text.slice(0,34):tt("— noch keine Nachrichten —")}</em></span>
           <span className="mi-meta">
             {last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}
-            {last&&<i className="mi-dot" style={{background:TOPIC_C[msgTopic(last)]}}/>}
+            {last&&<i className="mi-dot" style={{"--tc":TOPIC_C[msgTopic(last)]}}/>}
             {u>0&&<i className="badge">{u}</i>}</span>
         </button>))}
       {!list.length&&<div className="hint" style={{padding:10}}>{tt("Keine Treffer.")}</div>}
@@ -13487,7 +13487,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
               <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m"><i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty>{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
@@ -21075,7 +21075,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
               <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
             {frisch&&edD!==m.id&&!nurLesen&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
         </div>);}):<Empty>{tt("Noch keine Mitteilungen mit der Disposition.")}</Empty>}

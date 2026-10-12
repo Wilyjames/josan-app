@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 68,
+    "A": 52,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 5,
+    "M": 21,
     "OFFEN": 160
   },
   "offen": 73,
@@ -173,7 +173,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 457 → 458 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 457 → 458 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 463 → 464 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 463 → 464 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -380,7 +380,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 458 → 459 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 458 → 459 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 464 → 465 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 464 → 465 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -455,7 +455,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 459 → 460 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 459 → 460 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 465 → 466 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 465 → 466 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -472,13 +472,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Jonas Weber au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Jonas Weber au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -495,13 +494,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M02-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Emre Kaya au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Emre Kaya au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -518,13 +516,12 @@
     },
     {
       "id": "2026-12-07|kraftstoff|beleg-pruefen|nr24#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Tankbeleg nicht gefunden)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 24 » de Burak Şahin au monde (1 au Leitstand)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Tankbeleg nicht gefunden"
+        "verdict": "MONDE",
+        "motif": "aucune Anfrage « nr 24 » de Burak Şahin au monde (1 au Leitstand)"
       },
       "ecran": null,
       "orakel": {
@@ -549,13 +546,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M04-krank#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Oliver Grant au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « krank » de Oliver Grant au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -572,13 +568,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M06-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Andrei Popescu au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Andrei Popescu au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -612,13 +607,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M07-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Kamil Nowak au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Kamil Nowak au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -635,13 +629,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M08-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Léa Martin au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Léa Martin au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -658,13 +651,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M09-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Mehmet Yıldız au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Mehmet Yıldız au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -681,13 +673,12 @@
     },
     {
       "id": "2026-12-07|mitarbeiter|tankbeleg-hochladen|nr12#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Transaktion nicht gefunden)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 12 » de Sarah Collins au monde (1 au Leitstand)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Transaktion nicht gefunden"
+        "verdict": "MONDE",
+        "motif": "aucune Anfrage « nr 12 » de Sarah Collins au monde (1 au Leitstand)"
       },
       "ecran": null,
       "orakel": {
@@ -727,13 +718,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M10-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Tobias Reim au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Tobias Reim au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -780,13 +770,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M11-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Sarah Collins au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Sarah Collins au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -803,13 +792,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M12-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Ioana Dumitru au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Ioana Dumitru au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -826,13 +814,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M13-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Piotr Zieliński au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Piotr Zieliński au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -872,13 +859,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M14-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Stefan Huber au registre des absences (16 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Stefan Huber au registre des absences (16 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1158,13 +1144,12 @@
     },
     {
       "id": "2026-12-07|statistiker|kosten-zuordnen|bremsen-hinten#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Kosten-ID fehlt)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune position de coûts « Bremsen hinten » au registre (12 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Kosten-ID fehlt"
+        "verdict": "MONDE",
+        "motif": "aucune position de coûts « Bremsen hinten » au registre (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1656,7 +1641,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 461 → 462 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 461 → 462 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 467 → 468 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 467 → 468 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -2527,11 +2512,11 @@
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Artikel nicht gefunden)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Rückgabemenge ist höher als die noch zugeordnete Menge)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Artikel nicht gefunden"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
       },
       "ecran": null,
       "orakel": {
@@ -2561,13 +2546,12 @@
     },
     {
       "id": "2026-12-07|material|rueckgabe-annehmen|M03-funkgeraet#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ungültige Entscheidung)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Rückgabe de « VT2609 Funkgerät » de Camille Perrin au registre (0 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ungültige Entscheidung"
+        "verdict": "MONDE",
+        "motif": "aucune Rückgabe de « VT2609 Funkgerät » de Camille Perrin au registre (0 en tout)"
       },
       "ecran": null,
       "orakel": {

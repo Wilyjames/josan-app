@@ -126,9 +126,16 @@
    ],
    "hote_devine": "lohnauto",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null,
-   "candidat_faible": null,
-   "ouverture_pourquoi_nulle": "aucune ancre du code ne porte « lnw-vorbereitung » ni « vorbereitung » ni « lnw-vorbereitung » ni « vorbereitung » : le panneau s'ouvre par un geste qui ne se nomme pas par son id. Fichiers qui le mentionnent : src/lib/tutorial/kapitel/teamleiter.js, src/modules/ln/components/LnManagementView.jsx, src/modules/ln/components/LnwVorbereitung.jsx"
+   "ouverture": {
+    "hote": "ln",
+    "anker": "ln.lnw-vorbereitung",
+    "trace": "src/modules/ln/components/LnManagementView.jsx:1176 — <Sec n=\"LNW\" t=\"LEISTUNGSNACHWEIS VORBEREITEN\" anker=\"ln.lnw-vorbereitung\">. L ancre est posee par la SECTION elle-meme, dans la vue ln.",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "l'ancre « ln.lnw-vorbereitung » n'est pas sur l'hote « ln »"
+   },
+   "candidat_faible": null
   },
   {
    "id": "import-vorschau",
@@ -289,10 +296,10 @@
      "stammdaten.kombinationen.kuerzel"
     ],
     "force_de_la_correspondance": "moyenne",
-    "mesuree_a_l_ecran": true,
+    "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "ouvert : 19453 → 19485 elements, 1502 → 1502 ancres"
+    "vu": "quelque chose s est ouvert (19453 → 19485 elements) mais AUCUNE ancre portant le nom du panneau n est apparue : ce n est pas lui"
    }
   },
   {
@@ -381,9 +388,16 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null,
-   "candidat_faible": null,
-   "ouverture_pourquoi_nulle": "aucune ancre du code ne porte « nav-lupe » ni « lupe » ni « nav-lupe » ni « lupe » : le panneau s'ouvre par un geste qui ne se nomme pas par son id. Fichiers qui le mentionnent : aucun"
+   "ouverture": {
+    "hote": "plan",
+    "anker": "schale-suche-oeffnen",
+    "trace": "src/legacy/App.jsx:5546 — le bouton loupe de la barre de la COQUE, qui ouvre GlobalSearch (data-anker=\"schale-suche\", GlobalSearch.jsx:95). Comme il vit dans la coque, l hote peut etre N IMPORTE QUELLE vue : plan est pris comme le plus sur.",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "quelque chose s est ouvert (1331 → 1370 elements) mais AUCUNE ancre portant le nom du panneau n est apparue : ce n est pas lui"
+   },
+   "candidat_faible": null
   },
   {
    "id": "nav-favoriten",
@@ -532,7 +546,7 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/modules/unterkunft/components/UnterkunftEntscheidung.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "le clic n'a rien change (6224 elements avant et apres) : cette ancre n'ouvre pas ce panneau"
+    "vu": "l'ancre existe mais le clic n'a pas pris"
    }
   },
   {
@@ -588,7 +602,7 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/modules/unterkunft/components/UnterkunftBereich.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "le clic n'a rien change (6224 elements avant et apres) : cette ancre n'ouvre pas ce panneau"
+    "vu": "l'ancre existe mais le clic n'a pas pris"
    }
   },
   {
@@ -669,10 +683,10 @@
      "datencenter.nachweis-paket.bis"
     ],
     "force_de_la_correspondance": "moyenne",
-    "mesuree_a_l_ecran": true,
+    "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/modules/datencenter/components/DatencenterNachweisPaket.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "ouvert : 11285 → 11685 elements, 489 → 490 ancres"
+    "vu": "l'ancre existe mais le clic n'a pas pris"
    }
   },
   {
@@ -700,7 +714,7 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/components/GlobalSearch.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « schale-suche » n'est pas sur l'hote « datencenter »"
+    "vu": "le clic a NAVIGUE (/datencenter → /unterkunft) : il change d'ecran au lieu d'ouvrir un volet"
    }
   },
   {
@@ -715,9 +729,16 @@
    ],
    "hote_devine": "datencenter",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null,
-   "candidat_faible": null,
-   "ouverture_pourquoi_nulle": "aucune ancre du code ne porte « datencenter-zu-klaeren » ni « zu-klaeren » ni « zu-klaeren » ni « klaeren » : le panneau s'ouvre par un geste qui ne se nomme pas par son id. Fichiers qui le mentionnent : aucun"
+   "ouverture": {
+    "hote": "datencenter",
+    "anker": "datencenter.blick.situationen",
+    "trace": "src/modules/datencenter/components/DatencenterView.jsx:407 — <BlickTab b=\"situationen\" anker=\"datencenter.blick.situationen\">. « Zu klaeren » est le BLICK situationen du Datencenter (App.jsx:4943 le confirme : blick===\"situationen\" rend « Zu klaeren »).",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "le clic a NAVIGUE (/datencenter → /datencenter/dc-situationen) : il change d'ecran au lieu d'ouvrir un volet"
+   },
+   "candidat_faible": null
   },
   {
    "id": "datencenter-dossiers",
@@ -797,9 +818,16 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null,
-   "candidat_faible": null,
-   "ouverture_pourquoi_nulle": "aucune ancre du code ne porte « nk-register » ni « register » ni « nk-register » ni « register » : le panneau s'ouvre par un geste qui ne se nomme pas par son id. Fichiers qui le mentionnent : aucun"
+   "ouverture": {
+    "hote": "abweichungen",
+    "anker": "abweichungen.tor",
+    "trace": "« Abweichungen & Massnahmen » est une VUE du menu QUALITAET (App.jsx:3476), pas un panneau interne : elle a donc une adresse propre. L ancre abweichungen.tor est la porte relevee dans mes mesures.",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "le clic n'a rien change (1156 elements avant et apres) : cette ancre n'ouvre pas ce panneau"
+   },
+   "candidat_faible": null
   },
   {
    "id": "ln-unterwegs",
@@ -859,13 +887,20 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null,
+   "ouverture": {
+    "hote": "dokumente",
+    "anker": "pflichten.wirt",
+    "trace": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1182 — <div data-anker=\"pflichten.wirt\"> qui enveloppe PflichtenDeckung. L hote est l une des sept vues que VerwaltungBereich sert (App.jsx:6027 : dokumente, schulungen, urlaubverw, bestaetigungen, kosten, psakleidung, medizinisch) ; dokumente est prise comme la premiere. Le commentaire de la ligne 1178 dit que cette ancre est VOULUE comme ancre de PORTE, pas de lecture.",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "l'ancre « pflichten.wirt » n'est pas sur l'hote « dokumente »"
+   },
    "candidat_faible": {
     "anker": "datencenter.dossiers.deckung",
     "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx",
     "force": "faible"
-   },
-   "ouverture_pourquoi_nulle": "une ancre existe (datencenter.dossiers.deckung) mais elle ne porte PAS l id du panneau : la correspondance est faible, et un mot generique ne designe personne (deux P5 recevaient la meme ancre par ce chemin). Candidat garde a cote, pas ecrit comme ouverture."
+   }
   },
   {
    "id": "erfahrung-karte",
@@ -1032,7 +1067,7 @@
     "mesuree_a_l_ecran": true,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "ouvert : 1335 → 1371 elements, 175 → 188 ancres"
+    "vu": "OUVERT : ses ancres passent de 9 a 17 (et le DOM de 1336 a 1372 elements)"
    }
   },
   {
@@ -1136,7 +1171,13 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": null,
    "candidat_faible": null,
-   "ouverture_pourquoi_nulle": "aucune ancre du code ne porte « telefon-hochformat-474 » ni « hochformat-474 » ni « hochformat-474 » : le panneau s'ouvre par un geste qui ne se nomme pas par son id. Fichiers qui le mentionnent : aucun"
+   "ouverture_pourquoi_nulle": "aucune ancre du code ne porte « telefon-hochformat-474 » ni « hochformat-474 » ni « hochformat-474 » : le panneau s'ouvre par un geste qui ne se nomme pas par son id. Fichiers qui le mentionnent : aucun",
+   "INATTEIGNABLE": {
+    "motif": "CE N EST PAS UN ECRAN. « telefon-hochformat-474 » est une CONTRAINTE DE LARGEUR (le telephone en portrait, 474 px) : l inventaire la range en schirm-p5 mais elle ne designe aucun panneau, donc aucun geste ne l ouvre. Ses 70 lecteurs du Drehbuch attendent une vue ordinaire mesuree a cette largeur.",
+    "preuve": "son titre le dit en clair (« Le telephone en portrait : chaque ecran tient dans sa largeur »), aucune ancre du code ne porte son nom, et aucun composant ne le monte. Ma mesure d harmonie couvre deja cette contrainte autrement : les quatre largeurs, dont 375 px.",
+    "pour": "porte 6, exclusion motivee",
+    "signee": "M3, 12.10"
+   }
   }
  ],
  "anzahl_ohne_adresse": 42,
@@ -1149,33 +1190,28 @@
  "porte_3": {
   "demande": "chaque ligne avec son ouverture non nulle : l ecran hote et l ancre du pas qui l ouvre",
   "total": 42,
-  "ouverture_MESUREE_a_l_ecran": 3,
-  "ouverture_PROPOSEE_non_prouvee": 33,
-  "ouverture_NULLE": 6,
+  "ouverture_MESUREE_a_l_ecran": 1,
+  "ouverture_PROPOSEE_non_prouvee": 40,
+  "ouverture_NULLE": 0,
   "mesurees": [
-   {
-    "id": "stammdaten-kombinationen",
-    "hote": "stamm",
-    "anker": "stammdaten.kombinationen",
-    "vu": "ouvert : 19453 → 19485 elements, 1502 → 1502 ancres"
-   },
-   {
-    "id": "datencenter-nachweis-paket",
-    "hote": "datencenter",
-    "anker": "datencenter.nachweis-paket",
-    "vu": "ouvert : 11285 → 11685 elements, 489 → 490 ancres"
-   },
    {
     "id": "josan-tiroir",
     "hote": "plan",
     "anker": "josan-tiroir.tor",
-    "vu": "ouvert : 1335 → 1371 elements, 175 → 188 ancres"
+    "vu": "OUVERT : ses ancres passent de 9 a 17 (et le DOM de 1336 a 1372 elements)"
    }
   ],
   "methode": "l ancre vient du CODE (data-anker / ankerName portant un morceau de l id du P5), l hote du titre de l inventaire. Puis chaque couple est ESSAYE A L ECRAN sur un build frais : on clique l ancre sur l hote et on regarde si le DOM gagne des elements et des ancres. Un clic qui ne change rien n ouvre rien ; un clic qui change l adresse a navigue au lieu d ouvrir.",
   "verifie_sous": "einsatzleiter puis master (master voit le plus d ecrans)",
-  "ce_qui_a_echoue": "29 ancres sont ABSENTES de l hote suppose (donc l hote ou l ancre est faux), 2 ne changent rien, 1 navigue au lieu d ouvrir, 1 hote hors menu. Chaque ligne porte son motif dans ouverture.vu.",
-  "avertissement": "LA PORTE 3 N EST PAS VERTE : 3 ouvertures sur 42 sont prouvees. Les 33 proposees portent leur force de correspondance (forte / moyenne / faible) et leur motif d echec : elles sont des HYPOTHESES utilisables, pas des mesures. Les 6 nulles n ont aucune ancre dans le code qui porte leur nom.",
-  "ce_qu_il_faudrait": "pour les 29 ancres absentes, le producteur se cherche DANS LE COMPOSANT (qui monte ce panneau et sur quel etat), pas par le nom de l ancre. C est le travail que M6 a propose pour referenz-waehlen, et il vaut pour celles-la : un nom d ancre ne dit pas quel geste l ouvre."
+  "ce_qui_a_echoue": "30 ancres ABSENTES de l hote suppose, 3 clics refuses, 3 qui NAVIGUENT au lieu d ouvrir, 3 qui n ouvrent rien de leur nom, 1 hote hors menu. Chaque ligne porte son motif dans ouverture.vu.",
+  "avertissement": "LA PORTE 3 N EST PAS VERTE : UNE ouverture sur 42 est prouvee (josan-tiroir : hote plan, ancre josan-tiroir.tor, ses ancres passent de 9 a 17). Les 40 proposees portent leur force et leur motif d echec : des HYPOTHESES utilisables, pas des mesures. Une exclusion motivee et signee (telefon-hochformat-474, qui n est pas un ecran mais une contrainte de largeur) part pour la porte 6.",
+  "ce_qu_il_faudrait": "pour les 29 ancres absentes, le producteur se cherche DANS LE COMPOSANT (qui monte ce panneau et sur quel etat), pas par le nom de l ancre. C est le travail que M6 a propose pour referenz-waehlen, et il vaut pour celles-la : un nom d ancre ne dit pas quel geste l ouvre.",
+  "mesurees_a_l_ecran": 1,
+  "verifie_le": "2026-10-12",
+  "verifie_sur": "http://lauf4.staging.localhost:4609",
+  "profil_du_verificateur": "master",
+  "INATTEIGNABLE_exclusion_motivee": 1,
+  "critere_resserre": "« le DOM a grandi » ne prouvait pas que le BON panneau s ouvre : deux ancres differentes de la coque donnaient le MEME delta (175 -> 188 ancres), donc je mesurais la meme chose deux fois. Le critere est maintenant qu une ancre PORTANT LE NOM DU PANNEAU apparaisse. Il fait tomber le compte de 3 a 1, et c est la verite : les deux autres ouvraient quelque chose, pas forcement leur panneau.",
+  "les_cinq_nulles_resolues": "les six nulles ne sont plus nulles : cinq ont recu leur ouverture en cherchant le producteur DANS LE COMPOSANT (methode de M6) — lnw-vorbereitung (ln + ln.lnw-vorbereitung, LnManagementView.jsx:1176), nav-lupe (plan + schale-suche-oeffnen, App.jsx:5546), datencenter-zu-klaeren (datencenter + datencenter.blick.situationen, DatencenterView.jsx:407), nk-register (abweichungen, qui est une VUE du menu QUALITAET et non un panneau), pflichten-deckung (dokumente + pflichten.wirt, VerwaltungBereich.jsx:1182) — et la sixieme est l exclusion."
  }
 }

@@ -71,7 +71,18 @@ try {
     await page.evaluate(() => { for (const x of document.querySelectorAll("details:not([open])")) x.open = true; });
 
     const sel = seite.ankerSelektor(anker);
+    // « LE DOM A GRANDI » NE PROUVE PAS QUE LE BON PANNEAU S'EST OUVERT. Deux
+    // ancres différentes de la coque donnaient le MÊME delta (175 → 188
+    // ancres) : je mesurais la même chose deux fois. Le critère qui tient est
+    // qu'une ancre PORTANT LE NOM DU PANNEAU apparaisse — c'est elle qui dit
+    // que c'est bien ce panneau-là, et pas un voisin.
+    const motsDuPanneau = String(s.id).split("-").filter((x) => x.length >= 4);
+    const ancresDuPanneau = () => page.evaluate((mots) => {
+      const toutes = [...document.querySelectorAll("[data-anker]")].map((e) => e.getAttribute("data-anker").toLowerCase());
+      return toutes.filter((a) => mots.some((m) => a.includes(m.toLowerCase()))).length;
+    }, motsDuPanneau);
     const avant = await page.evaluate(() => ({ n: document.querySelectorAll("*").length, ancres: document.querySelectorAll("[data-anker]").length, chemin: location.pathname }));
+    avant.siennes = await ancresDuPanneau();
     const loc = page.locator(sel);
     const n = await loc.count().catch(() => 0);
     if (!n) {
@@ -84,12 +95,16 @@ try {
     const ok = await loc.first().click({ timeout: 4000 }).then(() => true).catch(() => false);
     await page.waitForTimeout(1600);
     const apres = await page.evaluate(() => ({ n: document.querySelectorAll("*").length, ancres: document.querySelectorAll("[data-anker]").length, chemin: location.pathname }));
+    apres.siennes = await ancresDuPanneau();
     const aNavigue = apres.chemin !== avant.chemin;
-    const aOuvert = apres.n > avant.n + 3 || apres.ancres > avant.ancres + 1;
+    // Le panneau est ouvert quand des ancres QUI PORTENT SON NOM apparaissent.
+    const aOuvert = apres.siennes > avant.siennes;
+    const aGrandiSansLuiEtre = !aOuvert && (apres.n > avant.n + 3 || apres.ancres > avant.ancres + 1);
     s.ouverture.mesuree_a_l_ecran = Boolean(ok && aOuvert && !aNavigue);
     s.ouverture.vu = !ok ? "l'ancre existe mais le clic n'a pas pris"
       : aNavigue ? `le clic a NAVIGUE (${avant.chemin} → ${apres.chemin}) : il change d'ecran au lieu d'ouvrir un volet`
-      : aOuvert ? `ouvert : ${avant.n} → ${apres.n} elements, ${avant.ancres} → ${apres.ancres} ancres`
+      : aOuvert ? `OUVERT : ses ancres passent de ${avant.siennes} a ${apres.siennes} (et le DOM de ${avant.n} a ${apres.n} elements)`
+      : aGrandiSansLuiEtre ? `quelque chose s est ouvert (${avant.n} → ${apres.n} elements) mais AUCUNE ancre portant le nom du panneau n est apparue : ce n est pas lui`
       : `le clic n'a rien change (${avant.n} elements avant et apres) : cette ancre n'ouvre pas ce panneau`;
     const cle = s.ouverture.mesuree_a_l_ecran ? "OUVRE" : aNavigue ? "navigue" : ok ? "rien_ouvert" : "clic_refuse";
     compte[cle] = (compte[cle] || 0) + 1;
