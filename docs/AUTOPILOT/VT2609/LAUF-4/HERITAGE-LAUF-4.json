@@ -27774,7 +27774,9 @@
       "kontrolle": {
         "am": "2026-10-12",
         "verdict": "partiel",
-        "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test."
+        "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test.",
+        "gravite": "moyenne : latent aujourd hui (aucun ecrivain de l app ne pose un lundi en date seule), mord des qu un outil, un import a la main ou un magasin ecrit hors chemin pose un jour sans heure — et c est deja arrive aux instruments.",
+        "lire_a_l_ecran": "Cockpit HEUTE IM EINSATZ : sur un lundi en date seule, la colonne designee est celle de la VEILLE toute la semaine (App.jsx:6173) ; au portail Mitarbeiter, la semaine chargee peut etre la precedente, sans un mot."
       }
     }
   ],
