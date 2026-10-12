@@ -178,7 +178,15 @@ export async function gesteSpielen(geste, { tag } = {}) {
   if (geste.tor) {
     let tor;
     try { tor = await torAufloesen(geste.tor, { torDatei: geste.torDatei || null }); }
-    catch (e) { return fertig("FEHLER", e.message); }
+    catch (e) {
+      // UN GESTE D'ÉCRAN N'EST PAS UNE FAUTE DE CONVERSION. Quand le nom est
+      // celui d'une fonction de composant, le geste se joue à l'écran et le
+      // banc le dit : NICHT_SPIELBAR avec son motif, comme pour un geste que
+      // le Drehbuch déclare lui-même injouable ici. Le registre de couverture
+      // y lira ce qui reste dû à l'écran, au lieu d'un rouge d'outil.
+      if (e.imSchirm) return fertig("NICHT_SPIELBAR", e.message);
+      return fertig("FEHLER", e.message);
+    }
     const vor = await zustandNehmen();
     let built;
     try { built = await rufenBauen(geste, akteur, ctx); }
