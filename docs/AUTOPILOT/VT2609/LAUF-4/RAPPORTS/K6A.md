@@ -1,6 +1,6 @@
 # LAUF 4 · K6A : les jours 03.12 et 04.12 repris du lot K6 (réquisition du 12.10)
 
-Clause 548 : cette session tourne sur claude-fable-5, pas sur Sonnet 5 — à régler au menu.
+Clause 548 : la session était ouverte sur claude-fable-5 ; Wilfrid l'a basculée sur claude-sonnet-5 au menu (confirmé par `get_session`, `user_switched_model`) avant ce complément — réglé, rien à reprendre pour le modèle.
 Branche `lauf4-k6a-tage`, partie de `origin/v2-socle` (9ca2f1ef2) ; deux fichiers touchés, et eux seuls : `drehbuch/2026-12-03.v3.json` (87e0ffa7e) et `2026-12-04.v3.json` (52ebc99c0). La passe est celle du 09.12 de K6 (c9d659a29), jugée au code d'aujourd'hui (clause 546).
 
 1. **Erwartet (liste K11)** : les 219 renvois retirés — 03.12 : 126 WRONG ACTOR + 29 STALE V/CAS sur des « ok » ; 04.12 : 51 + 11 + 2 CLOSED MONTH, et DOUBLE CLICK/IDEMPOTENCE dégagés du refus `lohn-freigeben-doppelt` (R2 : l'attendu juste). Les 4 WRONG ACTOR des refus d'un autre motif (TÜV, document, Klärung, 30 minutes) dégagés plutôt qu'une base inventée, comme au gabarit.
