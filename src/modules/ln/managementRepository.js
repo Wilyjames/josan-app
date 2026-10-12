@@ -1294,8 +1294,12 @@ async function seedTankbelegDemoEinmal(week) {
 
 async function seedVerlaufEinmal() {
   try {
+    // 12.10.2026 · n°484 — LA GARDE « DÉJÀ SEMÉ » SE DEMANDE À LA FENÊTRE, pas
+    // à la clef : celle-ci ne porte plus que le jour en cours, et un semis de
+    // la veille se relirait comme absent, donc se referait chaque jour.
+    const fenster = await verlaufListe();
+    if (fenster.some((e) => e && e.demo && e.domaene === "ln")) return; // déjà semé
     const cur = await sGet(EVENTLOG_KEY, []);
-    if (Array.isArray(cur) && cur.some((e) => e.demo && e.domaene === "ln")) return; // déjà semé
     const t = (minAgo) => new Date(Date.now() - minAgo * 60000).toISOString();
     const demoEvents = [
       { aktion: "ln_akzeptiert", ref: "demo", akteur: "LN-Management",

@@ -13,7 +13,7 @@ import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../
 import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
-import { fgAnalyse, baustellenMitBedarf } from "../logic.js";
+import { fgAnalyse, baustellenMitBedarf, fgNichtDabei } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
@@ -393,13 +393,27 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
           <div className="sec-h"><span className="sec-n">✓</span>
             <span className="sec-t">{tt("ENTSCHIEDEN AN DIESEM TAG")} ({tagesFgs.length})</span></div>
           <div className="sec-b">
-            {tagesFgs.map((f) => (
+            {tagesFgs.map((f) => {
+              // n°477 (constat VT2609 n°80) : la carte écrivait « 2 👥 » sans
+              // dire que le plan en attend trois. Elle nomme donc les hommes
+              // planifiés sur ce chantier que personne n'emmène — une LECTURE,
+              // qui ne décide rien (voir `fgNichtDabei`, et pourquoi ce fait
+              // n'est pas un motif de `fgAktualitaet`).
+              const nichtDabei = ["Bestätigt", "Problem"].includes(f.status)
+                ? fgNichtDabei(f, { eintraege: tagEintraege, fahrgemeinschaften }) : [];
+              const anBord = 1 + (f.mitfahrer || []).length;
+              return (
               <div key={f.id} className="uk-karte">
                 <div className="uk-kopf">
                   <b className="uk-name">🚗 {f.baustelle}</b>
                   <span className={"wchip " + (STATUS_FARBE[f.status] || "slate")}>{tt(f.status)}</span>
                   <span className="wchip slate">🕓 {f.abfahrtZeit || f.uhrzeit || "—"}</span>
-                  <span className="wchip slate">{1 + (f.mitfahrer || []).length} 👥</span>
+                  <span className="wchip slate" data-anker="fg.entschieden.besetzung">
+                    {nichtDabei.length ? `${anBord}/${anBord + nichtDabei.length}` : anBord} 👥</span>
+                  {!!nichtDabei.length &&
+                    <span className="wchip amber" data-anker="fg.entschieden.nicht-dabei"
+                      title={tt("Eingeplant, aber in keiner Fahrgemeinschaft")}>
+                      ⚠ {tt("nicht dabei")}: {nichtDabei.join(", ")}</span>}
                   {f.durchgefuehrt && <span className="wchip green">✓ {tt("durchgeführt — Ersparnis real")}</span>}
                 </div>
                 {/* R6 : le refus a un MOTIF — il se lit avant de se lever. */}
@@ -584,7 +598,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                             + tt("Rückgängig: ↺ wieder aktivieren — die Regeln 9/10 werden dann neu geprüft.") })}>
                       ⏹ {tt("beenden")}</button>}
                 </div>
-              </div>))}
+              </div>);})}
           </div>
         </section>}
     </>

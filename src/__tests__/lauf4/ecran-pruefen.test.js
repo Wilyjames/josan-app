@@ -33,10 +33,14 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     expect(pruefeTag([{ ...BON, rezept: { familie: "f", schirm: "ma/plan", anker: ["x"] } }], "2026-11-26"))
       .toMatchObject({ anzahl: 1, spielbar: 0, nurTrocken: 1 });
     expect(fautes({ tor: null, rezept: { schirm: "ma/plan" } })).toBe("");            // une lecture n'a pas besoin de pas
-    expect(fautes({ rezept: { schirm: "wochenplan-entier", schritte: [{ klick: "a" }] } })).toMatch(/écran de départ : écran illisible/);
+    // un nom que l'app ne sait pas adresser : le juge ne dit plus « écran
+    // illisible », il dit ce que l'app connaît et ce que ce nom n'est pas.
+    expect(fautes({ rezept: { schirm: "wochenplan-entier", schritte: [{ klick: "a" }] } }))
+      .toMatch(/écran de départ : « wochenplan-entier » n'est ni un id de vue, ni un titre de vue/);
     expect(fautes({ rezept: { schirm: "ma/inconnu", schritte: [{ klick: "a" }] } })).toMatch(/onglet du Mitarbeiter sans adresse/);
     expect(fautes({ rezept: { schirm: "ma/plan", schritte: [{ fuelle: "a" }] } })).toMatch(/fuelle sans wert/);
-    expect(fautes({ rezept: { schirm: "ma/plan", schritte: [{ geh: "Pas Une Adresse" }] } })).toMatch(/pas « geh » : écran illisible/);
+    expect(fautes({ rezept: { schirm: "ma/plan", schritte: [{ geh: "Pas Une Adresse" }] } }))
+      .toMatch(/pas « geh » : « Pas Une Adresse » n'est ni un id de vue, ni un titre de vue/);
     expect(fautes({ akteur: { profil: "mitarbeiter", konto: "" } })).toMatch(/acteur : compte invalide/);
     expect(fautes({ kontrollen: ["TRIPLE CLICK"] })).toMatch(/contrôle inconnu : TRIPLE CLICK/);
     expect(fautes({ eingabe: { kamera: {} } })).toMatch(/caméra : eingabe\.kamera sans qr ni folien/);
@@ -50,10 +54,14 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     expect(fautes({ akteur: { profil: "lohn", konto: "p-rolle-lohn" }, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] })).toBe("");
     expect(fautes({ id: "2026-11-26|lohn|sans-homme", akteur: { profil: "lohn", konto: "p-rolle-lohn" }, eingabe: {}, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] }))
       .toMatch(/lecteur 0 : lecteur mitarbeiter sans konto/);
-    expect(fautes({ lesen: [{ profil: "lohn", schirm: "Lohn Monat", anker: "x" }] })).toMatch(/lecteur 0 \(lohn\) : écran illisible/);
+    expect(fautes({ lesen: [{ profil: "lohn", schirm: "Lohn Monat", anker: "x" }] }))
+      .toMatch(/lecteur 0 \(lohn\) : « Lohn Monat » n'est ni un id de vue, ni un titre de vue/);
     // l'onglet nu d'un Mitarbeiter est un onglet ; le même mot est une vue pour un profil de bureau
     expect(fautes({ lesen: [{ profil: "mitarbeiter", konto: "p-vt2609-m03", schirm: "heute", anker: "x" }] })).toBe("");
-    expect(fautes({ lesen: [{ profil: "lohn", schirm: "heute", anker: "x" }] })).toMatch(/« heute » n'est pas un id de vue/);
+    // « heute » est un onglet du Mitarbeiter : sous un autre profil, le juge
+    // ne dit plus seulement que ce n'est pas une vue, il dit quoi écrire.
+    expect(fautes({ lesen: [{ profil: "lohn", schirm: "heute", anker: "x" }] }))
+      .toMatch(/« heute » est un onglet du Mitarbeiter.*« ma\/heute »/s);
   });
 
   it("③ un essai interdit : son ancre d'action, et la base pour le mauvais acteur", () => {

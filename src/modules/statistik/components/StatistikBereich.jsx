@@ -21,7 +21,7 @@ import { buildGeld } from "../../../lib/geld.js";
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
-import { isoDay, dateLabel, BERLIN_TZ } from "../../../lib/dates.js";
+import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
@@ -1175,10 +1175,12 @@ export function RentabilitaetTab({ ctx, goto }) {
                   date quand le depot est du jour meme, et un libelle qui promet
                   une date ne se formate jamais avec un formateur qui peut
                   l'omettre (defaut releve le matin meme sur « Erzeugt am 10:29 »,
-                  que Wilfrid a lu comme un 29 octobre). */}
-              {agregatTs ? " (" + new Date(agregatTs).toLocaleString("de-DE",
-                { timeZone: BERLIN_TZ, day: "2-digit", month: "2-digit", year: "numeric",
-                  hour: "2-digit", minute: "2-digit" }) + ")" : ""}
+                  que Wilfrid a lu comme un 29 octobre).
+                  12.10.2026 · n°474 — ce formateur etait RECOPIE ici a la main,
+                  alors que la maison en a un : `berlinZeit` (lib/dates.js), le
+                  meme qui signe le controle d'un document. Une forme de date
+                  ecrite a deux endroits finit par differer d'un endroit. */}
+              {agregatTs ? " (" + berlinZeit(agregatTs) + ")" : ""}
               {fehlend > 0 ? " · " + fehlend + " " + tt("Baustelle(n) ohne hinterlegte Lohnkosten") : ""}
             </div>}
 

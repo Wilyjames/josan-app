@@ -185,6 +185,41 @@ export function abzugStand(antrag, heute = new Date()) {
   return { ...teil, stufe: heuteIso > faellig ? "ueberfaellig" : "offen", faellig };
 }
 
+// ============================================================
+//  12.10.2026 · n°475 (constat VT2609 n°10) — LE TYPE D'UN URLAUBSANTRAG
+//  RESTAIT ALLEMAND SUR L'ÉCRAN DE L'HOMME.
+//
+//  La liste de l'écran propose les quatre types TRADUITS (`tt(a)`), mais c'est
+//  le mot ALLEMAND qui est la valeur, et le modal le colle en tête de `detail` :
+//  `${art}${detail ? " – " + detail : ""}`. C'est la bonne façon de GARDER
+//  (l'allemand est la langue du magasin, comme pour les cloches et les
+//  statuts) ; ce qui manquait est la façon de MONTRER. Les deux écrans
+//  affichaient `a.detail` nu : un homme qui avait choisi « Concediu » relisait
+//  « Urlaub – Familienfeier ».
+//
+//  Ce découpage rend les deux morceaux séparément : le TYPE, une clef de
+//  dictionnaire que l'écran traduit comme il traduit déjà `statusInfo().label`,
+//  et le TEXTE de l'homme, qui ne se traduit jamais. Rien n'est réécrit au
+//  magasin : les demandes déjà déposées se montrent dans la langue du lecteur
+//  sans migration.
+// ============================================================
+/** Les quatre types d'un Urlaubsantrag, dans l'écriture que le magasin garde. */
+export const URLAUB_ARTEN = ["Urlaub", "Unbezahlt frei", "Fortbildung", "Sonstiges"];
+
+/** `{ art, text }` — `art` est une clef à traduire (ou `null`), `text` le
+ *  reste mot pour mot, séparateur compris. Un Antrag sans `art` connu rend
+ *  son `detail` tel quel : on ne devine pas un type dans une phrase libre. */
+export function antragDetailTeile(antrag) {
+  const detail = String((antrag && antrag.detail) || "");
+  const art = URLAUB_ARTEN.find((x) => x === clean(antrag && antrag.art)) || null;
+  if (!art) return { art: null, text: detail };
+  if (detail === art) return { art, text: "" };
+  if (detail.startsWith(art)) return { art, text: detail.slice(art.length) };
+  // Une demande d'avant, dont le `detail` ne porte pas le type en tête : le
+  // type se montre quand même, et le texte garde le séparateur de la maison.
+  return { art, text: detail ? " – " + detail : "" };
+}
+
 export function typInfo(typ) {
   switch (typ) {
     case "vorschuss": return { label: "Vorschuss", ic: "💶", farbe: "orange" };

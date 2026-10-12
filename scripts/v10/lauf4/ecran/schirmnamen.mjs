@@ -3,11 +3,11 @@
 //  Wortlaut 541).
 //
 //  MESURE DU 12.10, après la pose des neuf faits de K4 : sur les 13 942 noms
-//  d'écran du Drehbuch, 3 554 ne se résolvaient pas, et ce n'était pas la
+//  d'écran du Drehbuch, 4 365 ne se résolvaient pas, et ce n'était pas la
 //  faute des lots de gestes. Ils écrivent l'écran comme le menu de l'app
 //  l'écrit — « Leistungsnachweise », « Unterkunft », « Lohn » — c'est-à-dire
 //  par son TITRE ALLEMAND, pendant que l'exécuteur ne connaissait que l'ID
-//  (`ln`, `unterkunft`, `lohnauto`). Demander 3 554 réécritures pour une
+//  (`ln`, `unterkunft`, `lohn`). Demander 4 365 réécritures pour une
 //  table que l'app porte elle-même serait du travail pour rien.
 //
 //  L'ÉCHELLE EST EXACTE À CHAQUE BARREAU, et aucun barreau ne devine :
@@ -102,7 +102,7 @@ export const tabelleVergessen = () => { TABELLE = null; };
 export function kopfAufloesen(kopf, { profil = null, tabelle = null } = {}) {
   const t = tabelle || namenTabelle();
   const roh = String(kopf == null ? "" : kopf).trim();
-  if (!roh) return { fehlt: "écran non nommé" };
+  if (!roh) return { grund: "leer", fehlt: "écran non nommé" };
   const f = falten(roh);
 
   // 1. l'id d'une vue, tel quel : le barreau qui ne change rien à ce qui marche
@@ -115,7 +115,7 @@ export function kopfAufloesen(kopf, { profil = null, tabelle = null } = {}) {
   const parTitel = t.titel.get(roh);
   if (parTitel && parTitel.length === 1) return { art: "sicht", id: parTitel[0], quelle: `titre de la vue ${parTitel[0]}` };
   if (parTitel && parTitel.length > 1) {
-    return { fehlt: `« ${roh} » est le titre de ${parTitel.length} vues (${parTitel.join(", ")}) : nommer l'id de la vue voulue` };
+    return { grund: "titel-mehrdeutig", fehlt: `« ${roh} » est le titre de ${parTitel.length} vues (${parTitel.join(", ")}) : nommer l'id de la vue voulue` };
   }
   // 4. l'id d'une vue, à la casse et aux umlauts près
   if (t.gefaltet.has(f)) return { art: "sicht", id: t.gefaltet.get(f), quelle: "id de vue, à la casse près" };
@@ -123,7 +123,7 @@ export function kopfAufloesen(kopf, { profil = null, tabelle = null } = {}) {
   // tout seul (`antr` sous un einsatzleiter n'est pas l'app du Mitarbeiter
   // vue de l'extérieur), mais le refus dit la forme adressable à écrire.
   if (t.maTabs.has(f)) {
-    return { fehlt: `« ${roh} » est un onglet du Mitarbeiter, et le lecteur n'est pas un mitarbeiter : l'écrire sous sa forme adressable « ma/${t.maTabs.get(f)} »` };
+    return { grund: "ma-tab-fremd", fehlt: `« ${roh} » est un onglet du Mitarbeiter, et le lecteur n'est pas un mitarbeiter : l'écrire sous sa forme adressable « ma/${t.maTabs.get(f)} »` };
   }
   // 5. un écran P5, par son id ou par son titre exact
   if (t.p5.has(roh)) return { art: "p5", id: roh, quelle: "id d'écran P5" };
@@ -135,11 +135,11 @@ export function kopfAufloesen(kopf, { profil = null, tabelle = null } = {}) {
   const anfang = [...t.titel.entries()].filter(([x]) => falten(x).startsWith(`${f} `) || falten(x).startsWith(`${f}—`));
   if (anfang.length === 1) {
     const [titel, ids] = anfang[0];
-    return { fehlt: `« ${roh} » n'est que le DÉBUT du titre d'une vue : écrire « ${titel} » en entier, ou son id « ${ids[0]} »` };
+    return { grund: "titel-anfang", fehlt: `« ${roh} » n'est que le DÉBUT du titre d'une vue : écrire « ${titel} » en entier, ou son id « ${ids[0]} »` };
   }
   const gruppe = t.gruppen.get(f);
   if (gruppe) {
-    return { fehlt: `« ${roh} » est une SECTION du menu, pas un écran (${gruppe.length} vue(s) dedans : ${gruppe.slice(0, 5).join(", ")}${gruppe.length > 5 ? "…" : ""}) : nommer la vue` };
+    return { grund: "sektion", fehlt: `« ${roh} » est une SECTION du menu, pas un écran (${gruppe.length} vue(s) dedans : ${gruppe.slice(0, 5).join(", ")}${gruppe.length > 5 ? "…" : ""}) : nommer la vue` };
   }
-  return { fehlt: `« ${roh} » n'est ni un id de vue, ni un titre de vue, ni un onglet du Mitarbeiter, ni un écran P5 (l'inventaire porte ${t.sichten.size} vues et ${t.p5.size} écrans P5)` };
+  return { grund: "unbekannt", fehlt: `« ${roh} » n'est ni un id de vue, ni un titre de vue, ni un onglet du Mitarbeiter, ni un écran P5 (l'inventaire porte ${t.sichten.size} vues et ${t.p5.size} écrans P5)` };
 }

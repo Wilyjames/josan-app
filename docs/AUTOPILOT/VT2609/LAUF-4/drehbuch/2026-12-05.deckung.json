@@ -189,7 +189,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
    "tor": "planungRepository.writeWeek",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:week:<semaine du geste>"
+     },
+     "hinweis": "la porte écrit la clef « plan:week:<semaine du geste> » du magasin (data/repositories/planung.js) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Même garde planRechtFehler (src/data/repositories/planung.js:583-603, writeWeek à :789), même chemin updateWeek"
@@ -201,7 +211,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie planungRepository.writeWeek depuis « Material » : refusé."
+   "text": "Mitarbeiter essaie planungRepository.writeWeek depuis « Material » : refusé.",
+   "rezept": {
+    "anker": [
+     "material-woche-position-editer"
+    ],
+    "schirm": "ma:material",
+    "quelle": "fiche BE|material|material-woche-position-editer de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "material-woche-position-editer"
+    ]
+   }
   },
   {
    "id": "2026-12-05|k10-unterkunft-bilanz#deckung",
@@ -450,7 +470,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
    "tor": "notificationsRepository.sende",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:notifv2"
+     },
+     "hinweis": "la porte écrit la clef « state:notifv2 » du magasin (notifications/repository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : Problem melden Unterkunft : src/legacy/App.jsx:19599 et boutons `gesperrt` :19637 et :19643"
@@ -462,7 +492,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie notificationsRepository.sende depuis « Profil » : refusé."
+   "text": "Mitarbeiter essaie notificationsRepository.sende depuis « Profil » : refusé.",
+   "rezept": {
+    "anker": [
+     "master-backup-herunterladen"
+    ],
+    "schirm": "ma:profil",
+    "quelle": "fiche BE|master|master-backup-herunterladen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "master-backup-herunterladen"
+    ]
+   }
   },
   {
    "id": "2026-12-05|k10-fahrgemeinschaft-todos#deckung",
@@ -535,7 +575,17 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/postfach/verweigert",
    "tor": "lnPostfachRepository.prioritaetSetzen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:ln_postfach"
+     },
+     "hinweis": "la porte écrit la clef « state:ln_postfach » du magasin (ln/postfachRepository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
@@ -547,7 +597,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie lnPostfachRepository.prioritaetSetzen depuis « Baustellen-Postfach » : refusé."
+   "text": "Materialwirtschaft essaie lnPostfachRepository.prioritaetSetzen depuis « Baustellen-Postfach » : refusé.",
+   "rezept": {
+    "anker": [
+     "ln-postfach.prio-speichern"
+    ],
+    "schirm": "postfach",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "ln-postfach.prio-speichern"
+    ]
+   }
   },
   {
    "id": "2026-12-05|k10-teamleiter-verlauf#deckung",
@@ -800,7 +860,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/assistent/verweigert",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:week:<semaine du geste>"
+     },
+     "hinweis": "la porte écrit la clef « plan:week:<semaine du geste> » du magasin (data/repositories/planung.js) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ordre « Plane … » : la porte planSchreiben (src/legacy/App.jsx:5915-5921) n'a aucune garde de droit avant updateWeek (src/lib/assistent/planTuer.js, aucun darfSchreiben), le refus tombe à la porte : Keine Berechtigung: Rolle „kraftstoff“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté."
@@ -812,7 +882,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie planungRepository.writeWeekZusammengefuehrt depuis « Josan-Assistent » : refusé."
+   "text": "Kraftstoff essaie planungRepository.writeWeekZusammengefuehrt depuis « Josan-Assistent » : refusé.",
+   "rezept": {
+    "anker": [
+     "einsatzleiter-plan-kasten-poser"
+    ],
+    "schirm": "assistent",
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-poser de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-kasten-poser"
+    ]
+   }
   },
   {
    "id": "2026-12-05|k10-einsatzleiter-fzliste#deckung",
@@ -1063,7 +1143,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzversicherung/verweigert",
    "tor": "fuhrparkRepository.versicherungLoeschen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -1075,7 +1165,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.versicherungLoeschen depuis « Versicherung » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.versicherungLoeschen depuis « Versicherung » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-versicherung-loeschen"
+    ],
+    "schirm": "fzversicherung",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-versicherung-loeschen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-versicherung-loeschen"
+    ]
+   }
   },
   {
    "id": "2026-12-05|k10-verwaltung-datencenter#deckung",

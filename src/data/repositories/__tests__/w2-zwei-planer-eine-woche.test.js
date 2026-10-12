@@ -23,6 +23,24 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
+// ============================================================
+//  12.10.2026 · n°487 — LA MONTRE DE CE FICHIER, ET POURQUOI ELLE EST LONGUE.
+//
+//  MESURÉ, pas supposé. Ce banc était rouge dans la suite COMPLÈTE et vert
+//  seul : son cas ⑥ a dépassé les 20 s de la montre par défaut, alors que joué
+//  seul il prend 165 ms. Ce n'est donc pas un cas lent, c'est un cas AFFAMÉ :
+//  chaque `sitzung()` d'ici reconstruit un graphe de modules entier
+//  (`vi.resetModules()` puis import, c'est la définition même de « deux onglets,
+//  un serveur » — voir l'en-tête), et quand deux mille deux cents fichiers se
+//  partagent la machine, ce travail-là n'avance plus. Un banc qui rougit selon
+//  la charge de la machine n'accuse pas le code : il apprend à être ignoré.
+//
+//  La montre est donc posée pour ce que ce fichier FAIT, pas pour ce qu'il
+//  mesure, et le facteur est écrit : cent vingt fois le temps du cas le plus
+//  lourd joué seul. Si un cas d'ici dépasse cette montre, c'est un vrai défaut.
+// ============================================================
+vi.setConfig({ testTimeout: 60000, hookTimeout: 60000 });
+
 const TAG = "2026-KW41";
 const KEY = "plan:week:" + TAG;
 const LOG = "state:eventlog";
@@ -62,10 +80,34 @@ function welt() {
   };
 }
 
+// ------------------------------------------------------------
+//  12.10.2026 · n°487 — LE MIROIR LOCAL SE FERME AVEC SON CAS.
+//
+//  LE MONDE est neuf à chaque cas (`w = welt()` dans `beforeEach`), mais le
+//  miroir local est un GLOBAL : un appelant le résout au moment où il écrit,
+//  pas au moment où il a été lancé. Quand un cas est tué par la montre, le
+//  travail qu'il avait en vol continue — et il écrit alors dans le miroir DU
+//  CAS SUIVANT, qui n'a rien demandé. C'est ce qui s'est vu le 12.10 : le cas
+//  ⑥ a été tué par la montre, et le cas ⑧ (« un enregistrement qui ne change
+//  rien ne consomme pas de version ») a échoué derrière lui, sur une semaine
+//  qu'il croyait inchangée.
+//
+//  Un miroir se FERME donc à la fin de son cas : après cela il rend ce qu'il
+//  rendait (une lecture ne fait de mal à personne) et il refuse les écritures,
+//  qu'il COMPTE. Deux cas ne peuvent plus se parler par cette porte, et si un
+//  retardataire frappe, le compteur le dit au lieu de le cacher.
+// ------------------------------------------------------------
 function stubLocalStorage() {
   const m = new Map();
-  return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
+  let offen = true;
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => { if (!offen) { stubLocalStorage.spaet++; return; } m.set(k, v); },
+    removeItem: (k) => { if (!offen) { stubLocalStorage.spaet++; return; } m.delete(k); },
+    schliessen: () => { offen = false; },
+  };
 }
+stubLocalStorage.spaet = 0;
 
 // ------------------------------------------------------------
 //  LA SEMAINE D'ESSAI — deux Kästen, chacun avec ses sid POSÉS.
@@ -88,14 +130,19 @@ const neuerKasten = (nr, name) => ({
   pers: [], mat: [],
 });
 
-let w;
+let w, spiegel;
 beforeEach(() => {
   w = welt();
+  spiegel = stubLocalStorage();
   vi.stubGlobal("window", {});
-  vi.stubGlobal("localStorage", stubLocalStorage());
+  vi.stubGlobal("localStorage", spiegel);
   vi.resetModules();
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+afterEach(() => {
+  spiegel.schliessen();            // n°487 : plus un cas ne peut écrire chez le suivant
+  vi.unstubAllGlobals();
+  vi.resetModules();
+});
 
 /** Une SESSION : son propre graphe de modules (donc ses versions lues et sa
  *  propre base de fusion), au-dessus du magasin commun. */
@@ -288,6 +335,20 @@ describe("W2 ② KETTE — deux Kästen, deux planificateurs, aucune perte", () 
     expect(r.unveraendert).toBe(true);
     expect(r.gespeichert).toBe(false);
     expect(w.tisch.get(KEY).version).toBe(vorher);
+  });
+
+  // 12.10.2026 · n°487 : la garde du miroir se mesure, sinon elle serait un
+  // mécanisme que personne ne garde. Le cas est posé ICI, à la suite des huit
+  // qu'il protège, et il ne regarde que la garde.
+  it("⑧ bis le miroir local d'un cas FERMÉ n'écrit plus — un retardataire ne pollue pas le suivant", () => {
+    const s0 = stubLocalStorage();
+    s0.setItem("plan:week:x", "avant");
+    const vorher = stubLocalStorage.spaet;
+    s0.schliessen();
+    s0.setItem("plan:week:x", "apres");
+    s0.removeItem("plan:week:x");
+    expect(s0.getItem("plan:week:x"), "la lecture reste, l'écriture ne passe plus").toBe("avant");
+    expect(stubLocalStorage.spaet - vorher, "et les deux retardataires sont COMPTÉS, pas cachés").toBe(2);
   });
 
   it("⑨ un profil sans droit sur le plan est refusé À LA PORTE, avec son motif", async () => {

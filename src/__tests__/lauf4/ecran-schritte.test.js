@@ -196,7 +196,8 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(schirmAdresse("heute", "2026-11-26").pfad).toBe("/heute");          // sans profil, le mot reste une vue
     expect(schirmForm("heute", { profil: "mitarbeiter" })).toMatchObject({ kopf: "ma/heute", volet: null });
     expect(schirmForm("loehne", { profil: "mitarbeiter" })).toMatchObject({ kopf: "loehne", volet: null });
-    expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/illisible/);
+    // ce que l'app ne sait pas adresser jette, et le message dit pourquoi
+    expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/n'est ni un id de vue, ni un titre de vue/);
     expect(() => schirmAdresse("", "2026-11-26")).toThrow(/non nommé/);
     // l'ancre : data-anker, data-testid, id ; et la résolution du LAUF 3 quand elle en a une
     expect(ankerSelektor("bestaetigung.ja", {})).toBe('[data-anker="bestaetigung.ja"],[data-testid="bestaetigung.ja"],#bestaetigung\\.ja');

@@ -87,6 +87,12 @@ export function archivTagKey(ts) {
 }
 
 const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
+// 12.10.2026 · n°484 — LE PAQUET. La fenêtre se vide par cinquante, et avant
+// de dépasser sa borne : sans cela, la tranche la plus ancienne se réécrirait
+// à chaque acte (mesuré : 101 écritures pour cent actes), c'est-à-dire
+// exactement le défaut qu'on corrige. Elle reste donc toujours sous les cinq
+// cents, et descend à quatre cent cinquante après chaque paquet.
+const EVENTLOG_RAND = 50;
 // 02.09.2026 — décision de Wilfrid, les 245 : SEUIL D'ALERTE, plus une
 // guillotine. Au-delà, les archives continuent de tout garder et le journal
 // s'écrit à lui-même une entrée « verlauf_archiv_grenze_ueberschritten ».
@@ -217,6 +223,88 @@ export async function archivScheiben() {
   return sGetPraefix(EVENTLOG_ARCHIV_TAG_PRAEFIX);
 }
 
+// ============================================================
+//  12.10.2026 · n°484 (constat VT2609 n°28, seconde moitié) — LA FENÊTRE VIVE
+//  SE RÉÉCRIVAIT EN ENTIER À CHAQUE ACTE.
+//
+//  La clause 480 a réglé l'ARCHIVE le 08.10 : elle s'écrit par tranches de
+//  jour, et l'ancienne clef unique de 1,46 Mo ne part plus à la base à chaque
+//  acte. La FENÊTRE VIVE, elle, n'a pas bougé : `state:eventlog` porte cinq
+//  cents entrées dans UN tableau, et `sSet` envoie la valeur ENTIÈRE au
+//  serveur (`window.storage.set(key, json, version)`, storage.js) — donc
+//  environ 250 Ko par acte de l'entreprise, et chaque porte de l'app trace.
+//
+//  LE MÊME REMÈDE, ET LA MÊME GRANULARITÉ : une tranche par jour. Mais ici
+//  avec une nuance que l'archive n'avait pas à prendre, parce que la fenêtre
+//  vive est LUE par vingt endroits et SEMÉE par trente-huit bancs :
+//  `state:eventlog` RESTE la tranche du JOUR EN COURS. Elle garde donc son
+//  nom, sa forme (un tableau, le plus ancien d'abord) et son rôle : qui la lit
+//  ou la sème continue de voir ce qu'il voyait. Ce qui change est qu'elle ne
+//  porte plus que la journée : au premier acte d'un jour nouveau, la veille
+//  part dans SA tranche (`state:eventlog_tag_<jour>`), une fois, et la fenêtre
+//  reprend son poids d'une journée.
+//
+//  CE QUE LA FENÊTRE PROMET NE CHANGE PAS : cinq cents entrées vives, le
+//  trop-plein aux archives, rien de jeté. Ce n'est plus la CLEF qui le tient,
+//  c'est le LECTEUR (`verlaufListe`) — exactement le déplacement que la clause
+//  480 a fait pour l'archive, et dans ces mots-là.
+//
+//  LE COMPTE DU TROP-PLEIN SE FAIT UNE FOIS PAR JOUR, à la rotation, et pas à
+//  chaque acte : c'est là qu'on relit les tranches vives pour savoir si la
+//  fenêtre dépasse cinq cents. Lire cinq cents entrées une fois par jour est
+//  précisément ce qu'on arrête de faire mille fois par jour.
+// ============================================================
+export const EVENTLOG_TAG_PRAEFIX = "state:eventlog_tag_";
+
+/** Le jour d'un horodatage, ou `"ohne-datum"` quand il ne se lit pas : une
+ *  entrée dont le `ts` est illisible ne se perd pas, elle a sa tranche. */
+export function liveTag(ts) {
+  const s = typeof ts === "string" ? ts : "";
+  return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : "ohne-datum";
+}
+/** La tranche vive où dort l'entrée horodatée `ts`. */
+export const liveTagKey = (ts) => EVENTLOG_TAG_PRAEFIX + liveTag(ts);
+
+/** Les tranches vives qui existent, pour la sauvegarde et la sortie d'usine —
+ *  même raison que `archivScheiben`, et elle LÈVE pour la même raison : un
+ *  appelant qui sauvegarde doit savoir qu'il ne sait pas. */
+export async function liveScheiben() {
+  return sGetPraefix(EVENTLOG_TAG_PRAEFIX);
+}
+
+/** Le compteur de la fenêtre vive (tranche du jour COMPRISE). Quelques
+ *  dizaines d'octets, comme celui des archives : c'est lui qui remplace la
+ *  lecture des cinq cents entrées à chaque acte.
+ *
+ *  `null` = « je ne sais pas » et ne se lit JAMAIS comme zéro (piège connu de
+ *  la maison). Jamais écrit, on le sème : la tranche du jour qu'on tient déjà
+ *  dans la main, plus une lecture par préfixe des autres. Si même cela ne se
+ *  lit pas, on rend `null` et l'appelant se rabat sur la seule borne qu'il
+ *  puisse tenir sans savoir. */
+export const EVENTLOG_STAND_KEY = "state:eventlog_stand";
+async function liveStandLesen(heute = []) {
+  try {
+    const stand = await sGet(EVENTLOG_STAND_KEY, null);
+    if (!frischGelesen(EVENTLOG_STAND_KEY)) return null;
+    const n = stand && Number(stand.anzahl);
+    if (Number.isFinite(n) && n >= 0) return n;
+    const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_TAG_PRAEFIX);
+    if (abgeschnitten) return null;   // un total faux est pire que pas de total
+    return (Array.isArray(heute) ? heute.length : 0)
+      + zeilen.reduce((s, z) => s + (Array.isArray(z.wert) ? z.wert.length : 0), 0);
+  } catch { return null; }
+}
+
+/** Le compteur suit : une entrée de plus, moins ce qui est parti aux archives.
+ *  Inconnu, il reste inconnu — le réécrire avec un chiffre deviné ferait
+ *  mentir la seule source de la borne, et la prochaine lecture le sèmera. */
+async function liveStandSchreiben(vorher, archiviert) {
+  if (vorher == null) return;
+  const anzahl = Math.max(0, vorher + 1 - (archiviert || 0));
+  try { await sSet(EVENTLOG_STAND_KEY, { anzahl, stand: new Date().toISOString() }); }
+  catch (e) { console.warn("[verlauf] compteur de la fenêtre vive non écrit", e); }
+}
+
 /** Écrit UNE entrée de Verlauf. Sérialisé sur la clé : deux modules qui
  *  tracent au même instant ne s'écrasent pas (leçon du scénario 16). */
 export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
@@ -236,11 +324,136 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
       ...(Array.isArray(dateien) && dateien.length ? { dateien } : {}),
       ref, details, demo: !!demo,
     };
-    const alle = [...(Array.isArray(log) ? log : []), ev];
-    let neu = alle.slice(-EVENTLOG_MAX);
+    // ============================================================
+    //  n°484 — LA ROTATION DU JOUR, une fois par jour et pas mille.
+    //
+    //  `state:eventlog` est la tranche du JOUR EN COURS. Au premier acte d'un
+    //  jour nouveau, elle porte encore la veille : chaque entrée part dans la
+    //  tranche de SON propre jour (jamais toutes dans celle du dernier, la
+    //  leçon de la clause 480), et la fenêtre reprend son poids d'une journée.
+    //
+    //  OFFLINE, RIEN NE BOUGE. Une tranche n'a pas de copie locale : `sGet`
+    //  rendrait `[]` et l'écrire remplacerait le jour entier par ce qu'on
+    //  déplace. Tant qu'UNE des tranches visées n'a pas été relue au serveur,
+    //  la fenêtre garde tout — elle pèse un jour de plus, et la rotation se
+    //  fera au premier acte en ligne. Même garde, mêmes mots que l'archive.
+    // ============================================================
+    const altes = Array.isArray(log) ? log : [];
+    // LE COMPTEUR SE LIT AVANT LA ROTATION, et l'ordre n'est pas un détail :
+    // quand il n'a jamais été écrit, il se SÈME par une lecture des tranches ;
+    // lu après la rotation, il compterait deux fois ce que la rotation vient
+    // tout juste d'y déplacer (mesuré : 1 000 au lieu de 500, et la fenêtre
+    // entière partait aux archives d'un coup).
+    const standVorherLive = await liveStandLesen(altes);
+    const heute = liveTag(ev.ts);
+    const bleibt = [];
+    const nachLiveTag = new Map();
+    for (const e of altes) {
+      if (liveTag(e && e.ts) === heute) { bleibt.push(e); continue; }
+      const k = liveTagKey(e && e.ts);
+      if (!nachLiveTag.has(k)) nachLiveTag.set(k, []);
+      nachLiveTag.get(k).push(e);
+    }
+    let gedreht = false;
+    if (nachLiveTag.size) {
+      const gelesenLive = new Map();
+      let frischLive = true;
+      for (const k of nachLiveTag.keys()) {
+        const s = await sGet(k, []);
+        if (!frischGelesen(k)) { frischLive = false; break; }
+        gelesenLive.set(k, Array.isArray(s) ? s : []);
+      }
+      if (frischLive) {
+        for (const [k, dazu] of nachLiveTag) await sSet(k, [...gelesenLive.get(k), ...dazu]);
+        gedreht = true;
+      }
+    }
+    // Ce qui reste dans la tranche du jour : la journée, plus l'entrée neuve.
+    // Rotation impossible (hors ligne) = on garde tout, comme avant.
+    const alle = gedreht ? [...bleibt, ev] : [...altes, ev];
+    let neu = alle;
     // Bloc 2 (mission 48) : « Conserve les historiques » — ce que la fenêtre
     // vive laisse sortir n'est PAS supprimé, il rejoint les archives.
-    const ueberlauf = alle.slice(0, alle.length - neu.length);
+    //
+    // ============================================================
+    //  n°484 — LE TOTAL DE LA FENÊTRE VIVE EST UN COMPTEUR, PLUS UNE LECTURE.
+    //
+    //  La fenêtre vive est maintenant la tranche du jour PLUS les tranches des
+    //  jours précédents : son total ne se lit donc plus dans un tableau. Le
+    //  relire à chaque acte serait refaire exactement la lecture qu'on
+    //  supprime. Il vit donc dans un compteur minuscule (quelques dizaines
+    //  d'octets), comme celui des archives depuis la clause 480.
+    //
+    //  LA BORNE EST TENUE À CHAQUE ACTE, et pas une fois par jour : la
+    //  décision 42 ③ (« la fenêtre rend 500, la tuile dit 500+ ») doit être
+    //  vraie entre deux rotations aussi. Au delà de cinq cents, ce qui sort
+    //  sort DU PLUS VIEUX : les tranches des jours précédents d'abord, la tête
+    //  du jour ensuite.
+    //
+    //  `null` VEUT DIRE « JE NE SAIS PAS » : compteur jamais écrit ou lecture
+    //  tombée, on le SÈME par une lecture par préfixe (une fois), et si même
+    //  cela échoue on se rabat sur la seule borne qu'on puisse tenir sans
+    //  savoir — la journée. Conserver passe avant borner.
+    // ============================================================
+    const standBasis = standVorherLive == null ? altes.length : standVorherLive;
+    let zuviel = standBasis + 1 - EVENTLOG_MAX;
+    let ueberlauf = [];
+    /** Les retraits préparés sur les tranches vives, écrits SEULEMENT si
+     *  l'archive accepte (voir l'ordre des deux écritures plus bas). */
+    const liveKuerzen = [];
+    if (zuviel > 0) {
+      // Les tranches des jours précédents, du plus ancien au plus récent : la
+      // clef porte la date, donc l'ordre des clefs EST l'ordre du temps.
+      // « ohne-datum » n'a pas de rang et sort la première, comme la lecture
+      // la range la dernière.
+      let scheiben = null;
+      try {
+        const { zeilen, abgeschnitten } = await liveScheiben();
+        // Une réponse tronquée ne fait pas archiver en aveugle : on ne touche
+        // pas aux tranches ce tour-ci, et la tête du jour sort seule.
+        if (!abgeschnitten) scheiben = zeilen.filter((z) => Array.isArray(z.wert) && z.wert.length);
+      } catch { scheiben = null; }
+      // ============================================================
+      //  PAR TRANCHES DE CINQUANTE, ET C'EST TOUT LE CORRECTIF.
+      //
+      //  Première écriture de ce correctif, mesurée et jetée : retirer UNE
+      //  entrée de la tranche la plus ancienne à chaque acte. Elle tenait la
+      //  borne à l'entrée près — et réécrivait cette tranche de cinq cents
+      //  entrées à CHAQUE acte. Le banc l'a dit en deux lignes : 101 écritures
+      //  de tranche pour cent actes. C'était déplacer le défaut, pas le
+      //  corriger.
+      //
+      //  La fenêtre se vide donc par PAQUETS (`EVENTLOG_RAND`), et elle se
+      //  vide AVANT de dépasser : elle ne porte jamais plus de cinq cents
+      //  entrées — elle descend à quatre cent cinquante, puis remonte. La
+      //  tranche la plus ancienne n'est donc réécrite qu'une fois par paquet,
+      //  et non à chaque acte.
+      //
+      //  RIEN N'EST PERDU : ce qui sort part aux archives dans la même passe,
+      //  entrée par entrée, dans la tranche de son propre jour.
+      // ============================================================
+      let genug = Math.max(zuviel, EVENTLOG_RAND);
+      for (const z of (scheiben || []).sort((a2, b2) => {
+        const oa = a2.key.endsWith("ohne-datum") ? 0 : 1, ob = b2.key.endsWith("ohne-datum") ? 0 : 1;
+        return oa !== ob ? oa - ob : a2.key.localeCompare(b2.key);
+      })) {
+        if (genug <= 0) break;
+        if (!frischGelesen(z.key)) continue;     // pas relue : on n'y touche pas
+        const raus = z.wert.slice(0, Math.min(genug, z.wert.length));
+        ueberlauf = [...ueberlauf, ...raus];
+        liveKuerzen.push({ key: z.key, rest: z.wert.slice(raus.length) });
+        genug -= raus.length;
+        zuviel -= raus.length;
+      }
+      // Puis la tête du JOUR, s'il dépasse encore à lui seul — par paquets
+      // aussi, puisque c'est la même tranche qu'on réécrit.
+      if (zuviel > 0 && alle.length > 1) {
+        const kopf = alle.slice(0, Math.min(Math.max(genug, zuviel), alle.length - 1));
+        ueberlauf = [...ueberlauf, ...kopf];
+        neu = alle.slice(kopf.length);
+      }
+    }
+
     // 24.09.2026 — L'ARCHIVE NE SE RÉÉCRIT QUE SUR UNE LECTURE FRAÎCHE.
     // Elle n'a plus de copie locale (storage.js, SPIEGEL_NUR_SERVER) : hors
     // ligne, `sGet` rend le repli `[]`, et l'écrire ici remplacerait des
@@ -273,8 +486,13 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
         gelesen.set(k, Array.isArray(t) ? t : []);
       }
       if (!frisch) {
+        // n°484 : et les tranches vives ne sont PAS raccourcies non plus. Rien
+        // ne sort de la fenêtre tant que l'archive n'a pas été relue : elle
+        // dépasse un moment sa borne, et la prochaine rotation en ligne
+        // archivera. Les retraits préparés sont simplement oubliés.
         neu = alle;
         await sSet(EVENTLOG_KEY, neu);
+        await liveStandSchreiben(standVorherLive, 0);
         try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
         return ev;
       }
@@ -338,8 +556,13 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
         await sSet(EVENTLOG_ARCHIV_STAND_KEY,
           { anzahl: standNachher + marke.length, stand: new Date().toISOString() });
       }
+      // n°484 — MAINTENANT que l'archive porte ces entrées, les tranches vives
+      // les rendent. Jamais avant : l'ordre est la seule chose qui garantit
+      // qu'aucune entrée ne tombe entre les deux écritures.
+      for (const k of liveKuerzen) await sSet(k.key, k.rest);
     }
     await sSet(EVENTLOG_KEY, neu);
+    await liveStandSchreiben(standVorherLive, ueberlauf.length);
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
     return ev;
   });
@@ -491,7 +714,58 @@ export async function richtigstellungenMitArchiv(bezug) {
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
 export async function verlaufListe(domaene = null) {
   const log = await sGet(EVENTLOG_KEY, []);
-  const arr = (Array.isArray(log) ? log : []).slice().reverse();
+  const heute = Array.isArray(log) ? log : [];
+  // ============================================================
+  //  12.10.2026 · n°484 — LA FENÊTRE VIVE SE RASSEMBLE ICI.
+  //
+  //  `state:eventlog` est la tranche du JOUR EN COURS ; les jours précédents
+  //  de la fenêtre vivent dans `state:eventlog_tag_<jour>`, ramenés en UN
+  //  SEUL aller-retour. Les vingt lecteurs reçoivent EXACTEMENT ce qu'ils
+  //  recevaient : un tableau, le plus récent d'abord. C'est la condition
+  //  posée au correctif, la même que la clause 480 s'était posée.
+  //
+  //  L'ORDRE EST CELUI DES TRANCHES, PUIS L'INVERSE DE L'ÉCRITURE — et c'est
+  //  la seule forme qui rende EXACTEMENT ce qu'un tableau unique rendait :
+  //
+  //   · la tranche du jour en cours vient d'abord, parce qu'elle EST le jour
+  //     en cours : aucune autre tranche ne peut porter une entrée d'après,
+  //     chaque entrée de ce jour-ci étant dans celle-là par construction ;
+  //   · puis les jours précédents, du plus récent au plus ancien — la clef
+  //     porte la date, donc l'ordre des clefs EST l'ordre du temps, et
+  //     « ohne-datum » n'a pas de rang : sans date, on est le plus vieux,
+  //     comme la lecture de l'archive et le trop-plein le disent déjà ;
+  //   · DANS une tranche, l'inverse de l'ordre d'écriture, c'est-à-dire mot
+  //     pour mot le `reverse()` d'avant.
+  //
+  //  POURQUOI PAS UN TRI PAR HORODATAGE. Essayé, mesuré, jeté : deux traces
+  //  de la même milliseconde sont fréquentes (une porte qui décide et
+  //  journalise d'un trait), un tri stable les laissait donc dans l'ordre
+  //  d'écriture, donc RETOURNÉES. Et un tri par `ts`, même départagé par le
+  //  rang d'écriture, fait descendre la trace qu'on vient d'écrire sous une
+  //  entrée plus vieille dès que l'horloge du poste recule — ce que le
+  //  calendrier simulé du VT10F fait pour de vrai (banc g1 Durchführung :
+  //  horloge au 06.10 à 22 h, entrées déjà écrites au 07.10 à 18 h). L'écran
+  //  Verlauf doit montrer en tête ce que la main vient de faire ; c'est la
+  //  tranche qui dit le jour, pas l'horodatage de chaque ligne.
+  //
+  //  UNE LECTURE TRONQUÉE OU TOMBÉE NE SE TAIT PAS, et elle rend au moins le
+  //  jour en cours : amputé valant mieux que vide, et jamais en silence.
+  // ============================================================
+  let scheiben = [];
+  try {
+    const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_TAG_PRAEFIX);
+    if (abgeschnitten) {
+      console.warn("[verlauf] fenêtre vive tronquée par le plafond du serveur : "
+        + zeilen.length + " tranches lues, il y en a peut-être davantage");
+    }
+    scheiben = zeilen.filter((z) => Array.isArray(z.wert) && z.wert.length);
+  } catch (e) {
+    console.warn("[verlauf] tranches de la fenêtre vive non lues ; seul le jour en cours est rendu", e);
+  }
+  const ohne = (k) => (String(k).endsWith("ohne-datum") ? 1 : 0);
+  scheiben.sort((a, b) => (ohne(a.key) - ohne(b.key)) || String(b.key).localeCompare(String(a.key)));
+  const arr = heute.slice().reverse();
+  for (const z of scheiben) for (let i = z.wert.length - 1; i >= 0; i--) arr.push(z.wert[i]);
   return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
 }
 

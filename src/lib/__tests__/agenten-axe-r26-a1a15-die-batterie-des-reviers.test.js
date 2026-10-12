@@ -166,7 +166,19 @@ describe("R26 · A6 — LA RÉPÉTITION", () => {
     const r1 = await backupWiederherstellen(a);
     const etat1 = await sGet("state:verwaltung", null);
     const r2 = await backupWiederherstellen(a);
-    expect(r2, "la restauration est idempotente").toEqual(r1);
+    // 12.10.2026 · n°484 — CE QUI DOIT ÊTRE IDEMPOTENT EST LE MONDE RENDU, et
+    // il l'est (la ligne suivante le mesure au contenu). Le seul nombre qui
+    // peut bouger d'une unité est le COMPTE DE CLEFS TOUCHÉES, et sa cause est
+    // nommable : une restauration écrit sa propre trace, et depuis que la
+    // fenêtre vive du journal est en tranches de jour, cette trace peut faire
+    // naître une tranche que la restauration SUIVANTE doit vider — une clef de
+    // plus touchée, pour le même monde. La restauration l'a toujours fait pour
+    // les tranches de l'archive (clause 480) ; elle le fait maintenant aussi
+    // pour celles de la fenêtre.
+    const { geschrieben: g2, ...reste2 } = r2;
+    const { geschrieben: g1, ...reste1 } = r1;
+    expect(reste2, "la restauration est idempotente").toEqual(reste1);
+    expect(Math.abs(g2 - g1), "au plus une tranche de journal née entre les deux").toBeLessThanOrEqual(1);
     expect(await sGet("state:verwaltung", null), "et l'état ne bouge plus").toEqual(etat1);
 
     await dashboardsZuruecksetzen({ wer: "Wilfrid", grund: "un" });
@@ -286,8 +298,15 @@ describe("R26 · A12 — LE TEMPS", () => {
     // sidecar `state:notifv2`. L'invariant mesuré ici est INCHANGÉ — l'index
     // du plan reste la dernière DONNÉE de la photo ; ce banc nomme seulement
     // la seconde clé de trace à côté de la première.
-    const SPUR = new Set(["state:eventlog", "state:notifv2", "state:notifstatus"]);
-    const derniereDonnee = ordre.map((k, i) => (SPUR.has(k) ? -1 : i)).reduce((a, b) => Math.max(a, b), -1);
+    // 12.10.2026 · n°484 — LA TRACE EST UNE FAMILLE. La fenêtre vive du
+    // journal s'écrit depuis ce soir par tranches de jour avec son compteur
+    // (`state:eventlog_tag_<date>`, `state:eventlog_stand`), pour cesser
+    // d'envoyer 250 Ko au serveur à chaque acte. Ce que ce cas mesure est
+    // INCHANGÉ — l'index du plan reste la dernière DONNÉE de la photo ; ce qui
+    // la suit est la trace, et la trace porte maintenant plusieurs clefs.
+    const SPUR = (k) => k === "state:notifv2" || k === "state:notifstatus"
+      || k.startsWith("state:eventlog");
+    const derniereDonnee = ordre.map((k, i) => (SPUR(k) ? -1 : i)).reduce((a, b) => Math.max(a, b), -1);
     expect(pos("plan:index"), "et l'index du plan tout à la fin des données").toBe(derniereDonnee);
   });
 

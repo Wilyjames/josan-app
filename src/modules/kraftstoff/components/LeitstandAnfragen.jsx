@@ -228,6 +228,17 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       <div className="kf-item-h">
         <b className="kf-item-t">{a.name || a.maId}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
+        {/* n°478 (12.10.2026, constat VT2609 n°33) — LE STATUT DISAIT ENCORE
+            « EINGEREICHT » PENDANT QUE LA DÉCISION PARTAIT. Mesuré au LAUF :
+            plus de quarante-six secondes entre le toast « Angenommen » et le
+            statut à jour, parce que la porte écrit l'argent PUIS la
+            surveillance, le journal et les cloches avant de rendre la main.
+            Rien ne le disait : les boutons grisaient, et c'est tout. Un écran
+            qui n'a pas changé se relit comme un écran qui n'a rien fait, et le
+            décideur rouvre la carte pour recommencer. Le jeton dit donc
+            l'instant, à côté du statut qu'il explique. */}
+        {busy && <span className="kf-chip blau" data-anker="kraftstoff.anfrage-in-arbeit">
+          ⏳ {tt("Wird gesendet …")}</span>}
         {offen && plausi.stufe !== "plausibel" &&
           <span className={"kf-chip " + (plausi.stufe === "kritisch" ? "rot"
             : plausi.stufe === "ungewoehnlich" ? "orange" : "grau")}
@@ -390,7 +401,9 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               <button className="bst-ok" disabled={busy || !clean(revGrund)}
                 title={clean(revGrund) ? "" : tt("Grund ist Pflicht")}
                 onClick={a.status === "abgelehnt" ? tuWiederOeffnen : tuKorrigieren}>
-                {a.status === "abgelehnt" ? <>↩ {tt("Wieder öffnen")}</> : <>✎ {tt("Speichern")}</>}
+                {/* n°478 : le bouton dit l'instant, comme le jeton du statut. */}
+                {busy ? <>⏳ {tt("Wird gesendet …")}</>
+                  : a.status === "abgelehnt" ? <>↩ {tt("Wieder öffnen")}</> : <>✎ {tt("Speichern")}</>}
               </button>
               <button className="btn-ghost sm" disabled={busy} onClick={() => { setModus(null); setRevGrund(""); }}>{tt("Abbrechen")}</button>
             </div>
@@ -470,7 +483,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             <div className="kf-lt-akt">
               <button className="bst-ok" disabled={busy || !!ukFehlt} title={ukFehlt ? tt(ukFehlt) : ""}
                 onClick={tuAnnehmen}>
-                ✓ {tt("Annehmen & senden")} {(() => { const b = parseFloat(String(betrag).replace(",", ".")); return b >= 0 ? "· " + euro(b) : ""; })()}
+                {busy ? <>⏳ {tt("Wird gesendet …")}</>
+                  : <>✓ {tt("Annehmen & senden")} {(() => { const b = parseFloat(String(betrag).replace(",", ".")); return b >= 0 ? "· " + euro(b) : ""; })()}</>}
               </button>
               <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
             </div>
@@ -481,7 +495,8 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
               placeholder={tt("z. B. Privatfahrten werden nicht erstattet …")}
               onChange={(e) => setGrund(e.target.value)} />
             <div className="kf-lt-akt">
-              <button className="bst-nein solid" disabled={busy} onClick={tuAblehnen}>✕ {tt("Ablehnen")}</button>
+              <button className="bst-nein solid" disabled={busy} onClick={tuAblehnen}>
+                {busy ? <>⏳ {tt("Wird gesendet …")}</> : <>✕ {tt("Ablehnen")}</>}</button>
               <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
             </div>
           </div>}

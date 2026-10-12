@@ -1190,6 +1190,70 @@ const kv = {
     return pruefung;
   },
 
+  // ============================================================
+  //  12.10.2026 · n°483 (constat VT2609 n°12) — RÉCLAMER UNE PIÈCE, DEPUIS LÀ
+  //  OÙ ON VOIT QU'ELLE MANQUE.
+  //
+  //  Le geste existait au Datencenter (`datencenterRepository.unterlageAnfordern`)
+  //  et nulle part ailleurs. Or les deux écrans où la Verwaltung VOIT le trou
+  //  sont ses radars et l'Unterlagenkasten : elle lisait « Bahnarzt (fehlt) »
+  //  et devait changer d'écran, retrouver la pièce dans un autre magasin, et
+  //  n'y arrivait pas du tout quand la pièce n'existe pas encore.
+  //
+  //  POURQUOI UNE PORTE ICI, ET PAS UN APPEL À CELLE DU DATENCENTER. Celle-là
+  //  exige un DOCUMENT du centre (`if (!dokId || !maId) return null`, avec
+  //  `herkunft.view === "stamm"`) : sur le radar, la pièce n'existe pas, c'est
+  //  un TYPE qu'on réclame. Fabriquer à la main un document de la forme d'un
+  //  autre module pour appeler sa porte tiendrait jusqu'au premier changement
+  //  de forme. Deux sujets, deux portes ; ce qu'elles partagent est la cloche,
+  //  et sa forme vit dans le module des cloches (`dokumentAngefordertNotif`).
+  //
+  //  ART. 9 DSGVO — LA CLOCHE NE NOMME PAS LE TYPE, et c'est la règle que
+  //  `dokumentPruefen` s'est déjà donnée vingt lignes plus haut : un Attest
+  //  nommé dans une cloche que d'autres relisent rouvrirait la fuite du n°403.
+  //  Elle dit qu'une pièce est attendue ; l'écran de l'homme montre laquelle.
+  //  La note de la Verwaltung, elle, voyage telle quelle : c'est elle qui
+  //  l'écrit, et elle sait ce qu'elle peut écrire.
+  //
+  //  LA MÊME DEMANDE DEUX FOIS NE SE RACONTE PAS DEUX FOIS (bord ① de S68,
+  //  Gate Sweep ⑦) : l'id de la cloche est déterministe, et si la cloche
+  //  posée est identique mot pour mot, on la rend telle quelle sans seconde
+  //  ligne de Verlauf — le dossier ne dira pas « redemandé » pour une demande
+  //  que l'homme n'a jamais reçue une seconde fois.
+  // ============================================================
+  async dokumentAnfordern({ mitarbeiterId, typId, dokumentId = null, akteur = null, notiz = "" } = {}) {
+    const maId = clean(mitarbeiterId);
+    const tId = clean(typId);
+    if (!maId) throw new Error("Mitarbeiter wählen");
+    if (!tId) throw new Error("Dokumenttyp wählen");
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const typ = (S.dokumentTypen || []).find((x) => x && x.id === tId && !x.deletedAt);
+    // On ne réclame pas un papier que le catalogue ne connaît pas : l'homme
+    // recevrait une demande qu'aucun écran ne sait lui montrer.
+    if (!typ) throw new Error("Diesen Dokumenttyp gibt es nicht mehr");
+    const grund = clean(notiz);
+    const glocke = {
+      an: "ma:" + maId, typ: "dokument_angefordert", prioritaet: "wichtig",
+      id: `dokument-angefordert:${maId}:${tId}`,
+      titel: "Dokument angefordert",
+      text: grund || "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.",
+      ziel: { view: "konto" },
+    };
+    const gestellt = ((await notificationsRepository.meldungenVomTyp([glocke.typ]).catch(() => [])) || [])
+      .find((m) => m && m.id === glocke.id) || null;
+    if (gestellt && gestellt.an === glocke.an && gestellt.text === glocke.text)
+      return { angefordert: true, an: maId, typId: tId, meldung: gestellt, unveraendert: true };
+    await melde(glocke);
+    await spure({ aktion: "dokument_angefordert", akteur: akteur || null,
+      vorher: dokumentId ? "vorhanden" : "fehlt", nachher: "angefordert",
+      grund: grund || null,
+      ref: { mitarbeiterId: maId, typId: tId, ...(dokumentId ? { dokumentId } : {}) },
+      details: { mitarbeiterId: maId, typId: tId, typName: typ.name,
+        ...(dokumentId ? { dokumentId } : {}), ...(grund ? { notiz: grund } : {}) } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { angefordert: true, an: maId, typId: tId };
+  },
+
   /** Pose les types standard UNE FOIS. Auparavant, cette méthode cherchait les
    *  noms à chaque montage et recréait donc un standard supprimé ou renommé au
    *  prochain F5. La version vit dans le même état partagé : une fois le
@@ -3112,6 +3176,10 @@ const _verwaltungRepositoryRoh = {
   async dokumentWiederherstellen(args) { return kv.dokumentWiederherstellen(args); },
   // Bloc 9 : contrôle des documents + types nommés de la mission.
   async dokumentPruefen(args) { return kv.dokumentPruefen(args); },
+  // n°483 : la demande d'une pièce ne touche PAS les tables (ni document ni
+  // type ne changent) — elle sonne et elle trace. Le magasin KV la porte,
+  // dans les deux modes.
+  async dokumentAnfordern(args) { return kv.dokumentAnfordern(args); },
   async standardTypenSicherstellen() { return kv.standardTypenSicherstellen(); },
   async dokumentTypenDublettenZusammenfuehren() { return kv.dokumentTypenDublettenZusammenfuehren(); },
   async medizinischOeffnen(args) { return kv.medizinischOeffnen(args); },

@@ -37,12 +37,16 @@ export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) 
   // Le progrès peut être illisible : alors l'amorce ne montre AUCUN compte,
   // au lieu d'un faux « 0 / n » (un progrès non lu n'est pas un progrès vide).
   const stand = profilStand(fortschrittLesen(lager), kapitel);
+  // 12.10.2026 · décision ③ (K16-PHASE2-ENTSCHEIDUNGEN.md ; concept §11, point 3) :
+  // le compte DISPARAÎT quand tout est vu, parce qu'un tutoriel fini ne décore
+  // pas. Le bouton reste : le tutoriel s'ouvre à tout moment (décision ④).
+  const zeigtStand = stand.gemessen && stand.gesehen < stand.von;
   return (
     <button type="button" className="tut-anstoss no-print" data-anker="tutorial.anstoss" data-sicht={sicht}
       title={tt("Diese Seite erklären")} aria-label={tt("Diese Seite erklären")}
       onClick={() => onOeffnen && onOeffnen(sicht)}>
       <span aria-hidden="true">🎓</span>
-      {stand.gemessen ? <span className="tut-anstoss-stand">{stand.gesehen} / {stand.von}</span> : null}
+      {zeigtStand ? <span className="tut-anstoss-stand">{stand.gesehen} / {stand.von}</span> : null}
     </button>
   );
 }

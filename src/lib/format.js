@@ -19,6 +19,28 @@ export function tsLabel(ts){const d=new Date(ts);
 // ---------- Helpers ----------
 export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 // ============================================================
+//  12.10.2026 · n°482 — DEUX DÉCIMALES, UNE SEULE FOIS.
+//
+//  `Math.round((+x || 0) * 100) / 100` était écrit À L'IDENTIQUE dans quatre
+//  modules (statistik, kraftstoff, lohn, dokumentation/_gemeinsam) et une
+//  cinquième fois sous le nom `geldLinie` (lib/lohn.js). Or c'est ce même
+//  fichier `lohn.js` qui écrit la règle, en nommant l'invariant :
+//  « SINGLE_SOURCE (un fait, un arrondi, une fonction) ». Cinq copies d'un
+//  arrondi d'argent sont cinq endroits où la maison peut se mettre à compter
+//  deux fois différemment, et le jour où l'une change, rien ne le dit.
+//
+//  L'ARITHMÉTIQUE VIT ICI, les NOMS MÉTIER restent où ils sont : `geldLinie`
+//  (l'euro d'une ligne de paie) et les `rund2` des modules continuent
+//  d'exister et de dire ce qu'ils disaient — ils délèguent, c'est tout. Aucun
+//  chiffre ne change : les cinq écritures étaient identiques au caractère près,
+//  et le banc n°482 le mesure sur les bords (demi-centime, négatif, texte,
+//  null, grands nombres) plutôt que de le supposer.
+// ============================================================
+/** Deux décimales, à l'arrondi du demi vers le haut. Le seul endroit de la
+ *  maison où ce calcul est écrit. Pour un euro de ligne de paie, passer par
+ *  `geldLinie` (lib/lohn.js), qui porte le sens métier. */
+export const rund2=(x)=>Math.round((+x||0)*100)/100;
+// ============================================================
 //  21.08 · DÉFAUT n°319 — DEUX AUTORITÉS DISAIENT SI UN NOM EST LE MÊME HOMME.
 //
 //  « Ce nom désigne-t-il la même personne ? » se posait à quatre endroits et

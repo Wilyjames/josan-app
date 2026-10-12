@@ -35,10 +35,20 @@
 /** La fenêtre vive du journal — `EVENTLOG_MAX` de `lib/verlauf.js`. */
 export const VERLAUF_FENSTER_MAX = 500;
 
-/** La fenêtre est-elle PLEINE ? Alors tout ce qu'on en tire est un plancher :
- *  les entrées les plus anciennes sont déjà passées aux archives. */
-export function fensterVoll(liste, max = VERLAUF_FENSTER_MAX) {
-  return Array.isArray(liste) && liste.length >= max;
+/** Ce qu'on en tire est-il un PLANCHER ? Autrement dit : y a-t-il, derrière la
+ *  fenêtre, des entrées plus anciennes déjà passées aux archives ?
+ *
+ *  12.10.2026 · n°484 — LE DRAPEAU SUIT LE FAIT, PLUS UN NOMBRE ROND. La
+ *  fenêtre vive s'écrit depuis ce soir par tranches de jour et se vide par
+ *  PAQUETS de cinquante, pour cesser de réécrire cinq cents entrées à chaque
+ *  acte : sa longueur flotte donc entre 450 et 500, et « pleine » cessait
+ *  d'être vrai une fois sur dix alors que l'archive, elle, portait déjà des
+ *  entrées. Le « + » se lit « il y en a davantage derrière », ce qui est
+ *  exactement ce que la décision 42 demande (« la valeur exacte reste lisible
+ *  dans le journal complet ») ; une fenêtre pleine le dit toujours, et une
+ *  archive non vide le dit aussi. */
+export function fensterVoll(liste, max = VERLAUF_FENSTER_MAX, archivNichtLeer = false) {
+  return (Array.isArray(liste) && liste.length >= max) || !!archivNichtLeer;
 }
 
 /**

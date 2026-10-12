@@ -507,10 +507,19 @@ describe("R25 · ce qui tient (protection)", () => {
     // de famille (les tranches de jour du journal archive), pas des magasins.
     // La photographie les copie par `archivScheiben` ; on ne les excuse qu a
     // condition que cette passe existe dans global.js, et seulement eux.
-    const FAMILIEN = ["state:eventlog_archiv_", "state:eventlog_archiv_tag_"];
+    // 12.10.2026 · n°484 : un TROISIEME prefixe de famille, et par la meme
+    // raison. La fenetre vive s ecrit desormais elle aussi par tranches de
+    // jour (`state:eventlog_tag_<jour>`, lib/verlauf.js) : `state:eventlog` ne
+    // porte plus que le jour en cours. La photographie les copie par
+    // `liveScheiben` ; comme pour l archive, on ne les excuse qu a condition
+    // que cette passe existe dans global.js.
+    const FAMILIEN = ["state:eventlog_archiv_", "state:eventlog_archiv_tag_",
+      "state:eventlog_tag_"];
     const g = readFileSync(GLOBAL_JS, "utf8");
     expect(g, "la photographie de la demo copie les tranches du journal archive")
       .toMatch(/await archivScheiben\(\);[\s\S]{0,300}for \(const z of zeilen\) \{ await sSet\("demo:" \+ z\.key/);
+    expect(g, "la photographie de la demo copie les tranches de la fenetre vive")
+      .toMatch(/await liveScheiben\(\);[\s\S]{0,300}for \(const z of zeilen\) \{ await sSet\("demo:" \+ z\.key/);
     for (const k of FAMILIEN) benutzt.delete(k);
     expect([...benutzt].filter((k) => !gesichert.has(k)),
       "magasin jamais photographie → module vide en demo globale").toEqual([]);

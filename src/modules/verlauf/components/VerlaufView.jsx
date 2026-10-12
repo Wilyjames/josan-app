@@ -278,7 +278,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // recherche ne peuvent laisser fuir un domaine qu'on ne montre pas.
       const nurSet = nurKey ? new Set(nurKey.split(",")) : null;
       const nur = (l) => (nurSet ? (l || []).filter((e) => nurSet.has(String(e.domaene || ""))) : (l || []));
-      setVoll(fensterVoll(live));
+      // n°484 : le drapeau dit « il y en a davantage derrière », donc il lit
+      // AUSSI l'archive — la fenêtre se vide par paquets et n'est plus toujours
+      // pleine à l'entrée près.
+      setVoll(fensterVoll(live, undefined, (arch || []).length > 0));
       setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
@@ -330,7 +333,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // DÉCISION 42 — une correction est une entrée de plus : la fenêtre peut
       // atteindre son plafond ICI, sans rechargement de page. Le drapeau se
       // reprend donc avec la liste, sinon la tuile repasserait à « 500 » nu.
-      setVoll(fensterVoll(frisch));
+      setVoll(fensterVoll(frisch, undefined, archiv.length > 0));
       setAlle(Array.isArray(frisch) ? frisch : []);
     } catch (err) { toast && toast(tt(err.message || "Fehlgeschlagen"), "err"); }
     finally { korrLaeuftRef.current = false; setKorrLaeuft(false); }

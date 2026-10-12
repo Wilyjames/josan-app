@@ -49,7 +49,9 @@ export function fokusPasst(fokus, ...namen) {
   return namen.some((n) => clean(n).toLowerCase().includes(f));
 }
 
-export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
+// n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
+import { rund2 } from "../../../lib/format.js";
+export { rund2 };
 export const summe = (liste, f) => rund2((liste || []).reduce((s, x) => s + (Number(f(x)) || 0), 0));
 export const jaNein = (v) => (v ? "ja" : "nein");
 export const vonN = (a, b) => `${a} von ${b}`;
