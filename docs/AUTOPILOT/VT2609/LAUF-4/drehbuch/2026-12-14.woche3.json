@@ -4390,7 +4390,7 @@
       "herkunft": "K7 woche3",
       "modul": "planung",
       "tor": "App.cycVerf",
-      "torOrt": "src/legacy/App.jsx:21009",
+      "torOrt": "src/legacy/App.jsx:21036",
       "eingabe": {
         "tage": [
           "2026-12-15",

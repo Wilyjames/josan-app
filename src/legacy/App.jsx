@@ -19634,14 +19634,36 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
   // n°303 : le signalement part sous SON nom (`${name}: …`) chez la Verwaltung
   // et l'Einsatzleitung. L'adresse et le contact, eux, restent affichés.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
+  // ============================================================
+  //  12.10.2026 · n°476 (constat VT2609 n°75) — L'ÉCRAN NE DISAIT RIEN
+  //  PENDANT L'ENVOI, ET LE BOUTON RESTAIT OUVERT.
+  //
+  //  Entre le clic sur « Melden » et le toast, l'écriture part chez la
+  //  Verwaltung et l'Einsatzleitung. Rien ne le disait : sur un téléphone en
+  //  chantier, le temps d'un aller-retour est celui d'un second appui — et le
+  //  second appui rouvrait le dialogue, donc envoyait un SECOND signalement
+  //  pour le même problème. Deux flambeaux pour un chauffage en panne, et la
+  //  Verwaltung ne sait pas lequel est le vrai.
+  //
+  //  Deux gardes, parce que ce sont deux instants : `sendetRef` tient le
+  //  GESTE ENTIER (le dialogue puis l'écriture), donc deux appuis n'ouvrent
+  //  qu'un dialogue ; `sendet` tient l'ÉCRITURE seule, et c'est elle que le
+  //  bouton dit, avec le mot que la maison emploie déjà ailleurs
+  //  (« Wird gesendet … », l'Anfrage du Kraftstoff et le dépôt d'un Antrag).
+  // ============================================================
+  const sendetRef=useRef(false);
+  const [sendet,setSendet]=useState(false);
   const problemMelden=async()=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+    if(sendetRef.current)return;
+    sendetRef.current=true;
     const a=await frage({titel:tt("Problem in der Unterkunft melden"),gefahr:false,
       text:uh?uh.unterkunft.name:undefined,
       eingabe:{label:"Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …)",pflicht:true,mehrzeilig:true},
       okLabel:tt("Melden")});
-    if(!a.ok)return;
+    if(!a.ok){sendetRef.current=false;return;}
     const text=a.text;
+    setSendet(true);
     try{await unterkunftProblemMelden({unterkunftId:uh?uh.unterkunft.id:null,
       text:`${name}: ${text}`},name);
       // n°53 (suite) : la liste des destinataires a changé — le message doit
@@ -19651,7 +19673,16 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
       // mensonge silencieux.
       toast&&toast("✓ "+tt("Gemeldet — informiert:")+" "
         +UNTERKUNFT_PROBLEM_EMPFAENGER.map(d=>tt(DROLE_LABEL[d]||d)).join(", "));}
-    catch(e){toast&&toast(tt(e.message),"err");}};
+    catch(e){toast&&toast(tt(e.message),"err");}
+    // Le verrou se relâche dans les DEUX cas : sur un refus l'homme doit
+    // pouvoir corriger et renvoyer, et un verrou qui ne se rouvre jamais est
+    // une seconde panne (le mot du dépôt d'un Antrag, 05.09).
+    finally{sendetRef.current=false;setSendet(false);}};
+  /** Le bouton, écrit une fois pour les deux cas (avec et sans logement). */
+  const problemKnopf=()=>(
+    <button className="btn-ghost sm" {...gesperrt} disabled={sendet||!!gesperrt.disabled}
+      data-anker="ma-unterkunft-problem" onClick={problemMelden}>
+      {sendet?"⏳ "+tt("Wird gesendet …"):"⚠ "+tt("Problem melden")}</button>);
   return(<Sec n="🏠" t={tt("MEINE UNTERKUNFT")}
     sub={tt("Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung.")}>
     {/* 05.09 · FORME — LE CHARGEMENT DISAIT UNE CHOSE FAUSSE. Tant que la
@@ -19672,15 +19703,11 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
           {u.baustelle&&<span>🏗 {u.baustelle}</span>}
           {u.kontakt&&<span>☎ {u.kontakt}</span>}
         </div>
-        <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-ghost sm" {...gesperrt} onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
-        </div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>);})()
       :<div>
         <div className="hint">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>
-        <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-ghost sm" {...gesperrt} onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
-        </div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>}
   </Sec>);
 }
