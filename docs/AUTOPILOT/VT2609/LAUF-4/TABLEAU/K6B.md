@@ -1,5 +1,21 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — le filtre précis (50 fichiers) est épuisé
+
+Les 29 fichiers restants de la liste corrigée (50 sur « defaut d'app »/
+« defaut de l'app » en contexte, casse corrigée) sont triés : AUCUN nouveau
+défaut. Chacun porte la phrase dans un sens négatif explicite (« pas un
+defaut de l'app », « rouge d'instrument », « defaut deja repare »).
+
+**Bilan du filtre précis, clos : 50/50 fichiers lus, 7 défauts trouvés et
+vérifiés** (material-1, lnb-2, verwaltung-1, kraftstoff-2, lohn-3, lnb-3 ×2).
+Base de toutes les vérifications de cette ligne : `cf4e1f9a9`.
+
+**Ce qui reste** : 181 fichiers du balayage large (le mot `defaut`/`DEFAUT`
+sans la phrase précise) — probablement d'autres formulations du même
+constat, à lire avec une autre méthode que le filtre de phrase. Je m'y
+remets au prochain lot.
+
 ## 2026-10-13 (suite) — RENDU · la mesure bornée `inventarFeld` dans le Drehbuch
 
 Base épinglée : **`cf4e1f9a9`** (le hash cité, `1f287c523`, était 8 commits
