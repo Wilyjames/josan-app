@@ -2,7 +2,7 @@
   "art": "F-DIRIGENT-PLAN",
   "quoi": "LAUF 4, lot F1 : le plan de conduite de la phase F en données — l'ordre des jours, les comptes, les pauses, le budget, les portes et les gardes. Le texte qui fait loi est F-DIRIGENT.md, même dossier ; chaque règle y cite sa source. Ce fichier appartient au lot F1 seul.",
   "ecrit_le": "2026-10-12",
-  "socle": "origin/v2-socle 3b96d032b (fusionne dans lauf4-f1-dirigent le 12.10 au soir, sans conflit)",
+  "socle": "tete mesuree 54ddb85c2 (socle origin/v2-socle 439002bca fusionne dans lauf4-f1-dirigent, sans conflit)",
   "ordre": "Wilfrid, 12.10.2026 : « le maximum d'agents, très vite »",
   "concept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §8 (phase F) et §8 bis",
   "modele_execution": {
@@ -194,7 +194,7 @@
       },
       "source_couts": "M3-PHASE-D §5 ; ecriture et marge : modele F1",
       "formule": "minutes_jour = (lectures*2 + ecritures*5 + lecteurs*2) * 1,2 / 60",
-      "total_minutes": 1195,
+      "total_minutes": 1196,
       "total_heures": 19.9,
       "jour_le_plus_lourd": "2026-11-26 : 983 gestes, environ 168 min (2 h 48), 30 etats de session avant",
       "cinq_premiers_jours_min": 636,
@@ -313,7 +313,6 @@
       "lectures": 97,
       "ecritures": 886,
       "lecteurs": 1884,
-      "refus": 270,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 168,
@@ -356,11 +355,10 @@
     },
     "2026-11-27": {
       "art": "fenster",
-      "gesten": 540,
-      "lectures": 83,
+      "gesten": 541,
+      "lectures": 84,
       "ecritures": 457,
-      "lecteurs": 1025,
-      "refus": 114,
+      "lecteurs": 1026,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 91,
@@ -403,11 +401,10 @@
     },
     "2026-11-28": {
       "art": "fenster",
-      "gesten": 815,
-      "lectures": 117,
+      "gesten": 816,
+      "lectures": 118,
       "ecritures": 698,
-      "lecteurs": 1494,
-      "refus": 234,
+      "lecteurs": 1495,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 135,
@@ -450,11 +447,10 @@
     },
     "2026-11-29": {
       "art": "fenster",
-      "gesten": 817,
-      "lectures": 154,
+      "gesten": 818,
+      "lectures": 155,
       "ecritures": 663,
-      "lecteurs": 1524,
-      "refus": 188,
+      "lecteurs": 1525,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 134,
@@ -497,11 +493,10 @@
     },
     "2026-11-30": {
       "art": "fenster",
-      "gesten": 727,
-      "lectures": 86,
+      "gesten": 728,
+      "lectures": 87,
       "ecritures": 641,
-      "lecteurs": 1249,
-      "refus": 260,
+      "lecteurs": 1250,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 118,
@@ -544,11 +539,10 @@
     },
     "2026-12-01": {
       "art": "fenster",
-      "gesten": 216,
-      "lectures": 54,
+      "gesten": 217,
+      "lectures": 55,
       "ecritures": 162,
-      "lecteurs": 394,
-      "refus": 33,
+      "lecteurs": 395,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 35,
@@ -591,11 +585,10 @@
     },
     "2026-12-02": {
       "art": "fenster",
-      "gesten": 205,
-      "lectures": 41,
+      "gesten": 206,
+      "lectures": 42,
       "ecritures": 164,
-      "lecteurs": 344,
-      "refus": 59,
+      "lecteurs": 345,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 32,
@@ -638,11 +631,10 @@
     },
     "2026-12-03": {
       "art": "fenster",
-      "gesten": 443,
-      "lectures": 59,
+      "gesten": 444,
+      "lectures": 60,
       "ecritures": 384,
-      "lecteurs": 796,
-      "refus": 232,
+      "lecteurs": 797,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 73,
@@ -685,11 +677,10 @@
     },
     "2026-12-04": {
       "art": "fenster",
-      "gesten": 574,
-      "lectures": 56,
+      "gesten": 575,
+      "lectures": 57,
       "ecritures": 518,
-      "lecteurs": 788,
-      "refus": 115,
+      "lecteurs": 789,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 86,
@@ -732,11 +723,10 @@
     },
     "2026-12-05": {
       "art": "fenster",
-      "gesten": 208,
-      "lectures": 54,
+      "gesten": 210,
+      "lectures": 56,
       "ecritures": 154,
-      "lecteurs": 465,
-      "refus": 40,
+      "lecteurs": 467,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 37,
@@ -779,11 +769,10 @@
     },
     "2026-12-06": {
       "art": "fenster",
-      "gesten": 264,
-      "lectures": 57,
+      "gesten": 266,
+      "lectures": 59,
       "ecritures": 207,
-      "lecteurs": 593,
-      "refus": 61,
+      "lecteurs": 595,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 47,
@@ -826,11 +815,10 @@
     },
     "2026-12-07": {
       "art": "fenster",
-      "gesten": 234,
-      "lectures": 45,
+      "gesten": 236,
+      "lectures": 47,
       "ecritures": 189,
-      "lecteurs": 402,
-      "refus": 109,
+      "lecteurs": 404,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 37,
@@ -873,11 +861,10 @@
     },
     "2026-12-08": {
       "art": "fenster",
-      "gesten": 219,
-      "lectures": 57,
+      "gesten": 221,
+      "lectures": 59,
       "ecritures": 162,
-      "lecteurs": 442,
-      "refus": 59,
+      "lecteurs": 444,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 37,
@@ -919,11 +906,10 @@
     },
     "2026-12-09": {
       "art": "fenster",
-      "gesten": 233,
-      "lectures": 76,
+      "gesten": 235,
+      "lectures": 78,
       "ecritures": 157,
-      "lecteurs": 525,
-      "refus": 43,
+      "lecteurs": 527,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 40,
@@ -965,11 +951,10 @@
     },
     "2026-12-10": {
       "art": "fenster",
-      "gesten": 115,
-      "lectures": 52,
+      "gesten": 117,
+      "lectures": 54,
       "ecritures": 63,
-      "lecteurs": 217,
-      "refus": 26,
+      "lecteurs": 219,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 18,
@@ -1006,11 +991,10 @@
     },
     "2026-12-11": {
       "art": "fenster",
-      "gesten": 127,
-      "lectures": 58,
+      "gesten": 129,
+      "lectures": 60,
       "ecritures": 69,
-      "lecteurs": 261,
-      "refus": 27,
+      "lecteurs": 263,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 20,
@@ -1049,14 +1033,13 @@
     },
     "2026-12-12": {
       "art": "fenster",
-      "gesten": 78,
-      "lectures": 37,
+      "gesten": 80,
+      "lectures": 39,
       "ecritures": 41,
-      "lecteurs": 157,
-      "refus": 20,
+      "lecteurs": 159,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
-      "minutes_jeu_estimees": 12,
+      "minutes_jeu_estimees": 13,
       "comptes": {
         "nombre": 22,
         "etats_a_avoir_avant_ce_jour": [
@@ -1088,11 +1071,10 @@
     },
     "2026-12-13": {
       "art": "fenster",
-      "gesten": 72,
-      "lectures": 38,
+      "gesten": 74,
+      "lectures": 40,
       "ecritures": 34,
-      "lecteurs": 140,
-      "refus": 19,
+      "lecteurs": 142,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 11,
@@ -1126,11 +1108,10 @@
     },
     "2026-12-14": {
       "art": "fenster",
-      "gesten": 109,
-      "lectures": 66,
-      "ecritures": 43,
-      "lecteurs": 254,
-      "refus": 25,
+      "gesten": 111,
+      "lectures": 69,
+      "ecritures": 42,
+      "lecteurs": 256,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 18,
@@ -1174,11 +1155,10 @@
     },
     "2026-12-15": {
       "art": "fenster",
-      "gesten": 115,
-      "lectures": 54,
+      "gesten": 117,
+      "lectures": 56,
       "ecritures": 61,
-      "lecteurs": 237,
-      "refus": 30,
+      "lecteurs": 239,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 18,
@@ -1219,11 +1199,10 @@
     },
     "2026-12-16": {
       "art": "fenster",
-      "gesten": 132,
-      "lectures": 80,
+      "gesten": 133,
+      "lectures": 81,
       "ecritures": 52,
-      "lecteurs": 306,
-      "refus": 25,
+      "lecteurs": 307,
       "profils_acteurs": 16,
       "profils_acteurs_absents": [],
       "minutes_jeu_estimees": 21,
@@ -1267,7 +1246,6 @@
       "lectures": 1,
       "ecritures": 0,
       "lecteurs": 2,
-      "refus": 0,
       "profils_acteurs": 1,
       "profils_acteurs_absents": [
         "master",
@@ -1302,7 +1280,6 @@
       "lectures": 1,
       "ecritures": 0,
       "lecteurs": 1,
-      "refus": 0,
       "profils_acteurs": 1,
       "profils_acteurs_absents": [
         "master",
@@ -1336,7 +1313,6 @@
       "lectures": 1,
       "ecritures": 0,
       "lecteurs": 2,
-      "refus": 0,
       "profils_acteurs": 1,
       "profils_acteurs_absents": [
         "master",
@@ -1371,7 +1347,6 @@
       "lectures": 1,
       "ecritures": 0,
       "lecteurs": 2,
-      "refus": 0,
       "profils_acteurs": 1,
       "profils_acteurs_absents": [
         "master",
@@ -1406,7 +1381,6 @@
       "lectures": 1,
       "ecritures": 1,
       "lecteurs": 5,
-      "refus": 0,
       "profils_acteurs": 2,
       "profils_acteurs_absents": [
         "master",
@@ -1441,7 +1415,6 @@
       "lectures": 1,
       "ecritures": 2,
       "lecteurs": 6,
-      "refus": 0,
       "profils_acteurs": 1,
       "profils_acteurs_absents": [
         "master",
@@ -1476,7 +1449,6 @@
       "lectures": 0,
       "ecritures": 1,
       "lecteurs": 1,
-      "refus": 1,
       "profils_acteurs": 1,
       "profils_acteurs_absents": [
         "master",
@@ -1505,7 +1477,7 @@
       }
     }
   },
-  "relu_le": "2026-10-12 au soir : tout re-mesure par F1 sur 3b96d032b apres la fusion ; les chiffres du 12.10 a midi sont remplaces partout. Les sections ont ete ecrites sous claude-fable-5, la relecture et cette remise au vrai sont sous claude-opus-5 (clause 548).",
+  "relu_le": "2026-10-12 vers 23 h : troisieme releve de la journee, dans l arbre de cette fenetre. Le checkout principal de la machine est a 4fb68befc (environ 2 000 commits de retard) : aucune mesure ne vient de la. Aucune mesure d ecran dans cette livraison — F1 n ouvre pas de navigateur (TABLEAU/F1.md).",
   "wintertage_balayage": {
     "constat": "imFenster (geste-schema.mjs:43) accepte les sept jours d hiver ; trois outils construisent leur liste de jours depuis FENSTER.von → bis seulement et ne les voient pas. Mesuré par F1 le 12.10.",
     "outils": [
@@ -1542,20 +1514,14 @@
     "regle_de_conduite": "les sept jours se jouent et se comparent ; ils se jugent par sept commandes nommées ; tant que les trois demandes ne sont pas faites, la conduite ne déclare pas un jour d hiver « fermé comme les autres » : elle dit ce qui l a jugé (comparateur) et ce qui ne l a pas vu (bilan, couverture)."
   },
   "exclusions_de_fait": {
-    "mesure": "F1, 12.10 au soir",
+    "mesure": "F1 sur 54ddb85c2",
     "gestes_ecran_injouables": 1455,
     "morts_des_deux_cotes": 371,
     "elements_sans_aucun_geste_vivant": {
       "total": 226,
-      "kontrolle": 16,
-      "klausel": 16,
-      "funktion": 190,
-      "tor": 2,
-      "schirm-p5": 1,
-      "ansicht": 1
+      "funktion": 190
     },
-    "a_midi": "1 455 contre 343, mais seulement 371 morts des deux cotes contre 340 : la plupart des nouveaux injouables d ecran ont une preuve au banc",
-    "regle": "le dirigeant ne lance pas la phase F sur une liste que personne n a vue"
+    "etat": "la liste signee existe (PORTE-6-AUSSCHLUSS-LISTE.json) ; ce qui manque est son application par le plan de couverture"
   },
   "dependances_entre_jours": {
     "mesure": "F1, 12.10 au soir, sur les 7 236 gestes",
@@ -1567,16 +1533,16 @@
     "consequence": "l ordre des jours est la SEULE garde de ces 215 liens ; un jour saute, joue hors de son rang ou laisse rouge sans etre ferme empoisonne silencieusement les suivants, d autant plus qu on avance"
   },
   "etat_du_12_10_soir": {
-    "gestes": 7236,
+    "gestes": 7267,
     "cible_de_l_ordre": 7228,
     "fautes_de_schema": 0,
     "juge": {
-      "jouables_pour_de_bon": 2653,
-      "jouables_a_blanc_seulement": 7,
-      "a_reprendre": 3128,
-      "ecartes_avec_motif": 1448,
+      "jouables_pour_de_bon": 2691,
+      "a_reprendre": 3121,
+      "ecartes_avec_motif": 1455,
       "jours_balayes": 28,
-      "jours_d_hiver": "100 % jouables"
+      "jours_d_hiver": "100 % jouables",
+      "histoire": "1 015 sur 3 825 a midi, 2 653 sur 7 236 au soir, 2 691 sur 7 267 cette nuit"
     },
     "banc": {
       "jours_avec_preuves": 28,
@@ -1587,65 +1553,101 @@
       "OFFEN": 5724,
       "offen_il_manque_le_banc": 5179,
       "offen_il_manque_l_ecran": 545,
-      "lecture": "environ 2 100 gestes sur 7 236 ont une ligne de banc, dont 1 556 deja classes A, M ou I ; le concept exige 100 % au banc avant le premier geste d ecran"
+      "perime": "les 28 VERGLEICH portent 7 280 entrees pour 7 267 gestes : produits sur un Drehbuch anterieur, a refaire sur cette tete avant toute lecture",
+      "proprietaire": "K2, plus les lots du Drehbuch pour les gestes que le banc refuse"
     },
     "couverture_k11": {
       "ok": false,
       "trous": 3386,
       "exclusions_appliquees": 0,
-      "fonctions": "765 au total, 363 couvertes des deux cotes, 402 trous",
-      "tore_schreiben": "513 sur 513 des deux cotes"
+      "fonctions": "765 au total, 363 des deux cotes, 402 trous, 0 exclue",
+      "proprietaire": "K11 : regenerer en LISANT PORTE-6-AUSSCHLUSS-LISTE.json, jamais en l ecrasant"
     },
-    "garde_reseau": {
-      "posee": true,
-      "module": "scripts/v10/lauf4/ecran/netz.mjs",
-      "dans": [
-        "spielen.mjs",
-        "anmelden.mjs"
-      ],
-      "forme": "renversee sur la demande de ce plan : une seule origine repond (la copie figee locale), tout le reste est abandonne quel que soit l hote, la methode ou le chemin, chaque refus note dans ABGEWIESEN-<jour>.json",
-      "reserve": "elle n a pas encore tourne devant F1 sur une vraie page : c est au PC de le dire"
+    "porte_6_liste": {
+      "fichier": "docs/AUTOPILOT/VT2609/LAUF-4/PORTE-6-AUSSCHLUSS-LISTE.json",
+      "elements": 226,
+      "sortes": {
+        "funktion": 190,
+        "klausel": 16,
+        "kontrolle": 16,
+        "tor": 2,
+        "schirm-p5": 1,
+        "ansicht": 1
+      },
+      "signature": "deleguee par Wilfrid (« le reste tu decides selon ton vorschlag », commit 0a8d30c99), sous la condition qu une ligne sorte des que un lot rend un geste jouable qui la couvre ; condition tenue par scripts/v10/lauf4/porte6-maigrir.mjs (M7)",
+      "recoupement_f1": "mes 226 et les leurs concordent, mesures separement par la meme definition (mort = banc.spielbar ET ecran.spielbar faux, 371 gestes)",
+      "detruite_cette_nuit": "le registre avait ete detruit par une ecriture sans lecture, puis repose : d ou mon « fichier absent du disque » du releve du soir"
     },
     "p5": {
       "entrees": 42,
-      "avec_ouverture": 41,
-      "sans_ouverture": 1,
-      "le_dernier": "telefon-hochformat-474 — une contrainte de largeur, pas un ecran ; c est l unique ligne de PORTE-6-AUSSCHLUSS-LISTE.json (signee M3)"
+      "avec_ouverture": 42,
+      "sans_ouverture": 0,
+      "reste": "la preuve que chaque ouverture ouvre vraiment (M3 et K14)"
     },
     "comptes": {
       "nommes": 31,
       "registre": 30,
       "hors_registre": [
-        "p-vt2609-m16 (28 gestes, les 14, 15 et 16.12)"
+        "p-vt2609-m16 (28 gestes)"
       ],
-      "fantome_p_rolle_gf": "disparu du Drehbuch (61 gestes a midi)"
+      "m16": "sa decision datee n est ecrite que dans ce plan : cherchee dans tout le dossier du lauf, elle n existe nulle part ailleurs — proprietaire Wilfrid (c est un secret)"
     },
-    "signatures_sur_le_disque": {
-      "tore_ausser_register": "42 portes hors registre, signees par Wilfrid le 12.10",
-      "porte_6_ausschluss_liste": "1 ecran, signee par M3 le 12.10",
-      "les_226": "F1 mesure 226 elements sans aucun geste vivant (190 fonctions, 16 controles, 16 clauses, 2 portes, 1 ecran P5, 1 vue) ; le nombre concorde avec celui annonce par la coordination, mais le fichier qui le porterait signe n est pas sur le disque : chemin demande"
-    },
-    "porte_5": "VERTE — ENTSCHEIDUNGEN-PORTE-5.md porte les trois decisions (geste d argent de K7 confirme par Wilfrid, Grundloehne poses par la porte de l app avant le J0, Lohnkosten laissees a la valeur du J0 en classe M), chacune avec son executant"
+    "porte_5": "VERTE et elargie : cinq decisions avec leur executant, dont les sept jours d hiver juges par le comparateur et erwartet seuls (ce que ce plan demandait d ecrire) et les 95 fiches FIT en option 3",
+    "profil_tage": "regeneree sur les 7 267 gestes (2026-10-12T23:01) : elle fait foi"
   },
   "check_list_du_top_depart": {
-    "ou": "F-DIRIGENT.md §6",
-    "bloquants_par_poids": [
-      "1. le banc n a pas joue les 28 jours : 5 179 entrees disent « il manque le banc » (K2 et les lots du Drehbuch)",
-      "2. les 955 A et 599 M du banc ne sont pas instruits (Opus 5 classe, K2 et K3 instruisent)",
-      "3. 3 128 gestes refuses par le juge de K9 (les lots du Drehbuch)",
-      "4. la porte 6 : aucune exclusion appliquee, 3 386 trous (K11, coordination, Wilfrid)"
+    "ou": "F-DIRIGENT.md §6, chaque ligne avec son proprietaire",
+    "bloquants": [
+      {
+        "n": 1,
+        "quoi": "le banc n a pas joue les 28 jours, et ses 28 VERGLEICH sont perimes (7 280 entrees pour 7 267 gestes)",
+        "qui": "K2 ; les lots du Drehbuch pour les gestes refuses"
+      },
+      {
+        "n": 2,
+        "quoi": "les 955 A et 599 M non instruits, a re-classer apres le rejeu",
+        "qui": "Opus 5 classe ; K2 et K3 instruisent ; les lots du Drehbuch corrigent"
+      },
+      {
+        "n": 3,
+        "quoi": "3 121 gestes non jouables a l ecran",
+        "qui": "les lots du Drehbuch, juge de K9 en arbitre"
+      },
+      {
+        "n": 4,
+        "quoi": "la liste signee des 226 n est appliquee par aucun plan de couverture (190 des 402 trous de fonction)",
+        "qui": "K11, en LISANT la liste"
+      }
     ],
     "mesures_de_la_machine": [
-      "les 30 etats de session vivants",
-      "la copie figee servie et verifiee, paquet egal sur les deux mondes",
-      "la phase E : staging egal a l instantane du banc au J0"
+      {
+        "quoi": "les 30 etats de session vivants",
+        "qui": "la coordination"
+      },
+      {
+        "quoi": "la copie figee servie et verifiee, paquet egal sur les deux mondes",
+        "qui": "la coordination"
+      },
+      {
+        "quoi": "la phase E : staging egal a l instantane du banc au J0",
+        "qui": "la coordination"
+      }
     ],
-    "a_ecrire_sans_code": [
-      "la decision datee de M16 (mot de passe au coffre avant le 14.12)",
-      "le chemin d execution du J0",
-      "PROFIL-TAGE.json regeneree sur 7 236 gestes",
-      "la facon de fermer un jour d hiver"
+    "a_ecrire": [
+      {
+        "quoi": "la decision datee de M16 (mot de passe au coffre avant le 14.12, etat cree entre le 11.12 10:30 et le 14.12 08:30)",
+        "qui": "Wilfrid"
+      },
+      {
+        "quoi": "le chemin d execution du J0",
+        "qui": "K9 ou la coordination"
+      }
     ],
-    "top_depart": "le jeu d ecran s ouvre le jour ou le banc est vert sur les 28 jours et ou le juge ne refuse plus un geste ; les mesures de la machine et les ecrits se font en parallele et ne coutent pas de jour"
-  }
+    "tombees_dans_la_nuit": [
+      "PROFIL-TAGE.json regeneree sur 7 267 gestes",
+      "la facon de fermer un jour d hiver (decision 4 de la porte 5)"
+    ],
+    "top_depart": "le jeu d ecran s ouvre le jour ou le banc est vert sur les 28 jours de cette tete et ou le juge ne refuse plus un geste ; le reste se fait en parallele, sauf la decision de M16 qui a une echeance interne au test"
+  },
+  "hash_mesure": "54ddb85c2"
 }
