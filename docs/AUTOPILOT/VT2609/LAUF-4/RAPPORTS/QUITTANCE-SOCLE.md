@@ -481,3 +481,52 @@ par la correction de `seiten-abdeckung.json`, le ⑪ de `n298` par la réécritu
 clone, lui, n'a toujours pas de `core.hooksPath`), `schnappschuss` ⑤ par la règle de lettre de
 lecteur dans la garde. Un seul passage a été joué, comme demandé : il ne peut donc pas écarter
 un rouge intermittent qui ne serait pas sorti cette fois. Sur cette tête, rien ne le suggère.
+
+## 16. Mesure 7 — 12.10.2026 : **le socle n'est plus vert**, le registre est en retard
+
+Mesure faite sans signal de la coordination, sur demande de Wilfrid, parce que le vert de la
+§15 ne couvrait plus la tête : trois commits étaient tombés depuis `77c7f4acf`.
+
+### Suite complète sur `060aeea00` (tête au hotfix `bestaetigung`)
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | 2 rouges, 2214 verts, 2 sautés (2218) |
+| Essais | 6 rouges, 31 292 verts, 9 sautés (31 307) |
+| Durée | 1048,29 s |
+
+Rouges : `src/__tests__/lauf4/kontrollen.test.js` (3) et `src/__tests__/lauf4/liens.test.js` (3).
+
+### La cause : une porte ajoutée sans régénérer le registre
+
+`da9b21f70` (« Bestaetigungen : ce que l'Einsatzleitung décide quitte la liste… ») a ajouté du
+code au module `bestaetigung` — dont des portes `rueckRepository.*` (`zuruecknehmen`,
+`erfassen`, `erinnern`, `fallErledigt`, `validieren`) — **sans toucher un seul fichier de
+`src/diagnose/`**. La table passe donc à **512 portes là où le registre en déclare 511**, et le
+banc nomme lui-même le remède : « registre en retard sur le code : relancer
+`node scripts/v10/lauf4/liens.mjs` ». Aucun des 35 commits suivants n'a régénéré le registre.
+
+### Ce que l'arbre propre change — et corrige dans mon propre chiffre
+
+Un `gate-sweep.json` réécrit par un run antérieur traînait dans mon arbre. Remesuré sur un
+arbre **identique à la tête** (`git checkout -- .` vérifié par `git status`) :
+
+| État de l'arbre | `liens` | `kontrollen` |
+| --- | --- | --- |
+| Propre, hors suite | **3 rouges** (④, ⑦, ⑨) | **vert** |
+| `gate-sweep.json` réécrit, hors suite | 3 rouges | 3 rouges |
+| En suite complète (§16 ci-dessus) | 3 rouges | 3 rouges |
+
+**Le rouge certain est donc `liens.test.js` ×3**, pas six. Les trois de `kontrollen` n'apparaissent
+que lorsque `gate-sweep.json` a été réécrit — par un run antérieur, ou par la suite elle-même,
+qui régénère ce fichier en tournant. Je ne certifie pas son comportement en suite depuis un
+arbre propre : il faudrait un passage dédié, et il n'en vaut pas la peine avant la
+régénération, qui remettra tout en jeu.
+
+### Lecture pour la coordination
+
+Le socle n'est pas vert sur la tête vivante, et ce n'est pas un défaut d'app : c'est une
+régénération manquante, dont l'outil est nommé dans le message d'erreur. Le vert de la §15
+tenait sur `77c7f4acf` et ne dit rien des têtes d'après : à `2688b6737` (14:59), les trois
+rouges de `liens` sont toujours là, vérifiés sur arbre propre.
