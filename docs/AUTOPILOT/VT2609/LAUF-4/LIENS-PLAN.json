@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T11:15:57.810Z",
+ "erzeugtAm": "2026-10-12T13:13:07.011Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -20,16 +20,16 @@
   ]
  },
  "summe": {
-  "liens": 1664,
+  "liens": 1667,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7275,
   "gestesPorteurs": 5395,
   "liensOuverts": 1664,
   "liensFermes": 0,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 511,
+  "liensSansGeste": 3,
+  "portesSansGeste": 1,
+  "portesEcriture": 512,
   "chaines": 17,
   "portesCiteesInconnues": 43,
   "lectures": 13663,
@@ -66001,7 +66001,36 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "rueckRepository.zuruecknehmen",
+   "modul": "bestaetigung",
+   "datei": "src/modules/bestaetigung/repository.js",
+   "zeile": 575,
+   "profile": [
+    "master",
+    "gf",
+    "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+     "zeile": 404,
+     "ecran": "UnbestaetigtBoard",
+     "ansichten": [
+      "unbest"
+     ],
+     "ancres": [],
+     "durch": "src/modules/bestaetigung/befehle.js#rueckmeldungZuruecknehmen"
+    }
+   ],
+   "liens": [
+    "rueckRepository.zuruecknehmen>kv:state:conf2",
+    "rueckRepository.zuruecknehmen>kv:state:eventlog",
+    "rueckRepository.zuruecknehmen>kv:state:warueck"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "App.cycVerf": {
    "gestes": [
@@ -66410,6 +66439,8 @@
     "rueckRepository.validieren>kv:state:conf2",
     "rueckRepository.validieren>kv:state:warueck",
     "rueckRepository.verwerfen>kv:state:warueck",
+    "rueckRepository.zuruecknehmen>kv:state:conf2",
+    "rueckRepository.zuruecknehmen>kv:state:warueck",
     "sonstigeAntraegeRepository.abzugStornieren>kv:state:sonstige_antraege",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
     "sonstigeAntraegeRepository.antragLoeschen>kv:state:sonstige_antraege",
