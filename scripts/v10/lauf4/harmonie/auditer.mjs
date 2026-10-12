@@ -239,6 +239,7 @@ try {
         }
         const m = await page.evaluate(mesurerDansLaPage);
         const trouves = [];
+        const constats = [];
         if (m.page_scroll_x) trouves.push({ art: "defilement_horizontal_page", de: m.page_scroll_x });
         for (const h of m.hors) trouves.push({ art: "hors_cadre", ...h });
         for (const t of m.tronques) trouves.push({ art: "texte_tronque", ...t });
@@ -246,7 +247,7 @@ try {
         for (const [k, v] of Object.entries(m.mots)) trouves.push({ art: "mot_suspect", motif: k, autour: v });
         for (const r of [...new Set(rouges)]) trouves.push({ art: "console_erreur", texte: r, requetes_en_echec: [...new Set(reponsesEnEchec)].slice(0, 6), corps_en_echec: corpsEnEchec.slice(0, 3) });
         for (const c of m.contrastes) trouves.push({ art: "contraste_faible", ...c });
-        for (const d of m.dur) trouves.push({ art: "couleur_en_dur_en_ligne", ...d });
+        for (const d of m.dur) constats.push({ art: "couleur_en_dur_en_ligne", ...d });
         if (m.laedt) trouves.push({ art: "encore_en_chargement", note: "mesure prise sur un ecran qui dit encore se charger" });
 
         let capture = null;
@@ -258,14 +259,15 @@ try {
         const ligne = {
           vue, profil: PROFIL, largeur, hauteur, theme, theme_pose: m.theme, pfad: adr.pfad, volet: et.volet,
           verdict: trouves.length ? "DEFAUT" : "OK",
+          constats,
           mesures: { page_scroll_x: m.page_scroll_x, hors: m.hors.length, tronques: m.tronques.length, vides: m.vides.length, contrastes: m.contrastes.length, indecidables: m.indecidables.length, couleurs_en_dur: m.dur.length, mots: Object.keys(m.mots), rouges: [...new Set(rouges)].length, rouges_de_ma_garde_ignorees: [...new Set(ignorees)].length, texte_len: m.texte_len, ancres: m.ancres, details_ouverts: nDetails },
           defauts: trouves,
           capture,
         };
         lignes.push(ligne);
-        for (const t of trouves) {
+        for (const t of [...trouves, ...constats]) {
           defauts.push({
-            klasse: "B", lot: "M3-HARMONIE", vue, profil: PROFIL, largeur, theme, volet: et.volet,
+            klasse: t.art === "couleur_en_dur_en_ligne" ? "INFO" : "B", lot: "M3-HARMONIE", vue, profil: PROFIL, largeur, theme, volet: et.volet,
             art: t.art, detail: t, pfad: adr.pfad, capture,
             komponente: null, note: "audit seul, M3 ne corrige pas",
           });
@@ -273,7 +275,7 @@ try {
         // Un theme demande mais non pose rend la mesure muette : on le dit.
         if (m.theme !== (theme === "dark" ? "dark" : "light")) console.log(`  !! theme demande ${theme}, pose ${m.theme} — mesure du sombre non valable`);
         const et2 = et.volet ? ` [volet ${et.volet}]` : "";
-        console.log(`  ${vue.padEnd(18)}${et2} ${trouves.length ? "DEFAUT(" + trouves.map((x) => x.art).join(",") + ")" : "OK"} txt=${m.texte_len} ancres=${m.ancres}`);
+        console.log(`  ${vue.padEnd(18)}${et2} ${trouves.length ? "DEFAUT(" + [...new Set(trouves.map((x) => x.art))].join(",") + ")" : "OK"}${constats.length ? " +" + constats.length + " constat(s)" : ""} txt=${m.texte_len}`);
       }
     }
     console.log(`  (ecritures abandonnees a ${largeur}px : ${bloquees.length})`);

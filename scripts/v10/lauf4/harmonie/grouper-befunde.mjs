@@ -111,10 +111,13 @@ const sortie = [...groupes.values()].map((g) => {
       ? `un seul element, reaffiche par chaque ecran (${g.vues.size} vues) : a corriger UNE fois dans la coque, pas par vue`
       : "propre a cet ecran",
   };
-}).sort((a, b) => b.occurrences - a.occurrences);
+}).sort((a, b) => (a.klasse === b.klasse ? b.occurrences - a.occurrences : a.klasse === "B" ? -1 : 1));
 
 writeFileSync(CIBLE, [...sortie, ...horsHarmonie].map((l) => JSON.stringify(l)).join("\n") + "\n", "utf8");
-console.log(`${brut.length} lignes brutes → ${sortie.length} defaut(s) distinct(s) + ${horsHarmonie.length} constat(s) d'un autre ordre`);
-for (const g of sortie.slice(0, 8)) {
+const aCorriger = sortie.filter((g) => g.klasse === "B");
+const aSavoir = sortie.filter((g) => g.klasse !== "B");
+console.log(`${brut.length} lignes brutes → ${aCorriger.length} DEFAUT(S) a corriger + ${aSavoir.length} constat(s) INFO + ${horsHarmonie.length} d un autre ordre`);
+console.log(`   dont propres au SOMBRE : ${aCorriger.filter((g) => g.seulement_en_sombre).length} defaut(s)`);
+for (const g of aCorriger.slice(0, 10)) {
   console.log(`  ${String(g.occurrences).padStart(4)}x ${(g.seulement_en_sombre ? "SOMBRE" : g.themes.join("+") || "-").padEnd(11)} ${g.art.padEnd(24)} ${(g.sel || "?").padEnd(22)} ${g.gravite ? "ratio " + g.ratio_pire + " (" + g.gravite + ")" : ""} ${g.vues.length}v`);
 }
