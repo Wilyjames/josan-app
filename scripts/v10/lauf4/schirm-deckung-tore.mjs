@@ -163,6 +163,30 @@ for (const f of FICHIERS) {
     const defaut = (bloc.match(/^(\w+)/) || [])[1] || null;
     entrees.push({ cible, cibleAlt: cible.replace(/\.js$/, ".jsx"), nommes, defaut });
   }
+  // L'IMPORT DYNAMIQUE (`await import("…")` dans un corps de fonction, pas seulement en tête
+  // de fichier) : panne nommée par l'arbitrage K14 du 12.10 (verwaltung/repository.js importe
+  // ainsi fahrgemeinschaftRepository, fuhrparkRepository, materialRepository,
+  // unterkunftRepository pour la cascade de l'Austritt). La table d'alias statique ne le
+  // voyait jamais ; sans renommage la recherche littérale « ceinture et bretelles » rattrapait
+  // le coup, mais un `await import(...)` déstructuré AVEC un alias (`{ x as y }`) lui restait
+  // invisible comme pour un import statique renommé.
+  const reDyn = /(?:const|let)\s*(\{[^}]*\}|\w+)\s*=\s*await\s+import\(\s*["']([^"']+)["']\s*\)/g;
+  while ((m = reDyn.exec(texte))) {
+    const spec = m[2];
+    if (!spec.startsWith(".")) continue;
+    let cible = resolve(dir, spec);
+    if (!/\.(js|jsx)$/.test(cible)) cible += ".js";
+    const bloc = m[1].trim();
+    const nommes = new Map();
+    let defaut = null;
+    if (bloc.startsWith("{")) {
+      for (const part of bloc.slice(1, -1).split(",")) {
+        const mm = part.trim().match(/^(\w+)(?:\s*:\s*(\w+))?$/);
+        if (mm) nommes.set(mm[1], mm[2] || mm[1]);
+      }
+    } else defaut = bloc;
+    entrees.push({ cible, cibleAlt: cible.replace(/\.js$/, ".jsx"), nommes, defaut });
+  }
   IMPORTS_PAR_FICHIER.set(f, entrees);
 }
 
@@ -215,42 +239,55 @@ function appelsDePorte(repoVar, methode, cheminDefAbs, exclure) {
   return aus;
 }
 
-/** Remonte la chaîne d'appel d'un nom de fonction/porte, jusqu'à 4 niveaux, à la
- *  recherche d'un composant .jsx rendu. Rend { trouve, chemin } ; `chemin` est la
- *  liste des maillons (fichier:ligne, nom de la fonction intermédiaire). */
+/** Remonte la chaîne d'appel d'un nom de fonction/porte, jusqu'à 4 niveaux, à la recherche
+ *  d'un composant .jsx rendu. Rend { trouve, chemin } ; `chemin` est la liste des maillons
+ *  (fichier:ligne, nom de la fonction intermédiaire).
+ *
+ *  AVEC RETOUR ARRIÈRE sur TOUS les candidats à chaque niveau, pas seulement le premier :
+ *  panne mesurée en ajoutant la résolution de l'import dynamique (ci-dessous) — un alias qui
+ *  se résout maintenant plus tôt dans l'ordre alphabétique des fichiers (un semis de
+ *  démonstration avant le vrai hook) faisait choisir une piste qui n'aboutit à rien, alors
+ *  qu'une autre piste, plus loin dans la même liste, aboutissait à un composant. S'arrêter au
+ *  premier candidat qui échoue perdait la preuve qui existait pourtant ; essayer chaque
+ *  candidat jusqu'à épuisement (ou jusqu'à trouver un composant) la retrouve. */
 function remonteAppelants(motifInitial, fichierDefinition, repoVar, methode, ligneDefinition) {
-  const chemin = [];
-  const vus = new Set();
-  let motif = motifInitial;
-  let fichierDef = fichierDefinition;
-  // Exclusion par POINT (fichier:ligne), pas par fichier entier : une fonction sœur, dans le
-  // même fichier que la porte ou l'intermédiaire qu'on remonte, est un appelant valable (panne
-  // nommée par l'arbitrage K14 du 12.10 : `global.demoRaumLeeren`, appelée par
-  // `globalDemoAktivieren`/`werksReset` dans le MÊME fichier, restait invisible quand tout le
-  // fichier était exclu). On exclut seulement la ligne de la déclaration qu'on remonte, pour
-  // ne pas la prendre pour un appel à elle-même.
-  const exclure = new Set(fichierDefinition && ligneDefinition ? [`${fichierDefinition}:${ligneDefinition}`] : []);
-  for (let niveau = 0; niveau < 4; niveau++) {
-    const appels = niveau === 0 && repoVar
-      ? appelsDePorte(repoVar, methode, join(RACINE, fichierDefinition), exclure)
+  const exclureBase = new Set(fichierDefinition && ligneDefinition ? [`${fichierDefinition}:${ligneDefinition}`] : []);
+  // La toute première piste essayée, même si elle échoue : conservée pour le rapport humain
+  // (chaque ligne de SCHIRM-DECKUNG-TORE.md montre le chemin exploré, même quand il n'aboutit
+  // pas). C'est le MÊME chemin que l'ancien algorithme à une seule piste aurait rapporté.
+  let premierEssai = null;
+
+  function chercher(mode, repo, meth, motif, fichierDef, exclure, vus, niveau, chemin) {
+    if (niveau >= 4) return null;
+    const appels = mode === "porte"
+      ? appelsDePorte(repo, meth, join(RACINE, fichierDef), exclure)
       : appelsDeFonction(motif, fichierDef && join(RACINE, fichierDef), exclure);
-    if (!appels.length) return { trouve: false, chemin };
-    // Un composant rendu : la preuve, on s'arrête là.
-    const direct = appels.find((a) => EST_COMPOSANT.get(a.fichier));
-    if (direct) { chemin.push({ fichier: direct.fichier, ligne: direct.ligne, nature: "composant", ...(direct.dynamique ? { dynamique: true } : {}) }); return { trouve: true, chemin }; }
-    // Sinon, le premier intermédiaire non encore vu : on remonte à SA fonction exportante.
-    const prochain = appels.find((a) => !vus.has(`${a.fichier}:${a.ligne}`));
-    if (!prochain) return { trouve: false, chemin };
-    vus.add(`${prochain.fichier}:${prochain.ligne}`);
-    exclure.add(`${prochain.fichier}:${prochain.ligne}`);
-    const fe = fonctionExportanteA(prochain.fichier, prochain.index);
-    chemin.push({ fichier: prochain.fichier, ligne: prochain.ligne, nature: "intermediaire", via: fe && fe.nom });
-    if (!fe) return { trouve: false, chemin };
-    motif = fe.nom;
-    fichierDef = prochain.fichier;
-    exclure.add(`${prochain.fichier}:${ligneDe(CODE.get(prochain.fichier), fe.index)}`);
+    // D'abord, tout composant rendu parmi les candidats de CE niveau : la preuve, on s'arrête là.
+    for (const a of appels) {
+      if (vus.has(`${a.fichier}:${a.ligne}`) || !EST_COMPOSANT.get(a.fichier)) continue;
+      return [...chemin, { fichier: a.fichier, ligne: a.ligne, nature: "composant", ...(a.dynamique ? { dynamique: true } : {}) }];
+    }
+    // Sinon, chaque intermédiaire non encore vu, dans l'ordre trouvé, jusqu'à ce que L'UN
+    // d'eux aboutisse (et pas seulement le premier essayé).
+    for (const a of appels) {
+      if (vus.has(`${a.fichier}:${a.ligne}`) || EST_COMPOSANT.get(a.fichier)) continue;
+      const fe = fonctionExportanteA(a.fichier, a.index);
+      const maillon = { fichier: a.fichier, ligne: a.ligne, nature: "intermediaire", via: fe && fe.nom };
+      const nouveauChemin = [...chemin, maillon];
+      if (premierEssai === null) premierEssai = nouveauChemin;
+      if (!fe) continue;
+      const vus2 = new Set(vus); vus2.add(`${a.fichier}:${a.ligne}`);
+      const exclure2 = new Set(exclure); exclure2.add(`${a.fichier}:${a.ligne}`); exclure2.add(`${a.fichier}:${ligneDe(CODE.get(a.fichier), fe.index)}`);
+      const res = chercher("fonction", null, null, fe.nom, a.fichier, exclure2, vus2, niveau + 1, nouveauChemin);
+      if (res) return res;
+    }
+    return null;
   }
-  return { trouve: false, chemin };
+
+  const mode0 = repoVar ? "porte" : "fonction";
+  const chemin = chercher(mode0, repoVar, methode, motifInitial, fichierDefinition, exclureBase, new Set(), 0, []);
+  if (chemin) return { trouve: true, chemin };
+  return { trouve: false, chemin: premierEssai || [] };
 }
 
 // ---- 2. les sources déclarées : FAKTEN (K4), Seitenabdeckung, Liens --------
