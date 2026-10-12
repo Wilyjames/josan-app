@@ -175,90 +175,52 @@
   "modul": "zeitbefund"
  },
  "koordinationRepository.berichtAnlageEntfernen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/koordination/hooks.js:106",
-  "autresAppels": [
-   "src/modules/koordination/components/GfCockpit.jsx:851",
-   "src/modules/koordination/components/TeamleiterBereich.jsx:273",
-   "src/modules/koordination/hooks.js:106",
-   "src/modules/koordination/hooks.js:106"
-  ],
+  "etat": "RESOLU",
+  "anker": "bericht-leser-anlage-entfernen",
+  "preuve": "src/modules/koordination/components/BerichtLeser.jsx:401",
   "modul": "koordination"
  },
  "koordinationRepository.berichtGelesen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/koordination/hooks.js:99",
-  "autresAppels": [
-   "src/modules/koordination/hooks.js:99",
-   "src/modules/koordination/hooks.js:99"
-  ],
+  "etat": "RESOLU",
+  "anker": "gf.bericht-lesen",
+  "preuve": "src/modules/koordination/components/GfCockpit.jsx:881",
   "modul": "koordination"
  },
  "koordinationRepository.berichtStatusSetzen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/koordination/hooks.js:98",
-  "autresAppels": [
-   "src/modules/koordination/components/GfCockpit.jsx:766",
-   "src/modules/koordination/components/TeamleiterBereich.jsx:233",
-   "src/modules/koordination/hooks.js:98",
-   "src/modules/koordination/hooks.js:98"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"bericht-setz-\"+status (paramétrée)",
+  "preuve": "src/modules/koordination/components/BerichtEingang.jsx:112",
   "modul": "koordination"
  },
  "koordinationRepository.entscheidungAblehnen": {
-  "etat": "CHAINE_NON_RESOLUE",
+  "etat": "SANS_ANCRE_DANS_L_APP",
   "anker": null,
-  "appel": "src/modules/koordination/hooks.js:115",
-  "autresAppels": [
-   "src/modules/koordination/hooks.js:115",
-   "src/modules/koordination/hooks.js:115"
-  ],
-  "modul": "koordination"
+  "porteDefinie": "src/modules/koordination/hooks.js:115",
+  "modul": "koordination",
+  "note": "aucun appel .jsx trouvé nulle part (seul le passe-plat koordination/hooks.js existe, jamais consommé)"
  },
  "koordinationRepository.entscheidungAufschubZuruecknehmen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/koordination/hooks.js:116",
-  "autresAppels": [
-   "src/modules/koordination/hooks.js:116",
-   "src/modules/koordination/hooks.js:116",
-   "src/modules/smart/dossierRepository.js:226"
-  ],
+  "etat": "RESOLU",
+  "anker": "dossier.geste",
+  "preuve": "effet du geste wiederOeffnen (dossier.geste, data-geste=\"wieder\") : src/modules/smart/dossierRepository.js:226 appelle cette porte en cascade",
   "modul": "koordination"
  },
  "koordinationRepository.entscheidungSchliessen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/koordination/hooks.js:110",
-  "autresAppels": [
-   "src/modules/koordination/hooks.js:110",
-   "src/modules/koordination/hooks.js:110",
-   "src/modules/smart/dossierRepository.js:179"
-  ],
+  "etat": "RESOLU",
+  "anker": "dossier.geste",
+  "preuve": "effet du geste entscheiden (dossier.geste, data-geste=\"entscheiden\") : src/modules/smart/dossierRepository.js:179 appelle cette porte en cascade",
   "modul": "koordination"
  },
  "koordinationRepository.entscheidungVertagen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/koordination/hooks.js:114",
-  "autresAppels": [
-   "src/modules/koordination/hooks.js:114",
-   "src/modules/koordination/hooks.js:114",
-   "src/modules/smart/dossierRepository.js:158"
-  ],
+  "etat": "RESOLU",
+  "anker": "dossier.geste",
+  "preuve": "effet du geste aufschieben (dossier.geste, data-geste=\"aufschieben\") : src/modules/smart/dossierRepository.js:158 appelle cette porte en cascade",
   "modul": "koordination"
  },
  "koordinationRepository.entscheidungZuruecknehmen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/koordination/hooks.js:111",
-  "autresAppels": [
-   "src/modules/koordination/hooks.js:111",
-   "src/modules/smart/dossierRepository.js:224"
-  ],
+  "etat": "RESOLU",
+  "anker": "dossier.geste",
+  "preuve": "effet du geste wiederOeffnen (dossier.geste, data-geste=\"wieder\") : src/modules/smart/dossierRepository.js:224 appelle cette porte en cascade",
   "modul": "koordination"
  },
  "notationRepository.bewertungEinmalig": {
@@ -503,7 +465,8 @@
   "anker": null,
   "appel": "src/legacy/App.jsx:8820",
   "autresAppels": [],
-  "modul": "fahrgemeinschaft"
+  "modul": "fahrgemeinschaft",
+  "constat": "effet secondaire automatique (cascade au changement de statut d'une Schicht), pas un clic propre"
  },
  "unterkunftEntscheidungRepository.entscheidungZuruecknehmen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -646,14 +609,16 @@
   "anker": null,
   "appel": "src/modules/ketten/components/ErsatzKetteHost.jsx:108",
   "autresAppels": [],
-  "modul": "lib"
+  "modul": "lib",
+  "constat": "bouton réel (\"Ja\"), ErsatzVorbereiten.jsx:246 — aucune ancre posée"
  },
  "kettenRepository.schrittAusfuehren": {
   "etat": "CHAINE_NON_RESOLUE",
   "anker": null,
   "appel": "src/modules/ketten/components/ErsatzKetteHost.jsx:109",
   "autresAppels": [],
-  "modul": "lib"
+  "modul": "lib",
+  "constat": "bouton réel, ErsatzVorbereiten.jsx:250 — aucune ancre posée"
  },
  "kettenRepository.schrittWiederholen": {
   "etat": "SANS_ANCRE_DANS_L_APP",
@@ -666,23 +631,19 @@
   "anker": null,
   "appel": "src/modules/ketten/components/ErsatzKetteHost.jsx:111",
   "autresAppels": [],
-  "modul": "lib"
+  "modul": "lib",
+  "constat": "bouton réel, ErsatzVorbereiten.jsx:255 — aucune ancre posée"
  },
  "kettenRepository.starten": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/ketten/components/ErsatzKetteHost.jsx:107",
-  "autresAppels": [],
+  "etat": "RESOLU",
+  "anker": "kette.start",
+  "preuve": "src/modules/ketten/components/ErsatzVorbereiten.jsx:303",
   "modul": "lib"
  },
  "kettenRepository.vorbereiten": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/lib/demo/zwillingKette.demodata.js:53",
-  "autresAppels": [
-   "src/modules/ketten/components/ErsatzKetteHost.jsx:99",
-   "src/modules/ketten/components/ErsatzKetteHost.jsx:105"
-  ],
+  "etat": "RESOLU",
+  "anker": "kette.dossier-oeffnen",
+  "preuve": "src/modules/ketten/components/ErsatzKetteHost.jsx:98",
   "modul": "lib"
  },
  "auditMappeRepository.befundSetzen": {
@@ -877,37 +838,27 @@
    "src/modules/material/hooks.js:77",
    "src/modules/material/hooks.js:77"
   ],
-  "modul": "material"
+  "modul": "material",
+  "constat": "bouton réel (\"Zurücksetzen\", avec confirmation), MaterialVerfolgung.jsx:495 — aucune ancre posée"
  },
  "materialRepository.verbrauchBuchen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/material/hooks.js:63",
-  "autresAppels": [
-   "src/modules/material/hooks.js:63",
-   "src/modules/material/hooks.js:63"
-  ],
+  "etat": "RESOLU",
+  "anker": "mlv-neu-buchen",
+  "preuve": "src/modules/material/components/MaterialLageVerbrauch.jsx:379",
   "modul": "material"
  },
  "materialRepository.verbrauchZuruecknehmen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/material/hooks.js:65",
-  "autresAppels": [
-   "src/modules/material/hooks.js:65",
-   "src/modules/material/hooks.js:65"
-  ],
+  "etat": "RESOLU",
+  "anker": "mlv-storno-ok-\"+id (paramétrée)",
+  "preuve": "src/modules/material/components/MaterialLageVerbrauch.jsx:426",
   "modul": "material"
  },
  "materialRepository.verbrauchsartSetzen": {
-  "etat": "CHAINE_NON_RESOLUE",
+  "etat": "SANS_ANCRE_DANS_L_APP",
   "anker": null,
-  "appel": "src/modules/material/hooks.js:75",
-  "autresAppels": [
-   "src/modules/material/hooks.js:75",
-   "src/modules/material/hooks.js:75"
-  ],
-  "modul": "material"
+  "porteDefinie": "src/modules/material/hooks.js:75",
+  "modul": "material",
+  "note": "aucun appel .jsx trouvé : le composant qui le passerait (MaterialVerbrauchsart.jsx) n'est importé par AUCUN écran"
  },
  "dateienRepository.fotoLoeschen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -961,7 +912,8 @@
    "src/modules/ln/hooks.js:513",
    "src/modules/ln/hooks.js:513"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "bouton réel (↩ Wiederherstellen), LnManagementView.jsx:1385 — aucune ancre posée"
  },
  "lnManagementRepository.tankbelegDateiLoeschen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -974,7 +926,8 @@
    "src/modules/dateien/components/BaustellenPostfach.jsx:1018",
    "src/modules/ln/hooks.js:835"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "boutons réels (🗑 löschen / Datei löschen), LnManagementView.jsx:1406 et 1636 — aucune ancre posée"
  },
  "lnManagementRepository.tankbelegMehrfachZuordnen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -988,7 +941,8 @@
    "src/modules/ln/hooks.js:925",
    "src/modules/ln/hooks.js:944"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "aucun appelant .jsx trouvé — seul le passe-plat hooks.js existe"
  },
  "lnManagementRepository.tankbelegZuordnungFreigeben": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -999,7 +953,8 @@
    "src/modules/ln/hooks.js:897",
    "src/modules/ln/hooks.js:897"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "bouton réel (✓ freigeben), LnManagementView.jsx:1683 — aucune ancre posée"
  },
  "lnManagementRepository.tankbelegZuordnungVerwerfen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -1010,7 +965,8 @@
    "src/modules/ln/hooks.js:912",
    "src/modules/ln/hooks.js:912"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "bouton réel (✕ verwerfen), LnManagementView.jsx:1685 — aucune ancre posée"
  },
  "lnPostfachRepository.ausnahmeSetzen": {
   "etat": "RESOLU",
@@ -1127,19 +1083,15 @@
   "constat": "bouton réel (\"Senden\"), DokumentationBereich.jsx:396 — aucune ancre posée"
  },
  "lnDossierRepository.phaseSetzen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/ln/components/LnDossier.jsx:180",
-  "autresAppels": [
-   "src/legacy/App.jsx:14498"
-  ],
+  "etat": "RESOLU",
+  "anker": "lnd-phase-setzen",
+  "preuve": "src/modules/ln/components/LnDossier.jsx:519",
   "modul": "ln"
  },
  "lnDossierRepository.phaseZuruecknehmen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/legacy/App.jsx:14499",
-  "autresAppels": [],
+  "etat": "RESOLU",
+  "anker": "lnd-phase-zurueck",
+  "preuve": "src/modules/ln/components/LnDossier.jsx:522",
   "modul": "ln"
  },
  "bueroRepository.konditionEntfernen": {
@@ -1246,13 +1198,9 @@
   "constat": "effet secondaire du retrait d'un salarié (Verwaltung), pas un clic propre"
  },
  "lohnRepository.konditionenZuruecknehmen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
-  "autresAppels": [
-   "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
-   "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
-  ],
+  "etat": "RESOLU",
+  "anker": "kondition.ruecknahme-los",
+  "preuve": "src/modules/lohn/components/KonditionenGueltigAb.jsx:337",
   "modul": "lohn"
  },
  "lohnRepository.vmaRegelSetzen": {
@@ -1263,7 +1211,8 @@
    "src/modules/lohn/components/LohnBereich.jsx:1852",
    "src/modules/lohn/components/LohnBereich.jsx:1852"
   ],
-  "modul": "lohn"
+  "modul": "lohn",
+  "constat": "bouton réel (\"VMA-Regel speichern\"), LohnBereich.jsx:2120 — aucune ancre posée"
  },
  "unterkunftZahlungRepository.klaerung": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -1402,7 +1351,8 @@
    "src/modules/lohn/components/KlaerungTab.jsx:493",
    "src/modules/lohn/components/KlaerungTab.jsx:493"
   ],
-  "modul": "lohn"
+  "modul": "lohn",
+  "constat": "bouton réel (↩ Fall wieder öffnen), KlaerungTab.jsx:497 — aucune ancre posée"
  },
  "rueckRepository.abwesenheitAbgleichen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -1421,12 +1371,9 @@
   "modul": "bestaetigung"
  },
  "lehrenRepository.lehreSchreiben": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/lib/demo/erfahrung.demodata.js:56",
-  "autresAppels": [
-   "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:411"
-  ],
+  "etat": "RESOLU",
+  "anker": "erfahrung.festhalten-speichern",
+  "preuve": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277",
   "modul": "lib"
  },
  "lehrenRepository.lehreWiederoeffnen": {
@@ -1477,7 +1424,8 @@
    "src/modules/ln/hooks.js:1197",
    "src/modules/ln/hooks.js:1197"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "boutons réels (📌), SakraKanal.jsx:118 et 140 — aucune ancre posée"
  },
  "unterkunftRepository.tagSetzen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -1534,7 +1482,8 @@
    "src/modules/ln/hooks.js:691",
    "src/modules/ln/hooks.js:733"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "effet secondaire automatique (deux cascades : affectation depuis le Datencenter, upload d'un LN) — pas un clic propre"
  },
  "dokumentkatalogRepository.katalogBeobachten": {
   "etat": "CHAINE_NON_RESOLUE",
