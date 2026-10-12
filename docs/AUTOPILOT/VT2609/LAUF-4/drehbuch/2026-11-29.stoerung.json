@@ -420,7 +420,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx ne porte aucun data-anker : la correction d un pointage n a pas d ancre"
       },
       "stoerung": {
         "id": "S04",
