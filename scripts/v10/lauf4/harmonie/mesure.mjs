@@ -10,10 +10,27 @@ export function mesurerDansLaPage() {
   // On ne le mesure donc pas, où qu'il se montre.
   const CONDAMNE = '[data-anker^="tutorial."], [data-anker^="tut-"], .tutorial, #tutorial, [class*="tutorial"]';
   const condamne = (e) => Boolean(e.closest && e.closest(CONDAMNE));
+  // MASQUÉ POUR L'ŒIL, OFFERT AU LECTEUR D'ÉCRAN. Le patron `sr-only` pose un
+  // élément de 1×1 px en position absolue, découpé par `clip: rect(0 0 0 0)`,
+  // avec `nowrap` : son texte déborde de lui-même PAR CONSTRUCTION. Compté en
+  // troncature, il envoie corriger une mise en page que personne ne voit —
+  // c'est ce qui est arrivé au « Kunden » de h3.kst-titel.kst-sr (M6, 12.10).
+  // La garde surveille le GESTE, pas le nom : ni « sr », ni « visually-hidden »
+  // n'apparaissent ici, car une classe se renomme et la mesure resterait fausse.
+  const masquePourLOeil = (e) => {
+    const r = e.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1) return true;                 // le 1×1 px du patron
+    const s = getComputedStyle(e);
+    if (/rect\(\s*0(px)?[,\s]+0(px)?[,\s]+0(px)?[,\s]+0(px)?\s*\)/.test(s.clip || "")) return true;
+    if (/inset\(\s*(50%|100%)\s*\)/.test(s.clipPath || "")) return true; // la variante moderne
+    return false;
+  };
   const vu = (e) => {
     if (condamne(e)) return false;
     const s = getComputedStyle(e);
-    return s.display !== "none" && s.visibility !== "hidden" && Number(s.opacity) > 0.01 && e.getClientRects().length > 0;
+    if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) <= 0.01) return false;
+    if (e.getClientRects().length === 0) return false;
+    return !masquePourLOeil(e);
   };
   const nom = (e) =>
     (e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.id || "") +

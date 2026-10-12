@@ -270,3 +270,22 @@ semaines 6/2 justes → 7/3 justes ; Schichten 284/273 justes → 466/455 justes
 mesures se rejoignent ; seize cas verts ; le journal de réparation inchangé
 (289 lignes, 1 passage) : les lignes naissent justes, rien n'a été réparé.
 L'épreuve d'écran du correctif K14 est close.
+
+## L'épreuve d'écran du correctif K14 — jouée (autorisation de Wilfrid, 12.10)
+
+**Le correctif tient : une écriture née du navigateur entre au compte « justes », et zéro ligne ne porte la veille.** Staging réel, compte `p-rolle-einsatzleiter`, horloge au 21.12.2026 08:00 (sans elle `/plan/kw52-2026` rabat sur KW42), garde ne laissant passer que `rpc/plan_woche_schreiben` — tout le reste abandonné, cascade des cloches comprise.
+
+| `node scripts/w532-k14-pruefen.mjs staging` | semaines | justes | **veille** | Schichten | justes | **veille** |
+|---|---|---|---|---|---|---|
+| avant (mesuré deux fois) | 6 | 2 | **0** | 284 | 273 | **0** |
+| après | 8 | 4 | **0** | 473 | 462 | **0** |
+
+Sortie 0, tous les cas verts dans les deux états : **+2 semaines et +189 Schichten nées depuis le navigateur, toutes justes, aucune datée de la veille.**
+
+**L'empreinte est plus large que « une heure », et je le dis.** `plan_woche_schreiben` écrit la semaine ENTIÈRE telle que l'app la tient (`packWeek`, `src/data/repositories/planung.js:433`) et part **à la simple ouverture** d'une semaine. Mon hypothèse, étayée mais non prouvée : ces lignes existaient déjà dans le magasin et mon ouverture les a basculées en tables. Je ne les retire pas — `read_from.planung = tables` (cas ⑯) en fait la vérité du planning, et les effacer détruirait le plan. C'est une écriture sans chemin de retour, elle s'inscrit.
+
+**Le Rückweg de la Baustelle d'essai s'est fait seul, et c'est vérifié.** `M3-ESSAI-K14` a été créée par « ＋ Baustelle » puis nommée ; relue après rechargement, **KW52 porte 0 ligne et le nom n'est nulle part** : une ligne sans contenu ne survit pas. Rien ne restait à retirer, et je n'ai donc pas touché aux deux portes repérées — `kasten.zeile-loeschen` (« Nur diese Zeile löschen ») et `kasten.baustelle-loeschen` (« Baustelle überall löschen: alle Wochen »), dont la seconde aurait été le retour complet.
+
+**Ce qui n'est pas fait : l'heure nominale.** La Schicht posée sur le lundi 21.12 est née « ohne Uhrzeit · Noch niemand eingeplant », et la ligne avait disparu avant que je saisisse 08:00-16:00. Je n'ai pas réessayé : les 462 Schichten justes couvrent déjà `schichten.datum`, et une nouvelle tentative ajouterait des écritures sans apporter de preuve neuve. Si Wilfrid veut l'horaire nominal, `k14-heure.mjs` est prêt.
+
+**Deux pièges de mesure, pour qui reprendra.** Chercher un bouton par son libellé attrape le menu : « ＋ BAUSTELLE » est une majuscule de CSS que `textContent` ne porte pas, et `hasText: /BAUSTELLE/` a cliqué `menue-eintrag-postfach`. Et la cellule du lundi d'une ligne porte `wm-fach` : `[data-tag='0']` seul attrape `wm-kopf`, l'en-tête de la colonne.
