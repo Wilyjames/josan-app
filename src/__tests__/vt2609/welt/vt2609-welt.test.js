@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -548,6 +548,30 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(w.tage["2027-01-06"].laender).toEqual(["BW", "BY", "ST"]);
     expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
+  });
+
+  it("chaque porte qui écrit de l'argent rend, dans le mois clos, ce que l'oracle dit", async () => {
+    // 13.10.2026 · LAUF 4 — ce cas ÉCRIT sur les portes qui n'ont pas de verrou : monde rebâti après.
+    const f = await verriegelungFamilieMessen(W);
+    expect(f).toEqual(ORAKEL.verriegelungFamilie);
+    // Les deux faits que la phase F doit savoir, et que Wilfrid tranchera sur la famille entière.
+    expect(f.klassen.ohneVerriegelung.pforten, "confirmer une Schicht et réécrire une semaine du mois clos passent, écriture prouvée")
+      .toEqual(["bestaetigung", "planung"]);
+    expect(f.summe.nichtBeweisbar, "aucune ligne « accepté sans rien écrire »").toBe(0);
+    expect(f.summe.beidseitigAbgelehnt, "aucun refus qui vaudrait aussi dans le mois ouvert").toBe(0);
+    expect(f.pforten.durchfuehrungMitGrund.imGeschlossenen.ergebnis, "la Durchführung a une porte de service, motivée").toBe("accepté");
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+
+  it("la paie rend une ligne par homme qui travaille, pas une par fiche du staging", async () => {
+    // 13.10.2026 · LAUF 4 — le monde porte 120 fiches, l'écran Lohn ne doit pas en montrer 120.
+    const z = lohnZeilenMessen(W);
+    expect(z).toEqual(ORAKEL.lohnZeilen);
+    expect(z.stammdaten, "120 fiches en Stammdaten").toBe(120);
+    for (const m of MONATE) {
+      expect(z.monate[m].zeilen, `${m} : quinze lignes, pas cent vingt`).toBe(15);
+      expect(z.monate[m].ohneSatz, `${m} : personne sans Stundenlohn dans la paie`).toBe(0);
+    }
   });
 
   it("la décision du 12.10 est tenue : aucun geste d'argent NOUVEAU de K7 ne contredit le sol", () => {

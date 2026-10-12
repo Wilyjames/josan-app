@@ -3847,6 +3847,326 @@
       "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
     }
   },
+  "verriegelungFamilie": {
+    "_": "Chaque porte qui écrit de l'argent, jouée DEUX fois : le même geste daté dans le mois CLOS (novembre, clos depuis le 03.12) où la garde doit mordre, puis dans le mois OUVERT (décembre) où elle doit laisser passer. Chaque essai rend les clés du dépôt qui ont bougé : « accepté » sans écriture ne prouve pas que la porte a été vue, et ne compte donc pas pour un trou.",
+    "geschlossen": {
+      "tag": "2026-11-20",
+      "monat": "2026-11",
+      "woche": "23.11-29.11.26"
+    },
+    "offen": {
+      "tag": "2026-12-14",
+      "monat": "2026-12",
+      "woche": "07.12-13.12.26"
+    },
+    "pforten": {
+      "buero": {
+        "porte": "bueroRepository.eintragen",
+        "was": "un Bürotag rattrapé",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Büro-Monat 2026-11 ist geschlossen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:buero",
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:eventlog_tag_2026-12-14"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "zeitbefund": {
+        "porte": "zeitbefundRepository.istSetzen",
+        "was": "l'IST d'une Schicht du mois",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:ist",
+            "state:zeitbefunde"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "fuhrpark": {
+        "porte": "fuhrparkRepository.kfzKostenSpeichern",
+        "was": "un coût de véhicule daté",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:fuhrpark"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "material": {
+        "porte": "materialRepository.verbrauchBuchen",
+        "was": "la consommation d'un article sur une Schicht",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist geschlossen — Verbrauch erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:material"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "kraftstoff": {
+        "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
+        "was": "un justificatif de carburant daté",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:fuelreq"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "durchfuehrung": {
+        "porte": "durchfuehrungRepository.setzen",
+        "was": "constater une Schicht, SANS motif",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "durchfuehrungMitGrund": {
+        "porte": "durchfuehrungRepository.setzen (notiz)",
+        "was": "le MÊME constat, avec un rôle permis ET un motif écrit",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      },
+      "bestaetigung": {
+        "porte": "bestaetigungRepository.antwort",
+        "was": "confirmer une Schicht",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:conf2",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:conf2",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      },
+      "planung": {
+        "porte": "planungRepository.writeWeek",
+        "was": "réécrire une semaine, avec un changement réel",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "plan:week:23.11-29.11.26"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "plan:week:07.12-13.12.26"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      }
+    },
+    "monate": {
+      "2026-11": true,
+      "2026-12": false
+    },
+    "schichten": {
+      "2026-11": {
+        "datum": "2026-11-26",
+        "name": "Jonas Weber",
+        "baustelle": "VT2609-B05 Darmstadt"
+      },
+      "2026-12": {
+        "datum": "2026-12-03",
+        "name": "Emre Kaya",
+        "baustelle": "VT2609-B05 Darmstadt"
+      }
+    },
+    "klassen": {
+      "verriegelt": {
+        "was": "refusent dans le mois clos ET laissent passer dans le mois ouvert, écriture prouvée des deux côtés",
+        "pforten": [
+          "buero",
+          "zeitbefund",
+          "fuhrpark",
+          "material",
+          "kraftstoff",
+          "durchfuehrung"
+        ]
+      },
+      "dienstTuer": {
+        "was": "passent dans le mois clos PARCE QUE l'app le prévoit : rôle permis et motif écrit, la correction entrant comme Nachtrag (durchfuehrung/abschluss.js:132-137). Règle lue, pas déduite.",
+        "pforten": [
+          "durchfuehrungMitGrund"
+        ]
+      },
+      "ohneVerriegelung": {
+        "was": "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
+        "pforten": [
+          "bestaetigung",
+          "planung"
+        ]
+      },
+      "nichtBeweisbar": {
+        "was": "acceptent sans rien écrire : la porte n'est pas prouvée vue, et cela ne compte pas pour un trou",
+        "pforten": []
+      },
+      "beidseitigAbgelehnt": {
+        "was": "refusent AUSSI dans le mois ouvert : leur refus ne prouve rien du verrou du mois",
+        "pforten": []
+      }
+    },
+    "summe": {
+      "verriegelt": 6,
+      "dienstTuer": 1,
+      "ohneVerriegelung": 2,
+      "nichtBeweisbar": 0,
+      "beidseitigAbgelehnt": 0
+    }
+  },
+  "lohnZeilen": {
+    "_": "Le nombre de LIGNES que `berechneLohnMonat` rend par mois, contre la taille de Stammdaten. Une ligne naît d'un Einsatz, pas d'une fiche : c'est ce que l'écran Lohn doit montrer.",
+    "stammdaten": 120,
+    "genannteMitarbeiter": 15,
+    "monate": {
+      "2026-11": {
+        "zeilen": 15,
+        "ohneSatz": 0,
+        "aufNull": 0,
+        "maIds": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "m15"
+        ]
+      },
+      "2026-12": {
+        "zeilen": 15,
+        "ohneSatz": 0,
+        "aufNull": 0,
+        "maIds": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "m15"
+        ]
+      }
+    }
+  },
   "k7Konflikt": {
     "_": "Les gestes d'argent de K7 lus dans ses fichiers par la règle du sol. `gesten` sont ceux qui contredisent le sol, `ausserhalb` ceux qui le jouent (un plan dont la semaine est hors fenêtre). Aucun monde n'est bâti : c'est une lecture.",
     "entschieden": "mon sol fait foi, K7 déplace",

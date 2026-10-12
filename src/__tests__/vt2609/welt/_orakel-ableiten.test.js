@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,50 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 13.10.2026 · LAUF 4 — LA FAMILLE ENTIÈRE DU VERROU DU MOIS, sur les portes qui écrivent de
+    // l'argent (ordre de la coordination du 13.10). Monde JETABLE : chaque porte est appelée avec
+    // un geste daté dans novembre, clos depuis le 03.12. Ce qui passe est un constat à trancher,
+    // pas une faute de la porte, et Wilfrid décide sur la liste entière.
+    const WF = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.verriegelungFamilie = await verriegelungFamilieMessen(WF);
+    const fam = o.verriegelungFamilie;
+    expect(fam.monate, "novembre clos depuis le 03.12, décembre ouvert : la contre épreuve exige les deux")
+      .toEqual({ "2026-11": true, "2026-12": false });
+    for (const m of ["2026-11", "2026-12"])
+      expect(fam.schichten[m], `${m} : la Schicht de la sonde est prise dans le monde, jamais fabriquée`).toBeTruthy();
+    // Chaque ligne doit être CONCLUANTE : ni « accepté sans rien écrire », ni « refusé des deux côtés ».
+    expect(fam.summe.nichtBeweisbar, "aucune porte acceptée sans écriture prouvée").toBe(0);
+    expect(fam.summe.beidseitigAbgelehnt, "aucun refus qui vaudrait aussi dans le mois ouvert").toBe(0);
+    for (const p of fam.klassen.verriegelt.pforten) {
+      expect(fam.pforten[p].imGeschlossenen.ergebnis, `${p} : refuse dans le mois clos`).toBe("refusé");
+      expect(fam.pforten[p].imGeschlossenen.geschrieben, `${p} : et n'écrit rien en refusant`).toEqual([]);
+      expect(fam.pforten[p].imOffenen.ergebnis, `${p} : laisse passer dans le mois ouvert`).toBe("accepté");
+      expect(fam.pforten[p].imOffenen.geschrieben.length, `${p} : et le geste du mois ouvert ÉCRIT`).toBeGreaterThan(0);
+    }
+    for (const p of fam.klassen.ohneVerriegelung.pforten) {
+      expect(fam.pforten[p].imGeschlossenen.ergebnis, `${p} : le geste du mois clos passe`).toBe("accepté");
+      expect(fam.pforten[p].imGeschlossenen.geschrieben.length, `${p} : et il écrit pour de bon`).toBeGreaterThan(0);
+    }
+    expect(fam.klassen.verriegelt.pforten, "six portes tiennent, prouvées des deux côtés")
+      .toEqual(["buero", "zeitbefund", "fuhrpark", "material", "kraftstoff", "durchfuehrung"]);
+    expect(fam.klassen.dienstTuer.pforten, "une porte de service, déclarée par l'app").toEqual(["durchfuehrungMitGrund"]);
+    expect(fam.klassen.ohneVerriegelung.pforten, "deux constats : confirmer une Schicht et réécrire une semaine du mois clos")
+      .toEqual(["bestaetigung", "planung"]);
+
+    // 13.10.2026 · LAUF 4 — LES LIGNES DE LA PAIE, contre la taille de Stammdaten. L'oracle
+    // demandait les quinze qu'il connaît et ne disait donc rien du nombre de lignes que le moteur
+    // rend : il n'aurait pas vu l'écran afficher les 105 fiches anonymes à 0,00 €. Mesuré : une
+    // ligne naît d'un Einsatz, pas d'une fiche.
+    o.lohnZeilen = lohnZeilenMessen(W);
+    expect(o.lohnZeilen.stammdaten, "le monde porte bien les 120 fiches du staging").toBe(120);
+    for (const m of MONATE) {
+      const z = o.lohnZeilen.monate[m];
+      expect(z.zeilen, `${m} : une ligne par homme qui a un Einsatz, pas une par fiche`).toBe(o.lohnZeilen.genannteMitarbeiter);
+      expect(z.aufNull, `${m} : aucune ligne à 0,00 €`).toBe(0);
+      expect(z.ohneSatz, `${m} : aucune ligne « ohne Satz » (le piège de l'embauche sans Stundenlohn)`).toBe(0);
+      expect(z.maIds, `${m} : et ce sont les quinze nommés`).toEqual(DATENSATZ.mitarbeiter.map((x) => x.id).sort());
+    }
 
     // 12.10.2026 · LAUF 4 — LA DÉCISION SUIVIE : mon sol fait foi, K7 déplace ses gestes d'argent.
     // L'oracle garde la LISTE mesurée aujourd'hui, pour que le banc sache reconnaître un geste

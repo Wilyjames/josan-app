@@ -109,8 +109,8 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
     // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
     // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    expect(namen.length).toBe(14550);
-    expect(ok).toBe(13829);
+    expect(namen.length).toBe(14581);
+    expect(ok).toBe(13860);
     expect(refus).toBe(721);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
@@ -152,7 +152,12 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2653); // 12.10 tard : le train des conversions (K5/K6/K10, recettes posees)
+    // 13.10 · K16 (renfort conversion) : +60. Les soixante lecteurs d'écran P5 des
+    // 30.11, 01.12 et 02.12 étaient écartés au motif « P5-A-OUVRIR.json : ouverture
+    // null pour les 42 écrans » ; ce motif est PÉRIMÉ (p5.mjs ouvre par la table de
+    // l'app, src/diagnose/schirme-nach-abbildung.json, et les 60 y ont une porte).
+    // Rouverts, ils sont jouables, et le compte monte d'exactement soixante.
+    expect(r.spielbar).toBe(2744); // 13.10 : le train K10+K13+F2+K12+K4, puis K16 (+60)
     expect(r.nurTrocken).toBe(7); // 12.10 tard : les a-blanc tombent de 101 a 6, meme compte que joubar
   });
 });
