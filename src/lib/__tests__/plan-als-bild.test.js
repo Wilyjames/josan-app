@@ -14,7 +14,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { planModell, planNachricht, planBildBegleittext } from "../planNachricht.js";
+import { planModell, planNachricht, planBildBegleittext, PLAN_BITTE } from "../planNachricht.js";
 import { planBildLayout, kartenFelder, umbrechen, BILD_BREITE } from "../planBild.js";
 import { emptyBlock, weekEinsaetze } from "../woche.js";
 
@@ -48,13 +48,45 @@ describe("le plan en image dit tout ce que dit le texte", () => {
   const P = planModell("Ali Arbeiter", w, eins, 0, { "0_0": "Warnweste Pflicht" }, SD);
   const text = planNachricht("Ali Arbeiter", w, eins, 0, { "0_0": "Warnweste Pflicht" }, SD);
 
-  it("une carte par Schicht, dans l'ordre des jours", () => {
+  it("un agenda : sept lignes du lundi au dimanche, les jours sans travail disent « frei »", () => {
     const L = planBildLayout(P, T, messe);
-    const karten = L.bloecke.filter((b) => b.art === "karte");
-    expect(karten).toHaveLength(2);
-    expect(karten[0].y).toBeLessThan(karten[1].y);
+    const tage = L.bloecke.filter((b) => b.art === "tag");
+    expect(tage.map((b) => b.tag)).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    for (let i = 1; i < 7; i++) expect(tage[i].y).toBeGreaterThan(tage[i - 1].y);
+    const [mo, di, mi] = tage;
+    expect(mo.teile.some((t) => /P-BAU-BILD/.test(t.text || ""))).toBe(true);
+    expect(di.teile.some((t) => /P-BAU-BILD/.test(t.text || ""))).toBe(true);
+    expect(mi.teile.map((t) => t.text)).toEqual(["frei"]);
+    expect(mi.zustand).toBe("frei");
     expect(L.breite).toBe(BILD_BREITE);
-    expect(L.hoehe).toBeGreaterThan(karten[1].y + karten[1].hoehe);
+    expect(L.hoehe).toBeGreaterThan(tage[6].y + tage[6].hoehe);
+  });
+
+  it("l'état de la réponse se lit sur la date et à côté de l'horaire", () => {
+    // le juge du board : lundi confirmé, mardi en attente
+    const statusVon = (e) => (e.tag === MO ? "bestaetigt" : "offen");
+    const Ps = planModell("Ali Arbeiter", w, eins, 0, {}, SD, { statusVon });
+    const [mo, di] = planBildLayout(Ps, T, messe).bloecke.filter((b) => b.art === "tag");
+    expect(mo.zustand).toBe("gruen");
+    expect(mo.teile.find((t) => t.marke).marke.text).toBe("✓ bestätigt");
+    expect(di.zustand).toBe("offen");
+    expect(di.teile.find((t) => t.marke).marke.text).toBe("❗ Noch nicht bestätigt");
+  });
+
+  it("sans état connu, l'image n'affirme AUCUN vert (mesuré le 12.10 : « offen » sortait « bestätigt »)", () => {
+    const ohne = planModell("Ali Arbeiter", w, eins.map((e) => ({ ...e, unbestaetigt: false })), 0, {}, SD);
+    const tage = planBildLayout(ohne, T, messe).bloecke.filter((b) => b.art === "tag" && b.zustand !== "frei");
+    for (const b of tage) {
+      expect(b.zustand).toBe("neutral");
+      expect(b.teile.some((t) => t.marke)).toBe(false);
+    }
+  });
+
+  it("la phrase de fin est celle de Wilfrid, partout", () => {
+    expect(PLAN_BITTE).toBe("Bitte kurz bestätigen. Vielen Dank.");
+    expect(text).toContain(PLAN_BITTE);
+    const L = planBildLayout(P, T, messe);
+    expect(L.bloecke.find((b) => b.art === "fuss").zeilen[0]).toBe(PLAN_BITTE);
   });
 
   it("chaque information du texte a sa place sur la carte", () => {
@@ -83,14 +115,14 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(karte).toContain("Link in der Nachricht");
     const begleit = planBildBegleittext("Ali Arbeiter", mitRoute, ein2, 0, {}, SD);
     expect(begleit).toContain(e.route);
-    expect(begleit).toContain("Bitte kurz in der App bestätigen. Danke!");
+    expect(begleit).toContain(PLAN_BITTE);
   });
 
   it("un jour annulé est une carte grise, sans consigne (n°270)", () => {
     const wa = woche("Ausfallschicht bezahlt");
     const Pa = planModell("Ali Arbeiter", wa, weekEinsaetze(wa), 0, {}, SD);
     const L = planBildLayout(Pa, T, messe);
-    const [mo] = L.bloecke.filter((b) => b.art === "karte");
+    const [mo] = L.bloecke.filter((b) => b.art === "tag");
     expect(mo.zustand).toBe("ausfall");
     const felder = kartenFelder(Pa.tage[0].einsaetze[0], T).map((f) => f.text).join("\n");
     expect(felder).toContain("Bitte nicht anreisen.");

@@ -12599,10 +12599,15 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const[vorschau,setVorschau]=useState("text");
   const[bild,setBild]=useState(null); // { fuer, blob, url }
   const curSprache=cur?spracheVon(data.stammdaten,cur):"";
-  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten):null;
+  // l'état de chaque réponse vient du MÊME juge que les pastilles de la liste
+  // et que le board (`best.statusMap`) : l'image n'affirme jamais un vert
+  // que le tri-état ne porte pas.
+  const curStatus=(e)=>(best.statusMap.get(e.id)||{st:"offen"}).st;
+  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten,{statusVon:curStatus}):null;
   const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
-  // le texte complet dit tout ce que l'image dessine : s'il change, l'image aussi
-  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}`:"";
+  // le texte complet et l'état des réponses disent tout ce que l'image
+  // dessine : si l'un change, l'image aussi
+  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}`:"";
   useEffect(()=>{
     if(!curModell){setBild(null);return undefined;}
     let weg=false;
