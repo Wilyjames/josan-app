@@ -348,8 +348,11 @@ propre preuve avant/après.
 Je n'ai pas mesuré ce défaut moi-même — c'est un rapport de la coordination, pas une de mes
 mesures — mais le dépôt le corrobore : sur la tête du socle,
 `docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M3-HARMONIE.jsonl` porte bien un relevé
-`"art":"texte_tronque"` mentionnant ces largeurs. Le nom exact du fichier est
-`BEFUNDE-M3-HARMONIE.jsonl`, et non `…-GROUPES.jsonl`, pour qui le chercherait.
+`"art":"texte_tronque"` mentionnant ces largeurs. Sur les têtes publiques mesurées ici, seul
+`BEFUNDE-M3-HARMONIE.jsonl` existe ; la coordination rapporte qu'un second fichier,
+`BEFUNDE-M3-HARMONIE-GROUPES.jsonl`, porte la forme groupée des mêmes relevés et arrive
+avec la tête finale de M3. Après la pose, les deux coexistent : citer chacun par son rôle,
+le brut et le groupé.
 
 **Rien ne manque donc à la suite vitest** : l'écart entre « 1 défaut » annoncé et 0 défaut de
 code mesuré tient à deux instruments différents, pas à un trou dans la mesure. Les deux rouges
