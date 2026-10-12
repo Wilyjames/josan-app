@@ -31,11 +31,11 @@
       "id": "2026-12-15|mitarbeiter|fg-fahrzeug-lesen|B08-M11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au profil de Sarah Collins, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Sarah Collins » ; 1 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 · Sarah Collins · ab 14.12 · B08 » (états vus : aktiv)",
+      "motif": "le monde ne porte pas l'objet du geste : 11 ligne(s) au profil de Sarah Collins, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Sarah Collins » ; 1 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 · Sarah Collins · ab 14.12 · B08 » (états vus : aktiv)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "9 ligne(s) au profil de Sarah Collins, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Sarah Collins » ; 1 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 · Sarah Collins · ab 14.12 · B08 » (états vus : aktiv)"
+        "motif": "11 ligne(s) au profil de Sarah Collins, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Sarah Collins » ; 1 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 · Sarah Collins · ab 14.12 · B08 » (états vus : aktiv)"
       },
       "ecran": null,
       "orakel": {
@@ -60,11 +60,11 @@
       "id": "2026-12-15|mitarbeiter|fg-lesen|B08-M08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin »",
+      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin »"
+        "motif": "9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin »"
       },
       "ecran": null,
       "orakel": {
@@ -134,7 +134,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (1 ligne(s) au écran des Anträge, aucune ne porte « Tobias Reim · 15.12 » (états vus : beantragt)) ; abwesenheiten (1 ligne(s) au écran des absences, aucune ne porte « Tobias Reim · Krank » (états vus : beantragt))"
+        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « Tobias Reim · 15.12 » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « Tobias Reim · Krank » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {
@@ -159,11 +159,11 @@
       "id": "2026-12-15|einsatzleiter|glocke-lesen|krank-M10#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 16 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung Tobias Reim » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 31 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung Tobias Reim » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "16 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung Tobias Reim » (états vus : beantragt)"
+        "motif": "31 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung Tobias Reim » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -782,7 +782,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (1 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)"
+        "motif": "relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)"
       },
       "ecran": null,
       "orakel": {
@@ -807,11 +807,11 @@
       "id": "2026-12-15|verwaltung|au-radar-lesen|M10#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 11 ligne(s) au écran des absences, aucune ne porte « AU fehlt · Tobias Reim » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 26 ligne(s) au écran des absences, aucune ne porte « AU fehlt · Tobias Reim » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "11 ligne(s) au écran des absences, aucune ne porte « AU fehlt · Tobias Reim » (états vus : beantragt)"
+        "motif": "26 ligne(s) au écran des absences, aucune ne porte « AU fehlt · Tobias Reim » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -898,7 +898,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (1 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)"
+        "motif": "relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « zu entscheiden » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « eingereicht, ohne Entscheidungsrecht » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Antrag offen »)"
       },
       "ecran": null,
       "orakel": {
@@ -923,11 +923,11 @@
       "id": "2026-12-15|mitarbeiter|glocke-lesen|krank-entschieden-M10#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung genehmigt » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung genehmigt » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung genehmigt » (états vus : beantragt)"
+        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung genehmigt » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -1027,11 +1027,11 @@
       "id": "2026-12-15|mitarbeiter|lohnabrechnung-lesen|M01#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au profil de Jonas Weber, aucune ne porte « November vorhanden » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 1 ligne(s) au données de base, aucune ne porte « gleicher Monat » (états vus : vollzeit_168)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au profil de Jonas Weber, aucune ne porte « November vorhanden » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 1 ligne(s) au données de base, aucune ne porte « gleicher Monat » (états vus : vollzeit_168)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "5 ligne(s) au profil de Jonas Weber, aucune ne porte « November vorhanden » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 1 ligne(s) au données de base, aucune ne porte « gleicher Monat » (états vus : vollzeit_168)"
+        "motif": "7 ligne(s) au profil de Jonas Weber, aucune ne porte « November vorhanden » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 1 ligne(s) au données de base, aucune ne porte « gleicher Monat » (états vus : vollzeit_168)"
       },
       "ecran": null,
       "orakel": {
@@ -2167,11 +2167,11 @@
       "id": "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € genehmigt » (états vus : beantragt) ; 0 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen »",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € genehmigt » (états vus : beantragt) ; 0 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € genehmigt » (états vus : beantragt) ; 0 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen »"
+        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € genehmigt » (états vus : beantragt) ; 0 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen »"
       },
       "ecran": null,
       "orakel": {
@@ -2388,11 +2388,11 @@
       "id": "2026-12-15|kraftstoff|fuhrpark-lesen|KA-VT2603#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : reparatur, sonstiges) ; 2 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : reparatur, sonstiges)",
+      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : reparatur, sonstiges) ; 4 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : reparatur, sonstiges)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : reparatur, sonstiges) ; 2 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : reparatur, sonstiges)"
+        "motif": "4 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : reparatur, sonstiges) ; 4 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : reparatur, sonstiges)"
       },
       "ecran": null,
       "orakel": {
@@ -2421,7 +2421,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : fzkosten (2 ligne(s) au registre des coûts du parc, aucune ne porte « Refus, nur lesen » (états vus : reparatur, sonstiges)) ; fzkosten (2 ligne(s) au registre des coûts du parc, aucune ne porte « keine neue Position » (états vus : reparatur, sonstiges))"
+        "motif": "relecture en échec : fzkosten (4 ligne(s) au registre des coûts du parc, aucune ne porte « Refus, nur lesen » (états vus : reparatur, sonstiges)) ; fzkosten (4 ligne(s) au registre des coûts du parc, aucune ne porte « keine neue Position » (états vus : reparatur, sonstiges))"
       },
       "ecran": null,
       "orakel": {

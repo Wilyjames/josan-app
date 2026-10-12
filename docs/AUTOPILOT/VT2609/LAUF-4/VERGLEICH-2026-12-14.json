@@ -344,11 +344,11 @@
       "id": "2026-12-14|master|lage|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 180 ligne(s) au cloche, aucune ne porte « B08 démarre » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 287 ligne(s) au cloche, aucune ne porte « B08 démarre » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "180 ligne(s) au cloche, aucune ne porte « B08 démarre » (états vus : ungelesen, gelesen)"
+        "motif": "287 ligne(s) au cloche, aucune ne porte « B08 démarre » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -669,11 +669,11 @@
       "id": "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 1 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 1 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)"
+        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -702,7 +702,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 329 → 330 avis ; state:verwaltung.schulungen : [{\"ablaufAm\":\"2027-12-14\",\"baustelle\":null,\"bezahlt\":\"bezahlt\",\"bis\":\"2026-12-14 → [{\"ablaufAm\":\"2027-12-14\",\"baustelle\":null,\"bezahlt\":\"bezahlt\",\"bis\":\"2026-12-14) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 329 → 330 avis ; state:verwaltung.schulungen : [{\"ablaufAm\":\"2027-12-14\",\"baustelle\":null,\"bezahlt\":\"bezahlt\",\"bis\":\"2026-12-14 → [{\"ablaufAm\":\"2027-12-14\",\"baustelle\":null,\"bezahlt\":\"bezahlt\",\"bis\":\"2026-12-14)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 514 → 515 avis ; state:verwaltung.schulungen : [{\"ablaufAm\":\"2027-12-14\",\"baustelle\":null,\"bezahlt\":\"bezahlt\",\"bis\":\"2026-12-14 → [{\"ablaufAm\":\"2027-12-14\",\"baustelle\":null,\"bezahlt\":\"bezahlt\",\"bis\":\"2026-12-14) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 514 → 515 avis ; state:verwaltung.schulungen : [{\"ablaufAm\":\"2027-12-14\",\"baustelle\":null,\"bezahlt\":\"bezahlt\",\"bis\":\"2026-12-14 → [{\"ablaufAm\":\"2027-12-14\",\"baustelle\":null,\"bezahlt\":\"bezahlt\",\"bis\":\"2026-12-14)"
       },
       "ecran": null,
       "orakel": {
@@ -837,11 +837,11 @@
       "id": "2026-12-14|verwaltung|radar-jplus14|M06#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au écran des absences, aucune ne porte « 14 Tage ohne AU » (états vus : beantragt) ; 8 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt) ; 14 ligne(s) au écran des Anträge, aucune ne porte « AU fehlt, seit zwei Wochen » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 23 ligne(s) au écran des absences, aucune ne porte « 14 Tage ohne AU » (états vus : beantragt) ; 23 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt) ; 29 ligne(s) au écran des Anträge, aucune ne porte « AU fehlt, seit zwei Wochen » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "8 ligne(s) au écran des absences, aucune ne porte « 14 Tage ohne AU » (états vus : beantragt) ; 8 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt) ; 14 ligne(s) au écran des Anträge, aucune ne porte « AU fehlt, seit zwei Wochen » (états vus : beantragt)"
+        "motif": "23 ligne(s) au écran des absences, aucune ne porte « 14 Tage ohne AU » (états vus : beantragt) ; 23 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt) ; 29 ligne(s) au écran des Anträge, aucune ne porte « AU fehlt, seit zwei Wochen » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -2169,7 +2169,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : fzkosten (2 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € » (états vus : reparatur, sonstiges)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
+        "motif": "relecture en échec : fzkosten (4 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € » (états vus : reparatur, sonstiges)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
       },
       "ecran": null,
       "orakel": {
@@ -2628,7 +2628,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (1 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « sichtbar, nicht entscheidbar » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « en attente »)"
+        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « sichtbar, nicht entscheidbar » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « en attente »)"
       },
       "ecran": null,
       "orakel": {
@@ -2753,11 +2753,11 @@
       "id": "2026-12-14|mitarbeiter|vorschuss-abzug-lesen|M04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 2 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 2 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt)"
+        "motif": "1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -3343,11 +3343,11 @@
       "id": "2026-12-14|mitarbeiter|au-erinnerung-lesen|M06#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt) ; 1 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt) ; 2 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt) ; 1 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt)"
+        "motif": "2 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt) ; 2 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {

@@ -272,11 +272,11 @@
       "id": "2026-12-13|gf|assistent-tageslage|2026-12-14#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « les mêmes trois noms au Kasten VT2609-B08 Heidelberg le Mo 14.12 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « les mêmes trois noms au Kasten VT2609-B08 Heidelberg le Mo 14.12 »"
       },
       "ecran": null,
       "orakel": {
@@ -330,11 +330,11 @@
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Sarah Collins le 2026-12-13 au plan ; aucune Schicht de Sarah Collins le 2026-12-13 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Sarah Collins le 2026-12-13 au plan ; aucune Schicht de Sarah Collins le 2026-12-13 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -371,10 +371,10 @@
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Sarah Collins à confirmer dans la semaine 07.12-13.12.26 (1 au plan)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Sarah Collins à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -529,11 +529,11 @@
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Léa Martin le 2026-12-13 au plan ; aucune Schicht de Léa Martin le 2026-12-13 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Léa Martin le 2026-12-13 au plan ; aucune Schicht de Léa Martin le 2026-12-13 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -570,10 +570,10 @@
       "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2026-12-14-M08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Léa Martin le 2026-12-13 (06:00-16:00) au plan",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Léa Martin le 2026-12-13 (06:00-16:00) au plan"
       },
       "ecran": null,
       "orakel": {
@@ -616,10 +616,10 @@
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Léa Martin à confirmer dans la semaine 07.12-13.12.26 (1 au plan)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Léa Martin à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -717,11 +717,11 @@
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M10#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim le 2026-12-13 au plan ; aucune Schicht de Tobias Reim le 2026-12-13 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Tobias Reim le 2026-12-13 au plan ; aucune Schicht de Tobias Reim le 2026-12-13 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -1199,11 +1199,11 @@
       "id": "2026-12-13|einsatzleiter|plan-checkliste-lesen|KW51-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kasten B08, trois lignes » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « cinq positions » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « information de la Fahrgemeinschaft » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « deux lignes offen, une geplant · nicht bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « une ligne par article planifié avec son Eigentum »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kasten B08, trois lignes » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « cinq positions » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « information de la Fahrgemeinschaft » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « deux lignes offen, une geplant · nicht bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « une ligne par article planifié avec son Eigentum »"
       },
       "ecran": null,
       "orakel": {
@@ -1285,7 +1285,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen ») ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (500 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt))"
+        "motif": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen ») ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (500 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt))"
       },
       "ecran": null,
       "orakel": {
@@ -1454,11 +1454,11 @@
       "id": "2026-12-13|einsatzleiter|aufgabe-lesen|M16#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 104 ligne(s) au cloche, aucune ne porte « Aufgabe » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 199 ligne(s) au cloche, aucune ne porte « Aufgabe » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "104 ligne(s) au cloche, aucune ne porte « Aufgabe » (états vus : ungelesen, gelesen)"
+        "motif": "199 ligne(s) au cloche, aucune ne porte « Aufgabe » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -1505,11 +1505,11 @@
       "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-1512#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen »"
       },
       "ecran": null,
       "orakel": {
@@ -1528,11 +1528,11 @@
       "id": "2026-12-13|teamleiter|glocke-lesen|plan-B08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer »"
       },
       "ecran": null,
       "orakel": {
@@ -1586,10 +1586,10 @@
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M10#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (1 au plan)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -1644,11 +1644,11 @@
       "id": "2026-12-13|einsatzleiter|unbest-lesen|KW51-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 0 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 0 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt »"
       },
       "ecran": null,
       "orakel": {
@@ -1801,7 +1801,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan) ; plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 »)"
       },
       "ecran": null,
       "orakel": {

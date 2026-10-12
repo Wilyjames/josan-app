@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-16",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-12-16T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-15.json",
   "joubar": {
@@ -18,9 +18,9 @@
     "PASS": 19
   },
   "dauer": {
-    "aufbau_ms": 70,
-    "gesten_ms": 13348,
-    "gesamt_ms": 13417
+    "aufbau_ms": 189,
+    "gesten_ms": 31810,
+    "gesamt_ms": 31999
   },
   "klassen": {
     "MONDE": 67,
@@ -89,7 +89,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "180 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
+      "zitat": "287 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-16|mitarbeiter|chat-lohn|M01#woche3",
@@ -103,7 +103,7 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « demande à décider » (états vus : beantragt)) ; abwesenheiten (statut lu « beantragt », attendu « Urlaub M14 beantragt ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « compte de M14 encore inchangé »)"
+      "zitat": "relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « demande à décider » (états vus : beantragt)) ; abwesenheiten (statut lu « beantragt », attendu « Urlaub M14 beantragt ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « compte de M14 encore inchangé »)"
     },
     {
       "id": "2026-12-16|fuhrpark|fahrzeuge|KA-VT2603#woche3",
@@ -250,7 +250,7 @@
       "tor": "befundRepository.befundAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « 1 Befund offen sur B08 ») ; lage › lage (105 ligne(s) au cloche, aucune ne porte « cloche « Befund VT2609-B08 Heidelberg » » (états vus : ungelesen, gelesen)) ; defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « Hypothese, Frist 18.12 »)"
+      "zitat": "relecture en échec : defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « 1 Befund offen sur B08 ») ; lage › lage (200 ligne(s) au cloche, aucune ne porte « cloche « Befund VT2609-B08 Heidelberg » » (états vus : ungelesen, gelesen)) ; defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « Hypothese, Frist 18.12 »)"
     },
     {
       "id": "2026-12-16|lohn|datev-dezember|B03-abbau#woche3",
@@ -285,7 +285,7 @@
       "tor": "rechnungRepository.bestaetigen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Gewinn)) ; rentab (valeur lue 10450.47, attendue \"21 000,00 €\") ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Gewinn)) ; ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (500 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, befund_angelegt, checkin_gebucht, zugriff_verweigert, rechnung_zeitraum_gesetzt, schulung_angelegt))"
+      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Gewinn)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (états vus : Gewinn)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Gewinn)) ; ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (500 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, befund_angelegt, checkin_gebucht, zugriff_verweigert, rechnung_zeitraum_gesetzt, schulung_angelegt))"
     },
     {
       "id": "2026-12-16|verwaltung|akte-m16|M16#woche3",
@@ -324,7 +324,7 @@
     },
     {
       "id": "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3",
-      "tor": "rechnung_zeitraum_zuordnen",
+      "tor": "rechnungRepository.zeitraumZuordnen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "le banc joue le chemin KV en memoire (planung.js : en mode DEMO toujours « kv ») : il rend le refus, et c'est justement l'ecart que ce geste mesure. Le cote serveur se joue a l'ecran, par la requete du contexte du profil"
@@ -397,7 +397,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "19 ligne(s) au écran des Anträge, aucune ne porte « lecture seule » (états vus : beantragt)"
+      "zitat": "34 ligne(s) au écran des Anträge, aucune ne porte « lecture seule » (états vus : beantragt)"
     },
     {
       "id": "2026-12-16|projektmanager|projekt-personal|B08#woche3",
@@ -411,7 +411,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 40,80 € » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 40,80 € » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 9,00 h » (états vus : Gewinn) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-16|teamleiter|nachfass-refus|U01-M16#woche3",
@@ -460,7 +460,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+      "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-16|mitarbeiter|aushang-gelesen|M07#woche3",
@@ -474,7 +474,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
+      "zitat": "9 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
     },
     {
       "id": "2026-12-16|mitarbeiter|stundenzettel-lesen|M14#woche3",
@@ -495,7 +495,7 @@
       "tor": null,
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : rentab (valeur lue 13761.28, attendue \"0 €\") ; material (valeur lue \"VT2609 ATWS-Set\", attendue \"0 €\") ; rentab (valeur lue 13761.28, attendue \"0 €\")"
+      "zitat": "relecture en échec : rentab (valeur lue 9627.48, attendue \"0 €\") ; material (valeur lue \"VT2609 ATWS-Set\", attendue \"0 €\") ; rentab (valeur lue 9627.48, attendue \"0 €\")"
     },
     {
       "id": "2026-12-16|master|diagnose-austritt|U310-B#woche3",
@@ -516,7 +516,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 180 € » (états vus : Gewinn) ; 2 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (états vus : reparatur, sonstiges) ; 2 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (états vus : reparatur, sonstiges)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 180 € » (états vus : Gewinn) ; 4 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (états vus : reparatur, sonstiges) ; 4 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (états vus : reparatur, sonstiges)"
     },
     {
       "id": "2026-12-16|gf|urlaub-entscheiden|M14#woche3",
@@ -593,7 +593,7 @@
       "tor": "durchfuehrungRepository.alleDurchgefuehrt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; lohnmonat (15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 9,00 h ») ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge)"
+      "zitat": "relecture en échec : durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; lohnmonat (valeur lue 36.980000000000004, attendue \"9,00 h\") ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge)"
     },
     {
       "id": "2026-12-16|einsatzleiter|zeiterfassung|B08-16-12#woche3",
@@ -628,7 +628,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "105 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM pour le 17.12 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen) ; 105 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : ungelesen, gelesen)"
+      "zitat": "200 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM pour le 17.12 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen) ; 200 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-16|gf|zu-erledigen|abend#woche3",
@@ -656,7 +656,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "12 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
+      "zitat": "15 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|unterkunft|zu-erledigen|abend#woche3",
@@ -670,7 +670,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "32 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
+      "zitat": "41 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|statistiker|zu-erledigen|abend#woche3",
@@ -712,7 +712,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "184 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
+      "zitat": "291 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M08#woche3",
@@ -733,7 +733,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
+      "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M11#woche3",

@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-28",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-11-28T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-27.json",
   "joubar": {
@@ -16,9 +16,9 @@
     "MONDE": 42
   },
   "dauer": {
-    "aufbau_ms": 18,
-    "gesten_ms": 1398,
-    "gesamt_ms": 1415
+    "aufbau_ms": 16,
+    "gesten_ms": 1175,
+    "gesamt_ms": 1192
   },
   "klassen": {
     "MONDE": 42

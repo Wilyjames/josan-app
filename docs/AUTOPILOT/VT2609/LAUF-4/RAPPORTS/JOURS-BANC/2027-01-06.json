@@ -1,6 +1,6 @@
 {
   "tag": "2027-01-06",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2027-01-06T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-04.json (veille nommée : le calendrier n'en a pas)",
   "joubar": {
@@ -16,9 +16,9 @@
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 29,
-    "gesten_ms": 4721,
-    "gesamt_ms": 4750
+    "aufbau_ms": 84,
+    "gesten_ms": 7243,
+    "gesamt_ms": 7327
   },
   "klassen": {
     "FAIL": 2,
@@ -37,7 +37,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0ul4kbp : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1157n5g : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1y796oq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1r3qeqk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-4v4ak51 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5t1jb8i : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2027-01-06|lohn|datev-dezember|export#regression",

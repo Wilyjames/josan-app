@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-11",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-12-11T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-10.json",
   "joubar": {
@@ -18,9 +18,9 @@
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 61,
-    "gesten_ms": 9364,
-    "gesamt_ms": 9425
+    "aufbau_ms": 162,
+    "gesten_ms": 24964,
+    "gesamt_ms": 25126
   },
   "klassen": {
     "MONDE": 44,
@@ -47,7 +47,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au cockpit de la GF, aucune ne porte « Vorschuss M09 250 € offen » (états vus : offen) ; 11 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)"
+      "zitat": "3 ligne(s) au cockpit de la GF, aucune ne porte « Vorschuss M09 250 € offen » (états vus : offen) ; 26 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)"
     },
     {
       "id": "2026-12-11|lnb|postfach-morgen|B03#woche3",
@@ -131,14 +131,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M11, M10 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Funktion gedeckt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 KW51 »"
     },
     {
       "id": "2026-12-11|mitarbeiter|antrag-lesen|vorschuss-M09#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 1 ligne(s) au écran des Anträge, aucune ne porte « Vorschuss-Antrag genehmigt » (états vus : beantragt)"
+      "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « Vorschuss-Antrag genehmigt » (états vus : beantragt)"
     },
     {
       "id": "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3",
@@ -159,7 +159,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « 0 Lücke dans les documents » ; 0 ligne(s) au centre des documents, aucune ne porte « kein_katalog pour les Unterweisungen » ; 0 ligne(s) au centre des documents, aucune ne porte « Unterweisung nicht gemessen » ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « 0 Lücke dans les documents » ; 0 ligne(s) au centre des documents, aucune ne porte « kein_katalog pour les Unterweisungen » ; 0 ligne(s) au centre des documents, aucune ne porte « Unterweisung nicht gemessen » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M16 proposée, sans motif de blocage »"
     },
     {
       "id": "2026-12-11|mitarbeiter|ln-unterschreiben|B03-dezember-M11#woche3",
@@ -173,14 +173,14 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « M05 Urlaub 21.12 bis 31.12 » (états vus : beantragt)) ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « M05 21.12 bis 31.12 » (états vus : beantragt))"
+      "zitat": "relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « M05 Urlaub 21.12 bis 31.12 » (états vus : beantragt)) ; abwesenheiten (3 ligne(s) au écran des absences, aucune ne porte « M05 21.12 bis 31.12 » (états vus : beantragt))"
     },
     {
       "id": "2026-12-11|mitarbeiter|urlaub-antrag|M13-2026-12-21#woche3",
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M13 Antrag 9 Tage ») ; abwesenheiten (2 ligne(s) au écran des absences, aucune ne porte « M13 21.12 bis 31.12 » (états vus : beantragt))"
+      "zitat": "relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « 21.12 bis 31.12 » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « M13 Antrag 9 Tage ») ; abwesenheiten (3 ligne(s) au écran des absences, aucune ne porte « M13 21.12 bis 31.12 » (états vus : beantragt))"
     },
     {
       "id": "2026-12-11|lnb|klaerung-fragen|B03-2026-12-10#woche3",
@@ -236,7 +236,7 @@
       "tor": "lnManagementRepository.boxAkzeptieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ln (1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 01.12 bis 10.12 » (états vus : offen)) ; plan (la semaine 07.12-13.12.26 n'existe pas au plan) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 Leistungszeitraum bis 10.12 » (états vus : Gewinn))"
+      "zitat": "relecture en échec : ln (1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 01.12 bis 10.12 » (états vus : offen)) ; plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B03 LN-Haken bis 10.12 ») ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 Leistungszeitraum bis 10.12 » (états vus : Gewinn))"
     },
     {
       "id": "2026-12-11|unterkunft|belegen|U01-M16#woche3",
@@ -285,7 +285,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Tobias Reim le 2026-12-11 au plan"
     },
     {
       "id": "2026-12-11|gf|urlaub-entscheiden|M05#woche3",
@@ -313,7 +313,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "2 ligne(s) au écran des Anträge, aucune ne porte « Urlaub 21.12 bis 31.12 » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « Urlaubskonto genommen +9 »"
+      "zitat": "3 ligne(s) au écran des Anträge, aucune ne porte « Urlaub 21.12 bis 31.12 » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « Urlaubskonto genommen +9 »"
     },
     {
       "id": "2026-12-11|master|nachweis-paket|B03#woche3",
@@ -334,7 +334,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "9 ligne(s) au profil de Sarah Collins, aucune ne porte « KA-VT 2603 ab 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrzeug zugeordnet » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
+      "zitat": "11 ligne(s) au profil de Sarah Collins, aucune ne porte « KA-VT 2603 ab 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 11 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrzeug zugeordnet » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-11|kraftstoff|verbrauch-woche|KW51#woche3",
@@ -348,7 +348,7 @@
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzkosten (1 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur))"
+      "zitat": "relecture en échec : fzkosten (3 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur, sonstiges))"
     },
     {
       "id": "2026-12-11|fuhrpark|kfz-kosten|KA-VT2603-2026-12-11#woche3",
@@ -411,7 +411,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au fils de chat, aucune ne porte « Material B08 Mo 14.12 » ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "0 ligne(s) au fils de chat, aucune ne porte « Material B08 Mo 14.12 » ; aucune Schicht de Léa Martin le 2026-12-11 au plan"
     },
     {
       "id": "2026-12-11|einsatzleiter|kontrollbogen-vorbereiten|B03#woche3",
@@ -439,7 +439,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 · VT2609 FSG GmbH Südwest » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M11, M10 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 5 Material-Zeilen » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 »"
     },
     {
       "id": "2026-12-11|fahrgemeinschaft|analyse|B08-2026-12-14#woche3",
@@ -488,7 +488,7 @@
       "tor": "qmFreigabeRepository.freigabeZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (la semaine 07.12-13.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 2.0 freigegeben »)"
     },
     {
       "id": "2026-12-11|qm|qm-uebersicht|B03-abnahme#woche3",
@@ -502,7 +502,7 @@
       "tor": "koordinationRepository.berichtSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 324 → 327 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":\"VT2609-B03  → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":\"VT2609-B03 ) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 324 → 327 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":\"VT2609-B03  → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":\"VT2609-B03 )"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 509 → 512 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":\"VT2609-B03  → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":\"VT2609-B03 ) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 509 → 512 avis ; state:koordination.berichte : [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":\"VT2609-B03  → [{\"abteilung\":\"einsatzleiter\",\"anlagen\":[],\"autor\":null,\"baustelle\":\"VT2609-B03 )"
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
@@ -600,7 +600,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au profil de Emre Kaya, aucune ne porte « November 2026 » (états vus : fahrgemeinschaft, stamm)"
+      "zitat": "5 ligne(s) au profil de Emre Kaya, aucune ne porte « November 2026 » (états vus : fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-11|mitarbeiter|brett-lesen|aushang-M04#woche3",
@@ -614,7 +614,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "5 ligne(s) au profil de Andrei Popescu, aucune ne porte « gültig » (états vus : fahrgemeinschaft, stamm)"
+      "zitat": "7 ligne(s) au profil de Andrei Popescu, aucune ne porte « gültig » (états vus : fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-11|mitarbeiter|stunden-lesen|2026-12-M12#woche3",

@@ -116,11 +116,11 @@
       "id": "2026-12-10|mitarbeiter|glocke-lesen|neue-schicht-B03-M10#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim le 2026-12-10 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Tobias Reim le 2026-12-10 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -139,10 +139,10 @@
       "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan"
       },
       "ecran": null,
       "orakel": {
@@ -167,10 +167,10 @@
       "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan"
       },
       "ecran": null,
       "orakel": {
@@ -199,7 +199,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:profil (aucun Mitarbeiter désigné par le geste) ; ma:profil (aucun Mitarbeiter désigné par le geste) ; plan (la semaine 07.12-13.12.26 n'existe pas au plan) ; fzfahrten (0 ligne(s) au registre des protocoles, aucune ne porte « KA-VT 2603 · 10.12 · VT2609-B03 Karlsruhe »)"
+        "motif": "relecture en échec : ma:profil (aucun Mitarbeiter désigné par le geste) ; ma:profil (aucun Mitarbeiter désigné par le geste) ; plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Fahrgemeinschaft sur la ligne B03 du 10.12 ») ; fzfahrten (0 ligne(s) au registre des protocoles, aucune ne porte « KA-VT 2603 · 10.12 · VT2609-B03 Karlsruhe »)"
       },
       "ecran": null,
       "orakel": {
@@ -253,10 +253,10 @@
       "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-abbau-M10#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan"
       },
       "ecran": null,
       "orakel": {
@@ -350,11 +350,11 @@
       "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-abbau#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08 · M11 · bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucune Schicht le 10.12 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08 · M11 · bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucune Schicht le 10.12 »"
       },
       "ecran": null,
       "orakel": {
@@ -717,11 +717,11 @@
       "id": "2026-12-10|verwaltung|radar-dokumente|dezember#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « un document échu bloque la cellule et se nomme »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « un document échu bloque la cellule et se nomme »"
       },
       "ecran": null,
       "orakel": {
@@ -1152,7 +1152,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (1 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)"
+        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)"
       },
       "ecran": null,
       "orakel": {
@@ -1286,7 +1286,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)) ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : beantragt))"
+        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {
@@ -1315,7 +1315,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : ma:antr (1 ligne(s) au écran des Anträge, aucune ne porte « un Antrag de 250,00 € » (états vus : beantragt)) ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : beantragt))"
+        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « un Antrag de 250,00 € » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {
@@ -1685,7 +1685,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : fzkosten (1 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur)) ; statkosten (12 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucune remontée nouvelle » (états vus : fremdleistung, steuern, psa_kleidung, verpflegung, ausbildung, leasing))"
+        "motif": "relecture en échec : fzkosten (3 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur, sonstiges)) ; statkosten (12 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucune remontée nouvelle » (états vus : fremdleistung, steuern, psa_kleidung, verpflegung, ausbildung, leasing))"
       },
       "ecran": null,
       "orakel": {
@@ -2688,11 +2688,11 @@
       "id": "2026-12-10|mitarbeiter|unterkunft-lesen|M08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)",
+      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
+        "motif": "9 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
       },
       "ecran": null,
       "orakel": {
@@ -3078,11 +3078,11 @@
       "id": "2026-12-10|mitarbeiter|ln-anfrage-lesen|M11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au écran des Anträge, aucune ne porte « angefordert »",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au écran des Anträge, aucune ne porte « angefordert » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au écran des Anträge, aucune ne porte « angefordert »"
+        "motif": "1 ligne(s) au écran des Anträge, aucune ne porte « angefordert » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -3136,11 +3136,11 @@
       "id": "2026-12-10|mitarbeiter|urlaub-lesen|M02#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »"
+        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »"
       },
       "ecran": null,
       "orakel": {

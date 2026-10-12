@@ -101,11 +101,11 @@
       "id": "2026-12-12|gf|digest|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 14.12 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW51 » ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 14.12 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW51 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M10 et M11 non confirmés pour KW51 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 14.12 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW51 » ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 14.12 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW51 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M10 et M11 non confirmés pour KW51 »"
       },
       "ecran": null,
       "orakel": {
@@ -183,7 +183,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : plan (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (500 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 14.12-20.12.26 » (états vus : plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst))"
+        "motif": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Heidelberg » tant que la session vit (90 s) ») ; verlauf (500 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 14.12-20.12.26 » (états vus : plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst))"
       },
       "ecran": null,
       "orakel": {
@@ -214,11 +214,11 @@
       "id": "2026-12-12|einsatzleiter|wochenplan|KW51-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M11 · 175 SA W · 06:00-16:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M10, M11 non confirmés » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M11 · 175 SA W · 06:00-16:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M10, M11 non confirmés » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »"
       },
       "ecran": null,
       "orakel": {
@@ -313,11 +313,11 @@
       "id": "2026-12-12|einsatzleiter|checkliste|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M11, M10 · 14.12 au 18.12 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 · VT2609 FSG GmbH Südwest » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « mêmes manques que l'Einsatzleitung » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M11, M10 · 14.12 au 18.12 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 · VT2609 FSG GmbH Südwest » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « mêmes manques que l'Einsatzleitung » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 »"
       },
       "ecran": null,
       "orakel": {
@@ -1231,11 +1231,11 @@
       "id": "2026-12-12|mitarbeiter|woche-lesen|M11-KW51#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; 9 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrer de la Fahrt du 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Sarah Collins le 2026-12-12 au plan ; 11 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrer de la Fahrt du 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Sarah Collins le 2026-12-12 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; 9 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrer de la Fahrt du 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Sarah Collins le 2026-12-12 au plan ; 11 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrer de la Fahrt du 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Sarah Collins le 2026-12-12 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -1439,11 +1439,11 @@
       "id": "2026-12-12|mitarbeiter|woche-lesen|M08-KW51#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Léa Martin le 2026-12-12 au plan ; aucune Schicht de Léa Martin le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)"
+        "motif": "aucune Schicht de Léa Martin le 2026-12-12 au plan ; aucune Schicht de Léa Martin le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)"
       },
       "ecran": null,
       "orakel": {
@@ -1468,11 +1468,11 @@
       "id": "2026-12-12|fahrgemeinschaft|fg-b08-lesen|B08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Fahrer Sarah Collins »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Fahrer Sarah Collins »"
       },
       "ecran": null,
       "orakel": {
@@ -1514,11 +1514,11 @@
       "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW51#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 »",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim le 2026-12-12 au plan ; aucune Schicht de Tobias Reim le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 »"
+        "motif": "aucune Schicht de Tobias Reim le 2026-12-12 au plan ; aucune Schicht de Tobias Reim le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 »"
       },
       "ecran": null,
       "orakel": {
@@ -1745,7 +1745,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé »)"
+        "motif": "relecture en échec : antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé »)"
       },
       "ecran": null,
       "orakel": {
@@ -1831,11 +1831,11 @@
       "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 8 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 8 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
+        "motif": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
       },
       "ecran": null,
       "orakel": {

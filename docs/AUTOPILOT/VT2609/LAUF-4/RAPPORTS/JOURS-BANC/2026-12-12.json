@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-12",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-12-12T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-11.json",
   "joubar": {
@@ -18,9 +18,9 @@
     "NICHT_SPIELBAR": 1
   },
   "dauer": {
-    "aufbau_ms": 92,
-    "gesten_ms": 2847,
-    "gesamt_ms": 2938
+    "aufbau_ms": 170,
+    "gesten_ms": 7525,
+    "gesamt_ms": 7695
   },
   "klassen": {
     "MONDE": 18,
@@ -47,21 +47,21 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 14.12 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW51 » ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 14.12 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW51 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M10 et M11 non confirmés pour KW51 »"
     },
     {
       "id": "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3",
       "tor": "planungRepository.praesenzSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (500 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 14.12-20.12.26 » (états vus : plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst))"
+      "zitat": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Heidelberg » tant que la session vit (90 s) ») ; verlauf (500 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 14.12-20.12.26 » (états vus : plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst))"
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW51-B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M11 · 175 SA W · 06:00-16:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M10, M11 non confirmés » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »"
     },
     {
       "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
@@ -75,7 +75,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M11, M10 · 14.12 au 18.12 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 · VT2609 FSG GmbH Südwest » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « mêmes manques que l'Einsatzleitung » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 »"
     },
     {
       "id": "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3",
@@ -194,7 +194,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; 9 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrer de la Fahrt du 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Sarah Collins le 2026-12-12 au plan ; 11 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrer de la Fahrt du 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Sarah Collins le 2026-12-12 au plan"
     },
     {
       "id": "2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung",
@@ -243,7 +243,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 7 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)"
+      "zitat": "aucune Schicht de Léa Martin le 2026-12-12 au plan ; aucune Schicht de Léa Martin le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-12|gf|glocke-lesen|panne-leitung#stoerung",
@@ -257,7 +257,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Fahrer Sarah Collins »"
     },
     {
       "id": "2026-12-12|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
@@ -271,7 +271,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 »"
+      "zitat": "aucune Schicht de Tobias Reim le 2026-12-12 au plan ; aucune Schicht de Tobias Reim le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 »"
     },
     {
       "id": "2026-12-12|mitarbeiter|kraftstoff-anfrage|M10-B08-vorab#woche3",
@@ -285,14 +285,14 @@
       "tor": "abwesenheitTor.erfassen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé »)"
+      "zitat": "relecture en échec : antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé »)"
     },
     {
       "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 8 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
+      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-12|gf|bilanz|2026-W50#woche3",

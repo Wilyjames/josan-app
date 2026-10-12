@@ -1,6 +1,6 @@
 {
   "tag": "2027-01-07",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2027-01-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-06.json (veille nommée : le calendrier n'en a pas)",
   "joubar": {
@@ -15,9 +15,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 34,
-    "gesten_ms": 2806,
-    "gesamt_ms": 2840
+    "aufbau_ms": 87,
+    "gesten_ms": 3361,
+    "gesamt_ms": 3447
   },
   "klassen": {
     "FAIL": 1
