@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -204,8 +204,16 @@ describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 vo
         expect(dok && dok.pruefung && dok.pruefung.status, `${m.testRolle} · ${t.name}`).toBe("geprueft");
       }
     }
+    // 12.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : le monde porte désormais les sept
+    // pièces des fiches étrangères qui expirent dans la fenêtre (mesurées au staging, sol :
+    // stagingPersonen.dokumentEcheancen). Ce cas parle des QUINZE : il les sépare des sept, et
+    // affirme les deux listes, pour qu'aucune des deux ne puisse grossir en silence.
+    const quinze = new Set(DATENSATZ.mitarbeiter.map((x) => x.id));
     const laufenAb = (u.maDokumente || []).filter((d) => d.ablaufAm <= DATENSATZ.periode.bis);
-    expect(laufenAb.map((d) => [d.mitarbeiterId, d.ablaufAm]).sort()).toEqual([["m06", "2026-12-02"], ["m12", "2026-12-06"]]);
+    expect(laufenAb.filter((d) => quinze.has(d.mitarbeiterId)).map((d) => [d.mitarbeiterId, d.ablaufAm]).sort())
+      .toEqual([["m06", "2026-12-02"], ["m12", "2026-12-06"]]);
+    expect(laufenAb.filter((d) => !quinze.has(d.mitarbeiterId)).map((d) => [d.mitarbeiterId, d.ablaufAm]).sort())
+      .toEqual(DATENSATZ.stagingPersonen.dokumentEcheancen.map((e) => [e.maId, e.echeance]).sort());
   });
 });
 
@@ -549,6 +557,19 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(v.endetImGeschlossenenMonat.ergebnis, "classe A du 12.10, non corrigée avant le test (décision de Wilfrid)").toBe("accepté");
     expect(v.beginntImGeschlossenenMonat.ergebnis).toBe("refusé");
     expect(v.serverFunktion.monatImText, "classe C : aucun verrou de mois dans la fonction serveur").toBe(0);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+});
+
+describe("LAUF 4 · les sept échéances de document des fiches étrangères", () => {
+  it("les sept pièces mesurées au staging sonnent chacune une fois à la Verwaltung, et les deux des quinze avec elles", async () => {
+    // Ce cas ENVOIE les avis : il joue sur le monde en place, puis le monde est rebâti.
+    const a = await dokumentAblaufMessen(W, DATENSATZ.periode.bis);
+    expect(a).toEqual(ORAKEL.dokumentAblauf);
+    expect(a.fremdeFichen.anzahl).toBe(DATENSATZ.stagingPersonen.dokumentEcheancen.length);
+    expect(a.welt.je.map((x) => x.maId)).toEqual(["m06", "m12"]);
+    // Témoin contraire : un avis de plus ou de moins serait un défaut à la phase F.
+    expect(a.avisGesamt).toBe(a.fremdeFichen.anzahl + a.welt.anzahl + a.sonstige.anzahl);
     W = await mondeMitLohn(DATENSATZ.periode.bis);
   }, 300000);
 });

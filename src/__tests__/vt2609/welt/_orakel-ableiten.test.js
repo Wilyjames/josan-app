@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -538,6 +538,28 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(o.monatsverriegelung.beginntImGeschlossenenMonat.motif).toMatch(/geschlossen/);
     expect(o.monatsverriegelung.serverFunktion.monatImText,
       "classe C : la fonction serveur du rattachement n'a aucun verrou de mois").toBe(0);
+
+    // 12.10.2026 · LAUF 4 — LES SEPT ÉCHÉANCES DES FICHES ÉTRANGÈRES (J0-WELT.json, mesurées au
+    // staging). L'oracle attend leurs sept avis `dokument_ablauf` : sans eux, la phase F les lirait
+    // comme autant de défauts. Le lecteur ÉCRIT les avis : monde jetable, puis le monde est rebâti.
+    const WA = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.dokumentAblauf = await dokumentAblaufMessen(WA, DATENSATZ.periode.bis);
+    const ech = DATENSATZ.stagingPersonen.dokumentEcheancen;
+    expect(o.dokumentAblauf.fremdeFichen.anzahl, "un avis par échéance mesurée au staging").toBe(ech.length);
+    for (const x of o.dokumentAblauf.fremdeFichen.je) expect(x.avis, `${x.fiche} · ${x.echeance}`).toBe(1);
+    expect(o.dokumentAblauf.welt.je.map((x) => x.maId), "et les deux pièces des quinze qui expirent dans la fenêtre").toEqual(["m06", "m12"]);
+    expect(o.dokumentAblauf.sonstige.woher, "un seul avis hors du monde : celui de la démonstration").toEqual(["dn07"]);
+
+    // 12.10.2026 · LAUF 4 — LA SEMAINE 3 DE K7, EN VARIANTE (conflit mesuré, décision à la
+    // coordination). Ses objets joués par les portes, et ce que l'argent de 2026 devient.
+    o.varianteWoche3K7 = await varianteK7Messen(o);
+    const vk = o.varianteWoche3K7;
+    expect(vk.delta.zeilen, "un huitième chantier en 2026").toBe(1);
+    expect(vk.neueZeile.key).toBe(DATENSATZ.woche3.k7.wochen[1].name);
+    expect(vk.delta.erloes, "la facture du Restabbau").toBe(DATENSATZ.woche3.k7.rechnung.betrag);
+    expect(vk.delta.lohn, "les Schichten du 10.12 et de B08 paient").toBeGreaterThan(0);
+    expect(vk.delta.kosten, "et elles coûtent, avec les 80 € de Kfz").toBeGreaterThan(vk.delta.lohn);
+    expect(vk.ohneSatz[MONATE[1]].map((x) => x.maId), "le seizième homme n'a pas de taux : la paie le dit").toEqual([DATENSATZ.woche3.k7.neuerMann.maId]);
 
     await weltBauen();
 
