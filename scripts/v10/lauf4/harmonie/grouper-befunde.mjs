@@ -113,6 +113,7 @@ const sortie = [...groupes.values()].map((g) => {
   };
 }).sort((a, b) => (a.klasse === b.klasse ? b.occurrences - a.occurrences : a.klasse === "B" ? -1 : 1));
 
+console.log("→ enchainer regles-du-groupe.mjs --ecrire : il ajoute a chaque groupe les lignes de styles.js qui posent sa couleur (ce groupeur les ecraserait sinon)");
 writeFileSync(CIBLE, [...sortie, ...horsHarmonie].map((l) => JSON.stringify(l)).join("\n") + "\n", "utf8");
 const aCorriger = sortie.filter((g) => g.klasse === "B");
 const aSavoir = sortie.filter((g) => g.klasse !== "B");
