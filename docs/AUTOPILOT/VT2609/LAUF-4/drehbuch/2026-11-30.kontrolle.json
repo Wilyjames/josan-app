@@ -2391,7 +2391,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2392)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2416)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
    "eingabe": {
     "dateiId": "{dateiId}",
@@ -2446,7 +2446,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2528,7 +2528,7 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2392)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2416)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
    "eingabe": {
     "dateiId": "{dateiId}",
@@ -2558,7 +2558,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -2594,7 +2594,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2392)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2416)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
    "eingabe": {
     "dateiId": "{dateiId2}",
@@ -2679,7 +2679,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2565)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2589)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
    "eingabe": {
     "schwelleProzent": 10,
@@ -2728,7 +2728,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2809,7 +2809,7 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2565)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2589)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
    "eingabe": {
     "schwelleProzent": 10,
@@ -2837,7 +2837,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2873,7 +2873,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2565)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2589)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
    "eingabe": {
     "schwelleProzent": 15,
@@ -10627,7 +10627,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3091)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3136)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
    "eingabe": {
     "maId": "m15",
@@ -10681,7 +10681,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3164",
+     "zeile": "src/modules/verwaltung/repository.js:3209",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10689,7 +10689,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1879",
+     "zeile": "src/modules/verwaltung/repository.js:1908",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10699,7 +10699,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1877",
+     "zeile": "src/modules/verwaltung/repository.js:1906",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "idempotent par antragId : approuver ou rejouer deux fois ne décompte jamais deux fois, la porte rend tage:0 et schonGebucht:true sans écriture ni ligne de Verlauf",
@@ -10709,7 +10709,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1908",
+     "zeile": "src/modules/verwaltung/repository.js:1937",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_verbucht",
@@ -10763,7 +10763,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3091)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3136)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
    "eingabe": {
     "maId": "m15",
@@ -10792,7 +10792,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3164",
+     "zeile": "src/modules/verwaltung/repository.js:3209",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -10828,7 +10828,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3091)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3136)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
    "eingabe": {
     "maId": "m01",
@@ -10874,7 +10874,7 @@
      "porte": "verwaltungRepository.urlaubVerbuchen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1904",
+     "zeile": "src/modules/verwaltung/repository.js:1933",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -18388,7 +18388,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2546)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2570)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -18415,7 +18415,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -18451,7 +18451,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2542)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2566)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -18477,7 +18477,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -18513,7 +18513,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2553)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2577)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -18542,7 +18542,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -20892,7 +20892,7 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3101)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3146)",
    "tor": "verwaltungRepository.dokumentAblaufMelden",
    "eingabe": {
     "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
@@ -20918,7 +20918,7 @@
      "porte": "verwaltungRepository.dokumentAblaufMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3164",
+     "zeile": "src/modules/verwaltung/repository.js:3209",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Benachrichtigungen“ nicht schreiben",
@@ -22569,7 +22569,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2546)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2570)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -22624,7 +22624,7 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2546)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2570)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -22651,7 +22651,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -22687,7 +22687,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2546)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2570)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -22700,7 +22700,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Lohnabzug bereits bearbeitet",
-    "quelle": "src/modules/kraftstoff/repository.js:1706",
+    "quelle": "src/modules/kraftstoff/repository.js:1730",
     "werte": [
      {
       "was": "collision du magasin",
@@ -22733,11 +22733,11 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1714",
+     "zeile": "src/modules/kraftstoff/repository.js:1738",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Lohnabzug bereits bearbeitet",
-     "quelle": "src/modules/kraftstoff/repository.js:1706",
+     "quelle": "src/modules/kraftstoff/repository.js:1730",
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:289",
@@ -22773,7 +22773,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2553)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2577)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -22785,7 +22785,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:1762"
+    "quelle": "src/modules/kraftstoff/repository.js:1786"
    },
    "lesen": [
     {
@@ -22802,11 +22802,11 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1762",
+     "zeile": "src/modules/kraftstoff/repository.js:1786",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:1762"
+     "quelle": "src/modules/kraftstoff/repository.js:1786"
     }
    ],
    "deckt": [
@@ -22833,7 +22833,7 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2553)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2577)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -22862,7 +22862,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -22898,7 +22898,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2553)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2577)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -22913,7 +22913,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1767",
+    "quelle": "src/modules/kraftstoff/repository.js:1791",
     "werte": [
      {
       "was": "collision du magasin",
@@ -22946,11 +22946,11 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1776",
+     "zeile": "src/modules/kraftstoff/repository.js:1800",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1767",
+     "quelle": "src/modules/kraftstoff/repository.js:1791",
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:289",
@@ -22986,7 +22986,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2393)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2417)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -23044,7 +23044,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2393)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2417)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -23096,7 +23096,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -23182,7 +23182,7 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2393)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2417)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -23209,7 +23209,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -23245,7 +23245,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2393)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2417)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -27082,7 +27082,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verlaufRepository.richtigstellen (src/modules/verlauf/repository.js:140)",
-   "tor": "logEreignis", "torDatei": "src/lib/verlauf.js",
+   "tor": "logEreignis (src/lib/verlauf.js)",
    "eingabe": {
     "original": {
      "id": "{id de la ligne durchfuehrung_durchgefuehrt écrite le 29.11. par alleDurchgefuehrt}",
@@ -27120,7 +27120,7 @@
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
      "erwartung": "S3 : deux onglets corrigent deux lignes différentes ; la porte n'écrit aucun magasin elle-même, la collision est portée par logEreignis (file et CAS sur le journal, src/lib/verlauf.js:222) ; après rejeu, le Verlauf porte les deux lignes de correction",
-     "ueber": "logEreignis"
+     "ueber": "logEreignis (src/lib/verlauf.js)"
     }
    ],
    "deckt": [
@@ -27150,7 +27150,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3092)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3137)",
    "tor": "verwaltungRepository.urlaubStornieren",
    "eingabe": {
     "maId": "m15",
@@ -27161,7 +27161,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/verwaltung/repository.js:2390"
+    "quelle": "src/modules/verwaltung/repository.js:2419"
    },
    "lesen": [
     {
@@ -27178,11 +27178,11 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2390",
+     "zeile": "src/modules/verwaltung/repository.js:2419",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/verwaltung/repository.js:2390"
+     "quelle": "src/modules/verwaltung/repository.js:2419"
     }
    ],
    "deckt": [
@@ -27209,7 +27209,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3092)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3137)",
    "tor": "verwaltungRepository.urlaubStornieren",
    "eingabe": {
     "maId": "m15",
@@ -27263,7 +27263,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3164",
+     "zeile": "src/modules/verwaltung/repository.js:3209",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27271,7 +27271,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2399",
+     "zeile": "src/modules/verwaltung/repository.js:2428",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -27281,7 +27281,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2392",
+     "zeile": "src/modules/verwaltung/repository.js:2421",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même storno deux fois ne rend pas les jours deux fois : sans entrée au registre et sans demande de libération offen, la porte rend tage:0 et schon:true",
@@ -27291,7 +27291,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2432",
+     "zeile": "src/modules/verwaltung/repository.js:2461",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "urlaub_storniert",
@@ -27301,7 +27301,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2427",
+     "zeile": "src/modules/verwaltung/repository.js:2456",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -27340,7 +27340,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3092)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3137)",
    "tor": "verwaltungRepository.urlaubStornieren",
    "eingabe": {
     "maId": "m15",
@@ -27368,7 +27368,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3164",
+     "zeile": "src/modules/verwaltung/repository.js:3209",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -27404,7 +27404,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3092)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3137)",
    "tor": "verwaltungRepository.urlaubStornieren",
    "eingabe": {
     "maId": "m15",
@@ -27449,7 +27449,7 @@
      "porte": "verwaltungRepository.urlaubStornieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2421",
+     "zeile": "src/modules/verwaltung/repository.js:2450",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -27694,7 +27694,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2398)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2422)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -27755,7 +27755,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2398)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2422)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -27808,7 +27808,7 @@
      "porte": "kraftstoffRepository.tankbelegWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -27891,7 +27891,7 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2398)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2422)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -27920,7 +27920,7 @@
      "porte": "kraftstoffRepository.tankbelegWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -27956,7 +27956,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2398)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2422)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -28785,7 +28785,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2565)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2589)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
    "eingabe": {
     "schwelleProzent": 20,
@@ -29738,7 +29738,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3091)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3136)",
    "tor": "verwaltungRepository.urlaubStornieren",
    "eingabe": {
     "maId": "m15",
@@ -29798,7 +29798,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2393)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2417)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -29857,7 +29857,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3092)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3137)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
    "eingabe": {
     "maId": "m15",
@@ -29917,7 +29917,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2398)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2422)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
    "eingabe": {
     "belegId": "{belegId}",

@@ -1888,7 +1888,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2497)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2521)",
    "tor": "kraftstoffRepository.ablehnen",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -1917,7 +1917,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -1954,7 +1954,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2551)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2575)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -1983,7 +1983,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2019,7 +2019,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2480)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2504)",
    "tor": "kraftstoffRepository.annehmen",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -2050,7 +2050,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2087,7 +2087,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2523)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2547)",
    "tor": "kraftstoffRepository.aufrechnungFreischalten",
    "eingabe": {
     "maId": "m03",
@@ -2114,7 +2114,7 @@
      "porte": "kraftstoffRepository.aufrechnungFreischalten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2150,7 +2150,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2371)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2395)",
    "tor": "kraftstoffRepository.belegEinreichen",
    "eingabe": {
     "transaktionId": "{transaktionId}",
@@ -2185,7 +2185,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2221,7 +2221,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2384)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2408)",
    "tor": "kraftstoffRepository.belegErgaenzen",
    "eingabe": {
     "transaktionId": "{transaktionId}",
@@ -2252,7 +2252,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2288,7 +2288,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2510)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2534)",
    "tor": "kraftstoffRepository.belegPruefen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -2314,7 +2314,7 @@
      "porte": "kraftstoffRepository.belegPruefen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2350,7 +2350,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2385)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2409)",
    "tor": "kraftstoffRepository.belegverlustErfassen",
    "eingabe": {
     "transaktionId": "{transaktionId}",
@@ -2378,7 +2378,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2414,7 +2414,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2558)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2582)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "eingabe": {
     "verlustId": "{verlustId}",
@@ -2443,7 +2443,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2479,7 +2479,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2557)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2581)",
    "tor": "kraftstoffRepository.bewegungStornieren",
    "eingabe": {
     "bewegungId": "{bewegungId}",
@@ -2508,7 +2508,7 @@
      "porte": "kraftstoffRepository.bewegungStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2544,7 +2544,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.chatSenden (src/modules/kraftstoff/repository.js:2538)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.chatSenden (src/modules/kraftstoff/repository.js:2562)",
    "tor": "kraftstoffRepository.chatSenden",
    "eingabe": {
     "transaktionId": "{transaktionId}",
@@ -2572,7 +2572,7 @@
      "porte": "kraftstoffRepository.chatSenden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2605,7 +2605,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2325)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2349)",
    "tor": "kraftstoffRepository.einreichen",
    "eingabe": {
     "name": "Camille Perrin",
@@ -2656,7 +2656,7 @@
      "porte": "kraftstoffRepository.einreichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2692,7 +2692,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2537)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2561)",
    "tor": "kraftstoffRepository.erinnern",
    "eingabe": {
     "belegId": "{belegId}",
@@ -2718,7 +2718,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2754,7 +2754,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2552)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2576)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -2784,7 +2784,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2820,7 +2820,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugVorschlagen (src/modules/kraftstoff/repository.js:2541)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugVorschlagen (src/modules/kraftstoff/repository.js:2565)",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
    "eingabe": {
     "maId": "m03",
@@ -2847,7 +2847,7 @@
      "porte": "kraftstoffRepository.lohnabzugVorschlagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2883,7 +2883,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2556)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2580)",
    "tor": "kraftstoffRepository.pruefungWiederOeffnen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -2912,7 +2912,7 @@
      "porte": "kraftstoffRepository.pruefungWiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2948,7 +2948,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2412)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2436)",
    "tor": "kraftstoffRepository.rueckzahlungAnfordern",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -2978,7 +2978,7 @@
      "porte": "kraftstoffRepository.rueckzahlungAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3014,7 +3014,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2441)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2465)",
    "tor": "kraftstoffRepository.rueckzahlungErledigen",
    "eingabe": {
     "id": "{rueckzahlungId}",
@@ -3041,7 +3041,7 @@
      "porte": "kraftstoffRepository.rueckzahlungErledigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3078,7 +3078,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2559)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2583)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
    "eingabe": {
     "id": "{rueckzahlungId}",
@@ -3107,7 +3107,7 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3143,7 +3143,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2398)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2422)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -3172,7 +3172,7 @@
      "porte": "kraftstoffRepository.tankbelegWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3208,7 +3208,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2365)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2389)",
    "tor": "kraftstoffRepository.tuevAbweisen",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
@@ -3236,7 +3236,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3272,7 +3272,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2565)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2589)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
    "eingabe": {
     "schwelleProzent": 10,
@@ -3300,7 +3300,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3336,7 +3336,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2388)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2412)",
    "tor": "kraftstoffRepository.vorschussFehlend",
    "eingabe": {
     "transaktionId": "{transaktionId}",
@@ -3364,7 +3364,7 @@
      "porte": "kraftstoffRepository.vorschussFehlend",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -5669,7 +5669,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2480)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2504)",
    "tor": "kraftstoffRepository.annehmen",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -5732,7 +5732,7 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2371)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2395)",
    "tor": "kraftstoffRepository.belegEinreichen",
    "eingabe": {
     "transaktionId": "{transaktionId}",
@@ -5798,7 +5798,7 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2384)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2408)",
    "tor": "kraftstoffRepository.belegErgaenzen",
    "eingabe": {
     "transaktionId": "{transaktionId}",
@@ -5860,7 +5860,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2510)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2534)",
    "tor": "kraftstoffRepository.belegPruefen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -5886,7 +5886,7 @@
      "porte": "kraftstoffRepository.belegPruefen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1525",
+     "zeile": "src/modules/kraftstoff/repository.js:1549",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -5917,7 +5917,7 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2325)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2349)",
    "tor": "kraftstoffRepository.einreichen",
    "eingabe": {
     "name": "Camille Perrin",
@@ -5999,7 +5999,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2542)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2566)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -6026,7 +6026,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1643",
+     "zeile": "src/modules/kraftstoff/repository.js:1667",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -6057,7 +6057,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugVorschlagen (src/modules/kraftstoff/repository.js:2541)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugVorschlagen (src/modules/kraftstoff/repository.js:2565)",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
    "eingabe": {
     "maId": "m03",
@@ -6085,7 +6085,7 @@
      "porte": "kraftstoffRepository.lohnabzugVorschlagen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1593",
+     "zeile": "src/modules/kraftstoff/repository.js:1617",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -6116,7 +6116,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2412)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2436)",
    "tor": "kraftstoffRepository.rueckzahlungAnfordern",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -6146,7 +6146,7 @@
      "porte": "kraftstoffRepository.rueckzahlungAnfordern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2420",
+     "zeile": "src/modules/kraftstoff/repository.js:2444",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -6177,7 +6177,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2441)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2465)",
    "tor": "kraftstoffRepository.rueckzahlungErledigen",
    "eingabe": {
     "id": "{rueckzahlungId}",
@@ -6204,7 +6204,7 @@
      "porte": "kraftstoffRepository.rueckzahlungErledigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2455",
+     "zeile": "src/modules/kraftstoff/repository.js:2479",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -6236,7 +6236,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2392)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2416)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
    "eingabe": {
     "dateiId": "{dateiId2}",
@@ -6297,7 +6297,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2388)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2412)",
    "tor": "kraftstoffRepository.vorschussFehlend",
    "eingabe": {
     "transaktionId": "{transaktionId}",
@@ -8437,7 +8437,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3071)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypenDublettenZusammenfuehren (src/modules/verwaltung/repository.js:3116)",
    "tor": "verwaltungRepository.dokumentTypenDublettenZusammenfuehren",
    "eingabe": {},
    "erwartet": {
@@ -8485,7 +8485,7 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3095)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3140)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
    "eingabe": {
     "antragId": "{antrag:Urlaub m03 du 2026-11-30, décision tentée après la clôture du 03.12}",
@@ -8497,7 +8497,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -8514,11 +8514,11 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2007",
+     "zeile": "src/modules/verwaltung/repository.js:2036",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -8545,7 +8545,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3109)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3154)",
    "tor": "verwaltungRepository.kostenSpeichern",
    "eingabe": {
     "kategorie": "verpflegung",
@@ -8561,7 +8561,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -8578,11 +8578,11 @@
      "porte": "verwaltungRepository.kostenSpeichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2509",
+     "zeile": "src/modules/verwaltung/repository.js:2538",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -8610,7 +8610,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3130)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3175)",
    "tor": "verwaltungRepository.psaBestellungLiefern",
    "eingabe": {
     "id": "vt2609-psa-best-nov-a"
@@ -8618,7 +8618,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -8635,11 +8635,11 @@
      "porte": "verwaltungRepository.psaBestellungLiefern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2789",
+     "zeile": "src/modules/verwaltung/repository.js:2834",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -8666,7 +8666,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3129)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3174)",
    "tor": "verwaltungRepository.psaBestellungSpeichern",
    "eingabe": {
     "id": "vt2609-psa-best-nov-neu",
@@ -8680,7 +8680,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -8697,11 +8697,11 @@
      "porte": "verwaltungRepository.psaBestellungSpeichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2749",
+     "zeile": "src/modules/verwaltung/repository.js:2794",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -8728,7 +8728,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3074)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3119)",
    "tor": "verwaltungRepository.schulungSpeichern",
    "eingabe": {
     "id": "vt2609-up-m04-2026-11-27",
@@ -8741,7 +8741,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -8758,11 +8758,11 @@
      "porte": "verwaltungRepository.schulungSpeichern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1580",
+     "zeile": "src/modules/verwaltung/repository.js:1605",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -8790,7 +8790,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3070)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.standardTypenSicherstellen (src/modules/verwaltung/repository.js:3115)",
    "tor": "verwaltungRepository.standardTypenSicherstellen",
    "eingabe": {},
    "erwartet": {
@@ -9713,7 +9713,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
-    "quelle": "src/legacy/App.jsx:7509"
+    "quelle": "src/legacy/App.jsx:7514"
    },
    "lesen": [
     {
@@ -9734,7 +9734,7 @@
      "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
-     "quelle": "src/legacy/App.jsx:7509",
+     "quelle": "src/legacy/App.jsx:7514",
      "erwartung": "M3 : après la clôture de novembre (03.12), annuler à l'écran une Schicht du 28.11 est refusé par l'appelante, setDay (verrou monatSperrt) ; la cascade ne part pas et la Fahrgemeinschaft du 28.11 reste Bestätigt"
     }
    ],
@@ -10108,7 +10108,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2497)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2521)",
    "tor": "kraftstoffRepository.ablehnen",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -10169,7 +10169,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2558)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2582)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "eingabe": {
     "verlustId": "{verlustId}",
@@ -10198,7 +10198,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1954",
+     "zeile": "src/modules/kraftstoff/repository.js:1978",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -10229,7 +10229,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2557)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2581)",
    "tor": "kraftstoffRepository.bewegungStornieren",
    "eingabe": {
     "bewegungId": "{bewegungId}",
@@ -10258,7 +10258,7 @@
      "porte": "kraftstoffRepository.bewegungStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1909",
+     "zeile": "src/modules/kraftstoff/repository.js:1933",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -10289,7 +10289,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2552)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2576)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -10319,7 +10319,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1469",
+     "zeile": "src/modules/kraftstoff/repository.js:1493",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -10350,7 +10350,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2546)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2570)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -10377,7 +10377,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1711",
+     "zeile": "src/modules/kraftstoff/repository.js:1735",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -10408,7 +10408,7 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2553)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2577)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
    "eingabe": {
     "id": "{lohnabzugId}",
@@ -10437,7 +10437,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1768",
+     "zeile": "src/modules/kraftstoff/repository.js:1792",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -10468,7 +10468,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2556)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2580)",
    "tor": "kraftstoffRepository.pruefungWiederOeffnen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -10497,7 +10497,7 @@
      "porte": "kraftstoffRepository.pruefungWiederOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1837",
+     "zeile": "src/modules/kraftstoff/repository.js:1861",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -10528,7 +10528,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2559)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2583)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
    "eingabe": {
     "id": "{rueckzahlungId}",
@@ -10557,7 +10557,7 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1996",
+     "zeile": "src/modules/kraftstoff/repository.js:2020",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -12586,7 +12586,7 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3097)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3142)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
    "eingabe": {
     "antragId": "{antrag:Urlaub m03 du 2026-11-30, décidé, reprise tentée après la clôture du 03.12}",
@@ -12597,7 +12597,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:2080"
+    "quelle": "src/modules/verwaltung/repository.js:2109"
    },
    "lesen": [
     {
@@ -12614,11 +12614,11 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2078",
+     "zeile": "src/modules/verwaltung/repository.js:2107",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:2080"
+     "quelle": "src/modules/verwaltung/repository.js:2109"
     }
    ],
    "deckt": [
@@ -12646,7 +12646,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3119)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3164)",
    "tor": "verwaltungRepository.kostenLoeschen",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, datée du 2026-11-27, retrait tenté après la clôture du 03.12}",
@@ -12656,7 +12656,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -12673,11 +12673,11 @@
      "porte": "verwaltungRepository.kostenLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2558",
+     "zeile": "src/modules/verwaltung/repository.js:2587",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -12704,7 +12704,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3052)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3097)",
    "tor": "verwaltungRepository.personalakteTrennen",
    "eingabe": {},
    "erwartet": {
@@ -12755,7 +12755,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3141)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3186)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
    "eingabe": {
     "id": "vt2609-psa-best-nov-b",
@@ -12765,7 +12765,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -12782,11 +12782,11 @@
      "porte": "verwaltungRepository.psaBestellungLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2867",
+     "zeile": "src/modules/verwaltung/repository.js:2912",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -12813,7 +12813,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3144)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3189)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
    "eingabe": {
     "id": "vt2609-psa-best-nov-d",
@@ -12824,7 +12824,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -12841,11 +12841,11 @@
      "porte": "verwaltungRepository.psaLieferungStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2832",
+     "zeile": "src/modules/verwaltung/repository.js:2877",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -12872,7 +12872,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3082)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3127)",
    "tor": "verwaltungRepository.schulungLoeschen",
    "eingabe": {
     "id": "vt2609-up-m05-2026-11-27",
@@ -12882,7 +12882,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -12899,11 +12899,11 @@
      "porte": "verwaltungRepository.schulungLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1679",
+     "zeile": "src/modules/verwaltung/repository.js:1708",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -12930,7 +12930,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3107)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3152)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
    "eingabe": {
     "jahr": 2025,
@@ -12941,7 +12941,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -12958,11 +12958,11 @@
      "porte": "verwaltungRepository.uebertragVerfallAufheben",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2204",
+     "zeile": "src/modules/verwaltung/repository.js:2233",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -13368,7 +13368,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2551)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2575)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
    "eingabe": {
     "anfrageId": "{anfrageId}",
@@ -13428,7 +13428,7 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2398)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2422)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
    "eingabe": {
     "belegId": "{belegId}",
@@ -13724,7 +13724,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3065)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3110)",
    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-27, purge tentée après la clôture du 03.12}",
@@ -13735,7 +13735,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -13752,11 +13752,11 @@
      "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:871",
+     "zeile": "src/modules/verwaltung/repository.js:896",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -13783,7 +13783,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3067)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3112)",
    "tor": "verwaltungRepository.dokumentWiederherstellen",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-27, retour tenté après la clôture du 03.12}",
@@ -13794,7 +13794,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -13811,11 +13811,11 @@
      "porte": "verwaltungRepository.dokumentWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:950",
+     "zeile": "src/modules/verwaltung/repository.js:975",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -13842,7 +13842,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3121)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3166)",
    "tor": "verwaltungRepository.kostenWiederherstellen",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B02 Mannheim · LAUF 4 essai, au Papierkorb, datée du 2026-11-27, retour tenté après la clôture du 03.12}",
@@ -13853,7 +13853,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -13870,11 +13870,11 @@
      "porte": "verwaltungRepository.kostenWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2598",
+     "zeile": "src/modules/verwaltung/repository.js:2627",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -13901,7 +13901,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3142)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3187)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
    "eingabe": {
     "id": "vt2609-psa-best-nov-c",
@@ -13912,7 +13912,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -13929,11 +13929,11 @@
      "porte": "verwaltungRepository.psaBestellungWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2930",
+     "zeile": "src/modules/verwaltung/repository.js:2975",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -13960,7 +13960,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3084)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3129)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
    "eingabe": {
     "id": "vt2609-up-m07-2026-11-27",
@@ -13971,7 +13971,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-    "quelle": "src/modules/verwaltung/repository.js:267"
+    "quelle": "src/modules/verwaltung/repository.js:271"
    },
    "lesen": [
     {
@@ -13988,11 +13988,11 @@
      "porte": "verwaltungRepository.schulungWiederherstellen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1712",
+     "zeile": "src/modules/verwaltung/repository.js:1741",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — erst den Monat wieder öffnen",
-     "quelle": "src/modules/verwaltung/repository.js:267"
+     "quelle": "src/modules/verwaltung/repository.js:271"
     }
    ],
    "deckt": [
@@ -14400,7 +14400,7 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2365)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2389)",
    "tor": "kraftstoffRepository.tuevAbweisen",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
@@ -14428,7 +14428,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2585",
+     "zeile": "src/modules/kraftstoff/repository.js:2609",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -14464,7 +14464,7 @@
     "konto": "p-vt2609-m13"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2365)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2389)",
    "tor": "notificationsRepository.sende",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
