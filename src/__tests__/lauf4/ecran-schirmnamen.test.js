@@ -106,14 +106,17 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
               : "inconnu de l'app";
       warum.set(k, (warum.get(k) || 0) + 1);
     }
-    // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
-    // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
-    // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    expect(namen.length).toBe(14581);
-    expect(ok).toBe(13860);
+    // MESURÉ le 13.10 (tête 72fb3858a, le train des sept branches K10+K13+F2+
+    // K12+K4, treize recettes neuves posées) : 14 588 noms, 7 de plus que le
+    // 12.10 (14 581) — tous du côté « ok » (13 867, +7), refus INCHANGÉ (721) :
+    // les sept gestes nouvellement lisibles résolvent leur écran, aucun n'a
+    // ajouté de raison de refus. ok et refus suivent la même mesure, le
+    // garde-fou reste ok + refus = tout.
+    expect(namen.length).toBe(14588);
+    expect(ok).toBe(13867);
     expect(refus).toBe(721);
     expect(ok + refus).toBe(namen.length);
-    // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
+    // Et les 721 se répartissent sur CINQ raisons seulement, toutes nommées :
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
     expect([...warum.keys()].sort()).toEqual(["debut-de-titre", "inconnu de l'app", "onglet-sous-un-autre-profil", "section-du-menu", "titre-ambigu"]);
     expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("titre-ambigu"));
@@ -152,7 +155,12 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2684); // 13.10 : le train K10+K13+F2+K12+K4 (ancres de la 2e passe)
-    expect(r.nurTrocken).toBe(7); // 12.10 tard : les a-blanc tombent de 101 a 6, meme compte que joubar
+    // 13.10, tête 72fb3858a (le train des sept branches, treize recettes
+    // neuves) : les 7 gestes qui n'étaient jouables qu'à blanc ont chacun
+    // reçu leur recette — ils passent de nurTrocken à spielbar pour de bon,
+    // au denier près (2684 → 2691, 7 → 0). Rien n'a disparu : le compte total
+    // (spielbar + nurTrocken) tient à 2691 des deux côtés du train.
+    expect(r.spielbar).toBe(2691);
+    expect(r.nurTrocken).toBe(0);
   });
 });
