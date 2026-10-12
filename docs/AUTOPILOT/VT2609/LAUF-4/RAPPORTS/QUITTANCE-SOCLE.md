@@ -603,3 +603,63 @@ Le compte annoncé par la coordination est donc exact à nouveau : **un seul rou
 `BEWEIS-BANC-2026-12-16.jsonl`, dont le rejeu est commandé. La règle adoptée après la troisième
 occurrence du motif — toute fonte qui touche `src/` régénère registre, jours et liens dans le
 même geste, avant le push — est écrite dans le commit du socle.
+
+## 20. Quittance 7 — 12.10.2026, tête `04c24e2f4` : **la pose a introduit 8 rouges**
+
+Build fait avant chaque passage. Tête réelle identique à celle nommée : `04c24e2f4` (20:14:12,
+« Le lot 8 au socle avec les tables du même geste »).
+
+`package.json` bouge pour la première fois en sept quittances : il gagne
+`"prepare": "node scripts/githooks-arm.mjs"`, le lock restant inchangé. Effet vérifié et non
+déduit : `git config --get core.hooksPath` rend désormais `scripts/githooks`. Le point porté
+depuis la §6 — le ⑪ vert par son banc, pas par un clone réparé — est **traité à la racine** :
+le clone s'arme lui-même à l'installation.
+
+### Deux passages, arbre vérifié propre avant chacun
+
+| Mesure | Passage 1 | Passage 2 |
+| --- | --- | --- |
+| Arbre avant | 0 modif | 0 modif |
+| EXIT | 1 | 1 |
+| Fichiers | 6 rouges, 2234 verts, 3 sautés (2243) | idem |
+| Essais | 8 rouges, 31 447 verts, 9 sautés (31 464) | idem |
+| Durée | 677,59 s | 672,51 s |
+
+`diff` des libellés rouges entre les deux passages : **vide**. Les 8 rouges sont déterministes.
+
+Les 9 bancs ciblés joués d'abord (horloge + artefacts + `schnappschuss`) sont **tous verts**,
+159 essais : le rejeu de K2 a bien éteint le rouge du balayage.
+
+### Ce sont des régressions, pas un héritage
+
+Les six fichiers étaient **tous verts à la quittance 6** (`77c7f4acf`, EXIT 0, 0 rouge sur
+2217 fichiers), vérifié dans le rapport JSON de cette mesure. Les 8 rouges sont donc entrés
+entre `77c7f4acf` et `04c24e2f4`. La vérification ciblée de la coordination (5 bancs, 88/88)
+ne pouvait structurellement pas les voir : aucun des six n'en fait partie.
+
+### Les quatre familles
+
+| Fichier · essai | Première ligne d'erreur | Famille |
+| --- | --- | --- |
+| `lauf4/ecran-leseplan` ④ | `{ tage: 14, passagen: 1174 } ≠ { tage: 14, passagen: 1176 }` | littéral de compte non recalé |
+| `lauf4/ecran-schirmnamen` ④ | `expected 14550 to be 14328` | littéral de compte non recalé |
+| `lauf4/ecran-schirmnamen` ⑤ | `expected 715 to be 728` | littéral de compte non recalé |
+| `lauf4/invarianten-register` | `expected [ …(2) ] to deeply equal []` — « là où une ancre est posée, la ligne citée porte encore ce qu'elle promet » | **ancre de ligne périmée** |
+| `lauf4/woche3` ⑨ | `expected [ …(5) ] to deeply equal []` — « chaque porte nommée existe dans le code, à la ligne dite (torOrt) » | **ancre de ligne périmée** |
+| `modules/ln/wortlaut-266-postfach-rendu` | `une couleur est écrite en dur: [ '#1B222D', '#28323F', '#A4AFBE' ]` | charte 4B |
+| `modules/ln/wortlaut-266-postfach-rendu` | `ces règles ne servent plus personne: [ 'lnp-' ]` | charte 4B |
+| `vt2609/welt/vt2609-welt` | `geste d'argent nouveau dans 2026-12-14.woche3.json : 2026-12-14\|einsatzleiter\|plan-endgueltig\|B08-KW01-2027#woche3 (planungRepository.writeWeek)` | **décision du 12.10 contredite** |
+
+### Lecture pour la coordination
+
+Trois familles sur quatre sont des artefacts en retard sur le code : trois littéraux de compte
+et deux ancres de ligne. **Le motif des ancres revient pour la quatrième fois aujourd'hui** —
+les 135 citations recalibrées n'ont couvert ni `invarianten-register` ni `woche3` ⑨. La règle
+adoptée après la §18 (registre, jours et liens dans le même geste) doit s'étendre à ces deux
+registres-là, sinon le motif reviendra une cinquième fois.
+
+Les deux autres familles ne sont pas des artefacts. La charte 4B du module `ln` porte trois
+couleurs en dur et des règles `lnp-` mortes. Et le dernier rouge n'est pas un retard mais une
+**règle de fond violée** : le banc vérifie qu'aucun geste d'argent nouveau de K7 ne contredit
+le sol, et il en trouve un, `B08-KW01-2027` au 14.12 par `planungRepository.writeWeek`. Celui-là
+mérite un œil avant la suite du test, parce qu'il touche une décision prise, pas un compte.
