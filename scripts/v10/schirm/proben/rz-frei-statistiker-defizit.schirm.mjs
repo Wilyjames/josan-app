@@ -25,6 +25,7 @@
 //  DU GESTE, à l'heure que sa table déclare.
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten, uhrSetzen, berlin } from "./_vt2609-kampagne.mjs";
+import { waehlen } from "./_hauswahl.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 import { eindeutig } from "./_vt2609-l3-recours.mjs";
@@ -75,29 +76,44 @@ export const probe = {
       o.mesure(`geste:${g.id}:ouverte`, { ouverte, avantVals });
 
       // ---------- Simulation : -1000 Fremdleistung (kosten), +2500 Mehrerlös (erloes) ----------
+      // 09.10.2026, audit 4 du LAUF 3 : les deux listes de la Simulation
+      // (« Ersparnis / Mehrerlös » et le Bereich) sont des JosanWahl
+      // (WirtschaftCockpit.jsx, clause 459) : `.uk-akt select` ne trouvait
+      // rien et la Simulation sortait « champs introuvables » sans avoir rien
+      // tenté. Les listes se posent par le sélecteur de la maison, par RANG
+      // dans la liste fixe du composant ; les deux champs texte d'abord (la
+      // liste « art » ne remet pas le formulaire à zéro, `+ hinzufügen` si).
+      const SIM = { sel: "section.sec", textSel: ".sec-n", text: "🧪", innen: ".uk-akt" };
+      const ART_RANG = { kosten: 0, erloes: 1 };
+      const BEREICHE = ["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"];
       const ajouteMassnahme = async (label, betrag, art, bereich) => {
-        const champs = await page.evaluate(({ label, betrag, art, bereich }) => {
-          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-          const sec = [...document.querySelectorAll("section")].find((s) => /SIMULATION/i.test((s.querySelector(".sec-t") || {}).innerText || ""));
+        const pose = await page.evaluate(({ label, betrag }) => {
+          const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "🧪");
           if (!sec) return { ok: false, motif: "section SIMULATION introuvable" };
           const inpLabel = sec.querySelector(".uk-akt input.w-kurz");
           const inpBetrag = sec.querySelector(".uk-akt input.w-betrag");
-          const selArt = sec.querySelectorAll(".uk-akt select")[0];
-          const selBereich = sec.querySelectorAll(".uk-akt select")[1];
-          if (!inpLabel || !inpBetrag || !selArt) return { ok: false, motif: "champs Simulation introuvables" };
+          if (!inpLabel || !inpBetrag) return { ok: false, motif: "champs Maßnahme / Betrag introuvables" };
           const setterI = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
           setterI.call(inpLabel, label); inpLabel.dispatchEvent(new Event("input", { bubbles: true })); inpLabel.dispatchEvent(new Event("change", { bubbles: true }));
           setterI.call(inpBetrag, String(betrag)); inpBetrag.dispatchEvent(new Event("input", { bubbles: true })); inpBetrag.dispatchEvent(new Event("change", { bubbles: true }));
-          const setterS = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-          setterS.call(selArt, art); selArt.dispatchEvent(new Event("change", { bubbles: true }));
-          if (selBereich) { setterS.call(selBereich, bereich); selBereich.dispatchEvent(new Event("change", { bubbles: true })); }
-          const btn = [...sec.querySelectorAll(".uk-akt button")].find((b) => /hinzufügen/i.test(b.innerText || ""));
-          if (!btn) return { ok: false, motif: "bouton + hinzufügen introuvable" };
-          btn.click();
           return { ok: true };
-        }, { label, betrag, art, bereich });
+        }, { label, betrag });
+        if (!pose.ok) return pose;
+        await warten(300);
+        const wArt = await waehlen(page, null, { innerhalb: SIM, index: 0 }, ART_RANG[art]);
+        if (!wArt.ok) return { ok: false, motif: `liste « art » : ${wArt.grund}` };
+        await warten(300);
+        const wBer = await waehlen(page, null, { innerhalb: SIM, index: 1 }, BEREICHE.indexOf(bereich));
+        if (!wBer.ok) return { ok: false, motif: `liste « Bereich » : ${wBer.grund}` };
+        await warten(300);
+        const clic = await page.evaluate(() => {
+          const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "🧪");
+          const btn = sec && [...sec.querySelectorAll(".uk-akt button")].find((b) => /hinzufügen/i.test(b.innerText || ""));
+          if (!btn) return { ok: false, motif: "bouton + hinzufügen introuvable" };
+          btn.click(); return { ok: true };
+        });
         await warten(700);
-        return champs;
+        return { ...clic, art: wArt.text, bereich: wBer.text };
       };
       const m1 = await ajouteMassnahme("VT2609 Fremdleistung reduzieren", "1000", "kosten", "sonstiges");
       const m2 = await ajouteMassnahme("VT2609 Mehrerlös", "2500", "erloes", "erloes");
@@ -141,87 +157,137 @@ export const probe = {
       });
       await warten(700);
       let decision = { ouvre: decOuvre };
+      // 09.10.2026, audit 4 : la Maßnahme porte le JOUR du geste. La même
+      // phrase posée au LAUF 2 sur B04 se relisait dans l'Entscheidungscenter
+      // et rendait « posée » une décision que ce lauf n'avait pas écrite.
+      const PROBLEM = `VT2609 ${g.tag} — Défizit B04, coûts de Fremdleistung trop hauts`;
+      const MASSNAHME = `VT2609 ${g.tag} — Renégocier le contrat de Fremdleistung`;
       if (decOuvre) {
-        await page.evaluate(() => {
+        await page.evaluate(({ PROBLEM, MASSNAHME }) => {
           const setV = (sel, v) => { const el = document.querySelector(sel); if (!el) return false;
             const setter = Object.getOwnPropertyDescriptor(el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype, "value").set;
             setter.call(el, v); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); return true; };
           const fgrid = [...document.querySelectorAll(".fgrid")].find((f) => f.querySelector("button.uk-btn") && /Vorschlagen/i.test((f.querySelector("button.uk-btn") || {}).innerText || ""));
           if (!fgrid) return;
           const inputs = fgrid.querySelectorAll("input.inp");
-          if (inputs[0]) { const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; s.call(inputs[0], "VT2609 — Défizit B04, coûts de Fremdleistung trop hauts"); inputs[0].dispatchEvent(new Event("input", { bubbles: true })); }
-          if (inputs[1]) { const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; s.call(inputs[1], "VT2609 — Renégocier le contrat de Fremdleistung"); inputs[1].dispatchEvent(new Event("input", { bubbles: true })); }
+          if (inputs[0]) { const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; s.call(inputs[0], PROBLEM); inputs[0].dispatchEvent(new Event("input", { bubbles: true })); }
+          if (inputs[1]) { const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; s.call(inputs[1], MASSNAHME); inputs[1].dispatchEvent(new Event("input", { bubbles: true })); }
           if (inputs[2]) { const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; s.call(inputs[2], "VT2609 Statistiker"); inputs[2].dispatchEvent(new Event("input", { bubbles: true })); }
-        });
+        }, { PROBLEM, MASSNAHME });
         await warten(400);
+        // Le formulaire de l'Entscheidungscenter (section ✅), pas le premier
+        // `.fgrid` qui porte un `.uk-btn` (celui des Regeln en porte un aussi).
         const decValide = await page.evaluate(() => {
-          const fgrid = [...document.querySelectorAll(".fgrid")].find((f) => f.querySelector("button.uk-btn"));
+          const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "✅");
+          const fgrid = sec && sec.querySelector(".fgrid");
           const b = fgrid && [...fgrid.querySelectorAll("button")].find((x) => /^Vorschlagen$/i.test((x.innerText || "").trim()));
           if (!b || b.disabled) return false; b.click(); return true;
         });
-        await warten(1500);
-        const decApres = await page.evaluate(() => {
-          const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-          const sec = [...document.querySelectorAll("section")].find((s) => /ENTSCHEIDUNGSCENTER/i.test((s.querySelector(".sec-t") || {}).innerText || ""));
-          return sec ? n(sec.innerText).slice(0, 400) : null;
-        });
-        decision = { ouvre: decOuvre, decValide, decApres, posee: decApres && /VT2609 — Défizit B04/i.test(decApres) };
+        // Relecture : la carte de la Maßnahme (`.uk-name`) dans la section, et
+        // le formulaire refermé (il ne se ferme qu'une fois l'écriture faite).
+        let decApres = null;
+        for (let i = 0; i < 16 && !(decApres && decApres.carte); i++) {
+          await warten(500);
+          decApres = await page.evaluate((m) => {
+            const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+            const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "✅");
+            if (!sec) return null;
+            return { carte: [...sec.querySelectorAll(".uk-name")].some((x) => n(x.innerText) === m), formOffen: !!sec.querySelector(".fgrid"), texte: n(sec.innerText).slice(0, 400) };
+          }, MASSNAHME);
+        }
+        decision = { ouvre: decOuvre, decValide, decApres, posee: !!(decApres && decApres.carte && !decApres.formOffen) };
       }
       o.mesure(`geste:${g.id}:decision`, decision);
 
       // ---------- Wirtschafts-Regel 2 % vom Erlös, puis Standard ----------
-      const regelOuvre = await page.evaluate(() => {
-        const b = [...document.querySelectorAll("button")].find((x) => /^✏ Regeln ändern$/.test((x.innerText || "").trim()) || /Regeln ändern/i.test(x.innerText || ""));
-        if (!b) return false; b.click(); return true;
+      // ============================================================
+      //  09.10.2026, AUDIT 4 DU LAUF 3 : LES REGELN, LUES AVANT, RELUES APRÈS.
+      //  ① La « Verwaltungs-Methode » est une JosanWahl : le `select` cherché
+      //  n'existait plus, et la pose sortait « introuvable ».
+      //  ② « Auf Standard zurücksetzen » ÉCRASE les quatre seuils (la boîte le
+      //  dit : le vieux état ne vit plus qu'au Verlauf). La recette ne le fait
+      //  donc que si elle a trouvé le standard en arrivant : sinon elle
+      //  effacerait les seuils posés par quelqu'un d'autre. Elle ne touche alors
+      //  à rien, et le dit.
+      //  ③ Le « Speichern » et le retour se RELISENT dans le panneau ⚙
+      //  (« 2 % vom Erlös », puis « keine »), pas dans un clic.
+      // ============================================================
+      const REGELN = { sel: "section.sec", textSel: ".sec-n", text: "⚙" };
+      const regelnLesen = () => page.evaluate(() => {
+        const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "⚙");
+        const f = sec && sec.querySelector(".uk-fakten");
+        return f ? n(f.innerText) : null;
       });
-      await warten(700);
-      let regel = { ouvre: regelOuvre };
-      if (regelOuvre) {
-        const pose = await page.evaluate(() => {
-          const sel = [...document.querySelectorAll("select")].find((s) => [...s.options].some((o) => /vom Erlös/i.test(o.text)));
-          if (!sel) return { ok: false, motif: "select Verwaltungs-Methode introuvable" };
-          const opt = [...sel.options].find((o) => /vom Erlös/i.test(o.text));
-          const setterS = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-          setterS.call(sel, opt.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
-          const inp = sel.closest(".fgrid").querySelector("label:last-of-type input, input[step='0.5'][min='0']");
-          if (inp) { const setterI = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
-            setterI.call(inp, "2"); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); }
-          return { ok: true, inpTrouve: !!inp };
-        });
-        await warten(400);
-        const sauve = await page.evaluate(() => {
-          const b = [...document.querySelectorAll(".fgrid button")].find((x) => /^Speichern$/i.test((x.innerText || "").trim()));
-          if (!b || b.disabled) return false; b.click(); return true;
-        });
-        await warten(1500);
-        const apresRegel = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/[^.]{0,60}3[.,]?786[^.]{0,40}/i)?.[0]
-          || (document.body.innerText || "").replace(/\s+/g, " ").match(/Verwaltungs[^.]{0,80}/i)?.[0] || null);
-        // Retour au standard.
-        const resetOuvre = await page.evaluate(() => {
-          const b = [...document.querySelectorAll("button")].find((x) => /Auf Standard zurücksetzen/i.test(x.innerText || ""));
+      const STANDARD = (t) => !!t && /Grün ab Marge:\s*12 %/.test(t) && /Orange ab Marge:\s*5 %/.test(t)
+        && /Qualitäts-Schwelle:\s*70 %/.test(t) && /Verwaltungskosten:\s*keine/.test(t);
+      const regelAvant = await regelnLesen();
+      let regel = { avant: regelAvant, ouvre: false };
+      if (!STANDARD(regelAvant)) {
+        regel.grund = `les Wirtschafts-Regeln ne sont pas au standard de la maison en arrivant (« ${regelAvant || "illisible"} ») : poser 2 % puis « Auf Standard zurücksetzen » écraserait des seuils posés par quelqu'un d'autre, rien n'est touché`;
+      } else {
+        regel.ouvre = await page.evaluate(() => {
+          const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "⚙");
+          const b = sec && [...sec.querySelectorAll("button")].find((x) => /Regeln ändern/i.test(x.innerText || ""));
           if (!b) return false; b.click(); return true;
         });
         await warten(700);
-        const motifPose = await page.evaluate((m) => {
-          const inp = document.querySelector(".modal-bg input, .modal-bg textarea");
-          if (!inp) return false;
-          const setter = Object.getOwnPropertyDescriptor(inp.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, "value").set;
-          setter.call(inp, m); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true }));
-          return true;
-        }, "VT2609 — retour au standard après essai 2% vom Erlös");
-        await warten(300);
-        const confirme = await page.evaluate(() => {
-          const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
-          if (!b) return false; b.click(); return true;
+      }
+      if (regel.ouvre) {
+        // Rang 1 de la liste fixe du composant : « % vom Erlös » (prozent_erloes).
+        const wahl = await waehlen(page, null, { innerhalb: { ...REGELN, innen: ".fgrid" }, index: 0 }, 1);
+        const wert = wahl.ok ? await page.evaluate(() => {
+          const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "⚙");
+          const propre = (l) => [...l.childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join("").replace(/\s+/g, " ").trim();
+          const l = sec && [...sec.querySelectorAll(".fgrid label")].find((x) => propre(x) === "Verwaltungs-Wert");
+          const inp = l && l.querySelector("input");
+          if (!inp) return { ok: false, motif: "champ « Verwaltungs-Wert » introuvable" };
+          const setterI = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+          setterI.call(inp, "2"); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true }));
+          return { ok: true };
+        }) : { ok: false, motif: `liste « Verwaltungs-Methode » : ${wahl.grund}` };
+        const pose = { ok: !!(wahl.ok && wert.ok), wahl: wahl.text || null, ...(wert.ok ? {} : { motif: wert.motif }) };
+        await warten(400);
+        const sauve = pose.ok && await page.evaluate(() => {
+          const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "⚙");
+          const b = sec && [...sec.querySelectorAll(".fgrid button")].find((x) => /^Speichern$/i.test((x.innerText || "").trim()));
+          if (!b || b.disabled) return false; b.click(); return true;
         });
-        await warten(1200);
-        regel = { ouvre: regelOuvre, pose, sauve, apresRegel, resetOuvre, motifPose, confirme };
+        let regelApres = null;
+        for (let i = 0; i < 16 && sauve && !(regelApres && /2 % vom Erlös/.test(regelApres)); i++) { await warten(500); regelApres = await regelnLesen(); }
+        const apresRegel = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/[^.]{0,60}3[.,]?786[^.]{0,40}/i)?.[0] || null);
+        const zweiProzentRelu = !!(regelApres && /Verwaltungskosten:\s*2 % vom Erlös/.test(regelApres));
+        // Retour au standard, SEULEMENT si les 2 % ont été posés par nous et
+        // relus : c'est alors notre propre écriture que l'on défait.
+        let resetOuvre = false, motifPose = false, confirme = false, regelFin = null;
+        if (zweiProzentRelu) {
+          resetOuvre = await page.evaluate(() => {
+            const sec = [...document.querySelectorAll("section.sec")].find((s) => ((s.querySelector(".sec-n") || {}).textContent || "").trim() === "⚙");
+            const b = sec && [...sec.querySelectorAll("button")].find((x) => /Auf Standard zurücksetzen/i.test(x.innerText || ""));
+            if (!b) return false; b.click(); return true;
+          });
+          await warten(700);
+          motifPose = resetOuvre && await page.evaluate((m) => {
+            const inp = document.querySelector(".frage-box .frage-voll");
+            if (!inp) return false;
+            const setter = Object.getOwnPropertyDescriptor(inp.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, "value").set;
+            inp.focus(); setter.call(inp, m); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true }));
+            return true;
+          }, `VT2609 ${g.tag} — retour au standard après essai 2% vom Erlös`);
+          await warten(300);
+          confirme = motifPose && await page.evaluate(() => {
+            const b = document.querySelector(".frage-box .m-actions .btn-prim");
+            if (!b || b.disabled) return false; b.click(); return true;
+          });
+          for (let i = 0; i < 16 && confirme && !STANDARD(regelFin); i++) { await warten(500); regelFin = await regelnLesen(); }
+        }
+        regel = { avant: regelAvant, ouvre: true, pose, sauve, regelApres, zweiProzentRelu, apresRegel, resetOuvre, motifPose, confirme, regelFin, standardRelu: STANDARD(regelFin) };
       }
       o.mesure(`geste:${g.id}:regel`, regel);
 
       const lu = { ligneB04, simulation: { m1, m2, simLu, simOk }, non_persistant: nonPersistant, decision, regel };
       const decisionOk = decision.ouvre && decision.decValide && decision.posee;
-      const regelOk = regel.ouvre && regel.pose && regel.pose.ok && regel.sauve && regel.confirme;
+      const regelOk = !!(regel.ouvre && regel.zweiProzentRelu && regel.standardRelu);
       if (simOk && nonPersistant && decisionOk && regelOk) {
         gesteErgebnis(o, g, "PASS", lu, "Kostenmodell ändern/Standard herstellen, Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV non rejoués (hors budget de cette sonde)");
       } else {
@@ -229,7 +295,7 @@ export const probe = {
         if (!simOk) manque.push("Simulation (vorher/nachher) non lisible");
         if (!nonPersistant) manque.push("le rechargement montre une ligne B04 différente (la simulation aurait persisté, ou l'écran a changé pour une autre raison)");
         if (!decisionOk) manque.push("Entscheidung vorschlagen non posée/relue");
-        if (!regelOk) manque.push("Wirtschafts-Regel 2% vom Erlös non posée/relue, ou retour au standard non confirmé");
+        if (!regelOk) manque.push(regel.grund || "Wirtschafts-Regel 2% vom Erlös non posée/relue, ou retour au standard non relu");
         gesteErgebnis(o, g, "BLOCKED", lu, `${manque.join(" ; ")}. Kostenmodell ändern/Standard herstellen, Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV non rejoués (hors budget de cette sonde)`);
       }
     } catch (e) { gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300)); }

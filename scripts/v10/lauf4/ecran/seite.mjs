@@ -1,0 +1,497 @@
+// ============================================================
+//  LAUF 4 · K9 · AGIR ET LIRE DANS LA PAGE, PAR LES ANCRES DE LA MAISON (Wortlaut 540).
+//
+//  Ce que ce module reprend de la maison, au lieu de le réinventer :
+//    · l'ancre se cherche sous trois écritures, `[data-anker]`, `[data-testid]`
+//      et `#id` (selektorVon, scripts/v10/schirm/proben/_hauswahl.mjs) ;
+//    · une ancre proposée par le Drehbuch et résolue au LAUF 3 se lit par ses
+//      ancres réelles (docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json) ;
+//    · une liste de choix est une JosanWahl : bouton `.jw-knopf`, feuille
+//      `[role=listbox]` posée dans body, ancre `<ancre>.blatt`, options
+//      `[role=option]` avec `data-wert` depuis le 09.10 (JosanWahl.jsx:217) ;
+//      le libellé se compare par `treffer` (les sept niveaux de la maison) ;
+//      la feuille se referme par un second clic sur le bouton, jamais par
+//      Échap (blattZu, audit 9 du LAUF 3) ;
+//    · l'état de l'écran se lit par des classes, jamais par des mots :
+//      `nav.side-nav`, `.maapp`/`nav.tabbar`, `.pw-h1`, le formulaire e-mail
+//      plus mot de passe (schirmLesen, scripts/v10/gemeinsam.mjs:328) ;
+//    · un refus se lit dans `[data-testid=toast]` (data-typ ok|warn|err) ou
+//      sous une ancre `-refus` / `.refus` ; un bouton sans droit est absent,
+//      ou `disabled` avec son `title`.
+//  Ce que Playwright apporte : le clic est un vrai geste de souris (il émet
+//  pointerdown, que la Sentinelle et le garde de session écoutent), il attend
+//  que l'élément soit visible, stable et atteignable avant d'agir.
+//
+//  Les fonctions passées à `page.evaluate` sont AUTONOMES (Playwright envoie
+//  leur texte à la page) : aucune ne lit une variable de ce module.
+// ============================================================
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { selektorVon, treffer } from "../../schirm/proben/_hauswahl.mjs";
+import { adresseBauen, maAdresseBauen, MA_ADRESS_TABS } from "../../../../src/lib/navigation/adresse.js";
+import { RACINE } from "../geste-schema.mjs";
+
+// ------------------------------------------------------------
+//  L'ANCRE ET SA RÉSOLUTION
+// ------------------------------------------------------------
+let RESOLUTION = null;
+export function ankerResolution(datei = join(RACINE, "docs", "AUTOPILOT", "VT2609", "ANKER-RESOLUTION-LAUF3.json")) {
+  if (RESOLUTION) return RESOLUTION;
+  try { RESOLUTION = existsSync(datei) ? (JSON.parse(readFileSync(datei, "utf8")).resolues || {}) : {}; } catch { RESOLUTION = {}; }
+  return RESOLUTION;
+}
+
+/** Le sélecteur CSS d'une ancre (ou d'un sélecteur déjà écrit), résolution comprise. */
+export function ankerSelektor(anker, resolution = ankerResolution()) {
+  const a = String(anker || "").trim();
+  if (!a) throw new Error("ancre vide");
+  const echte = resolution && Array.isArray(resolution[a]) && resolution[a].length ? resolution[a] : [a];
+  return echte.map((x) => selektorVon(x)).join(",");
+}
+
+// ------------------------------------------------------------
+//  L'ADRESSE D'UN ÉCRAN (concept de navigation du 07.10, clause 407)
+// ------------------------------------------------------------
+/** Le lundi (date locale, minuit) de la semaine d'un jour AAAA-MM-JJ. */
+export function montagVon(tag) {
+  const [j, m, t] = String(tag).split("-").map(Number);
+  const d = new Date(j, m - 1, t);
+  const wt = (d.getDay() + 6) % 7;
+  d.setDate(d.getDate() - wt);
+  return d;
+}
+
+/**
+ * LA FORME DE LA MAISON. Les gestes convertis écrivent un écran comme un
+ * humain le dit : « durchfuehrung › Zeiterfassung » (la vue, puis le volet
+ * qu'on y ouvre), « ma-tab:plan » (un onglet du Mitarbeiter, le nom que
+ * l'inventaire donne à ses quinze onglets), « defizit (Wirtschaft) » (une
+ * précision entre parenthèses). Seule la VUE a une adresse : le volet et la
+ * précision n'en ont pas, et ils s'ouvrent par un pas (`klick` sur leur
+ * ancre). On les garde donc, nommés, au lieu de les perdre : un échec dira
+ * « volet Zeiterfassung » au lieu de « ancre absente ».
+ * Rend { kopf, volet } : la vue ou l'onglet, et ce qui la précisait.
+ */
+export function schirmForm(schirm) {
+  const roh = String(schirm == null ? "" : schirm).trim();
+  // La parenthèse se retire D'ABORD : elle peut elle-même porter un « › »
+  // (« antr (KOMMUNIKATION › Anträge) »), et la couper laisserait une tête
+  // ouverte que rien ne saurait lire.
+  const klammer = [];
+  const ohneKlammer = roh.replace(/\s*\(([^)]*)\)/g, (_, x) => { klammer.push(x.trim()); return ""; }).trim();
+  const teile = ohneKlammer.split("\u203a");                          // « › »
+  let kopf = teile[0].trim();
+  const volet = [teile.slice(1).join(" \u203a ").trim(), ...klammer].filter(Boolean).join(" \u203a ") || null;
+  // L'onglet du Mitarbeiter, sous ses trois écritures, ramené à sa forme adressable.
+  const tab = /^ma[-:/]([a-z]+)$/.exec(kopf) || /^ma-tab[-:/]([a-z]+)$/.exec(kopf);
+  if (tab && MA_ADRESS_TABS.includes(tab[1])) kopf = `ma/${tab[1]}`;
+  else kopf = kopf.replace(/^ma-tab[:/]/, "ma/");
+  return { kopf, volet };
+}
+
+/**
+ * Le chemin d'un écran, construit par les fonctions de l'app elles-mêmes
+ * (src/lib/navigation/adresse.js) :
+ *   "/…"                    chemin littéral
+ *   "ma/<onglet>"           un onglet du Mitarbeiter (/ma/plan, …)
+ *   "<vue>"                 un écran de la coque ; la semaine du jour du geste
+ *                           s'ajoute pour les écrans qui en portent une
+ *   { view, objekt }        un écran et la chose ouverte (kasten, akte, …)
+ * Rend { pfad, view } ; view vaut null pour un chemin littéral.
+ */
+export function schirmAdresse(schirm, tag) {
+  if (schirm && typeof schirm === "object") {
+    const view = String(schirm.view || schirm.schirm || "");
+    return { pfad: adresseBauen({ view, montag: montagVon(tag), objekt: schirm.objekt || null }), view, volet: schirm.volet || null };
+  }
+  const roh = String(schirm == null ? "" : schirm).trim();
+  if (!roh) throw new Error("écran non nommé");
+  if (roh.startsWith("/")) return { pfad: roh, view: null, volet: null };
+  const { kopf, volet } = schirmForm(roh);
+  if (!kopf) throw new Error(`écran non nommé (« ${roh} »)`);
+  const ma = /^ma[/:]([a-z]+)$/.exec(kopf);
+  if (ma) {
+    if (!MA_ADRESS_TABS.includes(ma[1])) throw new Error(`onglet du Mitarbeiter sans adresse : ${ma[1]} (les sept adressables : ${MA_ADRESS_TABS.join(", ")})`);
+    return { pfad: maAdresseBauen(ma[1]), view: `ma/${ma[1]}`, volet };
+  }
+  const pfad = adresseBauen({ view: kopf, montag: montagVon(tag) });
+  if (pfad === "/") throw new Error(`écran illisible : « ${roh} »`);
+  return { pfad, view: kopf, volet };
+}
+
+// ------------------------------------------------------------
+//  LE RELEVÉ DE LA PAGE, en un seul aller-retour (pour la cause d'un échec)
+// ------------------------------------------------------------
+/**
+ * Autonome : s'exécute DANS la page. `a` = { schirmSel, objektSel, objektText }.
+ * Rend { sitzung, schirm, schicht, objekt } au format d'ursacheBenennen.
+ */
+export function befundInDerSeite(a) {
+  const q = (s) => { try { return s ? Array.from(document.querySelectorAll(s)) : []; } catch (e) { return []; } };
+  const sichtbar = (el) => !!el && el.getClientRects().length > 0;
+  const norm = (x) => String(x || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const formulare = q("form");
+  const anmelde = formulare.some((f) => f.querySelector("input[type=email]") && f.querySelector("input[type=password]"));
+  const haus = !!document.querySelector("nav.side-nav") || !!document.querySelector(".maapp, nav.tabbar");
+  const profilwahl = !!document.querySelector(".pw-h1");
+  const laedt = !!document.querySelector("#boot0, .boot");
+  let jeton = false;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (/^sb-.+-auth-token$/.test(k || "")) jeton = String(localStorage.getItem(k) || "").indexOf("access_token") >= 0;
+    }
+  } catch (e) { /* stockage fermé */ }
+  const warteschlange = q(".off-leiste").filter(sichtbar).length > 0;
+  let sitzung;
+  if (anmelde) sitzung = { lebt: false, grund: "le formulaire de connexion est à l'écran" };
+  else if (!jeton) sitzung = { lebt: false, grund: "aucun jeton sb-*-auth-token dans la page" };
+  else if (warteschlange) sitzung = { lebt: false, grund: "des écritures attendent dans la file hors ligne (session expirée au moment de l'écriture ?)" };
+  else if (haus || profilwahl) sitzung = { lebt: true, grund: profilwahl ? "Profil wählen" : "la maison est rendue" };
+  else sitzung = { lebt: false, grund: laedt ? "l'app charge encore (Wird geladen)" : "ni maison, ni formulaire : écran indécis" };
+
+  const ziele = q(a.objektSel);
+  const schirmEl = a.schirmSel ? q(a.schirmSel).filter(sichtbar) : [];
+  let schirm;
+  if (profilwahl) schirm = { da: false, grund: "« Profil wählen » n'est pas traversé" };
+  else if (a.schirmSel) schirm = { da: schirmEl.length > 0, grund: schirmEl.length ? "écran présent" : `ancre de l'écran absente (${a.schirmSel})`, pfad: location.pathname };
+  else schirm = { da: haus, grund: haus ? "la maison est rendue" : "la maison n'est pas rendue", pfad: location.pathname };
+
+  const enthaeltZiel = (hulle) => ziele.some((z) => hulle.contains(z));
+  const blatt = q(".jw-blatt").filter(sichtbar).find((b) => !enthaeltZiel(b));
+  const modal = q(".modal-bg").filter(sichtbar).find((m) => !enthaeltZiel(m));
+  const warnung = q('[data-anker="sitzung.warnung"]').filter(sichtbar)[0];
+  let schicht = { offen: false };
+  if (warnung) schicht = { offen: true, art: "avertissement de fin de session", anker: "sitzung.warnung" };
+  else if (blatt) schicht = { offen: true, art: "feuille JosanWahl", anker: blatt.getAttribute("data-anker") || blatt.id || "" };
+  else if (modal) schicht = { offen: true, art: "fenêtre par-dessus l'écran", anker: (modal.querySelector(".modal-h") || {}).textContent || "" };
+  else if (laedt) schicht = { offen: true, art: "voile de chargement", anker: "#boot0/.boot" };
+
+  let objekt = { da: true, grund: "aucun objet demandé" };
+  if (a.objektSel) {
+    const vis = ziele.filter(sichtbar);
+    const mitText = a.objektText ? vis.filter((z) => norm(z.textContent).indexOf(norm(a.objektText)) >= 0) : vis;
+    objekt = mitText.length
+      ? { da: true, grund: `${mitText.length} élément(s)` }
+      : { da: false, grund: ziele.length ? (a.objektText ? `aucun élément ne porte « ${a.objektText} »` : "présent mais invisible") : `ancre absente (${a.objektSel})` };
+  }
+  return { sitzung, schirm, schicht, objekt };
+}
+
+/** Le relevé, du côté de Node. */
+export async function befundLesen(page, { schirmSel = null, objektSel = null, objektText = null } = {}) {
+  try { return await page.evaluate(befundInDerSeite, { schirmSel, objektSel, objektText }); }
+  catch (e) { return { sitzung: { lebt: false, grund: `page illisible : ${String(e.message || e).slice(0, 120)}` } }; }
+}
+
+// ------------------------------------------------------------
+//  LIRE UNE ANCRE
+// ------------------------------------------------------------
+/** Autonome : ce que montre chaque élément d'un sélecteur. */
+export function ankerInDerSeite(sel) {
+  let els = [];
+  try { els = Array.from(document.querySelectorAll(sel)); } catch (e) { return { anzahl: 0, fehler: String(e.message || e), elemente: [] }; }
+  const t = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  return {
+    anzahl: els.length,
+    elemente: els.slice(0, 20).map((el) => ({
+      sichtbar: el.getClientRects().length > 0,
+      text: t(el.textContent).slice(0, 300),
+      wert: el.getAttribute("data-wert") != null ? el.getAttribute("data-wert") : ("value" in el && typeof el.value === "string" ? el.value : null),
+      anzeige: el.classList && el.classList.contains("jw-knopf") ? t((el.querySelector(".jw-wert") || {}).textContent) : null,
+      zustand: {
+        disabled: !!el.disabled || el.getAttribute("aria-disabled") === "true",
+        selected: el.getAttribute("aria-selected"), checked: el.getAttribute("aria-checked") || (typeof el.checked === "boolean" ? String(el.checked) : null),
+        pressed: el.getAttribute("aria-pressed"), expanded: el.getAttribute("aria-expanded"),
+        status: el.getAttribute("data-status") || el.getAttribute("data-zustand") || el.getAttribute("data-typ"),
+        label: el.getAttribute("aria-label"), titel: el.getAttribute("title"),
+        klassen: el.className && typeof el.className === "string" ? el.className : "",
+      },
+    })),
+  };
+}
+
+export async function ankerLesen(page, anker) {
+  const sel = ankerSelektor(anker);
+  return { sel, ...(await page.evaluate(ankerInDerSeite, sel)) };
+}
+
+const norm = (x) => String(x == null ? "" : x).normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+
+/** Un nombre lu à l'allemande (« 1.234,56 € ») ou à l'anglaise ; null sinon. */
+export function zahlLesen(text) {
+  const m = String(text || "").replace(/−/g, "-").match(/-?\d[\d.\s']*(?:,\d+)?|-?\d+(?:\.\d+)?/);
+  if (!m) return null;
+  let s = m[0].replace(/[\s']/g, "");
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^\-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Un élément lu porte-t-il la valeur attendue ? `wert` : un nombre (comparé à
+ * 0,005 près, lu à l'allemande), une chaîne (égalité après normalisation, sur
+ * le texte, la valeur, ou l'affichage d'une JosanWahl), ou { enthaelt }.
+ */
+export function wertPasst(el, wert) {
+  if (wert === undefined) return true;
+  const kandidaten = [el.text, el.wert, el.anzeige].filter((x) => x != null);
+  if (typeof wert === "number") return kandidaten.some((k) => { const z = zahlLesen(k); return z != null && Math.abs(z - wert) < 0.005; });
+  if (wert && typeof wert === "object" && "enthaelt" in wert) return kandidaten.some((k) => norm(k).includes(norm(wert.enthaelt)));
+  return kandidaten.some((k) => norm(k) === norm(wert));
+}
+
+/** L'état attendu (« bestätigt », « disabled », « selected »…) se lit dans les attributs, jamais dans un mot seul. */
+export function zustandPasst(el, zustand) {
+  if (zustand === undefined) return true;
+  const z = norm(zustand);
+  const s = el.zustand || {};
+  if (z === "disabled" || z === "deaktiviert") return !!s.disabled;
+  if (z === "enabled" || z === "aktiv") return !s.disabled;
+  if (["selected", "checked", "pressed", "expanded"].includes(z)) return s[z] === "true";
+  if (z === "sichtbar" || z === "visible") return !!el.sichtbar;
+  const klassen = norm(s.klassen).split(" ");
+  return norm(s.status) === z || klassen.includes(z) || norm(s.label).includes(z) || norm(s.titel).includes(z);
+}
+
+/**
+ * Une assertion qui réessaie jusqu'à son délai : « Wird geladen » n'est pas un
+ * sol vide. `pruefung` rend { ok, ... } ; on rend le dernier relevé.
+ */
+export async function wiederholtPruefen(pruefung, { timeoutMs = 15000, taktMs = 400, warten = (ms) => new Promise((r) => setTimeout(r, ms)), jetzt = () => Date.now() } = {}) {
+  const ende = jetzt() + timeoutMs;
+  let letzt = null;
+  for (let i = 0; ; i++) {
+    try { letzt = await pruefung(i); } catch (e) { letzt = { ok: false, fehler: String(e.message || e) }; }
+    if (letzt && letzt.ok) return { ...letzt, versuche: i + 1 };
+    if (jetzt() >= ende) return { ...(letzt || { ok: false }), versuche: i + 1 };
+    await warten(taktMs);
+  }
+}
+
+/** La lecture d'un lecteur de `lesen` : l'ancre présente, visible, avec la valeur et l'état attendus. */
+export async function lesenPruefen(page, leser, opts = {}) {
+  return wiederholtPruefen(async () => {
+    const r = await ankerLesen(page, leser.anker);
+    const vis = r.elemente.filter((e) => e.sichtbar);
+    const passend = vis.filter((e) => wertPasst(e, leser.wert) && zustandPasst(e, leser.zustand));
+    return {
+      ok: passend.length > 0, sel: r.sel, anzahl: r.anzahl, sichtbar: vis.length,
+      gelesen: (passend[0] || vis[0] || r.elemente[0] || null),
+    };
+  }, opts);
+}
+
+// ------------------------------------------------------------
+//  AGIR
+// ------------------------------------------------------------
+/** Le premier élément VISIBLE d'une ancre, ou null. */
+async function sichtbaresElement(page, anker, timeoutMs) {
+  const loc = page.locator(ankerSelektor(anker));
+  try { await loc.first().waitFor({ state: "attached", timeout: timeoutMs }); } catch { return null; }
+  const n = await loc.count();
+  for (let i = 0; i < n; i++) if (await loc.nth(i).isVisible()) return loc.nth(i);
+  return null;
+}
+
+/** Ce que l'action montre avant qu'on la touche : présente, visible, désactivée, son title. */
+export async function aktionLesen(page, anker, { timeoutMs = 8000 } = {}) {
+  const el = await sichtbaresElement(page, anker, timeoutMs);
+  if (!el) {
+    const r = await ankerLesen(page, anker).catch(() => ({ anzahl: 0 }));
+    return { da: r.anzahl > 0, sichtbar: false };
+  }
+  const z = await el.evaluate((e) => ({ deaktiviert: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "", jw: e.classList.contains("jw-knopf"), tag: e.tagName }));
+  return { da: true, sichtbar: true, ...z };
+}
+
+export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000 } = {}) {
+  const el = await sichtbaresElement(page, anker, timeoutMs);
+  if (!el) return { ok: false, art: "absent", grund: `ancre ${anker} absente ou invisible` };
+  const z = await el.evaluate((e) => ({ aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "" }));
+  if (z.aus) return { ok: false, art: "deaktiviert", grund: z.titel || "action désactivée" };
+  if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
+  return { ok: true, art: doppelt ? "doppelklick" : "klick" };
+}
+
+export async function fuellen(page, anker, wert, { timeoutMs = 8000 } = {}) {
+  const el = await sichtbaresElement(page, anker, timeoutMs);
+  if (!el) return { ok: false, art: "absent", grund: `champ ${anker} absent ou invisible` };
+  const z = await el.evaluate((e) => ({ jw: e.classList.contains("jw-knopf") || !!e.querySelector(".jw-knopf"), tag: e.tagName, aus: !!e.disabled }));
+  if (z.jw) return { ok: false, art: "hauswahl", grund: `${anker} est une JosanWahl : « waehle », pas « fuelle »` };
+  if (z.tag === "SELECT") return { ok: false, art: "nativ", grund: `${anker} est une liste native : « waehle », pas « fuelle »` };
+  if (z.aus) return { ok: false, art: "deaktiviert", grund: "champ désactivé" };
+  await el.fill(String(wert), { timeout: timeoutMs });
+  await el.blur();                 // les onBlur de l'app écrivent (NamensWahl, Kasten)
+  return { ok: true, art: "feld" };
+}
+
+/**
+ * Choisir dans une liste : JosanWahl ou <select>. `ziel` : un libellé, un
+ * rang (nombre), une liste de fragments, ou { wert } (data-wert, égalité stricte).
+ */
+export async function waehlen(page, anker, ziel, { timeoutMs = 8000 } = {}) {
+  const el = await sichtbaresElement(page, anker, timeoutMs);
+  if (!el) return { ok: false, art: null, grund: `liste ${anker} absente ou invisible` };
+  const f = await el.evaluate((e) => {
+    const k = e.classList.contains("jw-knopf") ? e : e.querySelector(".jw-knopf");
+    return { tag: e.tagName, jw: !!k, aus: !!(k || e).disabled, anker: (k || e).getAttribute("data-anker") || "", offen: k ? k.getAttribute("aria-expanded") === "true" : false };
+  });
+  if (f.tag === "SELECT") {
+    const optionen = await el.evaluate((s) => Array.from(s.options).map((o) => ({ wert: o.value, text: o.textContent.replace(/\s+/g, " ").trim(), gesperrt: o.disabled })));
+    const t = ziel && typeof ziel === "object" && !Array.isArray(ziel) && "wert" in ziel
+      ? { i: optionen.findIndex((o) => String(o.wert) === String(ziel.wert)), niveau: "wert" }
+      : treffer(optionen, ziel, "nativ");
+    if (t.i < 0) return { ok: false, art: "nativ", grund: `option absente : ${JSON.stringify(ziel)} parmi ${optionen.slice(0, 12).map((o) => o.text).join(" | ")}` };
+    if (optionen[t.i].gesperrt) return { ok: false, art: "nativ", grund: `option gesperrt : ${optionen[t.i].text}` };
+    await el.selectOption({ index: t.i });
+    return { ok: true, art: "nativ", treffer: t.niveau, text: optionen[t.i].text };
+  }
+  if (!f.jw) return { ok: false, art: null, grund: `${anker} n'est ni une JosanWahl ni une liste native` };
+  if (f.aus) return { ok: false, art: "hauswahl", grund: "liste désactivée (Gesperrt)" };
+  const knopf = (await el.evaluate((e) => e.classList.contains("jw-knopf"))) ? el : el.locator(".jw-knopf").first();
+  if (!f.offen) await knopf.click({ timeout: timeoutMs });
+  // La feuille : par son ancre, sinon par l'aria-controls du bouton ouvert ; jamais « la première .jw-blatt ».
+  const blattSel = f.anker ? `[data-anker="${f.anker.replace(/"/g, '\\"')}.blatt"]` : null;
+  let blatt = null;
+  const ende = Date.now() + timeoutMs;
+  while (!blatt && Date.now() < ende) {
+    const sel = blattSel || await knopf.evaluate((k) => { const id = k.getAttribute("aria-controls"); return id ? `[id="${id.replace(/"/g, '\\"')}"]` : null; });
+    if (sel && await page.locator(sel).count()) blatt = page.locator(sel).first();
+    else await new Promise((r) => setTimeout(r, 120));
+  }
+  const zu = async () => { if ((await knopf.getAttribute("aria-expanded")) === "true") await knopf.click().catch(() => {}); };
+  if (!blatt) { await zu(); return { ok: false, art: "hauswahl", grund: "la feuille ne s'est pas ouverte" }; }
+  const zeilen = blatt.locator('[role="option"]');
+  const optionen = await zeilen.evaluateAll((zs) => zs.map((z) => ({ wert: z.getAttribute("data-wert"), text: ((z.querySelector(".jw-zeile-t") || z).textContent || "").replace(/\s+/g, " ").trim(), gesperrt: !!z.disabled })));
+  if (!optionen.length) { await zu(); return { ok: false, art: "hauswahl", grund: "feuille vide (Nichts zur Auswahl)" }; }
+  const t = ziel && typeof ziel === "object" && !Array.isArray(ziel) && "wert" in ziel
+    ? { i: optionen.findIndex((o) => o.wert != null && String(o.wert) === String(ziel.wert)), niveau: "wert" }
+    : treffer(optionen, ziel, "hauswahl");
+  if (t.i < 0) { await zu(); return { ok: false, art: "hauswahl", grund: `option absente : ${JSON.stringify(ziel)} parmi ${optionen.slice(0, 12).map((o) => o.text).join(" | ")}` }; }
+  if (optionen[t.i].gesperrt) { await zu(); return { ok: false, art: "hauswahl", grund: `option gesperrt : ${optionen[t.i].text}` }; }
+  await zeilen.nth(t.i).click({ timeout: timeoutMs });
+  // Le clic n'est pas l'état : relire le bouton.
+  const relu = await wiederholtPruefen(async () => {
+    const r = await knopf.evaluate((k) => ({ anzeige: ((k.querySelector(".jw-wert") || k).textContent || "").replace(/\s+/g, " ").trim(), offen: k.getAttribute("aria-expanded") === "true" }));
+    return { ok: !r.offen && r.anzeige.replace(/\s+/g, " ").trim() === optionen[t.i].text, ...r };
+  }, { timeoutMs: 3500, taktMs: 150 });
+  if (!relu.ok) return { ok: false, art: "hauswahl", grund: `le bouton affiche « ${relu.anzeige} » au lieu de « ${optionen[t.i].text} »` };
+  return { ok: true, art: "hauswahl", treffer: t.niveau, text: optionen[t.i].text, wert: optionen[t.i].wert };
+}
+
+/** Le refus affiché après un geste : un toast warn/err, ou une ancre -refus visible. */
+export function refusInDerSeite() {
+  const t = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  const toasts = (window.__rzToasts || []).filter((x) => x.typ === "err" || x.typ === "warn").map((x) => x.text);
+  const jetzt = Array.from(document.querySelectorAll('[data-testid="toast"]')).filter((e) => ["err", "warn"].includes(e.getAttribute("data-typ"))).map((e) => t(e.textContent));
+  const unter = Array.from(document.querySelectorAll('[data-anker$="-refus"], [data-anker$=".refus"], [data-testid$="-refus"]')).filter((e) => e.getClientRects().length > 0 && t(e.textContent)).map((e) => t(e.textContent));
+  const alle = [...new Set([...toasts, ...jetzt, ...unter])];
+  return alle.length ? alle.join(" · ").slice(0, 400) : null;
+}
+
+// ------------------------------------------------------------
+//  ARRIVER, NAVIGUER, ATTENDRE LES ÉCRITURES
+// ------------------------------------------------------------
+/**
+ * Le guetteur de toasts, posé par addInitScript dans chaque document : un
+ * refus vit trois secondes, il faut l'avoir vu passer (même logique que
+ * rzToastWache, scripts/v10/schirm/proben/_rz-el-gemeinsam.mjs:163).
+ */
+export const TOAST_QUELLE = `(() => {
+  if (window.__rzToastsAn) return; window.__rzToastsAn = true; window.__rzToasts = [];
+  const nimm = (el) => { if (!el || el.nodeType !== 1 || !el.matches || !el.matches("[data-testid=toast]")) return;
+    window.__rzToasts.push({ typ: el.getAttribute("data-typ") || "", text: (el.textContent || "").replace(/\\s+/g, " ").trim() }); };
+  const beobachten = () => { const w = document.body || document.documentElement;
+    if (!w) { document.addEventListener("DOMContentLoaded", beobachten, { once: true }); return; }
+    new MutationObserver((muts) => { for (const m of muts) for (const n of m.addedNodes) { nimm(n);
+      if (n.querySelectorAll) for (const e of n.querySelectorAll("[data-testid=toast]")) nimm(e); } }).observe(w, { childList: true, subtree: true }); };
+  beobachten();
+})();`;
+
+/** Les toasts vus depuis le dernier appel (et vide la boîte). */
+export async function toastsHolen(page) {
+  return page.evaluate(() => { const l = window.__rzToasts || []; window.__rzToasts = []; return l; }).catch(() => []);
+}
+
+/** Autonome : l'écran a-t-il fini de se poser ? (la maison, la porte du profil, ou le formulaire) */
+export function hausInDerSeite() {
+  const formulare = Array.from(document.querySelectorAll("form"));
+  return {
+    haus: !!document.querySelector("nav.side-nav") || !!document.querySelector(".maapp, nav.tabbar"),
+    profilwahl: !!document.querySelector(".pw-h1"),
+    tiles: document.querySelectorAll("button.pw-tile").length,
+    formular: formulare.some((f) => f.querySelector("input[type=email]") && f.querySelector("input[type=password]")),
+    laedt: !!document.querySelector("#boot0, .boot"),
+    pfad: location.pathname,
+  };
+}
+
+/**
+ * Amène la page dans l'app, sur `pfad`, au premier passage : goto, attente de
+ * la maison (jusqu'à 90 s : le premier chargement d'un paquet est long),
+ * porte « Profil wählen » traversée si une seule tuile s'offre, puis un geste
+ * neutre au clavier (Maj) qui ferme la fenêtre de chargement de la Sentinelle
+ * (src/lib/sentinelle.js écoute pointerdown et keydown sur document) sans rien
+ * toucher de l'app. Rend { ok, grund }.
+ */
+export async function ankommen(page, basisUrl, pfad, { timeoutMs = 90000 } = {}) {
+  const url = new URL(pfad || "/", basisUrl).toString();
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: timeoutMs });
+  const r = await wiederholtPruefen(async () => {
+    const h = await page.evaluate(hausInDerSeite);
+    return { ok: h.haus || h.profilwahl || h.formular, ...h };
+  }, { timeoutMs, taktMs: 500 });
+  if (r.formular) return { ok: false, ursache: "sitzung", grund: "le formulaire de connexion est à l'écran : l'état de session ne porte plus de session vivante" };
+  if (!r.ok) return { ok: false, ursache: "schirm", grund: `l'app ne s'est pas posée en ${Math.round(timeoutMs / 1000)} s (chargement : ${r.laedt ? "oui" : "non"})` };
+  if (r.profilwahl && !r.haus) {
+    if (r.tiles !== 1) return { ok: false, ursache: "schirm", grund: `« Profil wählen » offre ${r.tiles} tuiles : le profil à choisir n'est pas nommé` };
+    await page.locator("button.pw-tile").first().click();
+    const h = await wiederholtPruefen(async () => { const x = await page.evaluate(hausInDerSeite); return { ok: x.haus, ...x }; }, { timeoutMs: 30000, taktMs: 500 });
+    if (!h.ok) return { ok: false, ursache: "schirm", grund: "« Profil wählen » traversé, la maison ne s'est pas posée" };
+  }
+  await page.keyboard.press("Shift").catch(() => {});
+  return { ok: true, grund: "maison posée" };
+}
+
+/** Autonome : aller à une adresse comme le fait le bouton Retour (popstate), sans recharger. */
+export function geheInDerSeite(pfad) {
+  if (location.pathname === pfad) return "schon";
+  history.pushState({ josanOrt: pfad }, "", pfad + location.search);
+  window.dispatchEvent(new PopStateEvent("popstate", { state: { josanOrt: pfad } }));
+  return "push";
+}
+
+/**
+ * Aller à l'écran `pfad`. La relecture de l'adresse passe par `go`, qui juge
+ * les droits ; un refus garde l'écran courant, montre un toast et réécrit
+ * l'adresse après 1,5 s (App.jsx:4636-4665). On attend donc 2 s que
+ * l'adresse TIENNE avant de dire l'écran ouvert. Rend { ok, grund }.
+ */
+export async function navigieren(page, pfad, { haltenMs = 2000, warten = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const art = await page.evaluate(geheInDerSeite, pfad);
+  if (art === "schon") return { ok: true, grund: `déjà sur ${pfad}` };
+  await warten(haltenMs);
+  const jetzt = await page.evaluate(() => location.pathname);
+  if (jetzt === pfad || jetzt.startsWith(pfad + "/")) return { ok: true, grund: `écran ${pfad}` };
+  const toasts = await toastsHolen(page);
+  const refus = toasts.filter((t) => t.typ === "err" || t.typ === "warn").map((t) => t.text).join(" · ");
+  return { ok: false, ursache: "schirm", grund: `l'adresse ${pfad} n'a pas tenu (l'app est sur ${jetzt})${refus ? ` : « ${refus} »` : ""}` };
+}
+
+/** Autonome : ce profil voit-il cette entrée de menu ? (les entrées sont toujours dans le DOM, repliées ou non) */
+export function menueHatInDerSeite(view) {
+  if (!view) return true;
+  const ma = /^ma\/([a-z]+)$/.exec(view);
+  if (ma) return !!document.querySelector(`[data-anker="ma-tab-${ma[1]}"]`) || !!document.querySelector(".maapp");
+  return !!document.querySelector(`[data-view="${view}"]`);
+}
+
+/** Attend que les écritures en vol de l'app retombent à zéro (window.__josanInFlight, ZAEHLER_QUELLE). */
+export async function schreibungenAbwarten(page, { timeoutMs = 90000 } = {}) {
+  return wiederholtPruefen(async () => {
+    const n = await page.evaluate(() => (typeof window.__josanInFlight === "number" ? window.__josanInFlight : null));
+    return { ok: n === 0, inFlight: n };
+  }, { timeoutMs, taktMs: 500 });
+}

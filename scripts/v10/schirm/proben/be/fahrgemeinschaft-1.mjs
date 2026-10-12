@@ -184,6 +184,7 @@ import { naviZu } from "../_a9-navi.mjs";
 import { tagSetzen, segmentZu, baustellenAngeboten, analysieren, warumNichts,
   bestaetigen as vorschlagBestaetigen, toasts, KOLLISION } from "../_rz-fg-gemeinsam.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT.
@@ -1911,7 +1912,7 @@ const papierkorbLesen = (page) => page.evaluate(() => {
 /** Remplit le formulaire (sans le motif du 2e vehicule) et rend ce qui a ete
  *  pose, plus la lecture du formulaire AU REPOS et APRES le chantier. */
 async function fahrtFormularFuellen(page, bs, ort, zeit, sekunden = 8) {
-  const form = await neueFahrtLesen(page);
+  const form = await neueFahrtLesen(page, { optionen: true });
   if (!form.da) return { ok: false, grund: form.grund, form };
   if (form.selects.length < 2 || form.texte.length < 4) {
     return { ok: false, form,
@@ -2157,26 +2158,61 @@ async function fahrtLauf(page, o, g, bs, zeit, lu) {
 //  `type=number`, les deux selecteurs a ce que leurs OPTIONS contiennent, et
 //  les champs libres a leur ordre dans le document.
 // ------------------------------------------------------------
-const neueFahrtLesen = (page) => page.evaluate(() => {
+// AUDIT DU 08.10.2026 (lot 1) · FAHRER ET FAHRZEUG SONT DES JOSANWAHL
+// (FahrgemeinschaftBereich.jsx l.522 et l.527, clause 459). `.fgrid select`
+// ne trouvait plus rien : « 0 selecteur(s) » et le formulaire sortait
+// BLOCKED sur un ecran sain. Les deux listes se comptent par leur bouton
+// `.jw-knopf` ; leurs options ne se lisent que feuille ouverte (sur demande,
+// `optionen: true`, pas dans les attentes qui relisent en boucle). Leur
+// valeur n est pas dans le DOM : sur la liste Fahrzeug, le rang 0 est
+// « — Fahrzeug — » (valeur vide), le rang 1 « Privatauto » (valeur
+// `privat`), les plaques suivent ; sur la liste Fahrer, le rang 0 est
+// « — Fahrer — ». C est ce que `wert` rend, pour que les filtres d avant
+// gardent leur sens.
+const neueFahrtLesenRoh = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sec = [...document.querySelectorAll("section.sec")]
     .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🚗");
   if (!sec) return { da: false, grund: "aucune section « 🚗 » a l ecran : le segment Fahrten n est pas ouvert" };
   const c = [...sec.querySelectorAll(".uk-karte")].find((x) => n((x.querySelector(".uk-name") || {}).innerText).startsWith("+"));
   if (!c) return { da: false, grund: "la carte « + Neue Fahrt » n est pas rendue (droit d ecriture du domaine ?)" };
+  document.querySelectorAll("[data-be-ziel=\"fg-neue-fahrt\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+  c.setAttribute("data-be-ziel", "fg-neue-fahrt");
   const lab = (el) => { const l = el.closest("label"); return l ? n(l.innerText).split(" ").slice(0, 6).join(" ") : ""; };
   const knopf = c.querySelector(".fakt button.btn-prim");
+  const nativ = [...c.querySelectorAll(".fgrid select")];
   return {
     da: true,
     titel: n((c.querySelector(".uk-name") || {}).innerText),
-    selects: [...c.querySelectorAll(".fgrid select")].map((s, i) => ({ i, label: lab(s),
-      optionen: [...s.options].map((op) => ({ wert: op.value, text: n(op.text), aus: !!op.disabled })) })),
+    selects: nativ.length
+      ? nativ.map((s, i) => ({ i, art: "nativ", label: lab(s),
+        optionen: [...s.options].map((op) => ({ wert: op.value, text: n(op.text), aus: !!op.disabled })) }))
+      : [...c.querySelectorAll(".fgrid .jw-knopf")].map((k, i) => ({ i, art: "hauswahl", label: lab(k),
+        gewaehlt: n((k.querySelector(".jw-wert") || {}).innerText), optionen: [] })),
     texte: [...c.querySelectorAll('.fgrid input:not([type="number"])')].map((x, i) => ({ i, label: lab(x),
       liste: x.getAttribute("list") || "", wert: String(x.value || "") })),
     zahlen: [...c.querySelectorAll('.fgrid input[type="number"]')].map((x, i) => ({ i, label: lab(x), wert: String(x.value || "") })),
     knopf: knopf ? { text: n(knopf.innerText), aus: !!knopf.disabled } : null,
   };
 });
+
+const FG_WAHL_WURZEL = "[data-be-ziel=\"fg-neue-fahrt\"] .fgrid";
+
+/** Le formulaire, et, sur demande, les options des deux listes de la maison
+ *  (feuille ouverte puis refermee, liste par liste). */
+async function neueFahrtLesen(page, { optionen = false } = {}) {
+  const r = await neueFahrtLesenRoh(page);
+  if (!r.da || !optionen) return r;
+  for (const s of r.selects) {
+    if (s.art !== "hauswahl") continue;
+    const o = await wahlOptionenLesen(page, { innerhalb: FG_WAHL_WURZEL, index: s.i });
+    if (!o.ok) { s.grund = o.grund; continue; }
+    // Rang 0 = l invite (valeur vide) ; sur la liste Fahrzeug, rang 1 = Privatauto.
+    s.optionen = o.optionen.map((op, j) => ({
+      wert: j === 0 ? "" : (s.i === 1 && j === 1 ? "privat" : op.text), text: op.text, aus: !!op.gesperrt, rang: j }));
+  }
+  return r;
+}
 
 /** Pose une valeur dans le formulaire de la Fahrt neuve.
  *   · "baustelle" : l input qui porte `list="fg-baustellen"` ;
@@ -2186,7 +2222,26 @@ const neueFahrtLesen = (page) => page.evaluate(() => {
  *                   vehicule quand il parait) ;
  *   · "option"    : l option qui porte EXACTEMENT ce texte, dans celui des
  *                   deux selecteurs qui la possede. */
-const fahrtFeldSetzen = (page, was, wert, idx = 0) => page.evaluate(({ was, wert, idx }) => {
+async function fahrtFeldSetzen(page, was, wert, idx = 0) {
+  if (was !== "option") return fahrtFeldSetzenRoh(page, was, wert, idx);
+  // Audit lot 1 : sur la forme de la maison, l option se cherche dans les
+  // deux listes (texte EXACT, ou debut de texte comme avant), puis se pose par
+  // son rang et se relit sur le bouton.
+  const form = await neueFahrtLesen(page, { optionen: true });
+  if (!form.da) return { ok: false, grund: form.grund };
+  if (!form.selects.length || form.selects[0].art !== "hauswahl") return fahrtFeldSetzenRoh(page, was, wert, idx);
+  const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  for (const s of form.selects) {
+    const op = (s.optionen || []).find((x) => nn(x.text) === nn(wert)) || (s.optionen || []).find((x) => nn(x.text).startsWith(nn(wert)));
+    if (!op) continue;
+    if (op.aus) return { ok: false, grund: `l option « ${op.text} » est fermee` };
+    const r = await waehlen(page, null, { innerhalb: FG_WAHL_WURZEL, index: s.i }, op.rang, { marke: `fg-neue-fahrt-${s.i}` });
+    return r.ok ? { ok: true, gelesen: r.text, art: r.art } : { ok: false, grund: r.grund };
+  }
+  return { ok: false, grund: `aucun selecteur du formulaire n offre « ${wert} »` };
+}
+
+const fahrtFeldSetzenRoh = (page, was, wert, idx = 0) => page.evaluate(({ was, wert, idx }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sec = [...document.querySelectorAll("section.sec")]
     .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🚗");

@@ -186,6 +186,7 @@ import { fileURLToPath } from "node:url";
 import { warten, schreibungenAbwarten, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 // 24.09.2026 — le vehicule d essai, son conducteur et son permis (lot 1), et
 // la fiche du proces-verbal (lot 4) : voir « LE VEHICULE D ESSAI DU BLOC ».
 import { fahrerWaehlen, KZ_PRUEF, BASIS_FAHRZEUG, fahrzeugSichern, fuehrerscheinSichern } from "./fuhrpark-1.mjs";
@@ -333,12 +334,16 @@ const FN_KARTE_LESEN = new Function("k", `${KARTE_SUCHE}
     const r = it.getBoundingClientRect();
     const innen = it.classList && it.classList.contains("kf-item") ? it : it.querySelector(".kf-item");
     const sel = it.querySelector(".kf-lt-form select");
+    // Audit lot 1 : le Fahrer est une JosanWahl (FuhrparkBereich.jsx l.819) ;
+    // sa valeur (l id) n est pas dans le DOM, seul son libelle l est.
+    const jw = sel ? null : it.querySelector(".kf-lt-form .jw-knopf");
     return {
       klassen: (innen || it).className,
       text: nn(it.innerText).slice(0, 320),
       titel: nn((it.querySelector(".kf-item-t") || {}).innerText),
       chips: [...it.querySelectorAll(".kf-chip")].map((c) => nn(c.innerText)),
-      fahrer_select: sel ? { wert: sel.value, label: sel.selectedOptions[0] ? nn(sel.selectedOptions[0].textContent) : null } : null,
+      fahrer_select: sel ? { wert: sel.value, label: sel.selectedOptions[0] ? nn(sel.selectedOptions[0].textContent) : null }
+        : jw ? { wert: null, label: nn((jw.querySelector(".jw-wert") || {}).innerText), art: "hauswahl" } : null,
       knoepfe: [...it.querySelectorAll("button, [role=button]")]
         .map((b) => ({ text: nn(b.innerText), aus: !!b.disabled, tag: b.tagName.toLowerCase() })),
       im_bild: r.width > 0 && r.height > 0,
@@ -637,12 +642,21 @@ const postfachLesen = (page) => page.evaluate(() => {
   const m = document.querySelector(".modal-bg .modal.ma-mat-sheet") || document.querySelector(".modal-bg .modal");
   if (!m) return null;
   const sel = m.querySelector("select");
+  // AUDIT DU 08.10.2026 (lot 1) : l Art est une JosanWahl (FuhrparkBereich.jsx
+  // l.1058) ; sa valeur n est pas dans le DOM. Ses options suivent DOK_ARTEN
+  // (l.962), que voici, et la valeur se retrouve par le libelle ALLEMAND.
+  const DOK = [["uebergabeprotokoll", "Übergabeprotokoll (unterschrieben)"], ["fahrzeugschein", "Fahrzeugschein"],
+    ["versicherung", "Versicherung"], ["tuev", "TÜV / HU-Bericht"], ["adac", "ADAC-Ausweis"],
+    ["rechnung", "Rechnung / Werkstatt"], ["sonstiges", "Sonstiges"]];
+  const jw = sel ? null : m.querySelector(".kf-lt-akt .jw-knopf");
+  const jwText = jw ? nn((jw.querySelector(".jw-wert") || {}).innerText) : null;
   const r = m.getBoundingClientRect();
   return {
     titel: nn((m.querySelector(".modal-h") || {}).innerText),
-    art_wert: sel ? sel.value : null,
-    art_label: sel && sel.selectedOptions[0] ? nn(sel.selectedOptions[0].textContent) : null,
-    arten: sel ? [...sel.options].map((o) => o.value) : [],
+    art_wert: sel ? sel.value : (jwText ? ((DOK.find(([, l]) => l === jwText) || [null])[0]) : null),
+    art_label: sel && sel.selectedOptions[0] ? nn(sel.selectedOptions[0].textContent) : jwText,
+    arten: sel ? [...sel.options].map((o) => o.value) : (jw ? DOK.map(([k]) => k) : []),
+    art_form: sel ? "nativ" : (jw ? "hauswahl" : null),
     hochladen_knopf: (() => {
       const b = [...m.querySelectorAll("button")].find((x) => nn(x.innerText).includes("📎"));
       return b ? { text: nn(b.innerText), aus: !!b.disabled } : null;
@@ -672,7 +686,21 @@ async function postfachAbwarten(page, sekunden = 12) {
 
 /** Pose la categorie par sa VALEUR (« adac », « sonstiges » …) : le libelle
  *  du `<option>` est traduit, sa valeur ne l est jamais. */
-const artSetzen = (page, wert) => page.evaluate((w) => {
+//  Audit lot 1 : sur la JosanWahl, la categorie se pose par son RANG dans
+//  DOK_ARTEN (FuhrparkBereich.jsx l.962), dans la fiche ouverte.
+const DOK_ARTEN_REIHE = ["uebergabeprotokoll", "fahrzeugschein", "versicherung", "tuev", "adac", "rechnung", "sonstiges"];
+async function artSetzen(page, wert) {
+  const f = await postfachLesen(page);
+  if (f && f.art_form === "hauswahl") {
+    const rang = DOK_ARTEN_REIHE.indexOf(String(wert));
+    if (rang < 0) return { ok: false, grund: `la categorie « ${wert} » n est pas offerte`, angeboten: DOK_ARTEN_REIHE };
+    const r = await waehlen(page, null, { innerhalb: ".modal-bg .modal .kf-lt-akt", index: 0 }, rang, { marke: "fp-postfach-art" });
+    return r.ok ? { ok: true, wert: String(wert), text: r.text, art: r.art } : { ok: false, grund: r.grund };
+  }
+  return artSetzenRoh(page, wert);
+}
+
+const artSetzenRoh = (page, wert) => page.evaluate((w) => {
   const m = document.querySelector(".modal-bg .modal.ma-mat-sheet") || document.querySelector(".modal-bg .modal");
   const sel = m && m.querySelector("select");
   if (!sel) return { ok: false, grund: "la fiche ne porte aucun `<select>` de categorie" };
@@ -872,7 +900,19 @@ async function pruefwagenLage(page, o) {
   for (let i = 0; i < 30 && !karte; i++) { karte = await karteLesen(page, PRUEFWAGEN); if (!karte) await warten(500); }
   if (!karte) return { ok: false, grund: `l ecran « Auto ↔ Mitarbeiter » ne porte aucune carte « ${PRUEFWAGEN} » 15 s apres l arrivee` };
   if (!karte.fahrer_select) return { ok: false, karte, grund: `la carte « ${PRUEFWAGEN} » ne porte pas le select « Aktueller Fahrer » : le conducteur n est pas lisible` };
-  return { ok: true, karte, fahrer_id: karte.fahrer_select.wert || null, fahrer_label: karte.fahrer_select.label || null };
+  // Audit lot 1 : sur la JosanWahl, l id se retrouve par le NOM du libelle
+  // (`fahrerOptionLabel`, fuhrpark/logic.js l.924 : « [⏳|⛔] <nom> — <motif> »,
+  // ou le nom seul ; le rang 0 « — niemand … » dit personne), puis par le
+  // monde (DATENSATZ.mitarbeiter). Un nom que le monde ne connait pas garde
+  // son libelle et `fahrer_id` vaut « ? » : inconnu, jamais « personne ».
+  let fahrerId = karte.fahrer_select.wert || null;
+  if (karte.fahrer_select.art === "hauswahl") {
+    const lab = String(karte.fahrer_select.label || "");
+    const nom = lab.startsWith("—") ? "" : lab.replace(/^[⏳⛔]\s*/u, "").split(" — ")[0].trim();
+    const ma = nom ? (DATENSATZ.mitarbeiter || []).find((m) => m.name === nom) : null;
+    fahrerId = !nom ? null : (ma ? ma.id : "?");
+  }
+  return { ok: true, karte, fahrer_id: fahrerId, fahrer_label: karte.fahrer_select.label || null };
 }
 
 /** Ouvre la fiche du proces-verbal de « BE-FP1 A » (« 📝 » de SA carte), pose

@@ -155,26 +155,65 @@ describe("④ l'écran Leistungsnachweise et le Postfach comptent le document d�
   it("avant : sans document, chaque Schicht qui compte est « ohne LN » ; après : plus aucune, et « zur Unterschrift »", async () => {
     const m = magazin();
     await planFolgen(data, { ablage: m, von: "Test" });
+    // 516 dérive du plan COURANT ; il ne refait pas ce qu'un mécanisme plus
+    // ancien a déjà réglé — un `ln:"X"` posé dans le plan (planX) reste
+    // « akzeptiert » de plein droit, avant comme après lui. Et une
+    // Ausfallschicht reste À DESSEIN hors du dérivé tant que le Kunde ou la
+    // décision bezahlt/unbezahlt ne la règle pas (`ausfallEntscheidung`,
+    // kunden.js) : ce n'est pas un défaut du dérivé, c'est ce qu'il affirme
+    // ne jamais trancher à sa place. La copie de la KW 42 (mesurée à la
+    // main) ne portait aucun des deux cas ; demoData() si (semaines
+    // historiques de w0/w1, Ausfallschichten de Fwd et de Karlsruhe Gbf).
+    // Les deux filtres ci-dessous isolent CE QUE 516 COUVRE RÉELLEMENT, dans
+    // les deux mondes — sans étouffer la garantie derrière un simple `if
+    // (quelle === "prod-kopie")`, qui ne la vérifierait plus jamais ici.
+    // ...et un jour sans personne affectée (poste ouvert, Wortlaut 351 —
+    // « Woche vorschlagen ») n'a rien à attester : `weekEinsaetze` n'y voit
+    // aucun einsatz, donc aucun sid n'existe pour lui, dans AUCUN document.
+    // `/^Ausfall/` couvre les deux formes : le texte brut du plan
+    // ("Ausfallschicht bezahlt", lu par postfachLn) et le libellé affiché
+    // ("Ausfall · bezahlt", "Ausfall · Entscheidung offen", lus par
+    // lnManagementListe/statusWirkung) — jamais la même chaîne, toujours le
+    // même préfixe.
+    const estAusfall = (s) => /^Ausfall/.test(String(s || ""));
     for (const week of data.weeks) {
-      const vorher = mgmtBilanz(lnManagementListe(week, {}, null, null));
+      const vorherListe = lnManagementListe(week, {}, null, null);
+      const vorher = mgmtBilanz(vorherListe);
       const nachher = mgmtBilanz(lnManagementListe(week, {}, null, m.liste));
       expect(vorher.gesamt).toBe(nachher.gesamt);
       if (!vorher.gesamt) continue;
-      expect(vorher.ohneLn).toBe(vorher.gesamt);
-      expect(nachher.ohneLn).toBe(0);
+      const couvrable = (e) => e.nachweisPflichtig && !e.planX && e.team.length && !estAusfall(e.statusLabel);
+      const releveVorher = vorherListe.filter(couvrable);
+      if (releveVorher.length) expect(releveVorher.every((e) => e.needsLn)).toBe(true);
       const liste = lnManagementListe(week, {}, null, m.liste);
-      for (const e of liste.filter((x) => x.nachweisPflichtig)) {
+      const releveNachher = liste.filter(couvrable);
+      for (const e of releveNachher) {
         expect(e.lnStatus).toBe("abgeleitet");
         expect(e.dokument && e.dokument.id).toBeTruthy();
         expect(e.needsLn).toBe(false);
       }
+      // Le même poste ouvert qu'au-dessus, lu par sa clé : une Baustellenbox
+      // ne peut pas être « abgeleitet » si un seul de ses jours n'a jamais eu
+      // de sid (aucune personne nommée, donc aucun einsatz, Wortlaut 351).
+      const videKeys = new Set(liste.filter((e) => e.nachweisPflichtig && !e.team.length).map((e) => e.key));
       const bx = lnBaustellenboxen(week, {}, null, m.liste);
-      expect(boxenBilanz(bx).ohneLn).toBe(0);
-      for (const b of bx.filter((x) => x.zaehlt)) { expect(b.lnStatus).toBe("abgeleitet"); expect(b.dokument).toBeTruthy(); }
+      for (const b of bx.filter((x) => x.zaehlt && x.tage.every((t) => !t.planX && !videKeys.has(t.key)))) {
+        expect(b.lnStatus).toBe("abgeleitet");
+        expect(b.dokument).toBeTruthy();
+      }
       (week.blocks || []).forEach((b, bi) => {
         const alt = postfachLn(week, bi, {}, null);
         const neu = postfachLn(week, bi, {}, m.liste);
-        if (alt.tage.filter((t) => !t.storniert).length) { expect(alt.ohneLn).toBeGreaterThan(0); expect(neu.ohneLn).toBe(0); }
+        // postfachLn ne porte pas le `key` de lnManagementListe ; il se
+        // reconstruit (`lnKey`, même format partout dans ce module) pour
+        // relire le même poste ouvert.
+        const pasVide = (t) => !videKeys.has(`${week.tag}|${bi}|${t.d}`);
+        const releve = alt.tage.filter((t) => !t.storniert && !t.ln && !estAusfall(t.status) && pasVide(t));
+        if (releve.length) {
+          expect(alt.ohneLn).toBeGreaterThan(0);
+          const releveNeu = neu.tage.filter((t) => !t.storniert && !t.ln && !estAusfall(t.status) && pasVide(t));
+          expect(releveNeu.filter((t) => t.lnStatus !== "abgeleitet")).toEqual([]);
+        }
       });
     }
   });

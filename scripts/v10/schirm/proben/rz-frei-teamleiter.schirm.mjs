@@ -25,6 +25,8 @@ import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten, schreibun
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
 import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+import { waehlen } from "./_hauswahl.mjs";
+import { frageMitGrund } from "./rz-frei-f1-gemeinsam.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 const bas = (s) => norm(s).toLowerCase().replace(/ß/g, "ss");
@@ -66,11 +68,16 @@ async function klickTxt(page, txt, nth = 0) {
     return true;
   }, { txt, nth });
 }
-async function feldTxt(page, marque, wert, { nth = 0, tag = "input, textarea" } = {}) {
-  return page.evaluate(({ marque, wert, nth, tag }) => {
+// 09.10.2026, audit 4 : `scope` borne la recherche au formulaire visé
+// (`.taa-form`, `.koo-form`) ; sans lui, un « Titel » d'un autre bloc de la
+// page pouvait recevoir la frappe.
+async function feldTxt(page, marque, wert, { nth = 0, tag = "input, textarea", scope = null } = {}) {
+  return page.evaluate(({ marque, wert, nth, tag, scope }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/ß/g, "ss");
     const m = n(marque);
-    const champs = [...document.querySelectorAll(tag)].filter((el) => {
+    const wurzel = scope ? document.querySelector(scope) : document;
+    if (!wurzel) return false;
+    const champs = [...wurzel.querySelectorAll(tag)].filter((el) => {
       const r = el.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0)) return false;
       const lab = el.closest("label");
       const textes = [el.placeholder, el.getAttribute("aria-label"), lab && lab.innerText];
@@ -84,24 +91,46 @@ async function feldTxt(page, marque, wert, { nth = 0, tag = "input, textarea" } 
     el.focus(); setter.call(el, String(wert));
     el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
-  }, { marque, wert, nth, tag });
+  }, { marque, wert, nth, tag, scope });
 }
-async function selectDansLabel(page, marqueLabel, valeurOuTexte) {
-  return page.evaluate(({ marqueLabel, valeurOuTexte }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/ß/g, "ss");
-    const labels = [...document.querySelectorAll("label")].filter((l) => n(l.innerText).includes(n(marqueLabel)));
-    for (const lab of labels) {
-      const sel = lab.querySelector("select");
-      if (!sel) continue;
-      const opt = [...sel.options].find((o) => n(o.text).includes(n(valeurOuTexte)) || o.value === valeurOuTexte);
-      if (!opt) continue;
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, opt.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }
-    return false;
-  }, { marqueLabel, valeurOuTexte });
+
+// ============================================================
+//  09.10.2026, AUDIT 4 DU LAUF 3 : L'ABTEILUNG N'ÉTAIT JAMAIS CHOISIE.
+//  « An Abteilung » est une JosanWahl (TeamleiterBereich.jsx, AufgabeFormular,
+//  clause 459) : `selectDansLabel` cherchait un `<select>` dans le label, n'en
+//  trouvait pas, rendait faux, et ce faux n'était lu par personne. La recette
+//  cliquait « Zuweisen » sur une Abteilung vide. Le choix passe par le
+//  sélecteur de la maison, par le LIBELLÉ que l'écran montre (`rolleLabel`,
+//  DROLE_LABEL de src/lib/roles.js), en égalité stricte ; et s'il échoue, le
+//  formulaire est refermé SANS rien écrire.
+// ============================================================
+const ABTEILUNG_LABEL = { einsatzleiter: "Einsatzleitung", verwaltung: "Verwaltung", material: "Materialwirtschaft", lohn: "Lohnbuchhaltung" };
+async function abteilungWaehlen(page, role) {
+  const text = ABTEILUNG_LABEL[role];
+  if (!text) return { ok: false, grund: `Abteilung « ${role} » sans libellé connu dans la recette` };
+  const r = await waehlen(page, null, { innerhalb: ".taa-form", index: 0 }, text, { genau: true });
+  return r.ok ? { ok: true, text: r.text, art: r.art } : { ok: false, grund: r.grund };
+}
+/** Le bouton « Zuweisen » DU formulaire ouvert, jamais un autre bouton qui
+ *  contiendrait le mot. */
+const zuweisenKlick = (page) => page.evaluate(() => {
+  const b = document.querySelector(".taa-form .taa-form-akt button.btn-prim");
+  if (!b || b.disabled) return false; b.click(); return true;
+});
+/** Referme le formulaire sans écrire (Abbrechen du formulaire lui-même). */
+const formAbbrechen = (page) => page.evaluate(() => {
+  const b = [...document.querySelectorAll(".taa-form .taa-form-akt button.btn-ghost")][0];
+  if (b) b.click();
+});
+/** « ⛔ Blockiert » ouvre une boîte au motif OBLIGATOIRE (« Warum ist sie
+ *  blockiert? », okLabel « Blockieren ») : son bouton reste fermé tant que le
+ *  motif manque. Le clic seul ne bloquait donc rien. */
+async function blockieren(page, titre, grund) {
+  const clic = await carteKlick(page, titre, "Blockiert");
+  if (!clic) return { ok: false, grund: "bouton « ⛔ Blockiert » absent de la carte" };
+  await warten(600);
+  const f = await frageMitGrund(page, grund);
+  return f.ok ? { ok: true } : { ok: false, grund: f.grund };
 }
 /** Clique, DANS la carte `.kf-item`/`.taa-zeile` qui porte `texteCarte`, un
  *  bouton dont le texte contient `texteBouton`. Une Aufgabe (`.taa-zeile`)
@@ -260,13 +289,17 @@ async function gesteZieleAufgaben(page, o, g) {
   const CIBLES = ["einsatzleiter", "verwaltung", "material"];
   const assignations = [];
   for (const role of CIBLES) {
-    const titre = `Sonde VT2609 — préparer l'Abschnitt 1 (${role})`;
+    // 09.10.2026, audit 4 : le titre porte le jour du geste. Le même titre
+    // posé au LAUF 2 se relisait aussitôt, et l'assignation passait pour
+    // « relue » sans avoir rien écrit.
+    const titre = `Sonde VT2609 — préparer l'Abschnitt 1 (${role}, ${g.tag})`;
     const ouvert = await ouvrirAufgabeZuweisen(page);
     if (!ouvert) { assignations.push({ role, ok: false, motif: "bouton « Aufgabe zuweisen » introuvable" }); continue; }
     await warten(500);
-    await selectDansLabel(page, "An Abteilung", role);
-    await feldTxt(page, "Titel", titre);
-    const sauve = await klickTxt(page, "Zuweisen");
+    const abt = await abteilungWaehlen(page, role);
+    if (!abt.ok) { await formAbbrechen(page); assignations.push({ role, ok: false, motif: `Abteilung non choisie, rien d'écrit : ${abt.grund}` }); continue; }
+    await feldTxt(page, "Titel", titre, { scope: ".taa-form" });
+    const sauve = await zuweisenKlick(page);
     let relu = false, refermee = false;
     // 60 s : l'écriture d'une Aufgabe passe par le magasin PUIS le journal
     // (§7.14) ; la fiche ne se referme qu'après.
@@ -317,16 +350,22 @@ async function gesteWochenberichtEskalation(page, o, g) {
     // ici si l'écran filtre par défaut sur AUJOURD'HUI — on ajuste alors un
     // Ziel de CETTE semaine : posé puis aussitôt corrigé (« ajusté »), même
     // formulaire, même preuve, sans dépendre d'un filtre de date invérifié.
-    const t = norm(await texte(page));
-    let cible = /Alle LN des Abschnitts 1 vollständig/i.test(t) ? "Alle LN des Abschnitts 1 vollständig" : null;
+    // 09.10.2026, audit 4 : « Alle LN des Abschnitts 1 vollständig » existe
+    // aussi au LAUF 2 ; un clic « erreicht » sur la carte la plus courte
+    // pouvait ajuster le Ziel de septembre. On ne reprend ce Ziel que s'il
+    // n'y a qu'UNE carte qui le porte ; sinon on pose celui de la semaine.
+    const nZiel = await page.evaluate(() => [...document.querySelectorAll(".kf-item")]
+      .filter((c) => /Alle LN des Abschnitts 1 vollständig/i.test(c.querySelector(".kf-item-t") ? c.querySelector(".kf-item-t").innerText : "")).length);
+    let cible = nZiel === 1 ? "Alle LN des Abschnitts 1 vollständig" : null;
+    zielAjuste.ziel_lauf2_vus = nZiel;
     if (!cible) {
-      cible = `Sonde VT2609 — Ziel de la semaine KW${kw} (à ajuster)`;
-      if (await page.evaluate(() => !!document.querySelector(".koo-form"))) { await klickTxt(page, "Abbrechen"); await warten(400); }
+      cible = `Sonde VT2609 — Ziel de la semaine KW${kw} (${g.tag}, à ajuster)`;
+      if (await page.evaluate(() => !!document.querySelector(".koo-form"))) { await page.evaluate(() => { const b = document.querySelector(".koo-form .koo-akt button.btn-ghost"); if (b) b.click(); }); await warten(400); }
       const ouvertZ = await klickTxt(page, "Ziel anlegen");
       if (ouvertZ) {
         await warten(500);
-        await feldTxt(page, "Titel", cible);
-        await klickTxt(page, "Speichern");
+        await feldTxt(page, "Titel", cible, { scope: ".koo-form" });
+        await page.evaluate(() => { const b = document.querySelector(".koo-form .koo-akt button.btn-prim"); if (b && !b.disabled) b.click(); });
         await warten(1200);
       } else cible = null;
     }
@@ -347,15 +386,20 @@ async function gesteWochenberichtEskalation(page, o, g) {
     const ouvert = await ouvrirAufgabeZuweisen(page);
     if (ouvert) {
       await warten(500);
-      await selectDansLabel(page, "An Abteilung", "einsatzleiter");
-      await feldTxt(page, "Titel", titre);
-      await feldTxt(page, "Deadline", hier);
-      await klickTxt(page, "Zuweisen");
-      await warten(1200);
-      const bloque = await carteKlick(page, titre, "Blockiert");
-      await warten(1000);
-      bloqueEsk.pose = true;
-      bloqueEsk.bloque = bloque;
+      const abt = await abteilungWaehlen(page, "einsatzleiter");
+      if (!abt.ok) { await formAbbrechen(page); bloqueEsk.motif = `Abteilung non choisie, rien d'écrit : ${abt.grund}`; }
+      else {
+        await feldTxt(page, "Titel", titre, { scope: ".taa-form" });
+        await feldTxt(page, "Deadline", hier, { scope: ".taa-form" });
+        bloqueEsk.pose = await zuweisenKlick(page);
+        // La carte doit exister avant qu'on la bloque : on l'attend.
+        bloqueEsk.relue = await attendreCarte(page, titre, titre, 40);
+        const b = bloqueEsk.relue ? await blockieren(page, titre, `VT2609 ${g.tag} : Aufgabe bloquée, échéance dépassée`) : { ok: false, grund: "Aufgabe non relue après « Zuweisen »" };
+        await warten(1000);
+        // Le blocage se RELIT sur la carte, pas dans le clic.
+        bloqueEsk.bloque = b.ok && !!(await attendreCarte(page, titre, "blockiert", 40));
+        if (!b.ok) bloqueEsk.motif = b.grund;
+      }
     } else bloqueEsk.motif = "bouton « Aufgabe zuweisen » introuvable";
     const navK = await naviZu(page, o, "KOORDINATION", "Koordination");
     if (navK.ok) {
@@ -380,14 +424,20 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
   await warten(1000);
 
   // (1) Une Aufgabe bloquée (nouvelle, distincte de celle du 27.09).
-  const titreBloc = "Sonde VT2609 — Aufgabe bloquée (29.09)";
+  // 09.10.2026, audit 4 : le titre portait « (29.09) » écrit en dur ; la carte
+  // du LAUF 2, déjà « blockiert », se relisait à la place de celle-ci. Le jour
+  // du geste et un suffixe unique la distinguent.
+  const titreBloc = `Sonde VT2609 — Aufgabe bloquée (${g.tag}) #${Date.now().toString(36)}`;
   const ouvert = await ouvrirAufgabeZuweisen(page);
   let bloc = { ok: false, ouvert };
   if (ouvert) {
     await warten(500);
-    bloc.role_choisi = await selectDansLabel(page, "An Abteilung", "verwaltung");
-    bloc.titel_pose = await feldTxt(page, "Titel", titreBloc);
-    bloc.zuweisen_clique = await klickTxt(page, "Zuweisen");
+    const abt = await abteilungWaehlen(page, "verwaltung");
+    bloc.role_choisi = abt;
+    if (abt.ok) {
+      bloc.titel_pose = await feldTxt(page, "Titel", titreBloc, { scope: ".taa-form" });
+      bloc.zuweisen_clique = await zuweisenKlick(page);
+    } else { await formAbbrechen(page); bloc.motif = `Abteilung non choisie, rien d'écrit : ${abt.grund}`; }
     let refermee = false, relu = false;
     for (let i = 0; i < 12; i++) {
       await warten(500);
@@ -396,10 +446,10 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
       if (refermee && relu) break;
     }
     bloc.pose_relue = relu; bloc.formulaire_referme = refermee;
-    const c = relu ? await carteKlick(page, titreBloc, "Blockiert") : false;
+    const c = relu ? await blockieren(page, titreBloc, `VT2609 ${g.tag} : Aufgabe bloquée (geste blocage)`) : { ok: false };
     bloc.blockiert_clique = c;
     await warten(900);
-    bloc.ok = c && !!(await attendreCarte(page, titreBloc, "blockiert", 40));
+    bloc.ok = c.ok && !!(await attendreCarte(page, titreBloc, "blockiert", 40));
   } else bloc.motif = "bouton « Aufgabe zuweisen » introuvable";
 
   // (2) Une Aufgabe qu'on pousse jusqu'à « geprüft », puis « Prüfung aufheben ».
@@ -407,7 +457,7 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
   // essais du même titre dans le monde — sans lui, une carte plus ancienne
   // (encore « geprüft » faute d'avoir été menée jusqu'au bout) fausse la
   // relecture de CELLE-CI.
-  const titrePruef = `Sonde VT2609 — cycle Prüfung (29.09) #${Date.now().toString(36)}`;
+  const titrePruef = `Sonde VT2609 — cycle Prüfung (${g.tag}) #${Date.now().toString(36)}`;
   let pruefung = { ok: false };
   // 11.09.2026 (F4) — ON REPART D'UN ÉCRAN PROPRE ENTRE DEUX FORMULAIRES. Après
   // le blocage de la première Aufgabe, la fiche précédente pouvait rester
@@ -424,9 +474,11 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
   const ouvert2 = await ouvrirAufgabeZuweisen(page);
   if (ouvert2) {
     await warten(500);
-    await selectDansLabel(page, "An Abteilung", "lohn");
-    await feldTxt(page, "Titel", titrePruef);
-    await klickTxt(page, "Zuweisen");
+    const abt2 = await abteilungWaehlen(page, "lohn");
+    if (abt2.ok) {
+      await feldTxt(page, "Titel", titrePruef, { scope: ".taa-form" });
+      await zuweisenKlick(page);
+    } else { await formAbbrechen(page); pruefung.abteilung = abt2.grund; }
     let refermee2 = false, relu2 = false;
     for (let i = 0; i < 12; i++) {
       await warten(500);
@@ -609,16 +661,18 @@ async function gesteFristPruefungBerichte(page, o, g) {
   // Suffixe unique : plusieurs essais de cette sonde ont laissé des tâches de
   // même titre dans le monde (mise au point du 11.09) — sans lui, une carte
   // plus ancienne fausse la relecture de celle posée ICI.
-  const titre = `Sonde VT2609 — cycle complet Prüfung (06.10) #${Date.now().toString(36)}`;
+  const titre = `Sonde VT2609 — cycle complet Prüfung (${g.tag}) #${Date.now().toString(36)}`;
   const hier = new Date(Date.parse(g.tag) - 3 * 86400000).toISOString().slice(0, 10);
   const ouvert = await ouvrirAufgabeZuweisen(page);
   let cycle = { ok: false };
   if (ouvert) {
     await warten(500);
-    await selectDansLabel(page, "An Abteilung", "material");
-    await feldTxt(page, "Titel", titre);
-    await feldTxt(page, "Deadline", hier);
-    await klickTxt(page, "Zuweisen");
+    const abt = await abteilungWaehlen(page, "material");
+    if (abt.ok) {
+      await feldTxt(page, "Titel", titre, { scope: ".taa-form" });
+      await feldTxt(page, "Deadline", hier, { scope: ".taa-form" });
+      await zuweisenKlick(page);
+    } else { await formAbbrechen(page); cycle.abteilung = abt.grund; }
     let refermee = false;
     for (let i = 0; i < 10 && !refermee; i++) { await warten(500); refermee = !(await page.evaluate(() => !!document.querySelector(".taa-form"))); }
     const fristLue = await attendreCarte(page, titre, "überfällig", 25);
@@ -651,24 +705,14 @@ async function gesteFristPruefungBerichte(page, o, g) {
       if (!premierePruefungOuverte) await warten(500);
     }
     await warten(600);
-    // La boîte modale du renvoi motivé (aufgabeUnzureichendFrage) : texte requis.
-    const motifPose = await page.evaluate(() => {
-      const els = [...document.querySelectorAll("input, textarea")].filter((e) => e.getBoundingClientRect().width > 0);
-      const el = els[els.length - 1];
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      el.focus(); setter.call(el, "Merci de compléter le compte-rendu (sonde VT2609).");
-      el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    });
-    // La boîte « Aufgabe zurückgeben ? » (aufgabeUnzureichendFrage) — son OK
-    // porte le texte exact « Zurückgeben ».
-    const confirmeModal = await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-      const btn = [...document.querySelectorAll("button")].find((b) => n(b.innerText) === "zurückgeben" && b.getBoundingClientRect().width > 0);
-      if (!btn) return false; btn.click(); return true;
-    });
+    // La boîte du renvoi motivé (aufgabeUnzureichendFrage, « Was ist
+    // nachzubessern? », okLabel « Zurückgeben ») : le motif va dans SON champ
+    // (`.frage-box .frage-voll`), pas dans « le dernier champ visible » de la
+    // page, et la validation est SON bouton, qui reste fermé sans motif.
+    // (09.10.2026, audit 4.)
+    const renvoi = premierePruefungOuverte ? await frageMitGrund(page, "Merci de compléter le compte-rendu (sonde VT2609).") : { ok: false };
+    const motifPose = renvoi.ok;
+    const confirmeModal = renvoi.ok;
     await warten(900);
     const unzureichendLu = await attendreCarte(page, titre, "unzureichend", 40);
 
@@ -718,21 +762,29 @@ async function gesteFristPruefungBerichte(page, o, g) {
           restaure = await carteKlick(page, premierTitre, "Wiederherstellen");
           if (!restaure) await warten(500);
         }
-        let motifPoseOk = false;
+        // 09.10.2026, audit 4 : la restauration demande un motif dans la boîte
+        // de la maison (BerichteBlock#wiederherstellen, okLabel
+        // « Wiederherstellen »). L'ancien corps posait le motif par le setter
+        // des TEXTAREA sur « le dernier champ visible » (une erreur si c'était
+        // un INPUT), puis recliquait le premier bouton « Wiederherstellen »
+        // venu, souvent celui de la carte. Le motif va dans `.frage-voll`, la
+        // validation est le bouton de la boîte, et le retour se RELIT : le
+        // titre est de nouveau dans la liste active.
+        let motifPoseOk = false, zurueckRelu = false;
         if (restaure) {
           await warten(400);
-          motifPoseOk = await page.evaluate(() => {
-            const els = [...document.querySelectorAll("input, textarea")].filter((e) => e.getBoundingClientRect().width > 0);
-            const el = els[els.length - 1]; if (!el) return false;
-            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
-            el.focus(); setter.call(el, "Restauration de test (sonde VT2609).");
-            el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
-            return true;
-          });
-          await klickTxt(page, "Wiederherstellen");
-          await warten(900);
+          const r = await frageMitGrund(page, `Restauration de test (sonde VT2609, ${g.tag}).`);
+          motifPoseOk = r.ok;
+          for (let i = 0; i < 20 && motifPoseOk && !zurueckRelu; i++) {
+            await warten(500);
+            zurueckRelu = await page.evaluate((t) => {
+              const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+              const sec = [...document.querySelectorAll("section.sec")].find((s) => /BERICHTE DER ABTEILUNGEN/i.test(((s.querySelector(".sec-t") || {}).innerText || "")));
+              return !!sec && [...sec.querySelectorAll(".kf-item .kf-item-t")].some((x) => n(x.innerText).replace(/^📄\s*/, "").trim() === t);
+            }, premierTitre);
+          }
         }
-        berichte = { ok: archive && !aDelete, archive_pose: archive, restaure_tente: restaure, bouton_supprimer_offert: aDelete, titre: premierTitre };
+        berichte = { ok: archive && !aDelete && zurueckRelu, archive_pose: archive, restaure_tente: restaure, motif_restauration: motifPoseOk, restauration_relue: zurueckRelu, bouton_supprimer_offert: aDelete, titre: premierTitre };
       } else berichte.motif = "aucun rapport visible à archiver";
     } else berichte.motif = "section BERICHTE DER ABTEILUNGEN introuvable";
   }

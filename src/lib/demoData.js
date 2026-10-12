@@ -17,6 +17,15 @@ import { leereZeile } from "../modules/einsatzsteuerung/logic.js";
 // calendrier à un index 0..6 de semaine. La démo se recale sur aujourd'hui à
 // chaque chargement ; ses dates ne peuvent donc pas être écrites en dur.
 import { today0, weekTagFor, isoDay, dayDate } from "./dates.js";
+// 11.10.2026 (Wortlaut 516, mesuré en haus-mode) — `AUSFALL_NACH_STATUS`,
+// `AUSFALL_NIE` : les fiches client posaient "bezahlt"/"nicht_bezahlt",
+// deux chaînes qui n'appartiennent plus à `AUSFALL_REGELN` depuis le
+// renommage des règles d'Ausfallschicht — `ausfallEntscheidung` (kunden.js)
+// tombait donc toujours dans « aucune règle réglée », jamais dans celle
+// que la fiche annonçait. Les deux motifs écrits ici le disaient déjà
+// (« wird mit 8 h abgerechnet », « ohne Vergütung ») ; seul le jeton avait
+// pris du retard sur le code.
+import { AUSFALL_NACH_STATUS, AUSFALL_NIE } from "./kunden.js";
 // 02.10.2026 · clause 345 (« les données demo adaptées à tous les nouveaux
 // updates du système ») — LA DÉMO PASSE PAR LES PORTES DU DOMAINE. Les quatre
 // statuts des manuels, la marque « sans statut » et le gabarit sont des noms
@@ -309,10 +318,10 @@ export function demoData(){
     // est un état que l'écran sait dire et que la démonstration doit garder.
     kundenStammdaten:[
       {name:"InfraGo",lnwTyp:"InfraGO",vorlageVersion:"2.1",gueltigAb:isoDay(dayDate(monday,0)),
-        periodizitaet:"taeglich",ausfallRegel:"bezahlt",ausfallHinweis:"Ausfallschicht wird mit 8 h abgerechnet",
+        periodizitaet:"taeglich",ausfallRegel:AUSFALL_NACH_STATUS,ausfallHinweis:"Ausfallschicht wird mit 8 h abgerechnet",
         bemerkung:"Nachweis je Tag, Unterschrift des Auftraggebers auf Nr. 12"},
       {name:"Fwd",lnwTyp:"FWD",vorlageVersion:"1.4",gueltigAb:isoDay(dayDate(monday,0)),
-        periodizitaet:"taeglich",ausfallRegel:"nicht_bezahlt",ausfallHinweis:"Ausfall ohne Vergütung",
+        periodizitaet:"taeglich",ausfallRegel:AUSFALL_NIE,ausfallHinweis:"Ausfall ohne Vergütung",
         bemerkung:"Baustellenlänge in Metern, Feste Absperrung in der Spalte"},
       {name:"FSG",lnwTyp:"FSG",vorlageVersion:"1.0",gueltigAb:isoDay(dayDate(monday,0)),
         periodizitaet:"woechentlich",ausfallRegel:"",ausfallHinweis:"",
