@@ -842,16 +842,54 @@ export function anlageGroesse(bytes) {
 /** L'AUTEUR retire sa pièce TANT QUE le rapport n'est pas lu (Wilfrid :
  *  « retirable par l'auteur tant que le Bericht n'est pas lu »). Une fois
  *  ouvert par la Leitung, la pièce fait partie de ce qui A ÉTÉ LU : la
- *  retirer réécrirait la lecture de quelqu'un d'autre. */
-export function darfAnlageEntfernen(b, akteur, drole = "") {
+ *  retirer réécrirait la lecture de quelqu'un d'autre.
+ *
+ *  12.10.2026 · LAUF 4, lot M6 (recette bl-r2) — LE REFUS, NOMMÉ.
+ *  La règle était juste, sa RESTITUTION ne l'était pas : les deux écrans
+ *  montaient le bouton sous condition, donc un retrait refusé FAISAIT
+ *  DISPARAÎTRE le geste, sans un mot. Dans le Bericht-Leser, ses deux
+ *  voisins immédiats (« Als Aufgabe übernehmen », « Verknüpfen ») restaient
+ *  et portaient leur motif : le même écran appliquait deux doctrines. Un
+ *  refus qui se cache n'est pas un refus (§5.2, règle du 09.08), et la
+ *  fonction que le registre mesure annonce « et l'état le DIT ».
+ *
+ *  Une seule règle pour les trois lecteurs (les deux écrans et la porte
+ *  `anlageEntfernen` du repository) : `darfAnlageEntfernen` ne juge plus
+ *  rien elle-même, elle lit ce refus. Deux fonctions qui jugeraient
+ *  chacune feraient deux vérités le jour où l'une des deux bouge. */
+export const ANLAGE_ENTFERNEN_REFUS = Object.freeze({
+  // AUCUN MOT NEUF LÀ OÙ LA MAISON EN A DÉJÀ UN : cette phrase est celle que
+  // le dictionnaire porte dans les cinq langues depuis l'archivage des
+  // rapports. Une variante (« geändert ») aurait fait deux phrases pour un
+  // seul fait, et cinq traductions de plus à tenir.
+  ARCHIVIERT: "Ein archivierter Bericht wird nicht mehr bearbeitet.",
+  GELESEN: "Der Bericht ist gelesen — ein Anhang gehört dann zu dem, was gelesen wurde.",
+  NICHT_MEHR_NEU: "Der Bericht ist schon in Arbeit — ein Anhang wird daraus nicht mehr entfernt.",
+  NICHT_VERFASSER: "Einen Anhang nimmt nur zurück, wer den Bericht verfasst hat — oder seine Abteilung.",
+});
+
+/** Pourquoi cette pièce ne se retire PAS — `null` quand elle se retire. */
+export function anlageEntfernenRefus(b, akteur, drole = "") {
   const x = b || {};
-  if (istArchiviert(x)) return false;
-  if (berichtStatus(x) !== "neu" || x.gelesenAm) return false;
+  if (istArchiviert(x)) return ANLAGE_ENTFERNEN_REFUS.ARCHIVIERT;
+  // Les deux causes se distinguent : « quelqu'un l'a ouvert » et « il a
+  // avancé » ne sont pas le même fait, et un motif qui en nomme un pour
+  // l'autre envoie chercher la mauvaise porte.
+  if (x.gelesenAm) return ANLAGE_ENTFERNEN_REFUS.GELESEN;
+  if (berichtStatus(x) !== "neu") {
+    return berichtStatus(x) === "gelesen"
+      ? ANLAGE_ENTFERNEN_REFUS.GELESEN : ANLAGE_ENTFERNEN_REFUS.NICHT_MEHR_NEU;
+  }
   const a = clean(akteur);
-  if (a && clean(x.autor) && a === clean(x.autor)) return true;
+  if (a && clean(x.autor) && a === clean(x.autor)) return null;
   // Un rapport déposé sans nom d'auteur (le formulaire n'exige pas de compte)
   // appartient à son ABTEILUNG : c'est elle qui l'a remonté.
-  return !!drole && x.abteilung === drole;
+  if (drole && x.abteilung === drole) return null;
+  return ANLAGE_ENTFERNEN_REFUS.NICHT_VERFASSER;
+}
+
+export function darfAnlageEntfernen(b, akteur, drole = "") {
+  return anlageEntfernenRefus(b, akteur, drole) === null;
 }
 
 // ------------------------------------------------------------
