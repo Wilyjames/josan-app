@@ -41,3 +41,40 @@ La chaîne du Handbuch (`scripts/handbuch/`, lue, pas touchée) reste la réserv
 
 Les fichiers nommés dans l'ordre de départ du lot (`scripts/handbuch/video-*`, `docs/KONZEPT-VIDEO-MITARBEITER-2026-10-08.md`, le film « Eine Woche mit Josan ») n'existent dans AUCUNE branche de ce dépôt (mesuré sur les 177 branches distantes) : d'après les Wortlaut 486, 491 et 493, la chaîne du film vit dans l'arbre séparé `josan-video` sur la machine de Wilfrid, et le Wortlaut 491 interdit que ses mp4 entrent dans le dépôt. L'annulation de la vidéo (§0) clôt la question pour ce lot : la matière des scènes par module est le REGISTRE, pas le film.
 
+## 2 La mécanique d'animation retenue : du code, poids ~0
+
+Principe : **aucun actif binaire**. Tout est transitions et keyframes CSS dans `styles.js` plus quelques lignes dans le lecteur ; aucune dépendance neuve (même règle que K16 §3). Le moteur entier pèse aujourd'hui 35 ko de source (lecteur, hôte, page, session) + 110 ko de données de chapitres — déjà dans le paquet ; les ajouts ci-dessous sont des dizaines de lignes, pas des mégaoctets. C'est exactement « ça ne doit pas peser » : un mp4 d'une minute pèse plusieurs Mo, l'ensemble des animations ci-dessous pèse moins qu'une seule capture d'écran.
+
+Ce qui s'ajoute au lecteur existant, chaque point mesurable à l'écran :
+
+1. **Le halo GLISSE** d'une ancre à la suivante (transition CSS `left/top/width/height`, ~320 ms, ease-out) au lieu de se démonter et se remonter ; les quatre panneaux du voile reçoivent la même transition, le trou de lumière VOYAGE donc d'un élément à l'autre. Le lecteur pose déjà ces rectangles en styles inline (TutorialSpieler.jsx:253-258) : il suffit que les nœuds survivent au changement d'étape pour que la transition CSS joue.
+2. **Le curseur fantôme** : le doigt existant (`tut-finger`) ne se téléporte plus, il VOYAGE de la carte vers l'élément (transition `transform` sur le même nœud), puis pulse sur place comme aujourd'hui. Pendant « Zeig es mir », il accompagne le geste réel (le clic, la frappe) — la main guidée vers le vrai bouton.
+3. **La phrase se déroule** : au changement d'étape, la carte garde sa place et la phrase entre en fondu-translation courte (~200 ms) ; les points d'étape (`tut-punkte`) et « x / y » reçoivent une transition, la progression se VOIT avancer.
+4. **Le surlignage de lecture** : pour un pas `lesen`, un balayage doux (gradient en `background-position`, une fois, ~600 ms) traverse la zone éclairée — l'œil est conduit, rien ne clignote en boucle.
+5. **L'amorce respire** : le déclencheur 🎓 du module (celui de K16) pulse UNE fois au premier passage (§4), et sa feuille locale s'ouvre en dépliement (hauteur en transition), chapitre par chapitre.
+6. **`prefers-reduced-motion`** : la garde existante (styles.js:16626) s'étend à chaque transition neuve — tout redevient instantané, rien ne pulse, rien ne voyage. C'est déjà la règle de la maison (garde globale, styles.js:1917).
+
+Interdits tenus : pas de lecteur vidéo, pas de GIF, pas de Lottie ni de bibliothèque d'animation, pas d'images par étape. L'écran animé EST l'écran du module, avec ses vraies données d'exercice.
+
+## 3 L'accrochage aux ancres, module par module
+
+Le contrat d'accrochage existe et ne change pas : `data-anker`, les mêmes noms que les recettes d'écran et les Drehbücher. Le lecteur cherche l'ancre, attend la page (6 s au plus), suit l'élément, et la preuve (`anker_da`) constate qu'un volet s'est bien ouvert. Les **271 ancres** que les 82 chapitres visent sont dans la carte du §6 ; les bancs du lot K16 prouvent qu'aucun chapitre ne vise une vue hors inventaire.
+
+Le tutoriel D'UN MODULE est la suite ordonnée de ses chapitres, chacun joué sur SA vue (`sicht`). La carte module → chapitres ne se rédige pas à la main : elle se DÉRIVE du registre à la course — c'est précisément ce que livre `sichtRegister.js` du lot K16 (phase 1). Ce concept n'ajoute aucun champ au registre et ne réécrit aucun texte : la matière des 82 chapitres est déjà traduite en six langues et au banc.
+
+Quand un pas d'un chapitre enchaîne deux ancres de la même vue (ex. `wochenplan.karte` → `wochenplan.besetzung`), le glissement du halo (§2.1) EST l'animation du module : l'œil suit le chemin réel du geste sur l'écran réel. Aucune scène n'est à écrire en plus de ce que le registre porte.
+
+## 4 Le déclenchement : premier passage, bouton d'aide, reprise
+
+1. **Le bouton d'aide** : l'amorce par écran du lot K16 (le 🎓 discret, drapeau `josan:tutorial:integriert` fermé par défaut) est L'entrée du tutoriel animé. Ce lot n'en invente pas une seconde : il nomme celle-là. La feuille locale montre les chapitres de la vue, leur module, l'état de chacun (offen, gesehen), et « Diese Seite erklären » en premier geste.
+2. **Le premier passage** : l'invitation d'aujourd'hui (une feuille surgie, une fois par appareil, `josan:tutorial:angeboten`) est remplacée par un signe plus discret — le 🎓 du module pulse UNE fois (CSS, coupé par `prefers-reduced-motion`) la première fois qu'un écran au tutoriel non vu s'ouvre. Rien ne surgit, rien ne bloque ; la clé `angeboten` existante mémorise que le signe a été fait. (Réponse proposée à la question ouverte n°5 de K16.)
+3. **La reprise** : la progression `josan:tutorial:fortschritt` (par chapitre : `gesehen`, `zuletzt`) reste telle quelle ; la feuille du module propose d'abord le premier chapitre non vu, et « Noch einmal » rejoue n'importe lequel — chaque chapitre repart d'un monde d'exercice neuf, donc se rejoue sans trace.
+
+Invariant conservé, en toutes lettres : « Übungsmodus: Beispieldaten, nichts wird gespeichert. » — le tutoriel animé n'écrit jamais rien d'autre que la progression.
+
+## 5 La progression pédagogique, par profil
+
+- **Dans un chapitre** : les gestes montent en exigence — `lesen` (le balayage conduit l'œil), puis `tippen`/`schreiben` avec « Zeig es mir » (le tutoriel fait le geste, lentement) puis « Ich probiere es » (la personne le fait, la preuve le constate). La fin pose « Das merkst du dir » et « Häufige Fehler ». Un chapitre dure 1 à 3 minutes (champ `minuten`, borné au banc).
+- **Dans un module** : l'ordre du registre est l'ordre du métier — lire l'écran avant d'y agir (ex. Wochenplan : lire le raster, lire une carte, lire la besetzung, PUIS ouvrir la Schicht).
+- **Dans un profil** : `kapitelFuer(profil)` = ses chapitres propres + les communs du bureau (Kompass, Josan-Assistent), dans l'ordre métier du profil. L'anneau « x / y gesehen » du profil vit dans la feuille locale du module (une ligne qui ouvre la liste des modules du profil — réponse proposée à la question ouverte n°2 de K16). Master et Chefin gardent la vue des seize profils (Wortlaut 360) : question n°3 de K16, tranchée par la coordination, pas ici.
+
