@@ -22,7 +22,7 @@
     "C": 0,
     "I": 19,
     "M": 48,
-    "OFFEN": 153
+    "OFFEN": 154
   },
   "offen": 290,
   "ohneGeste": [],
@@ -631,11 +631,11 @@
       "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr22#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (états vus : eingereicht, beleg_erhalten))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (montants vus : 300,00 €))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel › Anfragen (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (états vus : eingereicht, beleg_erhalten))"
+        "motif": "relecture en échec : fuel › Anfragen (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (montants vus : 300,00 €))"
       },
       "ecran": null,
       "orakel": {
@@ -701,11 +701,11 @@
       "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr23#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (états vus : eingereicht, beleg_erhalten))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (montants vus : 300,00 €))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel › Anfragen (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (états vus : eingereicht, beleg_erhalten))"
+        "motif": "relecture en échec : fuel › Anfragen (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (montants vus : 300,00 €))"
       },
       "ecran": null,
       "orakel": {
@@ -2734,6 +2734,23 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-03|k10-verwaltung-nichtgetragen-cloches#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-03|lohn|buero-erfassen|M02#v3",
       "klasse": "A",
       "stand": "A",
@@ -3944,11 +3961,11 @@
       "id": "2026-12-03|lohn|t8-3-lohnmonat-schliessen|2026-11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-2h5lmws : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2tbcqqs : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-3hkfoi9 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0nz3wli : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-14z18i7 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1vb9f7k : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-2h5lmws : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2tbcqqs : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-3hkfoi9 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0nz3wli : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-14z18i7 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1vb9f7k : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
       },
       "ecran": null,
       "orakel": {
@@ -5646,11 +5663,11 @@
       "id": "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)",
+      "motif": "le monde ne porte pas l'objet du geste : 22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)"
+        "motif": "22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -5957,11 +5974,11 @@
       "id": "2026-12-03|kraftstoff|kfzkosten-lesen|SB-VT2604#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)",
+      "motif": "le monde ne porte pas l'objet du geste : 22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)"
+        "motif": "22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
       },
       "ecran": null,
       "orakel": {

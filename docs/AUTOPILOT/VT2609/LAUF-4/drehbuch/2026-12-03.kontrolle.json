@@ -2257,7 +2257,11 @@
     "baustellen": [],
     "trajektReal": "",
     "kmStand": null,
-    "maId": "m03"
+    "maId": "m03",
+    "basis": {
+     "art": "rpc",
+     "rpc": "tankbeleg_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2768,7 +2772,11 @@
     "betragVorschlag": 300,
     "dateiId": null,
     "dateiIds": [],
-    "maId": "m03"
+    "maId": "m03",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kraftstoff_anfrage_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",

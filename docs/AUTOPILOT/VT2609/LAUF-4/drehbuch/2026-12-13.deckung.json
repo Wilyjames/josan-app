@@ -708,7 +708,7 @@
    ],
    "deckt": [
     "ansicht:unterkunft",
-    "funktion:ue-r2",
+    "funktion:U|unterkunft-entscheidung|ue-r2",
     "lien:DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/1"
    ],
    "kontrollen": [],
@@ -966,7 +966,6 @@
    ],
    "deckt": [
     "ansicht:qmcockpit",
-    "tor:qmFreigabeRepository.freigabeErteilen",
     "lien:DREHBUCH-14-TAGE.json#2026-12-06/qm/1"
    ],
    "kontrollen": [],
