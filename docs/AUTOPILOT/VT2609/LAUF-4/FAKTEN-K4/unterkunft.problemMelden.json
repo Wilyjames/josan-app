@@ -7,13 +7,16 @@
     "ansicht": "profil",
     "schirm": "Profil › Meine Unterkunft › Problem melden",
     "anker": "mitarbeiter-unterkunft",
-    "funktion": ["BE|mitarbeiter|mitarbeiter-unterkunft"],
+    "funktion": [
+      "BE|mitarbeiter|mitarbeiter-unterkunft"
+    ],
     "eingabe": {
       "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
       "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
       "akteur": "Camille Perrin",
       "mitarbeiter": "M03",
-      "monat": "2026-11"
+      "monat": "2026-11",
+      "konto": "p-vt2609-m03"
     },
     "recht": {
       "art": "ohne",
@@ -31,7 +34,11 @@
       "quelle": "src/modules/unterkunft/repository.js:2046"
     },
     "cas": {
-      "zweite": { "unterkunftId": "l'id de VT2609-U02 Karlsruhe", "text": "M09: Kein Schlüssel für die Haustür.", "akteur": "M09" },
+      "zweite": {
+        "unterkunftId": "l'id de VT2609-U02 Karlsruhe",
+        "text": "M09: Kein Schlüssel für die Haustür.",
+        "akteur": "M09"
+      },
       "ergebnis": "ok",
       "quelle": "src/modules/unterkunft/repository.js:2043",
       "endzustand": "deux signalements de deux hommes sur deux logements coexistent sans se toucher : la porte n'écrit que du journal et des cloches, elle ne modifie aucun objet partagé, donc il n'y a RIEN à faire collisionner. C'est le seul des onze contrôles où l'absence de version est sans conséquence."
@@ -43,9 +50,27 @@
       "begruendung": "la ligne porte le domaine, l'acteur, la référence (l'id du logement, ou null) et le détail {text, haus} ; le nom du logement y est résolu depuis la liste au moment du geste, donc il reste lisible même si le logement est renommé plus tard"
     },
     "glocke": [
-      { "an": "dispo:unterkunft", "profil": "unterkunft", "typ": "unterkunft_problem", "prioritaet": "warnung", "quelle": "src/modules/unterkunft/repository.js:2046" },
-      { "an": "dispo:verwaltung", "profil": "verwaltung", "typ": "unterkunft_problem", "prioritaet": "warnung", "quelle": "src/modules/unterkunft/repository.js:2046" },
-      { "an": "dispo:einsatzleiter", "profil": "einsatzleiter", "typ": "unterkunft_problem", "prioritaet": "warnung", "quelle": "src/modules/unterkunft/repository.js:2046" }
+      {
+        "an": "dispo:unterkunft",
+        "profil": "unterkunft",
+        "typ": "unterkunft_problem",
+        "prioritaet": "warnung",
+        "quelle": "src/modules/unterkunft/repository.js:2046"
+      },
+      {
+        "an": "dispo:verwaltung",
+        "profil": "verwaltung",
+        "typ": "unterkunft_problem",
+        "prioritaet": "warnung",
+        "quelle": "src/modules/unterkunft/repository.js:2046"
+      },
+      {
+        "an": "dispo:einsatzleiter",
+        "profil": "einsatzleiter",
+        "typ": "unterkunft_problem",
+        "prioritaet": "warnung",
+        "quelle": "src/modules/unterkunft/repository.js:2046"
+      }
     ],
     "ohne": {
       "GOOD ACTOR": {
@@ -84,6 +109,8 @@
       }
     },
     "zweifel": "① UN PROBLÈME SANS MAISON PASSE. L'appelante passe `unterkunftId: uh ? uh.unterkunft.id : null` (App.jsx:19637) : un homme SANS logement attribué peut donc signaler un problème, et la porte l'accepte (ref null, titre « Unterkunft-Problem » sans nom, détail haus null). Les trois profils reçoivent un avertissement qui ne dit pas de quelle maison il parle. La porte pourrait exiger l'id comme elle exige le texte ; elle ne le fait pas, et je ne le corrige pas. ② Un id INCONNU passe de la même façon : la recherche dans la liste rend undefined, et la porte continue (l.2042). ③ Le drehbuch cite torOrt unterkunft/repository.js:2043 : la fonction commence à la l.2040, donc dans la fenêtre ±3, mais la l.2043 est exactement la ligne du journal. En revanche son aufruf App.jsx:19606 est hors fenêtre : le geste de l'écran est à la l.19629 et l'appel à la l.19637. ④ Son histoire au Gate Sweep : la porte N'Y EST PAS (torImSweep false dans le drehbuch, et aucune des trois graphies n'apparaît dans src/diagnose/gate-sweep.json), alors qu'elle est, des trois portes de ce lot, la seule qui soit un vrai export de repository avec son domaine au journal. Son nom signé unterkunft.problemMelden diffère du nom du code (unterkunftProblemMelden) : c'est le seul écart entre les deux, et il explique pourquoi un balayage par nom la manquait. ⑤ Comme pour les deux autres portes, j'emploie ergebnis « defaut » quand le contrôle échoue, faute d'un mot du gabarit qui dise « la porte passe, et c'est le défaut ».",
-    "wache": "unterkunft"
+    "wache": "unterkunft",
+    "akteur_konto": "p-vt2609-m03",
+    "stand": "Fragment d'origine. LA TABLE FONDUE FAIT FOI (kontrollen.mjs sur v2-socle 076723b45) : la coordination y a normalise ergebnis « defaut » et « sans objet » en « ok » (son generateur ne lit machinalement que « refus », le reste est documentaire), et les controles qui passent EN ETANT le defaut sont portes au registre en stand ROT avec mes essais au mot. Mes textes (zaehlt, verhalten, endzustand) et mes zweifel portent la verite inchangee."
   }
 }

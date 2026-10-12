@@ -7,7 +7,9 @@
     "ansicht": "ln",
     "schirm": "Leistungsnachweise › ohne LN/RE › Sakra anschreiben",
     "anker": "lnb-sakra-anschreiben",
-    "funktion": ["BE|lnb|lnb-sakra-anschreiben"],
+    "funktion": [
+      "BE|lnb|lnb-sakra-anschreiben"
+    ],
     "eingabe": {
       "key": "23.11-29.11.26|5",
       "baustelle": "VT2609-B06 Nürnberg",
@@ -33,7 +35,12 @@
       "quelle": "src/modules/ln/hooks.js:236"
     },
     "cas": {
-      "zweite": { "key": "23.11-29.11.26|6", "baustelle": "VT2609-B07 Stuttgart", "akteur": "Carla Ihde", "text": "LN fehlt noch." },
+      "zweite": {
+        "key": "23.11-29.11.26|6",
+        "baustelle": "VT2609-B07 Stuttgart",
+        "akteur": "Carla Ihde",
+        "text": "LN fehlt noch."
+      },
       "ergebnis": "defaut",
       "quelle": "src/modules/ln/hooks.js:249",
       "endzustand": "deux onglets, deux Kästen différents, chacun son message : le magasin ne garde que le dernier écrit, parce que les deux ont lu le même état avant d'écrire. Il n'y a ni version, ni collision nommée : le dernier qui écrit gagne en silence."
@@ -81,6 +88,7 @@
       }
     },
     "zweifel": "① LE NOM SIGNÉ DÉSIGNE UNE PORTE À CRÉER, ET LA MESURE LE CONFIRME : TORE-AUSSER-REGISTER.json le classe « domaene-fehlt » (tor 44, nommé par 2026-11-29.v3.json), et ce que j'ai lu est bien du code d'écran qui écrit un magasin, pas une porte de domaine. Ce qui existe est un geste de hook ; ce qui manque est ln.sakraAnschreiben dans un repository, avec sa garde, son domaine au journal et sa clé déterministe. ② Le drehbuch cite torOrt src/modules/ln/hooks.js:250, qui est sendMitteilung (l.246), l'aide d'écriture ; la fonction du geste est à la l.769, hors fenêtre ±3. L'appelante, elle, est juste : LnManagementView.jsx:428. ③ audit sans domaene (l.773). ④ Trois contrôles sur onze sont INJOUABLES à la porte (WRONG ACTOR, LIVE RIGHT REMOVED, RÜCKWEG) et trois sortent en défaut (DOUBLE CLICK, IDEMPOTENCE, STALE/CAS) : ce n'est pas un trou de mesure, c'est l'étage qui parle. Une porte qui vit dans un hook ne peut pas être gardée, et c'est exactement ce que la classe « domaene-fehlt » veut dire. ⑤ J'introduis la valeur ergebnis « defaut » là où le contrôle ÉCHOUE : le vocabulaire ok/refus/sans objet du gabarit ne sait pas dire « la porte passe, et c'est le défaut ». À normaliser par la coordination si elle préfère un autre mot.",
-    "wache": "ln"
+    "wache": "ln",
+    "stand": "Fragment d'origine. LA TABLE FONDUE FAIT FOI (kontrollen.mjs sur v2-socle 076723b45) : la coordination y a normalise ergebnis « defaut » et « sans objet » en « ok » (son generateur ne lit machinalement que « refus », le reste est documentaire), et les controles qui passent EN ETANT le defaut sont portes au registre en stand ROT avec mes essais au mot. Mes textes (zaehlt, verhalten, endzustand) et mes zweifel portent la verite inchangee."
   }
 }

@@ -29,7 +29,7 @@
   "Portes nommées par des gestes et absentes du Gate Sweep (constat pour le registre, pas un trou) : 49, dans 342 geste(s)."
  ],
  "quellen": {
-  "inventar": {"datei":"docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json","elemente":1528,"abdeckungErzeugt":"2026-10-12T00:01:25.150Z"},
+  "inventar": {"datei":"docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json","elemente":1528,"abdeckungErzeugt":"2026-10-12T00:43:01.227Z"},
   "gateSweep": {"datei":"src/diagnose/gate-sweep.json","erzeugtAm":"2026-10-12T00:01:27.461Z","tore":661},
   "liens": {"herkunft":"fichier docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json","liens":1570,"ohneId":0},
   "profile": {"herkunft":"fichier docs/AUTOPILOT/VT2609/LAUF-4/PROFILE-LAUF-4.json","paare":452,"aufgaben":305,"verweigert":98},
