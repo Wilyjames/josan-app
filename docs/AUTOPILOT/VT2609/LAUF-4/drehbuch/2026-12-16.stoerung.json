@@ -67,8 +67,8 @@
       "quelle": "stoerung",
       "herkunft": "K7 stoerung S21",
       "modul": "rechte",
-      "tor": "rechte.schreibrechtSetzen",
-      "torOrt": "src/legacy/App.jsx:2404",
+      "tor": "stammdaten.rechtUmschalten",
+      "torOrt": "src/legacy/App.jsx:18004",
       "eingabe": {
         "bereich": "Kosten-Zuordnung",
         "rolle": "Statistiker",
@@ -339,8 +339,8 @@
       "quelle": "stoerung",
       "herkunft": "K7 stoerung S21",
       "modul": "rechte",
-      "tor": "rechte.schreibrechtZuruecksetzen",
-      "torOrt": "src/legacy/App.jsx:2404",
+      "tor": "stammdaten.rechteStandard",
+      "torOrt": "src/legacy/App.jsx:18007",
       "eingabe": {
         "bereich": "Kosten-Zuordnung",
         "geste": "Standard"
