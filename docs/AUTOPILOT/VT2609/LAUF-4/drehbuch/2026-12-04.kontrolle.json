@@ -2377,7 +2377,8 @@
    "eingabe": {
     "bereich": "dateien",
     "rolle": "lnb",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.dateien.lnb"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6023,7 +6024,8 @@
    "eingabe": {
     "bereich": "dateien",
     "rolle": "lnb",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.dateien.lnb"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6114,7 +6116,8 @@
    "eingabe": {
     "bereich": "nichtkonformitaet_melden",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.nichtkonformitaet_melden.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6303,7 +6306,8 @@
    "eingabe": {
     "bereich": "nichtkonformitaet_melden",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.nichtkonformitaet_melden.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6347,7 +6351,8 @@
    "eingabe": {
     "bereich": "zeitbefund",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.zeitbefund.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -7460,7 +7465,8 @@
    "eingabe": {
     "bereich": "zeitbefund",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.zeitbefund.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"

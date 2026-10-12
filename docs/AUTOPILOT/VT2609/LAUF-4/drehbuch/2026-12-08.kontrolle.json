@@ -994,7 +994,8 @@
    "eingabe": {
     "bereich": "erfahrung",
     "rolle": "chefin",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.erfahrung.chefin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1263,7 +1264,8 @@
    "eingabe": {
     "bereich": "erfahrung",
     "rolle": "chefin",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.erfahrung.chefin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1309,7 +1311,8 @@
    "eingabe": {
     "bereich": "koordination",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.koordination.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3079,7 +3082,8 @@
    "eingabe": {
     "bereich": "koordination",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.koordination.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"

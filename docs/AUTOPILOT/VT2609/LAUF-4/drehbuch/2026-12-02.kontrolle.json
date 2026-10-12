@@ -2497,7 +2497,8 @@
    "eingabe": {
     "bereich": "kette",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.kette.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3041,7 +3042,8 @@
    "eingabe": {
     "bereich": "kette",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.kette.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"

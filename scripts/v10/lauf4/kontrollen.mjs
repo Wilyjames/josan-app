@@ -508,7 +508,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     if (!entziehbar) bericht.rechtNichtEntziehbar.push({ bereich: objekt, halter, tore: liste.map((t) => t.porte) });
     const entzug = eigen ? null : ablage(tag, "B", geste({
       tag, profil: "master", familie: "rechte-entzug", t: null, tor: RECHTE_TOR,
-      eingabe: { bereich: schluessel, rolle: drole(halter), an: false }, erwartet: { ergebnis: "ok" },
+      eingabe: { bereich: schluessel, rolle: drole(halter), an: false, zelle: `schreibrecht.${schluessel}.${drole(halter)}` }, erwartet: { ergebnis: "ok" },
       lesen: [{ profil: halter, schirm: "glocke", anker: "glocke", wert: "Schreibrecht entzogen" }],
       pruefungen: [], ecran,
       text: `Le Master retire le droit « ${B.label} » à ${NAMEN[halter] || halter} pendant que son écran est ouvert`,
@@ -532,7 +532,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     }
     if (!eigen) ablage(tag, "B", geste({
       tag, profil: "master", familie: "rechte-rueckgabe", t: null, tor: RECHTE_TOR,
-      eingabe: { bereich: schluessel, rolle: drole(halter), an: true }, erwartet: { ergebnis: "ok" },
+      eingabe: { bereich: schluessel, rolle: drole(halter), an: true, zelle: `schreibrecht.${schluessel}.${drole(halter)}` }, erwartet: { ergebnis: "ok" },
       lesen: [{ profil: halter, schirm: "glocke", anker: "glocke", wert: "Schreibrecht erhalten" }],
       pruefungen: [], ecran, nach: ids,
       text: `Le Master rend le droit « ${B.label} » à ${NAMEN[halter] || halter}`,

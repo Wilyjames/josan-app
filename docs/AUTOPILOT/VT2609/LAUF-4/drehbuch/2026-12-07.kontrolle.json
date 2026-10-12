@@ -698,7 +698,8 @@
    "eingabe": {
     "bereich": "nichtkonformitaet_abschluss",
     "rolle": "chefin",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.nichtkonformitaet_abschluss.chefin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -883,7 +884,8 @@
    "eingabe": {
     "bereich": "nichtkonformitaet_abschluss",
     "rolle": "chefin",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.nichtkonformitaet_abschluss.chefin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -928,7 +930,8 @@
    "eingabe": {
     "bereich": "unterkunft",
     "rolle": "unterkunft",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.unterkunft.unterkunft"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3388,7 +3391,8 @@
    "eingabe": {
     "bereich": "unterkunft",
     "rolle": "unterkunft",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.unterkunft.unterkunft"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3463,7 +3467,8 @@
    "eingabe": {
     "bereich": "verwaltung",
     "rolle": "verwaltung",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.verwaltung.verwaltung"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6258,7 +6263,8 @@
    "eingabe": {
     "bereich": "verwaltung",
     "rolle": "verwaltung",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.verwaltung.verwaltung"
    },
    "erwartet": {
     "ergebnis": "ok"

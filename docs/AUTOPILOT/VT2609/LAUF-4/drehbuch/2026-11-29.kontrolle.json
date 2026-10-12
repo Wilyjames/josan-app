@@ -17980,7 +17980,8 @@
    "eingabe": {
     "bereich": "berichte_lesen",
     "rolle": "qm",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.berichte_lesen.qm"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -18169,7 +18170,8 @@
    "eingabe": {
     "bereich": "berichte_lesen",
     "rolle": "qm",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.berichte_lesen.qm"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -18213,7 +18215,8 @@
    "eingabe": {
     "bereich": "bestaetigung",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.bestaetigung.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19174,7 +19177,8 @@
    "eingabe": {
     "bereich": "bestaetigung",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.bestaetigung.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19228,7 +19232,8 @@
    "eingabe": {
     "bereich": "dokument_archivieren",
     "rolle": "chefin",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.dokument_archivieren.chefin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19338,7 +19343,8 @@
    "eingabe": {
     "bereich": "dokument_archivieren",
     "rolle": "chefin",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.dokument_archivieren.chefin"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19382,7 +19388,8 @@
    "eingabe": {
     "bereich": "dokument-senden",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.dokument-senden.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19565,7 +19572,8 @@
    "eingabe": {
     "bereich": "dokument-senden",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.dokument-senden.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -19609,7 +19617,8 @@
    "eingabe": {
     "bereich": "durchfuehrung",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.durchfuehrung.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20092,7 +20101,8 @@
    "eingabe": {
     "bereich": "durchfuehrung",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.durchfuehrung.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20140,7 +20150,8 @@
    "eingabe": {
     "bereich": "einsatz_freigabe",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.einsatz_freigabe.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20326,7 +20337,8 @@
    "eingabe": {
     "bereich": "einsatz_freigabe",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.einsatz_freigabe.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20370,7 +20382,8 @@
    "eingabe": {
     "bereich": "lesequittung",
     "rolle": "statistiker",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.lesequittung.statistiker"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20555,7 +20568,8 @@
    "eingabe": {
     "bereich": "lesequittung",
     "rolle": "statistiker",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.lesequittung.statistiker"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20599,7 +20613,8 @@
    "eingabe": {
     "bereich": "ln_anforderung",
     "rolle": "lnb",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.ln_anforderung.lnb"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20793,7 +20808,8 @@
    "eingabe": {
     "bereich": "ln_anforderung",
     "rolle": "lnb",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.ln_anforderung.lnb"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20837,7 +20853,8 @@
    "eingabe": {
     "bereich": "tankbeleg_zuordnung",
     "rolle": "lnb",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.tankbeleg_zuordnung.lnb"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -20952,7 +20969,8 @@
    "eingabe": {
     "bereich": "tankbeleg_zuordnung",
     "rolle": "lnb",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.tankbeleg_zuordnung.lnb"
    },
    "erwartet": {
     "ergebnis": "ok"

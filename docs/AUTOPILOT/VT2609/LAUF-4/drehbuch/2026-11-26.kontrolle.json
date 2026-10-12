@@ -31041,7 +31041,8 @@
    "eingabe": {
     "bereich": "abwesenheit",
     "rolle": "fahrgemeinschaft",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.abwesenheit.fahrgemeinschaft"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31161,7 +31162,8 @@
    "eingabe": {
     "bereich": "abwesenheit",
     "rolle": "fahrgemeinschaft",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.abwesenheit.fahrgemeinschaft"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31204,7 +31206,8 @@
    "eingabe": {
     "bereich": "anschlaege",
     "rolle": "projektmanager",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.anschlaege.projektmanager"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31456,7 +31459,8 @@
    "eingabe": {
     "bereich": "anschlaege",
     "rolle": "projektmanager",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.anschlaege.projektmanager"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -31501,7 +31505,8 @@
    "eingabe": {
     "bereich": "buero",
     "rolle": "lohn",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.buero.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32335,7 +32340,8 @@
    "eingabe": {
     "bereich": "buero",
     "rolle": "lohn",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.buero.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32606,7 +32612,8 @@
    "eingabe": {
     "bereich": "entscheidung_vorschlag",
     "rolle": "statistiker",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.entscheidung_vorschlag.statistiker"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32801,7 +32808,8 @@
    "eingabe": {
     "bereich": "entscheidung_vorschlag",
     "rolle": "statistiker",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.entscheidung_vorschlag.statistiker"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32845,7 +32853,8 @@
    "eingabe": {
     "bereich": "lohn_export",
     "rolle": "lohn",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.lohn_export.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -32973,7 +32982,8 @@
    "eingabe": {
     "bereich": "lohn_export",
     "rolle": "lohn",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.lohn_export.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -33016,7 +33026,8 @@
    "eingabe": {
     "bereich": "sakra",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.sakra.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -33273,7 +33284,8 @@
    "eingabe": {
     "bereich": "sakra",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.sakra.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"

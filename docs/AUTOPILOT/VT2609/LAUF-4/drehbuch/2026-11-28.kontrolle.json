@@ -21293,7 +21293,8 @@
    "eingabe": {
     "bereich": "akte",
     "rolle": "lnb",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.akte.lnb"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -21411,7 +21412,8 @@
    "eingabe": {
     "bereich": "akte",
     "rolle": "lnb",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.akte.lnb"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22022,7 +22024,8 @@
    "eingabe": {
     "bereich": "notation",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.notation.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22763,7 +22766,8 @@
    "eingabe": {
     "bereich": "notation",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.notation.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22815,7 +22819,8 @@
    "eingabe": {
     "bereich": "plan",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.plan.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23857,7 +23862,8 @@
    "eingabe": {
     "bereich": "plan",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.plan.einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23913,7 +23919,8 @@
    "eingabe": {
     "bereich": "projekte",
     "rolle": "projektmanager",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.projekte.projektmanager"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -24748,7 +24755,8 @@
    "eingabe": {
     "bereich": "projekte",
     "rolle": "projektmanager",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.projekte.projektmanager"
    },
    "erwartet": {
     "ergebnis": "ok"

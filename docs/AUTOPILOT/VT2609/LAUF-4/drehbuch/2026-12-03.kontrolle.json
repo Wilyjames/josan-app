@@ -1702,7 +1702,8 @@
    "eingabe": {
     "bereich": "abschluss",
     "rolle": "lohn",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.abschluss.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1889,7 +1890,8 @@
    "eingabe": {
     "bereich": "abschluss",
     "rolle": "lohn",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.abschluss.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1933,7 +1935,8 @@
    "eingabe": {
     "bereich": "kraftstoff",
     "rolle": "kraftstoff",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.kraftstoff.kraftstoff"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3597,7 +3600,8 @@
    "eingabe": {
     "bereich": "kraftstoff",
     "rolle": "kraftstoff",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.kraftstoff.kraftstoff"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3662,7 +3666,8 @@
    "eingabe": {
     "bereich": "lohn",
     "rolle": "lohn",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.lohn.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4695,7 +4700,8 @@
    "eingabe": {
     "bereich": "lohn",
     "rolle": "lohn",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.lohn.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"

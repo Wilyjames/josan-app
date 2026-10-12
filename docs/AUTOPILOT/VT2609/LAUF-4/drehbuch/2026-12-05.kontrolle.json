@@ -962,7 +962,8 @@
    "eingabe": {
     "bereich": "nachrichten",
     "rolle": "lohn",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.nachrichten.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1631,7 +1632,8 @@
    "eingabe": {
     "bereich": "nachrichten",
     "rolle": "lohn",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.nachrichten.lohn"
    },
    "erwartet": {
     "ergebnis": "ok"

@@ -128,7 +128,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
         expect(darfSchreiben(p.bereich, drole(g.akteur.profil)), `${g.id} : ${g.akteur.profil} n'avait pas le droit`).toBe(true);
         const entzug = (g.nach || []).map((v) => ids.get(v)).find((x) => x && /rechte-entzug/.test(x.id));
         expect(entzug, `${g.id} : retrait absent`).toBeTruthy();
-        expect(entzug.eingabe).toEqual({ bereich: p.bereich, rolle: drole(g.akteur.profil), an: false });
+        expect(entzug.eingabe).toEqual({ bereich: p.bereich, rolle: drole(g.akteur.profil), an: false, zelle: `schreibrecht.${p.bereich}.${drole(g.akteur.profil)}` });
       }
     }
     for (const g of GESTEN) expect([...ALLE_PROFILE.map((d) => (d === "chefin" ? "gf" : d)), "mitarbeiter"]).toContain(g.akteur.profil);
