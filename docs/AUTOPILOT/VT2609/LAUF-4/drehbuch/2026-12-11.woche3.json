@@ -786,7 +786,16 @@
       "eingabe": {
         "antrag": "Vorschuss M09 Mehmet Yıldız, 250 €",
         "status": "genehmigt",
-        "bearbeitetVon": "lohn"
+        "bearbeitetVon": "lohn",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:sonstige_antraege"
+          },
+          "hinweis": "la porte écrit la clef « state:sonstige_antraege » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -1979,7 +1988,12 @@
           "role": "disposition",
           "drole": "einsatzleiter"
         },
-        "weg": "appel réseau direct sous la session Verwaltung (le bouton n'existe pas à l'écran)"
+        "weg": "appel réseau direct sous la session Verwaltung (le bouton n'existe pas à l'écran)",
+        "basis": {
+          "art": "rpc",
+          "rpc": "admin_accounts_invite",
+          "hinweis": "fonction serveur admin-accounts, action « invite » : la session du profil doit être refusée"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -2025,8 +2039,10 @@
       "rezept": {
         "familie": "einladen-refus",
         "anker": [
-          "stammdaten.mitarbeiter-suche"
-        ]
+          "master-ma-konto-einladen"
+        ],
+        "ankerQuelle": "inventaire BE|master|master-ma-konto-einladen",
+        "schirm": "stamm"
       }
     },
     {
@@ -3387,7 +3403,16 @@
         "fahrzeug": "KA-VT 2603",
         "betrag": 80,
         "datum": "2026-12-11",
-        "weg": "appel réseau sous la session Kraftstoff (fieldset désactivé à l'écran)"
+        "weg": "appel réseau sous la session Kraftstoff (fieldset désactivé à l'écran)",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:fuhrpark"
+          },
+          "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -3426,8 +3451,10 @@
       "rezept": {
         "familie": "kfz-kosten-refus",
         "anker": [
-          "kraftstoff-fuhrpark-lecture"
-        ]
+          "fuhrpark-kfzkosten-erfassen"
+        ],
+        "ankerQuelle": "inventaire BE|fuhrpark|fuhrpark-kfzkosten-erfassen",
+        "schirm": "fzkosten"
       }
     },
     {
@@ -3773,7 +3800,16 @@
       "eingabe": {
         "ansicht": "Durchführung › Präsenz-Kontrolle",
         "schicht": "VT2609-B03 Karlsruhe, Do 10.12",
-        "status": "abgeschlossen"
+        "status": "abgeschlossen",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:elkontrolle"
+          },
+          "hinweis": "la porte écrit la clef « state:elkontrolle » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -4556,7 +4592,16 @@
         "mitarbeiter": "M08 Léa Martin",
         "von": "2026-12-14",
         "bis": "2026-12-18",
-        "weg": "appel sous la session Fahrgemeinschaft"
+        "weg": "appel sous la session Fahrgemeinschaft",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:fuhrpark"
+          },
+          "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -4702,7 +4747,16 @@
       "eingabe": {
         "ansicht": "Wirtschafts-Cockpit › Entscheidung B04",
         "erreicht": 0,
-        "notiz": "B04 am 09.12 beendet, kein Mehrerlös fakturiert, Fremdleistung unverändert"
+        "notiz": "B04 am 09.12 beendet, kein Mehrerlös fakturiert, Fremdleistung unverändert",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:statistik_entscheidungen"
+          },
+          "hinweis": "la porte écrit la clef « state:statistik_entscheidungen » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -4926,7 +4980,16 @@
       "eingabe": {
         "vorlage": "JOS-QM-FB-IBK-001",
         "grund": "Version prüfen",
-        "weg": "appel sous la session Einsatzleitung (le bouton n'est pas montré)"
+        "weg": "appel sous la session Einsatzleitung (le bouton n'est pas montré)",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:qm_freigaben"
+          },
+          "hinweis": "la porte écrit la clef « state:qm_freigaben » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -5799,7 +5862,16 @@
       "eingabe": {
         "kasten": "VT2609-B08 Heidelberg",
         "zeile": "Nadia Schäfer 200 ARB, 15.12 et 16.12",
-        "weg": "écriture sous la session Projektmanager"
+        "weg": "écriture sous la session Projektmanager",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "plan:week:14.12-20.12.26"
+          },
+          "hinweis": "le plan d'une semaine est une clef du magasin ; en mode tables, la même écriture passe par plan_wochen"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
