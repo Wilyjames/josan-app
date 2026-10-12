@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T13:43:06.422Z",
+ "erzeugtAm": "2026-10-12T13:47:33.910Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -24,14 +24,14 @@
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7280,
-  "gestesPorteurs": 5400,
+  "gestesPorteurs": 5401,
   "liensOuverts": 1667,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 512,
   "chaines": 17,
-  "portesCiteesInconnues": 43,
+  "portesCiteesInconnues": 42,
   "lectures": 13671,
   "ancresIntrouvables": 781
  },
@@ -64917,6 +64917,19 @@
      ]
     },
     {
+     "id": "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3",
+     "tor": "rechnungRepository.zeitraumZuordnen",
+     "akteur": "lnb",
+     "kette": "T14",
+     "glied": 14,
+     "deckt": [
+      "lien:rechnungRepository.zeitraumZuordnen>kv:state:eventlog",
+      "lien:rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
+      "lien:rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
+      "lien:rechnungRepository.zeitraumZuordnen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
      "tor": "rechnungRepository.bestaetigen",
      "akteur": "lnb",
@@ -65357,6 +65370,10 @@
     "rechnungRepository.bestaetigen>kv:state:notifv2",
     "rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
     "rechnungRepository.bestaetigen>tabelle:notifications",
+    "rechnungRepository.zeitraumZuordnen>kv:state:eventlog",
+    "rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
+    "rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
+    "rechnungRepository.zeitraumZuordnen>tabelle:notifications",
     "sonstigeAntraegeRepository.antragStellen>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragStellen>kv:state:notifv2",
     "sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
@@ -65634,7 +65651,11 @@
     "rechnungRepository.bestaetigen>kv:state:eventlog",
     "rechnungRepository.bestaetigen>kv:state:notifv2",
     "rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
-    "rechnungRepository.bestaetigen>tabelle:notifications"
+    "rechnungRepository.bestaetigen>tabelle:notifications",
+    "rechnungRepository.zeitraumZuordnen>kv:state:eventlog",
+    "rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
+    "rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
+    "rechnungRepository.zeitraumZuordnen>tabelle:notifications"
    ],
    "jours": [
     "2026-11-29",
@@ -66790,17 +66811,6 @@
    ],
    "gestesCompte": 1,
    "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
-  },
-  "rechnung_zeitraum_zuordnen": {
-   "gestes": [
-    "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3"
-   ],
-   "gestesCompte": 1,
-   "appelleRpc": [
-    "rechnung_zeitraum_zuordnen"
-   ],
-   "fonctionSql": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:416",
-   "motif": "le nom cité est une fonction SQL, définie en migration mais qu'aucun appel de src/ ne porte : le geste doit citer la porte qui en est le miroir, ou l'app ne joue pas ce chemin"
   },
   "rechte.schreibrechtSetzen": {
    "gestes": [
