@@ -72,7 +72,11 @@ async function wocheLesen(tag, basis = false) {
 /** L'Einsatz d'un homme, à un chantier, un jour (et à une heure si elle est dite). */
 export async function einsatzFinden({ maId, baustelle, datum, schicht = null }) {
   const ma = maVon(maId);
-  if (!ma) return { monde: `aucun Mitarbeiter « ${maId} » dans le monde` };
+  // Un id absent se NOMME comme absent : « undefined » imprimé tel quel a
+  // empoisonné le registre de la Seitenabdeckung (quittance 3, audit-schirm-rendu).
+  if (!ma) return { monde: maId === undefined || maId === null || maId === ""
+    ? "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    : `aucun Mitarbeiter « ${maId} » dans le monde` };
   const tag = wocheVon(datum);
   const week = await wocheLesen(tag);
   if (!week) return { monde: `la semaine ${tag} n'existe pas au plan` };
@@ -116,7 +120,9 @@ export function gabaritAufloesen(x, ctx) {
 // ------------------------------------------------------------
 async function schichtSetzen(eingabe, ctx) {
   const ma = maDes(eingabe, ctx);
-  if (!ma) return { monde: `Schicht setzen : aucun Mitarbeiter « ${eingabe && eingabe.maId} »` };
+  if (!ma) return { monde: !eingabe || eingabe.maId === undefined || eingabe.maId === null || eingabe.maId === ""
+    ? "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+    : `Schicht setzen : aucun Mitarbeiter « ${eingabe.maId} »` };
   const datum = datumDes(eingabe, ctx);
   const s = { datum, maId: ma.id, baustelle: eingabe.baustelle, von: eingabe.von, bis: eingabe.bis, funktion: eingabe.funktion };
   // Le Kasten du monde : wochenBauen (kalender.js) le bâtit pour UNE Schicht.
