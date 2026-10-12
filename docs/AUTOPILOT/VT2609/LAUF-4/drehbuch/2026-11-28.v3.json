@@ -1088,7 +1088,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "einsatzleiter",
@@ -1175,7 +1176,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "einsatzleiter",
@@ -1262,7 +1264,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -1349,7 +1352,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m13"
     },
     {
      "profil": "einsatzleiter",
@@ -1436,7 +1440,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "einsatzleiter",
@@ -1524,7 +1529,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "einsatzleiter",
@@ -7404,7 +7410,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans en inventer"
    },
    "id": "2026-11-28|kraftstoff|funktion|kraftstoff-fuhrpark-lecture#v3",
    "uhr": "2026-11-28T13:00",
@@ -13054,7 +13061,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans en inventer"
    },
    "id": "2026-11-28|fuhrpark|funktion|fuhrpark-qr-drucken#v3",
    "uhr": "2026-11-28T13:12",
