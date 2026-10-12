@@ -541,7 +541,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "aucune ancre dans src/modules/kraftstoff/components/TransaktionsChat.jsx, et l inventaire ne nomme aucune commande de chat sous le profil kraftstoff"
       },
       "stoerung": {
         "id": "S10",
