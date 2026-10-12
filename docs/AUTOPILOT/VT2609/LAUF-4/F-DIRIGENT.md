@@ -162,3 +162,49 @@ Aucun geste de la phase F ne se joue tant qu'une porte est rouge (concept §8 : 
 4. **`PROFIL-TAGE.json` régénérée** sur le Drehbuch complet, et la cible de l'ordre atteinte : `liesDrehbuch` lit les **7 228 gestes** sans faute de schéma (au 12.10 : 3 835).
 
 **Qui vérifie, et quand** : la coordination (fenêtre M1) relit les six portes et les quatre préalables la veille du J0, chaque mesure rejouée ce jour-là — jamais reprise d'un rapport ancien. Une porte qui rougit en cours de phase (une copie qui change, un état mort) referme le jeu jusqu'à re-mesure : les mêmes commandes, au pas 1 à 4 de chaque jour (§1.3).
+
+## 5. Les gardes
+
+### 5.1 Aucune écriture hors des gestes du Drehbuch — la garde réseau de M3 comme socle
+
+Le fait fondateur, mesuré par M3 : l'app écrit d'elle-même en ouvrant un écran (la cascade des sentinelles — trois écritures parties à la première passe sans garde, **huit actes au Verlauf** ; puis 212 et 790 écritures arrêtées par la garde sur les passes suivantes — M3-PHASE-D §8). La garde de M3 est le socle, avec ses deux lois mesurées :
+
+1. **Elle nomme ce qui passe, jamais un tri par méthode seule** : `POST /rest/v1/rpc/plan_woche_lesen` est une lecture faite en POST (36 appels mesurés) — la bloquer vide les écrans. Passent : `/rpc/*lesen`, `/auth/v1/*`. S'arrêtent : les six chemins d'écriture mesurés (`app_state` en POST et PATCH, `rpc/glocke_senden`, `rpc/glocke_zurueckziehen`, `rpc/app_speicher_statistik`, `functions/v1/admin-accounts`) et tout non-GET non nommé (M3-PHASE-D §8 et §9 a).
+2. **Où elle est due** : dans `spielen.mjs --trocken` (correctif a de M3, demandé à K9, toujours absent au 12.10 — mesuré par F1) et dans `anmelden.mjs` (M3, « Contrôle d'innocuité » : les connexions n'ont rien écrit **par marge, pas par garde**). C'est le préalable technique 1 du §4.
+
+**En jeu réel**, les écritures des gestes sont le but — la garde change de forme, elle ne disparaît pas :
+
+1. Le joueur n'ouvre un écran que s'il est au menu du profil : une adresse refusée s'écrit au Verlauf (`zugriff_verweigert`, `App.jsx:4660` — K9 décision 3).
+2. La cascade spontanée n'est pas bloquée (une file hors ligne rejouerait plus tard — K9 décision 3) mais **chaque écriture spontanée est comptée par geste** (`schreibungen`, méthode et chemin, au BEWEIS) ; une écriture spontanée qui change un fait que l'oracle juge est un écart à classer (M ou B), jamais un bruit qu'on ignore.
+3. L'essai interdit part avec `Prefer: tx=rollback` ; un DELETE ne part que si l'annulation est constatée sur cette base (K9 décision 6 ; README K9, « L'essai interdit »).
+4. Rien ne s'écrit à la main sur le staging, jamais : pas de nettoyage, pas de semis par script (clause 480 ; décision M5 « aucune suppression ») ; la rectification du Verlauf **ajoute** une entrée, elle n'efface pas (M3-PHASE-D, « Le retour des trois écritures »).
+
+### 5.2 Le staging seulement
+
+| Garde | Mesure | Source |
+|---|---|---|
+| L'adresse de jeu est `http://lauf4.staging.localhost:4609` : l'hôte contient « staging », l'app se branche sur la base du staging | `umgebungVonHost`, `src/lib/umgebung.js:28` ; titre `[TEST] JOSAN Cockpit` et bandeau `⚠ STAGING · TEST` relevés | M3-PHASE-D §1 |
+| `http://localhost:4609` brancherait la PRODUCTION : le serveur de copie refuse tout hôte qui ne mène pas au staging, **421** | mesuré : `localhost:4609` → 421 | `kopie.mjs:149` ; M3-PHASE-D §1 |
+| Le joueur refuse lui-même toute `--basis` qui ne mène pas au staging | refus mesurés en ligne de commande (`localhost:4609`, `josan-cockpit.de`) | K9 décision 8 ; K9.md §2 |
+| L'instantané refuse la production, et aucune option ne la rouvre | gardes 1 à 3 de l'outil | `schnappschuss.mjs` (K15) |
+| Les gestes d'adresse publique (push, lien partagé, micro, caméra d'en-têtes) : fenêtre à part sur l'adresse du staging, annoncée, jamais la production | `ecran.spielbar: false` + séance dédiée | concept §12, décision 2, exception |
+
+### 5.3 Le Verlauf-Sol : les huit actes du 26.11, attendus et soustraits
+
+`VERLAUF-SOL-2026-11-26.json` (M3) nomme les **huit actes datés du 26.11.2026, 05:40** qui ne viennent PAS du test (la cascade des sentinelles sous l'horloge injectée, passe du 12.10 sans garde). La règle :
+
+1. **L'oracle les attend comme sol** : un lecteur du Verlauf au jour 1 attend ces huit actes EN PLUS des actes du Drehbuch ; les contrôles AUDIT et NOTIFICATION du 26.11 les soustraient, sinon huit actes du sol passent pour des actes du LAUF 4 (M3-PHASE-D, « Le dommage réel »).
+2. **Le reliquat du LAUF 3 se soustrait de même** (M5, constats sans action) : 42 avis de cloche / 164 lignes ouvertes, 252 entrées de journal du 26.11 et du 30.11, 45 versions de documents dérivés — chacun déjà nommé dans `J0-PLAN.json#sans_rueckweg`.
+3. **Si Wilfrid fait rectifier les huit actes avant le J0** (le choix que M3 lui laisse), la rectification AJOUTE huit entrées : le sol devient seize lignes, et la référence est la décision écrite — le fichier du Verlauf-Sol se met à jour par son auteur AVANT le J0, jamais pendant la fenêtre.
+
+### 5.4 Le jour ROUGE : on finit le jour, on n'édite jamais un geste en vol
+
+1. **On finit le jour.** Un rouge ne stoppe pas la journée : le joueur continue, chaque rouge garde sa trace et nomme sa cause dans l'ordre session, écran, couche, objet, valeur (`ursache.mjs` ; README K9, « La cause d'un rouge »). Un arrêt n'a que trois causes : la machine (mémoire, §3.4), la copie qui ne se vérifie plus, ou un ordre de Wilfrid.
+2. **On n'édite jamais un geste en vol.** Pendant qu'un jour se joue, personne n'écrit dans `drehbuch/`, personne ne retouche une ancre, personne ne corrige l'oracle (« l'oracle ne se corrige jamais pour faire passer un geste » — concept §4.3). Un geste faux est un écart de classe I ou M, instruit APRÈS le jour, corrigé par le lot qui possède le fichier, rejoué à la reprise.
+3. **Après le jour, chaque écart est classé** : `vergleich.mjs`, classes A/B/C/I/M ; Sonnet 5 conduit les journées, **Opus 5 classe chaque écart** (concept §8 bis, « Le modèle de chaque lot »).
+4. **Un écart est OUVERT tant qu'il n'a pas sa classe ET sa suite écrite.** Les suites, par classe : **I** (l'outil) → correctif chez K9 ou le lot du geste, rejeu des seuls gestes BLOCKED à la reprise (`--fortsetzen`) ; **A, B, C** (l'app) → BEFUNDE, correctif livré par la chaîne habituelle, nouvelle copie figée entre deux jours (§3.3), le jour se rejoue depuis son instantané (§3.2) ; **M** (le monde) → inscrit avec sa source, façon `J0-WELT.json` (classe M, « ce que l'écran a le droit d'afficher »), sans correctif. Le jour ne FERME que quand plus rien n'est ouvert, et le jour suivant ne s'ouvre pas avant (concept §8, phase F).
+5. **Un défaut corrigé qui revient est une classe A ou B le jour même** (concept §1 bis) — pas une surprise à instruire de nouveau.
+
+### 5.5 Ce qui ne s'écrit jamais
+
+Le mot de passe et les jetons : nulle part (DPAPI seul ; les traces Playwright portent le jeton → hors du dépôt, jamais commitées ni partagées — K9 décision 7 ; le BEWEIS ne porte jamais un secret — `beweis.mjs`). Une ligne à blanc : jamais dans `BEWEIS-<jour>.jsonl` (TROCKEN à part — K9 décision 4). Un registre d'un autre lauf : jamais dans la couverture de celui-ci (concept §12, décision 6). Et rien, jamais, sur la production.
