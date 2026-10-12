@@ -214,9 +214,18 @@ export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_
     morceaux: lus.map((x) => String(x.chemin).split("/").pop()),
   };
   const manquants = M.filter((m) => !vus.includes(m));
-  // Un zéro n'est fiable que si la fouille est allée au bout : sinon c'est un
-  // inconnu, et un inconnu se montre comme un fait, pas comme un zéro.
-  const zeroFiable = vus.length > 0 || fouille.complete;
+  // UN ZÉRO N'EST FIABLE QUE SI LA FOUILLE A VRAIMENT LU QUELQUE CHOSE.
+  //
+  // FAUTE MESURÉE PAR LA FENÊTRE DES LECTURES : sur un Vite de développement,
+  // zéro morceau lu donnait « fouille allée au bout » — un graphe VIDE est
+  // trivialement épuisé — donc `zero_fiable: true` et le verdict « le paquet
+  // est bâti d'une source qui ne les a pas ». Son propre arbre frais était
+  // déclaré périmé. Un balayage qui n'a rien lu ne peut prononcer AUCUNE
+  // absence : c'est l'invariant qui manquait, et il tient quelle que soit la
+  // cause (dev server, 404, repli sur index.html).
+  const lusVraiment = lus.filter((x) => x.octets > 0).length;
+  const zeroFiable = vus.length > 0 || (fouille.complete && lusVraiment > 0);
+  fouille.morceaux_vraiment_lus = lusVraiment;
   // L ENTREE ATTENDUE PROUVE L IDENTITE, là où les marqueurs ne prouvent que la
   // lignée : le nom du morceau d entrée porte l empreinte de son contenu, donc
   // deux builds différents ne le partagent pas. C est la garde de K9
@@ -229,16 +238,25 @@ export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_
     : { ok: null, dit: "identite NON verifiee : aucune --attendu-entree donnee. Les marqueurs ne disent que la lignee, pas l identite — deux branches nees du meme socle portent les memes litteraux." };
 
   const etendue = `Fouille : ${fouille.morceaux_lus} morceaux, ${Math.round(octets / 1024)} Ko${fouille.complete ? ", ALLEE AU BOUT du graphe des imports" : `, COUPEE au plafond (${fouille.plafond}) avec ${fouille.morceaux_en_attente} morceaux en attente`}.`;
-  const verdict = !calc.utilisable ? `MARQUEURS INUTILISABLES — ${calc.pourquoi}`
+  const verdict = identite.ok === true && !calc.utilisable ? `IDENTITE PROUVEE PAR L ENTREE — ${identite.dit} Les marqueurs ne sont pas applicables ici (${calc.pourquoi}), et ils n avaient pas a l etre : l entree concordante est la barre HAUTE et elle suffit.`
+    : !calc.utilisable ? `MARQUEURS INUTILISABLES — ${calc.pourquoi}`
+    : vus.length === 0 && lusVraiment === 0 ? `AUCUN MORCEAU LU : index.html ne menait a aucun module lisible. Ce n est PAS un arbre perime, c est un sol d une autre sorte — un serveur de DEVELOPPEMENT se date par la SOURCE (barre ① : les quatre marqueurs de noms avec leur compte). ${etendue}`
     : vus.length === 0 && !zeroFiable ? `ZERO NON FIABLE : aucun marqueur vu, mais la fouille n est pas allee au bout — c est un INCONNU, pas une absence. ${etendue} Releve un plafond plus haut, ou nomme un litteral porte par l entree.`
     : vus.length === 0 ? `AUCUN marqueur dans ce que le serveur sert, fouille allee au bout : le paquet est bati d une source qui ne les a pas (l arbre de reference, ou plus ancien). UNE MESURE FAITE ICI NE PROUVE RIEN DE CET ARBRE. ${etendue}`
     : vus.length === M.length ? `TOUS les marqueurs : le paquet servi est bati d une source aussi recente que celle d ici. ${etendue}`
     : `${vus.length}/${M.length} marqueurs : bati d une source de CET arbre, plus ancienne que sa tete (manque ${manquants.join(", ")}). ${etendue}`;
-  // Un « ok » exige les DEUX quand les deux sont demandes : des marqueurs
-  // utilisables ET vus, et l entree concordante si elle a ete nommee. Un zero
-  // non fiable n est pas un oui : il refuse, comme un zero fiable, mais son
-  // motif dit que la cause peut etre la fouille et non le paquet.
-  const ok = calc.utilisable && vus.length > 0 && identite.ok !== false;
+  // UNE ENTRÉE CONCORDANTE SUFFIT, et à défaut on retombe sur les marqueurs.
+  //
+  // FAUX ROUGE MESURÉ PAR LA FENÊTRE DES LECTURES, dans le cas EXACT pour lequel
+  // je venais d'outiller la garde : au cloud il n'y a pas d'arbre de référence,
+  // donc `calc.utilisable` est faux, donc mon `ok` était faux et la sortie 1 —
+  // ALORS QUE `identite_ok` valait true sur son propre build, avec sa vraie
+  // entrée. La preuve d'identité passait et la garde refusait quand même, parce
+  // que la barre BASSE n'était pas applicable. Or la barre haute est la plus
+  // forte des deux : le nom du morceau d'entrée porte l'empreinte de son
+  // contenu, là où les littéraux ne disent que la lignée. Elle ne peut pas être
+  // tenue en échec par l'absence de la barre faible.
+  const ok = identite.ok === true || (calc.utilisable && vus.length > 0 && identite.ok !== false);
   return {
     ok, entree, entree_servie: entreeNue, marqueurs: M, marqueurs_utilisables: calc.utilisable, marqueurs_pourquoi: calc.pourquoi,
     reference: calc.reference, vus, manquants, fichiers: lus, octets,
@@ -354,6 +372,15 @@ async function selbsttest() {
     { nom: "une ENTREE ATTENDUE qui ne colle pas", racine: BON, opts: { marqueurs: M, attenduEntree: "index-PASCELUILA.js" }, veut: (r) => !r.ok && r.identite_ok === false, attendu: "REFUS : entree discordante" },
     { nom: "l entree attendue qui colle", racine: BON, opts: { marqueurs: M, attenduEntree: "index-FIXTURE1.js" }, veut: (r) => r.ok && r.identite_ok === true, attendu: "PASSE : entree concordante" },
     { nom: "SANS arbre de reference", racine: BON, opts: { reference: join(racineTmp, "pas-un-arbre") }, veut: (r) => !r.ok && r.marqueurs_utilisables === false, attendu: "REFUS : marqueurs non discriminants" },
+    // LE CAS DU CLOUD, et le faux ROUGE que j y faisais : pas d arbre de
+    // reference, donc la barre basse est inapplicable — mais l entree concorde,
+    // et la barre HAUTE suffit. Elle ne doit pas etre tenue en echec par
+    // l absence de la barre faible.
+    { nom: "SANS reference mais ENTREE CONCORDANTE (le cas du cloud)", racine: BON, opts: { reference: join(racineTmp, "pas-un-arbre"), attenduEntree: "index-FIXTURE1.js" }, veut: (r) => r.ok && r.identite_ok === true && r.marqueurs_utilisables === false, attendu: "PASSE : l identite suffit, sans les marqueurs" },
+    // ET UN BALAYAGE QUI N A RIEN LU NE PRONONCE AUCUNE ABSENCE : index.html
+    // nomme un module qui n existe pas, zero octet lu, donc le zero n est pas
+    // fiable meme si le graphe est trivialement epuise.
+    { nom: "un index.html qui ne mene a RIEN de lisible", racine: poser("vide", { "index.html": page(["/assets/index-ABSENT.js"]) }), opts: { marqueurs: M }, veut: (r) => !r.ok && r.zero_fiable === false && r.fouille.morceaux_vraiment_lus === 0, attendu: "REFUS, et le zero NON FIABLE : rien n a ete lu" },
   ];
 
   console.log(`### AUTOCONTROLE · ${cas.length} cas, sur des paquets FABRIQUES ICI (il tient sur n importe quelle machine)\n`);

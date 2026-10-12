@@ -136,15 +136,27 @@ cliquer, regarder **ce qu'est** l'ancre : ce qui n'est pas un contrôle (ni
 bouton, ni lien, ni champ) est le **panneau** et non le geste, et sa seule
 présence vaut constat.
 
-**Et pour ces six, l'exception à la règle du « × ».** Aucune des six ne porte de
-croix `.m-x` ni ne répond à Échap : le clic sur le **fond** est leur **seule
-porte neutre**. L'ancre à **constater** et la poignée de **sortie** sont donc le
-**même élément**, ce qui impose un ordre : **constater d'abord, fermer ensuite**
-— jamais l'inverse, sinon on referme avant d'avoir vu. Le cas se **mesure** («
-pas de croix, Échap sans effet ») au lieu de se lire dans une liste, pour qu'un
-septième voile posé demain soit traité comme les six. Le clic va **sur le fond en
-son propre point** (son coin, hors de la boîte qu'il porte), parce que son
-`onClick` ne ferme que si la cible est le fond lui-même.
+**Et pour ces six, on ne cherche PAS à les refermer.** Aucune des six ne porte
+de croix `.m-x` ni ne répond à Échap, donc le clic sur le **fond** serait leur
+seule sortie — mais leur fond est **l'ancre même qu'on vient de constater** : le
+clic refermerait la preuve. Un « × » qu'on n'a pas ne se remplace pas par un
+fond qu'on s'est interdit. **Leur présence vaut constat, et on quitte l'écran
+par l'adresse.** Il n'y a rien à forcer : `seite.navigieren` appelle le `go` de
+l'app **dans la page** (`seite.mjs:646`), pas par un clic, et un voile
+n'intercepte que les **clics**. Le voile est donc relevé, nommé, et laissé tel
+quel.
+
+**Trois états d'une ancre, qu'il ne faut pas mélanger** — et je m'étais trompé
+sur le premier : `count()` compte la **présence dans le DOM**, pas la
+visibilité, donc un voile ne peut **jamais** faire lire « absente » une ancre
+présente.
+
+| état | ce que c'est |
+|---|---|
+| `ABSENTE_DU_DOM` | hors du DOM alors que la source la veut : **un défaut** |
+| `COUVERTE` | dans le DOM, **clics** interceptés par un voile |
+| `PAS_ENCORE_NEE` | condition de montage non remplie — **pas un défaut** : c'est la moitié utile de la preuve, puisqu'elle montre que l'ancre **naît du geste** au lieu de dormir dans la page |
+
 
 **Le bouton d'exécution à portée.** Une porte s'ouvre, elle n'exécute pas. Sur
 `assistent.befehl` l'ordre sort **complet**, donc `assistent.befehl.ja` est né et
