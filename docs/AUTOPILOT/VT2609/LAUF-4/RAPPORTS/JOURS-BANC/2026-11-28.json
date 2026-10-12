@@ -16,9 +16,9 @@
     "MONDE": 42
   },
   "dauer": {
-    "aufbau_ms": 16,
-    "gesten_ms": 1175,
-    "gesamt_ms": 1192
+    "aufbau_ms": 19,
+    "gesten_ms": 1339,
+    "gesamt_ms": 1359
   },
   "klassen": {
     "MONDE": 42

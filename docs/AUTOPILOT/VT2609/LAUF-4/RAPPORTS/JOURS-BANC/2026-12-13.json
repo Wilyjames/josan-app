@@ -18,9 +18,9 @@
     "NICHT_SPIELBAR": 1
   },
   "dauer": {
-    "aufbau_ms": 150,
-    "gesten_ms": 3329,
-    "gesamt_ms": 3478
+    "aufbau_ms": 159,
+    "gesten_ms": 3482,
+    "gesamt_ms": 3641
   },
   "klassen": {
     "MONDE": 24,
@@ -152,7 +152,7 @@
       "tor": "rueckRepository.erinnern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen ») ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (500 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt))"
+      "zitat": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen ») ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (500 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))"
     },
     {
       "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-1512-M16#stoerung",
@@ -173,7 +173,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 0 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 6 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung » (états vus : geplant)"
     },
     {
       "id": "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung",
@@ -264,7 +264,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "500 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen, bericht_erstellt, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen, bericht_erstellt, ausgangsdokument_erzeugt)"
+      "zitat": "500 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen) ; 500 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
     }
   ],
   "injouables": {
