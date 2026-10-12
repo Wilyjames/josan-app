@@ -99,7 +99,6 @@ function appelsDeFonction(nomExporte, cheminDefAbs, exclure) {
   if (!cheminDefAbs) return appelsDe(nomExporte, exclure);
   const aus = [];
   for (const f of FICHIERS) {
-    if (exclure.has(f)) continue;
     let alias = nomExporte; // par défaut, le nom littéral (un fichier qui ne l'importe pas ne matchera simplement rien).
     for (const e of IMPORTS_PAR_FICHIER.get(f)) {
       if (e.cible !== cheminDefAbs && e.cibleAlt !== cheminDefAbs) continue;
@@ -108,20 +107,32 @@ function appelsDeFonction(nomExporte, cheminDefAbs, exclure) {
     const re = new RegExp(`\\b${regEch(alias)}\\(`, "g");
     const texte = CODE.get(f);
     let m;
-    while ((m = re.exec(texte))) aus.push({ fichier: f, index: m.index, ligne: ligneDe(texte, m.index) });
+    while ((m = re.exec(texte))) {
+      const ligne = ligneDe(texte, m.index);
+      if (exclure.has(`${f}:${ligne}`)) continue;
+      aus.push({ fichier: f, index: m.index, ligne });
+    }
   }
   return aus;
 }
 
-/** Toutes les occurrences `motif(` dans tout le code, hors les fichiers de `exclure`. */
+/** Toutes les occurrences `motif(` dans tout le code, hors les POINTS (fichier:ligne, pas le
+ *  fichier entier) de `exclure` : une fonction sœur, dans le MÊME fichier que la porte ou que
+ *  l'intermédiaire qu'on remonte, reste un appelant valable — exclure tout le fichier la
+ *  rendait invisible (cas réel : `global.demoRaumLeeren`, appelée par `globalDemoAktivieren`
+ *  et `werksReset` dans le même fichier `src/modules/demo/global.js`). Seul le point précis de
+ *  la déclaration qu'on remonte est exclu, pour ne pas la prendre pour un appel à elle-même. */
 function appelsDe(motif, exclure) {
   const aus = [];
   const re = new RegExp(motif.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\(", "g");
   for (const f of FICHIERS) {
-    if (exclure.has(f)) continue;
     const texte = CODE.get(f);
     let m;
-    while ((m = re.exec(texte))) aus.push({ fichier: f, index: m.index, ligne: ligneDe(texte, m.index) });
+    while ((m = re.exec(texte))) {
+      const ligne = ligneDe(texte, m.index);
+      if (exclure.has(`${f}:${ligne}`)) continue;
+      aus.push({ fichier: f, index: m.index, ligne });
+    }
   }
   return aus;
 }
@@ -163,7 +174,6 @@ function appelsDePorte(repoVar, methode, cheminDefAbs, exclure) {
   const aus = [];
   const dynCandidats = [];
   for (const f of FICHIERS) {
-    if (exclure.has(f)) continue;
     let alias = null;
     for (const e of IMPORTS_PAR_FICHIER.get(f)) {
       if (e.cible !== cheminDefAbs && e.cibleAlt !== cheminDefAbs) continue;
@@ -175,7 +185,11 @@ function appelsDePorte(repoVar, methode, cheminDefAbs, exclure) {
     const texte = CODE.get(f);
     let m;
     const avant = aus.length;
-    while ((m = re.exec(texte))) aus.push({ fichier: f, index: m.index, ligne: ligneDe(texte, m.index) });
+    while ((m = re.exec(texte))) {
+      const ligne = ligneDe(texte, m.index);
+      if (exclure.has(`${f}:${ligne}`)) continue;
+      aus.push({ fichier: f, index: m.index, ligne });
+    }
     if (aus.length === avant) dynCandidats.push({ fichier: f, alias, texte });
   }
   // Ceinture et bretelles : le nom littéral `repoVar.methode(`, pour les fichiers qui
@@ -192,7 +206,11 @@ function appelsDePorte(repoVar, methode, cheminDefAbs, exclure) {
     if (!new RegExp(`\\b${regEch(c.alias)}\\[`).test(c.texte)) continue;
     const reChaine = new RegExp(`["']${regEch(methode)}["']`, "g");
     let m;
-    while ((m = reChaine.exec(c.texte))) aus.push({ fichier: c.fichier, index: m.index, ligne: ligneDe(c.texte, m.index), dynamique: true });
+    while ((m = reChaine.exec(c.texte))) {
+      const ligne = ligneDe(c.texte, m.index);
+      if (exclure.has(`${c.fichier}:${ligne}`)) continue;
+      aus.push({ fichier: c.fichier, index: m.index, ligne, dynamique: true });
+    }
   }
   return aus;
 }
@@ -200,32 +218,39 @@ function appelsDePorte(repoVar, methode, cheminDefAbs, exclure) {
 /** Remonte la chaîne d'appel d'un nom de fonction/porte, jusqu'à 4 niveaux, à la
  *  recherche d'un composant .jsx rendu. Rend { trouve, chemin } ; `chemin` est la
  *  liste des maillons (fichier:ligne, nom de la fonction intermédiaire). */
-function remonteAppelants(motifInitial, fichierDefinition, repoVar, methode) {
+function remonteAppelants(motifInitial, fichierDefinition, repoVar, methode, ligneDefinition) {
   const chemin = [];
   const vus = new Set();
   let motif = motifInitial;
   let fichierDef = fichierDefinition;
-  let exclure = new Set(fichierDefinition ? [fichierDefinition] : []);
+  // Exclusion par POINT (fichier:ligne), pas par fichier entier : une fonction sœur, dans le
+  // même fichier que la porte ou l'intermédiaire qu'on remonte, est un appelant valable (panne
+  // nommée par l'arbitrage K14 du 12.10 : `global.demoRaumLeeren`, appelée par
+  // `globalDemoAktivieren`/`werksReset` dans le MÊME fichier, restait invisible quand tout le
+  // fichier était exclu). On exclut seulement la ligne de la déclaration qu'on remonte, pour
+  // ne pas la prendre pour un appel à elle-même.
+  const exclure = new Set(fichierDefinition && ligneDefinition ? [`${fichierDefinition}:${ligneDefinition}`] : []);
   for (let niveau = 0; niveau < 4; niveau++) {
     const appels = niveau === 0 && repoVar
       ? appelsDePorte(repoVar, methode, join(RACINE, fichierDefinition), exclure)
       : appelsDeFonction(motif, fichierDef && join(RACINE, fichierDef), exclure);
-    if (!appels.length) return { trouve: false, chemin, motifEpuise: motif };
+    if (!appels.length) return { trouve: false, chemin };
     // Un composant rendu : la preuve, on s'arrête là.
     const direct = appels.find((a) => EST_COMPOSANT.get(a.fichier));
     if (direct) { chemin.push({ fichier: direct.fichier, ligne: direct.ligne, nature: "composant", ...(direct.dynamique ? { dynamique: true } : {}) }); return { trouve: true, chemin }; }
     // Sinon, le premier intermédiaire non encore vu : on remonte à SA fonction exportante.
     const prochain = appels.find((a) => !vus.has(`${a.fichier}:${a.ligne}`));
-    if (!prochain) return { trouve: false, chemin, motifEpuise: motif };
+    if (!prochain) return { trouve: false, chemin };
     vus.add(`${prochain.fichier}:${prochain.ligne}`);
+    exclure.add(`${prochain.fichier}:${prochain.ligne}`);
     const fe = fonctionExportanteA(prochain.fichier, prochain.index);
     chemin.push({ fichier: prochain.fichier, ligne: prochain.ligne, nature: "intermediaire", via: fe && fe.nom });
-    if (!fe) return { trouve: false, chemin, motifEpuise: motif };
+    if (!fe) return { trouve: false, chemin };
     motif = fe.nom;
     fichierDef = prochain.fichier;
-    exclure = new Set([prochain.fichier]);
+    exclure.add(`${prochain.fichier}:${ligneDe(CODE.get(prochain.fichier), fe.index)}`);
   }
-  return { trouve: false, chemin, motifEpuise: motif };
+  return { trouve: false, chemin };
 }
 
 // ---- 2. les sources déclarées : FAKTEN (K4), Seitenabdeckung, Liens --------
@@ -292,8 +317,8 @@ const HORS_PERIMETRE = new Set([
   // plutôt que ce script ne la fasse disparaître de sa propre initiative.
 ]);
 
-function classerPorte(porte, fichierDefinition, nomAppel, repoVar, methode) {
-  const { trouve, chemin } = remonteAppelants(nomAppel, fichierDefinition, repoVar, methode);
+function classerPorte(porte, fichierDefinition, ligneDefinition, nomAppel, repoVar, methode) {
+  const { trouve, chemin } = remonteAppelants(nomAppel, fichierDefinition, repoVar, methode, ligneDefinition);
   if (trouve) return { classe: "ecran-construit", chemin };
   const decl = ankerDeclaree(porte);
   if (HORS_PERIMETRE.has(porte)) return { classe: "hors-perimetre", motif: HORS_PERIMETRE.get(porte), chemin };
@@ -310,14 +335,14 @@ let _i = 0;
 for (const t of (GATE_SWEEP.tore || []).filter((x) => x.schreibend)) {
   if (++_i % 25 === 0) console.error(`… ${_i}`);
   const [repoVar, methode] = t.porte.split(".");
-  const res = classerPorte(t.porte, t.datei, t.porte, repoVar, methode);
+  const res = classerPorte(t.porte, t.datei, t.zeile, t.porte, repoVar, methode);
   compte[res.classe]++;
   lignesJsonl.push({ porte: t.porte, modul: t.modul, definition: `${t.datei}:${t.zeile}`, source: "gate-sweep.json", ...res });
 }
 for (const n of FONCTIONS_NUES) {
   const nomNu = n.porte.split(".")[1];
   // Fonction nue, pas une méthode d'objet : pas d'alias d'objet à résoudre, le nom littéral suffit.
-  const res = classerPorte(n.porte, n.fichier, nomNu, null, null);
+  const res = classerPorte(n.porte, n.fichier, n.ligne, nomNu, null, null);
   compte[res.classe]++;
   lignesJsonl.push({ porte: n.porte, modul: n.fichier.split("/").slice(-2, -1)[0], definition: `${n.fichier}:${n.ligne}`, source: "hors registre (fonction nue)", ...res });
 }
