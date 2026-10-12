@@ -917,7 +917,13 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // +1 pour la declaration, -2 pour le segment de date, soit -1 net. Les
     // vingt-six autres sont un chantier a part, propose et non pris de mon
     // propre chef. Mesure du jour sur la tete 09568e50a : 1748.
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1748);
+    // 12.10.2026, SOIR · DE 1748 A 1746, avec la decision du CONTOUR. La
+    // selection ne se dit plus par un aplat : le chip garde le fond du repos
+    // et se dit par sa bordure et son encre, la ligne du fil par sa barre
+    // laterale. Les deux reprises sombres qui posaient ces aplats (l or plein
+    // du chip, le voile a 14 % de l item) n ont plus rien a dire et sont
+    // parties, emportant leurs litteraux. Mesure du jour sur a828140a8 : 1746.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1746);
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui
