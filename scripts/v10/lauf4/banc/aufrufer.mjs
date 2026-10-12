@@ -116,7 +116,10 @@ export function gabaritAufloesen(x, ctx) {
 // ------------------------------------------------------------
 async function schichtSetzen(eingabe, ctx) {
   const ma = maDes(eingabe, ctx);
-  if (!ma) return { monde: `Schicht setzen : aucun Mitarbeiter « ${eingabe && eingabe.maId} »` };
+  if (!ma) {
+    const id = (eingabe && eingabe.maId) || (ctx.akteur && ctx.akteur.maId) || "?";
+    return { monde: `Schicht setzen : aucun Mitarbeiter « ${id} »` };
+  }
   const datum = datumDes(eingabe, ctx);
   const s = { datum, maId: ma.id, baustelle: eingabe.baustelle, von: eingabe.von, bis: eingabe.bis, funktion: eingabe.funktion };
   // Le Kasten du monde : wochenBauen (kalender.js) le bâtit pour UNE Schicht.
