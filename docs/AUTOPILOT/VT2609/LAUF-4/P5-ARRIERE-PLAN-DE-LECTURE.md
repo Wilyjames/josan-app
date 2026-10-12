@@ -19,6 +19,27 @@ Trois précautions déjà payées ailleurs : le premier chargement dit « Wird
 geladen » et ne prouve rien, le chargement se paie avant la montre, et une
 ancre se lit par son ancre, jamais par son libellé.
 
+## Deux pièges mesurés le 13.10 en montant ce sol
+
+**① `?dev=dispo` n'ouvre PAS l'app en master : il ouvre un choix de profil.**
+Mesuré sur `localhost:5199/?dev=dispo` : la page dit « JOSAN COCKPIT / Profil
+wählen / WÄHLE DEIN PROFIL, UM FORTZUFAHREN », 135 éléments et **zéro ancre**.
+Il faut donc d'abord choisir un profil (Administrator pour master) avant toute
+lecture. Qui l'ignore lira zéro ancre et croira à un écran mort.
+
+**② Le volet ne lance pas le serveur dans l'arbre de la session.**
+`preview_start` par NOM lit le `launch.json` du checkout principal et lance
+Vite depuis cette racine : le serveur a servi l'`App.jsx` de Wilfrid, pas le
+mien. Vérifié par marqueur : `kastenFortsetzen`, `WOCHENPLAN_DICHTE_KEY`,
+`uebersetzungenLaden` et `zeilenOrdnen` étaient à zéro occurrence dans ce qui
+était servi sur 5173, et à 2 ou 3 sur 5199. Les deux arbres divergent fort :
+1 628 911 octets contre 1 477 670, le principal tenant une version bien plus
+ancienne, sans doute celle de production pour les correctifs urgents.
+**Mesurer là aurait prouvé les ancres d'une autre version de l'app.**
+Il faut donc lancer Vite DANS son propre arbre (`node
+node_modules/vite/bin/vite.js --port 5199 --strictPort`) puis ouvrir le volet
+par URL, et vérifier par marqueur AVANT de mesurer. Premier chargement : 110 s.
+
 ## Le critère
 
 Celui que la porte 3 s'est elle même resserré : il ne suffit pas que le DOM
