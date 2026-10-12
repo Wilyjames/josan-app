@@ -1,0 +1,199 @@
+// ============================================================
+//  LAUF 4 · F2 · LE TABLEAU DES JOUABLES (ordre de Wilfrid du 12.10.2026).
+//
+//  La phase F (jeu d'écran) exige « jouables = tous » au juge de K9
+//  (scripts/v10/lauf4/ecran/pruefen.mjs) sur les 28 jours du Drehbuch.
+//  Sept lots corrigent leurs jours en parallèle ; ce module est l'INSTRUMENT
+//  de la coordination : il passe le juge sur chaque jour (les 21 de la
+//  fenêtre, puis les 7 jours d'hiver ciblés ; J0 n'a pas de Drehbuch) et
+//  écrit le compte à rebours dans
+//    docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json :
+//  pour chaque jour, par source (v3, woche3, stoerung, kontrolle, regression,
+//  deckung) : gestes au total, jouables, écartés avec motif, fautifs, fautes
+//  de schéma, et le décompte des CAUSES du juge (aucune recette, schirm hors
+//  inventaire, lecteur sans konto, …), plus la tête mesurée et l'heure.
+//
+//  Il MESURE, il n'édite jamais un jour : les jours appartiennent à K5,
+//  K6A/B/C, K7, K8, K10, K4. Il rend 0 dès que le tableau est écrit : les
+//  jours rouges sont le CONTENU du tableau, pas un échec de l'instrument.
+//  Comme le juge, il tourne sans navigateur, sans base, sans état de session ;
+//  sans --banc-anker les ancres ne sont pas confrontées (elles se mesurent à
+//  l'écran), et le tableau le dit dans `hinweis`.
+//
+//  Usage :
+//    node scripts/v10/lauf4/joubar.mjs [--drehbuch D] [--ziel F] [--still]
+//  Sortie 0 si le tableau est écrit, 1 si la mesure elle-même a échoué.
+// ============================================================
+import { execSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { liesDrehbuch, DREHBUCH_DIR, QUELLEN, WINTERTAGE, FENSTER, RACINE } from "./geste-schema.mjs";
+import { ordneTag, fensterTage } from "./ecran/tagesplan.mjs";
+import { pruefeGesteAmSchirm, inventarLesen } from "./ecran/pruefen.mjs";
+
+export const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json";
+
+/** Les 28 jours mesurés : les 21 de la fenêtre, puis les 7 jours d'hiver ciblés. */
+export const MESSTAGE = Object.freeze([...fensterTage(), ...WINTERTAGE]);
+
+/**
+ * La cause d'une phrase du juge, en un mot stable : le tableau compte des
+ * causes, pas des phrases (une ancre ou un id changeant ferait cent causes
+ * d'une seule). L'ordre des motifs compte : « n'est pas un id de vue » se
+ * teste avant « lecteur », car l'inventaire juge aussi l'écran d'un lecteur.
+ */
+export const URSACHEN = Object.freeze([
+  ["n'est pas un id de vue de l'app", "schirm hors inventaire"],
+  ["onglet du Mitarbeiter sans adresse", "onglet sans adresse"],
+  [/écran non nommé|écran illisible/, "schirm illisible"],
+  ["aucune recette", "aucune recette"],
+  [/sorte inconnue/, "pas de sorte inconnue"],
+  [/^pas \d+ : (klick|doppelklick|fuelle|waehle|warte|lies) sans ancre/, "pas sans ancre"],
+  [/^pas \d+ : (fuelle sans wert|waehle sans text|geh sans écran)/, "pas incomplet"],
+  ["essai interdit sans ancre d'action", "essai interdit sans ancre"],
+  [/^essai par la base/, "basis fautif"],
+  [/^WRONG ACTOR/, "WRONG ACTOR sans basis"],
+  ["lecteur mitarbeiter sans konto", "lecteur sans konto"],
+  ["profil de lecteur sans compte connu", "lecteur sans konto"],
+  [/^acteur :/, "acteur sans compte valide"],
+  [/^caméra :/, "caméra"],
+  [/^contrôle inconnu/, "contrôle inconnu"],
+  ["ancres absentes du balisage du banc", "ancre hors balisage"],
+]);
+
+export function ursacheVon(satz) {
+  const s = String(satz || "");
+  for (const [motiv, name] of URSACHEN) {
+    if (motiv instanceof RegExp ? motiv.test(s) : s.includes(motiv)) return name;
+  }
+  return "autre";
+}
+
+/** Un objet aux clés ordonnées : le plus compté d'abord, puis l'alphabet. */
+const geordnet = (zaehler) => Object.fromEntries(
+  Object.entries(zaehler).sort((a, b) => (b[1] - a[1]) || (a[0] < b[0] ? -1 : 1)),
+);
+
+const leererEimer = () => ({ gesamt: 0, spielbar: 0, ausgeschlossen: 0, fehlerhaft: 0, schema: 0, ursachen: {} });
+
+/**
+ * LA MESURE, pure et déterministe : lit le Drehbuch, passe le juge de K9 sur
+ * chaque geste des 28 jours, et rend le tableau SANS tête ni heure (elles
+ * s'ajoutent à l'écriture, pour que deux mesures du même arbre soient égales).
+ * Rend { tage, synthese, schemaSonstige }.
+ */
+export function joubarBerechnen(dir = DREHBUCH_DIR) {
+  const { gesten, fehler: schema } = liesDrehbuch(dir);
+  const inventar = inventarLesen();
+
+  // Les fautes de schéma retrouvent leur jour et leur source par le nom du
+  // fichier qui les porte ; le reste (ids en double, nach absent) va à part.
+  const schemaProTag = new Map();
+  const schemaSonstige = [];
+  for (const m of schema) {
+    const x = /^(?:\[[^\]]*\] )?(\d{4}-\d{2}-\d{2})\.([a-z0-9]+)\.json(?:#\d+)?\s*:/.exec(m);
+    if (!x) { schemaSonstige.push(m); continue; }
+    const proQuelle = schemaProTag.get(x[1]) || new Map();
+    proQuelle.set(x[2], (proQuelle.get(x[2]) || 0) + 1);
+    schemaProTag.set(x[1], proQuelle);
+  }
+
+  const tage = MESSTAGE.map((tag) => {
+    const { plan, fehler: ordnung } = ordneTag(gesten, tag);
+    const quellen = {};
+    const tagesUrsachen = {};
+    const zaehle = (eimer, satz) => {
+      const u = ursacheVon(satz);
+      eimer.ursachen[u] = (eimer.ursachen[u] || 0) + 1;
+      tagesUrsachen[u] = (tagesUrsachen[u] || 0) + 1;
+    };
+    for (const g of plan) {
+      const q = QUELLEN.includes(g.quelle) ? g.quelle : "?";
+      const eimer = quellen[q] || (quellen[q] = leererEimer());
+      eimer.gesamt++;
+      if (g.ecran && g.ecran.spielbar === false) { eimer.ausgeschlossen++; continue; }
+      const fehler = pruefeGesteAmSchirm(g, { inventar });
+      if (!fehler.length) { eimer.spielbar++; continue; }
+      eimer.fehlerhaft++;
+      for (const satz of fehler) zaehle(eimer, satz);
+    }
+    for (const [q, n] of schemaProTag.get(tag) || []) (quellen[q] || (quellen[q] = leererEimer())).schema = n;
+    if (ordnung.length) tagesUrsachen["ordre du jour"] = ordnung.length;
+    const summe = (k) => Object.values(quellen).reduce((n, e) => n + e[k], 0);
+    const inReihe = Object.fromEntries(
+      [...QUELLEN, "?"].filter((q) => quellen[q]).map((q) => [q, { ...quellen[q], ursachen: geordnet(quellen[q].ursachen) }]),
+    );
+    return {
+      tag,
+      gesamt: summe("gesamt"), spielbar: summe("spielbar"), ausgeschlossen: summe("ausgeschlossen"),
+      fehlerhaft: summe("fehlerhaft"), schema: summe("schema"), ordnung: ordnung.length,
+      ursachen: geordnet(tagesUrsachen),
+      quellen: inReihe,
+    };
+  });
+
+  const summe = (k) => tage.reduce((n, t) => n + t[k], 0);
+  const ursachenGesamt = {};
+  for (const t of tage) for (const [u, n] of Object.entries(t.ursachen)) ursachenGesamt[u] = (ursachenGesamt[u] || 0) + n;
+  const quellenGesamt = {};
+  for (const t of tage) for (const [q, e] of Object.entries(t.quellen)) {
+    const z = quellenGesamt[q] || (quellenGesamt[q] = leererEimer());
+    for (const k of ["gesamt", "spielbar", "ausgeschlossen", "fehlerhaft", "schema"]) z[k] += e[k];
+    for (const [u, n] of Object.entries(e.ursachen)) z.ursachen[u] = (z.ursachen[u] || 0) + n;
+  }
+  for (const q of Object.keys(quellenGesamt)) quellenGesamt[q].ursachen = geordnet(quellenGesamt[q].ursachen);
+  const gesamt = summe("gesamt"), spielbar = summe("spielbar");
+  const prozent = gesamt ? Math.round((spielbar / gesamt) * 1000) / 10 : 0;
+  const synthese = {
+    text: `jouables ${spielbar}/${gesamt} (${String(prozent).replace(".", ",")} %), écartés ${summe("ausgeschlossen")}, fautifs ${summe("fehlerhaft")}, fautes de schéma ${summe("schema") + schemaSonstige.length}, fautes d'ordre ${summe("ordnung")}, sur ${tage.length} jours`,
+    gesamt, spielbar, prozent,
+    ausgeschlossen: summe("ausgeschlossen"), fehlerhaft: summe("fehlerhaft"),
+    schema: summe("schema") + schemaSonstige.length, ordnung: summe("ordnung"),
+    tageGesamt: tage.length, tageFertig: tage.filter((t) => t.gesamt > 0 && !t.fehlerhaft && !t.schema && !t.ordnung).length,
+    tageLeer: tage.filter((t) => !t.gesamt).length,
+    gestenGelesen: gesten.length,
+    ursachen: geordnet(ursachenGesamt),
+    quellen: Object.fromEntries([...QUELLEN, "?"].filter((q) => quellenGesamt[q]).map((q) => [q, quellenGesamt[q]])),
+  };
+  return { tage, synthese, schemaSonstige };
+}
+
+/** La tête mesurée : celle de l'arbre, et celle du socle si le dépôt la connaît. */
+export function kopfLesen(wurzel = RACINE) {
+  const git = (ref) => {
+    try { return execSync(`git rev-parse ${ref}`, { cwd: wurzel, stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); }
+    catch { return null; }
+  };
+  return { kopf: git("HEAD"), sockel: git("origin/v2-socle") };
+}
+
+/** Le tableau entier, prêt à écrire : la mesure, la tête et l'heure. */
+export function joubarTabelle(dir = DREHBUCH_DIR, { jetzt = () => new Date().toISOString(), wurzel = RACINE } = {}) {
+  const r = joubarBerechnen(dir);
+  return {
+    titel: "LAUF 4 · phase F · le tableau des jouables (juge de K9, jeu d'écran, sans navigateur)",
+    befehl: "node scripts/v10/lauf4/joubar.mjs",
+    fenster: { von: FENSTER.von, bis: FENSTER.bis, wintertage: WINTERTAGE.length },
+    hinweis: "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
+    gemessenAm: jetzt(),
+    ...kopfLesen(wurzel),
+    synthese: r.synthese,
+    tage: r.tage,
+    schemaSonstige: r.schemaSonstige,
+  };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const args = process.argv.slice(2);
+  const arg = (n, d = null) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : d; };
+  const still = args.includes("--still");
+  const t = joubarTabelle(arg("--drehbuch", DREHBUCH_DIR));
+  const ziel = resolve(arg("--ziel", join(RACINE, ZIEL_REL)));
+  writeFileSync(ziel, JSON.stringify(t, null, 1) + "\n");
+  if (!still) for (const x of t.tage) {
+    const q = Object.entries(x.quellen).map(([k, e]) => `${k} ${e.spielbar}/${e.gesamt}`).join(", ");
+    console.log(`${x.tag} : ${x.spielbar}/${x.gesamt} jouable(s)${x.ausgeschlossen ? `, ${x.ausgeschlossen} écarté(s)` : ""}${x.schema ? `, ${x.schema} faute(s) de schéma` : ""}${x.ordnung ? `, ${x.ordnung} faute(s) d'ordre` : ""}${q ? ` (${q})` : " (aucun fichier)"}`);
+  }
+  console.log(`LAUF 4 · joubar : ${t.synthese.text} ; tête ${String(t.sockel || t.kopf || "?").slice(0, 9)} ; écrit ${ZIEL_REL}`);
+}
