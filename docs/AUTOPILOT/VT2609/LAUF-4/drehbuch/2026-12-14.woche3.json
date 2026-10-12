@@ -4011,8 +4011,8 @@
    "quelle": "woche3",
    "herkunft": "K7 woche3",
    "modul": "planung",
-   "tor": "App.cycVerf",
-   "torOrt": "src/legacy/App.jsx:21213",
+   "tor": null,
+   "torOrt": null,
    "eingabe": {
     "tage": [
      "2026-12-15",
@@ -4020,7 +4020,8 @@
      "2026-12-17",
      "2026-12-18"
     ],
-    "wert": "plus (möchte gern arbeiten)"
+    "wert": "plus (möchte gern arbeiten)",
+    "weg": "Profil › Verfügbarkeit, un clic par jour. Aucune porte de la maison : le gestionnaire d'écran cycVerf (src/legacy/App.jsx:21213) ne fait que setVerf, et setVerf (src/legacy/App.jsx:2036) écrit lui même la clef « state:verf » par spiegelSchreiben. App.cycVerf n'est pas au registre des portes (src/diagnose/gate-sweep.json)"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4032,6 +4033,10 @@
      {
       "was": "Schichten",
       "wert": "aucune annulée ni créée"
+     },
+     {
+      "was": "garde",
+      "wert": "aucune : la Verfügbarkeit n'a pas de porte, donc aucun contrôle du Gate Sweep ne la garde ; seul nurLesen la retient à l'écran (sperrHinweis)"
      }
     ]
    },
@@ -4072,7 +4077,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Kamil Nowak (M07), sans chantier, marque dans son Profil qu'il aimerait travailler du 15.12 au 18.12 ; l'Einsatzleitung et l'Assistant le voient, aucune Schicht ne bouge",
+   "text": "Kamil Nowak (M07), sans chantier, marque dans son Profil qu'il aimerait travailler du 15.12 au 18.12 ; l'Einsatzleitung et l'Assistant le voient, aucune Schicht ne bouge. L'écran écrit lui même « state:verf », sans passer par une porte",
    "rezept": {
     "familie": "verfuegbarkeit",
     "schirm": "ma:profil",
