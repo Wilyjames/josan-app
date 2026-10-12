@@ -1,5 +1,103 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — 9e cas (hors-sweep, priorité) : `KontrolleVorbereiten` écrit au montage — verdict **ATTENDU**
+
+**Question posée par la coordination** : pas « est-ce corrigé » mais « est-ce
+ATTENDU » — cette écriture au montage (via `useEffect`, porte `onVorbereiten`
+→ `dokumentAblage.nachfuehren`) est-elle un comportement voulu dont quelque
+chose dépend en production, ou un défaut non voulu ? Qui ouvre cet écran,
+avec quel `tag`, et que se passe-t-il si l'écriture disparaît ?
+
+**Mesure, sur `f8a829279` (2026-10-13, après fusion de `v2-socle` ↦
+`cfb3b3788`, fusion propre sans conflit — aucun de mes fichiers n'était
+touché en amont)** :
+
+1. **La garde réelle est plus large que ce qui m'avait été cité** —
+   `src/modules/projekte/components/KontrolleVorbereiten.jsx:137-156`
+   (dernier commit sur ce fichier : `3a4ad9949`) : le montage n'écrit QUE si
+   (a) `darfSchreiben && onVorbereiten && freigabeGelesen && entwurf &&
+   !vorbereitung.refus` (ligne 138), ET (b) `aktuellesDokument` existe ET
+   figure déjà dans `schonDa` — c.-à-d. qu'un Kontrollbogen vivant existe
+   déjà pour ce chantier/ces jours (ligne 139), ET (c)
+   `nachfuehrEntscheid(...)` rend `NACHZIEHEN` — le plan a changé depuis la
+   dernière version rangée (lignes 140-143), ET (d) la signature `zeichen`
+   (id document + contenu normé) diffère de la dernière déjà écrite dans ce
+   montage (`nachgefuehrt.current`, lignes 144-146). Quatre conditions de
+   plus que le seul `vorbereitung.refus` évoqué comme « la seule garde qui
+   tient à coup sûr ».
+
+2. **C'est un correctif documenté, daté et nommé — pas un effet de bord** :
+   - `src/modules/phasec/PhaseCSchirme.jsx:916-940` (`1c82e3113`) :
+     commentaire daté 30.09.2026, « P5 (clauses 236 et 248 ; Nachtrag de P2,
+     point 1) — LE BOUTON QUI NE FAISAIT RIEN » : avant cette date,
+     `KontrolleVorbereiten` était monté SANS `onVorbereiten` — le geste
+     n'avait aucun effet dans le magasin. Le câblage actuel EST le correctif
+     de ce défaut-là, pas un défaut en soi.
+   - `src/modules/projekte/components/KontrolleVorbereiten.jsx:124-135` :
+     commentaire daté 08.10.2026, « Wortlaut 452 » : décrit exactement ce
+     mécanisme comme voulu — « la préparation se relie d'elle-même par la
+     porte de l'hôte... Un même contenu ne déclenche qu'une fois ».
+   - `src/lib/__tests__/wortlaut-452-checkliste-kontrolle-folgen-dem-plan.test.js`
+     (`b077b8e4c`) : banc SPÉCIFIQUEMENT dédié à ce mécanisme, daté
+     08.10.2026, citant Wilfrid en tête de fichier : « c'est le dernier état
+     de modification qui est réel et tout doit se recalculer ». Le §④ cite
+     littéralement le texte source de la ligne 139 (`if (!aktuellesDokument
+     || !schonDa.some(...))`) et de la ligne de dédoublonnage
+     (`nachgefuehrt.current`). **10/10 tests passent** sur la tête actuelle
+     (`npx vitest run` exécuté ce jour). Ce n'est ni un angle mort de sonde
+     ni un hasard de câblage : c'est une fonctionnalité spécifiée, nommée et
+     bancée pour son cœur logique.
+
+3. **La porte elle-même est idempotente, vérifié dans le code réel** —
+   `src/lib/dokument/ablage.js:516-558` (`dokumentAblage.nachfuehren`,
+   `47071bc18`) : ligne 548, `if (kandidat && inhalt(kandidat) ===
+   inhalt(letzte)) return { art: "unveraendert", dokument: letzte };` —
+   AUCUN `sSet` n'est appelé si le contenu normé n'a pas changé. L'écriture
+   (`sSet(DOKUMENTE_KEY, ...)`, ligne 554) n'a lieu QUE si le contenu diffère
+   réellement. Une version signée n'est jamais réécrite — seule une version
+   suivante se relie (confirmé par le banc Wortlaut 452 §②, « une version
+   signée : la suivante se relie, elle reste telle quelle »).
+
+4. **Les trois appelants réels, identifiés par recherche exhaustive**
+   (`grep -rn "PHASEC_SCHIRME.KONTROLLE"` sur `src/`, croisé avec les
+   boutons qui l'ouvrent) — aucun n'ouvre cet écran passivement :
+   - `src/modules/projekte/components/AkteAnsicht.jsx:858-862`
+     (`edb49d223`) : bouton explicite `data-anker=
+     "akte.kontrolle-vorbereiten"`, libellé « Kontrolle vorbereiten ».
+   - `src/modules/dateien/components/BaustellenPostfach.jsx:1121-1123`
+     (`12807a01c`) : bouton explicite `data-anker="bau-postfach.kontrolle"`,
+     même libellé.
+   - `src/modules/einsatzsteuerung/components/SchichtDetail.jsx:290`
+     (`a3a0795f0`) : bouton explicite, même libellé, avec le `tag` précis de
+     la Schicht cliquée.
+   Dans les trois cas le libellé nomme déjà l'action (« vorbereiten » =
+   préparer) : ouvrir l'écran n'est pas un sous-produit de la simple lecture
+   d'une Akte/Schicht — il faut cliquer un bouton dédié à cette porte.
+
+**Verdict : ATTENDU.** La coordination demandait : qui dépend de cette
+écriture d'ouverture, et que perd l'utilisateur si elle disparaît ? Réponse
+mesurée : si le relink au montage disparaissait, un Kontrollbogen déjà
+vivant resterait figé sur l'état du plan au moment de sa dernière
+préparation — un contrôle imprimé ou signé plus tard porterait un tableau
+`personal` obsolète (un remplacement de personnel survenu après coup ne s'y
+verrait jamais) sans qu'aucun second clic ne le répare, puisqu'aucun bouton
+« rafraîchir » distinct n'existe dans cet écran : le seul autre appelant de
+`onVorbereiten` est le bouton principal (ligne ~184), qui route par LA MÊME
+porte idempotente. C'est précisément le défaut que Wortlaut 452 a été écrit
+pour fermer, à la demande directe de Wilfrid (« tout doit se recalculer »).
+
+**Reste à charge, nommé** (ne renverse pas le verdict, hors du périmètre de
+cette mesure) : je n'ai pas trouvé de banc qui MONTE réellement
+`<KontrolleVorbereiten>` et fasse jouer DEUX écritures en séquence dans ce
+`useEffect` précis (la porte `dokumentAblage.nachfuehren` est testée en
+séquence ailleurs, pas ce montage-ci) — je ne peux donc pas, depuis cette
+seule mesure, garantir l'absence d'un double-déclenchement React (double
+montage StrictMode, etc.). Mais la garde à trois couches (React → décision
+→ porte idempotente) rendrait un tel double-déclenchement, s'il survenait,
+sans effet visible : la porte refuserait elle-même la seconde écriture
+identique (ligne 548 ci-dessus). Noté pour mémoire, pas comme un doute sur
+l'ATTENDU.
+
 ## 2026-10-13 (suite) — lot 3 (1 défaut), priorité aux portes qui écrivent
 
 **Critère retenu pour « écrit »**, comme demandé : pas un nom de fonction,
