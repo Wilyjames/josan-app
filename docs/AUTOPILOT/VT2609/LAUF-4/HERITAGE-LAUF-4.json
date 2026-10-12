@@ -27773,7 +27773,7 @@
       ],
       "kontrolle": {
         "am": "2026-10-12",
-        "verdict": "coeur-corrige-paires-latentes",
+        "verdict": "partiel",
         "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test."
       }
     }
