@@ -12,14 +12,14 @@ Sur les **787** écarts examinés (755 « banc null » + 32 « chemin d'oracle m
 |---|---|---|
 | Bug du comparateur (`fuerEcran` ignoré) | **753** | K2 — **à re-trier entièrement après son correctif** de `vergleich.mjs` ; ce ne sont pas 753 défauts distincts, c'est UN défaut d'outillage qui en imite 753 |
 | Chemin d'oracle mal cité (préfixe `<fichier>#`) | **32** | K2 — même fichier (`pfadLesen`), correctif déjà connu, déjà confirmé par la coordination |
+| Lecteur du banc compare un nombre brut à un montant formaté | **2** | K2 — `leser.mjs:263` (`LESER.antr`), troisième défaut distinct de la même famille d'outillage, résolu ci-dessous (13.10) |
 | « Le banc ne joue pas le geste » (motif propre du comparateur, recherché explicitement) | **0** | ce motif précis n'apparaît NULLE PART dans les 787 — je le dis plutôt que de forcer un résultat dans cette case |
-| Vraie absence de l'app, confirmée (→ BEFUNDE) | **0** | aucune, à ce stade, n'est prouvée au-delà du doute : voir la section « 2 qui restent » |
-| Reste, non classé avec certitude | **2** | `vorschuss-antrag` (M07, M12) — ni `fuerEcran`, ni absence prouvée ; piste la plus probable : un écart de format texte sur le montant, pas creusé jusqu'au bout |
+| Vraie absence de l'app, confirmée (→ BEFUNDE) | **0** | aucune, à ce stade, n'est prouvée au-delà du doute : les 787 sont closes |
 
-**753 + 32 + 2 = 787.** Le « banc ne joue pas » et le « BEFUNDE confirmé » sont bien à zéro sur cette
-famille précise (le comparateur masquait tout) — ça ne veut pas dire que ces deux cases n'existeront
-jamais : une fois K2 corrigé, les 753 (et les 32) se rejoueront, et c'est SEULEMENT à ce second
-passage que certains pourraient basculer dans l'une de ces deux cases. Rien n'y est aujourd'hui.
+**753 + 32 + 2 = 787. Clos : les 787 ont chacun un verdict, aucun reste.** Les deux cases à zéro ne
+resteront peut-être pas à zéro pour autant : c'est seulement au second passage, après le correctif
+de K2 sur `vergleich.mjs` ET `leser.mjs`, que certains des 753 pourraient basculer dans l'une des
+deux — rien n'y est aujourd'hui, l'outillage masquait tout.
 
 ## Le chiffre ne colle pas à 736, et voici pourquoi je ne l'ai pas forcé
 
@@ -81,16 +81,30 @@ retirer tout ce qui précède et inclut un `#` avant de scinder.
 **Portée** : 32 occurrences, 32 groupes distincts (chaque porte n'y figure qu'une fois sur la
 fenêtre). Dominé par `lohnJeMonat.2026-11` (8 portes différentes le citent).
 
-## Les 2 qui restent, non résolus avec certitude
+## Les 2 qui restaient : RÉSOLUS (13.10.2026)
 
-`vorschuss-antrag | Vorschuss beantragt <M>` (M07 le 27.11, M12 le 30.11) : le banc lit vraiment
-l'écran des Anträge (`quelle: "ma-tab:antr"`, pas `fuerEcran`), trouve une ligne au statut
-« beantragt », mais aucune ne porte le montant attendu (« 250,00 € » / « 150,00 € »). Le composant
-qui affiche ces lignes (`MaSonstigeAntraege.jsx:425`) rend bien le montant dès que `a.betrag != null`,
-SANS condition de statut — donc l'app devrait l'afficher même « beantragt ». Pistes non tranchées :
-un écart de format texte (espace insécable, virgule) entre ce que le banc cherche et ce que `euro()`
-rend, ou une valeur `betrag` réellement absente dans CES deux semis précis. Je ne force pas de
-verdict sur 2 occurrences sans l'avoir vu s'exécuter.
+`vorschuss-antrag | Vorschuss beantragt <M>` (M07 le 27.11, M12 le 30.11). **Troisième bug de la même
+famille d'outillage (K2), distinct des deux autres : le lecteur du banc trouve la ligne, mais compare
+mal sa valeur.**
+
+`scripts/v10/lauf4/banc/leser.mjs:263` (`LESER.antr`) : `wert: a.betrag ?? [...]` rend `a.betrag` TEL
+QUEL — un nombre BRUT (`250`), jamais mis en forme. L'app, elle, affiche `euro(a.betrag)` =
+« 250,00 € » (`src/modules/antraege/components/MaSonstigeAntraege.jsx:425`, sans condition de statut
+— donc bien affiché même « beantragt », l'app n'est pas en cause). `zeileSuchen`
+(`leser.mjs:289`) scinde le « soll » attendu sur la virgule : `"250,00 €"` devient les morceaux
+`["250", "00", "€"]`, et cherche CHACUN dans le corpus texte de la ligne. Le corpus ne contient que
+`"250"` (le nombre brut, sans mise en forme) — qui ne porte PAS la sous-chaîne `"00"` (« 250 » a un
+seul zéro). Le morceau `"00"` ne se trouve donc jamais, et `zeileSuchen` rend `gefunden: false` avec
+exactement le motif mesuré : « aucune ne porte « 250,00 € » ».
+
+**Vérifié, pas deviné** : le monde porte la donnée (`a.betrag = 250`), l'app l'affiche formatée, le
+lecteur du banc la trouve (la ligne existe) mais la compare SANS la mettre en forme. **Correctif
+nommé** : `wert: a.betrag != null ? euro(a.betrag) : [a.von, a.bis].filter(Boolean).join(" → ") ??
+null,` (ou équivalent) à la ligne 263 — je ne le pose pas, la mission est d'instruire.
+
+**À qui** : K2, même fichier de famille que les deux autres correctifs
+(`scripts/v10/lauf4/banc/leser.mjs`, voisin de `vergleich.mjs`) — un TROISIÈME défaut distinct dans
+le même outillage, pas une absence de l'app.
 
 ## Méthode, pour qui veut rejouer ce comptage
 
