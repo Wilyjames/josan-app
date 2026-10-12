@@ -1688,7 +1688,35 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Verwaltung déclare erledigt l'Aufgabe d'arrivée que le Teamleiter lui a donnée le 10.12, avec la Schulung du matin pour Nachweis ; le Teamleiter est appelé à la prüfen"
+   "text": "La Verwaltung déclare erledigt l'Aufgabe d'arrivée que le Teamleiter lui a donnée le 10.12, avec la Schulung du matin pour Nachweis ; le Teamleiter est appelé à la prüfen",
+   "rezept": {
+    "familie": "aufgabe-erledigt",
+    "schirm": "todos",
+    "schritte": [
+     {
+      "geh": "todos"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-erledigen",
+      "nav": true
+     },
+     {
+      "fuelle": "aufg-eingabe-erledigen",
+      "wert": "$eingabe.nachweis"
+     },
+     {
+      "klick": "aufgabe-panel-bestaetigen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|chat-einsatzleitung|M02#woche3",
@@ -2235,7 +2263,27 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter, qui a donné la tâche, la prüft et la clôt « geprüft » sur le Nachweis de la Schulung ; la Verwaltung l'apprend"
+   "text": "Le Teamleiter, qui a donné la tâche, la prüft et la clôt « geprüft » sur le Nachweis de la Schulung ; la Verwaltung l'apprend",
+   "rezept": {
+    "familie": "aufgabe-pruefen",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "geh": "todosall"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-pruefen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3",
