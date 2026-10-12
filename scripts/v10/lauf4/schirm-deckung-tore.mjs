@@ -71,6 +71,18 @@ const FICHIERS = fichiersSrc();
 const CODE = new Map(FICHIERS.map((f) => [f, readFileSync(join(RACINE, f), "utf8")]));
 /** Un fichier .jsx qui rend vraiment du JSX (balise, ou ancre) : un composant, pas un pur utilitaire. */
 const EST_COMPOSANT = new Map(FICHIERS.map((f) => [f, /\.jsx$/.test(f) && /<[A-Za-z][\w.]*[\s/>]|data-anker=/.test(CODE.get(f))]));
+/** Un fichier qui n'est JAMAIS la preuve d'un écran, même quand il contient du JSX et que
+ *  EST_COMPOSANT le dit vrai : le SEMIS DE DÉMONSTRATION (src/lib/demo/**, *.demodata.js,
+ *  demoWelt*.js, amorcé par un useEffect de src/legacy/App.jsx au démarrage) et le BOOTSTRAP
+ *  de l'app (src/main.jsx, qui souscrit des mécanismes de fond par un `import("…").then(...)`
+ *  de tête de fichier, hors de tout rendu). Grimper par l'un ou l'autre atteindrait du JSX réel
+ *  (App.jsx, main.jsx) sans qu'aucun écran n'ait jamais été sollicité — exactement ce que K4
+ *  (FAKTEN) et l'arbitrage K14 du 12.10 excluent à la main pour les portes vérifiées
+ *  (registerSaat « relancé par registerNachfuehrung quand une source est écrite », mesuré ici
+ *  via src/main.jsx:173 ; le semis de démo, mesuré via src/legacy/App.jsx:1464). Un
+ *  intermédiaire de l'un de ces fichiers n'est donc jamais grimpé plus loin : pas une preuve,
+ *  pas un point de passage vers une preuve. */
+const EST_SEMIS_DEMO = new Map(FICHIERS.map((f) => [f, /^src\/lib\/demo\//.test(f) || /\.demodata\.js$/.test(f) || /^src\/lib\/demoWelt/.test(f) || f === "src/main.jsx"]));
 
 /** Le numéro de ligne (1-based) d'un index de caractère. */
 const ligneDe = (texte, idx) => texte.slice(0, idx).split("\n").length;
@@ -190,11 +202,38 @@ for (const f of FICHIERS) {
   IMPORTS_PAR_FICHIER.set(f, entrees);
 }
 
+/** Index UNE SEULE FOIS les FAÇADES PAR SPREAD : `export const registerRepository = {
+ *  ...dokumentregisterRepository, ...dokumentregisterZeigerRepository, … };` étale deux
+ *  repositories sous un troisième nom (src/modules/datencenter/registerRepository.js). Un
+ *  écran qui appelle `registerRepository.vorschlagBestaetigen(` appelle en réalité
+ *  `dokumentregisterZeigerRepository.vorschlagBestaetigen` : ni un alias d'import (résolu),
+ *  ni le nom littéral de la porte (différent), ce n'était vu nulle part. Rend
+ *  Map<nomCanonique, [{fichier, facade}]>, `nomCanonique` résolu via IMPORTS_PAR_FICHIER quand
+ *  le membre étalé est lui-même un import renommé, sinon pris littéralement. */
+const FACADES_SPREAD = new Map();
+for (const f of FICHIERS) {
+  const texte = CODE.get(f);
+  const re = /export\s+const\s+(\w+)\s*=\s*\{([\s\S]*?)\n\};/g;
+  let m;
+  while ((m = re.exec(texte))) {
+    const facadeNom = m[1], corps = m[2];
+    const reSpread = /\.\.\.(\w+)/g;
+    let sm;
+    while ((sm = reSpread.exec(corps))) {
+      const memb = sm[1];
+      let canon = memb;
+      for (const e of IMPORTS_PAR_FICHIER.get(f)) for (const [exporte, alias] of e.nommes) if (alias === memb) canon = exporte;
+      if (!FACADES_SPREAD.has(canon)) FACADES_SPREAD.set(canon, []);
+      FACADES_SPREAD.get(canon).push({ fichier: f, facade: facadeNom });
+    }
+  }
+}
+
 /** Les occurrences `alias.methode(` dans tout le code, où `alias` est RÉSOLU par import
  *  réel (résolu une fois, voir IMPORTS_PAR_FICHIER) du fichier `cheminDefAbs` dans chaque
  *  fichier candidat — pas supposé depuis le nom de la porte : couvre un alias à l'import
  *  (`as MAGASIN`) que la recherche littérale manque. */
-function appelsDePorte(repoVar, methode, cheminDefAbs, exclure) {
+function appelsDePorte(repoVar, methode, cheminDefAbs, exclure, profondeurFacade = 0) {
   const aus = [];
   const dynCandidats = [];
   for (const f of FICHIERS) {
@@ -236,6 +275,18 @@ function appelsDePorte(repoVar, methode, cheminDefAbs, exclure) {
       aus.push({ fichier: c.fichier, index: m.index, ligne, dynamique: true });
     }
   }
+  // L'ALIAS DE FAÇADE PAR SPREAD (registerRepository = { ...dokumentregisterRepository,
+  // ...dokumentregisterZeigerRepository }) : un écran qui appelle `registerRepository.
+  // vorschlagBestaetigen(` appelle en réalité CETTE porte sous un troisième nom. On relance la
+  // même recherche pour chaque façade connue qui étale `repoVar`, bornée à 2 niveaux pour ne
+  // jamais boucler si une façade en étale une autre.
+  if (profondeurFacade < 2) {
+    for (const fac of FACADES_SPREAD.get(repoVar) || []) {
+      for (const a of appelsDePorte(fac.facade, methode, join(RACINE, fac.fichier), exclure, profondeurFacade + 1)) {
+        if (!aus.some((x) => x.fichier === a.fichier && x.ligne === a.ligne)) aus.push(a);
+      }
+    }
+  }
   return aus;
 }
 
@@ -263,14 +314,17 @@ function remonteAppelants(motifInitial, fichierDefinition, repoVar, methode, lig
       ? appelsDePorte(repo, meth, join(RACINE, fichierDef), exclure)
       : appelsDeFonction(motif, fichierDef && join(RACINE, fichierDef), exclure);
     // D'abord, tout composant rendu parmi les candidats de CE niveau : la preuve, on s'arrête là.
+    // Hors le semis de démo et le bootstrap (EST_SEMIS_DEMO) : du JSX réel, mais jamais la
+    // preuve d'un écran sollicité (voir sa définition).
     for (const a of appels) {
-      if (vus.has(`${a.fichier}:${a.ligne}`) || !EST_COMPOSANT.get(a.fichier)) continue;
+      if (vus.has(`${a.fichier}:${a.ligne}`) || !EST_COMPOSANT.get(a.fichier) || EST_SEMIS_DEMO.get(a.fichier)) continue;
       return [...chemin, { fichier: a.fichier, ligne: a.ligne, nature: "composant", ...(a.dynamique ? { dynamique: true } : {}) }];
     }
     // Sinon, chaque intermédiaire non encore vu, dans l'ordre trouvé, jusqu'à ce que L'UN
     // d'eux aboutisse (et pas seulement le premier essayé).
     for (const a of appels) {
       if (vus.has(`${a.fichier}:${a.ligne}`) || EST_COMPOSANT.get(a.fichier)) continue;
+      if (EST_SEMIS_DEMO.get(a.fichier)) continue; // jamais une preuve ni un point de passage : voir la définition ci-dessus.
       const fe = fonctionExportanteA(a.fichier, a.index);
       const maillon = { fichier: a.fichier, ligne: a.ligne, nature: "intermediaire", via: fe && fe.nom };
       const nouveauChemin = [...chemin, maillon];
