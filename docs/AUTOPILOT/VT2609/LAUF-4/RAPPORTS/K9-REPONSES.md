@@ -79,7 +79,7 @@ Réponse au dirigeant de la phase F (12.10). La règle du §2 dit comment on ARR
 
 **La règle.** L'autorité est le Drehbuch, jamais une liste écrite à côté : chaque lecteur vit dans le `lesen` d'un geste, et l'ordre d'un jour est celui du joueur (`uhr`, puis `nach`, puis la source). Un **passage** réunit les lectures d'un même compte sur un même écran d'arrivée, faites d'affilée. Et la seule règle qui pouvait se tromper : **un geste qui écrit ferme tous les passages ouverts.** Ce qui se lit après lui est une relecture, et elle ne se regroupe jamais avec ce qui précède, sinon le « même fait partout » ne se vérifie plus. Un refus attendu n'écrit pas, donc ne ferme rien.
 
-**Mesuré le 12.10 sur le Drehbuch du socle (`a8aac20ce`)** : 434 lectures d'écran P5, en **308 passages**, sur 9 jours, 44 écrans P5 distincts, 12 profils. 282 passages arrivent par une vue hôte, 18 n'ont aucune arrivée, 8 butent sur `buero-kalender`, 16 lectures ne nomment aucun homme. **225 des 308 passages sont des relectures** (une écriture avait fermé le passage précédent) ; 77 passages groupent plus d'une lecture, le plus chargé en groupe neuf. Le jour le plus chargé est le 2026-11-29, 125 lectures. Les cinq profils les plus lecteurs, en passages : `mitarbeiter` 95, `einsatzleiter` 67, `lnb` 39, `unterkunft` 38, `qm` 14. Les cinq écrans les plus lus : `telefon-hochformat-474` 70, `dokument-ansicht` 35, `unterkunft-uebersicht` 27, `ln-postfach` 19, `akte` 18.
+**Mesuré le 12.10 sur le Drehbuch du socle, une fois l'échelle des noms posée** (§2 quater ; avant elle, les 828 lectures de la cloche ne se voyaient pas) : 1 331 lectures d'écran P5, en **1 176 passages**, sur 14 jours, 44 écrans P5 distincts. 343 passages arrivent par une vue hôte, 825 n'ont aucune arrivée, 8 butent sur `buero-kalender`, 18 lectures ne nomment aucun homme. **936 des 1 176 passages sont des relectures** (une écriture avait fermé le passage précédent) ; 97 passages groupent plus d'une lecture. Le jour le plus chargé est le 2026-11-29, 295 lectures. Les cinq profils les plus lecteurs, en passages : `einsatzleiter` 244, `mitarbeiter` 211, `lnb` 104, `gf` 85, `unterkunft` 74. Les quatre écrans les plus lus : `cloche` 828, `telefon-hochformat-474` 70, `akte` 68, `dokument-ansicht` 55.
 
 **Le fichier livré à la phase F** : `docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json`. Chaque passage y porte `nr`, `konto`, `profil`, `wirtSchirm`, `pfad`, `voletAnker` (les ancres à essayer, celle que le lecteur nomme lui-même d'abord), `nach` (l'id du geste après lequel le passage s'ouvre) et `lesungen` (chaque lecture avec son ancre, sa valeur et son état attendus). Le code de sortie vaut 1 dès qu'un lecteur nomme un écran sans porte connue, ou qu'une lecture n'a pas de compte : le plan se relance après chaque correction des lots de gestes.
 
@@ -123,18 +123,48 @@ Les cinq chemins d'écriture que M3 avait mesurés sont donc fermés, mais ce n'
 | Celui qui veut une répétition avec les données | `--trocken --lesen-durchlassen`, en sachant que ce jeu n'est pas scellé et que la preuve le dira |
 | K9 | La garde, la preuve, la mesure reproductible et le banc : faits (`netz.mjs`, banc `ecran-netz.test.js`) |
 
+## 2 quater. Le nom que le Drehbuch écrit, et l'écran que l'app connaît
+
+Ce n'était pas demandé, et c'était pourtant la faute la plus lourde du 12.10 au soir : **3 554 des 13 942 noms d'écran du Drehbuch ne se résolvaient pas**, et ce n'était pas la faute des lots de gestes. Ils écrivent l'écran comme le menu de l'app l'écrit (« Leistungsnachweise », « Unterkunft », « Lohn »), c'est-à-dire par son **titre allemand**, pendant que l'exécuteur ne connaissait que l'**id** (`ln`, `unterkunft`, `lohn`). Demander 3 554 réécritures pour une table que l'app porte elle-même aurait été du travail pour rien, et une occasion de se tromper 3 554 fois.
+
+**La règle.** `schirmnamen.mjs` lit cette table dans l'inventaire de l'app (`APP-STRUKTUR-LAUF-4.json`) et résout le nom par une échelle **exacte à chaque barreau**, l'id d'abord, donc rien de ce qui se résolvait hier ne change :
+
+| Le nom écrit | Résolu en |
+|---|---|
+| `durchfuehrung` | L'id d'une vue, tel quel |
+| `heute`, `Profil`, `Chat` sous un profil `mitarbeiter` | L'onglet du Mitarbeiter, y compris sous son titre (« Mitarbeiter › Profil ») |
+| `Leistungsnachweise`, `Abweichungen & Maßnahmen` | Le titre EXACT d'une vue, et seulement si une seule le porte |
+| `Projekte`, `Lohn`, `Diagnose` | L'id d'une vue à la casse et aux umlauts près |
+| `Akte`, `Dokument-Ansicht` | L'id ou le titre exact d'un écran P5 : le joueur arrive par sa porte (§2) |
+| `glocke`, `Glocke (en-tête)` | La cloche de la coque, sous ses deux noms (l'app l'ancre `schale-glocke-knopf`) |
+
+**Et ce qui ne se devine pas est refusé en nommant ce qu'il faut écrire**, parce qu'un à-peu-près nous ferait arriver sur le mauvais écran et appeler ça un vert : un nom qui n'est que le DÉBUT d'un titre (« Rentabilität » pour « Rentabilität je Baustelle ») ; une SECTION du menu (« Statistik », « Qualität ») qui n'est pas un écran ; un titre que deux vues portent (« Bestätigungen ») ; un onglet du Mitarbeiter nommé par un autre profil. Chaque refus tient en une ligne et se corrige en une ligne.
+
+**Mesuré : 13 218 noms sur 13 942 se résolvent (94,8 %).** La cause « écran ni vue, ni onglet, ni P5 » est passée de **4 324 occurrences à 697** chez le juge. Les 724 noms qui restent tiennent sur cinq raisons et une vingtaine de noms distincts :
+
+| Occurrences | Ce qui manque | Pour qui |
+|---|---|---|
+| 192 | le geste dit lui-même qu'il n'y a pas d'écran (« aucun écran : cascade de Durchführung », « Démarrage de l'app, sans écran ») | les lots de gestes : porter `ecran.spielbar: false` et son motif, au lieu de l'écrire dans le nom de l'écran |
+| 316, sur **18 noms distincts** | un nom que l'app ne connaît pas : `QR-Verfolgung` (94), `Mitarbeiter-App` (62), `Urlaub-Verwaltung` (43), `Mitarbeiter` (39), `Zuordnung` (35), `ma` (9), `WhatsApp-Rückmeldung` (7), `App Mitarbeiter` (7) et dix autres | les lots de gestes : dix-huit lignes, et c'est tout |
+| 118 | une section du menu (`Statistik` 70, `Qualität` 41, `Verwaltung` 7) | les lots de gestes : nommer la vue, le refus les énumère |
+| 43 | le début d'un titre (`Rentabilität`) | les lots de gestes : le titre entier, ou l'id |
+| 34 | un titre ambigu (`Bestätigungen`) | les lots de gestes : l'id de la vue voulue |
+| 21 | un onglet du Mitarbeiter sous un autre profil | les lots de gestes : `ma/<onglet>` |
+
+**Ce que cela n'a PAS débloqué, et il faut le dire** : le nombre de gestes jouables pour de bon n'a pas bougé (1 722). Les gestes dont le nom d'écran se résout maintenant portent tous une autre faute en plus, presque toujours l'absence de recette (§1). Le gain est ailleurs, et il est grand pour la phase F : les LECTURES, elles, n'avaient besoin que du nom, et le plan de lecture est passé de 434 à **1 331 lectures d'écran P5** (§2 bis).
+
 ## 3. Ce que le juge dit aujourd'hui, pour router le reste
 
 `node scripts/v10/lauf4/ecran/pruefen.mjs`, sur les 21 jours du socle, **mesuré le 12.10 après la pose des neuf faits de K4** (le Drehbuch est passé de 3 825 à 7 265 gestes ; les chiffres d'avant sont donc caducs) : **7 265 gestes, 1 722 jouables pour de bon, 1 221 de plus à blanc, 5 147 à reprendre, zéro faute de schéma.** Les causes du reste, par poids, et chacune se voit sans navigateur :
 
 | Occurrences | Cause | Pour qui |
 |---|---|---|
-| 3 520 | un écran nommé en forme maison dont la tête ne se résout pas (102 têtes distinctes, les plus lourdes `Leistungsnachweise` 364, `Unterkunft` 226, `Lohn (automatisch)` 193) | **K9** : 39 de ces 102 têtes sont le TITRE exact d'une vue de l'app (2 401 occurrences) et se résoudront par le registre ; le reste se répartit entre des têtes qui sont l'id d'une vue écrit en capitale (`Projekte`, `Statistik`, `Profil`, `Akte`, `Chat`, `Plan`) et des têtes qui disent elles-mêmes « aucun écran : … » (une centaine d'occurrences), lesquelles reviennent aux lots de gestes : un geste sans écran porte `ecran.spielbar: false` et son motif |
+| 697 (4 324 avant l'échelle des noms) | un écran dont le nom ne se résout pas | **fait par K9** pour 3 627 des 4 324 (§2 quater) ; les 697 restants tiennent sur cinq raisons nommées et une vingtaine de noms, et reviennent aux lots de gestes |
 | 1 930 | une porte sans un seul pas et sans aucune ancre nommée | les lots de gestes : poser `rezept.familie`, puis un gabarit par famille (§1) |
 | 1 851 | un essai interdit sans ancre d'action | les lots de gestes : `rezept.anker`, ou ses pas |
 | 1 331 | une porte sans pas mais avec ses ancres : ces gestes passent déjà à blanc | un gabarit de famille les joue pour de bon (§1) |
 | 899 et 883 | `essai par la base` sans table ni rpc nommée, et `WRONG ACTOR` sans `eingabe.basis` | les lots de gestes : nommer la table ou la rpc de la porte |
-| 804 | un id d'écran hors de l'inventaire, dont **789 fois `glocke`** | **K9** : `glocke` est la cloche de la coque, déjà connue sous le nom `cloche` (aucune arrivée, panneau par `schale-glocke-knopf`) ; les 15 autres sont `ma` (9), `baustellen`, `bericht`, `daten`, `dispo`, `renta`, `zeit`, qui reviennent aux lots de gestes |
+| 0 (804 avant, dont 789 fois `glocke`) | un id d'écran hors de l'inventaire | **fait par K9** : `glocke` est la cloche de la coque, désormais connue sous ses deux noms (§2 quater) |
 | 135 | un lecteur `mitarbeiter` dont le geste ne nomme aucun homme | les lots de gestes : `eingabe.maId`, ou l'id du geste en « …\|M03 » |
 
 Ces nombres comptent les CAUSES, non les gestes : un geste peut en porter plusieurs. Le juge les rend geste par geste, avec l'id, à chaque lancement.

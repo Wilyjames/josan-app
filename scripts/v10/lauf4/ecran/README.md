@@ -26,6 +26,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `rezepte.mjs`, `rezepte/` | Les gabarits de pas, un par famille de recette : un geste sans pas propres prend ceux de sa famille |
 | `p5.mjs` | Les écrans P5 n'ont pas d'adresse : leur vue hôte et les ancres de leur porte, lues dans l'app |
 | `leseplan.mjs` | Qui lit quel P5, à quel passage, après quel geste : le plan de lecture de la fenêtre, pour la phase F |
+| `schirmnamen.mjs` | Les noms d'écran du Drehbuch, lus dans l'inventaire de l'app : l'id, le titre allemand, l'onglet, le P5, la cloche |
 | `netz.mjs` | La garde réseau du jeu à blanc, scellée : seule la copie figée répond, tout le reste est abandonné et noté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
@@ -184,6 +185,33 @@ Les quatre improvisations sont nommées dans le refus lui-même, pour qu'on ne l
 
 Le compte du juge ne dépend pas du texte du refus : « ce geste ne se joue qu'à blanc » se décide par les faits (une porte, aucun pas trouvé, au moins une ancre), par `nurTrockenSpielbar`. Un refus peut donc se reformuler sans fausser un compte.
 
+### Le nom que le Drehbuch écrit, et l'écran que l'app connaît
+
+Mesure du 12.10, après la pose des neuf faits de K4 : sur les **13 942 noms d'écran** du Drehbuch, 3 554 ne se résolvaient pas, et ce n'était pas la faute des lots de gestes. Ils écrivent l'écran comme le menu de l'app l'écrit (« Leistungsnachweise », « Unterkunft », « Lohn »), c'est-à-dire par son **titre allemand**, pendant que l'exécuteur ne connaissait que l'**id** (`ln`, `unterkunft`, `lohn`). Demander 3 554 réécritures pour une table que l'app porte elle-même serait du travail pour rien : `schirmnamen.mjs` lit cette table dans `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json`.
+
+L'échelle est **exacte à chaque barreau**, et l'id passe toujours en premier, donc rien de ce qui se résolvait hier ne change :
+
+| Le nom écrit | Ce que l'exécuteur en fait |
+|---|---|
+| `durchfuehrung` | L'id d'une vue : tel quel |
+| `heute`, `Profil`, `Chat` sous un profil `mitarbeiter` | Un onglet du Mitarbeiter, y compris sous son titre (« Mitarbeiter › Profil ») : `ma/heute`, `ma/profil` |
+| `Leistungsnachweise`, `Abweichungen & Maßnahmen` | Le **titre exact** d'une vue, et seulement si une seule le porte : `ln`, `abweichungen` |
+| `Projekte`, `Lohn`, `Diagnose` | L'id d'une vue à la casse et aux umlauts près : `projekte`, `lohn`, `diagnose` |
+| `Akte`, `Dokument-Ansicht` | L'id (ou le titre exact) d'un écran P5 : le joueur arrive par sa porte |
+| `glocke`, `Glocke (en-tête)` | La cloche de la coque, sous ses deux noms : aucune arrivée, le volet s'ouvre par `schale-glocke-knopf` |
+
+**Ce qui ne se devine pas est REFUSÉ en nommant ce qu'il faut écrire**, parce qu'un à-peu-près nous ferait arriver sur le mauvais écran et appeler ça un vert :
+
+| Le nom écrit | Ce que le refus dit |
+|---|---|
+| `Rentabilität` | Que ce n'est que le DÉBUT d'un titre : écrire « Rentabilität je Baustelle », ou l'id `rentab` |
+| `Statistik`, `Qualität` | Que c'est une SECTION du menu, pas un écran, et quelles vues elle contient |
+| `Bestätigungen` | Que deux vues portent ce titre (`bestaetigungen`, `unbest`) : nommer l'id |
+| `heute` sous un profil qui n'est pas `mitarbeiter` | La forme adressable à écrire : `ma/heute` |
+| `QR-Verfolgung` | Que l'app n'en connaît ni l'id, ni le titre, ni l'onglet, ni l'écran P5 |
+
+Mesuré après la pose : **13 218 noms sur 13 942 se résolvent (94,8 %)**, et les 724 qui restent tiennent sur **cinq raisons nommées et une vingtaine de noms distincts** : 192 où le geste dit lui-même qu'il n'y a pas d'écran (ils doivent porter `ecran.spielbar: false`), 316 sur 18 noms que l'app ne connaît pas, 118 sections de menu, 43 débuts de titre, 34 titres ambigus, 21 onglets nommés sous un autre profil.
+
 ### Un écran P5 n'a pas d'adresse, il a une porte
 
 Réponse au constat du lot M3 (phase H, 12.10) : 42 des 52 écrans P5 n'ont aucune adresse, et 540 lecteurs en nomment un. **La règle est « un lecteur nomme l'écran, et le joueur ouvre » ; les lots de gestes n'ont rien à réécrire.** Donner une adresse à un P5 voudrait dire changer l'app : la clause 407 en donne une aux vues, aux sept onglets du Mitarbeiter et à trois sortes de choses ouvertes, pas aux volets d'un écran. Mais l'app dit elle-même où est la porte de chacun (`src/diagnose/schirme-nach-abbildung.json` : `tueren[].sicht`, la vue hôte, et `tueren[].anker`, les ancres du volet), et `p5.mjs` lit cette table :
@@ -213,7 +241,7 @@ node scripts/v10/lauf4/ecran/leseplan.mjs --tag 2026-11-29     # un seul jour
 node scripts/v10/lauf4/ecran/leseplan.mjs --nach <fichier.json> --still
 ```
 
-Mesuré le 12.10 sur le Drehbuch du socle (`a8aac20ce`) : **434 lectures d'écran P5, en 308 passages, sur 9 jours, 44 écrans P5 distincts, 12 profils.** 282 passages arrivent par une vue hôte, 18 n'ont aucune arrivée (l'écran courant suffit), 8 butent sur `buero-kalender` et 16 lectures ne nomment aucun homme. **225 des 308 passages sont des relectures**, ouvertes parce qu'une écriture a fermé le passage précédent ; 77 passages groupent plus d'une lecture, le plus chargé en groupe neuf. Le jour le plus chargé est le 2026-11-29 (125 lectures). La sortie est `docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json`, et le code de sortie vaut 1 dès qu'un lecteur nomme un écran sans porte connue ou qu'une lecture n'a pas de compte.
+Mesuré le 12.10 sur le Drehbuch du socle, **une fois l'échelle des noms posée** (avant elle, les 828 lectures de la cloche ne se voyaient pas) : **1 331 lectures d'écran P5, en 1 176 passages, sur 14 jours, 44 écrans P5 distincts.** 343 passages arrivent par une vue hôte, 825 n'ont aucune arrivée (la cloche et les écrans présents partout : l'écran courant suffit), 8 butent sur `buero-kalender` et 18 lectures ne nomment aucun homme. **936 des 1 176 passages sont des relectures**, ouvertes parce qu'une écriture a fermé le passage précédent ; 97 passages groupent plus d'une lecture. Les écrans les plus lus : `cloche` 828, `telefon-hochformat-474` 70, `akte` 68, `dokument-ansicht` 55. Le jour le plus chargé est le 2026-11-29 (295 lectures). La sortie est `docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json`, et le code de sortie vaut 1 dès qu'un lecteur nomme un écran sans porte connue ou qu'une lecture n'a pas de compte.
 
 Ce que la phase F y trouve, passage par passage : `konto`, `profil`, `wirtSchirm`, `pfad`, `voletAnker` (les ancres à essayer, celle que le lecteur nomme lui-même d'abord), `nach` (l'id du geste après lequel ce passage s'ouvre) et `lesungen` (chaque lecture avec son ancre, sa valeur et son état attendus).
 

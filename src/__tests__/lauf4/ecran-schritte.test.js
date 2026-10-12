@@ -179,10 +179,10 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(() => schirmAdresse("ma/inconnu", "2026-11-26")).toThrow(/onglet du Mitarbeiter sans adresse/);
     // LA FORME DE LA MAISON, telle que les 877 gestes convertis l'écrivent :
     // la vue porte l'adresse, le volet et la précision sont gardés, nommés.
-    expect(schirmForm("durchfuehrung › Zeiterfassung")).toEqual({ kopf: "durchfuehrung", volet: "Zeiterfassung" });
-    expect(schirmForm("defizit (Wirtschaft)")).toEqual({ kopf: "defizit", volet: "Wirtschaft" });
-    expect(schirmForm("antr (KOMMUNIKATION › Anträge)")).toEqual({ kopf: "antr", volet: "KOMMUNIKATION › Anträge" });
-    for (const f of ["ma-tab:plan", "ma-tab-plan", "ma-plan", "ma/plan"]) expect(schirmForm(f), f).toEqual({ kopf: "ma/plan", volet: null });
+    expect(schirmForm("durchfuehrung › Zeiterfassung")).toMatchObject({ kopf: "durchfuehrung", volet: "Zeiterfassung" });
+    expect(schirmForm("defizit (Wirtschaft)")).toMatchObject({ kopf: "defizit", volet: "Wirtschaft" });
+    expect(schirmForm("antr (KOMMUNIKATION › Anträge)")).toMatchObject({ kopf: "antr", volet: "KOMMUNIKATION › Anträge" });
+    for (const f of ["ma-tab:plan", "ma-tab-plan", "ma-plan", "ma/plan"]) expect(schirmForm(f), f).toMatchObject({ kopf: "ma/plan", volet: null });
     expect(schirmAdresse("durchfuehrung › Zeiterfassung", "2026-11-26")).toEqual({ pfad: "/durchfuehrung/kw48-2026", view: "durchfuehrung", volet: "Zeiterfassung" });
     expect(schirmAdresse("ma-tab:antr › Kraftstoff (étape ①)", "2026-11-26")).toEqual({ pfad: "/ma/antr", view: "ma/antr", volet: "Kraftstoff › étape ①" });
     expect(schirmAdresse("plan (Kasten)", "2026-11-26").volet).toBe("Kasten");
@@ -194,8 +194,8 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(schirmAdresse("plan", "2026-11-26", { profil: "einsatzleiter" }).pfad).toBe("/plan/kw48-2026");
     expect(schirmAdresse("material", "2026-11-26", { profil: "lohn" }).pfad).toBe("/material/kw48-2026");
     expect(schirmAdresse("heute", "2026-11-26").pfad).toBe("/heute");          // sans profil, le mot reste une vue
-    expect(schirmForm("heute", { profil: "mitarbeiter" })).toEqual({ kopf: "ma/heute", volet: null });
-    expect(schirmForm("loehne", { profil: "mitarbeiter" })).toEqual({ kopf: "loehne", volet: null });
+    expect(schirmForm("heute", { profil: "mitarbeiter" })).toMatchObject({ kopf: "ma/heute", volet: null });
+    expect(schirmForm("loehne", { profil: "mitarbeiter" })).toMatchObject({ kopf: "loehne", volet: null });
     expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/illisible/);
     expect(() => schirmAdresse("", "2026-11-26")).toThrow(/non nommé/);
     // l'ancre : data-anker, data-testid, id ; et la résolution du LAUF 3 quand elle en a une
