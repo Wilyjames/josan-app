@@ -10569,7 +10569,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     propositions des deux cellules de noms. La ligne peut
                     porter une paire (« 150 SA / 100 SI ») : `namenEintraege`
                     la déplie, et les deux moitiés valent. */}
-                <td><NamensWahl anker="k2-gemeldet" wert={pd.gemeldet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
+                <td><NamensWahl anker="k2-gemeldet" kennung={{"data-tag":dd,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.gemeldet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&!bstAufAb?" bst-nm-"+bstFarbe:"")}
                   title={bstAufAb?"":bstTitel}
                   platzhalter={tt("Name …")} disabled={nurLesen}
@@ -10579,7 +10579,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
                   chips={<>{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen"
                   title={tt("Diese Personenzeile löschen")} onClick={()=>delPersonenZeile(bi,pi)}>🗑</button>}</td>
-                <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
+                <td><NamensWahl anker="k2-abgerechnet" kennung={{"data-tag":dd,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&bstAufAb?" bst-nm-"+bstFarbe:"")}
                   title={bstAufAb?bstTitel:""} platzhalter={tt("wie gemeldet")} disabled={nurLesen}
                   pruefe={(wert)=>zellePruefen(bi,pi,d,"abgerechnet",wert)}

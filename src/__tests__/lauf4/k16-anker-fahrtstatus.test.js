@@ -108,3 +108,29 @@ describe("K16 · la prise du choix de fonction dans la grille du Wochenplan", ()
     }
   });
 });
+
+describe("K16 · les deux colonnes de noms de la grille savent dire QUELLE cellule", () => {
+  it("chacune porte sa kennung, et l'ancre reste stable", () => {
+    // L'ancre « k2-gemeldet » / « k2-abgerechnet » ne change pas : c'est la
+    // kennung qui distingue, à côté. Mélanger les deux (une ancre indicée)
+    // rendrait toute recette d'écran illisible au premier réordonnancement.
+    for (const col of ["gemeldet", "abgerechnet"]) {
+      const i = APP.indexOf(`anker="k2-${col}"`);
+      expect(i, `la colonne ${col} a disparu`).toBeGreaterThan(0);
+      const balise = APP.slice(i, i + 300);
+      expect(balise.includes("kennung={{"), `la colonne ${col} ne dit pas quelle cellule elle est`).toBe(true);
+      for (const attr of ['"data-tag"', '"data-ma"', '"data-baustelle"']) {
+        expect(balise.includes(attr), `${attr} manque à la colonne ${col}`).toBe(true);
+      }
+    }
+  });
+
+  it("et le composant partagé pose cette kennung À CÔTÉ de son ancre, jamais dedans", () => {
+    const nw = fs.readFileSync(path.resolve(process.cwd(), "src/modules/einsatzsteuerung/components/NamensWahl.jsx"), "utf8");
+    expect(nw.includes("kennung = null"), "NamensWahl n'accepte plus de kennung").toBe(true);
+    expect(nw.includes("data-anker={anker} {...(kennung || {})}"),
+      "la kennung ne se pose plus à côté de l'ancre du conteneur").toBe(true);
+    // Une kennung absente ne doit rien changer pour les autres appelantes.
+    expect(nw.includes("{...(kennung || {})}"), "une kennung absente casserait les autres écrans").toBe(true);
+  });
+});
