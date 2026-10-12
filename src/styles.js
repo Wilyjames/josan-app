@@ -570,6 +570,11 @@ td.r,th.r{white-space:nowrap}
 .wax-sentchip{font-size:var(--fs-xxs);font-weight:900;color:#0B6B39;background:#DCF8C6;padding:2px 8px;border-radius:20px}
 .wax-dbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .wax-phone{background:#E7DED6;padding:22px 20px;max-height:60vh;overflow:auto}
+/* 12.10.2026 : l'aperçu du plan en image (WhatsApp) et sa bascule Text / Bild. */
+.wax-vorschau{display:flex;gap:8px;padding:10px 20px 0}
+.wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
+.wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
+button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
 .wax-time{display:block;text-align:right;font-size:var(--fs-xxs);color:#4a9c6b;font-weight:800;margin-top:3px}
 @media(max-width:760px){.wax-grid{grid-template-columns:1fr}.wax-list{max-height:none}}
@@ -1879,6 +1884,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .feed-scroll::-webkit-scrollbar-track{background:transparent}
 .feed-scroll::-webkit-scrollbar-thumb{background:rgba(120,132,150,.35);border-radius:8px}
 .feed-scroll::-webkit-scrollbar-thumb:hover{background:rgba(120,132,150,.55)}
+/* 12.10.2026 : une liste qui défile à l'écran s'imprime en entier. */
+@media print{.feed-scroll{max-height:none;overflow:visible}}
 /* Réseaux sociaux Josan (profil Mitarbeiter) */
 .soc-row{display:flex;flex-wrap:wrap;gap:10px}
 .soc{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;color:#fff;font-weight:800;font-size:var(--fs-md);text-decoration:none;box-shadow:0 4px 14px rgba(18,37,61,.12);transition:transform .12s,filter .12s,box-shadow .12s}
