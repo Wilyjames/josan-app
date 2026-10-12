@@ -84,8 +84,32 @@ describe("R17 · rejeu FONCTIONNEL — le snooze réveille-t-il vraiment ?", () 
     // `!(k in neu)` tuerait le snooze en silence : ce témoin l'attrape.
     await _kvBackend.markGelesen(WHO, "r17n-1");
     const relue = await holen("r17n-1");
+    // ============================================================
+    //  12.10.2026 · n°488 — CE TÉMOIN COURAIT APRÈS UNE MILLISECONDE.
+    //
+    //  La ligne d'ici était `expect(relue.gelesen_am).not.toBe(lue.gelesen_am)`
+    //  et elle a rougi, seule et sans charge : les deux `markGelesen` tombent
+    //  dans la MÊME milliseconde sur une machine rapide, donc le même
+    //  horodatage ISO (mesuré : « expected '…903Z' not to be '…903Z' »). Un
+    //  témoin qui dépend de la vitesse de la machine ne garde rien : il rougit
+    //  un jour sur deux et apprend à être ignoré.
+    //
+    //  ET IL NE GARDAIT RIEN DE PLUS QUE LA LIGNE AU-DESSUS. La régression que
+    //  son commentaire nomme (`!neu[k]` devenant `!(k in neu)`) laisserait le
+    //  `null` du snooze EN PLACE : `relue.gelesen_am` serait nul, et c'est
+    //  `toBeTruthy()` qui l'attrape, pas une comparaison de dates. Le seul cas
+    //  qu'une date différente attraperait en plus serait l'ancienne date
+    //  RESSUSCITÉE — or le snooze vient de la mettre à `null` et la ligne
+    //  `nach.gelesen_am … toBeFalsy()` l'a prouvé trois lignes plus haut.
+    //
+    //  On garde donc l'intention, en la disant : la date est reposée, elle
+    //  n'est pas le `null` du snooze, et elle n'est pas ANTÉRIEURE à la
+    //  première lecture. Trois faits vrais quelle que soit l'horloge.
+    // ============================================================
     expect(relue.gelesen_am, "la relecture se date de nouveau").toBeTruthy();
-    expect(relue.gelesen_am).not.toBe(lue.gelesen_am);
+    expect(relue.gelesen_am, "et ce n'est pas le `null` que le snooze avait posé").not.toBe(nach.gelesen_am);
+    expect(relue.gelesen_am >= lue.gelesen_am,
+      "une relecture ne peut pas être datée d'avant la première").toBe(true);
   });
 
   it("SAIN — la Frist est réellement repoussée par le même geste", async () => {
