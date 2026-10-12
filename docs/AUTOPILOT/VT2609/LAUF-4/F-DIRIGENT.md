@@ -87,3 +87,56 @@ La règle est de K9 et elle est absolue : « Un compte ne s'ouvre jamais sur deu
 2. **Si ce jour venait**, la répartition se donne par `--konten @fichier` et `--maschine <nom>` : deux listes disjointes, écrites dans `F-DIRIGENT-PLAN.json#repartition` avant la séance, un compte dans UNE seule liste ; un acteur de l'autre machine est `SKIP` avec ce motif, un lecteur de l'autre machine est noté sans être ouvert (README K9, « Le cloud »).
 3. **Pendant une séance** : les profils Chrome de `scripts/v10/oeil/vt2609-profile.mjs` (qui portent la session de ces mêmes comptes sur l'adresse du staging) restent fermés — même compte, autre navigateur, même interdit.
 4. **Le push reste sur un vrai Chrome** (concept §4.2, limite 2) : ces gestes portent `ecran.spielbar: false` avec leur motif et sortent `SKIP` du joueur ; ils se jouent dans une fenêtre à part sur l'adresse publique du staging, annoncée aux autres fenêtres (concept §12, décision 2, exception), jamais pendant qu'un contexte Playwright tient le même compte.
+
+## 3. Les pauses, les reprises, le budget de la machine
+
+### 3.1 La pause en cours de jour
+
+Un jour peut se couper à tout moment, proprement : le joueur réécrit l'état du compte **après chaque geste** (README K9 §2), il n'y a rien à sauver de plus. La reprise est :
+
+1. `kopie.mjs pruefen` → 0 (la copie n'a pas bougé pendant la pause — README K9 §1) ;
+2. le serveur relancé si besoin, **même port 4609** (l'origine des états — README K9 §1) ;
+3. `spielen.mjs --tag <jour> --fortsetzen` : le jour reprend **sans rejouer ses gestes déjà verts** (README K9 §4). L'horloge repart à l'`uhr` du premier geste non joué, posée par le joueur.
+
+Un jour interrompu par la machine (mémoire, veille, coupure) suit le même chemin. Si la pause a dépassé l'heure du jeton, `anmelden.mjs --pruefen` d'abord : les états morts se reconnectent avant la reprise (§1.3, pas 4).
+
+### 3.2 Le rejeu d'un jour
+
+« Un rouge se corrige le jour même et le jour se rejoue depuis son instantané » (concept §8, phase F). À l'écran, sur une base réelle, cela se lit ainsi :
+
+1. **L'instantané de la veille est la référence du sol** : avant le rejeu, le relevé frais (`schnappschuss.mjs --welt staging`) se compare à `SCHNAPPSCHUSS-STAGING` de la veille sur les clefs que le jour touche. Ce qui diverge est ce que la course rouge a écrit.
+2. **Ce que la course a écrit se défait par les Rückwege du Drehbuch** quand ils existent (contrôle RÜCKWEG, concept §5) ; ce qui n'a pas de porte de retour suit la loi de M5 : nommé, assumé, versé à l'oracle avec sa note (`sans_rueckweg` de `J0-PLAN.json` en donne la forme), **jamais un nettoyage à la main sur le staging** (décision M5 : aucune suppression ; clause 480 : rien ne se sème par script).
+3. **Le rejeu lui-même** : `--fortsetzen` rejoue les seuls gestes non verts. Un rejeu TOTAL du jour (le monde faussé au point que les verts ne valent plus) est une décision de coordination, pas un réflexe — elle écrit ce qui est défait, par quelle porte, et ce qui est assumé.
+
+### 3.3 Ce qui borne le rejeu : le correctif entre deux jours
+
+Un correctif de l'app (classe A, B ou C) se livre par la chaîne habituelle, puis entre dans le jeu **par une nouvelle copie figée, entre deux jours** (concept §9, point 4). Jamais de copie changée en cours de jour : le jour entier se joue sur UN paquet, octet pour octet celui qui est en ligne (concept §12, décision 2). Un correctif d'outil (classe I) chez K9 n'exige pas de copie nouvelle (l'outil n'est pas le paquet servi) ; il entre à la reprise, et le rejeu ne touche que les gestes BLOCKED.
+
+### 3.4 Le budget mémoire : un navigateur, trois contextes
+
+La machine a **600 à 900 Mo libres** (590 à 940 mesurés le 08.10 — concept §12, décision 5). Le budget est donc :
+
+| Règle | Source |
+|---|---|
+| **Un seul navigateur**, le Chrome installé (canal `chrome`), rien à télécharger | concept §12, décision 8 ; M3-PHASE-D §3 |
+| **Au plus trois contextes en jeu à la fois** (un par compte) | concept §9, point 10 ; clause 198 |
+| **Jamais deux contextes sur un compte** ; la caméra dans son contexte persistant, l'ordinaire refermé avant | K9 décisions 11 ; README K9 |
+| La connexion (`anmelden.mjs`) dans un contexte à part, sans trace, refermé avant le jeu | README K9 §2 |
+| Pendant une séance : **aucun autre Chrome** (profils de l'œil fermés, §2.3), **aucune suite vitest** (une seule suite complète à la fois, annoncée — clause 387), **zéro agent local** (un agent par tranche de 2 Go, jamais sous 500 Mo — clause 285 : le jeu n'en laisse pas la place ; le joueur est un programme, un agent n'intervient que pour instruire un rouge, APRÈS le jour — concept §9, point 9) | concept §8 bis, §9 |
+| La fenêtre du serveur de copie (Node) reste ouverte : c'est le seul processus de plus | README K9 §1 |
+| Mémoire libre relevée avant chaque séance ; sous 600 Mo, on ne lance pas | clause 285 |
+
+### 3.5 Le budget temps, sur les chiffres de M3
+
+Les coûts unitaires mesurés ou dérivés de la phase D (M3-PHASE-D §5 et « Les dix gestes sous les bons profils ») : **une connexion 18 s** (master ; 14 à 30 s sur les quatre autres comptes mesurés) ; **un geste de lecture ~2 s** ; une écriture est comptée **~5 s** (les pas, `bestaetige`, la relecture — le timeout de 15 s ne se paie que sur un rouge) ; **un lecteur ~2 s** (un écran ouvert sous son compte, une ancre lue). Le modèle de F1, par jour : `(lectures×2 s + écritures×5 s + lecteurs×2 s) × 1,2` de marge (contextes, volets, JosanWahl).
+
+Mesuré sur le Drehbuch du 12.10 (3 835 gestes, détail jour par jour dans `F-DIRIGENT-PLAN.json#jours`) :
+
+| Mesure | Valeur |
+|---|---|
+| Jeu pur, les 28 jours | **≈ 653 minutes (11 h)** |
+| Le jour le plus lourd | 29.11 : 404 gestes, 842 lecteurs, ≈ 65 min |
+| La première semaine (26.11 au 02.12) | ≈ 333 min, de 22 à 65 min par jour |
+| À la cible de l'ordre (7 228 gestes, ×1,88) | **≈ 20 h de jeu pur** — cohérent avec le concept §10 (« environ cinq journées de jeu » au rythme du LAUF 2) |
+
+S'ajoutent par jour : la préparation (vérification de copie, états — de 1 min à 10 min si des comptes se reconnectent), l'instantané (~2 min, 16 clefs en 121 ms au banc, plus les tables — K2, K15), la comparaison et le bilan (secondes — K13 : 22 documents en une demi-seconde). **Une séance type de 2 à 3 h ferme un jour lourd ou deux à quatre jours légers.** Le jour 1 vérifie le modèle (concept §10 : « c'est une estimation : le jour 1 la vérifie ») ; si le mesuré s'écarte du modèle de plus de moitié, `F-DIRIGENT-PLAN.json#budget` se corrige avant le jour 2, et la correction se commite avec le BEWEIS du jour 1.
