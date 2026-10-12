@@ -283,6 +283,40 @@ export function parameterNamen(fn) {
   return namen;
 }
 
+// ------------------------------------------------------------
+//  LA SESSION DANS L'OBJET QU'ON PASSE (12.10.2026, phase C)
+// ------------------------------------------------------------
+//  Les portes qui prennent UN objet attendent souvent, dans ce même objet, ce
+//  que la session fournit : `lohnRepository.freigeben({ …, akteur, drole })`
+//  (lohn/repository.js:542), `abschlussRepository.schliessen({ …, akteur,
+//  rolle })` (abschluss/repository.js:197). Un eingabe ne porte pas ces
+//  champs — à l'écran ils ne viennent jamais du formulaire : le crochet les
+//  place devant la saisie (`fn({ bearbeiter, rolle, schreibRechte, ...args })`,
+//  kraftstoff/hooks.js:184). Sans eux la porte refusait « Rolle fehlt », un
+//  refus que le banc fabriquait lui-même.
+//
+//  LE SENS DE LA RÈGLE, et pourquoi elle est plus VRAIE et non plus laxiste :
+//  plusieurs gardes de droit se TAISENT quand le rôle est absent
+//  (`entscheidungsRechtFehler`, kraftstoff/repository.js:262 : « rolle == null
+//  → null »). Un banc qui ne nomme pas le rôle joue donc sous une règle plus
+//  LARGE que l'app, où la session le nomme toujours. En le nommant, le banc
+//  rend ces gardes actives, comme à l'écran.
+//
+//  La prudence : on n'AJOUTE que ce que le geste ne dit pas, et seulement ces
+//  champs-là ; aucune donnée métier n'est inventée, et un geste qui écrit son
+//  acteur garde le sien.
+// ------------------------------------------------------------
+const SITZUNG_IM_OBJEKT = Object.freeze(["akteur", "drole", "rolle", "schreibRechte"]);
+function mitSitzung(x, ctx) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return x;
+  const out = { ...x };
+  for (const k of SITZUNG_IM_OBJEKT) {
+    if (Object.prototype.hasOwnProperty.call(out, k)) continue;
+    out[k] = k === "akteur" ? ctx.akteur.name : k === "schreibRechte" ? null : ctx.akteur.drole;
+  }
+  return out;
+}
+
 /** Les arguments positionnels d'une porte, ou null si sa signature ne se
  *  remplit pas entièrement (le joueur garde alors le passage par objet). */
 export function argumenteNachSignatur(fn, eingabe, ctx) {
@@ -704,5 +738,5 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const roh = ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
   const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
   if (nachSig) return { args: nachSig, modus: "signature" };
-  return { args: [gabaritAufloesen(e, ctx)], modus: "objet" };
+  return { args: [mitSitzung(gabaritAufloesen(e, ctx), ctx)], modus: "objet" };
 }

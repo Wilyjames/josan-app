@@ -1,0 +1,256 @@
+{
+  "tag": "2026-12-06",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-12-06T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-05.json",
+  "joubar": {
+    "gesamt": 264,
+    "spielbar": 66,
+    "ausgeschlossen": 2,
+    "fehlerhaft": 196,
+    "ordnung": 0
+  },
+  "gespielt": 66,
+  "summe": {
+    "FAIL": 7,
+    "MONDE": 5,
+    "FEHLER": 1,
+    "PASS": 40,
+    "NICHT_SPIELBAR": 13
+  },
+  "dauer": {
+    "aufbau_ms": 56,
+    "gesten_ms": 6119,
+    "gesamt_ms": 6175
+  },
+  "klassen": {
+    "FAIL": 7,
+    "MONDE": 5,
+    "FEHLER": 1,
+    "NICHT_SPIELBAR": 13
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-06|mitarbeiter|mitfahrt-absagen|B05-M02#stoerung",
+      "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen."
+    },
+    {
+      "id": "2026-12-06|mitarbeiter|glocke-lesen|absage-M02-M01#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Jonas Weber le 2026-12-06 au plan"
+    },
+    {
+      "id": "2026-12-06|fuhrpark|glocke-lesen|absage-M02#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzliste »"
+    },
+    {
+      "id": "2026-12-06|fahrgemeinschaft|problem-lesen|B05#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Emre Kaya » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B05 »"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|wochenplan-lesen|B05-fg#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|wochenplan-lesen|B05-fg-bestaetigt#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-12-06|kraftstoff|fg-konflikt-lesen|M02#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B05 06.12 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage M02 06.12 »"
+    },
+    {
+      "id": "2026-12-06|einsatzleiter|korrektur-ist-november|M01#v3",
+      "tor": "zeitbefundRepository.istSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « dieses Profil darf eine abgeschlossene Schicht nicht ändern », obtenu « Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund »"
+    },
+    {
+      "id": "2026-12-06|lohn|korrektur-buero-november|M01#v3",
+      "tor": "bueroRepository.bearbeiten",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Büro-Monat 2026-11 ist geschlossen. », obtenu « Eintrag nicht gefunden »"
+    },
+    {
+      "id": "2026-12-06|kraftstoff|korrektur-lohnabzug-november|M03#v3",
+      "tor": "kraftstoffRepository.lohnabzugVorschlagen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen oder den Abzug auf 2026-12 buchen », obtenu « Keine offene Differenz — nichts abzuziehen »"
+    },
+    {
+      "id": "2026-12-06|statistiker|korrektur-rechnung-zeitraum|RE-VT2609-9002#v3",
+      "tor": "statistikRepository.rechnungZeitraumSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss). », obtenu « Rechnungsnummer fehlt »"
+    },
+    {
+      "id": "2026-12-06|unterkunft|korrektur-zahlung-november|U02#v3",
+      "tor": "unterkunftZahlungRepository.korrigieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Monat 2026-11 ist geschlossen — Zahlung korrigieren nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Zahlung nicht gefunden. »"
+    },
+    {
+      "id": "2026-12-06|kraftstoff|anfrage-ablehnen-ohne-grund|nr31#v3",
+      "tor": "kraftstoffRepository.ablehnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Ablehnungsgrund ist Pflicht », obtenu « Anfrage nicht gefunden »"
+    },
+    {
+      "id": "2026-12-06|qm|qm-hoehe-begrenzt|akt3#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mesure de mise en page : le banc n'est pas un navigateur"
+    },
+    {
+      "id": "2026-12-06|kraftstoff|erfahrung-375|kraftstoff#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|master|erfahrung-375|master#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|lohn|erfahrung-375|lohn#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|lnb|erfahrung-375|lnb#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|kraftstoff|erfahrung-dunkel|kraftstoff#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|master|erfahrung-dunkel|master#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|lohn|erfahrung-dunkel|lohn#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|lnb|erfahrung-dunkel|lnb#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|kraftstoff|erfahrung-140|kraftstoff#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|master|erfahrung-140|master#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|lohn|erfahrung-140|lohn#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-06|lnb|erfahrung-140|lnb#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 2,
+    "fehlerhaft": {
+      "aucune recette": 144,
+      "essai interdit sans ancre": 52,
+      "basis fautif": 30,
+      "WRONG ACTOR sans basis": 30
+    },
+    "beispiele": [
+      {
+        "id": "2026-12-06|einsatzleiter|schicht-planen|M01#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-06|einsatzleiter|schicht-planen|M02#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-06|einsatzleiter|schicht-planen|M03#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-06|einsatzleiter|schicht-planen|M05#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-06|einsatzleiter|schicht-planen|M06#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 28,
+    "B": 0,
+    "C": 0,
+    "I": 1,
+    "M": 5,
+    "OFFEN": 230
+  }
+}

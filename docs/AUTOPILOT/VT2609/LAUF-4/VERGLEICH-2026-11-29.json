@@ -2213,11 +2213,11 @@
       "id": "2026-11-29|einsatzleiter|checkin-korrigieren-ohne-grund|B03-M10#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Eine Korrektur braucht einen Grund - bitte die Notiz ausfüllen », obtenu « Nur die Einsatzleitung korrigiert einen Check-in »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Eine Korrektur braucht einen Grund - bitte die Notiz ausfüllen », obtenu « Eine Korrektur braucht einen Grund — bitte die Notiz ausfüllen »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Eine Korrektur braucht einen Grund - bitte die Notiz ausfüllen », obtenu « Nur die Einsatzleitung korrigiert einen Check-in »"
+        "motif": "refus attendu pour « Eine Korrektur braucht einen Grund - bitte die Notiz ausfüllen », obtenu « Eine Korrektur braucht einen Grund — bitte die Notiz ausfüllen »"
       },
       "ecran": null,
       "orakel": {

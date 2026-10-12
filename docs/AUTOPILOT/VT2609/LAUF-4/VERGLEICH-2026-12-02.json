@@ -1651,11 +1651,11 @@
       "id": "2026-12-02|master|cas-sitzung-b|fuel#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « version périmée : la collision est nommée, rien n'est écrasé en silence », obtenu « Nur der Kraftstoff-Manager darf eine Entscheidung zurücknehmen »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « version périmée : la collision est nommée, rien n'est écrasé en silence », obtenu « Grund ist Pflicht »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « version périmée : la collision est nommée, rien n'est écrasé en silence », obtenu « Nur der Kraftstoff-Manager darf eine Entscheidung zurücknehmen »"
+        "motif": "refus attendu pour « version périmée : la collision est nommée, rien n'est écrasé en silence », obtenu « Grund ist Pflicht »"
       },
       "ecran": null,
       "orakel": {

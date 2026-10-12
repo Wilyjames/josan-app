@@ -1,0 +1,353 @@
+{
+  "tag": "2026-12-12",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-12-12T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-11.json",
+  "joubar": {
+    "gesamt": 78,
+    "spielbar": 59,
+    "ausgeschlossen": 1,
+    "fehlerhaft": 18,
+    "ordnung": 0
+  },
+  "gespielt": 59,
+  "summe": {
+    "FEHLER": 17,
+    "FAIL": 19,
+    "PASS": 19,
+    "MONDE": 3,
+    "NICHT_SPIELBAR": 1
+  },
+  "dauer": {
+    "aufbau_ms": 68,
+    "gesten_ms": 2494,
+    "gesamt_ms": 2562
+  },
+  "klassen": {
+    "FEHLER": 17,
+    "FAIL": 19,
+    "MONDE": 3,
+    "NICHT_SPIELBAR": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-12|master|diagnose|tagespruefung#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « koord » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+    },
+    {
+      "id": "2026-12-12|master|datensicherung|vollbackup#woche3",
+      "tor": "backupHerunterladen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose »"
+    },
+    {
+      "id": "2026-12-12|gf|digest|morgen#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « diagnose »"
+    },
+    {
+      "id": "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3",
+      "tor": "planungRepository.praesenzSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (500 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 14.12-20.12.26 » (états vus : plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst))"
+    },
+    {
+      "id": "2026-12-12|einsatzleiter|wochenplan|KW51-B08#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung »"
+    },
+    {
+      "id": "2026-12-12|einsatzleiter|checkliste|B08#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste »"
+    },
+    {
+      "id": "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3",
+      "tor": "unterkunftZahlungRepository.erfassen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+    },
+    {
+      "id": "2026-12-12|unterkunft|zahlung|U02-2026-12#woche3",
+      "tor": "unterkunftZahlungRepository.erfassen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+    },
+    {
+      "id": "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3",
+      "tor": "unterkunftZahlungRepository.erfassen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+    },
+    {
+      "id": "2026-12-12|kraftstoff|leitstand|belege-wochenende#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+      "tor": "fahrgemeinschaftRepository.anlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-14-M08#woche3",
+      "tor": "fahrgemeinschaftRepository.einsteigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-15#woche3",
+      "tor": "fahrgemeinschaftRepository.anlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-15-M08#woche3",
+      "tor": "fahrgemeinschaftRepository.einsteigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-16#woche3",
+      "tor": "fahrgemeinschaftRepository.anlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-16-M08#woche3",
+      "tor": "fahrgemeinschaftRepository.einsteigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-17#woche3",
+      "tor": "fahrgemeinschaftRepository.anlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-17-M08#woche3",
+      "tor": "fahrgemeinschaftRepository.einsteigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-18#woche3",
+      "tor": "fahrgemeinschaftRepository.anlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3",
+      "tor": "fahrgemeinschaftRepository.einsteigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+    },
+    {
+      "id": "2026-12-12|unterkunft|leerstand|U01-U04#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht »"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|zuordnung|KA-VT2603-B08#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzzuord » ; aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « fzzuord »"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|woche-lesen|M11-KW51#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:profil »"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung",
+      "tor": "fuhrparkRepository.panneMelden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrzeug wählen"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|glocke-lesen|panne-KA-VT2603#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis »"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|chat|B08-M11#woche3",
+      "tor": "chatRepository.senden",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Chat : le geste ne nomme pas la conversation"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|panne-schaetzen-ohne-kosten|KA-VT2603#stoerung",
+      "tor": "fuhrparkRepository.panneStatusSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Kostenschätzung ist Pflicht », obtenu « Ereignis nicht gefunden »"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung",
+      "tor": "fuhrparkRepository.panneStatusSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ereignis nicht gefunden"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung",
+      "tor": "fuhrparkRepository.panneStatusSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ereignis nicht gefunden"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|woche-lesen|M08-KW51#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:profil » ; aucun lecteur au banc pour l'écran « ma:profil »"
+    },
+    {
+      "id": "2026-12-12|gf|glocke-lesen|panne-leitung#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit »"
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fg-b08-lesen|B08#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-12-12|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW51#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat »"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|kraftstoff-anfrage|M10-B08-vorab#woche3",
+      "tor": "kraftstoffRepository.einreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
+      "tor": "abwesenheitTor.erfassen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « urlaubverw »"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:stunden » ; aucun lecteur au banc pour l'écran « ma:profil »"
+    },
+    {
+      "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »"
+    },
+    {
+      "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "500 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « même journal » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt)"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 1,
+    "fehlerhaft": {
+      "essai interdit sans ancre": 18,
+      "basis fautif": 18,
+      "WRONG ACTOR sans basis": 18
+    },
+    "beispiele": [
+      {
+        "id": "2026-12-12|k10-mitarbeiter-refus-heute-dokumentablage-korrigieren#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-12|k10-projektmanager-refus-durchfuehrung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-12|k10-fahrgemeinschaft-refus-entscheidung-vorschlag#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-12|k10-verwaltung-refus-nichtkonformitaet#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-12|k10-mitarbeiter-refus-antr-nichtkonformitaetenrepository-erklaerung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 19,
+    "B": 0,
+    "C": 0,
+    "I": 17,
+    "M": 3,
+    "OFFEN": 39
+  }
+}

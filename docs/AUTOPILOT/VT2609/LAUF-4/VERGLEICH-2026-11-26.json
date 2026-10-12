@@ -17,10 +17,10 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 41,
+    "A": 42,
     "B": 0,
     "C": 0,
-    "I": 1,
+    "I": 0,
     "M": 9,
     "OFFEN": 932
   },
@@ -5400,13 +5400,13 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|anwesenheit-lesen|M02#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma-tab:heute »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:heute (statut lu « offen », attendu « Feierabend »)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma-tab:heute »"
+        "motif": "relecture en échec : ma-tab:heute (statut lu « offen », attendu « Feierabend »)"
       },
       "ecran": null,
       "orakel": {

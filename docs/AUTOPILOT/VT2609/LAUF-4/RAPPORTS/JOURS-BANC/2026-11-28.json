@@ -17,9 +17,9 @@
     "FEHLER": 4
   },
   "dauer": {
-    "aufbau_ms": 22,
-    "gesten_ms": 1418,
-    "gesamt_ms": 1440
+    "aufbau_ms": 17,
+    "gesten_ms": 1136,
+    "gesamt_ms": 1152
   },
   "klassen": {
     "MONDE": 38,

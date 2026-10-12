@@ -19,9 +19,9 @@
     "NICHT_SPIELBAR": 3
   },
   "dauer": {
-    "aufbau_ms": 28,
-    "gesten_ms": 11432,
-    "gesamt_ms": 11460
+    "aufbau_ms": 50,
+    "gesten_ms": 23595,
+    "gesamt_ms": 23645
   },
   "klassen": {
     "FAIL": 47,
@@ -56,21 +56,21 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 267 → 268 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 267 → 268 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 269 → 270 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 269 → 270 avis)"
     },
     {
       "id": "2026-12-04|mitarbeiter|schicht-bestaetigen|M06#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 268 → 269 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 268 → 269 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 270 → 271 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 270 → 271 avis)"
     },
     {
       "id": "2026-12-04|mitarbeiter|schicht-bestaetigen|M12#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 269 → 270 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 269 → 270 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 271 → 272 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 271 → 272 avis)"
     },
     {
       "id": "2026-12-04|mitarbeiter|antrag-krank|M05#v3",
@@ -175,7 +175,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 274 → 275 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 274 → 275 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 276 → 277 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 276 → 277 avis)"
     },
     {
       "id": "2026-12-04|gf|leitstand-lesen|belege#stoerung",
@@ -189,7 +189,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 275 → 276 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 275 → 276 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 277 → 278 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 277 → 278 avis)"
     },
     {
       "id": "2026-12-04|einsatzleiter|schicht-planen|M09#v3",
@@ -210,7 +210,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 276 → 277 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 276 → 277 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 278 → 279 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 278 → 279 avis)"
     },
     {
       "id": "2026-12-04|kraftstoff|anfrage-freigeben|nr15#v3",
@@ -336,21 +336,21 @@
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+      "zitat": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »"
     },
     {
       "id": "2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3",
       "tor": "lohnRepository.freigabeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+      "zitat": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Dieser Lohn ist nicht freigegeben »"
     },
     {
       "id": "2026-12-04|lohn|lohn-freigeben-erneut|M06#v3",
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+      "zitat": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »"
     },
     {
       "id": "2026-12-04|lnb|ln-klaerung-antworten|KW49#v3",
@@ -399,7 +399,7 @@
       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur der Kraftstoff-Manager darf eine Entscheidung zurücknehmen"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Tankbeleg nicht gefunden"
     },
     {
       "id": "2026-12-04|lohn|buero-erfassen|M09#v3",

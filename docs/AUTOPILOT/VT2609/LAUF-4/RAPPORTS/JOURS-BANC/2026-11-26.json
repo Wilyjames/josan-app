@@ -13,21 +13,19 @@
   "gespielt": 113,
   "summe": {
     "PASS": 83,
-    "FAIL": 19,
+    "FAIL": 20,
     "NICHT_SPIELBAR": 1,
-    "MONDE": 9,
-    "FEHLER": 1
+    "MONDE": 9
   },
   "dauer": {
-    "aufbau_ms": 70,
-    "gesten_ms": 4486,
-    "gesamt_ms": 4556
+    "aufbau_ms": 64,
+    "gesten_ms": 3722,
+    "gesamt_ms": 3787
   },
   "klassen": {
-    "FAIL": 19,
+    "FAIL": 20,
     "NICHT_SPIELBAR": 1,
-    "MONDE": 9,
-    "FEHLER": 1
+    "MONDE": 9
   },
   "ecarts": [
     {
@@ -236,9 +234,9 @@
     {
       "id": "2026-11-26|mitarbeiter|anwesenheit-lesen|M02#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma-tab:heute »"
+      "zitat": "relecture en échec : ma-tab:heute (statut lu « offen », attendu « Feierabend »)"
     }
   ],
   "injouables": {
@@ -275,10 +273,10 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 41,
+    "A": 42,
     "B": 0,
     "C": 0,
-    "I": 1,
+    "I": 0,
     "M": 9,
     "OFFEN": 932
   }

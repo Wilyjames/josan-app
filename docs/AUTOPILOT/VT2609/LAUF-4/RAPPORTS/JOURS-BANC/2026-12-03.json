@@ -12,19 +12,19 @@
   },
   "gespielt": 194,
   "summe": {
-    "PASS": 68,
-    "FAIL": 93,
+    "PASS": 69,
+    "FAIL": 92,
     "FEHLER": 22,
     "NICHT_SPIELBAR": 9,
     "MONDE": 2
   },
   "dauer": {
-    "aufbau_ms": 19,
-    "gesten_ms": 21385,
-    "gesamt_ms": 21404
+    "aufbau_ms": 20,
+    "gesten_ms": 25658,
+    "gesamt_ms": 25678
   },
   "klassen": {
-    "FAIL": 93,
+    "FAIL": 92,
     "FEHLER": 22,
     "NICHT_SPIELBAR": 9,
     "MONDE": 2
@@ -343,35 +343,35 @@
       "tor": "materialRepository.verlustBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Bewegung"
     },
     {
       "id": "2026-12-03|lohn|lohn-freigeben|M01#v3",
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
     },
     {
       "id": "2026-12-03|lohn|lohn-freigeben-gesperrt|M06#v3",
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Lohn-Freigabe gesperrt: Andrei Popescu », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+      "zitat": "refus attendu pour « Lohn-Freigabe gesperrt: Andrei Popescu », obtenu « Mitarbeiter ist Pflicht »"
     },
     {
       "id": "2026-12-03|material|verlust|M14-werkzeugkoffer#v3",
       "tor": "materialRepository.verlustBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Bewegung"
     },
     {
       "id": "2026-12-03|lohn|lohn-freigeben-klaerung|2026-11#v3",
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Lohn-Freigabe wartet auf Klärung: », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+      "zitat": "refus attendu pour « Lohn-Freigabe wartet auf Klärung: », obtenu « Mitarbeiter ist Pflicht »"
     },
     {
       "id": "2026-12-03|mitarbeiter|fg-antworten|M05#v3",
@@ -427,7 +427,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
     },
     {
       "id": "2026-12-03|mitarbeiter|fg-antworten|M02#v3",
@@ -455,7 +455,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
     },
     {
       "id": "2026-12-03|lohn|buero-erfassen|M01#v3",
@@ -756,7 +756,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-08kipvm : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4hn5vlw : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5oe8qnk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-03|einsatzleiter|schicht-planen|M14#v3",
@@ -777,14 +777,14 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 253 → 254 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 253 → 254 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 255 → 256 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 255 → 256 avis)"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M14#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 254 → 255 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 254 → 255 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 256 → 257 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 256 → 257 avis)"
     },
     {
       "id": "2026-12-03|statistiker|t8-5-rechnung-november|RE-VT2609-9001#v3",
@@ -799,13 +799,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "Chat : « undefined » ne nomme ni le fil de groupe ni un privé"
-    },
-    {
-      "id": "2026-12-03|statistiker|t8-5-kosten-november|lohn#v3",
-      "tor": "statistikRepository.eigeneKostenSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss). », obtenu « Kategorie wählen »"
     },
     {
       "id": "2026-12-03|unterkunft|t8-6-zahlung-november|U01#v3",
@@ -947,11 +940,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 141,
+    "A": 140,
     "B": 0,
     "C": 0,
     "I": 22,
     "M": 2,
-    "OFFEN": 278
+    "OFFEN": 279
   }
 }

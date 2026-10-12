@@ -1023,11 +1023,11 @@
       "id": "2026-12-01|lohn|kondition-doppelklick|M08#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Mitarbeiter ist Pflicht)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -1091,7 +1091,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Der Monat 2026-10 ist geschlossen. Monat wieder öffnen », obtenu « Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition »"
+        "motif": "refus attendu pour « Der Monat 2026-10 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »"
       },
       "ecran": null,
       "orakel": {

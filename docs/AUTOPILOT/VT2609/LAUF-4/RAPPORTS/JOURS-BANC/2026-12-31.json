@@ -1,0 +1,48 @@
+{
+  "tag": "2026-12-31",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-12-31T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-26.json (veille nommée : le calendrier n'en a pas)",
+  "joubar": {
+    "gesamt": 1,
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ordnung": 0
+  },
+  "gespielt": 1,
+  "summe": {
+    "FEHLER": 1
+  },
+  "dauer": {
+    "aufbau_ms": 27,
+    "gesten_ms": 16,
+    "gesamt_ms": 43
+  },
+  "klassen": {
+    "FEHLER": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-31|einsatzleiter|kw53-jahreswechsel|plan#regression",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma/plan »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "fehlerhaft": {},
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "I": 1,
+    "M": 0,
+    "OFFEN": 0
+  }
+}

@@ -18,9 +18,9 @@
     "PASS": 22
   },
   "dauer": {
-    "aufbau_ms": 18,
-    "gesten_ms": 2473,
-    "gesamt_ms": 2491
+    "aufbau_ms": 17,
+    "gesten_ms": 2418,
+    "gesamt_ms": 2435
   },
   "klassen": {
     "MONDE": 22,
@@ -110,7 +110,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
     },
     {
       "id": "2026-12-01|einsatzleiter|schicht-bei-up|M03#v3",
@@ -124,7 +124,7 @@
       "tor": "lohnRepository.konditionenSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Monat 2026-10 ist geschlossen. Monat wieder öffnen », obtenu « Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition »"
+      "zitat": "refus attendu pour « Der Monat 2026-10 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »"
     },
     {
       "id": "2026-12-01|verwaltung|dokument-anfordern|M06#v3",

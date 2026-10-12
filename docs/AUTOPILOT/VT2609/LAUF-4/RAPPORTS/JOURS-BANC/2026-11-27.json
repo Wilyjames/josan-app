@@ -19,9 +19,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 23,
-    "gesten_ms": 1116,
-    "gesamt_ms": 1139
+    "aufbau_ms": 14,
+    "gesten_ms": 862,
+    "gesamt_ms": 876
   },
   "klassen": {
     "MONDE": 32,

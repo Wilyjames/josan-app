@@ -17,14 +17,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 141,
+    "A": 140,
     "B": 0,
     "C": 0,
     "I": 22,
     "M": 2,
-    "OFFEN": 278
+    "OFFEN": 279
   },
-  "offen": 165,
+  "offen": 164,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1377,11 +1377,11 @@
       "id": "2026-12-03|material|verlust|M13-funkgeraet#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nur die Materialverwaltung darf eine Buchung korrigieren)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannte Bewegung)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Bewegung"
       },
       "ecran": null,
       "orakel": {
@@ -1400,11 +1400,11 @@
       "id": "2026-12-03|lohn|lohn-freigeben|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Mitarbeiter ist Pflicht)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -1425,11 +1425,11 @@
       "id": "2026-12-03|lohn|lohn-freigeben-gesperrt|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Lohn-Freigabe gesperrt: Andrei Popescu », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Lohn-Freigabe gesperrt: Andrei Popescu », obtenu « Mitarbeiter ist Pflicht »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Lohn-Freigabe gesperrt: Andrei Popescu », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+        "motif": "refus attendu pour « Lohn-Freigabe gesperrt: Andrei Popescu », obtenu « Mitarbeiter ist Pflicht »"
       },
       "ecran": null,
       "orakel": {
@@ -1441,11 +1441,11 @@
       "id": "2026-12-03|material|verlust|M14-werkzeugkoffer#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nur die Materialverwaltung darf eine Buchung korrigieren)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannte Bewegung)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Bewegung"
       },
       "ecran": null,
       "orakel": {
@@ -1464,11 +1464,11 @@
       "id": "2026-12-03|lohn|lohn-freigeben-klaerung|2026-11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Lohn-Freigabe wartet auf Klärung: », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Lohn-Freigabe wartet auf Klärung: », obtenu « Mitarbeiter ist Pflicht »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Lohn-Freigabe wartet auf Klärung: », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+        "motif": "refus attendu pour « Lohn-Freigabe wartet auf Klärung: », obtenu « Mitarbeiter ist Pflicht »"
       },
       "ecran": null,
       "orakel": {
@@ -1833,11 +1833,11 @@
       "id": "2026-12-03|lohn|lohnsatz-gueltig-ab|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Mitarbeiter ist Pflicht)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -1931,11 +1931,11 @@
       "id": "2026-12-03|lohn|lohnsatz-gueltig-ab|M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Mitarbeiter ist Pflicht)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung — nur wer die Lohnsätze pflegt, ändert eine Kondition"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -3348,11 +3348,11 @@
       "id": "2026-12-03|lohn|t8-3-lohnmonat-schliessen|2026-11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt)",
+      "motif": "l'oracle ne porte pas le chemin « orakel.json#lohnJeMonat.2026-11 » cité par « Lohn novembre photographié »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt"
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-08kipvm : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4hn5vlw : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5oe8qnk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
       },
       "ecran": null,
       "orakel": {
@@ -3444,7 +3444,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 253 → 254 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 253 → 254 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 255 → 256 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 255 → 256 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -3467,7 +3467,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 254 → 255 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 254 → 255 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 256 → 257 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 256 → 257 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -3546,19 +3546,20 @@
     },
     {
       "id": "2026-12-03|statistiker|t8-5-kosten-november|lohn#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss). », obtenu « Kategorie wählen »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Monat 2026-11 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss). », obtenu « Kategorie wählen »"
+        "motif": "vert ; contrôles non jouables au banc : CLOSED MONTH"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-03|lohn|t8-7-lohnsatz-schnitt|2026-12#v3",

@@ -20,8 +20,8 @@
   },
   "dauer": {
     "aufbau_ms": 16,
-    "gesten_ms": 1133,
-    "gesamt_ms": 1149
+    "gesten_ms": 982,
+    "gesamt_ms": 998
   },
   "klassen": {
     "MONDE": 33,
@@ -273,7 +273,7 @@
       "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Eine Korrektur braucht einen Grund - bitte die Notiz ausfüllen », obtenu « Nur die Einsatzleitung korrigiert einen Check-in »"
+      "zitat": "refus attendu pour « Eine Korrektur braucht einen Grund - bitte die Notiz ausfüllen », obtenu « Eine Korrektur braucht einen Grund — bitte die Notiz ausfüllen »"
     },
     {
       "id": "2026-11-29|mitarbeiter|glocke-lesen|checkin-korrektur-M10#stoerung",

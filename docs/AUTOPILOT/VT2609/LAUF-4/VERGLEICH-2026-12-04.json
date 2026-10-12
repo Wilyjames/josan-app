@@ -104,7 +104,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 267 → 268 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 267 → 268 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 269 → 270 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 269 → 270 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -127,7 +127,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 268 → 269 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 268 → 269 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 270 → 271 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 270 → 271 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -150,7 +150,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 269 → 270 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 269 → 270 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 271 → 272 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 271 → 272 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -736,7 +736,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 274 → 275 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 274 → 275 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 276 → 277 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 276 → 277 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -759,7 +759,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 275 → 276 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 275 → 276 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 277 → 278 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 277 → 278 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -828,7 +828,7 @@
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 276 → 277 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 276 → 277 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 278 → 279 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 278 → 279 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -1392,11 +1392,11 @@
       "id": "2026-12-04|lohn|lohn-freigeben-doppelt|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+        "motif": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »"
       },
       "ecran": null,
       "orakel": {
@@ -1408,11 +1408,11 @@
       "id": "2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Dieser Lohn ist nicht freigegeben »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+        "motif": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Dieser Lohn ist nicht freigegeben »"
       },
       "ecran": null,
       "orakel": {
@@ -1424,11 +1424,11 @@
       "id": "2026-12-04|lohn|lohn-freigeben-erneut|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt »"
+        "motif": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « Mitarbeiter ist Pflicht »"
       },
       "ecran": null,
       "orakel": {
@@ -1817,11 +1817,11 @@
       "id": "2026-12-04|kraftstoff|tankbeleg-wiederherstellen|B06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nur der Kraftstoff-Manager darf eine Entscheidung zurücknehmen)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Tankbeleg nicht gefunden)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nur der Kraftstoff-Manager darf eine Entscheidung zurücknehmen"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Tankbeleg nicht gefunden"
       },
       "ecran": null,
       "orakel": {

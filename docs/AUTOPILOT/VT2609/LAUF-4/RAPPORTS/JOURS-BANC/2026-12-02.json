@@ -20,8 +20,8 @@
   },
   "dauer": {
     "aufbau_ms": 18,
-    "gesten_ms": 488,
-    "gesamt_ms": 506
+    "gesten_ms": 470,
+    "gesamt_ms": 488
   },
   "klassen": {
     "MONDE": 24,
@@ -175,7 +175,7 @@
       "tor": "kraftstoffRepository.freigabeKorrigieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « version périmée : la collision est nommée, rien n'est écrasé en silence », obtenu « Nur der Kraftstoff-Manager darf eine Entscheidung zurücknehmen »"
+      "zitat": "refus attendu pour « version périmée : la collision est nommée, rien n'est écrasé en silence », obtenu « Grund ist Pflicht »"
     },
     {
       "id": "2026-12-02|master|cas-sitzung-b|kosten#v3",
