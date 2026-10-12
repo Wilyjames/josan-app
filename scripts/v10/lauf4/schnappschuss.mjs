@@ -662,13 +662,14 @@ export function mitBancVergleichen(staging, banc) {
 // ------------------------------------------------------------
 /** Un chemin dans le dépôt ? (les valeurs n'y vont jamais) */
 export function imDepot(p) {
-  const s = String(p || "");
-  // LAUF 4, K0 (11.10.2026) : une adresse Windows (lettre de lecteur) lue sur
-  // une machine POSIX n'est pas absolue pour `resolve` ici, qui la referait
-  // alors partir de RACINE et la croirait dedans. Elle ne l'est jamais quand
-  // RACINE elle-meme n'a pas de lettre de lecteur.
-  if (/^[a-zA-Z]:[\\/]/.test(s) && !/^[a-zA-Z]:[\\/]/.test(RACINE)) return false;
-  const a = resolve(s).toLowerCase(); const r = RACINE.toLowerCase();
+  // 12.10.2026 : hors de Windows, `resolve` ne reconnaît pas une lettre de
+  // lecteur ("C:/...", "D:\\...") comme absolue, et la recolle au dossier
+  // courant — qui est dans ce dépôt pendant le banc. Une telle adresse ne
+  // désigne jamais ce dépôt (sa racine n'en porte pas) : mesurée hors avant
+  // le `resolve`, sur les deux écritures de lecteur. Sous Windows, `resolve`
+  // la lit déjà juste nativement ; cette ligne ne s'y active jamais.
+  if (sep !== "\\" && /^[A-Za-z]:[\\/]/.test(p)) return false;
+  const a = resolve(p).toLowerCase(); const r = RACINE.toLowerCase();
   return a === r || a.startsWith(r + sep) || a.startsWith(r + "/");
 }
 

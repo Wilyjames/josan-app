@@ -20,6 +20,7 @@
 //  distraite — ni par un collage qui déborde.
 // ============================================================
 import { useState } from "react";
+import { C } from "../../../styles.js";
 
 /** Le collage en masse : une ligne par personne, `Nom;Adresse` ou
  *  `Nom<TAB>Adresse`. C'est le format qui sort d'un tableur, et personne ne
@@ -90,7 +91,7 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
 
       {ohneBau.length > 0 && (
         <div style={{ flexBasis: "100%" }}>
-          <div className="fns" style={{ color: "#3C6598", fontWeight: 700 }}>
+          <div className="fns" style={{ color: C.blue, fontWeight: 700 }}>
             {`${tt("Baustellen ohne Adresse")} (${ohneBau.length})`}
           </div>
           {ohneBau.map((b) => (
@@ -117,7 +118,7 @@ export default function AdressenErfassen({ mitarbeiter, baustellen, tt,
           sa ligne entière. */}
       {ohneMa.length > 0 && (
         <div className="kf-liste adr-liste">
-          <div className="fns" style={{ color: "#3C6598", fontWeight: 700 }}>
+          <div className="fns" style={{ color: C.blue, fontWeight: 700 }}>
             {`${tt("Mitarbeiter ohne Startadresse")} (${ohneMa.length})`}
           </div>
           {ohneMa.map((m) => (

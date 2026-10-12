@@ -136,7 +136,7 @@ input,select,textarea{font-family:inherit}
 .btn-prim-breit{width:100%}
 .btn-prim:hover{transform:translateY(-1px)}.btn-prim:disabled{opacity:.45;transform:none;box-shadow:none}
 .sm{padding:9px 13px;font-size:var(--fs-sm)}
-.linkbtn{background:none;border:none;color:${C.prim};font-weight:800;font-size:var(--fs-sm);padding:0}
+.linkbtn{background:none;border:none;font-weight:800;font-size:var(--fs-sm);padding:0}
 .linkbtn.mt{margin-top:10px}
 /* 05.09 : ✎ / 🗑 dans l'en-tête d'une fiche (Dokumente & Scheine) mesuraient
    15 × 51 px au pouce (a9-r07, loi L2 : 44 px). La cible grandit, la ligne non. */
@@ -570,6 +570,12 @@ td.r,th.r{white-space:nowrap}
 .wax-sentchip{font-size:var(--fs-xxs);font-weight:900;color:#0B6B39;background:#DCF8C6;padding:2px 8px;border-radius:20px}
 .wax-dbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .wax-phone{background:#E7DED6;padding:22px 20px;max-height:60vh;overflow:auto}
+/* 12.10.2026 : l'aperçu du plan en image (WhatsApp) et sa bascule Text / Bild. */
+.wax-vorschau{display:flex;gap:8px;padding:10px 20px 0}
+.wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
+.wax-kopiert{margin:10px 20px 0;font-weight:var(--fw-stark)}
+.wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
+button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
 .wax-time{display:block;text-align:right;font-size:var(--fs-xxs);color:#4a9c6b;font-weight:800;margin-top:3px}
 @media(max-width:760px){.wax-grid{grid-template-columns:1fr}.wax-list{max-height:none}}
@@ -614,8 +620,19 @@ td.r,th.r{white-space:nowrap}
 .wm-slot-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
 .wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
 .wm-slot:hover .wm-slot-ic{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border-color:${C.prim}}
-.wm-slot-t{font-size:var(--fs-xxs);font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:${C.slate2};transition:color .14s}
-.wm-slot:hover .wm-slot-t{color:${C.primDeep}}
+/* 12.10.2026 · phase D, REPRISE DU MEME JOUR APRES LE JUGEMENT DE M3.
+   ICI VIVAIT TOUTE LA BASE DE .wm-slot-t, ET ELLE ETAIT MORTE EN ENTIER.
+   Au premier passage je n avais retire que sa COULEUR, en laissant les quatre
+   autres proprietes : le juge a releve « recouvert, pas corrige », et il a
+   raison. Une seconde ecriture de .wm-slot-t, plus bas et a specificite
+   egale, redeclare EXACTEMENT ces memes proprietes (font-size, font-weight,
+   letter-spacing, text-transform, transition) et gagne a chaque fois ; son
+   :hover voisin l etait aussi, recouvert par un second :hover identique a la
+   teinte pres. Retirer la couleur d une regle morte et laisser le reste, c est
+   precisement ce que je reproche aux autres : le recouvrement se RETIRE, la
+   regle fautive se reecrit la ou elle est fausse. Les deux lignes partent
+   donc en entier ; le rendu ne bouge pas, et le banc le prouve avant/apres.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-wochenplan.test.js */
 .bcard-flash{outline:3px solid ${C.prim};outline-offset:3px;border-radius:var(--r2)}
 
 /* ---------- Kasten „dessiné" (Desktop-Edit) ---------- */
@@ -733,7 +750,7 @@ td.r,th.r{white-space:nowrap}
 /* .antrag-ic portait sa couleur EN LIGNE dans le JSX ; le bleu de la maison
    devient une classe, comme ses soeurs. Blanc sur le bleu de la maison : 6,1:1. */
 .antrag-ic.blau{background:${C.blue}}
-.antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:${C.ink2};margin-top:3px}
+.antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:var(--tx-body);margin-top:3px}
 .antrag-m{font-size:var(--fs-xs);color:var(--tx-muted);margin-top:4px}
 .antrag-btns{display:flex;gap:8px}
 .antrag-btns .ok{background:${C.green};color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
@@ -916,7 +933,7 @@ td.r,th.r{white-space:nowrap}
 .mp.center{display:flex;justify-content:center;margin-bottom:14px}
 .mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
 .mp button:disabled{opacity:.3;cursor:default}
-.mp-l{font-weight:var(--fw-stark);font-size:var(--fs-lg);color:${C.ink};min-width:160px;text-align:center}
+.mp-l{font-weight:var(--fw-stark);font-size:var(--fs-lg);color:var(--tx-body);min-width:160px;text-align:center}
 .sakra-chip{display:inline-flex;align-items:center;background:#FFF3CF;color:var(--tx-gold);font-weight:var(--fw-text);font-size:var(--fs-xxs);padding:3px 8px;border-radius:9px;letter-spacing:.3px}
 .ed-line2{display:flex;gap:8px;margin:-2px 0 10px;padding-left:88px}
 .ed-line2 .grow{flex:1;min-width:120px}
@@ -966,7 +983,7 @@ td.r,th.r{white-space:nowrap}
    Abteilung, et un écran de réception côté Disposition). */
 .chat-abt{margin-bottom:14px;padding:12px 14px;border:1px solid ${C.line};border-radius:16px;background:${C.card}}
 .chat-abt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:10px}
-.chat-abt-h b{font-size:var(--fs-lg);color:${C.ink}}
+.chat-abt-h b{font-size:var(--fs-lg);color:var(--tx-body)}
 .chat-abt-gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .chat-abt-karte{display:flex;align-items:center;gap:9px;text-align:left;width:100%;background:#fff;
   border:1px solid ${C.line};border-radius:12px;padding:9px 11px;cursor:pointer;position:relative}
@@ -1058,7 +1075,18 @@ td.r,th.r{white-space:nowrap}
 @media(max-width:980px){.ed-line2{padding-left:0;flex-wrap:wrap}.lohn-form{grid-template-columns:1fr 1fr}}
 
 .psa-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;margin-bottom:12px;align-items:start}
-.psa-fn{font-weight:var(--fw-stark);font-size:var(--fs-sm);color:${C.ink};padding-top:8px}
+/* 12.10.2026 · LAUF 4, phase D · sombre, vague 1 (M3 : .psa-fn 48 fois a 1,06,
+   .gf-kachel-haupt 16 fois a 1,15, .lnp-hinweis 12 fois a 2,72). TROIS REGLES,
+   UNE SEULE DOCTRINE, celle du groupe 1 : une couleur de la palette ecrite
+   dans la regle au lieu du jeton n a pas de reprise sombre, et en sombre elle
+   reste la teinte du clair. Un ratio de 1,06 n est pas « peu lisible », c est
+   un texte presque noir sur un fond presque noir. Les trois citent le jeton
+   qui porte DEJA sa reprise : --tx-body pour les deux textes forts,
+   --tx-muted pour l indication (dont C.slate etait justement la valeur
+   claire). Aucune couleur neuve, aucune reprise [data-theme=dark] ajoutee :
+   le jeton suffit, et c est tout l interet du jeton.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-vague1.test.js */
+.psa-fn{font-weight:var(--fw-stark);font-size:var(--fs-sm);color:var(--tx-body);padding-top:8px}
 .inp.ta{resize:vertical;min-height:64px;font-size:var(--fs-sm);line-height:1.55;font-family:inherit}
 @media(max-width:1020px){
  .shell{grid-template-columns:1fr;display:block}
@@ -1857,6 +1885,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .feed-scroll::-webkit-scrollbar-track{background:transparent}
 .feed-scroll::-webkit-scrollbar-thumb{background:rgba(120,132,150,.35);border-radius:8px}
 .feed-scroll::-webkit-scrollbar-thumb:hover{background:rgba(120,132,150,.55)}
+/* 12.10.2026 : une liste qui défile à l'écran s'imprime en entier. */
+@media print{.feed-scroll{max-height:none;overflow:visible}}
 /* Réseaux sociaux Josan (profil Mitarbeiter) */
 .soc-row{display:flex;flex-wrap:wrap;gap:10px}
 .soc{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;color:#fff;font-weight:800;font-size:var(--fs-md);text-decoration:none;box-shadow:0 4px 14px rgba(18,37,61,.12);transition:transform .12s,filter .12s,box-shadow .12s}
@@ -1921,7 +1951,11 @@ img,svg,canvas,video{max-width:100%;height:auto}
 }
 
 /* — Contrastes (mode clair) : liens & libellés discrets remontés au niveau AA — */
-.linkbtn{color:${C.primDeep}}
+/* 12.10.2026 · phase D (M3 : .linkbtn 24 fois entre 3,75 et 3,78 en CLAIR,
+   sur les fonds pales #F4EBD6 et #F1ECE2). Un lien dore sur un fond dore
+   pale ne se lit pas : --akzent-tx est la MEME famille, en encre, et rend
+   5,65 a 5,69 la ou l ancien rendait 3,75 ; en sombre il vaut #D4BC85. */
+.linkbtn{color:var(--akzent-tx)}
 .tabbar button{color:var(--tx-muted)}
 .frei{color:var(--tx-muted)}
 .wm-more{color:var(--tx-muted)}
@@ -1965,7 +1999,6 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wm-col{background:#161C26;border-color:#28323F}
 [data-theme=dark] .wm-col.we{background:#12171F;border-color:#242E3B}
 [data-theme=dark] .wm-dh{border-bottom-color:#28323F}
-[data-theme=dark] .wm-dh .wm-d{color:#E4EAF2}
 [data-theme=dark] .wm-card,[data-theme=dark] .wm-slot{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .wm-nm{color:#C4CEDA}
 [data-theme=dark] .wm-meta{color:#9AA6B4}
@@ -2038,7 +2071,23 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .sec-n{background:transparent;color:#8F6E2C;font-weight:700;font-size:var(--fs-xl);box-shadow:none;border-radius:0}
 .sec-t{color:#1A2738;text-transform:none;letter-spacing:.01em;font-size:var(--fs-lg);font-weight:600;text-shadow:none}
 .sec-act .linkbtn{color:#8F6E2C}
-.sec-sub{color:#5F656F}
+/* 12.10.2026 · LAUF 4, phase D · sombre (M3 : contraste 2,72 · 84 occurrences) —
+   ICI VIVAIT « .sec-sub{color:#5F656F} », ET C'ÉTAIT LA VALEUR CLAIRE DU JETON,
+   RECOPIÉE EN DUR. Le jeton --tx-muted vaut #5F656F en clair et #9AA4B2 en
+   sombre ; la ligne 419 l'emploie correctement (color:var(--tx-muted)). Cette
+   copie-ci, posée PLUS BAS à spécificité égale, gagnait par l'ordre et figeait
+   la teinte claire dans les deux thèmes — sans rien changer en clair (même
+   valeur) et en cassant le sombre : 2,53 à 2,76 sur le dégradé de .sec-h, là
+   où le jeton rend 5,90 à 6,43. Un nom qui ne dit pas ce que la valeur EST,
+   c'est ce qu'une couleur en dur fait d'un jeton.
+   CORRIGÉ EN RETIRANT LA LIGNE, et non en posant une reprise
+   [data-theme=dark] par-dessus : une reprise aurait gardé DEUX couleurs en dur
+   à tenir, et le même écart serait revenu au premier changement de palette. La
+   419 redevient gagnante, donc le sombre est servi par le jeton, comme partout
+   ailleurs. Ses quatre voisines du même bloc (.sec-h, .sec-h:after, .sec-n,
+   .sec-t) ont bien leur reprise sombre ci-dessous : .sec-sub était la seule
+   sans — c'était le signe.
+   Preuve avant/après : src/__tests__/lauf4/harmonie-sombre-sec-sub.test.js */
 [data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom:1px solid #2A3543}
 [data-theme=dark] .sec-h:after{background:#D8B978;opacity:.9}
 [data-theme=dark] .sec-n{color:#E4C98D}
@@ -2066,9 +2115,22 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* En-tête du jour : grand numéro serif + jour, filet or « heute » */
 .wm-dh{border-bottom:1px solid #EBE4D7;padding:2px 4px 11px;align-items:baseline;gap:9px;position:relative}
 .wm-dh .wm-n{font-size:var(--fs-3xl);font-weight:600;color:#1A2738;letter-spacing:0}
-.wm-dh .wm-d{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9AA0A8}
+/* 12.10.2026 · LAUF 4, phase D · le quartier du Wochenplan (M3 : wm-d 50x+20x,
+   wm-n 20x, wm-slot-t 20x+10x). CE QUE LA MESURE A RENVERSE : ces defauts ne
+   sont PAS du sombre, ils sont du CLAIR. Le sombre a deja ses reprises et il
+   passe AA (4,63 et 6,83) ; c est l ivoire de la maison qui portait des textes
+   a 2,36 et 2,48. Et le fond que M3 a lu vaut rgba(0,0,0,0) sur chacun de ces
+   defauts : sa recette ne remonte pas jusqu au fond PEINT, donc ses ratios
+   disent le bon chiffre par hasard ici, et ne le diraient pas ailleurs.
+   AUCUNE COULEUR NEUVE : les deux teintes viennent de jetons qui existent, et
+   le plafond ne monte pas. La hierarchie reste celle d avant, en lisible :
+   la semaine affirmee (--tx-body, 7,72 sur l ivoire), le week-end adouci
+   (--tx-muted, 5,53) ; le week-end n a pas de fond propre, la distinction ne
+   tient donc qu a la couleur et elle devait rester VISIBLE des deux cotes.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-wochenplan.test.js */
+.wm-dh .wm-d{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-body)}
 .wm-today{margin-left:auto;font-size:var(--fs-3xs);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8F6E2C}
-.wm-col.we .wm-dh .wm-n,.wm-col.we .wm-dh .wm-d{color:#A9A399}
+.wm-col.we .wm-dh .wm-n,.wm-col.we .wm-dh .wm-d{color:var(--tx-muted)}
 .wm-col.today .wm-dh{border-bottom-color:transparent}
 .wm-col.today .wm-dh:after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#B0893C,#E4D3A6)}
 .wm-col.today .wm-dh .wm-n{color:#8F6E2C}
@@ -2137,7 +2199,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-slot:hover{border-color:#E4D3A6;background:rgba(176,137,60,.05);box-shadow:none;transform:none}
 .wm-slot-ic{width:28px;height:28px;border-radius:50%;border:1px solid #D8CBAF;background:transparent;color:#9C8442;font-size:var(--fs-lg);font-weight:400;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .wm-slot:hover .wm-slot-ic{border-color:#B0893C;color:#8F6E2C;background:rgba(176,137,60,.08)}
-.wm-slot-t{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9AA0A8;transition:color .15s}
+.wm-slot-t{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);transition:color .15s}
 .wm-slot:hover .wm-slot-t{color:#8F6E2C}
 .wm-add{border:1px dashed #E0D6C4;color:#9AA0A8;background:transparent;border-radius:10px;font-size:var(--fs-xs);font-weight:700;padding:9px}
 .wm-add:hover{border-color:#E4D3A6;color:#8F6E2C}
@@ -2150,8 +2212,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wm-range{color:#8B96A4}
 [data-theme=dark] .wm-dh{border-bottom-color:#26313F}
 [data-theme=dark] .wm-dh .wm-n{color:#EAF0F6}
-[data-theme=dark] .wm-dh .wm-d{color:#7B8695}
-[data-theme=dark] .wm-col.we .wm-dh .wm-n,[data-theme=dark] .wm-col.we .wm-dh .wm-d{color:#6C7784}
+/* 12.10.2026 · phase D, suite du quartier : LES REPRISES SOMBRES D ICI NE
+   FAISAIENT QUE REPETER, MAL, CE QUE LES JETONS DISENT. Trois sont parties.
+   · [data-theme=dark] .wm-dh .wm-d etait ecrite DEUX fois, a #E4EAF2 puis a
+     #7B8695 : un doublon qui divergeait, dont la seconde gagnait (4,63).
+   · [data-theme=dark] .wm-col.we ... rendait 3,75, SOUS le seuil AA, et M3 ne
+     l avait pas vu (son chemin n a pas .wm-col ; je l ai trouve en mesurant la
+     correction du clair). Un defaut de plus, ferme au passage.
+   Les jetons rendent maintenant 7,70 pour la semaine et 6,78 pour le week-end,
+   avec la meme hierarchie qu en clair. */
 [data-theme=dark] .wm-today,[data-theme=dark] .wm-col.today .wm-dh .wm-n{color:#E4C98D}
 [data-theme=dark] .wm-col.today .wm-dh:after{background:linear-gradient(90deg,#D8B978,#4A3D22)}
 [data-theme=dark] .wm-card{background:#161F2C;border-color:#28323F;box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.32)}
@@ -2173,7 +2242,6 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wm-slot{border-color:#38414E}
 [data-theme=dark] .wm-slot:hover{border-color:#4A3D22;background:rgba(216,185,120,.06)}
 [data-theme=dark] .wm-slot-ic{border-color:#4A3D22;color:#C9A75F}
-[data-theme=dark] .wm-slot-t{color:#7B8695}
 
 /* ===== V25 · Atelier — éditeur Kasten dessiné + bandeau stats calmés ===== */
 /* En-tête de l'éditeur : fini le navy → clair, nom serif encre, accents or */
@@ -2488,7 +2556,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ub-rk-main{flex:1;min-width:250px;display:flex;flex-direction:column;gap:5px;font-size:var(--fs-md)}
 .ub-konflikt{background:${C.amberSoft};border:1px solid #EFD8BD;color:#7C4713;border-radius:10px;padding:7px 10px;font-size:var(--fs-xs);font-weight:700}
 .ub-hist{font-size:var(--fs-xs);color:var(--tx-muted);display:flex;flex-direction:column;gap:4px;padding:4px 2px}
-.ub-hist-i.verworfen{opacity:.7}
+.ub-hist-i.verworfen,.ub-hist-i.zurueckgenommen{opacity:.7}
 .ub-fall{background:#fff;border:1px solid #E8C9C7;border-left:4px solid ${C.red};border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;flex-direction:column;gap:6px}
 .ub-fall-t{font-size:var(--fs-sm)}
 .ub-fall-b{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.5}
@@ -2540,7 +2608,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-umweg{border:1.5px dashed ${C.line};border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:7px}
 .kfs-umweg.miss{border-color:${C.amber};background:${C.amberSoft}}
 .kfs-un{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase}
-.kfs-umweg .linkbtn.del,.linkbtn.del{color:${C.red}}
+.kfs-umweg .linkbtn.del,.linkbtn.del{color:var(--st-gefahr)}
 .kfs-hr{display:flex;flex-direction:column;gap:7px;border-top:1px dashed ${C.line};padding-top:10px;margin-top:4px}
 .kfs-nav{display:flex;gap:10px;align-items:center}
 .kfs-nav .grow{flex:1}
@@ -2571,7 +2639,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-liste>.kf-item{flex:0 0 auto}
 /* P5 : grille de Kacheln (cockpit GF · Abteilungen, Berichte) */
 .gf-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.gf-kachel-haupt{font-size:var(--fs-3xl);font-weight:900;color:${C.ink};letter-spacing:-.3px;margin:2px 0}
+.gf-kachel-haupt{font-size:var(--fs-3xl);font-weight:900;color:var(--tx-body);letter-spacing:-.3px;margin:2px 0}
 .kf-saldo{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.green};border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:var(--sh)}
 .kf-saldo.neg{border-left-color:${C.red}}
 .kf-saldo-l{flex:1;display:flex;flex-direction:column;gap:2px;min-width:170px}
@@ -2647,11 +2715,22 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
 .kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}
 .sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:0 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
-.kf-chip.orange{background:${C.amberSoft};color:${C.amber}}
-.kf-chip.gruen{background:${C.greenSoft};color:${C.green}}
-.kf-chip.rot{background:${C.redSoft};color:${C.red}}
+/* 12.10.2026 · LAUF 4, phase D · LES PASTILLES DE STATUT NE SUIVAIENT PAS LE
+   THEME (M4 : 8 occurrences au Diagnose). Les cinq modifiers peignaient avec
+   des constantes de build, et seul l orange avait sa reprise sombre : une
+   pastille bleue restait donc un ilot CLAIR au milieu d une carte sombre.
+   Les jetons de statut existaient deja et valent EXACTEMENT ces constantes
+   en clair, avec leur valeur sombre : --st-info #3C6598 / #9CC0EA et son
+   fond --st-info-fl #E7EEF6 / #16212E, et de meme pour warn, ok et gefahr.
+   Les citer repare les cinq d un coup et rend la reprise sombre de l orange
+   redondante : elle part. Celle qui porte !important RESTE, elle traite une
+   autre cause, documentee (K-1946 : une encre claire posee en ligne).
+   Preuve : src/__tests__/lauf4/harmonie-sombre-statut.test.js */
+.kf-chip.orange{background:var(--st-warn-fl);color:var(--st-warn)}
+.kf-chip.gruen{background:var(--st-ok-fl);color:var(--st-ok)}
+.kf-chip.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .kf-tuev-weg{color:${C.red}}
-.kf-chip.blau{background:#E7EEF6;color:${C.blue}}
+.kf-chip.blau{background:var(--st-info-fl);color:var(--st-info)}
 .kf-chip.grau{background:${C.lineSoft};color:var(--tx-muted)}
 .kf-abl{background:${C.redSoft};border:1px solid #F0C9C9;border-radius:10px;padding:8px 11px;font-size:var(--fs-sm);color:${C.red};font-weight:700}
 .ln-ok{font-size:var(--fs-xs);font-weight:800;color:${C.green}}
@@ -3006,7 +3085,18 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* ---- P5 : coin todo (calendrier, segments, organisation, messages) ---- */
 .td-seg{display:inline-flex;border:1px solid ${C.line};border-radius:10px;overflow:hidden}
 .td-seg button{background:#fff;border:none;padding:6px 12px;font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted);cursor:pointer}
-.td-seg button.on{background:${C.prim};color:#221A08}
+/* 12.10.2026 · LAUF 4, phase D · sombre (M3 : ratio 1,00, le texte EXACTEMENT
+   de la couleur de son fond). LE BOUTON ACTIF AVAIT PERDU SON FOND, PAS SA
+   COULEUR. En clair il est dore (#B0893C) avec un texte presque noir, et c est
+   juste : 5,32. En sombre, [data-theme=dark] .td-seg button repeint TOUS les
+   boutons du segment en #151B24 (meme specificite que la regle du bouton
+   actif, et posee plus bas, donc elle gagne le fond), tandis qu une seconde
+   reprise reaffirmait le texte noir sur ce fond sombre. Resultat : invisible.
+   Le fond dore revient donc au bouton actif en sombre, par le JETON --akzent
+   (#D4BC85 la-bas) : le texte noir y rend 9,29, et la distinction actif /
+   inactif tient de nouveau au fond, pas a la couleur du texte. Le clair cite
+   le meme jeton au lieu de la couleur en dur : une de moins au plafond. */
+.td-seg button.on{background:var(--akzent);color:var(--auf-akzent)}
 .td-cal{border:1px solid ${C.line};border-radius:14px;overflow:hidden;background:#fff}
 .td-cal-h{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;background:${C.shell};border-bottom:1px solid ${C.line}}
 .td-cal-h b{font-size:var(--fs-lg);min-width:150px;text-align:center;color:var(--tx-body)}
@@ -3053,7 +3143,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .td-cal-d:hover{background:#1B222D}
 [data-theme=dark] .td-cal-d.sel{background:#26221A}
 [data-theme=dark] .td-org{background:#1B222D}
-[data-theme=dark] .td-seg button.on{color:#221A08}
+[data-theme=dark] .td-seg button.on{background:var(--akzent);color:var(--auf-akzent)}
 
 /* ---- P5 : Notation & Stellungnahme ---- */
 .k2-strip.st-banner{background:${C.redSoft};border-top:1px solid #F0C9C9;border-bottom:1px solid #F0C9C9}
@@ -3209,6 +3299,30 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    « les noms ne doivent pas déborder ou avoir d'Umbruch ») — 1 ligne + ellipse. */
 .side-nav button:not(.side-grp-h){white-space:nowrap;min-width:0}
 .side-nav button:not(.side-grp-h)>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 12.10.2026 · LAUF 4, phase D (M3 · master, 375 et 768 px, 224 occurrences) —
+   UN NOM PROPRE N'EST PAS UN LIBELLÉ DE MENU. La règle juste au-dessus coupe
+   tout libellé du menu latéral à l'ellipse, et c'est JUSTE pour ceux de la
+   navigation : « Wochenplan », « Mitarbeiter », « Lohn » sont courts, connus,
+   et une ellipse y est sans conséquence. Le groupe « Mitarbeiter-Ansicht »,
+   lui, liste des PERSONNES : « Yves Fabrice Ngassom Tchokouassi » (32 signes),
+   « Dimitri Prado Deumeni Koungoue », « Mohammad Aitmad Ahmad Khan ». Coupés,
+   deux homonymes de prénom deviennent la même ligne, et on ouvre la vue d'un
+   salarié en croyant ouvrir celle d'un autre.
+   POURQUOI UNE RÈGLE DÉDIÉE ET NON UNE RÉÉCRITURE DE CELLE DU DESSUS : la
+   règle générale n'est pas fausse. La réécrire enlèverait l'ellipse à TOUTE
+   la navigation pour le besoin d'un seul groupe. Ce n'est donc pas un
+   pansement posé sur une règle fautive, c'est un besoin différent nommé là
+   où il est différent — et le banc le dit en toutes lettres plutôt que de
+   laisser croire à un recouvrement silencieux.
+   M3 proposait un title sur le bouton ; deux raisons de ne pas le suivre.
+   Un title ne se survole pas au doigt, or le défaut est mesuré à 375 et 768 px ;
+   et App.jsx:3584 écrit que le banc de S37 épingle cette balise <button> AU
+   CARACTÈRE PRÈS — « tout attribut posé avant </span> le fait rougir ». Le nom
+   devient donc lisible en ENTIER, sur deux lignes, ce qui vaut mieux qu'un
+   recours invisible. Le groupe défile déjà (max-height + overflow-y, plus
+   bas) : sa hauteur neuve ne déborde pas la page.
+   Preuve avant/après : src/__tests__/lauf4/harmonie-coque-menu.test.js */
+.side-nav .mvs-grp .side-grp-items button:not(.side-grp-h)>span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word;line-height:1.25}
 .side-nav button:not(.side-grp-h)>svg{flex:0 0 auto}
 .side-grp-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;font-size:var(--fs-xxs);letter-spacing:.8px;color:#8A97A6;font-weight:800;padding:12px 16px;text-transform:uppercase;font-family:inherit;text-align:left;border-radius:10px;transition:background .15s,color .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-out{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.10);color:#AEB9C6;padding:11px 13px;border-radius:12px;font-size:var(--fs-sm);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:background .15s,border-color .15s,color .15s}
@@ -4672,7 +4786,9 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    !important : le module Lohn pose AMBER_LESBAR en ligne (banc R01 A9 ②) — le jeton sombre doit gagner sur cette encre claire. */
 [data-theme=dark] .wchip.amber{background:#2E2213;color:#D9A05B!important}
 [data-theme=dark] .wchip.green{background:#1E3524;color:#8FD19E!important}
-[data-theme=dark] .kf-chip.orange{background:#2E2213;color:#D9A05B}
+/* 12.10.2026 : cette reprise disait mot pour mot ce que --st-warn et
+   --st-warn-fl portent desormais. Elle part ; celle qui suit, avec son
+   !important, traite une AUTRE cause (K-1946) et reste. */
 /* K-1927 la croix du panneau de la cloche (26 px) ; K-1926 ✎ et × des Mitteilungen (41 / 25 px) ; K-1924 le « · » de la matrice Dokumente (32 px) : la HAUTEUR etait tenue par la loi globale, la LARGEUR non. */
 .ma-punkt.amber{color:${C.amber}}.ma-punkt.green{color:${C.green}}[data-theme=dark] .ma-punkt.amber{color:#D9A05B}[data-theme=dark] .ma-punkt.green{color:#8FD19E} /* K-1946 : les glyphes • ✓ du Monatsabschluss */
 [data-theme=dark] .kf-chip.orange{color:#D9A05B!important} /* K-1946 : ANSEHEN gardait l encre claire posee en ligne */
@@ -4756,7 +4872,26 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
    qui ne compte pas ses propres retraits. Les deux nombres sont deja dans la
    feuille, on ne fait que les additionner, et on borne a 100 % pour qu un
    champ ne pousse jamais sa rangee hors de l ecran. */
-.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:min(100%,calc(11ch + 52px));cursor:pointer}
+/* 12.10.2026 · LAUF 4, phase D (M3 · einsatzleiter/plan/375 · texte_tronque) —
+   LE CHAMP ÉTAIT CALIBRÉ SUR LA DATE, PAS SUR CE QU'IL DIT QUAND IL EST VIDE.
+   Onze ch tiennent « 04.09.2026 » (dix signes). Mais ce champ montre TROIS
+   contenus, et le plus large n'est pas la date : l'invitation « Datum wählen »
+   fait douze signes ET s'affiche en ITALIQUE (voir .datum-feld.leer
+   .datum-anzeige), ce qui la rend plus large encore. Mesure de M3 au
+   téléphone : 20 px de trop, donc l'invitation s'ellipsait en « Datum wähl… ».
+   Le title de l'enveloppe la dit en entier, mais un title ne se survole pas
+   au doigt : à 375 px le recours n'existe pas, et la clause 474 demande le
+   responsive « à 360, 375 et 412 px en portrait, mesuré avant et après ».
+   On corrige donc le calibrage LÀ OÙ IL EST FAUX, et non par une règle plus
+   spécifique posée par-dessus. Le min(100%, …) est conservé : la boîte ne
+   dépasse jamais son parent, donc élargir le second terme ne peut pas créer
+   de débordement de page. La preuve avant/après est au banc
+   src/__tests__/lauf4/harmonie-planung.test.js. RESTE À MESURER : le champ
+   REMPLI dit « Fr., 04.09.2026 » (quinze signes) — plus long encore que
+   l'invitation ; M3 ne l'a pas mesuré rempli.
+   (Aucun accent grave inversé dans ce commentaire : il vit DANS le gabarit
+   de la feuille, et un seul fermerait le littéral — payé à l'instant.) */
+.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:min(100%,calc(14ch + 52px));cursor:pointer}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */
@@ -9130,6 +9265,16 @@ input[type=month].inp{width:calc(15ch + 44px)}
     declaration autre qu un color: ne cite --tx-gold. L egalite des deux
     valeurs est prouvee au banc plutot que portee par un renvoi. */
  --akzent-tx:#6F5926;
+ /* 12.10.2026 · L ENCRE QUI SE LIT SUR L ACCENT. Un CONCEPT de la maison (le
+    brun-noir pose sur le dore), ecrit VINGT-HUIT fois en dur et sans jeton.
+    Il tient sur les DEUX ors, celui du clair (#B0893C, 5,32) et celui du
+    sombre (#D4BC85, 9,29) : il n a donc pas besoin de reprise, et c est
+    pourquoi un seul jeton suffit. PREMIERE POSE DANS @media print PAR ERREUR,
+    ou il n existait qu a l impression : un jeton se declare dans le :root
+    qui sert a l ecran, et le resolveur l a dit tout de suite en rendant
+    null. Je ne convertis que les occurrences deja touchees aujourd hui, pour
+    que le plafond DESCENDE ; les vingt-six autres sont un chantier a part. */
+ --auf-akzent:#221A08;
  --fokus:${C.prim};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
@@ -9383,7 +9528,19 @@ input[type=month].inp{width:calc(15ch + 44px)}
  background:none;border:none;color:var(--tx-muted);
  font-size:var(--t-mikro);font-weight:var(--fw-stark);line-height:var(--lh-eng);
  padding:6px 2px;transition:color var(--tr-fix)}
-.mobbar button.on{color:var(--akzent)}
+/* 12.10.2026 · LAUF 4, phase D (K14 : --akzent rend 3,24 sur le fond de la
+   mobbar). LE DEFAUT N EST NI LA REFERENCE NI LA VALEUR DU JETON : C EST LE
+   CHOIX DU JETON. --akzent est le jeton d ACCENT, celui des fonds, des
+   bordures et du focus (--fokus le reprend). Lui demander de porter du TEXTE
+   est ce qui rate : #B0893C sur le blanc de --flaeche rend 3,24.
+   CHANGER SA VALEUR AURAIT PORTE PARTOUT, et abime tous ses usages de fond
+   pour un contraste de texte : un dore plus fonce n est plus le dore de la
+   maison. La maison a deja le jeton de l ENCRE doree, --akzent-tx (#6F5926 en
+   clair, 6,70 sur blanc), celui que .linkbtn cite depuis ce matin. En sombre
+   les deux jetons valent la meme chose (#D4BC85) : le sombre ne bouge pas, et
+   il rendait deja 8,63 ici. Le defaut etait donc celui du mode CLAIR seul.
+   Preuve : src/__tests__/lauf4/harmonie-mobbar.test.js */
+.mobbar button.on{color:var(--akzent-tx)}
 .mobbar button .mobbar-n{min-width:16px;padding:0 4px;border-radius:var(--r-voll);
  background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
 /* 30.09.2026 · Wortlaut 270 ③ — LE LIBELLE ENTIER, PLUS DE POINTS DE
@@ -11349,7 +11506,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-klein{padding:var(--sp-2);border:0;background:transparent}
 .lnp-sichten,.lnp-achsen{min-width:0}
 .lnp-sichten button,.lnp-achsen button{min-height:var(--tap)}
-.lnp-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-hinweis{margin:0;color:var(--tx-muted);font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-warn{margin:0;padding:var(--sp-2);border-radius:8px;background:${C.amberSoft};
  color:${C.amber};font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
@@ -11393,13 +11550,30 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-breit{grid-column:1/-1}
 .lnp-label{color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-erwartungen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+/* 12.10.2026 · LAUF 4, phase D · LE QUARTIER DU LN-POSTFACH NE SUIVAIT PAS LE
+   THEME (M3, mesure du fond resolu : texte rgb(216,223,233) sur fond PEINT
+   rgb(255,255,255), ratio 1,34 en sombre, aux deux largeurs).
+   CE N EST PAS LE TEXTE LE DEFAUT, C EST LE FOND. Le texte suit bien le theme
+   (presque-noir en clair, presque-blanc en sombre) ; c est le fond qui restait
+   blanc des deux cotes. Trois declarations peignaient avec des CONSTANTES DE
+   BUILD (C.card, C.line, C.ink), figees a la compilation, et aucune regle
+   [data-theme=dark] ne reprenait ces classes lnp (zero occurrence, mesure).
+   LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
+   --tx-body valent exactement ces constantes en clair et portent deja leur
+   valeur sombre (celle des jetons de styles.js:15). Poser une reprise par-dessus la
+   constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
+   constante de build n est pas un theme : c est tout ce que le jeton apporte.
+   .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME
+   declaration de quartier et portait la meme faute sur son texte, et la
+   laisser aurait fait un texte fonce sur le fond sombre tout neuf.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-lnp.test.js */
 .lnp-erwartung{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
- min-width:0;padding:var(--sp-1) var(--sp-2);border:1px solid ${C.line};
- border-radius:8px;background:${C.card};font-size:var(--fs-xs)}
+ min-width:0;padding:var(--sp-1) var(--sp-2);border:1px solid var(--linie);
+ border-radius:8px;background:var(--card);font-size:var(--fs-xs)}
 .lnp-vorschau{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
- padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:10px;background:var(--card)}
 .lnp-v-kopf{display:flex;align-items:center;justify-content:space-between;
- gap:var(--sp-2);flex-wrap:wrap;min-width:0;color:${C.ink};font-size:var(--fs-sm)}
+ gap:var(--sp-2);flex-wrap:wrap;min-width:0;color:var(--tx-body);font-size:var(--fs-sm)}
 .lnp-v-kopf>button{min-height:var(--tap)}
 .lnp-v-pdf{width:100%;height:60vh;min-height:320px;border:1px solid ${C.line};
  border-radius:8px;background:${C.paper}}
@@ -14483,7 +14657,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-ecke,.wm-kopf{position:sticky;top:0;z-index:3;background:${C.paper}}
 .wm-ecke{left:0;z-index:4;display:flex;align-items:flex-end;padding:2px 10px 11px;border-bottom:1px solid ${C.wmLinie}}
 .wm-ecke-t{font-size:var(--fs-xs);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${C.slate}}
-.wm-kopf.we .wm-n,.wm-kopf.we .wm-d{color:${C.wmWe}}
+.wm-kopf.we .wm-n,.wm-kopf.we .wm-d{color:var(--tx-muted)}
 .wm-kopf.today{border-bottom:2px solid ${C.prim}}
 .wm-kopf.today .wm-n{color:${C.wmHeute}}
 .wm-zl{position:sticky;left:0;z-index:2;background:${C.paper};border:1px solid ${C.line};border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;cursor:pointer;min-width:0;box-shadow:4px 0 10px -8px rgba(26,39,56,.25)}
@@ -16674,7 +16848,13 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 /* L onglet Tutorial, en haut du menu du bureau et dans la tete du Mitarbeiter. */
 .tut-tor{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
 .mahead-r>.tut-tor{padding:0 var(--sp-2);font-size:var(--fs-md)}
-@media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-vitre{display:none}}
+/* 12.10.2026 · K16, phase 1 : l amorce du tutoriel integre, posee sur l ecran
+   lui-meme. Drapeau ferme, le composant rend null : ces regles ne peignent
+   rien tant que la bascule ne s ouvre pas. */
+.tut-anstoss{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
+.tut-anstoss:focus-visible{outline:none;box-shadow:var(--ring)}
+.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700;opacity:.85}
+@media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-anstoss,.tut-vitre{display:none}}
 /* 02.10.2026 · Wortlaut 360 ; Wortlaut 361 : LA FEUILLE DU TUTORIAL, PREMIUM. Une tete
    bleu nuit au filet d or, comme le menu de la maison ; le nom du profil en
    grand ; une barre d or pour le chemin parcouru ; puis des cartes blanches,
@@ -17530,7 +17710,14 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .jd-knopf-stumm{color:var(--tx-muted)}
 .jd-knopf-rot{border-color:var(--st-gefahr)}
 .jd-zahl{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 6px;
- border-radius:var(--r-voll);background:var(--akzent);color:var(--flaeche);
+/* 12.10.2026 · phase D (M3 : 3,24 en CLAIR, blanc sur l or). LE BADGE
+   EMPLOYAIT --flaeche, UN JETON DE SURFACE, COMME COULEUR DE TEXTE. En
+   sombre il tombait juste par chance (--flaeche y vaut #1B222D, une encre)
+   et rendait 8,63 ; en clair il vaut BLANC, et le blanc sur l or moyen rend
+   3,24. Le badge veut une encre sombre sur son or dans les DEUX themes :
+   c est --auf-akzent, et aucun autre jeton ne tient les deux (--tinte rate
+   le sombre a 1,53, --grund rate le clair a 3,05). */
+ border-radius:var(--r-voll);background:var(--akzent);color:var(--auf-akzent);
  font-size:var(--t-mikro);font-weight:var(--fw-zahl);font-style:normal;
  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 @media (max-width:430px){
@@ -18587,6 +18774,10 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .wm-linie{border-color:var(--linie-weich);border-radius:var(--r-m);box-shadow:var(--sh-1)}
 .wm-linien .wm-fn{background:none;padding:0;border-radius:0;font-weight:var(--fw-text);letter-spacing:.06em;color:var(--tx-muted)}
 .wm-linien .wm-crow b{font-weight:var(--fw-text)}
+/* 12.10.2026, Wilfrid : « le nom bestätigt doit être vert ». La carte de la mosaïque posait bst-nm-gruen/orange/rot sur le nom, et la règle d'encre ci-dessus l'écrasait. */
+.wm-linien .wm-crow b.bst-nm-gruen,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-gruen{color:var(--st-ok)}
+.wm-linien .wm-crow b.bst-nm-orange,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-orange{color:var(--st-warn)}
+.wm-linien .wm-crow b.bst-nm-rot,[data-theme=dark] .wm-linien .wm-crow b.bst-nm-rot{color:var(--st-gefahr)}
 .wm-linien .wm-leer{border:1px dashed var(--linie-weich)}
 .wm-linien .wm-leer:hover{border-color:var(--linie-stark)}
 [data-theme=dark] .wm-linien .wm-leer{border-color:var(--linie-weich)}

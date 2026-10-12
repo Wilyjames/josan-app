@@ -168,7 +168,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
     "mitarbeiter": "Jonas Weber (M01)",
     "faden": "Abteilung Lohnbuchhaltung",
@@ -1985,7 +1985,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.dispoSenden",
-   "torOrt": "src/modules/chat/repository.js:671",
+   "torOrt": "src/modules/chat/repository.js:784",
    "eingabe": {
     "faden": "Abteilung Lohnbuchhaltung, fil de Jonas Weber (M01)",
     "text": "Ja: 300,00 € wurden mit dem Gehalt am 15.12. verrechnet (Lohn Dezember)."
@@ -2435,8 +2435,8 @@
    "quelle": "woche3",
    "herkunft": "K7 woche3 (constats du verrou du mois, decision de Wilfrid du 12.10)",
    "modul": "ln",
-   "tor": "rechnung_zeitraum_zuordnen",
-   "torOrt": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:416",
+   "tor": "rechnungRepository.zeitraumZuordnen",
+   "torOrt": "src/modules/ln/rechnungRepository.js:149",
    "eingabe": {
     "weg": "le chemin des tables : la fonction serveur appelee avec la session du profil lnb, et non la porte du client",
     "nr": "RE-VT2609-9005",

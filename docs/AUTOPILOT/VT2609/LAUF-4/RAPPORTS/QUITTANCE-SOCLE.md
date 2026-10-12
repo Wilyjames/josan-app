@@ -1,0 +1,757 @@
+# LAUF 4 — Quittances du socle `v2-socle`
+
+Mesure seule. Aucune réparation, aucun code poussé hors ce relevé.
+
+- Trois quittances du 2026-10-12 : `c8b34e8bd` (§1-8), `0e6139275` (§9), `ce3c434cf` (§10)
+- Date de la 1re mesure : 2026-10-12
+- Tête du socle mesurée : `c8b34e8bdbed85555bd0ed280c39c449501f50fb` (`c8b34e8bd`,
+  2026-10-12 00:28:20 +0200 — « Wortlaut 548 : Sonnet 5 et Opus 5, jamais 5.5 ; le schéma
+  refuse une face à plat ou un spielbar en chaîne »). C'est exactement la tête attendue.
+- Fuseau de la mesure : `TZ=Europe/Berlin`
+
+## 1. Installation
+
+`TZ=Europe/Berlin npm ci --no-audit --no-fund` — **exit 0**, 452 paquets en 11 s.
+Rien n'a été retiré de `package.json` ni de `package-lock.json`.
+Aucun hôte refusé : `cdn.sheetjs.com` est désormais joignable depuis cet environnement.
+
+## 2. Présence de xlsx
+
+`node -e "import('xlsx')…"` → **`xlsx 0.20.3`** (exit 0).
+`node_modules/xlsx/package.json` → `0.20.3`.
+La cause « xlsx » qui rougissait treize fichiers dans les sessions précédentes a disparu :
+le journal complet de la suite ne contient **aucune** occurrence de `xlsx`,
+`Cannot find module`, `ERR_MODULE_NOT_FOUND` ni `Failed Suites`.
+
+## 3. Suite complète, un seul passage
+
+`TZ=Europe/Berlin npx vitest run --reporter=dot`
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers rouges | **6** |
+| Fichiers verts | **2134** |
+| Fichiers sautés | **2** |
+| Fichiers collectés | 2142 |
+| Essais | **30 523** (9 rouges, 30 506 verts, 8 sautés) |
+| Durée | 581,74 s (début 00:35:14) |
+
+## 4. Les six fichiers rouges
+
+| Fichier | Première ligne d'erreur | Cause |
+| --- | --- | --- |
+| `src/__tests__/n298-registre-ausloeser.test.js` | `AssertionError: arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | autre |
+| `src/__tests__/v10.oeil-sol-propre-port-libre.test.js` (3 essais) | `AssertionError: l'Œil n'a pas pris de sol :` | autre |
+| `src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js` | `Error: Test timed out in 20000ms.` | autre |
+| `src/__tests__/lauf4/schnappschuss.test.js` | `AssertionError: expected true to be false // Object.is equality` | autre |
+| `src/modules/antraege/__tests__/agenten-konf2-S29-der-tausch-den-die-sonde-nie-anlegte.test.js` | `AssertionError: expected -1 to be +0 // Object.is equality` | horloge ou fuseau |
+| `src/lib/dokument/__tests__/wortlaut-516-ln-aus-echten-daten.test.js` (2 essais) | `AssertionError: expected false to be true // Object.is equality` | autre |
+
+Détail des deux cas qui demandaient un regard :
+
+- `agenten-konf2-S29` l. 342 : `weekIndexForDate(data, heute)` rend `-1` au lieu de `0` —
+  le jeu de données ne porte pas la semaine du jour de la mesure. Il dépend de la date
+  courante : cause **horloge ou fuseau**.
+- `wortlaut-516-ln-aus-echten-daten` l. 76 : `Array.isArray(v.entwurf.sids)` est faux ;
+  second essai rouge l. plus bas, `expected 2 to be 6`. La structure du brouillon de LN est
+  en cause, pas la date : **autre**.
+
+Aucun rouge n'a pour cause « xlsx ».
+
+## 5. Stabilité : les six rouges sont déterministes
+
+Les six fichiers rouges ont été rejoués seuls, deux fois, dans le même fuseau
+(`TZ=Europe/Berlin npx vitest run` sur les six chemins), pour distinguer un échec réel
+d'une instabilité.
+
+| Passage | Fichiers | Essais | Durée |
+| --- | --- | --- | --- |
+| Suite complète (2142 fichiers) | 6 rouges | 9 rouges / 30 506 verts | 581,7 s |
+| Relance 1 (les 6 seuls) | 6 rouges | 9 rouges / 95 verts | 32,0 s |
+| Relance 2 (les 6 seuls) | 6 rouges | 9 rouges / 95 verts | 27,2 s |
+
+Le `diff` des libellés d'essais rouges est **vide** entre les trois passages : mêmes 9 essais,
+mêmes messages d'erreur, même ordre de causes. **Aucun des six n'est instable.**
+
+Deux points que la relance en isolé tranche, et qui n'allaient pas de soi :
+
+- **Le timeout de `agenten-szenario-94` n'est pas un effet de charge.** `Error: Test timed out
+  in 20000ms.` se reproduit avec six fichiers seuls en moins de 30 s au total, pas seulement
+  sous une suite de 2142 fichiers. L'attente ne se débloque jamais ; ce n'est pas une lenteur
+  de machine.
+- **`v10.oeil-sol-propre-port-libre` n'est pas un conflit de port.** C'était le candidat le
+  plus plausible à l'instabilité — il prend des ports (4173) — et un conflit aurait disparu en
+  isolé. Il n'a pas disparu : la cause est `dist/ absent` (voir §6), donc l'environnement.
+
+Nuance sur la seule cause « horloge ou fuseau » : `agenten-konf2-S29` est déterministe à date
+fixe, mais son verdict dépend du jour de la mesure (`weekIndexForDate(data, heute)` rend `-1`
+parce que le jeu de données ne porte pas la semaine courante). Il bougera donc tout seul avec
+le calendrier, sans pour autant être instable.
+
+## 6. Détail des 9 essais rouges — carte pour K0
+
+Je ne corrige rien ; « lecture » est mon avis de mesureur, à trancher par K0.
+**Trois des neuf tombaient faute de `dist/`** : après un `npm run build`, le fichier de l'Œil
+passe (3/3 verts, EXIT 0) et les cinq autres restent rouges à l'identique (6 essais).
+Le socle est donc à **5 fichiers / 6 essais rouges** dès que le build précède la suite.
+
+| Fichier | Test | Première ligne d'erreur | Lecture |
+| --- | --- | --- | --- |
+| `n298-registre-ausloeser` | ⑪ ce dépôt-ci pointe sur le dossier de crochets VERSIONNÉ | `arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | **environnement** — le clone du conteneur n'arme pas `core.hooksPath` |
+| `v10.oeil-sol-propre-port-libre` | l'ŒIL demenage quand 4173 est pris | `OEIL: dist/ absent. Lancer d'abord: npm run build` → `expected 2 to be +0` | **environnement** — vert après `npm run build` |
+| `v10.oeil-sol-propre-port-libre` | le VOLET MOBILE demenage aussi | `MOBIL: dist/ absent…` (+ `4173 : PRIS (bind refuse) alors que rien n'y repond en HTTP`) | **environnement** — build manquant ; le bind 4173 est refusé ici |
+| `v10.oeil-sol-propre-port-libre` | 4173 libre : les deux outils y restent | `OEIL: dist/ absent…` → `expected 2 to be +0` | **environnement** — vert après `npm run build` |
+| `agenten-szenario-94-…-glocke-und-abbruch` | 10:01 la platte est pleine — la coupure survit au toast | `Error: Test timed out in 20000ms.` | **défaut d'app probable** — aucun timer factice en jeu ; la platte pleine laisse une attente pendante au lieu d'échouer |
+| `lauf4/schnappschuss` | ⑤ refuse une adresse de script en dehors du dépôt pour `--werte` | `expected true to be false` (`imDepot("C:/Users/wilfr/…/ailleurs.json")`) | **banc non portable** — sous Linux ce chemin Windows n'est pas absolu, la garde le résout donc *dans* le dépôt |
+| `agenten-konf2-S29-…-sonde-nie-anlegte` | ④ une case semée trois semaines plus loin n'est offerte à personne | `expected -1 to be +0` (`weekIndexForDate(data, heute)`) | **banc périmé** — le jeu de données ne porte pas la semaine du jour |
+| `wortlaut-516-ln-aus-echten-daten` | ① AUCUNE grappe n'est passée pour `kunde_nicht_geregelt`… | `expected false to be true` (`Array.isArray(v.entwurf.sids)`) | **défaut d'app** — données de `demoData`, donc pas un instantané périmé : le LN ne porte pas ses `sids` |
+| `wortlaut-516-ln-aus-echten-daten` | ④ « ohne LN » tombe après le document dérivé | `expected 2 to be 6` (`vorher.ohneLn`) | **défaut d'app** — 2 Schichten sur 6 seulement comptent « ohne LN » avant le document |
+
+## 7. Les treize fichiers autrefois rouges faute de xlsx
+
+Tous les treize sont **verts**. Aucun n'apparaît dans les six rouges, aucun ne déclare de
+`skip`/`todo` (donc aucun n'est l'un des deux fichiers sautés), et aucun n'est mentionné une
+seule fois dans le journal de la suite.
+
+| Fichier | État |
+| --- | --- |
+| `src/__tests__/excel-import-zusammenfuehren.test.js` | vert |
+| `src/__tests__/s1.nachweis-modell.test.js` | vert |
+| `src/__tests__/v10.be-recettes-310.test.js` | vert |
+| `src/__tests__/vt2609/welt/dispo-lauf3-klasseur.test.js` | vert |
+| `src/__tests__/zweitfunktion-eine-person-zwei-funktionen.test.js` | vert |
+| `src/lib/__tests__/b4-der-schirm-ruft-die-drei-tueren-der-phase-b.test.js` | vert |
+| `src/lib/__tests__/u15-atws-boxen-neben-der-menge.test.js` | vert |
+| `src/lib/__tests__/u2-der-dispo-adapter.test.js` | vert |
+| `src/lib/__tests__/u2-der-zusatz-einer-tageszelle.test.js` | vert |
+| `src/lib/__tests__/wortlaut-377-die-dispo-wird-spaltenweise-gelesen.test.js` | vert |
+| `src/lib/__tests__/wortlaut-377-dieses-blatt.test.js` | vert |
+| `src/lib/__tests__/wortlaut-440-das-ganze-jahr-der-dispo.test.js` | vert |
+| `src/lib/dispo/__tests__/kw42-klassor-8-hiba-ohne-wochenendkopf.test.js` | vert |
+
+## 8. Lecture pour la coordination — 1re quittance
+
+Le blocage réseau est levé et il masquait bien treize faux rouges : ils sont tous verts.
+Il reste six fichiers rouges (9 essais sur 30 523), sans aucun rapport avec xlsx, et tous
+déterministes : trois passages rendent exactement le même verdict. Trois de ces neuf essais
+ne tenaient qu'au `dist/` absent — **un `npm run build` avant la suite ramène le socle à cinq
+fichiers / six essais rouges**, dont deux de banc (un daté, un non portable sous Linux), trois
+de défaut d'app présumé et un d'environnement (crochets git non armés dans le clone).
+
+## 9. Quittance 2 — 12.10.2026, tête `0e6139275` (intégration des onze lots)
+
+**Build fait avant la suite, contrairement à la 1re quittance.** La 1re quittance avait joué la
+suite sans `dist/`, ce qui lui coûtait trois faux rouges (§6) ; ici `npm run build` précède la
+suite, donc les deux mesures ne sont pas directement comparables sur ces trois essais.
+
+- Tête : `0e61392758c92250ebae5e8d4ced994fe76626b9` (`0e6139275`, 2026-10-12 02:03:18 +0200,
+  « fusion de la tête du socle (lundi du plan au 21.12, trois défauts du contrôle vitest) »).
+- `npm ci` : **exit 0**, 452 paquets en 17 s. `package.json` et `package-lock.json` sont
+  inchangés depuis `c8b34e8bd`, donc aucune surprise d'installation.
+- xlsx : **0.20.3**. `npm run build` : **exit 0**.
+
+| Mesure | 1re quittance (`c8b34e8bd`, sans build) | 2e quittance (`0e6139275`, build fait) |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 6 | **2** |
+| Fichiers verts | 2134 | **2165** |
+| Fichiers sautés | 2 | **2** |
+| Fichiers collectés | 2142 | **2169** |
+| Essais | 30 523 (9 rouges) | **30 866 (3 rouges, 30 854 verts, 9 sautés)** |
+| Durée | 581,74 s | **644,30 s** |
+
+### Ce qui s'est éteint
+
+Les quatre corrections annoncées tiennent, mesurées et non supposées : `lauf4/schnappschuss` ⑤
+(éteint par `3dc628a79`, quittancé 47/47 dès la tête `8d89d7d53`),
+`agenten-szenario-94`, et les deux essais de `wortlaut-516-ln-aus-echten-daten`. Les trois
+essais de `v10.oeil-sol-propre-port-libre` sont verts du seul fait du build.
+`agenten-konf2-S29`, que la 1re quittance donnait « horloge ou fuseau », est vert ici aussi.
+
+### Les deux fichiers rouges
+
+| Fichier | Test | Première ligne d'erreur | Lecture |
+| --- | --- | --- | --- |
+| `src/__tests__/audit-schirm-rendu.test.js` | `diagnose/GateSweepTafel` se peint sans poison | `montre un poison : undefined ×1 — « …title="Prüfstand · rot · MONDE · Schicht setzen : aucun Mitarbeiter « undefined » · 2026-11-26…M15-B0" »` | **défaut d'app — régression de l'intégration** (voir ci-dessous) |
+| `src/__tests__/audit-schirm-rendu.test.js` | aucun écran ne montre de poison NI ne tombe quand le lecteur n'a pas le droit | `poison(s) sur le chemin du REFUS : diagnose/GateSweepTafel : undefined ×1 …` | **idem** — le même poison sur le chemin du refus de droits |
+| `src/__tests__/n298-registre-ausloeser.test.js` | ⑪ ce dépôt-ci pointe sur le dossier de crochets VERSIONNÉ | `arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | **environnement** — inchangé depuis la 1re quittance |
+
+### La régression, remontée à sa source
+
+`audit-schirm-rendu` était **vert** dans la 1re quittance. Quatre mesures la cernent :
+
+1. Rouge sur `0e6139275` dans la suite complète (2 essais sur 183).
+2. Rouge **hors suite**, fichier seul : ce n'est donc pas un effet de concurrence.
+3. **Vert 183/183 sur `c8b34e8bd`, build fait** : ce n'est ni mon build ni le banc, c'est une
+   régression entrée dans les 236 commits de l'intégration.
+4. Rouge aussi sur `ce3c434cf` (vague M) : elle **survit** au « tout vert » de ce commit.
+
+La cause n'est pas l'écran. `GateSweepTafel.jsx` l. 54 importe
+`src/diagnose/seiten-abdeckung.json`, qui porte **une** occurrence de « undefined » dans un
+message de banc (« Schicht setzen : aucun Mitarbeiter « undefined » »). Un générateur a
+interpolé une variable indéfinie dans ce texte, et l'audit compte toute occurrence de
+`undefined` dans le DOM comme un poison. `git log -S` sur cette chaîne désigne **`a731b5f7b`**
+(« le lecteur des colonnes lit la forme du joueur du banc… ») pour l'occurrence courante ; la
+chaîne apparaît aussi plus tôt en `4e3533625`. La correction se cherche donc du côté du
+générateur du message, pas de `GateSweepTafel`.
+
+### Les lots demandés, chiffrés
+
+- **Bancs `lauf4` : 28 fichiers, 370 essais, 0 rouge.** Le compte de 370 est exact.
+- **Registres : je ne trouve aucun groupe à 45 essais.** Tout ce qui porte `regist*` fait
+  10 fichiers / 198 essais, dont un seul rouge, le ⑪ de `n298` ci-dessus. Les deux plus proches
+  de 45 sont `s5-das-nichtkonformitaetenregister` (44) et
+  `k1-das-register-besitzt-die-dokumente` (39). À dire ce que désignent les 45.
+
+## 10. Quittance 3 — 12.10.2026, tête `ce3c434cf` (vague M, K14 final)
+
+**Build fait avant la suite, contrairement à la 1re quittance.** La tête avait avancé pendant
+la quittance 2 ; les deux sont donc gardées, chacune sur sa tête.
+
+- Tête : `ce3c434cf` (2026-10-12 02:18:49 +0200, « la vague M et K14 rejointes au code
+  d'aujourd'hui, tout vert »).
+- `npm ci` : **exit 0** (11 s), lock toujours inchangé. xlsx **0.20.3**. `npm run build` : **exit 0**.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **3 rouges, 2172 verts, 2 sautés** (2177) |
+| Essais | **5 rouges, 30 969 verts, 9 sautés** (30 983) |
+| Durée | 639,68 s (début 02:21:52) |
+
+### Les trois fichiers rouges
+
+| Fichier | Test | Première ligne d'erreur | Lecture |
+| --- | --- | --- | --- |
+| `src/__tests__/audit-schirm-rendu.test.js` (2 essais) | `GateSweepTafel` se peint sans poison / le chemin du REFUS | `montre un poison : undefined ×1 — « …aucun Mitarbeiter « undefined » · 2026-11-26…M15-B0 »` | **défaut d'app, régression déterministe** — survit à la vague M ; cause et commit en §9 |
+| `src/__tests__/n298-registre-ausloeser.test.js` | ⑪ le dossier de crochets VERSIONNÉ | `arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | **environnement** — inchangé depuis la 1re quittance |
+| `src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js` (2 essais) | ⑥ le refus du CAS est REJOUÉ… / ⑧ un enregistrement qui ne change rien ne consomme pas de version | `Error: Test timed out in 20000ms.` puis `expected undefined to be true` (`r.unveraendert`) | **effet de suite, PAS une régression** — voir ci-dessous |
+
+### `w2-zwei-planer-eine-woche` : rouge en suite, vert seul
+
+Nouveau dans cette tête : il était vert en quittance 2. Mais joué **seul**, il passe **16/16**
+sur `ce3c434cf` ET sur `0e6139275`. Ses deux rouges n'apparaissent donc que dans la suite
+complète : contention ou pollution d'ordre, pas un défaut que la vague M aurait introduit dans
+le code. À l'inverse d'`audit-schirm-rendu`, qui est rouge seul comme en suite. Mesuré sur un
+seul passage de la suite complète : un second passage dirait s'il est franchement instable.
+
+### Les lots demandés, chiffrés
+
+- **`lauf4` : 36 fichiers, 482 essais, 0 rouge.** **`koordination` : 43 fichiers, 866 essais,
+  0 rouge.** Ensemble : **79 fichiers, 1348 essais, 0 rouge** — annoncé 1 267, l'écart vient du
+  périmètre (j'ai pris tout chemin contenant `/lauf4/` ou `koordination`).
+- **`regist*` : 10 fichiers, 198 essais, 1 rouge** (le ⑪ de `n298`). Toujours aucun groupe à 45.
+
+### Lecture pour la coordination
+
+Le socle tient : 30 983 essais, 5 rouges. Deux seulement sont du travail réel, et un seul est
+du code : **`audit-schirm-rendu`**, régression déterministe de l'intégration dont la source est
+nommée en §9 (`seiten-abdeckung.json`, commit `a731b5f7b`) — c'est la seule qui doive être
+corrigée avant la suite du test. Le ⑪ de `n298` est un défaut d'environnement du clone, pas du
+socle. `w2` ne se reproduit pas hors suite. Les lots `lauf4` et `koordination` sont entièrement
+verts.
+
+## 11. Contrôle ciblé — tête `80bc1bc91` (lot m7)
+
+**Ce n'est pas une quittance complète** : quatre fichiers seulement, joués hors suite, build
+fait. Les trois quittances ci-dessus restent les mesures de référence, chacune sur sa tête.
+
+Tête : `80bc1bc91` (2026-10-12 02:34:08 +0200, « intègre le lot m7 (les invariants du soir) »).
+Lock toujours inchangé. `npm run build` : exit 0.
+
+| Fichier | Résultat | Lecture |
+| --- | --- | --- |
+| `src/__tests__/audit-schirm-rendu.test.js` | **2 rouges** | la régression de §9 **persiste** sur le lot m7, inchangée |
+| `src/__tests__/n298-registre-ausloeser.test.js` | **1 rouge** | environnement, inchangé |
+| `src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js` | 16/16 **vert** | confirme §10 : rouge en suite seulement |
+| `src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js` | **94/94 vert** | mesuré directement, pas déduit |
+
+`PLAN_TAG = "2026-12-21"` (l. 347 de
+`scripts/v10/schirm/proben/rz-vw-pruefungsschein-funktion.schirm.mjs`), et le banc l'importe
+(l. 45) au lieu de le recopier : un seul endroit porte la date. `8cdaa4392` est bien dans la
+tête. La tête est fusionnée dans cette branche pour l'alignement, ce qui ne change aucune
+mesure : les quittances se jouent sur des checkouts directs de `v2-socle`.
+
+**Le seul défaut de code qui reste ouvert est `audit-schirm-rendu`** (source en §9 :
+`seiten-abdeckung.json`, commit `a731b5f7b`). Il a survécu à l'intégration des onze lots, à la
+vague M et au lot m7.
+
+## 12. Quittance 4 — 12.10.2026, tête `c595e71c0` (phase H, paquets 1 et 2)
+
+**Build fait avant la suite, contrairement à la 1re quittance.** Le feu vert nommait
+`40da4bbda` ; la tête avait déjà avancé, et `40da4bbda` est inclus dans celle mesurée
+(`merge-base --is-ancestor`). Mesurer le commit dépassé aurait coûté dix minutes pour un état
+qui n'existe plus.
+
+- Tête : `c595e71c0` (2026-10-12 04:33:57 +0200, « intègre les paquets 1 et 2 de la phase H —
+  217 mesures, 1 défaut, les 42 écrans P5 hors d'atteinte »).
+- `npm ci` : **exit 0**, lock toujours inchangé depuis `c8b34e8bd`. xlsx **0.20.3**.
+  `npm run build` : **exit 0**.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **2 rouges, 2176 verts, 2 sautés** (2180) |
+| Essais | **2 rouges, 31 035 verts, 9 sautés** (31 046) |
+| Durée | 666,75 s (début 04:36:33) |
+
+### La régression est éteinte
+
+**`audit-schirm-rendu` : 183/183 vert.** Le défaut remonté en §9 — `seiten-abdeckung.json`
+peuplé d'un « undefined » par `a731b5f7b` — est corrigé à la source. **Plus aucun défaut de
+code ouvert.** C'était le seul qui bloquait.
+
+### Les deux rouges restants
+
+| Fichier | Test | Première ligne d'erreur | Lecture |
+| --- | --- | --- | --- |
+| `src/__tests__/n298-registre-ausloeser.test.js` | ⑪ le dossier de crochets VERSIONNÉ | `arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | **environnement** — inchangé depuis la 1re quittance, le clone du conteneur n'arme pas les crochets |
+| `src/modules/notifications/__tests__/agenten-nachspiel-sain-schlummern.test.js` | R17 SAIN — lue, repoussée, elle redevient NON LUE | `expected '2026-10-12T02:42:23.339Z' not to be '2026-10-12T02:42:23.339Z'` | **horloge — banc fragile** (voir ci-dessous) |
+
+Le R17 n'est pas un défaut d'app : l. 88, `expect(relue.gelesen_am).not.toBe(lue.gelesen_am)`
+exige que deux lectures successives portent des dates différentes. Sous la charge de la suite,
+les deux tombent dans la **même milliseconde** — les deux valeurs du message sont identiques au
+caractère près. Joué seul, le fichier passe **5/5**. Le banc suppose qu'une milliseconde sépare
+toujours deux actions ; c'est faux sur une machine rapide.
+
+### `w2-zwei-planer` : l'instabilité de §10 ne s'est pas reproduite
+
+Vert **dans la suite complète** cette fois, et vert **16/16** au troisième passage en isolé.
+Bilan sur quatre passages : un seul rouge, en suite, à la quittance 3. Rien ne le distingue
+aujourd'hui d'un banc sain ; son unique rouge reste inexpliqué mais isolé.
+
+### Les lots, dans les deux périmètres
+
+| Périmètre | Mesure |
+| --- | --- |
+| `src/__tests__/lauf4` + `src/modules/koordination` (le périmètre de la coordination) | 79 fichiers, **1331 essais, 0 rouge** (annoncé 76 fichiers / 1 267 : la tête a avancé depuis) |
+| Les deux bancs de registres | 2 fichiers, **45 essais, 0 rouge** — le total de 45 est exact, la répartition a bougé : `gate-sweep.test.js` 18 et `seiten-abdeckung.test.js` 27, non 24 et 21 |
+| Tout chemin contenant `lauf4` ou `koordination` (mon périmètre large) | 82 fichiers, **1411 essais, 0 rouge** |
+
+### Lecture pour la coordination
+
+Le socle est sain au sens qui compte : **31 046 essais, 2 rouges, et aucun défaut de code**.
+Le ⑪ de `n298` tient à l'environnement du clone, pas au socle ; le R17 est un banc qui lit
+l'horloge de trop près et passe seul. Aucun des deux ne doit retenir la suite du test. Le
+« 1 défaut » annoncé par le message de la phase H n'apparaît pas dans la suite : si c'en est
+un, il est hors de ce que vitest couvre.
+
+## 13. Le « 1 défaut » de la phase H : question close
+
+La §12 laissait ouvert le « 1 défaut » annoncé par le message de commit de `c595e71c0` et
+introuvable dans la suite. La coordination l'explique : c'est un défaut **d'affichage**, mesuré
+par l'auditeur Playwright de M3 (un `span` du menu latéral qui tronque à 375 et 768 px), donc
+hors de ce que vitest couvre par construction ; il est routé à M6, qui le corrigera avec sa
+propre preuve avant/après.
+
+Je n'ai pas mesuré ce défaut moi-même — c'est un rapport de la coordination, pas une de mes
+mesures — mais le dépôt le corrobore : sur la tête du socle,
+`docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M3-HARMONIE.jsonl` porte bien un relevé
+`"art":"texte_tronque"` mentionnant ces largeurs. Sur les têtes publiques mesurées ici, seul
+`BEFUNDE-M3-HARMONIE.jsonl` existe ; la coordination rapporte qu'un second fichier,
+`BEFUNDE-M3-HARMONIE-GROUPES.jsonl`, porte la forme groupée des mêmes relevés et arrive
+avec la tête finale de M3. Après la pose, les deux coexistent : citer chacun par son rôle,
+le brut et le groupé.
+
+**Rien ne manque donc à la suite vitest** : l'écart entre « 1 défaut » annoncé et 0 défaut de
+code mesuré tient à deux instruments différents, pas à un trou dans la mesure. Les deux rouges
+de la §12 sont par ailleurs routés : R17 et le ⑪ de `n298` vont à K0, l'horloge factice devant
+avancer d'un tick entre les deux actes du R17.
+
+## 14. Quittance 5 — 12.10.2026, tête `076723b45` (pose des neuf faits K4)
+
+**Build fait avant la suite, contrairement à la 1re quittance.** Tête mesurée identique à
+celle nommée au signal : `076723b45` (10:00:33 +0200, « Les tables suivent la pose : 1 664
+liens sur 511 portes, 7 275 gestes, 0 lien sans geste »). `npm ci` exit 0, lock inchangé
+depuis `c8b34e8bd`, xlsx 0.20.3, `npm run build` exit 0.
+
+### Les bancs d'horloge, d'abord
+
+Six fichiers ciblés, hors suite : **69 verts, 1 sauté, EXIT 0.** R17
+(`agenten-nachspiel-sain-schlummern`) et S29 (`agenten-konf2-S29`) passent tous deux.
+`kontrollen` : **7/7**, le chiffre annoncé est exact.
+
+**Le ⑪ de `n298` est vert pour la première fois en cinq quittances, et ce n'est pas
+l'environnement** : `git config --get core.hooksPath` est toujours vide dans ce clone. C'est le
+banc qui a changé (44 insertions depuis `c595e71c0`) pour ne plus exiger une config locale.
+La cause « environnement » que je portais depuis la §6 est donc éteinte côté banc, pas côté
+machine — la distinction compte si quelqu'un croyait le clone réparé.
+
+### Les deux passages de stabilité, sur la même tête
+
+| | Passage 1 | Passage 2 |
+| --- | --- | --- |
+| EXIT | 1 | 1 |
+| Fichiers | 1 rouge, 2195 verts, 2 sautés (2198) | 1 rouge, 2195 verts, 2 sautés (2198) |
+| Essais | 1 rouge, 31 177 verts, 9 sautés (31 187) | 1 rouge, 31 177 verts, 9 sautés (31 187) |
+| Durée | 681,43 s | 676,44 s |
+
+Le `diff` des libellés rouges entre les deux passages est **vide**. Joué seul, le fichier est
+rouge aussi (1 sur 47). **Aucune instabilité : le seul rouge du socle est déterministe.**
+
+### Le rouge de K15 : un correctif posé à moitié
+
+`schnappschuss` ⑤ est rouge de nouveau, après avoir été éteint par `3dc628a79` et quittancé
+47/47 en §11. Ce n'est pas la perte d'un correctif au merge : c'est un correctif dont une
+moitié manque.
+
+- `b03d3ba25` (« le rouge de K15 corrigé, un banc qui supposait Windows ») a touché **le banc
+  seul** : `src/__tests__/lauf4/schnappschuss.test.js` (+11 lignes) et un rapport. La garde
+  `scripts/v10/lauf4/schnappschuss.mjs` n'y figure pas.
+- Le banc exige désormais `imDepot("C:/Users/wilfr/…")` → `false` (l. 156) et
+  `imDepot("D:\Temp\…")` → `false` (l. 157), au nom d'« une lettre de lecteur n'est jamais
+  dans un dépôt qui n'en a pas ».
+- La garde ne porte pas cette règle. `imDepot` (l. 664-667) fait un `resolve` puis compare au
+  préfixe de la racine, sans rien savoir des lettres de lecteur. Aucun commit n'en a jamais
+  posé une : `git log -S 'Laufwerk'` et `-G '^[A-Za-z]:'` sur ce fichier ne rendent rien.
+- Mesuré, pas supposé : sous Linux, `resolve("C:/Users/wilfr/…")` rend
+  `/home/user/josan-app/c:/users/wilfr/…`, donc un chemin **dans** le dépôt, et `imDepot` rend
+  `true`. Idem pour `D:\Temp` : la l. 157 échouerait aussi, vitest s'arrête à la 156.
+- Le commentaire du banc cite « la règle que K0 a posée dans la garde
+  (schnappschuss.mjs:670) ». La ligne 670 contient `export function schreiben(…)`.
+
+Le banc a donc été écrit en avance sur une garde qui n'a pas changé. Deux issues possibles,
+au choix de K0 : poser dans `imDepot` le rejet d'un chemin qui commence par une lettre de
+lecteur (`/^[A-Za-z]:/`), ce que le banc réclame et qui durcit la garde pour de bon ; ou
+retirer du banc une exigence que la garde ne tient pas. La première est celle que le
+commentaire annonce.
+
+### Les lots
+
+- `src/__tests__/lauf4` + `src/modules/koordination` : 88 fichiers, **1420 essais, 1 rouge**,
+  identique aux deux passages.
+- `src/__tests__/lauf4` seul : 48 fichiers, **634 essais, 1 rouge**. L'annonce « suite lauf4
+  complète 652/652 » ne se vérifie pas ici sur deux points : je compte 634 essais et non 652
+  (périmètre), et surtout **le seul rouge du socle est dans `lauf4`** — `lauf4` n'est donc pas
+  tout vert.
+
+### Lecture pour la coordination
+
+31 187 essais, **un seul rouge**, déterministe, et c'est un correctif à finir plutôt qu'un
+défaut à chercher : la garde doit recevoir la règle que son banc réclame déjà. Tout le reste
+est vert, les bancs d'horloge compris. Les 8 contrôles W1/I1/R1 au stand ROT et les
+`BEWEIS-BANC-*.jsonl` périmés de 47 gestes n'ont produit aucun rouge, conformément à l'avis
+reçu.
+
+## 15. Quittance 6 — 12.10.2026, tête `77c7f4acf` : **le socle est vert**
+
+**Build fait avant la suite, contrairement à la 1re quittance.** Tête réelle identique à celle
+nommée au signal : `77c7f4acf` (13:23:37 +0200, « Le jour de contrôle 28.11 rendu au
+générateur : ma main n'avait rien à y faire »). `npm ci` exit 0, lock inchangé depuis
+`c8b34e8bd` sur les six quittances, xlsx 0.20.3, `npm run build` exit 0.
+
+### Un seul passage, comme fixé après la 5e
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **0** |
+| Fichiers | **0 rouge, 2215 verts, 2 sautés** (2217) |
+| Essais | **0 rouge, 31 291 verts, 9 sautés** (31 300) |
+| Durée | 1090,51 s (début 13:26:57) |
+
+**Aucun fichier rouge, aucun essai rouge.** C'est la première des six quittances à rendre
+EXIT 0.
+
+### Les bancs d'horloge et K15, d'abord
+
+Six fichiers ciblés, hors suite : **102 verts, 1 sauté, EXIT 0**. R17, S29, `n298` ⑪, `w2`,
+`kontrollen` et `schnappschuss` passent tous.
+
+Le correctif de K15 est celui que la §14 appelait, et il est vérifié dans le code, pas sur
+parole : `imDepot` (l. 664 et suivantes) teste désormais `/^[A-Za-z]:[\\/]/` et replie le
+chemin avec `normalize` au lieu de `resolve` — `normalize` ne recolle pas au dossier courant,
+c'est tout l'écart. Mesuré en appelant la garde sous Linux :
+`C:/Users/wilfr/…` → `false`, `D:\Temp\…` → `false`, `docs/AUTOPILOT/…` → `true`. La garde est
+durcie, pas contournée : c'est la première des deux issues proposées en §14.
+
+### Les lots
+
+| Périmètre | Mesure |
+| --- | --- |
+| `src/__tests__/lauf4` | 65 fichiers, **728 essais, 0 rouge** (annoncé 746 : périmètre ou tête, l'écart est de 18 essais et aucun n'est rouge) |
+| `src/__tests__/lauf4` + `src/modules/koordination` | 105 fichiers, **1514 essais, 0 rouge** |
+| Les deux bancs de registres | 2 fichiers, **46 essais, 0 rouge** (45 à la 5e : un essai de plus) |
+
+### Lecture pour la coordination
+
+Le socle est vert : **31 300 essais, aucun rouge, EXIT 0**. Les deux causes qui ont traversé
+les cinq premières quittances sont éteintes et je sais laquelle par quoi : `audit-schirm-rendu`
+par la correction de `seiten-abdeckung.json`, le ⑪ de `n298` par la réécriture de son banc (le
+clone, lui, n'a toujours pas de `core.hooksPath`), `schnappschuss` ⑤ par la règle de lettre de
+lecteur dans la garde. Un seul passage a été joué, comme demandé : il ne peut donc pas écarter
+un rouge intermittent qui ne serait pas sorti cette fois. Sur cette tête, rien ne le suggère.
+
+## 16. Mesure 7 — 12.10.2026 : **le socle n'est plus vert**, le registre est en retard
+
+Mesure faite sans signal de la coordination, sur demande de Wilfrid, parce que le vert de la
+§15 ne couvrait plus la tête : trois commits étaient tombés depuis `77c7f4acf`.
+
+### Suite complète sur `060aeea00` (tête au hotfix `bestaetigung`)
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | 2 rouges, 2214 verts, 2 sautés (2218) |
+| Essais | 6 rouges, 31 292 verts, 9 sautés (31 307) |
+| Durée | 1048,29 s |
+
+Rouges : `src/__tests__/lauf4/kontrollen.test.js` (3) et `src/__tests__/lauf4/liens.test.js` (3).
+
+### La cause : une porte ajoutée sans régénérer le registre
+
+`da9b21f70` (« Bestaetigungen : ce que l'Einsatzleitung décide quitte la liste… ») a ajouté du
+code au module `bestaetigung` — dont des portes `rueckRepository.*` (`zuruecknehmen`,
+`erfassen`, `erinnern`, `fallErledigt`, `validieren`) — **sans toucher un seul fichier de
+`src/diagnose/`**. La table passe donc à **512 portes là où le registre en déclare 511**, et le
+banc nomme lui-même le remède : « registre en retard sur le code : relancer
+`node scripts/v10/lauf4/liens.mjs` ». Aucun des 35 commits suivants n'a régénéré le registre.
+
+### Ce que l'arbre propre change — et corrige dans mon propre chiffre
+
+Un `gate-sweep.json` réécrit par un run antérieur traînait dans mon arbre. Remesuré sur un
+arbre **identique à la tête** (`git checkout -- .` vérifié par `git status`) :
+
+| État de l'arbre | `liens` | `kontrollen` |
+| --- | --- | --- |
+| Propre, hors suite | **3 rouges** (④, ⑦, ⑨) | **vert** |
+| `gate-sweep.json` réécrit, hors suite | 3 rouges | 3 rouges |
+| En suite complète (§16 ci-dessus) | 3 rouges | 3 rouges |
+
+**Le rouge certain est donc `liens.test.js` ×3**, pas six. Les trois de `kontrollen` n'apparaissent
+que lorsque `gate-sweep.json` a été réécrit — par un run antérieur, ou par la suite elle-même,
+qui régénère ce fichier en tournant. Je ne certifie pas son comportement en suite depuis un
+arbre propre : il faudrait un passage dédié, et il n'en vaut pas la peine avant la
+régénération, qui remettra tout en jeu.
+
+### Lecture pour la coordination
+
+Le socle n'est pas vert sur la tête vivante, et ce n'est pas un défaut d'app : c'est une
+régénération manquante, dont l'outil est nommé dans le message d'erreur. Le vert de la §15
+tenait sur `77c7f4acf` et ne dit rien des têtes d'après : à `2688b6737` (14:59), les trois
+rouges de `liens` sont toujours là, vérifiés sur arbre propre.
+
+## 17. Contrôle du remède — tête `dda07d6b4`, arbre propre
+
+**Pas une quittance** : deux bancs ciblés, hors suite, sur un arbre vérifié identique à la tête
+(`git status` vide avant le run, selon la leçon de la §16).
+
+Tête : `dda07d6b4` (15:28:51, « Le banc des liens suit le registre : 512 portes, la raison datée
+au commentaire »), qui contient la régénération `3cca2c4f5`.
+
+| Banc | Avant la régénération (§16) | Sur `dda07d6b4` |
+| --- | --- | --- |
+| `liens.test.js` | 3 rouges | **vert** |
+| `kontrollen.test.js` | vert | **3 rouges** (①, ③, ⑦) |
+
+Le remède a donc fait son office sur les liens, et le rouge restant est exactement le dernier
+rouge annoncé par la coordination : le message porte encore `expected 512 to be 511` et nomme
+`zuruecknehmen`. Le registre des liens déclare désormais 512 portes tandis que le Gate Sweep en
+attend 511 — **les deux tables doivent avancer ensemble**, et c'est le fait FAKTEN de la 512e
+porte qui manque, déjà commissionné à la fenêtre qui l'a écrite.
+
+Les rôles se sont donc inversés entre les deux bancs d'une tête à l'autre, ce qui n'a rien
+d'un défaut d'app : chaque banc mesure l'accord entre le code et *sa* table, et les deux tables
+ne sont pas encore au même point.
+
+## 18. Contrôle avant signal — tête `6238f9caf` : **deux rouges, pas un**
+
+**Pas une quittance** : sept bancs ciblés puis chacun des rouges rejoué SEUL, sur un arbre
+vérifié propre (`git status` à 0 avant chaque run). La coordination annonçait « kontrollen 7/7
+vert, liens 9/9 vert, exactement un rouge au balayage ». Deux de ces trois affirmations tiennent.
+
+| Banc | Annoncé | Mesuré (seul, arbre propre) |
+| --- | --- | --- |
+| `liens.test.js` | 9/9 vert | **vert** ✓ |
+| `gate-sweep.test.js` | le seul rouge | **1 rouge** sur 18 ✓ — `BEWEIS-BANC-2026-12-16.jsonl:47`, la preuve de K2 |
+| `kontrollen.test.js` | **7/7 vert** | **1 rouge** sur 7 (①) ✗ |
+
+Ce n'est pas l'interférence d'arbre de la §16 : `kontrollen` est rouge joué seul, arbre propre.
+
+### Le second rouge, et pourquoi le rejeu de K2 ne l'éteindra pas
+
+`kontrollen` ① (« les fichiers de jour sont exactement ce que le générateur rend ») échoue sur
+le jour **2026-11-26**, et l'écart est d'un numéro de ligne :
+
+- le fichier de jour porte `…gate-sweep.json#rueckRepository.abwesenheitAbgleichen
+  (src/modules/bestaetigung/repository.js:724)` ;
+- le générateur rend aujourd'hui la même porte à **`repository.js:736`**.
+
+`da9b21f70` a ajouté 37 lignes à `src/modules/bestaetigung/repository.js` : tout ce qui suit a
+glissé de douze lignes, et le jour 26.11 n'a pas été régénéré depuis. Le remède n'est donc pas
+le rejeu du 16.12 par K2 — celui-ci rafraîchira la preuve de `gate-sweep`, pas ce jour-ci. Il
+faut régénérer le jour 2026-11-26.
+
+Les deux rouges sont de la même famille — un artefact écrit qui a pris du retard sur le code —
+mais ils vivent dans deux fichiers différents et demandent deux gestes différents. Un signal
+envoyé en ne comptant que celui de K2 donnerait une tête encore rouge à juger.
+
+## 19. La §18 est close — tête `71e897202`, un seul rouge
+
+Contrôle indépendant du correctif, chaque banc joué **seul** sur arbre vérifié propre
+(`git status` à 0). Tête : `71e897202` (16:00:42, « Le registre du balayage suit les 37 lignes
+du lot Bestaetigungen (724 → 736) »).
+
+| Banc | Mesuré |
+| --- | --- |
+| `kontrollen.test.js` | **7/7 vert** — le second rouge de la §18 est éteint |
+| `liens.test.js` | **9/9 vert** |
+| `seiten-abdeckung.test.js` | **28/28 vert** |
+| `gate-sweep.test.js` | **1 rouge** sur 18 — la preuve de K2, seul rouge restant |
+
+Le compte annoncé par la coordination est donc exact à nouveau : **un seul rouge**, celui de
+`BEWEIS-BANC-2026-12-16.jsonl`, dont le rejeu est commandé. La règle adoptée après la troisième
+occurrence du motif — toute fonte qui touche `src/` régénère registre, jours et liens dans le
+même geste, avant le push — est écrite dans le commit du socle.
+
+## 20. Quittance 7 — 12.10.2026, tête `04c24e2f4` : **la pose a introduit 8 rouges**
+
+Build fait avant chaque passage. Tête réelle identique à celle nommée : `04c24e2f4` (20:14:12,
+« Le lot 8 au socle avec les tables du même geste »).
+
+`package.json` bouge pour la première fois en sept quittances : il gagne
+`"prepare": "node scripts/githooks-arm.mjs"`, le lock restant inchangé. Effet vérifié et non
+déduit : `git config --get core.hooksPath` rend désormais `scripts/githooks`. Le point porté
+depuis la §6 — le ⑪ vert par son banc, pas par un clone réparé — est **traité à la racine** :
+le clone s'arme lui-même à l'installation.
+
+### Deux passages, arbre vérifié propre avant chacun
+
+| Mesure | Passage 1 | Passage 2 |
+| --- | --- | --- |
+| Arbre avant | 0 modif | 0 modif |
+| EXIT | 1 | 1 |
+| Fichiers | 6 rouges, 2234 verts, 3 sautés (2243) | idem |
+| Essais | 8 rouges, 31 447 verts, 9 sautés (31 464) | idem |
+| Durée | 677,59 s | 672,51 s |
+
+`diff` des libellés rouges entre les deux passages : **vide**. Les 8 rouges sont déterministes.
+
+Les 9 bancs ciblés joués d'abord (horloge + artefacts + `schnappschuss`) sont **tous verts**,
+159 essais : le rejeu de K2 a bien éteint le rouge du balayage.
+
+### Ce sont des régressions, pas un héritage
+
+Les six fichiers étaient **tous verts à la quittance 6** (`77c7f4acf`, EXIT 0, 0 rouge sur
+2217 fichiers), vérifié dans le rapport JSON de cette mesure. Les 8 rouges sont donc entrés
+entre `77c7f4acf` et `04c24e2f4`. La vérification ciblée de la coordination (5 bancs, 88/88)
+ne pouvait structurellement pas les voir : aucun des six n'en fait partie.
+
+### Les quatre familles
+
+| Fichier · essai | Première ligne d'erreur | Famille |
+| --- | --- | --- |
+| `lauf4/ecran-leseplan` ④ | `{ tage: 14, passagen: 1174 } ≠ { tage: 14, passagen: 1176 }` | littéral de compte non recalé |
+| `lauf4/ecran-schirmnamen` ④ | `expected 14550 to be 14328` | littéral de compte non recalé |
+| `lauf4/ecran-schirmnamen` ⑤ | `expected 715 to be 728` | littéral de compte non recalé |
+| `lauf4/invarianten-register` | `expected [ …(2) ] to deeply equal []` — « là où une ancre est posée, la ligne citée porte encore ce qu'elle promet » | **ancre de ligne périmée** |
+| `lauf4/woche3` ⑨ | `expected [ …(5) ] to deeply equal []` — « chaque porte nommée existe dans le code, à la ligne dite (torOrt) » | **ancre de ligne périmée** |
+| `modules/ln/wortlaut-266-postfach-rendu` | `une couleur est écrite en dur: [ '#1B222D', '#28323F', '#A4AFBE' ]` | charte 4B |
+| `modules/ln/wortlaut-266-postfach-rendu` | `ces règles ne servent plus personne: [ 'lnp-' ]` | charte 4B |
+| `vt2609/welt/vt2609-welt` | `geste d'argent nouveau dans 2026-12-14.woche3.json : 2026-12-14\|einsatzleiter\|plan-endgueltig\|B08-KW01-2027#woche3 (planungRepository.writeWeek)` | **décision du 12.10 contredite** |
+
+### Lecture pour la coordination
+
+Trois familles sur quatre sont des artefacts en retard sur le code : trois littéraux de compte
+et deux ancres de ligne. **Le motif des ancres revient pour la quatrième fois aujourd'hui** —
+les 135 citations recalibrées n'ont couvert ni `invarianten-register` ni `woche3` ⑨. La règle
+adoptée après la §18 (registre, jours et liens dans le même geste) doit s'étendre à ces deux
+registres-là, sinon le motif reviendra une cinquième fois.
+
+Les deux autres familles ne sont pas des artefacts. La charte 4B du module `ln` porte trois
+couleurs en dur et des règles `lnp-` mortes. Et le dernier rouge n'est pas un retard mais une
+**règle de fond violée** : le banc vérifie qu'aucun geste d'argent nouveau de K7 ne contredit
+le sol, et il en trouve un, `B08-KW01-2027` au 14.12 par `planungRepository.writeWeek`. Celui-là
+mérite un œil avant la suite du test, parce qu'il touche une décision prise, pas un compte.
+
+## 21. Quittance 8 — 12.10.2026, tête `d7e24444e` : **un seul rouge, et c'est une décision**
+
+Build fait avant la suite ; un seul passage, comme fixé après la 7e. Arbre vérifié à 0 modif
+avant le passage. Tête réelle identique à celle nommée : `d7e24444e` (20:57:21). `npm ci`
+exit 0, `package.json` et le lock inchangés depuis `04c24e2f4`.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **1 rouge, 2239 verts, 3 sautés** (2243) |
+| Essais | **1 rouge, 31 454 verts, 9 sautés** (31 464) |
+| Durée | 684,00 s |
+
+### Les sept réparations tiennent
+
+Contrôle ciblé des six fichiers de la §20, joué avant la suite : **5 verts sur 6, 107 essais
+verts sur 108**. Les trois littéraux du Drehbuch, les deux ancres de ligne et les deux fautes
+de charte sont éteints. De 8 rouges à 1 — et le passage complet confirme qu'il n'y en a pas
+d'autre ailleurs : **l'unique rouge du socle est celui de la famille 4**.
+
+### Le rouge qui reste n'est pas un défaut : c'est une question posée à Wilfrid
+
+`vt2609-welt` l. 564 compare les gestes d'argent des sept fichiers de K7 à
+`ORAKEL.k7Konflikt.gesten`, la liste mesurée le jour de la décision. Le banc porte la décision
+en clair :
+
+> 12.10.2026 · LAUF 4 — Wilfrid a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
+> hors de la fenêtre. […] DEUX états sont justes, et les deux sont verts : les gestes connus
+> sont encore là (K7 n'a pas bougé), ou il n'y en a plus (il a bougé). Rouge seulement si un
+> geste d'argent NOUVEAU paraît : le banc le nomme alors par son id et son fichier, et c'est le
+> seul signal qui doit réveiller quelqu'un.
+
+Le geste nouveau est `2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3`, dans
+`2026-12-14.woche3.json`, posé par `planungRepository.writeWeek` pour le chantier B08.
+
+Le banc fonctionne donc exactement comme prévu : il a réveillé quelqu'un. La question n'est pas
+« comment réparer » mais **« ce geste doit-il entrer dans l'oracle ? »** — si oui, `k7Konflikt`
+est re-dérivé et le banc reverdit ; si non, K7 retire le geste. L'analyse de la coordination est
+que le geste suit le calendrier du sol (`WOCHE3.auftrag.planung` au 14.12, B08 travaillé en
+2027). Ce n'est pas une mesure que je peux trancher : c'est une décision, et elle est portée à
+Wilfrid.
+
+### Lecture pour la coordination
+
+Le socle est sain à une décision près : **31 454 essais verts, un seul rouge, nommé, attendu et
+sans autre occurrence dans la suite complète**. Rien d'autre ne retient le test.
+
+## 22. Famille 4 close — tête `0a8d30c99` : le socle est sain
+
+Mesure ciblée, comme proposé en §21 : inutile de rejouer 31 464 essais pour un oracle
+re-dérivé. Arbre vérifié propre, build fait. Tête réelle identique à celle nommée :
+`0a8d30c99` (21:19:36, « La décision de Wilfrid appliquée : le geste d'argent de K7 entre à
+l'oracle, et les portes 5 et 6 tranchées »). `npm ci` exit 0.
+
+Périmètre élargi au-delà du seul banc de la famille 4 : **les sept lecteurs de l'oracle**, pour
+couvrir la re-dérivation et le champ non déterministe signalé.
+
+| Banc | Résultat |
+| --- | --- |
+| `vt2609/welt/vt2609-welt` | **vert** — la famille 4 est éteinte |
+| `vt10f/welt/vt10f-welt`, `vt10f/g2/vt10f-lohn-oracle`, `vt10f/g3/…-rentabilitaet` | vert |
+| `lauf4/banc-vergleich`, `seiten-abdeckung` | vert |
+| `vt10f/welt/_orakel-ableiten` | sauté (voir ci-dessous) |
+
+**6 fichiers verts, 1 sauté ; 164 essais verts, 2 sautés ; EXIT 0.**
+
+### Le champ non déterministe ne peut pas rougir le socle
+
+Le constat de la coordination — un champ `kfz` de jalon dont l'uuid change à chaque dérivation —
+est réel mais **confiné à l'outil**. `_orakel-ableiten.test.js` ne s'exécute que sous
+`ORAKEL_ABLEITEN=ausgleich` ou `=orakel` : c'est l'outil de dérivation, pas un banc de jugement,
+et il est sauté dans toute exécution ordinaire de la suite. Aucun banc qui juge le socle ne
+compare ce champ par valeur. Le bruit mérite d'être éteint chez K3, comme décidé, mais il ne
+menace aucune quittance — je l'ai établi en lisant la garde du banc plutôt qu'en dérivant
+l'oracle, pour ne pas écrire dans l'arbre que je mesure.
+
+### Portée de ce vert, et ce qu'il ne dit pas
+
+Ce vert porte sur le **périmètre de la re-dérivation**, non sur la tête entière : le dernier
+jugement complet du socle est la §21 (`d7e24444e`, un seul rouge, précisément celui qui vient
+d'être éteint). Par composition, le socle est sain — mais si quelque chose d'autre a changé dans
+`src/` entre `d7e24444e` et `0a8d30c99`, ce vert ne le couvre pas. La coordination annonce que
+la tête ne porte sinon que des documents (signature de la porte 6, décisions de la porte 5),
+hors du périmètre de jugement de vitest.
+
+### Lecture pour la coordination
+
+La décision de Wilfrid est appliquée et mesurée : **le socle est sain sans réserve connue**.
+Des 6 fichiers et 9 essais rouges de la 1re quittance, il ne reste rien. Huit quittances, une
+carte des rouges et cinq contrôles ciblés y ont mené, sans qu'une seule ligne de code soit
+touchée depuis ce poste.

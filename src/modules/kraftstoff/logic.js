@@ -321,7 +321,9 @@ export function stornoKandidaten(fuelreq = {}, zaehltNoch = null) {
 
 // ---------- Kilomètres & montant (miroir de la formule serveur) ----------
 export const rund1 = (x) => Math.round((+x || 0) * 10) / 10;
-export const rund2 = (x) => Math.round((+x || 0) * 100) / 100;
+// n°482 : une seule écriture de l'arrondi dans la maison (`lib/format.js`).
+import { rund2 } from "../../lib/format.js";
+export { rund2 };
 
 /** Σ km des Umwege (km inconnus = 0 — le serveur recalculera). */
 export function umwegKmSumme(umwege) {

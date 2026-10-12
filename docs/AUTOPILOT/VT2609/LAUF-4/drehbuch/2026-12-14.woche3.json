@@ -746,7 +746,7 @@
    "herkunft": "K7 woche3",
    "modul": "verwaltung",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3074",
+   "torOrt": "src/modules/verwaltung/repository.js:3187",
    "eingabe": {
     "mitarbeiter": "Nadia Schäfer (M16, P-VT2609-M16)",
     "thema": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)",
@@ -977,7 +977,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
     "faden": "Einsatzleitung (Abteilung)",
     "text": "Guten Morgen, ab wann bin ich wieder eingeplant? Ich bin ab sofort verfügbar."
@@ -1912,7 +1912,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
     "faden": "Einsatzleitung · Emre Kaya",
     "text": "Guten Morgen Emre, diese Woche läuft nur B08 Ludwigshafen mit vollem Team. Wir melden uns, sobald ein neuer Auftrag eingeplant ist."
@@ -2561,7 +2561,7 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "stammdaten.mitarbeiterEntfernen",
-   "torOrt": "src/legacy/App.jsx:2412",
+   "torOrt": "src/legacy/App.jsx:2416",
    "eingabe": {
     "maId": "u310-b",
     "name": "U310 Person B",
@@ -4021,7 +4021,7 @@
      "2026-12-18"
     ],
     "wert": "plus (möchte gern arbeiten)",
-    "weg": "Profil › Verfügbarkeit, un clic par jour. Aucune porte de la maison : le gestionnaire d'écran cycVerf (src/legacy/App.jsx:20997) ne fait que setVerf, et setVerf (src/legacy/App.jsx:2032) écrit lui même la clef « state:verf » par spiegelSchreiben. App.cycVerf n'est pas au registre des portes (src/diagnose/gate-sweep.json)"
+    "weg": "Profil › Verfügbarkeit, un clic par jour. Aucune porte de la maison : le gestionnaire d'écran cycVerf (src/legacy/App.jsx:21182) ne fait que setVerf, et setVerf (src/legacy/App.jsx:2036) écrit lui même la clef « state:verf » par spiegelSchreiben. App.cycVerf n'est pas au registre des portes (src/diagnose/gate-sweep.json)"
    },
    "erwartet": {
     "ergebnis": "ok",

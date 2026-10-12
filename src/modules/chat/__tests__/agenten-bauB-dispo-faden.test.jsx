@@ -73,7 +73,16 @@ describe("CHAT · ABC ① — le fil Dispo est le fil du Mitarbeiter", () => {
     const [f] = wochenFaeden(WOCHE);
     const [b] = maBaustellen(DATA, "Dorian Hellmann");
     expect(f.id).toBe(b.id);
-    expect(f.id, "un fil par (semaine, block)").toBe(baustelleKonvId(WOCHE.tag, 0));
+    // 12.10.2026 · n°485 (constat VT2609 n°27) — UN FIL PAR (SEMAINE,
+    // CHANTIER). La règle n'est plus « par block » : deux Kästen du même nom
+    // dans la même semaine partagent le fil du plus petit index, et c'est tout
+    // le correctif du n°27 (deux coéquipiers qui ne se voyaient pas). Ce cas-ci
+    // garde ce qu'il a toujours gardé — la Dispo et le Mitarbeiter ouvrent la
+    // MÊME clef — et sa semaine n'a qu'un Kasten, donc le canonique est le 0.
+    // Le regroupement lui-même est mesuré par
+    // `src/modules/chat/__tests__/n485-ein-faden-pro-baustelle.test.js`.
+    expect(f.id, "un fil par (semaine, chantier) — ici un seul Kasten, donc le 0")
+      .toBe(baustelleKonvId(WOCHE.tag, 0));
   });
 
   it("elle rend TOUTE l'équipe — personne n'y est « moi »", () => {

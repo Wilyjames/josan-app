@@ -464,8 +464,18 @@ describe("TRANSVERSAL · les frontieres nommees, prouvees des deux cotes", () =>
     const src = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
     expect(src).toContain('export const BAUSTELLENFOTOS_KEY = "state:baustellenfotos"');
     await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { fileId: "f", name: "Bild", von: "A" });
-    expect(Object.keys(MEM).filter((k) => k.startsWith("state:")).sort())
-      .toEqual(["state:baustellenfotos", "state:eventlog"]);
+    // 12.10.2026 · n°484 : `state:eventlog_stand` est le total de la fenetre
+    // vive, ecrit par `logEreignis` avec la trace et par personne d'autre
+    // (lib/verlauf.js). Ce que ce cas garde est la FRONTIERE : hors le
+    // journal, ce territoire n'ecrit qu'une seule clef, et c'est elle. On
+    // laisse donc la famille du journal dehors en la nommant, plutot que
+    // d'allonger la liste a chaque membre qu'elle gagne.
+    expect(Object.keys(MEM).filter((k) => k.startsWith("state:"))
+      .filter((k) => !k.startsWith("state:eventlog")).sort())
+      .toEqual(["state:baustellenfotos"]);
+    expect(Object.keys(MEM).filter((k) => k.startsWith("state:eventlog")).sort(),
+      "et du journal, la trace et son compteur — rien de plus")
+      .toEqual(["state:eventlog", "state:eventlog_stand"]);
   });
 
   it("R24 (la camera) : le module ne RECLAME jamais une photo — il accueille celle qu'on lui donne", () => {

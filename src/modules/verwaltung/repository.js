@@ -33,6 +33,10 @@ import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
 import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
+// n°473 : la MEME garde du catalogue que `funktionenBestaetigen` et que
+// l ecran de la Zuordnung — une fonction ecrite ici part au miroir SQL,
+// qui ne connait pas les anciennes graphies (voir le banc n°473).
+import { normCodes } from "../../lib/funktionsliste.js";
 // 05.09.2026 · S23 — la Schulung ne sonnait nulle part. Le payload vit dans
 // `notifications/ereignisse.js` (l'endroit des payloads de la maison), pas
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
@@ -535,10 +539,29 @@ const kv = {
     // sur WARNUNG_STANDARD : une échéance sans alerte serait un piège.
     const warnungTage = warnungTageParsen(
       gereinigt.warnungTage != null ? gereinigt.warnungTage : typ.warnungTage);
+    // n°473 : les graphies que le catalogue ne reconnaît pas, mesurées AVANT
+    // la normalisation — une par une, pour pouvoir les nommer.
+    const verworfen = (Array.isArray(typ.voraussetzungFuerFunktionen) ? typ.voraussetzungFuerFunktionen : [])
+      .filter((x) => !normCodes([x]).length);
     const felder = {
       name: clean(gereinigt.name),
       kategorie: gereinigt.kategorie,
-      voraussetzungFuerFunktionen: Array.isArray(typ.voraussetzungFuerFunktionen) ? typ.voraussetzungFuerFunktionen : [],
+      // n°473 (12.10.2026, constat VT2609 n°56) — LA LISTE PART AU MIROIR,
+      // ELLE SORT DONC D'ICI DANS L'ÉCRITURE DU CATALOGUE. Le miroir SQL
+      // (`funktions_code`, migration 20260911100000) compare par le code à
+      // trois chiffres en tête et NE connaît PAS les anciennes graphies : son
+      // commentaire dit en toutes lettres qu'il compte sur l'application pour
+      // les avoir réécrites avant l'envoi. Ce champ était écrit BRUT : un
+      // « HIBA » saisi ici restait « HIBA » au miroir, que le serveur ne
+      // rapprochait d'aucune fonction, pendant que l'application le lisait
+      // « 375 HIB ». `normCodes` ramène chaque graphie sur son libellé de
+      // catalogue, sans doublon et triée par numéro.
+      //
+      // Rien n'est REFUSÉ ici, et c'est délibéré : un type déjà enregistré
+      // dont une ligne ne désigne plus aucune fonction serait condamné (le
+      // piège du 21.08 sur `kategorie`, juste au-dessus). Ce qui tombe est
+      // donc NOMMÉ au Verlauf (`funktionenVerworfen`) plutôt que tu.
+      voraussetzungFuerFunktionen: normCodes(typ.voraussetzungFuerFunktionen),
       // n°75 : PFLICHT = exigé de tout le monde — un Pflicht-Dokument
       // manquant/abgelaufen bloque le Mitarbeiter pour TOUTES les fonctions.
       //
@@ -583,7 +606,9 @@ const kv = {
       nachher: pflichtGeaendert ? (neu.pflicht ? "Pflicht" : "optional")
         : stufenGeaendert ? stufenNeu + " Tage" : neu.name,
       details: { name: neu.name, kategorie: neu.kategorie, pflicht: !!neu.pflicht,
-        funktionen: neu.voraussetzungFuerFunktionen, warnungTage: neu.warnungTage },
+        funktionen: neu.voraussetzungFuerFunktionen, warnungTage: neu.warnungTage,
+        // n°473 : ce que le catalogue n'a pas reconnu, dit au lieu d'être tu.
+        ...(verworfen.length ? { funktionenVerworfen: verworfen } : {}) },
     });
     return neu;
   },
@@ -1165,6 +1190,70 @@ const kv = {
     return pruefung;
   },
 
+  // ============================================================
+  //  12.10.2026 · n°483 (constat VT2609 n°12) — RÉCLAMER UNE PIÈCE, DEPUIS LÀ
+  //  OÙ ON VOIT QU'ELLE MANQUE.
+  //
+  //  Le geste existait au Datencenter (`datencenterRepository.unterlageAnfordern`)
+  //  et nulle part ailleurs. Or les deux écrans où la Verwaltung VOIT le trou
+  //  sont ses radars et l'Unterlagenkasten : elle lisait « Bahnarzt (fehlt) »
+  //  et devait changer d'écran, retrouver la pièce dans un autre magasin, et
+  //  n'y arrivait pas du tout quand la pièce n'existe pas encore.
+  //
+  //  POURQUOI UNE PORTE ICI, ET PAS UN APPEL À CELLE DU DATENCENTER. Celle-là
+  //  exige un DOCUMENT du centre (`if (!dokId || !maId) return null`, avec
+  //  `herkunft.view === "stamm"`) : sur le radar, la pièce n'existe pas, c'est
+  //  un TYPE qu'on réclame. Fabriquer à la main un document de la forme d'un
+  //  autre module pour appeler sa porte tiendrait jusqu'au premier changement
+  //  de forme. Deux sujets, deux portes ; ce qu'elles partagent est la cloche,
+  //  et sa forme vit dans le module des cloches (`dokumentAngefordertNotif`).
+  //
+  //  ART. 9 DSGVO — LA CLOCHE NE NOMME PAS LE TYPE, et c'est la règle que
+  //  `dokumentPruefen` s'est déjà donnée vingt lignes plus haut : un Attest
+  //  nommé dans une cloche que d'autres relisent rouvrirait la fuite du n°403.
+  //  Elle dit qu'une pièce est attendue ; l'écran de l'homme montre laquelle.
+  //  La note de la Verwaltung, elle, voyage telle quelle : c'est elle qui
+  //  l'écrit, et elle sait ce qu'elle peut écrire.
+  //
+  //  LA MÊME DEMANDE DEUX FOIS NE SE RACONTE PAS DEUX FOIS (bord ① de S68,
+  //  Gate Sweep ⑦) : l'id de la cloche est déterministe, et si la cloche
+  //  posée est identique mot pour mot, on la rend telle quelle sans seconde
+  //  ligne de Verlauf — le dossier ne dira pas « redemandé » pour une demande
+  //  que l'homme n'a jamais reçue une seconde fois.
+  // ============================================================
+  async dokumentAnfordern({ mitarbeiterId, typId, dokumentId = null, akteur = null, notiz = "" } = {}) {
+    const maId = clean(mitarbeiterId);
+    const tId = clean(typId);
+    if (!maId) throw new Error("Mitarbeiter wählen");
+    if (!tId) throw new Error("Dokumenttyp wählen");
+    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    const typ = (S.dokumentTypen || []).find((x) => x && x.id === tId && !x.deletedAt);
+    // On ne réclame pas un papier que le catalogue ne connaît pas : l'homme
+    // recevrait une demande qu'aucun écran ne sait lui montrer.
+    if (!typ) throw new Error("Diesen Dokumenttyp gibt es nicht mehr");
+    const grund = clean(notiz);
+    const glocke = {
+      an: "ma:" + maId, typ: "dokument_angefordert", prioritaet: "wichtig",
+      id: `dokument-angefordert:${maId}:${tId}`,
+      titel: "Dokument angefordert",
+      text: grund || "Die Verwaltung erwartet ein Dokument — bitte in deiner Personalakte hochladen.",
+      ziel: { view: "konto" },
+    };
+    const gestellt = ((await notificationsRepository.meldungenVomTyp([glocke.typ]).catch(() => [])) || [])
+      .find((m) => m && m.id === glocke.id) || null;
+    if (gestellt && gestellt.an === glocke.an && gestellt.text === glocke.text)
+      return { angefordert: true, an: maId, typId: tId, meldung: gestellt, unveraendert: true };
+    await melde(glocke);
+    await spure({ aktion: "dokument_angefordert", akteur: akteur || null,
+      vorher: dokumentId ? "vorhanden" : "fehlt", nachher: "angefordert",
+      grund: grund || null,
+      ref: { mitarbeiterId: maId, typId: tId, ...(dokumentId ? { dokumentId } : {}) },
+      details: { mitarbeiterId: maId, typId: tId, typName: typ.name,
+        ...(dokumentId ? { dokumentId } : {}), ...(grund ? { notiz: grund } : {}) } });
+    try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
+    return { angefordert: true, an: maId, typId: tId };
+  },
+
   /** Pose les types standard UNE FOIS. Auparavant, cette méthode cherchait les
    *  noms à chaque montage et recréait donc un standard supprimé ou renommé au
    *  prochain F5. La version vit dans le même état partagé : une fois le
@@ -1603,6 +1692,10 @@ const kv = {
       // `schulungenKosten` ne savait rien imputer et rien innocenter. Vide =
       // coût général (le cas de la Gruppenschulung S23) ; nommé = ce chantier.
       baustelle: clean(s.baustelle) || null,
+      // n°469 (12.10.2026) : la DURÉE d'une journée de formation. Vide = la
+      // journée du contrat (ce que le Nachweis faisait déjà, en silence) ;
+      // saisie = ce que la formation dure, et la paie la suit.
+      stundenProTag: s.stundenProTag == null || String(s.stundenProTag).trim() === "" ? null : +s.stundenProTag,
       kosten: s.kosten == null || String(s.kosten) === "" ? 0 : +s.kosten,
       // n°72 : le statut de paiement se vérifie — offen tant que personne
       // n'a confirmé le règlement.
@@ -2631,7 +2724,19 @@ const kv = {
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = Array.isArray(S.maFunktionen[maId]) ? S.maFunktionen[maId] : [];
-    const neu = Array.isArray(funktionen) ? funktionen : [];
+    // n°473 (constat VT2609 n°56) — LA ZUORDNUNG PART AU MIROIR, ELLE SE
+    // NORMALISE DONC ICI. `normCodes` ramène « HIBA » sur « 375 HIB », la
+    // seule écriture que `funktions_code` du serveur sait rapprocher. Les deux
+    // appelants d'aujourd'hui (l'écran de la Verwaltung, `funktionenBestaetigen`)
+    // normalisent déjà : pour eux rien ne change, et la garde cesse d'être une
+    // convention entre appelants pour devenir celle de la porte.
+    //
+    // Refuser une liste dont RIEN ne survit est le mot de `funktionenBestaetigen`
+    // (Wortlaut 04.08, « pas de fonction sans code ») ; une liste VIDE reste un
+    // geste légitime, c'est ainsi qu'on déclasse un homme.
+    const roh = Array.isArray(funktionen) ? funktionen : [];
+    const neu = normCodes(roh);
+    if (roh.length && !neu.length) throw new Error("Keine dieser Funktionen steht im Katalog");
     // 17.09.2026 (Gate Sweep ⑦) — reposer la MÊME liste n'est pas une
     // décision : ni écriture, ni ligne de Verlauf (et `planbar` ne bouge pas).
     if (alt.length === neu.length && alt.every((f, i) => f === neu[i])) return neu;
@@ -2649,7 +2754,11 @@ const kv = {
       ref: { mitarbeiterId: maId },
       vorher: alt.join(", ") || "—", nachher: neu.join(", ") || "—",
       details: { mitarbeiterId: maId, vorher: alt, nachher: neu } });
-    return funktionen;
+    // n°473 : ce qui est RENDU est ce qui est ÉCRIT. `return funktionen`
+    // rendait la liste reçue, donc l'appelant qui relisait son propre retour
+    // (la cascade de `funktionenBestaetigen`, la cloche) pouvait parler d'une
+    // graphie que le magasin n'a pas gardée.
+    return neu;
   },
 
   // ---------- PSA & Kleidung : stock EPI ----------
@@ -3067,6 +3176,10 @@ const _verwaltungRepositoryRoh = {
   async dokumentWiederherstellen(args) { return kv.dokumentWiederherstellen(args); },
   // Bloc 9 : contrôle des documents + types nommés de la mission.
   async dokumentPruefen(args) { return kv.dokumentPruefen(args); },
+  // n°483 : la demande d'une pièce ne touche PAS les tables (ni document ni
+  // type ne changent) — elle sonne et elle trace. Le magasin KV la porte,
+  // dans les deux modes.
+  async dokumentAnfordern(args) { return kv.dokumentAnfordern(args); },
   async standardTypenSicherstellen() { return kv.standardTypenSicherstellen(); },
   async dokumentTypenDublettenZusammenfuehren() { return kv.dokumentTypenDublettenZusammenfuehren(); },
   async medizinischOeffnen(args) { return kv.medizinischOeffnen(args); },

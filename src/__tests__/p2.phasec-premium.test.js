@@ -886,7 +886,38 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // document et le banc, et abaisser l un sans l autre ne laisse pas un
     // document en retard — ca laisse un banc rouge que son auteur ne voit
     // pas, parce qu il a mesure la feuille et pas relance le banc.
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1760);
+    // 12.10.2026 · DE 1760 A 1752, phase D du LAUF 4, et LA MEME LECON QUE LE
+    // 08.10, dans l autre sens. Huit couleurs en dur sont parties avec trois
+    // lots de correction du sombre : la copie claire du jeton --tx-muted sur
+    // .sec-sub (84 occurrences a 2,72), le quartier du Wochenplan (trois
+    // regles qui citent desormais --tx-body et --tx-muted, trois reprises
+    // [data-theme=dark] qui repetaient mal ces memes teintes, dont un doublon
+    // divergent et une reprise SOUS le seuil que la mesure d ecran n avait pas
+    // vue, plus la couleur MORTE d une base de .wm-slot-t), et les illisibles
+    // (C.ink, C.ink2, C.red devenus jetons).
+    // J ai mis le DOCUMENT a jour a chaque lot et pas ce banc-ci : je ne
+    // savais pas qu il portait le chiffre, parce que je relancais
+    // p0.design-premium, qui LIT le document, et jamais celui qui l ECRIT en
+    // dur. Le plafond vit a DEUX endroits, exactement comme le commentaire du
+    // 08.10 juste au-dessus le dit, et c est moi qui viens de le repayer.
+    // Mesure du jour sur la tete c043c2f85, formule de ce banc meme : 1752.
+    // 12.10.2026, PLUS TARD · DE 1752 A 1749, phase D, lot des pastilles de
+    // statut et du lien dore. Trois litteraux partent : le fond bleu en dur
+    // de .kf-chip.blau (#E7EEF6) et les deux teintes de la reprise sombre de
+    // .kf-chip.orange (#2E2213, #D9A05B), devenue redondante mot pour mot le
+    // jour ou les cinq modifiers citent les jetons --st-*. Celle qui porte
+    // !important reste : elle traite un style pose EN LIGNE (K-1946), pas la
+    // feuille. Mesure du jour sur la tete cb9541f81 : 1749.
+    // 12.10.2026, ENCORE PLUS TARD · DE 1749 A 1748, et par une voie neuve : un
+    // JETON CREE. L encre qui se lit sur l accent (le brun-noir pose sur le
+    // dore) etait ecrite VINGT-HUIT fois en dur sans avoir de nom. Elle devient
+    // --auf-akzent, declaree une fois (le document le dit : une declaration de
+    // jeton a le droit d ecrire une couleur, c est son travail), et je n ai
+    // converti que les TROIS occurrences que j avais deja touchees aujourd hui :
+    // +1 pour la declaration, -2 pour le segment de date, soit -1 net. Les
+    // vingt-six autres sont un chantier a part, propose et non pris de mon
+    // propre chef. Mesure du jour sur la tete 09568e50a : 1748.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1748);
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui

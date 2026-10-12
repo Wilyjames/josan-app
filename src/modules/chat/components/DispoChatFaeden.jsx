@@ -8,11 +8,18 @@
 //  depuis le chantier — « la Zufahrt est fermée, on fait quoi ? » — attendait
 //  un coup de téléphone que rien ne traçait, ou restait sans réponse.
 //
-//  LA CLÉ DE FIL EST LA MÊME QUE CELLE DU MITARBEITER : `wochenFaeden` rend
-//  `baustelleKonvId(weekTag, block)`, exactement l'id que `maBaustellen`
-//  ouvre. Sans cela, la Disposition écrirait dans un fil parallèle où elle
-//  parlerait toute seule — le pire des deux mondes, puisque l'écran donnerait
-//  l'impression d'avoir répondu.
+//  LA CLÉ DE FIL EST LA MÊME QUE CELLE DU MITARBEITER : `wochenFaeden` et
+//  `maBaustellen` rendent le MÊME id. Sans cela, la Disposition écrirait dans
+//  un fil parallèle où elle parlerait toute seule — le pire des deux mondes,
+//  puisque l'écran donnerait l'impression d'avoir répondu.
+//
+//  12.10.2026 · n°485 (constat VT2609 n°27) — ET CET ID EST CELUI DU CHANTIER,
+//  PLUS CELUI DU KASTEN. Deux Kästen du même nom dans la même semaine (vingt
+//  minutes d'écart d'heure de fin suffisaient) donnaient deux fils côte à côte
+//  dans cette liste, chacun avec la moitié de l'équipe. Ils partagent
+//  désormais le fil du plus petit index, l'équipe est l'union, et le jeton des
+//  heures les dit toutes. Les messages écrits sous les anciens index ne sont
+//  pas déplacés : le repository les lit avec les autres (`fragmenteVon`).
 //
 //  LE DROIT vient de la matrice (`darfDispoChatSchreiben`, logic.js) et il est
 //  tenu DEUX FOIS : ici, pour que la zone de saisie ne se monte pas, et à la

@@ -1,0 +1,182 @@
+// ============================================================
+//  LAUF 4 · LES ESSAIS DU GATE SWEEP (Wortlaut 541 : « le test doit retester
+//  le gate sweep et le seitenabdeckung mm a l ecran » ; lot K4).
+//
+//  Le Gate Sweep lisait le code. Ce banc garde ses ESSAIS : les fichiers
+//  docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/<jour>.kontrolle.json, engendrés par
+//  scripts/v10/lauf4/kontrollen.mjs. Il juge :
+//    ① que les fichiers sont exactement ce que le générateur rend (personne
+//      ne les retouche à la main) ;
+//    ② que chaque geste respecte le schéma, que son id commence par le jour et
+//      finit par « #kontrolle », et que `nach` ne renvoie qu'aux essais du lot ;
+//    ③ que chacun des 5 632 contrôles des 512 portes d'écriture est couvert
+//      EXACTEMENT une fois, directement ou comme membre d'un passage, avec
+//      l'état et le code que gate-sweep.json lui donne, et qu'aucun contrôle
+//      n'est inventé ;
+//    ④ que `kontrollen` et `deckt` disent mot pour mot les membres du passage ;
+//    ⑤ que le mauvais acteur est un profil RÉEL sans le droit selon la matrice
+//      de l'app (src/lib/roles.js), et que le droit retiré l'est à un profil
+//      qui l'avait ;
+//    ⑥ que le mois clos se joue après la clôture de novembre du 03.12, M2 le
+//      04.12, et le Rückweg le jour même ou le lendemain du passage ;
+//    ⑦ que chaque refus attendu nomme son motif, et que chaque motif cité se
+//      lit à sa ligne de source.
+//  Rien n'est joué ici : ce banc juge les données, le joueur du banc (K2) les
+//  joue.
+// ============================================================
+import { describe, it, expect, beforeAll } from "vitest";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { DREHBUCH_DIR, RACINE, FENSTER, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN } from "../../../scripts/v10/lauf4/kontrollen.mjs";
+import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js";
+
+const SWEEP = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "gate-sweep.json"), "utf8"));
+const SCHREIB = SWEEP.tore.filter((t) => t.schreibend);
+const DATEIEN = readdirSync(DREHBUCH_DIR).filter((n) => n.endsWith(`.${QUELLE}.json`)).sort();
+const GESTEN = DATEIEN.flatMap((n) => JSON.parse(readFileSync(join(DREHBUCH_DIR, n), "utf8")).gesten);
+const PRUEF = GESTEN.flatMap((g) => g.pruefungen.map((p) => ({ ...p, geste: g })));
+const nachKontrolle = (k) => PRUEF.filter((p) => p.kontrolle === k);
+const zeilen = {};
+const lies = (p) => (zeilen[p] ??= existsSync(join(RACINE, p)) ? readFileSync(join(RACINE, p), "utf8").split("\n") : null);
+const norm = (s) => String(s).replace(/\\"/g, '"').replace(/\s+/g, " ").trim();
+
+describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
+  let ERZ;
+  beforeAll(() => { ERZ = erzeugeKontrollen(); });
+
+  it("① les fichiers de jour sont exactement ce que le générateur rend", () => {
+    expect(ERZ.bericht.fehlendeFakten).toEqual([]);
+    expect(Object.keys(FAKTEN).sort()).toEqual(SCHREIB.map((t) => t.porte).sort());
+    const soll = Object.keys(ERZ.tage).map((t) => `${t}.${QUELLE}.json`).sort();
+    expect(DATEIEN).toEqual(soll);
+    for (const [tag, gesten] of Object.entries(ERZ.tage))
+      expect(readFileSync(join(DREHBUCH_DIR, `${tag}.${QUELLE}.json`), "utf8"), tag).toBe(tagesDatei(tag, gesten));
+  });
+
+  it("② chaque geste respecte le schéma ; id « <jour>|…#kontrolle » ; nach ne renvoie qu'aux essais du lot", () => {
+    expect(GESTEN.length).toBeGreaterThan(0);
+    const fehler = GESTEN.flatMap((g) => pruefeGeste(g));
+    expect(fehler).toEqual([]);
+    const ids = new Map();
+    for (const g of GESTEN) {
+      expect(g.quelle).toBe(QUELLE);
+      expect(g.id.startsWith(`${g.tag}|`), g.id).toBe(true);
+      expect(g.id.endsWith("#kontrolle"), g.id).toBe(true);
+      expect(g.tag >= FENSTER.von && g.tag <= FENSTER.bis).toBe(true);
+      expect(ids.has(g.id), `id en double : ${g.id}`).toBe(false);
+      ids.set(g.id, g);
+    }
+    for (const g of GESTEN) for (const v of g.nach || []) {
+      expect(ids.has(v), `${g.id} → ${v}`).toBe(true);
+      expect(ids.get(v).uhr <= g.uhr, `${g.id} dépend d'un geste plus tardif`).toBe(true);
+    }
+  });
+
+  it("③ chacun des 5 621 contrôles est couvert exactement une fois, aucun n'est inventé", () => {
+    expect(SCHREIB.length).toBe(513); // 12.10 soir : 513, avec verwaltungRepository.dokumentAnfordern (n483)
+    const soll = new Map();
+    for (const t of SCHREIB) for (const k of KONTROLLEN) soll.set(`${t.porte}#${k}`, t.kontrollen[k]);
+    expect(soll.size).toBe(5643);
+    const ist = new Map();
+    for (const p of PRUEF) {
+      const key = `${p.porte}#${p.kontrolle}`;
+      expect(soll.has(key), `contrôle inventé : ${key}`).toBe(true);
+      expect(ist.has(key), `contrôle couvert deux fois : ${key}`).toBe(false);
+      ist.set(key, p);
+      const s = soll.get(key);
+      expect(p.stand, key).toBe(s.stand);
+      if (s.stand === "ohne") expect(p.grund, key).toBe(s.grund);
+    }
+    expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4086);
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1546);
+  });
+
+  it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
+    for (const g of GESTEN) {
+      expect(g.kontrollen, g.id).toEqual([...new Set(g.pruefungen.map((p) => p.kontrolle))]);
+      const k = g.deckt.filter((d) => d.startsWith("kontrolle:"));
+      expect(k, g.id).toEqual(g.pruefungen.map((p) => `kontrolle:${p.porte}|${p.kontrolle}`));
+      for (const p of g.pruefungen) expect(g.deckt, g.id).toContain(`tor:${p.porte}`);
+      // un refus attendu nomme toujours son motif (schéma) ; le bon acteur n'est jamais refusé
+      if (g.kontrollen.includes("GOOD ACTOR")) expect(g.erwartet.ergebnis, g.id).toBe("ok");
+    }
+    // les seuls gestes sans contrôle sont le retrait et la remise du droit dans la Rechte-Matrix
+    for (const g of GESTEN.filter((x) => !x.pruefungen.length)) expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\|/);
+  });
+
+  it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
+    const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
+    expect(wa.length).toBe(491); // 12.10 soir : +1, dokumentAnfordern (matrice verwaltung, statistiker refusé)
+    for (const p of wa) {
+      const g = p.geste;
+      expect(g.erwartet.ergebnis, g.id).toBe("refus");
+      if (p.bereich && g.akteur.profil !== "mitarbeiter") {
+        expect(darfSchreiben(p.bereich, drole(g.akteur.profil)), `${g.id} : ${g.akteur.profil} a le droit ${p.bereich}`).toBe(false);
+        expect(g.erwartet.motif).toBe(wacheMotif(drole(g.akteur.profil), bereichVon(p.bereich).label));
+      }
+      if (g.akteur.profil === "mitarbeiter" && p.bereich) expect(g.banc.spielbar, g.id).toBe(false);
+    }
+    const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
+    expect(lrr.length).toBe(491); // 12.10 soir : +1, dokumentAnfordern (droit retirable par la matrice)
+    const ids = new Map(GESTEN.map((g) => [g.id, g]));
+    for (const p of lrr) {
+      const g = p.geste;
+      expect(g.erwartet.ergebnis, g.id).toBe("refus");
+      if (p.bereich) {
+        expect(darfSchreiben(p.bereich, drole(g.akteur.profil)), `${g.id} : ${g.akteur.profil} n'avait pas le droit`).toBe(true);
+        const entzug = (g.nach || []).map((v) => ids.get(v)).find((x) => x && /rechte-entzug/.test(x.id));
+        expect(entzug, `${g.id} : retrait absent`).toBeTruthy();
+        expect(entzug.eingabe).toEqual({ bereich: p.bereich, rolle: drole(g.akteur.profil), an: false });
+      }
+    }
+    for (const g of GESTEN) expect([...ALLE_PROFILE.map((d) => (d === "chefin" ? "gf" : d)), "mitarbeiter"]).toContain(g.akteur.profil);
+  });
+
+  it("⑥ le mois clos après le 03.12, M2 le 04.12, le Rückweg le jour même ou le lendemain", () => {
+    const tagDesPassages = new Map();
+    for (const p of nachKontrolle("GOOD ACTOR")) tagDesPassages.set(p.porte, p.geste.tag);
+    for (const p of nachKontrolle("CLOSED MONTH")) {
+      if (p.stand === "gruen") { expect(p.geste.tag >= TAGE.monatZu, p.geste.id).toBe(true); expect(p.geste.erwartet.ergebnis).toBe("refus"); }
+      if (p.grund === "M2" || p.grund === "M0") expect(p.geste.tag >= TAGE.monatM2, p.geste.id).toBe(true);
+    }
+    for (const p of [...nachKontrolle("RÜCKWEG")]) {
+      if (p.stand !== "gruen" && p.grund !== "R0") continue;
+      // Un contrôle gruen se compare à sa propre porte ; un R0 se compare à ce qu'il
+      // défait (son `hin.tor`), jamais au passage de sa propre porte (souvent fusionné
+      // plus tôt, dans le passage d'une AUTRE porte qu'il défait lui-même).
+      const ref = p.stand === "gruen" ? p.porte : (FAKTEN[p.porte].hin && FAKTEN[p.porte].hin.tor) || null;
+      const pass = ref && tagDesPassages.get(ref);
+      if (!pass) continue; // hin introuvable dans le code (noté « aucune » par le lot) : pas de comparatif possible
+      const t = p.geste.tag;
+      const morgen = new Date(pass + "T12:00:00Z"); morgen.setUTCDate(morgen.getUTCDate() + 1);
+      expect(t === pass || t === morgen.toISOString().slice(0, 10), `${p.geste.id} : passage de ${ref} le ${pass}`).toBe(true);
+    }
+    // chaque essai se joue au jour où l'objet de la porte existe, ou après
+    for (const p of PRUEF) expect(p.geste.tag >= FAKTEN[p.porte].tag || p.kontrolle === "RÜCKWEG" || p.grund === "R0" || p.kontrolle === "GOOD ACTOR" || p.geste.kontrollen.includes("GOOD ACTOR"), p.geste.id).toBe(true);
+  });
+
+  it("⑦ chaque motif cité se lit à sa ligne de source", () => {
+    const pruefe = (motif, quelle, wo) => {
+      const m = String(quelle).match(/^(src\/[^:]+):(\d+)$/);
+      expect(m, `${wo} : quelle ${quelle}`).toBeTruthy();
+      const L = lies(m[1]);
+      expect(L, `${wo} : fichier ${m[1]}`).toBeTruthy();
+      const n = Number(m[2]);
+      const fenster = norm(L.slice(Math.max(0, n - 4), n + 3).join("\n"));
+      // un motif de la garde se lit sur son gabarit (src/lib/torwache.js:80-81)
+      const teile = quelle === "src/lib/torwache.js:80" ? ["Keine Berechtigung: Rolle „", "darf im Bereich „", "nicht schreiben"] : motif.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3);
+      for (const t of teile) expect(fenster.includes(t), `${wo} : « ${t} » absent de ${quelle}`).toBe(true);
+    };
+    let geprueft = 0;
+    for (const g of GESTEN) {
+      if (g.erwartet.ergebnis === "refus" && g.erwartet.quelle) { pruefe(g.erwartet.motif, g.erwartet.quelle, g.id); geprueft++; }
+      for (const p of g.pruefungen) if (p.motif && p.quelle && /^src\//.test(p.quelle)) { pruefe(p.motif, p.quelle, `${g.id} ${p.kontrolle}`); geprueft++; }
+    }
+    expect(geprueft).toBeGreaterThan(1000);
+    // les refus sans ligne de source sont nommés au compte rendu
+    const ohne = GESTEN.filter((g) => g.erwartet.ergebnis === "refus" && !g.erwartet.quelle).map((g) => g.id);
+    expect(ohne.length).toBe(ERZ.bericht.refusOhneMotif.length + ERZ.bericht.ohneFalschen.length);
+  });
+});

@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, ankerGegenBanc,
+  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
@@ -79,6 +79,16 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(d.map(schrittArt)).toEqual(["geh", "warte", "klick", "klick", "lies", "doppelklick"]);
     expect(d[2]).toEqual({ klick: "ma-tab-plan", nav: true });
     expect(s[5]).toEqual({ klick: "weiter" });                    // l'original n'est pas touché
+  });
+
+  it("④ bis un geste qui ne nomme que ses ancres se traverse à blanc, et jamais par un clic", () => {
+    const g = { tor: "planungRepository.writeWeek", rezept: { familie: "rz-el-schicht", anker: ["wochenplan.besetzung", "wochenplan.karte"] } };
+    expect(trockenSchritte(g)).toEqual([{ warte: "wochenplan.besetzung" }, { warte: "wochenplan.karte" }]);
+    expect(trockenSchritte(g).some(schreibt)).toBe(false);                 // aucun pas qui agit
+    expect(pruefeSchritte(trockenSchritte(g))).toEqual([]);
+    expect(trockenSchritte({ ...g, anker: ["wochenplan.besetzung", "autre"] }).map((x) => x.warte)).toEqual(["wochenplan.besetzung", "wochenplan.karte", "autre"]);
+    expect(trockenSchritte({ tor: "x.y", rezept: { familie: "f", anker: [] } })).toBe(null);
+    expect(trockenSchritte({ tor: "x.y", rezept: { schritte: [{ klick: "a" }], anker: ["b"] } })).toBe(null);
   });
 
   it("⑤ une ancre que le banc n'a pas rendue arrête la recette avant le premier clic", () => {
@@ -169,14 +179,25 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(() => schirmAdresse("ma/inconnu", "2026-11-26")).toThrow(/onglet du Mitarbeiter sans adresse/);
     // LA FORME DE LA MAISON, telle que les 877 gestes convertis l'écrivent :
     // la vue porte l'adresse, le volet et la précision sont gardés, nommés.
-    expect(schirmForm("durchfuehrung › Zeiterfassung")).toEqual({ kopf: "durchfuehrung", volet: "Zeiterfassung" });
-    expect(schirmForm("defizit (Wirtschaft)")).toEqual({ kopf: "defizit", volet: "Wirtschaft" });
-    expect(schirmForm("antr (KOMMUNIKATION › Anträge)")).toEqual({ kopf: "antr", volet: "KOMMUNIKATION › Anträge" });
-    for (const f of ["ma-tab:plan", "ma-tab-plan", "ma-plan", "ma/plan"]) expect(schirmForm(f), f).toEqual({ kopf: "ma/plan", volet: null });
+    expect(schirmForm("durchfuehrung › Zeiterfassung")).toMatchObject({ kopf: "durchfuehrung", volet: "Zeiterfassung" });
+    expect(schirmForm("defizit (Wirtschaft)")).toMatchObject({ kopf: "defizit", volet: "Wirtschaft" });
+    expect(schirmForm("antr (KOMMUNIKATION › Anträge)")).toMatchObject({ kopf: "antr", volet: "KOMMUNIKATION › Anträge" });
+    for (const f of ["ma-tab:plan", "ma-tab-plan", "ma-plan", "ma/plan"]) expect(schirmForm(f), f).toMatchObject({ kopf: "ma/plan", volet: null });
     expect(schirmAdresse("durchfuehrung › Zeiterfassung", "2026-11-26")).toEqual({ pfad: "/durchfuehrung/kw48-2026", view: "durchfuehrung", volet: "Zeiterfassung" });
     expect(schirmAdresse("ma-tab:antr › Kraftstoff (étape ①)", "2026-11-26")).toEqual({ pfad: "/ma/antr", view: "ma/antr", volet: "Kraftstoff › étape ①" });
     expect(schirmAdresse("plan (Kasten)", "2026-11-26").volet).toBe("Kasten");
-    expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/illisible/);
+    // UN ONGLET NU EST UN ONGLET, POUR QUI N'A QUE DES ONGLETS (mesure du 12.10 :
+    // 804 lectures de Mitarbeiter, contre 751 écrans de bureau qui portent les mêmes mots).
+    expect(schirmAdresse("heute", "2026-11-26", { profil: "mitarbeiter" }).pfad).toBe("/ma/heute");
+    expect(schirmAdresse("plan", "2026-11-26", { profil: "mitarbeiter" }).pfad).toBe("/ma/plan");
+    expect(schirmAdresse("material", "2026-11-26", { profil: "mitarbeiter" }).pfad).toBe("/ma/material");
+    expect(schirmAdresse("plan", "2026-11-26", { profil: "einsatzleiter" }).pfad).toBe("/plan/kw48-2026");
+    expect(schirmAdresse("material", "2026-11-26", { profil: "lohn" }).pfad).toBe("/material/kw48-2026");
+    expect(schirmAdresse("heute", "2026-11-26").pfad).toBe("/heute");          // sans profil, le mot reste une vue
+    expect(schirmForm("heute", { profil: "mitarbeiter" })).toMatchObject({ kopf: "ma/heute", volet: null });
+    expect(schirmForm("loehne", { profil: "mitarbeiter" })).toMatchObject({ kopf: "loehne", volet: null });
+    // ce que l'app ne sait pas adresser jette, et le message dit pourquoi
+    expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/n'est ni un id de vue, ni un titre de vue/);
     expect(() => schirmAdresse("", "2026-11-26")).toThrow(/non nommé/);
     // l'ancre : data-anker, data-testid, id ; et la résolution du LAUF 3 quand elle en a une
     expect(ankerSelektor("bestaetigung.ja", {})).toBe('[data-anker="bestaetigung.ja"],[data-testid="bestaetigung.ja"],#bestaetigung\\.ja');
@@ -187,7 +208,8 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
 
   it("⑨ le README ne nomme aucune option que le code n'a pas, et n'oublie aucune option du joueur", () => {
     const readme = readFileSync(join(ECRAN, "README.md"), "utf8");
-    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs"].map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
+    // tous les outils dont le README fait taper la ligne de commande
+    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs", "pruefen.mjs", "leseplan.mjs"].map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
     const imCode = new Set([...code.matchAll(/"(--[a-z][a-z-]+)"/g)].map((m) => m[1]));
     const imReadme = new Set([...readme.matchAll(/--[a-z][a-z-]+/g)].map((m) => m[0]));
     expect([...imReadme].filter((o) => !imCode.has(o))).toEqual([]);

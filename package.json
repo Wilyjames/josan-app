@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "prepare": "node scripts/githooks-arm.mjs",
     "dev": "vite",
     "build": "vite build && node scripts/ocr-assets.mjs && node scripts/sw-version.mjs",
     "lint": "eslint .",

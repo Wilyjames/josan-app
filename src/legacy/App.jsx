@@ -70,7 +70,8 @@ import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
-import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt } from "../lib/planNachricht.js";
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
+import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
@@ -588,7 +589,7 @@ import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPerson
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
   MaStellungnahme } from "../modules/notation/index.js";
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG } from "../modules/antraege/index.js";
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, antragDetailTeile } from "../modules/antraege/index.js";
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung } from "../modules/anschlaege/index.js";
@@ -609,6 +610,9 @@ import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/sto
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
 import { tutorialAuftrag, tutorialBeenden } from "../modules/tutorial/sitzung.js";
 import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
+// 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré, sous drapeau
+// FERMÉ (josan:tutorial:integriert). Fermé, elle rend null partout.
+import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
 import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js";
@@ -5504,6 +5508,10 @@ function Dispo(props){
             un chantier dont on n'a pas reçu d'avis. */}
         {["plan","bilanz","wa","unbest","fuel","material","ln","durchfuehrung","msgs"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
         <div className="mainbar-tools no-print">
+          {/* 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré de CETTE
+              vue (concept KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md, section 8).
+              Drapeau fermé par défaut : elle rend null, le rendu ne bouge pas. */}
+          <TutorialAnstoss profil={drole} sicht={view} onOeffnen={props.onTutorial}/>
           {/* Sentinelle matériel : émet « Rückgabe fällig » (dernier détenteur +
               Materialwirtschaft) dès qu'un Einsatz fini a du matériel dehors —
               ids déterministes, remplace au lieu d'empiler. Rend null. */}
@@ -5748,6 +5756,11 @@ function Dispo(props){
             la Disposition parlerait toute seule dans un fil parallèle, en
             croyant avoir répondu. Le droit est tenu deux fois : par le
             composant et par la porte.
+            12.10.2026 · n°485 (constat VT2609 n°27) — et cette clé est celle du
+            CHANTIER, plus celle du Kasten : deux Kästen du même nom dans la
+            même semaine partagent le fil du plus petit index, l'équipe est
+            l'union des deux, et les messages des anciens index se lisent avec
+            (`chat/logic.js`, `baustelleFadenGruppen`).
             05.09.2026, S61 — `me={null}` : le bureau écrivait SANS NOM. Le
             composant envoie `vonName: michName || drole`, donc c'était le SLUG
             DU RÔLE (« einsatzleiter ») qui signait la bulle, alors que l'écran
@@ -6015,6 +6028,11 @@ function Dispo(props){
           <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
             baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
+            /* n°471 (Wortlaut 260) : le signataire d'un contrôle de document
+               porte son NOM ENTIER — le profil Dispo, sinon l'adresse du
+               compte. Même source que l'`unterzeichner` de PhaseCTor ; un rôle
+               ne signe jamais, et `akteur` juste au-dessus en est un. */
+            unterzeichner={unterzeichnerName(props.account?.email,props.dispoProfiles)}
             weeks={data.weeks} qualis={props.qualis}
             onVorschauAktion={(a)=>go(a.ziel)} personZiel={personZiel}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
@@ -12607,6 +12625,80 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // « Alle erinnern » du board : un refus ne se relance pas, il se remplace.
   const unbest=names.filter(n=>zustandVon(n).offen>0);
   const curOk=cur?istGruen(cur):false;
+  // ============================================================
+  //  12.10.2026 — LE PLAN EN IMAGE. Wilfrid : « qu'ils reçoivent plutôt une
+  //  image avec tout, là ils ont rapidement l'info ». L'image est peinte du
+  //  MÊME modèle que le texte (`planModell`), dans la langue de la fiche.
+  //  WhatsApp ne prend pas d'image par un lien wa.me : au téléphone, le
+  //  partage du système l'emporte (on y choisit le contact).
+  //
+  //  12.10.2026 (soir) — MESURÉ CHEZ WILFRID, À L'APPLICATION WHATSAPP DE
+  //  WINDOWS : « WhatsApp sans image, avec un texte lunaire … même le texte
+  //  n'a pas d'émoticône ». Le lien wa.me ouvrait l'application avec le texte
+  //  d'accompagnement (routes en longues URL), et le passage par Windows y
+  //  perd les émoticônes. Son choix : « le bon chat + Ctrl+V ». Au PC le clic
+  //  copie donc l'image (ou le texte formaté) et ouvre le chat du BON numéro
+  //  SANS texte ; la consigne reste affichée sous les boutons. Coller garde
+  //  l'image, les émoticônes et la mise en forme. Sans presse-papiers,
+  //  l'image se télécharge.
+  // ============================================================
+  const[vorschau,setVorschau]=useState("text");
+  const[bild,setBild]=useState(null); // { fuer, blob, url }
+  const curSprache=cur?spracheVon(data.stammdaten,cur):"";
+  // l'état de chaque réponse vient du MÊME juge que les pastilles de la liste
+  // et que le board (`best.statusMap`) : l'image n'affirme jamais un vert
+  // que le tri-état ne porte pas.
+  const curStatus=(e)=>(best.statusMap.get(e.id)||{st:"offen"}).st;
+  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten,{statusVon:curStatus}):null;
+  const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
+  // le texte complet et l'état des réponses disent tout ce que l'image
+  // dessine : si l'un change, l'image aussi
+  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}`:"";
+  useEffect(()=>{
+    if(!curModell){setBild(null);return undefined;}
+    let weg=false;
+    const T=curSprache?(s)=>ttFor(curSprache,s):tt;
+    planBildBlob(curModell,T).then(blob=>{if(weg)return;
+      setBild(alt=>{if(alt&&alt.url)URL.revokeObjectURL(alt.url);return{fuer:bildFuer,blob,url:URL.createObjectURL(blob)};});})
+      .catch(e=>console.warn("[wa] Plan-Bild",e));
+    return()=>{weg=true;};
+  },[bildFuer]);
+  const bildBereit=!!(bild&&bild.fuer===bildFuer);
+  const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+  const[kopiertHinweis,setKopiertHinweis]=useState(null); // { fuer, text }
+  const gesendet=()=>setWaState({...waState,[curKey]:new Date().toISOString()});
+  const amTelefon=()=>typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+  // le chat du BON numéro, sans texte : ce qui part est collé (Strg+V)
+  const chatOeffnen=()=>window.open(waLink(curTel,""),"_blank","noopener");
+  const hinweisZeigen=(text)=>{setKopiertHinweis({fuer:cur,text});toast(text);};
+  const bildSenden=async()=>{
+    if(!bildBereit)return;
+    const datei=new File([bild.blob],`Einsatzplan-KW${curModell.kw}-${cur.replace(/[^\p{L}\p{N}]+/gu,"_")}.png`,{type:"image/png"});
+    if(amTelefon()&&navigator.canShare&&navigator.canShare({files:[datei]})){
+      try{await navigator.share({files:[datei],text:curBegleit});gesendet();}
+      catch(e){if(!e||e.name!=="AbortError")console.warn("[wa] Teilen",e);}
+      return;}
+    let kopiert=false;
+    try{if(navigator.clipboard&&window.ClipboardItem){
+      await navigator.clipboard.write([new window.ClipboardItem({"image/png":bild.blob})]);kopiert=true;}}
+    catch{/* presse-papiers refusé : l'image se télécharge */}
+    if(!kopiert)ladeBild(datei);
+    chatOeffnen();
+    gesendet();
+    hinweisZeigen(kopiert?tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.")
+      :tt("Bild heruntergeladen — im WhatsApp-Chat anhängen und senden."));};
+  // le texte formaté, même geste au PC ; au téléphone le lien wa.me garde
+  // ses émoticônes et part tel quel
+  const textSenden=async(ev)=>{
+    if(amTelefon()){gesendet();return;}
+    ev.preventDefault();
+    let kopiert=false;
+    try{if(navigator.clipboard){await navigator.clipboard.writeText(curMsg);kopiert=true;}}catch{/* refusé : le lien porte le texte */}
+    if(!kopiert){window.open(waLink(curTel,curMsg),"_blank","noopener");gesendet();return;}
+    chatOeffnen();
+    gesendet();
+    hinweisZeigen(tt("Text kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden."));};
   return(<div className="wax">
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
@@ -12651,8 +12743,14 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
               title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")}
               onClick={()=>go("unbest")}>💬 {tt("Rückmeldung erfassen")}</button>}
             <button className="btn-ghost sm" onClick={()=>copy(curMsg)}>{tt("Kopieren")}</button>
-            <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a></div>
+            <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={textSenden}>{I.send}<span>WhatsApp</span></a>
+            <button className="btn-wa" disabled={!bildBereit} onClick={bildSenden}
+              title={tt("Plan als Bild: am Handy über Teilen, am PC kopiert und im Chat einfügen.")}>
+              🖼 <span>{bildBereit?tt("Als Bild senden"):tt("Wird geladen …")}</span></button></div>
         </div>
+        {/* 12.10.2026 — la consigne reste là le temps de coller : un toast
+            disparaît pendant que WhatsApp s'ouvre. */}
+        {kopiertHinweis&&kopiertHinweis.fuer===cur&&<div className="hint wax-kopiert no-print">📋 {kopiertHinweis.text}</div>}
         {/* S03 — le retrait JOUR PAR JOUR. Il n'apparaît que pour le rôle qui
             a le droit d'écrire dans « bestaetigung » ; les autres ne voient
             pas un bouton qui les refuserait. */}
@@ -12668,7 +12766,16 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
                 onClick={()=>tagRuecknahme(z)}>{tt("↩ Tag zurücknehmen")}</button>
             </div>))}
         </div>}
-        <div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>
+        {/* 12.10.2026 — l'aperçu montre ce qui part : le texte, ou l'image. */}
+        <div className="wax-vorschau no-print">
+          <button className={"btn-ghost sm"+(vorschau==="text"?" on":"")} onClick={()=>setVorschau("text")}>{tt("Text")}</button>
+          <button className={"btn-ghost sm"+(vorschau==="bild"?" on":"")} onClick={()=>setVorschau("bild")}>🖼 {tt("Bild")}</button>
+        </div>
+        {vorschau==="bild"
+          ?<div className="wax-phone">{bildBereit
+            ?<img className="wax-bild" src={bild.url} alt={`${tt("Vorschau")} · ${cur}`}/>
+            :<div className="hint">{tt("Wird geladen …")}</div>}</div>
+          :<div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>}
       </div>
     </div>:<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}</div>);
 }
@@ -13062,7 +13169,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
           return(<div key={a.id} className="antrag-row">
             <span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
             <div className="antrag-body"><div className="antrag-t"><b>{a.name}</b> · {tt(M.label)}</div>
-              <div className="antrag-d">{a.detail}</div>
+              {/* n°475 (constat VT2609 n°10) : le TYPE est une clef de
+                  dictionnaire, le texte de l'homme n'en est pas une. */}
+              <div className="antrag-d">{(()=>{const d=antragDetailTeile(a);
+                return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>
               <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
               {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
                   que cette absence va toucher, et ce qu'on peut y faire.
@@ -14131,13 +14241,13 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // reçu hors app, qui garde sa trace `akzeptanzZurueck`. Mesuré sur le
   // staging (B05 · 06.10) : la ligne s'affichait « HOCHGELADEN » alors que
   // rien n'avait jamais été déposé.
-  const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("fehlt")}</span>;
-    if(rec.st==="geprueft")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ geprüft")}{rec.fileId?"":tt("· digital")}</span>;
-    if(rec.st==="abgelehnt")return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("abgelehnt")}</span>;
-    if(rec.st==="digital")return<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>;
-    if(rec.st==="whatsapp")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ per WhatsApp erhalten")}</span>;
-    if(rec.st==="excel")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ liegt vor (Excel/WhatsApp)")}</span>;
-    return<span className="wchip" style={{background:C.amberSoft,color:C.amber}}>{tt("hochgeladen")}</span>;};
+  const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip red">{tt("fehlt")}</span>;
+    if(rec.st==="geprueft")return<span className="wchip green">{tt("✓ geprüft")}{rec.fileId?"":tt("· digital")}</span>;
+    if(rec.st==="abgelehnt")return<span className="wchip red">{tt("abgelehnt")}</span>;
+    if(rec.st==="digital")return<span className="wchip blue">{tt("digital erfasst")}</span>;
+    if(rec.st==="whatsapp")return<span className="wchip green">{tt("✓ per WhatsApp erhalten")}</span>;
+    if(rec.st==="excel")return<span className="wchip green">{tt("✓ liegt vor (Excel/WhatsApp)")}</span>;
+    return<span className="wchip amber">{tt("hochgeladen")}</span>;};
   // Verlauf über alle Wochen
   const verlauf=[];
   data.weeks.forEach((w,i)=>{w.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||("Baustelle "+(bi+1));
@@ -16941,10 +17051,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="b" style={{fontSize:"var(--fs-lg)"}}>{r.title}</span>
               <span className="fns">{r.wtag} · {dateLabel(r.von)}–{dateLabel(r.bis)} · {[...r.kunden].join(", ")||"—"} · {anrArr.join(", ")||tt("ohne A-Nr.")} · {(r.net/60).toFixed(1)} h</span>
               <span className="grow"/>
-              <span className={"wchip"} style={r.ein>0?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
+              <span className={"wchip "+(r.ein>0?"green":"amber")}>
                 {r.ein>0?`⬇ ${euro(r.ein)}`:tt("noch ohne Erlös")}</span>
               <span className="wchip" style={{background:"#EEF1F5",color:C.ink2}}>⬆ {euro(ausT)}</span>
-              <span className="wchip" style={gwB>=0?{background:"#E9F3EA",color:C.green}:{background:C.redSoft,color:C.red}}>
+              <span className={"wchip "+(gwB>=0?"green":"red")}>
                 {gwB>=0?tt("Gewinn"):tt("Verlust")} {euro(gwB)}</span>
             </div>
             {(kastenStorno||manuStorno.length>0)&&<div className="bst-storno">
@@ -16971,7 +17081,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   if(setKasten(r,v))toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:"Rechnungs-Nr. entfernt");
                   else e.target.value=kastenNr;}}/>
               {kastenStorno?<span className="wchip red">{tt("⚠ Nr.")} {kastenNr} {tt("STORNIERT (")}{kastenStorno.status}{tt(") — bitte ändern")}</span>
-                :reg?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>
+                :reg?<span className="wchip green">
                   {tt("✓ im Register:")} {euro(reg.eingNetto)} {tt("eingegangen")}{reg.offen>0.005?` · ${euro(reg.offen)} offen`:""} · {reg.status||"—"}</span>
                 :kastenNr?<span className="wchip red">{tt("Nr.")} {kastenNr} {tt("nicht im Register")}</span>:null}
               {doppeltMit.length>0&&<span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {doppeltMit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
@@ -16995,7 +17105,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr} stornoNr={stornoNr}
               reSync={reSync} reQuellen={reQuellen} kastenNr={kastenNr} auditManuell={auditManuell}/>
             {manuelle.length>0&&<div className="bst-r"><span className="fns">{tt("Manuell erfasst:")}</span>
-              {manuelle.map(m=><span key={m.id} className="wchip" style={stornoNr(m.nr)?{background:C.redSoft,color:C.red}:m.bezahlt?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
+              {manuelle.map(m=><span key={m.id} className={"wchip "+(stornoNr(m.nr)?"red":m.bezahlt?"green":"amber")}>
                 {tt("Nr.")} {m.nr||"—"} · {euro(m.betrag)} · {stornoNr(m.nr)?tt("⚠ STORNIERT — ändern"):(m.bezahlt?tt("bezahlt"):tt("offen"))}
                 <button className="linkbtn" style={{marginLeft:6,fontSize:"var(--fs-xxs)"}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.map(x=>x.id===m.id?{...x,bezahlt:!x.bezahlt}:x)})}>{m.bezahlt?tt("→ offen"):tt("→ bezahlt")}</button>
                 <button className="edp-del" style={{fontSize:"var(--fs-sm)"}} onClick={()=>{
@@ -17135,7 +17245,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         <div key={a.id} className="drow"><span className="mono">{a.monatlich?tt("monatlich"):a.datum}</span>
           <span className="b w150">{a.typ}</span>
           <span className="fns">{a.funktion||""}{a.funktion&&a.baustelle?" · ":""}{a.baustelle||""}</span>
-          {gedeckt(a)&&<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("→ Deckungs-Vergleich")}</span>}
+          {gedeckt(a)&&<span className="wchip green">{tt("→ Deckungs-Vergleich")}</span>}
           <span className="grow fns">{a.notiz}</span><span className="b">{euro(a.betrag)}</span>
           <button className="edp-del" onClick={()=>setFin({...F,ausgaben:F.ausgaben.filter(x=>x.id!==a.id)})}>{tt("×")}</button></div>))
         :<Empty>{tt("Noch keine Ausgaben erfasst.")}</Empty>}
@@ -19329,6 +19439,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       <div className="mahead-r">
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
         {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>
+        {/* 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré de CET
+            onglet, sous drapeau fermé (rend null tant que la bascule ne
+            s'ouvre pas, concept KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md). */}
+        <TutorialAnstoss profil="mitarbeiter" sicht={tab} onOeffnen={onTutorial}/>
         <JosanWahl className="lang-sel ma-lang" disabled={nurLesen}
           title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Sprache / Language")} value={me?.sprache||"de"}
           onChange={e=>{if(nurLesen)return sperrHinweis();const v=e.target.value;
@@ -19626,14 +19740,36 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
   // n°303 : le signalement part sous SON nom (`${name}: …`) chez la Verwaltung
   // et l'Einsatzleitung. L'adresse et le contact, eux, restent affichés.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
+  // ============================================================
+  //  12.10.2026 · n°476 (constat VT2609 n°75) — L'ÉCRAN NE DISAIT RIEN
+  //  PENDANT L'ENVOI, ET LE BOUTON RESTAIT OUVERT.
+  //
+  //  Entre le clic sur « Melden » et le toast, l'écriture part chez la
+  //  Verwaltung et l'Einsatzleitung. Rien ne le disait : sur un téléphone en
+  //  chantier, le temps d'un aller-retour est celui d'un second appui — et le
+  //  second appui rouvrait le dialogue, donc envoyait un SECOND signalement
+  //  pour le même problème. Deux flambeaux pour un chauffage en panne, et la
+  //  Verwaltung ne sait pas lequel est le vrai.
+  //
+  //  Deux gardes, parce que ce sont deux instants : `sendetRef` tient le
+  //  GESTE ENTIER (le dialogue puis l'écriture), donc deux appuis n'ouvrent
+  //  qu'un dialogue ; `sendet` tient l'ÉCRITURE seule, et c'est elle que le
+  //  bouton dit, avec le mot que la maison emploie déjà ailleurs
+  //  (« Wird gesendet … », l'Anfrage du Kraftstoff et le dépôt d'un Antrag).
+  // ============================================================
+  const sendetRef=useRef(false);
+  const [sendet,setSendet]=useState(false);
   const problemMelden=async()=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+    if(sendetRef.current)return;
+    sendetRef.current=true;
     const a=await frage({titel:tt("Problem in der Unterkunft melden"),gefahr:false,
       text:uh?uh.unterkunft.name:undefined,
       eingabe:{label:"Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …)",pflicht:true,mehrzeilig:true},
       okLabel:tt("Melden")});
-    if(!a.ok)return;
+    if(!a.ok){sendetRef.current=false;return;}
     const text=a.text;
+    setSendet(true);
     try{await unterkunftProblemMelden({unterkunftId:uh?uh.unterkunft.id:null,
       text:`${name}: ${text}`},name);
       // n°53 (suite) : la liste des destinataires a changé — le message doit
@@ -19643,7 +19779,23 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
       // mensonge silencieux.
       toast&&toast("✓ "+tt("Gemeldet — informiert:")+" "
         +UNTERKUNFT_PROBLEM_EMPFAENGER.map(d=>tt(DROLE_LABEL[d]||d)).join(", "));}
-    catch(e){toast&&toast(tt(e.message),"err");}};
+    catch(e){toast&&toast(tt(e.message),"err");}
+    // Le verrou se relâche dans les DEUX cas : sur un refus l'homme doit
+    // pouvoir corriger et renvoyer, et un verrou qui ne se rouvre jamais est
+    // une seconde panne (le mot du dépôt d'un Antrag, 05.09).
+    finally{sendetRef.current=false;setSendet(false);}};
+  /** Le bouton, écrit une fois pour les deux cas (avec et sans logement).
+   *
+   *  Son `title` couvre les DEUX refus, et c'est la garde S38 de la maison qui
+   *  l'exige (« un bouton qui refuse doit dire pourquoi ») : la vue empruntée
+   *  dit son mot (n°303, par `gesperrt`), et l'envoi en vol dit le sien. Un
+   *  bouton fermé sans motif est le défaut n°54, et il se mesure au banc
+   *  `audit-knopf-ohne-grund` — qui m'a pris la main dans le sac. */
+  const problemKnopf=()=>(
+    <button className="btn-ghost sm" {...gesperrt} disabled={sendet||!!gesperrt.disabled}
+      title={sendet?tt("Wird gesendet …"):(gesperrt.title||"")}
+      data-anker="ma-unterkunft-problem" onClick={problemMelden}>
+      {sendet?"⏳ "+tt("Wird gesendet …"):"⚠ "+tt("Problem melden")}</button>);
   return(<Sec n="🏠" t={tt("MEINE UNTERKUNFT")}
     sub={tt("Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung.")}>
     {/* 05.09 · FORME — LE CHARGEMENT DISAIT UNE CHOSE FAUSSE. Tant que la
@@ -19664,15 +19816,11 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
           {u.baustelle&&<span>🏗 {u.baustelle}</span>}
           {u.kontakt&&<span>☎ {u.kontakt}</span>}
         </div>
-        <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-ghost sm" {...gesperrt} onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
-        </div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>);})()
       :<div>
         <div className="hint">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>
-        <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-ghost sm" {...gesperrt} onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
-        </div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>}
   </Sec>);
 }
@@ -19723,6 +19871,32 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       ?<div className="skel-karte" aria-hidden="true">
         <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
       :meine.length?meine.map(f=>{const binFahrer=ich(f.fahrer);
+      // ============================================================
+      //  12.10.2026 · n°481 (constat VT2609 n°23) — UN ÉQUIPAGE « PROBLEM »
+      //  ROULE ENCORE : IL A SEULEMENT PERDU QUELQU'UN.
+      //
+      //  « ✓ Ich komme » et « ↩ Doch nicht mitfahren » ne se montaient que
+      //  pour `f.status === "Bestätigt"`. Dès qu'UN passager se décommandait,
+      //  la pièce passait en « Problem » — et le conducteur et l'AUTRE
+      //  passager perdaient du même coup le droit de dire qu'ils viennent, ou
+      //  de reprendre leur engagement. Le refus d'un homme retirait la parole
+      //  aux deux autres, alors que ce sont justement eux que la Planung doit
+      //  entendre pour savoir si la voiture part.
+      //
+      //  Les deux portes, elles, n'ont JAMAIS regardé le statut (elles ne
+      //  gardent que le mois clos et l'existence de la pièce) : le bouton ne
+      //  promet donc aucune écriture qui serait refusée. C'était l'écran, et
+      //  lui seul, qui fermait la porte.
+      //
+      //  Et la carte nomme enfin CELUI QUI S'EST DÉCOMMANDÉ, avec son motif :
+      //  la pastille rouge « Problem » disait qu'il se passait quelque chose
+      //  sans dire quoi, et c'est la moitié du constat qui restait ouverte.
+      // ============================================================
+      const lebt=f.status==="Bestätigt"||f.status==="Problem";
+      const abgesprungen=[
+        ...Object.values(f.absagen||{}).map(x=>({...x,art:"absage"})),
+        ...Object.values(f.empfangZurueckgezogen||{}).map(x=>({...x,art:"zurueck"})),
+      ].filter(x=>x&&(x.name||x.grund));
       return(<div key={f.id} className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
           <span className="grow"/>
@@ -19739,9 +19913,16 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
             ?<span>🧑‍🤝‍🧑 {tt("Mitfahrer")}: {(f.mitfahrer||[]).map(m=>m.name).join(", ")||"—"}</span>
             :<span>👤 {tt("Fahrer")}: {(f.fahrer||{}).name||"—"}</span>}
         </div>
+        {/* n°481 : la pastille rouge disait qu'il se passe quelque chose sans
+            dire quoi. Le nom et le motif viennent des portes qui les ont
+            écrits (`absagen`, `empfangZurueckgezogen`) — rien n'est deviné. */}
+        {!!abgesprungen.length&&
+          <div className="warnrow" data-anker="ma-fg-abgesprungen">
+            ↩ {tt("Abgesagt")}: {abgesprungen.map(x=>`${x.name||"—"}${x.grund?` (${x.grund})`:""}`).join(" · ")}
+            {" — "}{tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</div>}
         <div className="kf-lt-akt" style={{marginTop:8,flexWrap:"wrap",gap:6}}>
           {/* §22 : confirmer la réception — « je sais, je viens ». */}
-          {!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
+          {!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&
             <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
               if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
               try{await fahrgemeinschaftenRepository.empfangBestaetigen(f.id,{maId:me?.id,name},name);
@@ -19763,7 +19944,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
               bouton ne se monte pas (le `typeof` ci-dessous) — un bouton qui
               promet une écriture qui n'aura pas lieu est pire que pas de
               bouton. ============================================================ */}
-          {!!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
+          {!!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&
             typeof fahrgemeinschaftenRepository.empfangZurueckziehen==="function"&&
             <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
               if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
@@ -20466,9 +20647,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 // LN. L'ancre stable, elle, ne dépend d'aucune langue.
                 return(<div className="mc-ln no-print" data-testid="mc-ln-nachweis">
                   <span className="fns" style={{fontWeight:800}}>{tt("📄 LN:")}</span>
-                  {rec?(rec.st==="geprueft"?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ geprüft")}</span>
+                  {rec?(rec.st==="geprueft"?<span className="wchip green">{tt("✓ geprüft")}</span>
                     :rec.st==="abgelehnt"?<span className="wchip red">{tt("abgelehnt")}{rec.motiv?": "+rec.motiv:""}</span>
-                    :rec.st==="digital"?<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>
+                    :rec.st==="digital"?<span className="wchip blue">{tt("digital erfasst")}</span>
                     :<span className="wchip amber">{tt("hochgeladen ✓")}</span>):<span className="fns">{tt("fehlt")}</span>}
                   {/* 04.09.2026, règle (1) — A1-14. Ce justificatif SERT À LA PAIE
                       et partait sans un mot. Mot à saisir + phrase d'irréversibilité. */}
@@ -20966,7 +21147,11 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
     {meine.length?<div className="antr-list" data-testid="antr-meine">{meine.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;
       return(<div key={a.id} className="antr-item">
         <span className="antrag-ic sm" style={{background:M.c}}>{M.ic}</span>
-        <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{a.detail}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von}→${a.bis||a.von}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div>
+        {/* n°475 (constat VT2609 n°10) : l'homme a choisi son type dans SA
+            langue ; il le relit dans SA langue. Le texte qu'il a écrit, lui,
+            ne passe par aucun dictionnaire. */}
+        <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{(()=>{const d=antragDetailTeile(a);
+          return <>{d.art?tt(d.art):""}{d.text}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von}→${a.bis||a.von}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div>
         {/* 05.09.2026 · décision 15 — le seul état dont le nom-machine n'est
             pas un mot allemand. Les cinq autres (« eingereicht », « genehmigt »
             …) sont des clefs i18n depuis toujours ; « rueckfrage » ne l'est

@@ -77,7 +77,10 @@ import { sGet, sSet, DEMO, istGlobalDemo, istKollision } from "./storage.js";
 // (`verlauf.js`), une FAMILLE de clefs dont le nombre de membres n'est écrit
 // nulle part : la sauvegarde et la sortie d'usine la demandent à la source.
 import { logEreignis, akteurPerson, verlaufAkteur, verlaufListe,
-  archivScheiben, EVENTLOG_ARCHIV_STAND_KEY } from "./verlauf.js";
+  archivScheiben, EVENTLOG_ARCHIV_STAND_KEY,
+  // 12.10.2026 · n°484 — la fenêtre vive du journal est elle aussi en tranches
+  // de jour : même famille, même traitement qu'au 08.10 pour l'archive.
+  liveScheiben, EVENTLOG_STAND_KEY } from "./verlauf.js";
 // 12.09.2026 : la forme de reference du tiroir des finances (kostenmodell est
 // une LISTE, margeZiel vaut 20) — pour que les replis de la remise a zero ne
 // s ecartent pas de ce que le reste de l app attend.
@@ -341,6 +344,13 @@ export const ZUSATZ_BACKUP_KEYS = [
   //  Dans la SAUVEGARDE, PAS dans `STATE_KEYS` : la sortie d'usine et
   //  l'effacement des protocoles le remettent à zéro par leur propre passe.
   "state:eventlog_archiv_stand",
+  // 12.10.2026 · n°484 — ET LE COMPTEUR DE LA FENÊTRE VIVE, pour la même
+  // raison, mot pour mot : les tranches de la fenêtre entrent dans la photo
+  // par `liveScheiben` (sammleBackup) ; leur compteur est une clef unique et
+  // se range ici. Hors de la photo, une restauration rendrait les tranches de
+  // la sauvegarde avec le compteur de la maison écrasée, et la borne se
+  // croirait déjà atteinte sur une fenêtre désormais vide.
+  "state:eventlog_stand",
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */
@@ -773,6 +783,16 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
         + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues)");
     }
     for (const z of zeilen) keys[z.key] = z.wert;
+    // n°484 — ET LES TRANCHES DE LA FENÊTRE VIVE, pour la même raison, mot
+    // pour mot : une tranche hors de la photo serait un journal perdu à la
+    // restauration, et une sauvegarde qui se dit complète sans l'être est
+    // pire qu'une sauvegarde refusée.
+    const live = await liveScheiben();
+    if (live.abgeschnitten) {
+      throw new Error("sauvegarde refusée : les tranches de la fenêtre vive du "
+        + "journal dépassent le plafond de lecture du serveur (" + live.zeilen.length + " lues)");
+    }
+    for (const z of live.zeilen) keys[z.key] = z.wert;
   }
 
   // Audit 23.07 — un backup « complet » perdait chats, pièces jointes et
@@ -887,7 +907,14 @@ export function backupGewicht(bk) {
   // app VIDEE + une ligne de plus pesait PLUS que la photo pleine — et le second clic ecrasait la premiere
   // (banc R26 ⒝⒞). Le poids compare les DONNEES, pas le journal qui les raconte.
   if (!(bk && typeof bk === "object" && !Array.isArray(bk))) return -1;
-  const keys = bk.keys && typeof bk.keys === "object" ? Object.fromEntries(Object.entries(bk.keys).filter(([k]) => k !== "state:eventlog")) : bk.keys;
+  // 12.10.2026 · n°484 : le journal n'est plus UNE clef (la fenêtre vive
+  // s'écrit par tranches de jour, avec son compteur). Ce que cette mesure
+  // écarte est le JOURNAL, quelle que soit la forme où il dort — sinon le
+  // poids d'une photo se remettrait à grandir à chaque geste, et le défaut que
+  // la ronde 7 a payé reviendrait par la porte des tranches.
+  const keys = bk.keys && typeof bk.keys === "object"
+    ? Object.fromEntries(Object.entries(bk.keys).filter(([k]) => !String(k).startsWith("state:eventlog")))
+    : bk.keys;
   return inhaltsGewicht(keys, 1);
 }
 
@@ -1292,6 +1319,18 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
     }
     for (const z of zeilen) await sSet(z.key, []);
     await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
+    // n°484 — ET LES TRANCHES DE LA FENÊTRE VIVE, sinon l'effacement ment de
+    // la même façon : l'écran d'historique se rouvrirait plein après un geste
+    // qui promet le vide. Le compteur repart à zéro avec elles.
+    const live = await liveScheiben();
+    if (live.abgeschnitten) {
+      throw new Error("effacement refusé : les tranches de la fenêtre vive du "
+        + "journal dépassent le plafond de lecture du serveur ("
+        + live.zeilen.length + " lues) ; en effacer une partie laisserait un "
+        + "journal à moitié vide sans le dire");
+    }
+    for (const z of live.zeilen) await sSet(z.key, []);
+    await sSet(EVENTLOG_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
   }
   const m = await sGet("state:material", {});
   await sSet("state:material", { ...(m || {}), audit: [] });
@@ -1611,6 +1650,13 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
         + "lecture : certaines ne seront pas remises à l'état de la photo");
     }
     for (const z of zeilen) if (!(z.key in keys)) plan.push([z.key, []]);
+    // n°484 : et celles de la fenêtre vive, même raisonnement.
+    const live = await liveScheiben();
+    if (live.abgeschnitten) {
+      console.warn("[backup] tranches de la fenêtre vive au-delà du plafond de "
+        + "lecture : certaines ne seront pas remises à l'état de la photo");
+    }
+    for (const z of live.zeilen) if (!(z.key in keys)) plan.push([z.key, []]);
   } catch (e) {
     console.warn("[backup] tranches du journal archivé non lues ; "
       + "celles qui sont postérieures à la photo restent en place", e);

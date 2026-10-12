@@ -11,7 +11,7 @@
 //  CE BANC LE PROUVE sur les gestes d'essai de src/__tests__/lauf4/fixtures/
 //  (14 le 26.11, 4 le 27.11 ; l'Einsatzleitung pose, le Mitarbeiter confirme,
 //  la Lohn saisit, contrôle et relit, la GF accorde, trois refus attendus
-//  sous un mauvais rôle), puis sur les deux gestes du Drehbuch du 26.11
+//  sous un mauvais rôle), puis sur le Drehbuch RÉEL du 26.11
 //  (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.v3.json).
 //
 //  CE QUE LE BANC TROUVE N'EST PAS EFFACÉ POUR QU'IL SOIT VERT. Les écarts de
@@ -30,6 +30,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { istKomponentenTor } from "../../../scripts/v10/lauf4/banc/tore.mjs";
 import { tagSpielen, gestenLaden, beweisDatei, schnappschussDatei, schnappschussLesen, schnappschussBauen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
 import { zustandSetzen, zustandNehmen, fussabdruck, unterschiede } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -46,7 +47,17 @@ const BEFUNDE = {
   // La pose d'une Schicht n'écrit aucune ligne d'acte : la trace « schicht_zugewiesen »
   // est écrite par l'écran (src/legacy/App.jsx:9518), pas par la porte ; le Gate Sweep
   // dit AUDIT vert sur la foi de la trace de fusion (src/data/repositories/planung.js:845).
-  "2026-11-26|einsatzleiter|schicht-setzen|M01-B05": ["AUDIT"],
+  //
+  // 12.10.2026 — CE CONSTAT NE SE MESURAIT PLUS SUR LE BON GESTE. Depuis que
+  // l'essai AUDIT se déclare injouable quand la porte n'a RIEN écrit
+  // (pruefer.mjs, « un geste sans effet n'a rien à tracer »), les deux poses
+  // de 13:00-19:00 sont sorties du constat : le plan du J0 porte DÉJÀ ces deux
+  // Schichten à cette heure-là (le sol planifie jusqu'au 26.11), si bien que
+  // la fusion réécrivait une semaine identique — rien n'était posé, donc rien
+  // n'était à tracer, et le vert de `M01-B05` dit exactement cela.
+  // Le constat lui-même n'a pas bougé d'un mot : il se mesure désormais sur
+  // une pose RÉELLE (`M03-B01` à 20:00-23:00, une Schicht que le J0 ne porte
+  // pas), et c'est elle qui montre le journal muet.
   "2026-11-26|einsatzleiter|schicht-setzen|M03-B01": ["AUDIT"],
   // Deux saisies du même Bürotag, en vol ou rejouées, font deux lignes payables :
   // la porte n'a aucune garde de doublon (src/modules/lohn/buero.js:226-229).
@@ -59,13 +70,12 @@ const BEFUNDE = {
   "2026-11-26|einsatzleiter|durchfuehrung|M01": ["CLOSED MONTH"],
 };
 
-let J0 = null; let TAG1 = null; let TAG2 = null;
+let TAG1 = null; let TAG2 = null;
 
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] });
   // Sans état fourni : le joueur bâtit lui-même le J0 et en laisse l'instantané.
   TAG1 = await tagSpielen({ tag: "2026-11-26", dirs: [FIXTURES], aus: AUS });
-  J0 = schnappschussLesen(schnappschussDatei(AUS, FENSTER.j0)).zustand;
   TAG2 = await tagSpielen({ tag: "2026-11-27", dirs: [FIXTURES], aus: AUS });
 }, 300000);
 afterAll(() => {
@@ -95,7 +105,7 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
         expect(fehlKontrollen(z), z.id).toEqual([...bekannt].sort());
       } else expect(z.verdict, `${z.id} : ${z.motif}`).toBe("PASS");
     }
-    expect(TAG1.summe).toEqual({ PASS: 9, FAIL: 5 });
+    expect(TAG1.summe).toEqual({ PASS: 10, FAIL: 4 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
@@ -225,47 +235,101 @@ describe("LAUF 4 · banc · l'instantané et le jour suivant", () => {
   });
 });
 
-describe("LAUF 4 · banc · les deux gestes du Drehbuch du 26.11", () => {
-  const IDS = ["2026-11-26|mitarbeiter|schicht-bestaetigen|M01", "2026-11-26|mitarbeiter|vorschuss-antrag|M01"];
+describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () => {
+  // 12.10.2026 : la conversion du lot K5 a remplacé les deux gestes d'exemple
+  // du 26.11 par le jour entier. Le cas qui mesurait ces deux gestes se taisait
+  // donc en silence (`it.runIf`), et un cas muet finit par valoir un faux vert :
+  // il est remplacé par la mesure du jour RÉEL, qui est ce que la phase C doit
+  // savoir. Le jour se joue UNE fois, ici, et les cas le relisent.
   const dreh = liesDrehbuch(DREHBUCH_DIR);
-  const zwei = IDS.map((id) => dreh.gesten.find((g) => g.id === id)).filter(Boolean);
-  const da = zwei.length === 2;
+  const eigene = dreh.gesten.filter((g) => g.tag === "2026-11-26");
+  let R = null; let parVerdict = null;
 
-  it.runIf(da)("① joués dans le monde où l'Einsatzleitung a posé la Schicht : la porte accepte, les ancres du Drehbuch n'existent pas dans l'app", async () => {
-    const { gesten } = gestenLaden([FIXTURES]);
-    const pose = gesten.find((g) => g.id === "2026-11-26|einsatzleiter|schicht-setzen|M01-B05");
-    const r = await tagSpielen({ tag: "2026-11-26", gesten: [{ ...pose, kontrollen: [] }, ...zwei], aus: join(TMP, "dreh-essai"), start: J0, schreiben: false });
-    const [, g1, g2] = r.zeilen;
-    expect(g1.id).toBe(IDS[0]);
-    expect(g1.ergebnis.erhalten).toBe("ok");
-    expect(g1.lesen.map((l) => l.gelesen.zustand)).toEqual(["bestätigt", "bestätigt"]);
-    // « schicht-karte » : la pièce rendue (SchichtBestaetigung) porte `bestaetigung.zeile`.
-    expect(g1.lesen[0].balisage).toMatchObject({ gerendert: true, anker: false });
-    expect(g1.lesen[0].balisage.motif).toMatch(/schicht-karte/);
-    expect(g1.verdict).toBe("FAIL");
-    expect(fehlKontrollen(g1)).toEqual(["DOUBLE CLICK"]);
-    expect(g2.verdict).toBe("NICHT_SPIELBAR");
-    expect(g2.motif).toMatch(/porte de la demande de Vorschuss/);
-  }, 120000);
-
-  it("② le Drehbuch seul, depuis le J0 : chaque geste du 26.11 reçoit sa ligne, et le comparateur classe le jour", async () => {
+  beforeAll(async () => {
     // Sans état fourni : le joueur part de l'instantané du J0 du dossier, ou le bâtit et l'y laisse.
-    const r = await tagSpielen({ tag: "2026-11-26", dirs: [DREHBUCH_DIR], aus: AUS_DREHBUCH });
+    R = await tagSpielen({ tag: "2026-11-26", dirs: [DREHBUCH_DIR], aus: AUS_DREHBUCH });
+    parVerdict = {};
+    for (const z of R.zeilen) (parVerdict[z.verdict] = parVerdict[z.verdict] || []).push(z);
+  }, 300000);
+
+  it("① le Drehbuch du jour est lu sans faute, et chaque geste reçoit sa ligne de preuve", () => {
+    expect(dreh.fehler).toEqual([]);
+    expect(eigene.length).toBeGreaterThan(300);
     expect(existsSync(schnappschussDatei(AUS_DREHBUCH, FENSTER.j0))).toBe(true);
-    const eigene = dreh.gesten.filter((g) => g.tag === "2026-11-26");
-    expect(r.zeilen.map((z) => z.id).sort()).toEqual(eigene.map((g) => g.id).sort());
-    for (const z of r.zeilen) expect(["PASS", "FAIL", "MONDE", "NICHT_SPIELBAR", "FEHLER"]).toContain(z.verdict);
-    if (da && eigene.length === 2) {
-      // L'exemple de forme : la Schicht que M01 confirme n'est posée par personne
-      // dans le Drehbuch, le monde du J0 ne la porte pas.
-      expect(r.zeilen.map((z) => z.verdict)).toEqual(["MONDE", "NICHT_SPIELBAR"]);
+    expect(R.zeilen.map((z) => z.id).sort()).toEqual(eigene.map((g) => g.id).sort());
+    for (const z of R.zeilen) {
+      expect(["PASS", "FAIL", "MONDE", "NICHT_SPIELBAR", "FEHLER"], z.id).toContain(z.verdict);
+      expect(z.motif, z.id).toBeTruthy();
+      expect(Number.isInteger(z.dauer_ms)).toBe(true);
     }
-    const { v, datei } = vergleichLaufen({ tag: "2026-11-26", drehbuch: DREHBUCH_DIR, banc: beweisDatei(AUS_DREHBUCH, "2026-11-26"),
-      ecran: join(TMP, "pas-d-ecran.jsonl"), aus: AUS_DREHBUCH });
+  });
+
+  it("② le joueur RESPECTE ce que le Drehbuch déclare injouable, et nomme à part les gestes d'ÉCRAN", () => {
+    const deklariert = eigene.filter((g) => g.banc && g.banc.spielbar === false).map((g) => g.id).sort();
+    expect(deklariert.length).toBeGreaterThan(0);
+    const ns = parVerdict.NICHT_SPIELBAR || [];
+    // ① Chaque geste déclaré injouable l'est resté, avec LE motif du Drehbuch.
+    const parId = new Map(ns.map((z) => [z.id, z]));
+    for (const id of deklariert) {
+      const z = parId.get(id);
+      expect(z, `${id} déclaré injouable et pourtant joué`).toBeTruthy();
+      expect(z.motif, id).toBe(eigene.find((x) => x.id === id).banc.motif);
+    }
+    // ② Les AUTRES ne sont JAMAIS un rouge d'outil : chacun porte l'une des
+    // TROIS causes que le joueur sait nommer, et aucune autre (12.10.2026) —
+    //   · le `tor` est une fonction de COMPOSANT (PascalCase, crochet
+    //     `useXxx`) : elle n'est pas appelable hors de l'app ;
+    //   · la porte lit le NAVIGATEUR (`window`, `localStorage`) : elle ne vit
+    //     pas dans le monde MEM ;
+    //   · l'EINGABE ne dit pas ce que la porte exige (« km: nach Tacho » n'est
+    //     pas un relevé) : le geste retourne au lot qui l'a écrit.
+    const CAUSES = [
+      { re: /fonction d'un composant de l'app.*se joue à l'écran/, tor: true },
+      // Un nom que seul un `.jsx` définit : le fichier est nommé dans le motif.
+      { re: /est définie dans un composant de l'app \(src\/.*\.jsx\)/, tor: false },
+      { re: /ne vit que dans le navigateur/, tor: false },
+      { re: /ne nomme pas|ne nomme ni|n'invente pas|ne dit pas/, tor: false },
+    ];
+    const schirm = ns.filter((z) => !deklariert.includes(z.id));
+    for (const z of schirm) {
+      const c = CAUSES.find((x) => x.re.test(String(z.motif || "")));
+      expect(c, `${z.id} · ${z.tor} · ${z.motif}`).toBeTruthy();
+      if (c.tor) expect(istKomponentenTor(z.tor), `${z.id} · ${z.tor}`).toBe(true);
+    }
+    expect(schirm.length).toBeGreaterThan(0);
+  });
+
+  it("③ ce que le joueur ne sait pas encore jouer est NOMMÉ, geste par geste et par cause", () => {
+    const fehler = parVerdict.FEHLER || [];
+    // Un FEHLER est une faute d'OUTIL ou de conversion : il doit toujours dire laquelle.
+    for (const z of fehler) expect(z.motif, z.id).toMatch(/porte|eingabe|lecteur|relire|fonction|exporte|introuvable|invalide/i);
+    // Les causes, regroupées : c'est le chiffre que la phase C lit.
+    const cause = (m) => /porte inconnue du Gate Sweep/.test(m) ? "porte hors du registre"
+      : /n'exporte pas|n'est pas une fonction|fichier de porte introuvable/.test(m) ? "porte introuvable dans son fichier"
+      : /l'eingabe ne se construit pas/.test(m) ? "eingabe non convertible en arguments"
+      : /ne sait pas relire/.test(m) ? "lecteur absent pour un écran"
+      : "autre";
+    const parCause = {};
+    for (const z of fehler) parCause[cause(z.motif)] = (parCause[cause(z.motif)] || 0) + 1;
+    expect(parCause.autre || 0).toBe(0);
+    const schirmTore = (parVerdict.NICHT_SPIELBAR || []).filter((z) => /se joue à l'écran/.test(z.motif)).length;
+    console.log(`[LAUF 4 · banc · Drehbuch réel 26.11] ${R.zeilen.length} gestes en ${R.dauer.gesten_ms} ms · `
+      + `gestes d'écran ${schirmTore} · `
+      + Object.entries(parVerdict).map(([v, l]) => `${v} ${l.length}`).sort().join(" · ")
+      + ` | causes des FEHLER : ${Object.entries(parCause).map(([c, n]) => `${c} ${n}`).join(" ; ")}`);
+  });
+
+  it("④ le comparateur classe le jour entier et écrit son VERGLEICH", () => {
+    const { v, datei } = vergleichLaufen({ tag: "2026-11-26", drehbuch: DREHBUCH_DIR,
+      banc: beweisDatei(AUS_DREHBUCH, "2026-11-26"), ecran: join(TMP, "pas-d-ecran.jsonl"), aus: AUS_DREHBUCH });
     expect(existsSync(datei)).toBe(true);
     expect(v.gesten).toHaveLength(eigene.length);
-    if (da && eigene.length === 2) expect(v.gesten.map((x) => x.stand)).toEqual(["M", "OFFEN"]);
-  }, 120000);
+    // Aucun geste du jour n'échappe au classement, et la somme se tient.
+    const somme = Object.values(v.summe).reduce((a, b) => a + b, 0);
+    expect(somme).toBe(eigene.length);
+    // Un geste que le banc n'a pas pu jouer n'est jamais un PASS du comparateur.
+    expect(v.summe.PASS).toBeLessThanOrEqual((parVerdict.PASS || []).length);
+  });
 });
 
 describe("LAUF 4 · banc · la durée", () => {

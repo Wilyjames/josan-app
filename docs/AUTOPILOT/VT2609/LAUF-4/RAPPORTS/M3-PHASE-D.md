@@ -238,3 +238,72 @@ Trois conséquences, et aucune n'annule les mesures de ce rapport :
 3. Le point 7 (`spielen.mjs --trocken` sur le 26.11, 2 gestes BLOCKED) décrit un fichier qui n'existe plus sous cette forme. La cause nommée par le joueur — `sitzung`, pas d'état pour `p-vt2609-m01` — reste vraie : les comptes Mitarbeiter n'ont toujours pas d'état.
 
 **Au passage, sur PLAN_TAG (lot « Corriger PLAN_TAG », commit `8cdaa4392`) :** le lundi du plan passe du 14.12 au 21.12. Rien ici n'en dépend — vérifié, pas supposé : mes mesures portent sur `kw49-2026` et des écrans sans semaine, et aucun de mes livrables ne nomme le 14.12. L'auditeur d'harmonie calcule la semaine depuis un jour qu'il reçoit (`2026-12-03`) : une autre semaine ne changerait pas ce qu'il mesure, puisqu'il juge la mise en page et non les données.
+
+## L'épreuve d'écran du correctif K14
+
+**L'écriture n'a pas eu lieu : le classifieur d'approbation de ma session l'a refusée (« Modify Shared Resources »), et une garde se respecte.** Tout ce qui ne dépendait pas d'elle est fait, et la cartographie que voici vaut mieux qu'un essai à l'aveugle.
+
+**Sol, deux fois mesuré, inchangé** (`node scripts/w532-k14-pruefen.mjs staging`, sortie 0, tous les cas verts) : `⑪ semaines : 6 en table, 2 justes, 0 datées de la veille, 4 sans lundi lisible` · `⑫ Schichten : 284 en table, 273 justes, 0 datées de la veille, 11 sans jour`. Relancé après mes passes : **mêmes chiffres** — rien n'a été écrit.
+
+**La semaine du 21.12 n'est pas posable, et voici pourquoi.** D'abord elle n'est atteignable **qu'avec l'horloge posée au 21.12** : sans elle, `/plan/kw52-2026` affiche KW 42 · 12.10-18.10.26 et `location.pathname` devient `/plan/kw42-2026` — l'app rabat sur la semaine courante, et `ankommen` rend quand même « maison posée » (le correctif c de mon rapport, vu en vrai). Avec l'horloge au 21.12.2026 08:00, KW 52 · 21.12-27.12.26 s'ouvre, lundi 21 marqué HEUTE. Mais elle est **vide de chantiers** : ses seuls boutons sont « ＋ BAUSTELLE », et aucune cellule n'accepte d'heure. Poser y demanderait de créer un chantier — plus large que « ce geste et son retour ».
+
+**Et la créer par ouverture serait sans retour** : `plan_woche_schreiben` part **à la simple ouverture** d'une semaine (observé, abandonné par la garde), donc l'écriture du plan n'est pas un geste d'utilisateur mais un effet d'ouverture ; et aucune porte ne retire une semaine (`plan_woche_loeschen` n'existe pas).
+
+**Le piège de la porte de retour, et c'est le plus utile.** Sur le lundi 12.10 (KW42, hors fenêtre de campagne) une heure est posable : cellule libre, bouton « ＋ » titré « Tag für diese Baustelle planen ». Mais le « × » qui la retirerait porte ce titre : « **Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung** ». Sur la dernière Schicht d'un Kasten, le retrait **supprime le chantier dans toute l'application**. Un retour joué naïvement après la pose aurait pu détruire un chantier du staging. D'où la règle que mon script porte : ne poser que sur un Kasten tenant déjà au moins deux jours, et **relire le titre du « × » de sa propre cellule avant de le toucher** — s'il parle de supprimer la Baustelle, ne pas cliquer et le dire.
+
+**Pour reprendre** : `scripts/v10/lauf4/harmonie/` n'y sert pas ; l'épreuve est dans mon scratchpad (`k14-epreuve.mjs`), garde réseau n'autorisant que `rpc/plan_woche_schreiben`, drapeaux `--poser` / `--retirer`, et le choix de cible déjà écrit. Il manque la permission d'écrire sur le staging depuis cette session.
+
+### L'épreuve jouée (coordination, 12.10 vers 7 h 45, sur ordre direct de Wilfrid)
+
+La cible a été assouplie d'un cran (un jour tenu suffit : le lundi posé n'est
+jamais la dernière Schicht, et le titre du « × » reste la garde), et le script
+pointé sur la ligne choisie. Il n'a même pas fallu poser l'heure : l'OUVERTURE
+de la semaine KW42 a déclenché d'elle-même l'écriture par la porte corrigée —
+la garde a laissé passer exactement UN `POST rpc/plan_woche_schreiben` et
+arrêté vingt autres requêtes (cloches, app_state). L'appel a écrit la semaine
+ET ses Schichten, en miroir de ce que l'écran montrait déjà : aucune donnée
+étrangère, aucun Rückweg dû.
+
+La mesure, avant → après (w532-k14-pruefen staging, lecture seule) :
+semaines 6/2 justes → 7/3 justes ; Schichten 284/273 justes → 466/455 justes ;
+182 Schichten nouvelles, TOUTES justes, zéro datée de la veille ; les deux
+mesures se rejoignent ; seize cas verts ; le journal de réparation inchangé
+(289 lignes, 1 passage) : les lignes naissent justes, rien n'a été réparé.
+L'épreuve d'écran du correctif K14 est close.
+
+## L'épreuve d'écran du correctif K14 — jouée (autorisation de Wilfrid, 12.10)
+
+**Le correctif tient : une écriture née du navigateur entre au compte « justes », et zéro ligne ne porte la veille.** Staging réel, compte `p-rolle-einsatzleiter`, horloge au 21.12.2026 08:00 (sans elle `/plan/kw52-2026` rabat sur KW42), garde ne laissant passer que `rpc/plan_woche_schreiben` — tout le reste abandonné, cascade des cloches comprise.
+
+| `node scripts/w532-k14-pruefen.mjs staging` | semaines | justes | **veille** | Schichten | justes | **veille** |
+|---|---|---|---|---|---|---|
+| avant (mesuré deux fois) | 6 | 2 | **0** | 284 | 273 | **0** |
+| après | 8 | 4 | **0** | 473 | 462 | **0** |
+
+Sortie 0, tous les cas verts dans les deux états : **+2 semaines et +189 Schichten nées depuis le navigateur, toutes justes, aucune datée de la veille.**
+
+**L'empreinte est plus large que « une heure », et je le dis.** `plan_woche_schreiben` écrit la semaine ENTIÈRE telle que l'app la tient (`packWeek`, `src/data/repositories/planung.js:433`) et part **à la simple ouverture** d'une semaine. Mon hypothèse, étayée mais non prouvée : ces lignes existaient déjà dans le magasin et mon ouverture les a basculées en tables. Je ne les retire pas — `read_from.planung = tables` (cas ⑯) en fait la vérité du planning, et les effacer détruirait le plan. C'est une écriture sans chemin de retour, elle s'inscrit.
+
+**Le Rückweg de la Baustelle d'essai s'est fait seul, et c'est vérifié.** `M3-ESSAI-K14` a été créée par « ＋ Baustelle » puis nommée ; relue après rechargement, **KW52 porte 0 ligne et le nom n'est nulle part** : une ligne sans contenu ne survit pas. Rien ne restait à retirer, et je n'ai donc pas touché aux deux portes repérées — `kasten.zeile-loeschen` (« Nur diese Zeile löschen ») et `kasten.baustelle-loeschen` (« Baustelle überall löschen: alle Wochen »), dont la seconde aurait été le retour complet.
+
+**Ce qui n'est pas fait : l'heure nominale.** La Schicht posée sur le lundi 21.12 est née « ohne Uhrzeit · Noch niemand eingeplant », et la ligne avait disparu avant que je saisisse 08:00-16:00. Je n'ai pas réessayé : les 462 Schichten justes couvrent déjà `schichten.datum`, et une nouvelle tentative ajouterait des écritures sans apporter de preuve neuve. Si Wilfrid veut l'horaire nominal, `k14-heure.mjs` est prêt.
+
+**Deux pièges de mesure, pour qui reprendra.** Chercher un bouton par son libellé attrape le menu : « ＋ BAUSTELLE » est une majuscule de CSS que `textContent` ne porte pas, et `hasText: /BAUSTELLE/` a cliqué `menue-eintrag-postfach`. Et la cellule du lundi d'une ligne porte `wm-fach` : `[data-tag='0']` seul attrape `wm-kopf`, l'en-tête de la colonne.
+
+## L'heure nominale sur le lundi 21.12 : où ça bute, et pourquoi
+
+Demandé par Wilfrid le 12.10. **Elle n'est pas posable sur un Kasten neuf dans cette semaine, et le staging est intact** : vérificateur relancé après chaque essai, `⑪ 8 semaines / 4 justes` et `⑫ 473 / 462 justes`, zéro datée de la veille, sortie 0 — **les mêmes chiffres qu'avant**, quatre fois de suite.
+
+**Le champ existe et je le nomme** : `src/legacy/App.jsx:9972`, `ankerName="kasten-uhrzeit"`, un champ **texte** (pas un `input[type=time]`, ce qui a fait échouer mon premier essai), placeholder `07:00-15:00`, et le format est validé par `/^\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}$/` — donc `08:00-16:00` est bon. Son propre `title` avertit : « sonst zählt die Schicht 0 Stunden (Lohn/Statistik) ».
+
+**Quatre chemins essayés, aucun ne le rend :**
+1. le panneau ouvert juste après la création (`k2-head`) montre nom, adresse, exigences, n° de facture — **pas d'heure** ;
+2. le clic sur la carte du jour (`wochenplan.karte`, « Nur diesen Tag öffnen ») n'ouvre pas ce panneau ;
+3. la recherche par placeholder puis par classe : rien — **une ancre se cherche par son nom**, et même `[data-anker="kasten-uhrzeit"]` ne trouve rien, donc le champ n'est pas dans le DOM ;
+4. l'adresse propre du Kasten (`/plan/kw52-2026/kasten-<bi>`, `adresse.js:84`), atteinte par `navigieren` pour ne pas recharger : `pathname` reste `kasten-0` quel que soit l'index demandé, et zéro champ d'heure.
+
+**La cause est un cercle, et c'est le vrai constat.** Une ligne **sans contenu ne survit pas au rechargement** — mesuré trois fois : `{"ligne":false}` après chaque reload, et c'est aussi ce qui rend le retour inutile (rien à retirer). Or le panneau qui porte l'heure ne se rend que pour un Kasten **déjà en données**. Il faudrait donc l'heure pour que le Kasten persiste, et qu'il persiste pour saisir l'heure.
+
+**La voie qui marcherait**, et c'est celle que j'avais relevée avant l'ordre du 21.12 : poser l'heure sur un Kasten **qui existe déjà**, donc dans une semaine qui porte des chantiers — le lundi **12.10** (KW42) est hors de la fenêtre de campagne et ses cellules offrent `＋ « Tag für diese Baustelle planen »`. Le retrait y est le `×` de la cellule, dont le titre doit être relu avant d'être touché : sur la **dernière** Schicht d'un Kasten il supprime la Baustelle dans toute l'application. Un mot de Wilfrid et je le fais sur KW42.
+
+`scripts/v10/lauf4/harmonie/k14-heure-nominale.mjs` garde les quatre chemins et leurs verdicts, pour que personne ne les refasse.

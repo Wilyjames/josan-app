@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -513,6 +513,107 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(B.delta.kosten, "variante B : le staging de septembre paie moins que le sol").toBeLessThan(0);
     expect(BPlus.lohnTotal).not.toBe(B.lohnTotal);
     // Le monde suivant repart sans taux daté (welt.js remet le moteur à rien).
+    // 12.10.2026 · LAUF 4 — LES SEPT JOURS D'HIVER DE K8. Mesurés sur le monde du 16.12 (que les
+    // variantes viennent de rebâtir : on le refait, pour ne mesurer ni un taux ni un barème de variante).
+    const WH = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.winterTage = await winterTageMessen(WH);
+    for (const t of DATENSATZ.woche3.winterTage) {
+      const x = o.winterTage.tage[t.datum];
+      expect(x.feiertagImSol, `${t.datum} : le monde ne porte aucun Feiertag`).toBe(false);
+      expect(x.lohn, `${t.datum} : aucun euro de Schicht hors fenêtre`).toBe(0);
+      if (x.schichtenImPlan) expect(x.davonUnbestaetigt, `${t.datum} : le plan du nouvel Auftrag n'est pas confirmé`).toBe(x.schichtenImPlan);
+    }
+    expect(o.winterTage.fzRegel, "la règle FZ reste active à 125 % : c'est le calendrier qui est vide").toEqual({ proz: 125, aktiv: true });
+    expect(Object.values(o.winterTage.tage).filter((x) => x.schichtenImPlan).length, "trois jours d'hiver portent le plan de B08").toBe(3);
+
+    // 12.10.2026 · LAUF 4 — LES NEUF GESTES DES SEPT JOURS D'HIVER (K8) : ce que chaque contrôle
+    // attend AU PASSAGE, mesuré par les portes qu'ils nomment. Monde jetable (il écrit).
+    const WG = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.winterGesten = await winterGesteMessen(WG);
+    const wg = o.winterGesten;
+    expect(wg["2026-12-24"].isoWoche, "le 24.12.2026 est dans la semaine 52").toBe(52);
+    expect(wg["2026-12-24"].feiertageImSol, "le monde ne porte aucun Feiertag").toEqual([]);
+    expect(wg["2026-12-25"].feiertagTage, "aucune catégorie Feiertag au 25.12").toBe(0);
+    expect(wg["2026-12-26"].feiertagBetrag, "aucun jour férié payé en décembre").toBe(0);
+    expect(wg["2026-12-31"].isoWoche, "la semaine du 28.12.2026 est la 53 : 2026 a 53 semaines ISO").toBe(53);
+    expect(wg["2027-01-04"].urlaub.uebernommen, "le passage d'année ne reporte QUE la poche de l'année qui s'ouvre, et elle est vide").toBe(0);
+    expect(wg["2027-01-04"].urlaub.nachher.jahr, "le compte reste donc celui de 2026").toBe(2026);
+    expect(wg["2027-01-04"].azkDezember.neu, "l'AZK Vormonat de janvier 2027 doit égaler ce NEU de décembre").toBe(-186.8);
+    expect(wg["2027-01-06"].freigabe.ergebnis).toBe("accepté");
+    expect(wg["2027-01-06"].abschluss.ergebnis, "au 06.01.2027 décembre est un mois passé").toBe("accepté");
+    expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
+    expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
+    expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 12.10.2026 · LAUF 4 — LA DÉCISION SUIVIE : mon sol fait foi, K7 déplace ses gestes d'argent.
+    // L'oracle garde la LISTE mesurée aujourd'hui, pour que le banc sache reconnaître un geste
+    // NOUVEAU. Il ne fige pas le NOMBRE : zéro sera juste aussi, le jour où K7 aura bougé.
+    o.k7Konflikt = k7KonfliktLesen();
+    const kk = o.k7Konflikt;
+    expect(kk.dateien.length, "les sept jours de la troisième semaine de K7 sont lus").toBe(7);
+    for (const g of kk.gesten) {
+      expect(["B03", "B08"], `${g.id} : un chantier que la décision ne nomme pas`)
+        .toContain(g.baustelle);
+      expect(g.grund, `${g.id} : chaque geste trouvé dit pourquoi il contredit`).toBeTruthy();
+    }
+    // 12.10.2026 au soir — la décision S'EXÉCUTE : K7 a bougé ses gestes B03, il ne reste que B08
+    // (dont le plan définitif du 14.12, confirmé par Wilfrid : « je confirme le geste de K7 »).
+    // L'égalité stricte disait « les deux chantiers, et eux seuls » ; la loi vraie est le
+    // SOUS-ENSEMBLE des chantiers que la décision nomme — zéro restera juste aussi.
+    for (const b of Object.keys(kk.jeBaustelle))
+      expect(DATENSATZ.woche3.k7Entscheidung.zuBewegen.baustellen, `${b} : un chantier que la décision ne nomme pas`).toContain(b);
+
+    // 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, SUR UN MONDE JETABLE (il clôt, rouvre et rattache).
+    // L'oracle attend ce que l'app FAIT : la période qui FINIT dans un mois clos PASSE.
+    // Monde NEUF : les gestes d'hiver ci-dessus ont déjà clos décembre sur le monde précédent,
+    // et `schliessen` d'un mois déjà clos refuse. Sans ce monde neuf, la mesure dirait « refusé ».
+    await mondeMitLohn(DATENSATZ.periode.bis);
+    o.monatsverriegelung = await verriegelungMessen();
+    const mv = o.monatsverriegelung;
+    expect(mv.vorher, "au 16.12 novembre est clos depuis le 03.12, décembre est courant, octobre n'a jamais été clos dans ce monde")
+      .toEqual({ "2026-10": false, "2026-11": true, "2026-12": false });
+    expect(mv.bueroImGeschlossenenMonat.ergebnis, "① le verrou du Büro refuse un Bürotag rattrapé dans novembre clos").toBe("refusé");
+    expect(mv.bueroImGeschlossenenMonat.motif, "et il nomme son mois").toMatch(/2026-11/);
+    expect(mv.oktoberOeffnenWieImDrehbuch.ergebnis,
+      "② tel que le Drehbuch l'écrit le geste REFUSE : rien ne clôt octobre, et on ne rouvre pas un mois ouvert").toBe("refusé");
+    expect(mv.oktoberOeffnenWieImDrehbuch.motif).toMatch(/nicht geschlossen/);
+    expect(mv.fehlenderSchritt.ergebnis, "le geste qui manque au Drehbuch : clore octobre d'abord").toBe("accepté");
+    expect(mv.oktoberOeffnen.ergebnis, "② rejoué sur l'état qu'il présuppose, le master rouvre octobre avec son motif").toBe("accepté");
+    expect(mv.endetImGeschlossenenMonat.ergebnis,
+      "③ classe A : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140)").toBe("accepté");
+    expect(mv.zeitraumImDepot, "et le dépôt garde le Leistungszeitraum tel qu'il a été saisi")
+      .toEqual({ bestaetigt: true, nr: "RE-VT2609-9005", betrag: 21000, von: "2026-10-28", bis: "2026-11-30" });
+    expect(mv.zuordnungAufheben.ergebnis, "④ le Rückweg retire le rattachement").toBe("accepté");
+    expect(mv.oktoberSchliessen.ergebnis, "⑤ octobre est reclos").toBe("accepté");
+    expect(mv.nachher, "le jour laisse octobre et novembre clos, décembre ouvert")
+      .toEqual({ "2026-10": true, "2026-11": true, "2026-12": false });
+    expect(mv.serverFunktion.monatImText,
+      "⑥ classe C : la fonction serveur du rattachement n'a aucun verrou de mois").toBe(0);
+    expect(mv.beginntImGeschlossenenMonat.ergebnis, "⑦ témoin contraire : un DÉBUT dans le mois clos refuse").toBe("refusé");
+    expect(mv.beginntImGeschlossenenMonat.motif).toMatch(/geschlossen/);
+
+    // 12.10.2026 · LAUF 4 — LES SEPT ÉCHÉANCES DES FICHES ÉTRANGÈRES (J0-WELT.json, mesurées au
+    // staging). L'oracle attend leurs sept avis `dokument_ablauf` : sans eux, la phase F les lirait
+    // comme autant de défauts. Le lecteur ÉCRIT les avis : monde jetable, puis le monde est rebâti.
+    const WA = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.dokumentAblauf = await dokumentAblaufMessen(WA, DATENSATZ.periode.bis);
+    const ech = DATENSATZ.stagingPersonen.dokumentEcheancen;
+    expect(o.dokumentAblauf.fremdeFichen.anzahl, "un avis par échéance mesurée au staging").toBe(ech.length);
+    for (const x of o.dokumentAblauf.fremdeFichen.je) expect(x.avis, `${x.fiche} · ${x.echeance}`).toBe(1);
+    expect(o.dokumentAblauf.welt.je.map((x) => x.maId), "et les deux pièces des quinze qui expirent dans la fenêtre").toEqual(["m06", "m12"]);
+    expect(o.dokumentAblauf.sonstige.woher, "un seul avis hors du monde : celui de la démonstration").toEqual(["dn07"]);
+
+    // 12.10.2026 · LAUF 4 — LA SEMAINE 3 DE K7, EN VARIANTE (conflit mesuré, décision à la
+    // coordination). Ses objets joués par les portes, et ce que l'argent de 2026 devient.
+    o.varianteWoche3K7 = await varianteK7Messen(o);
+    const vk = o.varianteWoche3K7;
+    expect(vk.delta.zeilen, "un huitième chantier en 2026").toBe(1);
+    expect(vk.neueZeile.key).toBe(DATENSATZ.woche3.k7.wochen[1].name);
+    expect(vk.delta.erloes, "la facture du Restabbau").toBe(DATENSATZ.woche3.k7.rechnung.betrag);
+    expect(vk.delta.lohn, "les Schichten du 10.12 et de B08 paient").toBeGreaterThan(0);
+    expect(vk.delta.kosten, "et elles coûtent, avec les 80 € de Kfz").toBeGreaterThan(vk.delta.lohn);
+    expect(vk.ohneSatz[MONATE[1]].map((x) => x.maId), "le seizième homme n'a pas de taux : la paie le dit").toEqual([DATENSATZ.woche3.k7.neuerMann.maId]);
+
     await weltBauen();
 
     writeFileSync(ORAKEL_PFAD, JSON.stringify(o, null, 2) + "\n");

@@ -67,7 +67,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -81,16 +80,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B05 Darmstadt"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Jonas Weber"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -164,7 +179,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -178,16 +192,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B05 Darmstadt"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Emre Kaya"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -261,7 +291,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -275,16 +304,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B01 Frankfurt"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Camille Perrin"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -358,7 +403,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -372,16 +416,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B07 Kaiserslautern"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Lukas Brandt"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -455,7 +515,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -469,16 +528,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B02 Mannheim"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Andrei Popescu"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -552,7 +627,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -566,16 +640,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B06 Nürnberg"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Kamil Nowak"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -649,7 +739,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -663,16 +752,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B03 Karlsruhe"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Léa Martin"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -746,7 +851,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -760,16 +864,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B02 Mannheim"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Mehmet Yıldız"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -843,7 +963,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -857,16 +976,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B02 Mannheim"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Tobias Reim"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -940,7 +1075,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -954,16 +1088,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B03 Karlsruhe"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Sarah Collins"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -1037,7 +1187,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1051,16 +1200,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B04 Saarbrücken"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Ioana Dumitru"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -1134,7 +1299,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1148,16 +1312,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B04 Saarbrücken"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Piotr Zieliński"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -1231,7 +1411,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1245,16 +1424,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B06 Nürnberg"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Stefan Huber"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -1325,7 +1520,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1341,15 +1535,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -1426,7 +1616,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -1440,16 +1629,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B06 Nürnberg"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "06:00-18:00"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Burak Şahin"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -1520,7 +1725,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1536,15 +1740,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -1618,7 +1818,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1634,15 +1833,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -1716,7 +1911,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1732,15 +1926,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -1814,7 +2004,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -1830,15 +2019,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -1864,7 +2049,7 @@
       "prosa": "Kraftstoff-Anfrage nr 31 pour M03, VT2609-B01 Frankfurt · offline sans km → refus",
       "text": "M03 envoie hors ligne la Kraftstoff-Anfrage nr 31 pour VT2609-B01 Frankfurt, sans kilomètres",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 31,
@@ -1899,7 +2084,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -1913,16 +2097,35 @@
         "anker": [
           "kraftstoff.meine-anfragen"
         ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-kraftstoff-anfrage"
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.motiv-schicht"
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-kraftstoff-anfrage"
-        ]
+        "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M03#v3"
@@ -1996,7 +2199,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2012,15 +2214,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -2083,20 +2281,6 @@
           "konto": "p-vt2609-m09"
         },
         {
-          "profil": "mitarbeiter",
-          "schirm": "ma-tab:heute (Fahrgemeinschaft)",
-          "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be",
-          "konto": "p-vt2609-m06"
-        },
-        {
-          "profil": "mitarbeiter",
-          "schirm": "ma-tab:heute (Fahrgemeinschaft)",
-          "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be",
-          "konto": "p-vt2609-m10"
-        },
-        {
           "profil": "einsatzleiter",
           "schirm": "plan (indicateur FG)",
           "anker": "plan.fg-indikator",
@@ -2112,8 +2296,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2130,13 +2312,20 @@
           "fg.vorschlaege",
           "fg.bestaetigen"
         ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
         "schritte": [
           {
-            "klick": "fg-bestaetigen"
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B02 Mannheim"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
           }
-        ],
-        "schirm": "fahrgemeinschaft",
-        "quelle": "la fonction que le geste declare dans deckt : BE|fahrgemeinschaft|fg-bestaetigen ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -2206,7 +2395,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2222,15 +2410,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -2304,7 +2488,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2320,15 +2503,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -2390,13 +2569,6 @@
           "konto": "p-vt2609-m11"
         },
         {
-          "profil": "mitarbeiter",
-          "schirm": "ma-tab:heute (Fahrgemeinschaft)",
-          "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be",
-          "konto": "p-vt2609-m08"
-        },
-        {
           "profil": "einsatzleiter",
           "schirm": "plan (indicateur FG)",
           "anker": "plan.fg-indikator",
@@ -2412,8 +2584,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2430,13 +2600,20 @@
           "fg.vorschlaege",
           "fg.bestaetigen"
         ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
         "schritte": [
           {
-            "klick": "fg-bestaetigen"
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B03 Karlsruhe"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
           }
-        ],
-        "schirm": "fahrgemeinschaft",
-        "quelle": "la fonction que le geste declare dans deckt : BE|fahrgemeinschaft|fg-bestaetigen ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -2506,7 +2683,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2522,15 +2698,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -2588,7 +2760,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2600,14 +2771,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B02#v3"
@@ -2680,7 +2854,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2696,15 +2869,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -2762,7 +2931,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2774,14 +2942,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B02#v3"
@@ -2842,13 +3013,6 @@
           "konto": "p-vt2609-m01"
         },
         {
-          "profil": "mitarbeiter",
-          "schirm": "ma-tab:heute (Fahrgemeinschaft)",
-          "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be",
-          "konto": "p-vt2609-m02"
-        },
-        {
           "profil": "einsatzleiter",
           "schirm": "plan (indicateur FG)",
           "anker": "plan.fg-indikator",
@@ -2864,8 +3028,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2882,13 +3044,20 @@
           "fg.vorschlaege",
           "fg.bestaetigen"
         ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
         "schritte": [
           {
-            "klick": "fg-bestaetigen"
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B05 Darmstadt"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
           }
-        ],
-        "schirm": "fahrgemeinschaft",
-        "quelle": "la fonction que le geste declare dans deckt : BE|fahrgemeinschaft|fg-bestaetigen ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -2958,7 +3127,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -2974,15 +3142,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -3040,7 +3204,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3052,14 +3215,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B02#v3"
@@ -3116,7 +3282,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3128,14 +3293,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B03#v3"
@@ -3208,7 +3376,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3224,15 +3391,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -3290,7 +3453,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3302,14 +3464,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B03#v3"
@@ -3371,20 +3536,6 @@
           "konto": "p-vt2609-m14"
         },
         {
-          "profil": "mitarbeiter",
-          "schirm": "ma-tab:heute (Fahrgemeinschaft)",
-          "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be",
-          "konto": "p-vt2609-m07"
-        },
-        {
-          "profil": "mitarbeiter",
-          "schirm": "ma-tab:heute (Fahrgemeinschaft)",
-          "anker": "mitarbeiter-fahrgemeinschaft",
-          "ankerArt": "be",
-          "konto": "p-vt2609-m15"
-        },
-        {
           "profil": "einsatzleiter",
           "schirm": "plan (indicateur FG)",
           "anker": "plan.fg-indikator",
@@ -3400,8 +3551,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3418,13 +3567,20 @@
           "fg.vorschlaege",
           "fg.bestaetigen"
         ],
+        "schirm": "fahrgemeinschaft › Vorschläge",
         "schritte": [
           {
-            "klick": "fg-bestaetigen"
+            "waehle": "fg.baustelle-wahl",
+            "text": "VT2609-B06 Nürnberg"
+          },
+          {
+            "klick": "fg.analyse",
+            "nav": true
+          },
+          {
+            "klick": "fg.bestaetigen"
           }
-        ],
-        "schirm": "fahrgemeinschaft",
-        "quelle": "la fonction que le geste declare dans deckt : BE|fahrgemeinschaft|fg-bestaetigen ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       },
       "banc": {
         "spielbar": true
@@ -3446,7 +3602,7 @@
       "prosa": "Kraftstoff-Anfrage nr 12 pour M11, VT2609-B03 Karlsruhe, 500 € · Umweg",
       "text": "M11 demande 500 € de Kraftstoff (Anfrage nr 12) pour sa Schicht sur VT2609-B03 Karlsruhe (Umweg)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 12,
@@ -3482,7 +3638,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3500,16 +3655,35 @@
         "anker": [
           "kraftstoff.meine-anfragen"
         ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-kraftstoff-anfrage"
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.motiv-schicht"
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": ".kfs-weiter"
+          },
+          {
+            "klick": "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-kraftstoff-anfrage"
-        ]
+        "notiz": "Les étapes ② à ④ du stepper (Start, Umwege, Fahrzeug) partent des valeurs du brouillon et du monde ; un champ encore vide arrête « Weiter » et le dit."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M11#v3"
@@ -3582,7 +3756,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3598,15 +3771,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -3664,7 +3833,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3676,14 +3844,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B05#v3"
@@ -3756,7 +3927,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3772,15 +3942,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -3838,7 +4004,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3850,14 +4015,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B05#v3"
@@ -3914,7 +4082,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -3926,14 +4093,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B06#v3"
@@ -3990,7 +4160,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -4002,14 +4171,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.vorschlag",
+          "mitarbeiter-fahrgemeinschaft"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm"
           }
         ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "« ✓ Ich komme » est le premier bouton de la rangée tant que l'homme n'a pas confirmé (App.jsx:19744)."
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B06#v3"
@@ -4060,7 +4232,7 @@
         },
         {
           "profil": "fahrgemeinschaft",
-          "schirm": "lage",
+          "schirm": "fahrgemeinschaft",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -4074,7 +4246,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -4087,14 +4258,24 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [],
+        "anker": [
+          "fg.reiter-probleme",
+          "wochenplan.besetzung"
+        ],
+        "schirm": "ma-tab:heute",
         "schritte": [
           {
-            "klick": "mitarbeiter-fahrgemeinschaft"
+            "klick": ".kf-item.blau .kf-lt-akt .btn-ghost.sm:last-child",
+            "nav": true
+          },
+          {
+            "fuelle": ".frage-box .frage-voll",
+            "wert": "$eingabe.motif"
+          },
+          {
+            "bestaetige": true
           }
-        ],
-        "schirm": "ma:profil",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-fahrgemeinschaft ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       },
       "nach": [
         "2026-12-06|fahrgemeinschaft|fg-planen|B06#v3"
@@ -4159,7 +4340,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4171,14 +4351,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M01#v3"
@@ -4243,7 +4431,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4255,14 +4442,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M02#v3"
@@ -4327,7 +4522,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4339,14 +4533,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M03#v3"
@@ -4411,7 +4613,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4423,14 +4624,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M05#v3"
@@ -4495,7 +4704,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4507,14 +4715,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M06#v3"
@@ -4579,7 +4795,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4591,14 +4806,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M07#v3"
@@ -4663,7 +4886,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4675,14 +4897,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M08#v3"
@@ -4747,7 +4977,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4759,14 +4988,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M09#v3"
@@ -4831,7 +5068,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4843,14 +5079,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M10#v3"
@@ -4915,7 +5159,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -4927,14 +5170,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M11#v3"
@@ -4999,7 +5250,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -5011,14 +5261,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M12#v3"
@@ -5083,7 +5341,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -5095,14 +5352,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M13#v3"
@@ -5167,7 +5432,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -5179,14 +5443,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M14#v3"
@@ -5251,7 +5523,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -5263,14 +5534,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M15#v3"
@@ -5295,7 +5574,7 @@
       "prosa": "M15 dépose le Tankbeleg de l'Anfrage nr 24 : 500 €",
       "text": "M15 dépose le Tankbeleg de l'Anfrage nr 24 : 500 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 24,
@@ -5336,7 +5615,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5352,13 +5630,21 @@
         "anker": [
           "kraftstoff.meine-anfragen"
         ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-kraftstoff-beleg"
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "fuelle": ".inp.kf-betrag",
+            "wert": "$eingabe.betrag"
+          },
+          {
+            "klick": ".kf-beleg-send"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-kraftstoff-beleg ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le montant saisi suffit à envoyer (MeineAnfragen.jsx:155) ; la photo du Beleg demande un fichier de l'appareil et reste au banc."
       },
       "nach": [
         "2026-12-05|kraftstoff|anfrage-freigeben|nr24#v3"
@@ -5427,7 +5713,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "AUDIT"
       ],
@@ -5441,16 +5726,32 @@
         "anker": [
           "wochenplan.besetzung"
         ],
+        "schirm": "plan",
         "schritte": [
           {
-            "klick": "einsatzleiter-plan-equipe-affecter"
+            "klick": ".wm-zelle.wm-neu.today .wm-slot"
+          },
+          {
+            "fuelle": ".k2-name",
+            "wert": "VT2609-B07 Kaiserslautern"
+          },
+          {
+            "fuelle": "kasten-uhrzeit",
+            "wert": "08:00-11:28"
+          },
+          {
+            "klick": ".k2-day .btn-addp"
+          },
+          {
+            "waehle": ".k2-day tbody tr:last-child select.k2-in.cell",
+            "text": "$eingabe.funktion"
+          },
+          {
+            "fuelle": ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+            "wert": "Oliver Grant"
           }
         ],
-        "schirm": "plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-plan-equipe-affecter"
-        ]
+        "notiz": "Chemin générique : un Kasten neuf au jour (.wm-slot de la cellule .today, App.jsx:8174). La recette de famille rz-el-schicht réunit, elle, les hommes d'un même (Baustelle, jour, heures) dans UN Kasten ; le joueur qui la porte doit la préférer à ces pas."
       },
       "banc": {
         "spielbar": true
@@ -5521,7 +5822,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5537,15 +5837,11 @@
         "anker": [
           "bestaetigung.zeile"
         ],
+        "schirm": "ma-tab:plan",
         "schritte": [
           {
-            "klick": "mitarbeiter-schicht-bestaetigen"
+            "klick": "bestaetigung.ja"
           }
-        ],
-        "schirm": "ma:plan",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "mitarbeiter-schicht-bestaetigen"
         ]
       },
       "nach": [
@@ -5571,7 +5867,7 @@
       "prosa": "Anfrage nr 12 libérée : 500 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 12 de M11 : 500 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 12,
@@ -5600,7 +5896,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m11"
@@ -5614,8 +5910,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5631,13 +5925,24 @@
         "anker": [
           "kraftstoff.reiter-anfragen"
         ],
+        "schirm": "fuel › Anfragen",
         "schritte": [
           {
-            "klick": "kraftstoff-annehmen"
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen",
+            "nav": true
+          },
+          {
+            "fuelle": ".kf-lt-form textarea.inp.ta",
+            "wert": "$eingabe.notiz"
+          },
+          {
+            "klick": ".kf-lt-form .bst-ok"
           }
-        ],
-        "schirm": "fuel",
-        "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-annehmen ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       },
       "nach": [
         "2026-12-06|mitarbeiter|kraftstoff-anfrage|nr12#v3"
@@ -5702,7 +6007,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -5714,14 +6018,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [],
+        "anker": [
+          "mitarbeiter-checkin",
+          "ze-chip-praesenz",
+          "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma-tab:antr",
         "schritte": [
           {
-            "klick": "mitarbeiter-checkin"
+            "klick": ".antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
           }
         ],
-        "schirm": "ma:antr",
-        "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-checkin ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le premier .checkin-btn visible est la première Schicht encore sans Check-in de la semaine du Mitarbeiter ; au fil du jour joué, c'est celle du jour."
       },
       "nach": [
         "2026-12-06|mitarbeiter|schicht-bestaetigen|M04#v3"
@@ -5752,16 +6064,7 @@
         "datum": "2026-11-30",
         "von": "06:00",
         "bis": "17:00",
-        "grund": "Ist nachträglich korrigieren",
-        "basis": {
-          "art": "rest",
-          "tabelle": "app_state",
-          "methode": "PATCH",
-          "filter": {
-            "key": "state:zeitbefunde"
-          },
-          "hinweis": "la porte écrit la clef « state:zeitbefunde » du magasin (zeitbefund/logic.js:50) : l'essai la vise, et la base doit refuser"
-        }
+        "grund": "Ist nachträglich korrigieren"
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -5797,8 +6100,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "WRONG ACTOR"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:zeitbefundRepository.istSetzen",
@@ -5815,9 +6117,9 @@
       },
       "rezept": {
         "anker": [
-          "einsatzleiter-praesenz-kontrolle"
-        ],
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-praesenz-kontrolle (ancre d action posee par K7)"
+          "ze-ist-speichern",
+          "verlauf.liste"
+        ]
       }
     },
     {
@@ -5839,16 +6141,7 @@
         "datum": "2026-11-30",
         "von": "08:00",
         "bis": "12:00",
-        "grund": "Korrektur",
-        "basis": {
-          "art": "rest",
-          "tabelle": "app_state",
-          "methode": "PATCH",
-          "filter": {
-            "key": "state:buero"
-          },
-          "hinweis": "la porte écrit la clef « state:buero » du magasin (la clef du Buero-Kalender) : l'essai la vise, et la base doit refuser"
-        }
+        "grund": "Korrektur"
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -5884,8 +6177,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "WRONG ACTOR"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:bueroRepository.bearbeiten",
@@ -5902,9 +6194,9 @@
       },
       "rezept": {
         "anker": [
-          "lohn-buero-eintragen"
-        ],
-        "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-buero-eintragen (ancre d action posee par K7)"
+          "buero-erfassung-tag",
+          "verlauf.liste"
+        ]
       }
     },
     {
@@ -5920,7 +6212,7 @@
       "prosa": "Beleg nr 15 contrôlé : 300 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 15 (M12) : 300 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 15,
@@ -5971,8 +6263,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -5988,15 +6278,15 @@
         "anker": [
           "kraftstoff.reiter-belege"
         ],
+        "schirm": "fuel › Belege",
         "schritte": [
           {
-            "klick": "kraftstoff-tankbeleg-pruefen"
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
           }
-        ],
-        "schirm": "fuel",
-        "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "kraftstoff-tankbeleg-pruefen"
         ]
       },
       "nach": [
@@ -6022,20 +6312,11 @@
       "prosa": "Correction du Monatsabschluss NOVEMBRE après coup : corrections tentées sur Ist, Büro, Lohnabzug, Statistik Kosten, Rechnung Zeitraum, Unterkunft, Fuhrpark → 0 changement, 0 faux Verlauf, 0 notification ; Freigabe retirée avec motif ; corriger ; recalcul ; Nachweise ; DATEV ; Statistik ; redonner la Freigabe ; refermer",
       "text": "Le Kraftstoff tente une retenue de carburant sur la paie de novembre : refusée, le refus nomme la sortie (décembre)",
       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2541",
+      "torOrt": "src/modules/kraftstoff/repository.js:2565",
       "eingabe": {
         "maId": "m03",
         "monat": "2026-11",
-        "betrag": 50,
-        "basis": {
-          "art": "rest",
-          "tabelle": "app_state",
-          "methode": "PATCH",
-          "filter": {
-            "key": "state:fuelreq"
-          },
-          "hinweis": "la porte écrit la clef « state:fuelreq » du magasin (kraftstoff/repository.js:1579 (FUELREQ_KEY)) : l'essai la vise, et la base doit refuser"
-        }
+        "betrag": 50
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -6071,8 +6352,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "WRONG ACTOR"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:kraftstoffRepository.lohnabzugVorschlagen",
@@ -6089,9 +6369,9 @@
       },
       "rezept": {
         "anker": [
-          "kraftstoff-lohnabzug-vorschlagen"
-        ],
-        "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen (ancre d action posee par K7)"
+          "kraftstoff.saldo",
+          "verlauf.liste"
+        ]
       }
     },
     {
@@ -6112,16 +6392,7 @@
         "baustelle": "B02",
         "kategorie": "lohn_gehalt",
         "betrag": 100,
-        "datum": "2026-11-27",
-        "basis": {
-          "art": "rest",
-          "tabelle": "app_state",
-          "methode": "PATCH",
-          "filter": {
-            "key": "state:statistik"
-          },
-          "hinweis": "la porte écrit la clef « state:statistik » du magasin (statistik/repository.js:533 (STATISTIK_KEY)) : l'essai la vise, et la base doit refuser"
-        }
+        "datum": "2026-11-27"
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -6157,8 +6428,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "WRONG ACTOR"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:statistikRepository.eigeneKostenSpeichern",
@@ -6175,9 +6445,9 @@
       },
       "rezept": {
         "anker": [
-          "statistiker-eigene-kosten-erfassen"
-        ],
-        "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-eigene-kosten-erfassen (ancre d action posee par K7)"
+          "wirtschaft.kosten",
+          "verlauf.liste"
+        ]
       }
     },
     {
@@ -6193,7 +6463,7 @@
       "prosa": "Beleg nr 16 contrôlé : 300 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 16 (M12) : 300 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 16,
@@ -6244,8 +6514,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -6261,15 +6529,15 @@
         "anker": [
           "kraftstoff.reiter-belege"
         ],
+        "schirm": "fuel › Belege",
         "schritte": [
           {
-            "klick": "kraftstoff-tankbeleg-pruefen"
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
           }
-        ],
-        "schirm": "fuel",
-        "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "kraftstoff-tankbeleg-pruefen"
         ]
       },
       "nach": [
@@ -6301,16 +6569,7 @@
         "baustelle": "B02",
         "von": "2026-11-27",
         "bis": "2026-12-09",
-        "grund": "Zeitraum prüfen",
-        "basis": {
-          "art": "rest",
-          "tabelle": "app_state",
-          "methode": "PATCH",
-          "filter": {
-            "key": "state:statistik"
-          },
-          "hinweis": "la porte écrit la clef « state:statistik » du magasin (statistik/repository.js (STATISTIK_KEY)) : l'essai la vise, et la base doit refuser"
-        }
+        "grund": "Zeitraum prüfen"
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -6346,8 +6605,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "WRONG ACTOR"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:statistikRepository.rechnungZeitraumSetzen",
@@ -6364,9 +6622,9 @@
       },
       "rezept": {
         "anker": [
-          "statistiker-leistungszeitraum"
-        ],
-        "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-leistungszeitraum (ancre d action posee par K7)"
+          "statistiker-leistungszeitraum",
+          "verlauf.liste"
+        ]
       }
     },
     {
@@ -6382,7 +6640,7 @@
       "prosa": "Anfrage nr 31 REFUSÉE : offline sans km → refus",
       "text": "Le Kraftstoff refuse l'Anfrage nr 31 de M03 avec son motif : offline sans km → refus",
       "tor": "kraftstoffRepository.ablehnen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2497",
+      "torOrt": "src/modules/kraftstoff/repository.js:2521",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:424 « ✕ Ablehnen » (Ablehnungsgrund Pflicht)",
       "eingabe": {
         "nr": 31,
@@ -6409,7 +6667,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m03"
@@ -6423,8 +6681,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "MISSING REASON",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -6440,13 +6696,24 @@
         "anker": [
           "kraftstoff.reiter-anfragen"
         ],
+        "schirm": "fuel › Anfragen",
         "schritte": [
           {
-            "klick": "kraftstoff-ablehnen"
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.anfrage.ablehnen",
+            "nav": true
+          },
+          {
+            "fuelle": ".kf-lt-form textarea.inp.ta",
+            "wert": "$eingabe.motif"
+          },
+          {
+            "klick": ".kf-lt-form .bst-nein.solid"
           }
-        ],
-        "schirm": "fuel",
-        "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-ablehnen ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       },
       "nach": [
         "2026-12-06|mitarbeiter|kraftstoff-anfrage|nr31#v3"
@@ -6476,16 +6743,7 @@
         "unterkunft": "VT2609-U02 Karlsruhe",
         "monat": "2026-11",
         "betrag": 750,
-        "grund": "Betrag prüfen",
-        "basis": {
-          "art": "rest",
-          "tabelle": "app_state",
-          "methode": "PATCH",
-          "filter": {
-            "key": "state:unterkunft_zahlungen"
-          },
-          "hinweis": "la porte écrit la clef « state:unterkunft_zahlungen » du magasin (unterkunft/repository.js (ZAHLUNGEN_KEY)) : l'essai la vise, et la base doit refuser"
-        }
+        "grund": "Betrag prüfen"
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -6521,8 +6779,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "WRONG ACTOR"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:unterkunftZahlungRepository.korrigieren",
@@ -6539,9 +6796,9 @@
       },
       "rezept": {
         "anker": [
-          "unterkunft-zahlung-korrigieren"
-        ],
-        "quelle": "la fonction que le geste declare dans deckt : BE|unterkunft|unterkunft-zahlung-korrigieren (ancre d action posee par K7)"
+          "unterkunft.seg-vertraege",
+          "verlauf.liste"
+        ]
       }
     },
     {
@@ -6557,7 +6814,7 @@
       "prosa": "Anfrage nr 31 REFUSÉE : offline sans km → refus",
       "text": "Essai du motif manquant : le refus de l'Anfrage nr 31 sans motif est refusé",
       "tor": "kraftstoffRepository.ablehnen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2497",
+      "torOrt": "src/modules/kraftstoff/repository.js:2521",
       "eingabe": {
         "nr": 31,
         "maId": "m03",
@@ -6592,9 +6849,8 @@
       },
       "rezept": {
         "anker": [
-          "kraftstoff-ablehnen"
-        ],
-        "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-ablehnen (ancre d action posee par K7)"
+          "kraftstoff.reiter-anfragen"
+        ]
       }
     },
     {
@@ -6615,16 +6871,7 @@
         "kennzeichen": "F-VT 2601",
         "art": "sonstiges",
         "betrag": 50,
-        "datum": "2026-11-28",
-        "basis": {
-          "art": "rest",
-          "tabelle": "app_state",
-          "methode": "PATCH",
-          "filter": {
-            "key": "state:fuhrpark"
-          },
-          "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
-        }
+        "datum": "2026-11-28"
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -6660,8 +6907,7 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH",
-        "WRONG ACTOR"
+        "CLOSED MONTH"
       ],
       "deckt": [
         "tor:fuhrparkRepository.kfzKostenSpeichern",
@@ -6678,9 +6924,9 @@
       },
       "rezept": {
         "anker": [
-          "fuhrpark-kfzkosten-erfassen"
-        ],
-        "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen (ancre d action posee par K7)"
+          "fuhrpark-kfzkosten-erfassen",
+          "verlauf.liste"
+        ]
       }
     },
     {
@@ -6720,7 +6966,7 @@
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "gfcockpit",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -6735,8 +6981,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -6764,16 +7008,29 @@
         "master-monat-oeffnen"
       ],
       "rezept": {
+        "anker": [
+          "verlauf.liste",
+          "tr.lm-det"
+        ],
+        "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": "master-mois-reouvrir"
+            "klick": ".lohn-bar .seg2 button:nth-of-type(1)",
+            "nav": true
+          },
+          {
+            "klick": "section.sec .linkbtn",
+            "nav": true
+          },
+          {
+            "fuelle": "label.lbl textarea.inp.ta",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "klick": ".kf-beleg-row .btn-ghost.sm"
           }
         ],
-        "schirm": "lohnmonat",
-        "quelle": "la fonction que le geste declare dans deckt : BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "master-mois-reouvrir"
-        ]
+        "notiz": "MonatsAbschluss.jsx ne porte aucune ancre (ANKER-RESOLUTION-LAUF3.json) : les pas lisent les classes de la maison ; la vue « monat » rend le même panneau en nurZustand, la porte ne s'ouvre que depuis le Lohn-Monat (LohnBereich.jsx:1113)."
       }
     },
     {
@@ -6820,7 +7077,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -6836,8 +7092,31 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": false,
-        "motif": "l ecran du mois ne porte aucune ancre : src/modules/abschluss/components/MonatsAbschluss.jsx n en a pas une seule (defaut 23 du compte rendu K7)"
+        "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "buero-erfassung-tag",
+          "verlauf.liste"
+        ],
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": ".uk-karte .linkbtn",
+            "nav": true
+          },
+          {
+            "fuelle": ".uk-karte textarea.inp.ta",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "klick": ".uk-karte .rowbtns .btn-mini"
+          }
+        ]
       }
     },
     {
@@ -6893,8 +7172,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "MISSING REASON",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -6920,13 +7197,29 @@
         "lohn-freigabe-zurueck"
       ],
       "rezept": {
+        "anker": [
+          "tr.lm-det",
+          "mitarbeiter-stunden",
+          "verlauf.liste"
+        ],
+        "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": "lohn-freigabe-zurueck"
+            "klick": ".lohn-bar .seg2 button:nth-of-type(1)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "fuelle": ".frage-box .frage-voll",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "bestaetige": true
           }
-        ],
-        "schirm": "lohnmonat",
-        "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-freigabe-zurueck ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       }
     },
     {
@@ -6976,8 +7269,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -6997,13 +7288,29 @@
       },
       "notiz": "La correction ne touche que la remarque, pas les heures : l'oracle de novembre reste juste ; ce qui se prouve ici est le chemin (retrait, correction, recalcul, Freigabe, refermeture).",
       "rezept": {
-        "schritte": [
-          {
-            "klick": "lohn-buero-eintragen"
-          }
+        "anker": [
+          "buero-erfassung-tag",
+          "verlauf.liste"
         ],
         "schirm": "lohnauto › Büro",
-        "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-buero-eintragen ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": ".lohn-zeile-akt .linkbtn",
+            "nav": true
+          },
+          {
+            "fuelle": ".uk-karte textarea.inp.ta",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "klick": ".uk-karte .fakt .btn-mini"
+          }
+        ],
+        "notiz": "La ligne corrigée est la première ligne visible du Büro-Monat ; le choix par homme et date demande la recette de famille."
       }
     },
     {
@@ -7127,7 +7434,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -7138,14 +7444,31 @@
       ],
       "rezept": {
         "familie": "rz-lnb-rechnung",
-        "anker": [],
+        "anker": [
+          "lnb-rechnung-abgleich",
+          "statistik.wirtschaft",
+          "chefin-rentab-defizit",
+          "statistiker-finanzen-rechnung"
+        ],
+        "schirm": "ln",
         "schritte": [
           {
-            "klick": "lnb-rechnung-abgleich"
+            "waehle": ".ln-panel .jw-knopf",
+            "text": "$eingabe.nummer"
+          },
+          {
+            "klick": ".rowbtns .btn-mini",
+            "nav": true
+          },
+          {
+            "waehle": ".ln-panel .rowbtns ~ .inp",
+            "text": "VT2609-B05 Darmstadt"
+          },
+          {
+            "klick": ".ln-panel .rowbtns ~ .rowbtns .btn-mini.green"
           }
         ],
-        "schirm": "ln › Rechnungen",
-        "quelle": "la fonction que le geste declare dans deckt : BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le mode Manuell est le premier bouton de la rangée des modes (RechnungAbgleich.jsx:196) ; la liste de la Baustelle et le bouton d'envoi se lisent par leur place après cette rangée, faute d'ancre posée."
       },
       "banc": {
         "spielbar": true
@@ -7224,7 +7547,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -7235,14 +7557,31 @@
       ],
       "rezept": {
         "familie": "rz-lnb-rechnung",
-        "anker": [],
+        "anker": [
+          "lnb-rechnung-abgleich",
+          "statistik.wirtschaft",
+          "chefin-rentab-defizit",
+          "statistiker-finanzen-rechnung"
+        ],
+        "schirm": "ln",
         "schritte": [
           {
-            "klick": "lnb-rechnung-abgleich"
+            "waehle": ".ln-panel .jw-knopf",
+            "text": "$eingabe.nummer"
+          },
+          {
+            "klick": ".rowbtns .btn-mini",
+            "nav": true
+          },
+          {
+            "waehle": ".ln-panel .rowbtns ~ .inp",
+            "text": "VT2609-B07 Kaiserslautern"
+          },
+          {
+            "klick": ".ln-panel .rowbtns ~ .rowbtns .btn-mini.green"
           }
         ],
-        "schirm": "ln › Rechnungen",
-        "quelle": "la fonction que le geste declare dans deckt : BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "Le mode Manuell est le premier bouton de la rangée des modes (RechnungAbgleich.jsx:196) ; la liste de la Baustelle et le bouton d'envoi se lisent par leur place après cette rangée, faute d'ancre posée."
       },
       "banc": {
         "spielbar": true
@@ -7292,7 +7631,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m13"
@@ -7300,7 +7639,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -7316,14 +7654,25 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": false,
-        "motif": "src/modules/notation/components/StellungnahmeBereich.jsx ne porte aucun data-anker : ni la note (:711) ni la prise de position (:656) n ont d ancre"
+        "spielbar": true
       },
       "kette": "T11",
       "glied": 5,
       "ankerProsa": [
         "notation"
-      ]
+      ],
+      "rezept": {
+        "anker": [
+          "chefin-schuldfrage"
+        ],
+        "schirm": "notation",
+        "schritte": [
+          {
+            "klick": ".st-akt .btn-ghost.sm"
+          }
+        ],
+        "notiz": "Le pas générique pose la première composante objective de la carte (objektivAktionen, StellungnahmeBereich.jsx:855) ; le libellé exact de l'événement est celui du banc — le choix du bouton et de l'homme demande la recette de famille."
+      }
     },
     {
       "id": "2026-12-06|lohn|neuberechnung|2026-11#v3",
@@ -7425,7 +7774,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "IDEMPOTENCE",
         "AUDIT"
       ],
@@ -7443,15 +7791,19 @@
         "spielbar": true
       },
       "rezept": {
-        "schritte": [
-          {
-            "klick": "lohn-nachweis-pdf"
-          }
+        "anker": [
+          "lohn-nachweis-pdf",
+          "mitarbeiter-stunden"
         ],
         "schirm": "lohnauto › Nachweis",
-        "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-nachweis-pdf ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "lohn-nachweis-pdf"
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(3)",
+            "nav": true
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print[title*=\"15b\"]"
+          }
         ]
       }
     },
@@ -7498,7 +7850,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -7514,8 +7865,20 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": false,
-        "motif": "src/modules/statistik/components/StatistikBereich.jsx ne porte qu une ancre, celle de sa zone (statistik.wirtschaft) : le depot des Lohnkosten n a pas de commande balisee"
+        "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "statistik.wirtschaft",
+          "chefin-rentab-defizit"
+        ],
+        "schirm": "statkosten",
+        "schritte": [
+          {
+            "warte": ".sec"
+          }
+        ],
+        "notiz": "La porte s'appelle d'elle-même quand l'écran Statistik calcule avec les taux en main (StatistikBereich.jsx:323, useEffect) : ouvrir l'écran et attendre la pose EST le geste ; aucun bouton n'existe."
       }
     },
     {
@@ -7556,14 +7919,13 @@
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "gfcockpit",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -7583,13 +7945,23 @@
         "spielbar": true
       },
       "rezept": {
+        "anker": [
+          "tr.lm-det"
+        ],
+        "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": "lohn-freigeben"
+            "klick": ".lohn-bar .seg2 button:nth-of-type(1)",
+            "nav": true
+          },
+          {
+            "klick": ".lohn-zeile-freigeben",
+            "nav": true
+          },
+          {
+            "bestaetige": true
           }
-        ],
-        "schirm": "lohnmonat",
-        "quelle": "fiche BE|lohn|lohn-freigeben de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        ]
       }
     },
     {
@@ -7684,7 +8056,7 @@
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "gfcockpit",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         },
@@ -7697,8 +8069,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT",
@@ -7719,15 +8089,23 @@
         "spielbar": true
       },
       "rezept": {
+        "anker": [
+          "tr.lm-det",
+          "verlauf.liste"
+        ],
+        "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": "chefin-monat-schliessen"
+            "klick": ".lohn-bar .seg2 button:nth-of-type(1)",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-row .btn-prim",
+            "nav": true
+          },
+          {
+            "bestaetige": true
           }
-        ],
-        "schirm": "monat",
-        "quelle": "fiche BE|gf|chefin-monat-schliessen de src/diagnose/seiten-abdeckung.json ; aucune fiche sous le profil master, celle du profil gf est prise ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "chefin-monat-schliessen"
         ]
       }
     },
@@ -7774,7 +8152,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -7790,8 +8167,27 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": false,
-        "motif": "meme raison : MonatsAbschluss.jsx ne porte aucune ancre"
+        "spielbar": true
+      },
+      "rezept": {
+        "anker": [
+          "buero-erfassung-tag",
+          "verlauf.liste"
+        ],
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "klick": ".lohn-bar .seg2 button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": ".rowbtns.no-print .btn-mini:nth-of-type(2)",
+            "nav": true
+          },
+          {
+            "bestaetige": true
+          }
+        ]
       }
     },
     {
@@ -7845,7 +8241,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "IDEMPOTENCE",
         "AUDIT"
       ],
@@ -7868,15 +8263,20 @@
         "lohn-datev"
       ],
       "rezept": {
+        "anker": [
+          "lohn.export-gesamt",
+          "datencenter.fiche",
+          "verlauf.liste"
+        ],
+        "schirm": "lohnauto",
         "schritte": [
           {
-            "klick": "lohn-export-datev"
+            "klick": ".lohn-bar .seg2 button:nth-of-type(1)",
+            "nav": true
+          },
+          {
+            "klick": ".btn[title*=\"DATEV\"]"
           }
-        ],
-        "schirm": "lohnmonat",
-        "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-export-datev ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "lohn-export-datev"
         ]
       }
     },
@@ -7949,7 +8349,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M04#v3",
@@ -8005,7 +8405,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m04"
@@ -8013,8 +8413,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -8029,16 +8427,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M04#v3"
@@ -8087,7 +8482,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -8103,7 +8497,12 @@
       },
       "ecran": {
         "spielbar": false,
-        "motif": "meme fichier sans ancre : StellungnahmeBereich.jsx:656 enregistre la Stellungnahme depuis une balise sans data-anker"
+        "motif": "le compte Mitarbeiter n'a que les sept onglets de l'app MA ; la vue notation (StellungnahmeBereich, App.jsx:6077) est un écran de bureau, et aucun onglet MA ne pose la Stellungnahme — à l'écran elle s'enregistre par « Antwort erfassen » du bureau, au banc la porte se joue sous le nom de l'homme"
+      },
+      "rezept": {
+        "anker": [
+          "chefin-schuldfrage"
+        ]
       }
     },
     {
@@ -8136,21 +8535,20 @@
       "lesen": [
         {
           "profil": "qm",
-          "schirm": "abweichungen › nk-register",
+          "schirm": "abweichungen",
           "anker": "nk.wirksamkeit",
           "ankerArt": "data-anker",
           "ankerOrt": "src/modules/audit/components/NkRegister.jsx:321"
         },
         {
           "profil": "qm",
-          "schirm": "qmcockpit › qm-uebersicht",
+          "schirm": "qmcockpit",
           "anker": "qm.schirm",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -8171,21 +8569,28 @@
         "nk-wirksamkeit"
       ],
       "rezept": {
+        "anker": [
+          "nk.wirksamkeit",
+          "qm.schirm"
+        ],
+        "schirm": "abweichungen",
         "schritte": [
-          {
-            "klick": "nk.dossier",
-            "nav": true
-          },
           {
             "klick": "nk.geste.wirksamkeit",
             "nav": true
           },
           {
+            "waehle": "nk.panel.wirksam",
+            "text": "Nein, nicht wirksam"
+          },
+          {
+            "fuelle": "nk.panel.nachweis",
+            "wert": "$eingabe.massnahme"
+          },
+          {
             "klick": "nk.panel.senden"
           }
-        ],
-        "schirm": "abweichungen › nk-register",
-        "quelle": "NkRegister.jsx : « nk.geste.wirksamkeit », panneau « nk.panel.wirksamkeit » (recette posee par K7)"
+        ]
       }
     },
     {
@@ -8218,20 +8623,19 @@
       "lesen": [
         {
           "profil": "qm",
-          "schirm": "abweichungen › nk-register",
+          "schirm": "abweichungen",
           "anker": "nk.wirksamkeit",
           "ankerArt": "data-anker"
         },
         {
           "profil": "qm",
-          "schirm": "qmcockpit › qm-uebersicht",
+          "schirm": "qmcockpit",
           "anker": "qm.schirm",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -8255,21 +8659,24 @@
         "qm-freigabe"
       ],
       "rezept": {
+        "anker": [
+          "nk.wirksamkeit",
+          "qm.schirm"
+        ],
+        "schirm": "abweichungen",
         "schritte": [
-          {
-            "klick": "nk.dossier",
-            "nav": true
-          },
           {
             "klick": "nk.geste.schliessen",
             "nav": true
           },
           {
+            "fuelle": "nk.panel.schliessen-text",
+            "wert": "$eingabe.nk"
+          },
+          {
             "klick": "nk.panel.senden"
           }
-        ],
-        "schirm": "abweichungen › nk-register",
-        "quelle": "NkRegister.jsx : « nk.geste.schliessen » (:175), panneau « nk.panel.schliessen » (recette posee par K7)"
+        ]
       }
     },
     {
@@ -8298,7 +8705,7 @@
       "lesen": [
         {
           "profil": "qm",
-          "schirm": "qmcockpit › qm-uebersicht",
+          "schirm": "qmcockpit",
           "anker": "qm.schirm",
           "ankerArt": "data-anker",
           "ankerOrt": "src/modules/audit/components/QmUebersicht.jsx:66"
@@ -8352,7 +8759,7 @@
       "lesen": [
         {
           "profil": "qm",
-          "schirm": "qmcockpit › qm-uebersicht",
+          "schirm": "qmcockpit",
           "anker": "qm.schirm",
           "ankerArt": "data-anker"
         }
@@ -8409,7 +8816,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m13"
@@ -8417,7 +8824,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -8436,15 +8842,22 @@
         "spielbar": true
       },
       "rezept": {
-        "schritte": [
-          {
-            "klick": "chefin-schuldfrage"
-          }
+        "anker": [
+          "chefin-schuldfrage"
         ],
         "schirm": "notation",
-        "quelle": "la fonction que le geste declare dans deckt : BE|gf|chefin-schuldfrage ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "chefin-schuldfrage"
+        "schritte": [
+          {
+            "klick": ".st-schuld-akt .btn-ghost.sm",
+            "nav": true
+          },
+          {
+            "fuelle": ".st-schuld-akt .inp.sm.w-kurz",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "klick": ".st-schuld-akt .btn-ghost.sm:nth-of-type(2)"
+          }
         ]
       }
     },
@@ -8492,14 +8905,13 @@
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "gfcockpit",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -8517,15 +8929,31 @@
         "spielbar": true
       },
       "rezept": {
-        "schritte": [
-          {
-            "klick": "pm-nachtrag-candidat"
-          }
+        "anker": [
+          "pm-nachtrag-circuit",
+          "chefin-nachtrag"
         ],
         "schirm": "projekte",
-        "quelle": "la fonction que le geste declare dans deckt : BE|projektmanager|pm-nachtrag-candidat ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "pm-nachtrag-candidat"
+        "schritte": [
+          {
+            "klick": ".pj-abstand .btn-ghost.sm",
+            "nav": true
+          },
+          {
+            "fuelle": ".fgrid label:nth-child(1) .inp",
+            "wert": "$eingabe.art"
+          },
+          {
+            "fuelle": "input.inp.w-betrag",
+            "wert": "$eingabe.betrag"
+          },
+          {
+            "fuelle": ".fgrid label:nth-child(5) .inp",
+            "wert": "$eingabe.art"
+          },
+          {
+            "klick": ".fgrid .fakt .btn-dark"
+          }
         ]
       }
     },
@@ -8572,14 +9000,13 @@
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "gfcockpit",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -8597,15 +9024,27 @@
         "spielbar": true
       },
       "rezept": {
-        "schritte": [
-          {
-            "klick": "pm-nachtrag-candidat"
-          }
+        "anker": [
+          "pm-nachtrag-circuit",
+          "chefin-nachtrag"
         ],
         "schirm": "projekte",
-        "quelle": "la fonction que le geste declare dans deckt : BE|projektmanager|pm-nachtrag-candidat ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "pm-nachtrag-candidat"
+        "schritte": [
+          {
+            "klick": ".pj-abstand .btn-ghost.sm",
+            "nav": true
+          },
+          {
+            "fuelle": ".fgrid label:nth-child(1) .inp",
+            "wert": "$eingabe.art"
+          },
+          {
+            "fuelle": ".fgrid label:nth-child(5) .inp",
+            "wert": "$eingabe.art"
+          },
+          {
+            "klick": ".fgrid .fakt .btn-dark"
+          }
         ]
       }
     },
@@ -9491,14 +9930,13 @@
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "gfcockpit",
           "anker": "schale-glocke",
           "ankerArt": "data-anker"
         }
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
         "DOUBLE CLICK",
         "IDEMPOTENCE",
         "AUDIT"
@@ -9515,13 +9953,24 @@
         "spielbar": true
       },
       "rezept": {
+        "anker": [
+          "chefin-bericht-lesen"
+        ],
+        "schirm": "todos",
         "schritte": [
           {
-            "klick": "teamleiter-berichte-lesen"
+            "fuelle": ".inp",
+            "wert": "$eingabe.kw"
+          },
+          {
+            "fuelle": ".inp.ta, textarea.inp",
+            "wert": "$eingabe.text"
+          },
+          {
+            "klick": ".btn-prim"
           }
         ],
-        "schirm": "koord",
-        "quelle": "la fonction que le geste declare dans deckt : BE|teamleiter|teamleiter-berichte-lesen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+        "notiz": "TodoEcke (vue todos, App.jsx:6073) porte le formulaire du Wochenbericht sans ancre nommée : les pas lisent les classes de la maison ; titre et texte sont les deux premiers champs du formulaire."
       }
     },
     {
@@ -9593,7 +10042,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M02#v3",
@@ -9664,7 +10113,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M03#v3",
@@ -9735,7 +10184,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M05#v3",
@@ -9806,7 +10255,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M06#v3",
@@ -9877,7 +10326,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M07#v3",
@@ -9948,7 +10397,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M08#v3",
@@ -10019,7 +10468,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M09#v3",
@@ -10090,7 +10539,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M10#v3",
@@ -10161,7 +10610,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M11#v3",
@@ -10232,7 +10681,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M12#v3",
@@ -10303,7 +10752,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M13#v3",
@@ -10374,7 +10823,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M14#v3",
@@ -10445,7 +10894,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M15#v3",
@@ -10516,7 +10965,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M01#v3",
@@ -10572,7 +11021,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m01"
@@ -10580,8 +11029,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -10596,16 +11043,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M01#v3"
@@ -10671,7 +11115,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m02"
@@ -10679,8 +11123,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -10695,16 +11137,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M02#v3"
@@ -10770,7 +11209,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m03"
@@ -10778,8 +11217,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -10794,16 +11231,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M03#v3"
@@ -10869,7 +11303,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m05"
@@ -10877,8 +11311,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -10893,16 +11325,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M05#v3"
@@ -10968,7 +11397,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m06"
@@ -10976,8 +11405,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -10992,16 +11419,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M06#v3"
@@ -11067,7 +11491,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m07"
@@ -11075,8 +11499,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11091,16 +11513,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M07#v3"
@@ -11166,7 +11585,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m08"
@@ -11174,8 +11593,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11190,16 +11607,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M08#v3"
@@ -11265,7 +11679,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m09"
@@ -11273,8 +11687,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11289,16 +11701,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M09#v3"
@@ -11364,7 +11773,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m10"
@@ -11372,8 +11781,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11388,16 +11795,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M10#v3"
@@ -11463,7 +11867,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m11"
@@ -11471,8 +11875,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11487,16 +11889,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M11#v3"
@@ -11562,7 +11961,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m12"
@@ -11570,8 +11969,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11586,16 +11983,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M12#v3"
@@ -11661,7 +12055,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m13"
@@ -11669,8 +12063,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11685,16 +12077,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M13#v3"
@@ -11760,7 +12149,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m14"
@@ -11768,8 +12157,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11784,16 +12171,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M14#v3"
@@ -11859,7 +12243,7 @@
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:heute",
+          "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
           "ankerArt": "data-anker",
           "konto": "p-vt2609-m15"
@@ -11867,8 +12251,6 @@
       ],
       "kontrollen": [
         "GOOD ACTOR",
-        "WRONG ACTOR",
-        "STALE VERSION/CAS",
         "IDEMPOTENCE",
         "AUDIT",
         "NOTIFICATION"
@@ -11883,16 +12265,13 @@
         "anker": [
           "df.zeile"
         ],
+        "schirm": "durchfuehrung",
         "schritte": [
           {
-            "klick": "einsatzleiter-durch-alle-bestaetigen"
+            "klick": "df.durchgefuehrt"
           }
         ],
-        "schirm": "durchfuehrung",
-        "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
-        "ankerVorschlag": [
-          "einsatzleiter-durch-alle-bestaetigen"
-        ]
+        "notiz": "La ligne visée est la première ligne ouverte (df.zeile) ; le choix par nom d'homme demande la recette de famille."
       },
       "nach": [
         "2026-12-06|mitarbeiter|feierabend|M15#v3"

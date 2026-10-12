@@ -103,7 +103,12 @@ describe("UNIT · les états d'un rec qui SONT une acceptation", () => {
     // Mesuré sur le staging après la reprise de B05 · 06.10 (st "") :
     // la pastille disait « HOCHGELADEN » alors que rien n'avait été déposé.
     const APP = lies("legacy/App.jsx");
-    expect(APP).toContain('const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("fehlt")}</span>;');
+    // 12.10.2026, chantier D (harmonie) : le style en ligne (background:
+    // C.redSoft, color:C.red) est sorti au profit de la classe .wchip.red,
+    // deja theme aware (styles.js:9329) — meme rendu clair, lisible en
+    // sombre. La garde testee ici (le guard `if(!rec||!rec.st)` rendu en
+    // premier) n'a pas bouge.
+    expect(APP).toContain('const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip red">{tt("fehlt")}</span>;');
     expect(mapStatus({ st: "" }), "la vue moderne le disait déjà").toBe("angefordert");
   });
 

@@ -23,6 +23,11 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `anmelden.mjs` | L'état de session d'un compte, créé une fois par la porte de connexion de la maison |
 | `pruefen.mjs` | « L'écran saura-t-il jouer ce geste ? », sans navigateur ni base : pour les lots qui écrivent des gestes |
 | `chromium-resoudre.mjs` | Le Chromium déjà installé, trouvé sans réseau (`PLAYWRIGHT_BROWSERS_PATH`) |
+| `rezepte.mjs`, `rezepte/` | Les gabarits de pas, un par famille de recette : un geste sans pas propres prend ceux de sa famille |
+| `p5.mjs` | Les écrans P5 n'ont pas d'adresse : leur vue hôte et les ancres de leur porte, lues dans l'app |
+| `leseplan.mjs` | Qui lit quel P5, à quel passage, après quel geste : le plan de lecture de la fenêtre, pour la phase F |
+| `schirmnamen.mjs` | Les noms d'écran du Drehbuch, lus dans l'inventaire de l'app : l'id, le titre allemand, l'onglet, le P5, la cloche |
+| `netz.mjs` | La garde réseau du jeu à blanc, scellée : seule la copie figée répond, tout le reste est abandonné et noté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
 
@@ -85,7 +90,7 @@ node scripts/v10/lauf4/ecran/pruefen.mjs [--tag 2026-11-26] [--drehbuch D] [--ba
 
 Il lit les gestes et dit, geste par geste, ce qui empêcherait l'exécuteur générique de les jouer : une porte sans un seul pas, un pas sans ancre ou sans valeur, un écran qui n'est pas une adresse de l'app ou dont l'id n'est pas une vue (« wochenplan » est le libellé du menu, la vue est « plan »), un compte d'acteur ou de lecteur inconnu, un essai interdit sans ancre d'action ou dont `eingabe.basis` est fautif, une caméra mal décrite. Sortie 0 si tout est jouable, 1 sinon, chaque faute nommée avec l'id du geste.
 
-Il ne dit pas si une ancre existe dans l'app : cela se mesure à l'écran, ou avec `--banc-anker` quand le banc a rendu son balisage. Ce qu'il ne sait pas, il le compte à part au lieu de le déclarer vert. Il ne demande ni navigateur, ni base, ni état de session : les lots du cloud le lancent en secondes sur leurs propres gestes.
+Il sépare deux états : « jouable pour de bon » et « jouable à blanc, recette à écrire » (une porte sans pas, mais avec ses ancres). Il ne dit pas si une ancre existe dans l'app : cela se mesure à l'écran, ou avec `--banc-anker` quand le banc a rendu son balisage. Ce qu'il ne sait pas, il le compte à part au lieu de le déclarer vert. Il ne demande ni navigateur, ni base, ni état de session : les lots du cloud le lancent en secondes sur leurs propres gestes.
 
 ### 3. Jouer un jour à blanc, sans rien écrire
 
@@ -93,7 +98,29 @@ Il ne dit pas si une ancre existe dans l'app : cela se mesure à l'écran, ou av
 node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --trocken
 ```
 
-À blanc, le joueur ne clique sur aucune action qui agit, ne remplit aucun champ, n'envoie aucune requête vers la base. Il ouvre l'écran de chaque geste (seulement s'il est au menu du profil, parce qu'une adresse refusée s'écrit au Verlauf), lit l'ancre de l'action, puis chaque ancre de `lesen` sous le profil de chaque lecteur, et écrit `docs/AUTOPILOT/VT2609/LAUF-4/TROCKEN-2026-11-26.jsonl` (statuts `ANKER_OK`, `ANKER_FEHLT`, `BLOCKED`, `SKIP`). Ce qu'il ne peut pas empêcher, il le mesure : les écritures que l'app fait d'elle-même en ouvrant un écran sont comptées par geste, dans `schreibungen` (méthode et chemin seulement).
+À blanc, le joueur ne clique sur aucune action qui agit, ne remplit aucun champ, n'envoie aucune requête vers la base. Il ouvre l'écran de chaque geste (seulement s'il est au menu du profil, parce qu'une adresse refusée s'écrit au Verlauf), lit l'ancre de l'action, puis chaque ancre de `lesen` sous le profil de chaque lecteur, et écrit `docs/AUTOPILOT/VT2609/LAUF-4/TROCKEN-2026-11-26.jsonl` (statuts `ANKER_OK`, `ANKER_FEHLT`, `BLOCKED`, `SKIP`).
+
+**Et rien ne sort de la machine : la garde est SCELLÉE, par construction.** Demande du dirigeant de la phase F le 12.10, après la mesure du lot M3 (le joueur ne cliquait rien et le staging recevait des écritures à la première passe, parce que l'app rejoue sa cascade en se chargeant : les Wächter de la barre, les cloches). Une liste de chemins connus est une promesse, elle vaut ce que valent les mesures de la veille. La garde a donc été renversée :
+
+1. Chaque contexte route **tout** (`**/*`), pas seulement la base.
+2. **Une seule origine répond** : celle de la copie figée, servie en local (`http://lauf4.staging.localhost:4609`). Tout le reste est abandonné du côté du navigateur, quel que soit l'hôte, la méthode et le chemin, mesuré ou non, et une adresse illisible aussi.
+3. **Chaque refus est noté** sous le geste en cours, et la preuve s'écrit à côté du BEWEIS : `ABGEWIESEN-<jour>.json` (la règle, le mode, les refus groupés par cible avec leur nombre et les gestes, puis la liste entière). La note ne porte **que les NOMS** des paramètres de requête, jamais leurs valeurs ni un en-tête, parce qu'une valeur peut être un jeton ; l'écriture est refusée si la trace d'un secret s'y trouve.
+4. **Pas par promesse** : si la garde ne peut pas être posée (un contexte qui n'accepte pas de route), le jeu à blanc **ne démarre pas**, cause `garde`.
+5. **Ce qui sortirait malgré elle est mesuré**, pas supposé : une requête abandonnée échoue, une requête servie finit, donc toute fin vers une autre origine que la copie figée est une FUITE. Elle est notée `SORTIE MALGRÉ LA GARDE` et **fait rougir le jour**, même si tous les gestes sont verts.
+
+**La preuve se refait sans navigateur, sans base et sans réseau** — c'est ce qui sépare « par construction » d'une promesse :
+
+```
+node scripts/v10/lauf4/ecran/netz.mjs
+```
+
+Elle ne soumet pas à la garde une liste choisie par K9 : elle lit dans `src/` tous les hôtes extérieurs que l'app nomme, toutes ses fonctions rpc et toutes ses tables, et demande à la garde ce qu'elle en fait. Mesuré le 12.10 : **208 adresses construites par l'app (46 hôtes extérieurs, 34 fonctions rpc, 23 tables), 206 arrêtées, 2 passées — les deux de la copie figée.** En mode `--lesen-durchlassen` : 139 arrêtées, 69 passées, toutes vers la base et aucune en écriture. Le code de sortie vaut 1 si autre chose que les deux adresses de la copie passe.
+
+**Ce qu'un jeu à blanc scellé ne mesure pas, et il faut le dire :** les écrans arrivent sans leurs données. Il prouve que les écrans s'ouvrent, que les pas se résolvent et que les ancres de la coque existent ; il ne prouve pas l'existence d'une ancre qui n'apparaît qu'une fois les données chargées. Pour cette répétition-là, et **seulement sur demande explicite**, `--lesen-durchlassen` laisse repasser les LECTURES de la base : les lectures HTTP, celles faites en POST (`rpc/…_lesen`, `…_laden`, `…_holen`) et la porte des sessions (`/auth/v1/…`), sans laquelle le jeton ne se rafraîchit plus. Le tri ne se fait jamais par la méthode seule : chez Supabase, `POST /rest/v1/rpc/plan_woche_lesen` est une lecture (36 appels mesurés par M3 sur dix gestes), et la bloquer viderait les écrans qu'on vient vérifier. Aucune écriture ne passe pour autant, et la preuve porte `modus: "trocken-lesen-offen"` : ce mode n'est pas scellé, et il le dit.
+
+**Les service workers sont bloqués à blanc**, parce que Playwright n'intercepte pas leurs requêtes : `context.route` ne voit que le trafic des pages, et l'app enregistre un service worker en build de production (`src/main.jsx:137-141`), donc sur la copie figée. Sans ce blocage, la cascade sortait par cette porte sans qu'aucune route ne la voie — c'est le trou que la mesure de M3 montrait encore après la pose de la garde. Un service worker déjà posé par une session d'avant est retiré dans la page. Au jeu réel, rien de tout cela n'est bloqué : le service worker fait partie de l'app qu'on mesure. Le joueur écrit au démarrage que la garde est posée et les service workers bloqués, pour que la mesure le voie.
+
+Un geste qui ne nomme que sa famille de recette et ses ancres (`rezept`: `{ familie, anker }`, sans `schritte`) est traversé à blanc : chaque ancre nommée est attendue, rien n'est touché, et la preuve dit « ancres seules : les pas restent à écrire ». Le jeu réel, lui, le refuse avec la cause `rezept` : un clic ne se devine pas, l'ancre peut être une ligne ou une carte, et un clic au hasard écrirait dans le monde du test.
 
 C'est la porte de sortie de la phase D : zéro ancre manquante, zéro recette sans geste.
 
@@ -126,9 +153,9 @@ Le schéma est celui de `geste-schema.mjs`. Pour l'écran, quatre champs compten
 
 | Champ | Contenu |
 |---|---|
-| `rezept.schirm` | L'écran de départ : une vue de la coque (`plan`, `loehne`, `datencenter`…, la semaine du jour s'ajoute pour les écrans qui en portent une), un onglet du Mitarbeiter (`ma/plan`, aussi écrit `ma-tab:plan`, `ma-tab-plan` ou `ma-plan`), un chemin (`/plan/kw48-2026/kasten-3`), ou `{ "view": "plan", "objekt": { "art": "kasten", "bi": 3 } }`. La forme de la maison est acceptée telle que les gestes convertis l'écrivent : `durchfuehrung › Zeiterfassung`, `defizit (Wirtschaft)`, `antr (KOMMUNIKATION › Anträge)`. Seule la vue porte l'adresse ; le volet et la précision sont gardés et nommés (ils s'ouvrent par un pas, `klick` sur leur ancre), et un échec les cite au lieu de dire « ancre absente » |
+| `rezept.schirm` | L'écran de départ : une vue de la coque (`plan`, `loehne`, `datencenter`…, la semaine du jour s'ajoute pour les écrans qui en portent une), un onglet du Mitarbeiter (`ma/plan`, aussi écrit `ma-tab:plan`, `ma-tab-plan` ou `ma-plan`), un chemin (`/plan/kw48-2026/kasten-3`), ou `{ "view": "plan", "objekt": { "art": "kasten", "bi": 3 } }`. La forme de la maison est acceptée telle que les gestes convertis l'écrivent : `durchfuehrung › Zeiterfassung`, `defizit (Wirtschaft)`, `antr (KOMMUNIKATION › Anträge)`. **Un onglet nu est un onglet pour qui n'a que des onglets** : pour un lecteur `mitarbeiter`, `heute`, `plan`, `antr`, `material`, `chat`, `stunden` et `profil` sont ses onglets (804 lectures mesurées) ; pour un profil de bureau, les mêmes mots restent des vues (751 écrans mesurés). C'est le profil qui lit qui tranche, jamais le mot seul. Seule la vue porte l'adresse ; le volet et la précision sont gardés et nommés (ils s'ouvrent par un pas, `klick` sur leur ancre), et un échec les cite au lieu de dire « ancre absente » |
 | `rezept.schritte` | Les pas, en données (table ci-dessous) ; `eingabe.schritte` est lu aussi |
-| `lesen[].schirm`, `lesen[].anker`, `lesen[].wert`, `lesen[].zustand`, `lesen[].konto` | Chaque lecteur, relu sous son compte : le sien s'il le nomme, celui de l'acteur pour le même profil, sinon le compte du profil de bureau. Un lecteur Mitarbeiter nomme toujours son compte. `wert` : un nombre (lu à l'allemande, à 0,005 près), un texte (égalité), ou `{ "enthaelt": "…" }`. `zustand` : `disabled`, `selected`, `checked`, `pressed`, `expanded`, `sichtbar`, ou un mot lu dans `data-status`, `data-zustand`, une classe, `aria-label` ou `title` |
+| `lesen[].schirm`, `lesen[].anker`, `lesen[].wert`, `lesen[].zustand`, `lesen[].konto` | Chaque lecteur, relu sous son compte : le sien s'il le nomme, celui de l'acteur pour le même profil, sinon le compte du profil de bureau. Un lecteur Mitarbeiter qui ne nomme pas son compte prend l'homme que le GESTE nomme (`eingabe.maId`, `mitarbeiterId`, `maIds` à un seul élément, ou le suffixe de l'id du geste, « …|M03 ») : jamais un homme au hasard, et la preuve porte toujours le compte qui a lu (`gelesen[].konto`). `wert` : un nombre (lu à l'allemande, à 0,005 près), un texte (égalité), ou `{ "enthaelt": "…" }`. `zustand` : `disabled`, `selected`, `checked`, `pressed`, `expanded`, `sichtbar`, ou un mot lu dans `data-status`, `data-zustand`, une classe, `aria-label` ou `title` |
 | `eingabe.basis` | Pour le mauvais acteur : `{ "art": "rest", "tabelle": "app_state", "methode": "PATCH", "filter": { "key": "eq.state:lohn" }, "body": { … } }` ou `{ "art": "rpc", "rpc": "…", "args": { … } }` |
 | `eingabe.kamera` | `{ "qr": "<texte du QR>" }` ou `{ "folien": [{ "text": "…", "sekunden": 6 }] }` |
 | `ecran` | `{ "spielbar": false, "motif": "…" }` : le geste est `SKIP` avec son motif (le push, par exemple, reste sur un vrai Chrome) |
@@ -148,7 +175,85 @@ Les pas :
 | `{ "warte": "<ancre>" }` | Attendre une ancre | joué |
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
 
-Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste. Le contrôle `DOUBLE CLICK` fait du dernier clic qui agit un double clic ; `IDEMPOTENCE` rejoue les pas une fois avant la relecture. Un geste qui a une porte (`tor`) et aucun pas est `BLOCKED` avec la cause `rezept` : l'exécuteur ne devine pas un geste.
+Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
+
+### Un geste sans recette d'écran : refus nommé, pas d'improvisation
+
+Un exécuteur générique qui devine un clic est pire qu'un exécuteur qui s'arrête : il clique dans le monde du test, et son vert ne veut plus rien dire. Quand aucun des trois chemins ci-dessus ne mène à des pas, le geste est **refusé**, cause `rezept`, classe I, et le refus (`rezeptFehlt`) dit lequel a été essayé, pourquoi il n'a pas abouti, et quoi écrire. **Le joueur et le juge le disent mot pour mot** : `pruefen.mjs` rend le même texte, sans navigateur.
+
+Les quatre improvisations sont nommées dans le refus lui-même, pour qu'on ne les propose plus : par l'id du geste, par les mots de son `text`, par le nom de sa porte (hors du cas où **un seul** gabarit la déclare), et par la lecture au vol d'une recette puppeteer de la maison. Une famille nommée et inconnue n'est pas une invitation à choisir : le joueur ne retombe pas sur la recherche par la porte. Une valeur `braucht` qui manque ne devient jamais du vide. Et un geste qui ne nomme pas une seule ancre ne se traverse **même pas à blanc** : le refus le dit.
+
+Le compte du juge ne dépend pas du texte du refus : « ce geste ne se joue qu'à blanc » se décide par les faits (une porte, aucun pas trouvé, au moins une ancre), par `nurTrockenSpielbar`. Un refus peut donc se reformuler sans fausser un compte.
+
+### Le nom que le Drehbuch écrit, et l'écran que l'app connaît
+
+Mesure du 12.10, après la pose des neuf faits de K4 : sur les **13 942 noms d'écran** du Drehbuch, 4 365 ne se résolvaient pas, et ce n'était pas la faute des lots de gestes. Ils écrivent l'écran comme le menu de l'app l'écrit (« Leistungsnachweise », « Unterkunft », « Lohn »), c'est-à-dire par son **titre allemand**, pendant que l'exécuteur ne connaissait que l'**id** (`ln`, `unterkunft`, `lohn`). Demander 4 365 réécritures pour une table que l'app porte elle-même serait du travail pour rien : `schirmnamen.mjs` lit cette table dans `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json`.
+
+L'échelle **enrichit, elle ne refuse pas** : l'autorité de ce qui est adressable reste `adresseBauen` (`src/lib/navigation/adresse.js`), qui connaît des vues que l'inventaire ne liste pas (`statistik`, `radar`) et rend « / » pour ce qu'elle ne connaît pas. Un refus de l'échelle est un AVIS, porté au juge pour qu'il nomme ce qu'il faut écrire, jamais une raison d'empêcher le joueur d'arriver. Chaque barreau est **exact**, et l'id passe toujours en premier, donc rien de ce qui se résolvait hier ne change :
+
+| Le nom écrit | Ce que l'exécuteur en fait |
+|---|---|
+| `durchfuehrung` | L'id d'une vue : tel quel |
+| `heute`, `Profil`, `Chat` sous un profil `mitarbeiter` | Un onglet du Mitarbeiter, y compris sous son titre (« Mitarbeiter › Profil ») : `ma/heute`, `ma/profil` |
+| `Leistungsnachweise`, `Abweichungen & Maßnahmen` | Le **titre exact** d'une vue, et seulement si une seule le porte : `ln`, `abweichungen` |
+| `Projekte`, `Lohn`, `Diagnose` | L'id d'une vue à la casse et aux umlauts près : `projekte`, `lohn`, `diagnose` |
+| `Akte`, `Dokument-Ansicht` | L'id (ou le titre exact) d'un écran P5 : le joueur arrive par sa porte |
+| `glocke`, `Glocke (en-tête)` | La cloche de la coque, sous ses deux noms : aucune arrivée, le volet s'ouvre par `schale-glocke-knopf` |
+
+**Ce qui ne se devine pas est REFUSÉ en nommant ce qu'il faut écrire**, parce qu'un à-peu-près nous ferait arriver sur le mauvais écran et appeler ça un vert :
+
+| Le nom écrit | Ce que le refus dit |
+|---|---|
+| `Rentabilität` | Que ce n'est que le DÉBUT d'un titre : écrire « Rentabilität je Baustelle », ou l'id `rentab` |
+| `Statistik`, `Qualität` | Que c'est une SECTION du menu, pas un écran, et quelles vues elle contient |
+| `Bestätigungen` | Que deux vues portent ce titre (`bestaetigungen`, `unbest`) : nommer l'id |
+| `heute` sous un profil qui n'est pas `mitarbeiter` | La forme adressable à écrire : `ma/heute` |
+| `QR-Verfolgung` | Que l'app n'en connaît ni l'id, ni le titre, ni l'onglet, ni l'écran P5 |
+
+Mesuré avant et après la pose, dans la même mesure : **9 577 noms résolus sur 13 942 (68,7 %) avant, 13 218 après (94,8 %)**, soit 3 641 noms gagnés et **aucun perdu** (l'id passe en premier, donc rien de ce qui se résolvait ne s'est cassé). Les 724 qui restent tiennent sur **cinq refus nommés** : 192 occurrences où le geste dit lui-même qu'il n'y a pas d'écran (24 formulations), et 532 sur **25 noms distincts**. Le premier refus couvre ces deux cas, d'où six lignes pour cinq raisons : 192 où le geste dit lui-même qu'il n'y a pas d'écran (ils doivent porter `ecran.spielbar: false`), 316 sur 18 noms que l'app ne connaît pas, 118 sections de menu, 43 débuts de titre, 34 titres ambigus, 21 onglets nommés sous un autre profil.
+
+### Un écran P5 n'a pas d'adresse, il a une porte
+
+Réponse au constat du lot M3 (phase H, 12.10) : 42 des 52 écrans P5 n'ont aucune adresse, et 540 lecteurs en nomment un. **La règle est « un lecteur nomme l'écran, et le joueur ouvre » ; les lots de gestes n'ont rien à réécrire.** Donner une adresse à un P5 voudrait dire changer l'app : la clause 407 en donne une aux vues, aux sept onglets du Mitarbeiter et à trois sortes de choses ouvertes, pas aux volets d'un écran. Mais l'app dit elle-même où est la porte de chacun (`src/diagnose/schirme-nach-abbildung.json` : `tueren[].sicht`, la vue hôte, et `tueren[].anker`, les ancres du volet), et `p5.mjs` lit cette table :
+
+| L'écran nommé | Ce que le joueur fait |
+|---|---|
+| Un P5 dont la porte nomme une vue (39 sur 52, par exemple `zeiterfassung`) | Il arrive sur la vue hôte (`durchfuehrung`) et ouvre le volet par ses ancres (`df-volet-zeit`…) |
+| Un P5 dont la porte est l'app du Mitarbeiter (`ln-unterwegs`, `ma-dokument`…) | Il arrive sur l'onglet (`ma/heute`) et ouvre le volet |
+| Un P5 présent partout (`menue`, `nav-lupe`, `mobbar`…) | Aucune arrivée : l'écran courant suffit, et le volet s'ouvre par son ancre |
+| `cloche` | Aucune arrivée non plus : la cloche est rendue dans la coque (`NotificationBell`, `src/legacy/App.jsx:5536`), et son panneau s'ouvre par `schale-glocke-knopf` |
+| Un id qui est à la fois une vue et un P5 (`lage`, `bilanz`) | La vue gagne : elle a son adresse |
+| Un P5 dont la porte ne mène à rien de connu (mesuré : `buero-kalender` seul) | Faute nommée : le lecteur doit écrire sa vue hôte, `<vue> › buero-kalender` |
+
+La liste que M3 a levée (`docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json`, 42 entrées) est ainsi répondue sans être remplie à la main : 41 des 42 se résolvent par le registre, et elle ne garde que `buero-kalender`. Attention en la lisant : M3 y devinait l'hôte pour 30 entrées (`"quelle": "deduit du titre, A CONFIRMER"`), et le registre contredit au moins trois de ces devinettes — `dokument-ansicht` est sous `datencenter`, `baustellen-checkliste` et `kontrolle-vorbereiten` sous `plan`. L'autorité est le registre, jamais le titre.
+
+Un lecteur qui nomme lui-même sa vue (`durchfuehrung › Zeiterfassung`) passe avant toute table : c'est la forme à préférer quand un P5 a plusieurs portes (quatre en ont) et que la bonne importe.
+
+### Qui lit quel P5, à quel passage, après quel geste
+
+Demande du dirigeant de la phase F (12.10) : la règle ci-dessus dit comment on arrive sur un P5, elle ne dit pas dans quel ORDRE la journée les ouvre. `leseplan.mjs` rend cet ordre, et il ne décide rien : **l'autorité est le Drehbuch**, chaque lecteur vit dans le `lesen` d'un geste et l'ordre d'un jour est celui du joueur (`uhr`, puis `nach`, puis la source, par `tagesplan.mjs`).
+
+**Un passage** réunit les lectures d'un même compte sur un même écran d'arrivée, faites d'affilée. La seule règle qui pouvait se tromper est celle-ci : **un geste qui écrit ferme tous les passages ouverts.** Ce qui se lit après lui est une relecture, et elle ne se regroupe jamais avec ce qui précède, sinon le « même fait partout » (§3 bis du concept) ne se vérifierait plus. Un refus attendu n'écrit pas et ne ferme donc rien.
+
+```
+node scripts/v10/lauf4/ecran/leseplan.mjs                      # la fenêtre entière
+node scripts/v10/lauf4/ecran/leseplan.mjs --tag 2026-11-29     # un seul jour
+node scripts/v10/lauf4/ecran/leseplan.mjs --nach <fichier.json> --still
+```
+
+Mesuré le 12.10 sur le Drehbuch du socle, **une fois l'échelle des noms posée** (avant elle, les 828 lectures de la cloche ne se voyaient pas) : **1 331 lectures d'écran P5, en 1 176 passages, sur 14 jours, 44 écrans P5 distincts.** 343 passages arrivent par une vue hôte, 825 n'ont aucune arrivée (la cloche et les écrans présents partout : l'écran courant suffit), 8 butent sur `buero-kalender` et 18 lectures ne nomment aucun homme. **936 des 1 176 passages sont des relectures**, ouvertes parce qu'une écriture a fermé le passage précédent ; 97 passages groupent plus d'une lecture. Les écrans les plus lus : `cloche` 828, `telefon-hochformat-474` 70, `akte` 68, `dokument-ansicht` 55. Le jour le plus chargé est le 2026-11-29 (295 lectures). La sortie est `docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json`, et le code de sortie vaut 1 dès qu'un lecteur nomme un écran sans porte connue ou qu'une lecture n'a pas de compte.
+
+Ce que la phase F y trouve, passage par passage : `konto`, `profil`, `wirtSchirm`, `pfad`, `voletAnker` (les ancres à essayer, celle que le lecteur nomme lui-même d'abord), `nach` (l'id du geste après lequel ce passage s'ouvre) et `lesungen` (chaque lecture avec son ancre, sa valeur et son état attendus).
+
+### Un geste sans pas propres prend ceux de sa famille
+
+Réponse à la question de K7 du 12.10, pour K5, K6 et K7. **Non, chaque geste n'a pas à nommer ses propres pas, et il n'a jamais eu à les copier.** Trois chemins, dans cet ordre, et aucun ne devine quoi que ce soit :
+
+1. **Les pas du geste** (`rezept.schritte`, ou `eingabe.schritte`) passent avant tout. Un geste qui les porte ne regarde pas le catalogue.
+2. **Le gabarit de sa famille**, dans `rezepte/<familie>.json` (format et gardes : `rezepte/LISEZ-MOI.md`). L'appariement se fait sur `rezept.familie`, exacte ; à défaut de famille, sur `tor` quand un seul gabarit déclare cette porte (deux : aucun des deux ne s'applique, on ne choisit pas). Le gabarit dit ce qu'il exige du geste (`braucht`) ; une valeur qui manque n'est jamais remplacée par du vide, le geste est refusé avec la cause `rezept` et la clef manquante nommée. La preuve porte le gabarit qui a joué (`lu.rezept` vaut `katalog:<familie>`). Le geste, lui, n'apporte que `rezept.familie` et ses valeurs dans `eingabe` : c'est ce que 343 des gestes convertis portent déjà.
+3. **Rien d'autre.** Aucune recherche par gabarit d'id, par mot du `text`, ni par la recette `.schirm.mjs` de la maison : une recette puppeteer n'est pas une liste de pas, et la lire au vol serait deviner. Les ancres d'un gabarit se LISENT dans la recette de la maison de sa famille, et son champ `anmerkung` dit où — c'est le seul travail à faire, **seize fois** et non 621.
+
+Ce que cela demande au geste : `rezept.familie` (ou une porte qu'un seul gabarit déclare), et les valeurs que le gabarit exige. Ce que cela ne demande pas : les pas. Pour mesurer ce qu'un gabarit débloque, avant tout navigateur : `node scripts/v10/lauf4/ecran/pruefen.mjs --rezepte scripts/v10/lauf4/ecran/rezepte`. Le contrôle `DOUBLE CLICK` fait du dernier clic qui agit un double clic ; `IDEMPOTENCE` rejoue les pas une fois avant la relecture. Un geste qui a une porte (`tor`) et aucun pas est `BLOCKED` avec la cause `rezept` : l'exécuteur ne devine pas un geste.
 
 L'ancre se cherche sous `[data-anker]`, `[data-testid]` et `#id` (`selektorVon` de `_hauswahl.mjs`) ; une ancre proposée du Drehbuch résolue au LAUF 3 se lit par ses ancres réelles (`ANKER-RESOLUTION-LAUF3.json`). Avec `--banc-anker <fichier.json>` (la table `{ "<jour>|<profil>|<écran>": [ancres] }` que le banc rendra), chaque geste est confronté au balisage du banc avant le premier clic.
 
@@ -165,7 +270,8 @@ Le joueur relit la page dans l'ordre et rend la première cause qui manque : `si
 | Option | Effet |
 |---|---|
 | `--tag AAAA-MM-JJ` | Le jour (obligatoire) |
-| `--trocken` | À blanc |
+| `--trocken` | À blanc, scellé : seule la copie figée répond, tout le reste est abandonné et noté dans `ABGEWIESEN-<jour>.json` |
+| `--lesen-durchlassen` | Avec `--trocken` seulement : laisse repasser les LECTURES de la base (jeu à blanc non scellé, dit comme tel dans la preuve) |
 | `--basis URL` | L'adresse de la copie (par défaut `http://lauf4.staging.localhost:4609`) ; refusée si elle ne mène pas au staging |
 | `--state-dir D` | Le dossier des états de session |
 | `--konten liste` ou `@fichier`, `--maschine nom` | La répartition entre machines |
@@ -174,6 +280,7 @@ Le joueur relit la page dans l'ordre et rend la première cause qui manque : `si
 | `--kanal chrome` ou `chromium`, `--chrome-pfad P`, `--sichtbar` | Le navigateur |
 | `--trace-dir D`, `--ohne-trace` | Les traces des rouges |
 | `--banc-anker F` | La confrontation au balisage du banc |
+| `--rezepte D` | Le dossier des gabarits de famille (par défaut `scripts/v10/lauf4/ecran/rezepte`) ; `pruefen.mjs` prend la même option |
 | `--basis-loeschen` | Permettre un DELETE sans annulation constatée |
 | `--fortsetzen` | Reprendre un jour |
 | `--timeout-ms N` | Le délai des assertions qui réessaient (15 000 par défaut) |

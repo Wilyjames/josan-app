@@ -1,5 +1,5 @@
 {
- "zweck": "Les ecrans P5 que schirmAdresse ne sait pas atteindre : des panneaux internes qui s ouvrent par un clic dans un ecran hote. La phase H les mesure quand ils vivent sous un onglet que l auditeur ouvre ; nommes ici pour qu un lot leur donne un chemin d ouverture (ecran hote + ancre a cliquer). L hote est DEDUIT du titre : a confirmer.",
+ "zweck": "Les ecrans P5 que l audit par adresse n atteint pas. Mesure du 12.10 au soir : 50 des 52. QUARANTE-DEUX n ont pas d adresse du tout (schirmAdresse jette) ; HUIT en ont une mais ne sont pas au menu du profil que l inventaire leur donne (menueHatInDerSeite refuse, et l ouvrir ecrirait un refus au Verlauf) : zeiterfassung, akte, menue, mobbar, navigation sous einsatzleiter, kunden, wirtschaft, machbarkeit sous master. Seuls lage et bilanz ont pu etre mesures. Il manque a tous un chemin d ouverture nomme : ecran hote + ancre a cliquer.",
  "lot": "M3 phase H",
  "anzahl": 42,
  "schirme": [
@@ -643,5 +643,12 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": null
   }
+ ],
+ "anzahl_ohne_adresse": 42,
+ "anzahl_adressierbar_aber_ausser_menue": 8,
+ "anzahl_unerreichbar": 50,
+ "erreichbar": [
+  "lage",
+  "bilanz"
  ]
 }

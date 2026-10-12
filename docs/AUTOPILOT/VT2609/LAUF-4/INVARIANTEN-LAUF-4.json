@@ -433,7 +433,7 @@
           "modul": "legacy",
           "was": "PlanEdit — der Plan selbst",
           "datei": "src/legacy/App.jsx",
-          "zeile": 7496,
+          "zeile": 7514,
           "anker": "istGeschlossen"
         }
       ],
@@ -536,7 +536,7 @@
         {
           "tor": "verwaltungRepository.mitarbeiterEntfernt",
           "datei": "src/modules/verwaltung/repository.js",
-          "zeile": 984,
+          "zeile": 1009,
           "schreibt": "die Kaskade des Austritts (Dokumente und Nachweise archiviert, Freigaben entfallen, Antraege archiviert, Fuhrpark und Fahrgemeinschaft benachrichtigt)",
           "anker": "async mitarbeiterEntfernt"
         }
@@ -1089,7 +1089,7 @@
           "modul": "unterkunft",
           "was": "bettKonflikte — die Warnung am Schirm",
           "datei": "src/modules/unterkunft/logic.js",
-          "zeile": 88,
+          "zeile": 123,
           "anker": "export function bettKonflikte"
         },
         {

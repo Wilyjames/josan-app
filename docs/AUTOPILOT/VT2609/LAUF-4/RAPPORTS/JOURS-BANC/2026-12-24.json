@@ -1,0 +1,48 @@
+{
+  "tag": "2026-12-24",
+  "kopf": "e3ae3658c",
+  "gemessenAm": "2026-12-24T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-16.json (veille nommée : le calendrier n'en a pas)",
+  "joubar": {
+    "gesamt": 1,
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ordnung": 0
+  },
+  "gespielt": 1,
+  "summe": {
+    "MONDE": 1
+  },
+  "dauer": {
+    "aufbau_ms": 75,
+    "gesten_ms": 62,
+    "gesamt_ms": 137
+  },
+  "klassen": {
+    "MONDE": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-24|einsatzleiter|wochenplan-feiertage|kw52#regression",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 21.12-27.12.26 n'existe pas au plan ; la semaine 21.12-27.12.26 n'existe pas au plan"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "fehlerhaft": {},
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "I": 0,
+    "M": 1,
+    "OFFEN": 0
+  }
+}

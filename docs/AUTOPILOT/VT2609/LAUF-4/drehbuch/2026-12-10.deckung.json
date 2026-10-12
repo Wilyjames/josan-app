@@ -76,6 +76,38 @@
    "text": "Verwaltung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-projektmanager-refus-dateien#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:18",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/dateien",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "tor:dateienRepository.baustelleArchivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie dateienRepository.baustelleArchivieren (domaine dateien) depuis « dokumentation » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-kraftstoff-tache-kraftstoff-tag-beleg-chat#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T08:36",
@@ -135,6 +167,38 @@
    "text": "Geschäftsführung ouvre l'écran « QM-Übersicht » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-fahrgemeinschaft-refus-qm-freigabe#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:54",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/qm_freigabe",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:qmFreigabeRepository.freigabeErteilen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-lohn-assistent#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T09:12",
@@ -189,6 +253,38 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-verwaltung-refus-kette#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T09:30",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/kette",
+   "tor": "kettenRepository.abbrechen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Handlungsketten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kettenRepository.abbrechen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie kettenRepository.abbrechen (domaine kette) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-10|k10-qm-material#deckung",
@@ -292,6 +388,38 @@
    "text": "Unterkunft ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-projektmanager-refus-notation#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T10:24",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/notation",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:notationRepository.bewertungHinzufuegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie notationRepository.bewertungHinzufuegen (domaine notation) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-teamleiter-material#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T11:00",
@@ -318,6 +446,38 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-statistiker-refus-ziele#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T11:00",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/ziele",
+   "tor": "koordinationRepository.zielLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.zielLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie koordinationRepository.zielLoeschen (domaine ziele) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-10|k10-lohn-tache-lohn-tag-antraege-sichten#deckung",
@@ -379,6 +539,38 @@
    "text": "Administrator ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-unterkunft-refus-antraege#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T11:36",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/antraege",
+   "tor": "sonstigeAntraegeRepository.abzugStornieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten",
+    "tor:sonstigeAntraegeRepository.abzugStornieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « abwesenheiten » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-fahrgemeinschaft-dokumentation#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T12:30",
@@ -405,6 +597,38 @@
    ],
    "kontrollen": [],
    "text": "Fahrgemeinschaft ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-qm-refus-ziele#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T12:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/ziele",
+   "tor": "koordinationRepository.zielLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.zielLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie koordinationRepository.zielLoeschen (domaine ziele) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-10|k10-material-refus-postfach-dokumentablage-papierlnanlegen#deckung",
@@ -480,6 +704,38 @@
    "text": "Einsatzleitung ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-statistiker-refus-abwesenheit#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T13:06",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/abwesenheit",
+   "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:verwaltungRepository.einsatzFreigabeAnfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie verwaltungRepository.einsatzFreigabeAnfordern (domaine abwesenheit) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-material-tache-material-tag-meine-aufgaben#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T13:24",
@@ -539,6 +795,70 @@
    "text": "Geschäftsführung ouvre l'écran « Wirtschaft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-unterkunft-refus-tankbeleg-zuordnung#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T13:42",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/tankbeleg_zuordnung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnManagementRepository.tankbelegZuordnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie lnManagementRepository.tankbelegZuordnen (domaine tankbeleg_zuordnung) depuis « lage » : refusé."
+  },
+  {
+   "id": "2026-12-10|k10-teamleiter-refus-lohn#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T14:18",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-lnb-lage#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T14:36",
@@ -565,6 +885,38 @@
    ],
    "kontrollen": [],
    "text": "LN-Management ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-qm-refus-abwesenheit#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T14:36",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/abwesenheit",
+   "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:verwaltungRepository.einsatzFreigabeAnfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie verwaltungRepository.einsatzFreigabeAnfordern (domaine abwesenheit) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-10|k10-kraftstoff-refus-fzliste-fuhrparkrepository-loeschen#deckung",
@@ -640,6 +992,38 @@
    "text": "Einsatzleitung ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-lnb-refus-nichtkonformitaet-abschluss#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T15:12",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/nichtkonformitaet_abschluss",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-fuhrpark-tache-fuhrpark-tag-fahrgemeinschaft-fahrzeug#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T15:30",
@@ -697,6 +1081,70 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-fahrgemeinschaft-refus-lohn-export#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T15:48",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/lohn_export",
+   "tor": "lohnExportRepository.hinterlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Lohn-Export“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lohnExportRepository.hinterlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie lohnExportRepository.hinterlegen (domaine lohn_export) depuis « lage » : refusé."
+  },
+  {
+   "id": "2026-12-10|k10-einsatzleiter-refus-lohn#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T16:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lohnauto » : refusé."
   },
   {
    "id": "2026-12-10|k10-projektmanager-bilanz#deckung",

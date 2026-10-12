@@ -21,7 +21,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, ZIEL_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, drehbuchLesen, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL = join(RACINE, ZIEL_REL);
@@ -74,11 +74,15 @@ function pruefeLiens(x) {
   return fehler;
 }
 
-let erste, zweite, registre;
+const PLAN = join(RACINE, PLAN_REL);
+
+let erste, zweite, registre, plan, planGeschrieben;
 beforeAll(async () => {
   erste = await liensBerechnen(RACINE);
   zweite = await liensBerechnen(RACINE);
   registre = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
+  plan = registre ? planBerechnen(RACINE, registre) : null;
+  planGeschrieben = existsSync(PLAN) ? JSON.parse(readFileSync(PLAN, "utf8")) : null;
 }, 600000);
 
 describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
@@ -111,7 +115,10 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("④ aucune porte d'écriture du Gate Sweep n'est oubliée", () => {
     const gs = lies("src/diagnose/gate-sweep.json");
     const schreibend = gs.tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
-    expect(schreibend.length).toBe(502);
+    // 12.10 soir : 513 — la 513e est verwaltungRepository.dokumentAnfordern (n483)
+    // au registre (661 a 670 portes). Le compte est un garde-fou : la ligne
+    // suivante est la vraie regle, la carte couvre EXACTEMENT les portes.
+    expect(schreibend.length).toBe(513);
     expect(Object.keys(erste.portes).sort()).toEqual(schreibend);
     const fehler = [];
     for (const p of schreibend) {
@@ -141,9 +148,41 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     expect(c.eintraege).toBe(c.bestaetigt + c.gestrichen + c.ohneLien);
   });
 
+  it("⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent", () => {
+    expect(plan, "le registre doit être écrit avant la table").not.toBeNull();
+    const ids = new Set(erste.liens.map((l) => l.id));
+    const gestenIds = new Set(drehbuchLesen(RACINE).flatMap((t) => t.gesten.map((g) => g && g.id)));
+    const fehler = [];
+    const geoeffnet = new Set();
+    for (const [tag, j] of Object.entries(plan.parJour)) {
+      for (const g of j.gesten) {
+        if (!gestenIds.has(g.id)) fehler.push(`${tag} : geste inconnu ${g.id}`);
+        if (!g.id.startsWith(tag + "|")) fehler.push(`${tag} : le geste ${g.id} n'est pas de ce jour`);
+        for (const d of [...(g.deckt || []), ...(g.relit || [])]) {
+          if (!d.startsWith("lien:")) fehler.push(`${g.id} : « ${d} » n'est pas au format lien:<id>`);
+          else if (!ids.has(d.slice(5))) fehler.push(`${g.id} : lien inconnu ${d}`);
+        }
+        for (const d of g.deckt || []) geoeffnet.add(d.slice(5));
+      }
+      for (const id of j.liens) if (!ids.has(id)) fehler.push(`${tag} : lien inconnu ${id}`);
+    }
+    // chaque lien du registre est ouvert par un geste, ou rendu dans sansGeste avec sa porte
+    const offen = new Set(plan.sansGeste.flatMap((p) => p.liens));
+    for (const l of erste.liens) if (!geoeffnet.has(l.id) && !offen.has(l.id)) fehler.push(`${l.id} : ni ouvert par un geste ni rendu dans sansGeste`);
+    for (const p of plan.sansGeste) if (!erste.portes[p.porte]) fehler.push(`sansGeste : porte inconnue ${p.porte}`);
+    expect(fehler.slice(0, 20)).toEqual([]);
+    expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(erste.liens.length);
+  });
+
+  it("⑨ la table écrite est celle du registre et des jours d'aujourd'hui", () => {
+    expect(planGeschrieben, `${PLAN_REL} absent : lancer node scripts/v10/lauf4/liens.mjs --plan`).not.toBeNull();
+    const ohneZeit = (x) => JSON.stringify({ ...x, erzeugtAm: null });
+    expect(ohneZeit(planGeschrieben) === ohneZeit(plan), "table en retard : relancer node scripts/v10/lauf4/liens.mjs --plan").toBe(true);
+  });
+
   it("⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui", () => {
     expect(registre, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/liens.mjs`).not.toBeNull();
-    expect(Object.keys(registre.portes).length).toBe(502);
+    expect(Object.keys(registre.portes).length).toBe(513);   // 12.10 soir : 513, avec dokumentAnfordern (n483)
     expect(Object.keys(registre.fonctions).length).toBe(765);
     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
   });

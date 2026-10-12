@@ -29,7 +29,9 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { selektorVon, treffer } from "../../schirm/proben/_hauswahl.mjs";
 import { adresseBauen, maAdresseBauen, MA_ADRESS_TABS } from "../../../../src/lib/navigation/adresse.js";
+import { kopfAufloesen } from "./schirmnamen.mjs";
 import { RACINE } from "../geste-schema.mjs";
+import { istP5, p5Tuer } from "./p5.mjs";
 
 // ------------------------------------------------------------
 //  L'ANCRE ET SA RÉSOLUTION
@@ -70,9 +72,16 @@ export function montagVon(tag) {
  * précision n'en ont pas, et ils s'ouvrent par un pas (`klick` sur leur
  * ancre). On les garde donc, nommés, au lieu de les perdre : un échec dira
  * « volet Zeiterfassung » au lieu de « ancre absente ».
+ * UN ONGLET NU EST UN ONGLET, POUR QUI N'A QUE DES ONGLETS. Mesure du 12.10 :
+ * 804 lectures de Mitarbeiter nomment « heute », « plan », « antr » sans
+ * préfixe, et 751 écrans de bureau portent les mêmes mots comme VUES (`plan`
+ * et `material` sont l'un et l'autre). La résolution dépend donc du profil
+ * qui lit : un Mitarbeiter n'a pas de vues, seulement ses sept onglets, et un
+ * profil de bureau n'a pas d'onglets. `opts.profil` tranche ; sans lui, le mot
+ * reste une vue, comme avant.
  * Rend { kopf, volet } : la vue ou l'onglet, et ce qui la précisait.
  */
-export function schirmForm(schirm) {
+export function schirmForm(schirm, { profil = null } = {}) {
   const roh = String(schirm == null ? "" : schirm).trim();
   // La parenthèse se retire D'ABORD : elle peut elle-même porter un « › »
   // (« antr (KOMMUNIKATION › Anträge) »), et la couper laisserait une tête
@@ -84,9 +93,24 @@ export function schirmForm(schirm) {
   const volet = [teile.slice(1).join(" \u203a ").trim(), ...klammer].filter(Boolean).join(" \u203a ") || null;
   // L'onglet du Mitarbeiter, sous ses trois écritures, ramené à sa forme adressable.
   const tab = /^ma[-:/]([a-z]+)$/.exec(kopf) || /^ma-tab[-:/]([a-z]+)$/.exec(kopf);
-  if (tab && MA_ADRESS_TABS.includes(tab[1])) kopf = `ma/${tab[1]}`;
-  else kopf = kopf.replace(/^ma-tab[:/]/, "ma/");
-  return { kopf, volet };
+  if (tab && MA_ADRESS_TABS.includes(tab[1])) return { kopf: `ma/${tab[1]}`, volet, quelle: "onglet du Mitarbeiter" };
+  if (profil === "mitarbeiter" && MA_ADRESS_TABS.includes(kopf)) return { kopf: `ma/${kopf}`, volet, quelle: "onglet du Mitarbeiter" };
+  kopf = kopf.replace(/^ma-tab[:/]/, "ma/");
+  if (/^ma\//.test(kopf)) return { kopf, volet, quelle: "onglet du Mitarbeiter" };
+  // LE NOM TEL QUE LE MENU DE L'APP L'ÉCRIT (schirmnamen.mjs) : l'id d'une vue
+  // passe en premier, donc rien de ce qui se résout aujourd'hui ne change ; un
+  // titre allemand, un id à la casse près, un écran P5 ou la cloche se
+  // résolvent ensuite, et ce qui ne s'écrit pas exactement est REFUSÉ en
+  // nommant ce qu'il faut écrire, jamais deviné.
+  const n = kopfAufloesen(kopf, { profil });
+  // L'ÉCHELLE ENRICHIT, ELLE NE REFUSE PAS. L'autorité de ce qui est
+  // adressable reste `adresseBauen` (src/lib/navigation/adresse.js) : elle
+  // connaît des vues que l'inventaire ne liste pas (`statistik`, `radar`), et
+  // elle rend « / » pour ce qu'elle ne connaît pas. Un refus de l'échelle est
+  // donc un AVIS, porté au juge pour qu'il nomme ce qu'il faut écrire, et
+  // jamais une raison d'empêcher le joueur d'arriver.
+  if (n.fehlt) return { kopf, volet, quelle: null, fehlt: n.fehlt, grund: n.grund };
+  return { kopf: n.art === "ma-tab" ? `ma/${n.id}` : n.id, volet, quelle: n.quelle, art: n.art };
 }
 
 /**
@@ -99,7 +123,7 @@ export function schirmForm(schirm) {
  *   { view, objekt }        un écran et la chose ouverte (kasten, akte, …)
  * Rend { pfad, view } ; view vaut null pour un chemin littéral.
  */
-export function schirmAdresse(schirm, tag) {
+export function schirmAdresse(schirm, tag, { profil = null } = {}) {
   if (schirm && typeof schirm === "object") {
     const view = String(schirm.view || schirm.schirm || "");
     return { pfad: adresseBauen({ view, montag: montagVon(tag), objekt: schirm.objekt || null }), view, volet: schirm.volet || null };
@@ -107,15 +131,30 @@ export function schirmAdresse(schirm, tag) {
   const roh = String(schirm == null ? "" : schirm).trim();
   if (!roh) throw new Error("écran non nommé");
   if (roh.startsWith("/")) return { pfad: roh, view: null, volet: null };
-  const { kopf, volet } = schirmForm(roh);
+  const { kopf, volet, fehlt } = schirmForm(roh, { profil });
   if (!kopf) throw new Error(`écran non nommé (« ${roh} »)`);
   const ma = /^ma[/:]([a-z]+)$/.exec(kopf);
   if (ma) {
     if (!MA_ADRESS_TABS.includes(ma[1])) throw new Error(`onglet du Mitarbeiter sans adresse : ${ma[1]} (les sept adressables : ${MA_ADRESS_TABS.join(", ")})`);
     return { pfad: maAdresseBauen(ma[1]), view: `ma/${ma[1]}`, volet };
   }
+  // UN ÉCRAN P5 N'A PAS D'ADRESSE, IL A UNE PORTE (p5.mjs) : on arrive par sa
+  // vue hôte, et le volet s'ouvre par les ancres que l'app lui donne.
+  if (istP5(kopf)) {
+    const t = p5Tuer(kopf);
+    if (t.fehlt) throw new Error(t.fehlt);
+    const tiefer = t.schirm ? schirmAdresse(t.schirm, tag, { profil }) : { pfad: null, view: null };
+    return {
+      pfad: tiefer.pfad, view: tiefer.view, p5: kopf, tuerenZahl: t.tuerenZahl,
+      volet: [volet, t.volet].filter(Boolean).join(" › ") || null,
+      voletAnker: t.voletAnker,
+    };
+  }
   const pfad = adresseBauen({ view: kopf, montag: montagVon(tag) });
-  if (pfad === "/") throw new Error(`écran illisible : « ${roh} »`);
+  // Ce que l'app elle-même ne sait pas adresser. Si l'échelle des noms sait
+  // POURQUOI, c'est elle qui parle : « écran illisible » n'apprend rien au lot
+  // qui a écrit le geste, « Statistik est une section du menu » lui dit tout.
+  if (pfad === "/") throw new Error(fehlt || `écran illisible : « ${roh} »`);
   return { pfad, view: kopf, volet };
 }
 
@@ -271,6 +310,30 @@ export async function wiederholtPruefen(pruefung, { timeoutMs = 15000, taktMs = 
 }
 
 /** La lecture d'un lecteur de `lesen` : l'ancre présente, visible, avec la valeur et l'état attendus. */
+/**
+ * LE VOLET D'UN LECTEUR S'OUVRE AVANT QU'ON LE JUGE (mesure du lot M3, 12.10 :
+ * huit absences sur onze venaient de là). Un lecteur n'a pas de pas : il nomme
+ * son volet dans `lesen[].voletAnker`, et c'est par cette ANCRE qu'il s'ouvre
+ * — jamais par son libellé (essayé : le clic part, le volet ne s'ouvre pas).
+ * Rend { ok, grund } ; un volet qui ne s'ouvre pas le DIT, au lieu de laisser
+ * dire « ancre absente ».
+ */
+export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker = null } = {}) {
+  const kandidaten = [...new Set([].concat((leser && leser.voletAnker) || [], voletAnker || []).filter(Boolean))];
+  if (!kandidaten.length) return { ok: true, grund: "aucun volet nommé" };
+  const schon = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs: 1200 });
+  if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
+  const versucht = [];
+  for (const anker of kandidaten) {
+    const k = await klicken(page, anker, { timeoutMs: Math.min(timeoutMs, 4000) });
+    versucht.push(`${anker} ${k.ok ? "cliqué" : k.grund}`);
+    if (!k.ok) continue;
+    const danach = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs });
+    if (danach.ok) return { ok: true, grund: `volet ouvert par ${anker}` };
+  }
+  return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${leser.anker} reste absent` };
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   return wiederholtPruefen(async () => {
     const r = await ankerLesen(page, leser.anker);
@@ -410,6 +473,17 @@ export const TOAST_QUELLE = `(() => {
   beobachten();
 })();`;
 
+/**
+ * Le refus affiché, qu'il soit passé (le guetteur l'a vu) ou encore à
+ * l'écran : un toast vit trois secondes, et un refus d'adresse arrive pendant
+ * qu'on recharge. On lit les deux.
+ */
+export async function refusGelesen(page) {
+  const vus = (await toastsHolen(page)).filter((t) => t.typ === "err" || t.typ === "warn").map((t) => t.text);
+  const jetzt = await page.evaluate(refusInDerSeite).catch(() => null);
+  return [...new Set([...vus, ...(jetzt ? [jetzt] : [])])].join(" · ") || null;
+}
+
 /** Les toasts vus depuis le dernier appel (et vide la boîte). */
 export async function toastsHolen(page) {
   return page.evaluate(() => { const l = window.__rzToasts || []; window.__rzToasts = []; return l; }).catch(() => []);
@@ -452,6 +526,20 @@ export async function ankommen(page, basisUrl, pfad, { timeoutMs = 90000 } = {})
     if (!h.ok) return { ok: false, ursache: "schirm", grund: "« Profil wählen » traversé, la maison ne s'est pas posée" };
   }
   await page.keyboard.press("Shift").catch(() => {});
+  // 12.10.2026, mesure du lot M3 : un RABATTEMENT n'est pas une arrivée.
+  // `pfad=/vorschuss` sous master, l'app a refusé l'adresse (une adresse n'est
+  // pas un droit : `go` juge, écrit au Verlauf et garde l'écran courant) et a
+  // montré le Wochenplan ; `ankommen` répondait « maison posée ». On compare
+  // donc le chemin obtenu au chemin demandé, et un autre écran est un refus
+  // nommé, jamais un oui.
+  const ziel = new URL(url).pathname;
+  if (ziel !== "/") {
+    const jetzt = await page.evaluate(() => location.pathname).catch(() => null);
+    if (jetzt && jetzt !== ziel && !jetzt.startsWith(`${ziel}/`)) {
+      const refus = await refusGelesen(page);
+      return { ok: false, ursache: "schirm", grund: `l'app a rabattu ${ziel} sur ${jetzt} : l'adresse est refusée à ce profil${refus ? ` (« ${refus} »)` : ""}` };
+    }
+  }
   return { ok: true, grund: "maison posée" };
 }
 
@@ -475,8 +563,7 @@ export async function navigieren(page, pfad, { haltenMs = 2000, warten = (ms) =>
   await warten(haltenMs);
   const jetzt = await page.evaluate(() => location.pathname);
   if (jetzt === pfad || jetzt.startsWith(pfad + "/")) return { ok: true, grund: `écran ${pfad}` };
-  const toasts = await toastsHolen(page);
-  const refus = toasts.filter((t) => t.typ === "err" || t.typ === "warn").map((t) => t.text).join(" · ");
+  const refus = await refusGelesen(page);
   return { ok: false, ursache: "schirm", grund: `l'adresse ${pfad} n'a pas tenu (l'app est sur ${jetzt})${refus ? ` : « ${refus} »` : ""}` };
 }
 

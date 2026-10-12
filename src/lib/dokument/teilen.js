@@ -30,7 +30,7 @@
 //  ③ UN NUMÉRO QUI NE SE LIT PAS N'OUVRE PAS WHATSAPP. Sans numéro, le lien
 //     wa.me s'ouvre sans destinataire et WhatsApp fait choisir.
 // ============================================================
-import { clean, gleicherName } from "../format.js";
+import { clean, gleicherName, waLink } from "../format.js";
 import { waHref } from "../kontakt.js";
 // La règle du LN (Wortlaut 24.07, n°94) : qui répond du Nachweis d'une Schicht.
 // Elle a UNE définition côté client ; l'envoi la lit, il ne la recopie pas.
@@ -77,7 +77,8 @@ export function teilenText(dokument, gabarit, { mitDatei = true } = {}) {
  *  destinataire — WhatsApp fait alors choisir le contact (règle ③). */
 export function whatsappLink(text, tel = "") {
   const mitNummer = tel ? waHref(tel, text) : "";
-  return mitNummer || `https://wa.me/?text=${encodeURIComponent(String(text || ""))}`;
+  // 12.10.2026 : sans détour par wa.me, qui casse les émoticônes (format.js#waLink)
+  return mitNummer || waLink("", String(text || ""));
 }
 
 /**

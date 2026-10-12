@@ -1,0 +1,64 @@
+{
+  "tag": "2027-01-06",
+  "kopf": "e3ae3658c",
+  "gemessenAm": "2027-01-06T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-04.json (veille nommée : le calendrier n'en a pas)",
+  "joubar": {
+    "gesamt": 3,
+    "spielbar": 3,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ordnung": 0
+  },
+  "gespielt": 3,
+  "summe": {
+    "FAIL": 2,
+    "MONDE": 1
+  },
+  "dauer": {
+    "aufbau_ms": 84,
+    "gesten_ms": 7243,
+    "gesamt_ms": 7327
+  },
+  "klassen": {
+    "FAIL": 2,
+    "MONDE": 1
+  },
+  "ecarts": [
+    {
+      "id": "2027-01-06|lohn|freigabe-dezember|M01#regression",
+      "tor": "lohnRepository.freigeben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)"
+    },
+    {
+      "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
+      "tor": "abschlussRepository.schliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1r3qeqk : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-4v4ak51 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5t1jb8i : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+    },
+    {
+      "id": "2027-01-06|lohn|datev-dezember|export#regression",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "fehlerhaft": {},
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0,
+    "I": 0,
+    "M": 1,
+    "OFFEN": 0
+  }
+}

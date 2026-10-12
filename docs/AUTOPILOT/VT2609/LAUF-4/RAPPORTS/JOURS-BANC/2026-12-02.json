@@ -1,0 +1,305 @@
+{
+  "tag": "2026-12-02",
+  "kopf": "e3ae3658c",
+  "gemessenAm": "2026-12-02T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-01.json",
+  "joubar": {
+    "gesamt": 205,
+    "spielbar": 56,
+    "ausgeschlossen": 80,
+    "fehlerhaft": 69,
+    "ordnung": 0
+  },
+  "gespielt": 56,
+  "summe": {
+    "PASS": 23,
+    "MONDE": 26,
+    "NICHT_SPIELBAR": 2,
+    "FAIL": 5
+  },
+  "dauer": {
+    "aufbau_ms": 25,
+    "gesten_ms": 601,
+    "gesamt_ms": 626
+  },
+  "klassen": {
+    "MONDE": 26,
+    "NICHT_SPIELBAR": 2,
+    "FAIL": 5
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-12-02 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Oliver Grant à VT2609-B07 Kaiserslautern le 2026-12-02 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Lukas Brandt à VT2609-B01 Frankfurt le 2026-12-02 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M07-B07-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Kamil Nowak à VT2609-B07 Kaiserslautern le 2026-12-02 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M10-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-12-02 (06:00-18:20) au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|offline-logout|M12#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le réseau coupé et la file de l'appareil sont des gestes du navigateur"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|material-nicht-erhalten|B07-signal-M04#stoerung",
+      "tor": "materialRepository.nichtErhaltenMelden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Person kann nicht gemeldet werden, wer die Ausrüstung erwartet"
+    },
+    {
+      "id": "2026-12-02|material|glocke-lesen|nicht-erhalten-B07#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "4 ligne(s) au cloche, aucune ne porte « Material nicht erhalten » (états vus : ungelesen, gelesen)"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|f5-doppelklick|M13#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "F5 et le double clic sont des gestes du navigateur ; leur effet (rien n'écrit deux fois) est le contrôle DOUBLE CLICK des portes du jour"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|lage-lesen|material-nicht-bereit#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "57 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 4 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Mehmet Yıldız à VT2609-B02 Mannheim le 2026-12-01 (22:00-06:00) au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|material-nicht-erhalten-wiederholt|B07-signal-M04#stoerung",
+      "tor": "materialRepository.nichtErhaltenMelden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Person kann nicht gemeldet werden, wer die Ausrüstung erwartet"
+    },
+    {
+      "id": "2026-12-02|material|glocke-zurueck-lesen|nicht-erhalten-B07#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "4 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : ungelesen, gelesen)"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "57 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)"
+    },
+    {
+      "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 »"
+    },
+    {
+      "id": "2026-12-02|verwaltung|dokument-abgelaufen-lesen|M06#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »"
+    },
+    {
+      "id": "2026-12-02|verwaltung|dokument-regel-lesen|M06#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
+      "tor": "chatRepository.nachrichtBearbeiten",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Camille Perrin le 2026-12-02 au plan"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|bett-konflikt|U03#v3",
+      "tor": "unterkunftRepository.belegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « conflit de Belegung : l'app avertit et n'écrit rien », obtenu « Cannot destructure property 'maId' of 'undefined' as it is undefined. »"
+    },
+    {
+      "id": "2026-12-02|master|cas-sitzung-b|plan#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+    },
+    {
+      "id": "2026-12-02|master|cas-sitzung-b|fuel#v3",
+      "tor": "kraftstoffRepository.freigabeKorrigieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « version périmée : la collision est nommée, rien n'est écrasé en silence », obtenu « Grund ist Pflicht »"
+    },
+    {
+      "id": "2026-12-02|master|cas-sitzung-b|kosten#v3",
+      "tor": "verwaltungRepository.kostenSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « version périmée : la collision est nommée, rien n'est écrasé en silence », obtenu « Kategorie wählen »"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M01#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Jonas Weber le 2026-12-02 au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M06#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Andrei Popescu le 2026-12-02 au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M11#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Sarah Collins le 2026-12-02 au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M13#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Piotr Zieliński le 2026-12-02 au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M14#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Stefan Huber le 2026-12-02 au plan"
+    },
+    {
+      "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M15#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Burak Şahin le 2026-12-02 au plan"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-12-02 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M04-B07-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Oliver Grant à VT2609-B07 Kaiserslautern le 2026-12-02 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M05-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Lukas Brandt à VT2609-B01 Frankfurt le 2026-12-02 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M07-B07-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Kamil Nowak à VT2609-B07 Kaiserslautern le 2026-12-02 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M10-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-12-02 (06:00-18:20) au plan"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 80,
+    "fehlerhaft": {
+      "essai interdit sans ancre": 46,
+      "basis fautif": 30,
+      "WRONG ACTOR sans basis": 30,
+      "pas de sorte inconnue": 4,
+      "aucune recette": 21,
+      "schirm illisible": 10
+    },
+    "beispiele": [
+      {
+        "id": "2026-12-02|k10-fahrgemeinschaft-refus-ln#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-02|k10-verwaltung-refus-durchfuehrung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-02|k10-mitarbeiter-refus-chat-chatrepository-alsgelesen#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-02|k10-projektmanager-refus-nichtkonformitaet-abschluss#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-02|k10-statistiker-refus-audit-mappe#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 6,
+    "B": 0,
+    "C": 0,
+    "I": 0,
+    "M": 26,
+    "OFFEN": 173
+  }
+}

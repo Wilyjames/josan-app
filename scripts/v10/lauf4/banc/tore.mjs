@@ -16,7 +16,7 @@
 //      REMOVED, ou de la ligne `torWache("…")` du fichier de la porte ;
 //    · la porte du RÜCKWEG, tirée du beleg (« Symmetrisches Tor: zuruecknehmen »).
 // ============================================================
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { RACINE } from "../geste-schema.mjs";
 
@@ -34,6 +34,103 @@ export function register() {
 /** La ligne du Gate Sweep d'une porte, ou null. */
 export const torZeile = (name) => register().parPorte.get(name) || null;
 
+// ------------------------------------------------------------
+//  LES NOMS QUE LE REGISTRE NE PORTE PAS (12.10.2026)
+// ------------------------------------------------------------
+//  Le Gate Sweep balaie les PORTES DE MAGASIN (661, dans 30 modules). Le
+//  Drehbuch, lui, nomme parfois ce que l'écran appelle : une fonction d'un
+//  composant React (`App.setMsgs`, `LohnBereich.setLohnSatz`) ou une fonction
+//  d'une lib (`lohnsaetze.stammdatenSchreiben`, `backup.*`). Les deux ne se
+//  valent pas :
+//    · une fonction de LIB ou d'un repository non balayé se TROUVE, par
+//      convention de chemin : le joueur la résout et la joue ;
+//    · une fonction de COMPOSANT ne s'appelle pas hors de l'app : elle vit
+//      dans le corps du composant, elle n'est pas exportée, et son geste se
+//      joue à l'écran. Le dire est plus utile que de chercher une porte qui
+//      n'existe pas.
+//  Un nom en PascalCase (sa première lettre est une majuscule) ou un nom de
+//  crochet (`useXxx`) désigne un composant ou un hook, jamais un magasin.
+const KOMPONENTE = /^(App|[A-Z][A-Za-z0-9]*|use[A-Z][A-Za-z0-9]*)$/;
+export const istKomponentenTor = (name) => KOMPONENTE.test(String(name || "").split(".")[0]);
+
+/** Les chemins où une porte peut vivre, dans l'ordre où la maison les range. */
+export function torKandidaten(name) {
+  const [kopf, methode] = String(name || "").split(".");
+  if (!methode) return [];
+  // « unterkunft/repository.methode » : le module et son fichier sont dits.
+  if (kopf.includes("/")) return [`src/modules/${kopf}.js`];
+  return [
+    `src/lib/${kopf}.js`,
+    `src/modules/${kopf}/repository.js`,
+    `src/data/repositories/${kopf}.js`,
+    `src/data/${kopf}.js`,
+    `src/lib/${kopf}/index.js`,
+  ];
+}
+
+// ------------------------------------------------------------
+//  OÙ LA MAISON RANGE SES FONCTIONS (12.10.2026)
+// ------------------------------------------------------------
+//  La convention ne suffit pas : `global.globalDemoAktivieren` vit dans
+//  `src/modules/demo/global.js`, `errorLog.clearFehler` dans
+//  `src/modules/diagnose/errorLog.js`, `merkliste.merkSchreiben` dans
+//  `src/lib/navigation/merkliste.js`, et `darfEingeplantWerden` ne porte même
+//  pas de préfixe. Le joueur cherche donc comme un relecteur : d'abord un
+//  fichier qui PORTE CE NOM, puis, à défaut, le fichier qui EXPORTE cette
+//  fonction. Les `.jsx` sont exclus : un composant n'est pas un magasin. La
+//  ligne de preuve nomme toujours le fichier trouvé, pour qu'un vert se relise.
+const AUSSEN = /(^|\/)(__tests__|node_modules|legacy)(\/|$)/;
+let DATEIEN = null;
+function dateienUnterSrc() {
+  if (DATEIEN) return DATEIEN;
+  const out = [];
+  const lauf = (rel) => {
+    for (const e of readdirSync(join(RACINE, rel), { withFileTypes: true })) {
+      const kind = `${rel}/${e.name}`;
+      if (AUSSEN.test(kind)) continue;
+      if (e.isDirectory()) lauf(kind);
+      else if (e.name.endsWith(".js")) out.push(kind);
+    }
+  };
+  for (const wurzel of ["src/lib", "src/modules", "src/data"]) if (existsSync(join(RACINE, wurzel))) lauf(wurzel);
+  DATEIEN = out;
+  return out;
+}
+/** Les fichiers dont le nom est exactement ce préfixe (`global` → …/global.js). */
+const dateienMitNamen = (kopf) => dateienUnterSrc().filter((f) => f.endsWith(`/${kopf}.js`));
+/** Les fichiers qui exportent cette fonction sous ce nom. */
+function dateienMitExport(methode) {
+  const re = new RegExp(`export\\s+(?:async\\s+)?(?:function|const)\\s+${methode}\\b`);
+  return dateienUnterSrc().filter((f) => {
+    try { return re.test(readFileSync(join(RACINE, f), "utf8")); } catch { return false; }
+  });
+}
+
+/** Les `.jsx` où cette fonction est DÉFINIE (une fonction de composant). */
+function dateienMitDefinition(methode) {
+  const re = new RegExp(`(?:^|[^\\w$])(?:const|let|function|async function)\\s+${methode}\\s*[=(]`, "m");
+  const out = [];
+  const lauf = (rel) => {
+    for (const e of readdirSync(join(RACINE, rel), { withFileTypes: true })) {
+      const kind = `${rel}/${e.name}`;
+      // `AUSSEN` écarte `legacy` pour la recherche des MAGASINS, et c'est juste.
+      // Ici, au contraire, c'est dans `src/legacy/App.jsx` que vivent les
+      // fonctions de composant que le Drehbuch nomme (`mutiereAnwesen`,
+      // App.jsx:2116) : l'écarter faisait rendre « porte introuvable » au geste
+      // même dont on cherchait à dire qu'il se joue à l'écran.
+      if (/(^|\/)(__tests__|node_modules)(\/|$)/.test(kind)) continue;
+      if (e.isDirectory()) lauf(kind);
+      else if (e.name.endsWith(".jsx")) {
+        try { if (re.test(readFileSync(join(RACINE, kind), "utf8"))) out.push(kind); } catch { /* illisible */ }
+      }
+    }
+  };
+  for (const wurzel of ["src/modules", "src/legacy", "src/components", "src/lib"]) {
+    if (existsSync(join(RACINE, wurzel))) lauf(wurzel);
+  }
+  return out;
+}
+
 const MODULE = new Map();
 async function modulLaden(datei) {
   const abs = join(RACINE, datei);
@@ -47,17 +144,73 @@ async function modulLaden(datei) {
  * datei } ; lève avec un motif nommé si la porte n'existe pas.
  */
 export async function torAufloesen(name, { torDatei = null } = {}) {
-  const [repository, methode, ...rest] = String(name || "").split(".");
-  if (!repository || !methode || rest.length) throw new Error(`nom de porte invalide : « ${name} » (attendu <repository>.<méthode>)`);
+  const [kopf, schwanz, ...rest] = String(name || "").split(".");
+  if (!kopf || rest.length) throw new Error(`nom de porte invalide : « ${name} » (attendu <repository>.<méthode>)`);
+  // Un nom SANS préfixe est une fonction que la maison exporte quelque part
+  // (« darfEingeplantWerden ») : le joueur la cherche par son nom.
+  const repository = schwanz ? kopf : "";
+  const methode = schwanz || kopf;
   const zeile = torZeile(name);
   const datei = (zeile && zeile.datei) || torDatei;
-  if (!datei) throw new Error(`porte inconnue du Gate Sweep et sans torDatei : ${name}`);
-  const mod = await modulLaden(datei);
-  const objekt = mod[repository] || (mod.default && mod.default[repository]) || null;
-  if (!objekt) throw new Error(`${datei} n'exporte pas ${repository}`);
-  const fn = objekt[methode];
-  if (typeof fn !== "function") throw new Error(`${repository}.${methode} n'est pas une fonction dans ${datei}`);
-  return { name, repository, methode, fn: (...a) => fn.apply(objekt, a), objekt, zeile, datei };
+  if (datei) {
+    const mod = await modulLaden(datei);
+    const objekt = mod[repository] || (mod.default && mod.default[repository]) || null;
+    if (!objekt) throw new Error(`${datei} n'exporte pas ${repository}`);
+    const fn = objekt[methode];
+    if (typeof fn !== "function") throw new Error(`${repository}.${methode} n'est pas une fonction dans ${datei}`);
+    return { name, repository, methode, fn: (...a) => fn.apply(objekt, a), objekt, zeile, datei };
+  }
+  // Le registre ne porte pas ce nom : une fonction de composant se nomme comme
+  // telle, une fonction de lib se cherche par convention.
+  if (istKomponentenTor(name)) {
+    const e = new Error(`« ${name} » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran`);
+    e.imSchirm = true;
+    throw e;
+  }
+  const versucht = [];
+  for (const kandidat of torKandidaten(name)) {
+    versucht.push(kandidat);
+    if (!existsSync(join(RACINE, kandidat))) continue;
+    const mod = await modulLaden(kandidat);
+    // Soit un objet de repository, soit la fonction exportée sous son nom.
+    const objekt = mod[repository] || (mod.default && mod.default[repository]) || null;
+    const fn = objekt ? objekt[methode] : mod[methode];
+    if (typeof fn !== "function") continue;
+    return { name, repository, methode, fn: objekt ? (...a) => fn.apply(objekt, a) : fn,
+      objekt: objekt || mod, zeile: null, datei: kandidat, ausserhalbRegister: true };
+  }
+  // La convention n'a rien donné : on cherche le fichier qui porte ce nom,
+  // puis celui qui exporte cette fonction.
+  for (const kandidat of [...dateienMitNamen(repository), ...dateienMitExport(methode)]) {
+    versucht.push(kandidat);
+    const mod = await modulLaden(kandidat);
+    const objekt = mod[repository] || (mod.default && mod.default[repository]) || null;
+    const fn = objekt ? objekt[methode] : mod[methode];
+    if (typeof fn !== "function") continue;
+    return { name, repository, methode, fn: objekt ? (...a) => fn.apply(objekt, a) : fn,
+      objekt: objekt || mod, zeile: null, datei: kandidat, ausserhalbRegister: true };
+  }
+  // 12.10.2026 — UNE FONCTION DE COMPOSANT NOMMÉE SANS SON PRÉFIXE. Le
+  // Drehbuch écrit tantôt `App.mutiereAnwesen`, tantôt `mutiereAnwesen` tout
+  // court. Le premier se reconnaît à sa majuscule ; le second ressemble à une
+  // fonction de lib, et le joueur le rendait « porte introuvable », un rouge
+  // d'outil pour un geste d'écran. On cherche donc, en DERNIER, dans les
+  // `.jsx` : si la fonction y est définie, elle vit dans un composant, et le
+  // geste se joue à l'écran. Le fichier trouvé est nommé, pour que le motif
+  // soit vérifiable.
+  // Le nom CHERCHÉ n'est pas le même selon la forme du geste : pour un nom nu
+  // (« mutiereAnwesen ») c'est la fonction ; pour un nom préfixé
+  // (« dispoNachricht.senden ») c'est le PRÉFIXE, car un `.jsx` qui définit un
+  // `senden` quelconque ne prouve rien sur `nirgendsRepository.senden`. Sans
+  // cette distinction, toute porte inconnue dont la méthode porte un verbe
+  // commun aurait été attribuée à un composant au hasard.
+  const imKomponenten = dateienMitDefinition(repository || methode);
+  if (imKomponenten.length) {
+    const e = new Error(`« ${name} » est définie dans un composant de l'app (${imKomponenten[0]}), pas dans le magasin : ce geste se joue à l'écran`);
+    e.imSchirm = true;
+    throw e;
+  }
+  throw new Error(`porte inconnue du Gate Sweep, et introuvable (cherché : ${versucht.slice(0, 6).join(", ")}${versucht.length > 6 ? ", …" : ""}) : ${name}`);
 }
 
 /** Le domaine de la matrice que la garde de cette porte juge, ou null. */

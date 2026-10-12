@@ -1455,12 +1455,36 @@ const kv = {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const a = S.anfragen.find((x) => x.id === anfrageId);
     if (!a) throw new Error("Anfrage nicht gefunden");
-    if (a.status !== "angenommen")
-      throw new Error("Nur eine angenommene Anfrage wird korrigiert (Status " + a.status + ")");
     const tx = S.transaktionen.find((t) => t.anfrageId === anfrageId) || null;
     const beleg = tx ? S.belege.find((b) => b.transaktionId === tx.id) || null : null;
+    // 12.10.2026 · n°470 — UN REFUS QUI NE NOMMAIT PAS SA SORTIE, ET UN GARDE
+    //  QUI NE SE LISAIT JAMAIS. Mesuré ce jour, la chaîne des états : une
+    //  Anfrage passe de `angenommen` à `beleg_erhalten` dès que le Tankbeleg
+    //  arrive, puis à `abgeschlossen` quand il est contrôlé. Ce garde-ci
+    //  n'accepte que `angenommen` : dès le dépôt du Beleg, il refuse, et le
+    //  garde du Beleg contrôlé plus bas ne pouvait donc JAMAIS parler.
+    //
+    //  La phrase, elle, s'arrêtait au constat : « Nur eine angenommene Anfrage
+    //  wird korrigiert (Status abgeschlossen) ». Elle ne disait pas que le
+    //  montant se corrige encore, par la porte du Beleg : rouvrir sa Prüfung
+    //  (motif obligatoire), puis le contrôler avec le bon montant, l'écart
+    //  partant au Lohnabzug comme pour toute différence de Tankbeleg. Sans
+    //  cette phrase, le refus se lit comme une impasse, et la personne
+    //  corrige à côté ou laisse l'erreur — de l'argent, et toujours dans le
+    //  même sens. Même règle que le verrou du mois, qui dit sa sortie
+    //  (« zuerst den Monat wieder öffnen »).
+    if (a.status !== "angenommen") {
+      const ausweg = beleg
+        ? " Der Tankbeleg ist schon da: den Betrag über den Beleg korrigieren"
+          + " (Prüfung wieder öffnen mit Grund, dann mit dem richtigen Betrag prüfen)."
+        : "";
+      throw new Error("Nur eine angenommene Anfrage wird korrigiert (Status " + a.status + ")." + ausweg);
+    }
+    // Deuxième barrière, pour une Anfrage restée `angenommen` alors que son
+    // Beleg est déjà contrôlé : l'état ne devrait pas exister, le garde reste.
     if (beleg && beleg.status === "geprueft")
-      throw new Error("Der Tankbeleg ist bereits geprüft — die Freigabe ist verbucht");
+      throw new Error("Der Tankbeleg ist bereits geprüft — die Freigabe ist verbucht."
+        + " Zuerst die Prüfung wieder öffnen (mit Grund), dann prüfen.");
     const alt = a.betragFreigegeben == null ? null : rund2(a.betragFreigegeben);
     // Ne pas journaliser un no-op (durchfuehrung/repository.js). Le même
     // montant re-signé n'est pas une décision : rien n'est écrit, rien ne sonne.

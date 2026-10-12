@@ -19,6 +19,28 @@ export function tsLabel(ts){const d=new Date(ts);
 // ---------- Helpers ----------
 export const clean=(x)=>String(x??"").replace(/\s+/g," ").trim();
 // ============================================================
+//  12.10.2026 · n°482 — DEUX DÉCIMALES, UNE SEULE FOIS.
+//
+//  `Math.round((+x || 0) * 100) / 100` était écrit À L'IDENTIQUE dans quatre
+//  modules (statistik, kraftstoff, lohn, dokumentation/_gemeinsam) et une
+//  cinquième fois sous le nom `geldLinie` (lib/lohn.js). Or c'est ce même
+//  fichier `lohn.js` qui écrit la règle, en nommant l'invariant :
+//  « SINGLE_SOURCE (un fait, un arrondi, une fonction) ». Cinq copies d'un
+//  arrondi d'argent sont cinq endroits où la maison peut se mettre à compter
+//  deux fois différemment, et le jour où l'une change, rien ne le dit.
+//
+//  L'ARITHMÉTIQUE VIT ICI, les NOMS MÉTIER restent où ils sont : `geldLinie`
+//  (l'euro d'une ligne de paie) et les `rund2` des modules continuent
+//  d'exister et de dire ce qu'ils disaient — ils délèguent, c'est tout. Aucun
+//  chiffre ne change : les cinq écritures étaient identiques au caractère près,
+//  et le banc n°482 le mesure sur les bords (demi-centime, négatif, texte,
+//  null, grands nombres) plutôt que de le supposer.
+// ============================================================
+/** Deux décimales, à l'arrondi du demi vers le haut. Le seul endroit de la
+ *  maison où ce calcul est écrit. Pour un euro de ligne de paie, passer par
+ *  `geldLinie` (lib/lohn.js), qui porte le sens métier. */
+export const rund2=(x)=>Math.round((+x||0)*100)/100;
+// ============================================================
 //  21.08 · DÉFAUT n°319 — DEUX AUTORITÉS DISAIENT SI UN NOM EST LE MÊME HOMME.
 //
 //  « Ce nom désigne-t-il la même personne ? » se posait à quatre endroits et
@@ -226,9 +248,17 @@ export function formatTel(t){
 //  (leçon 21 : quand plusieurs appelants font la même faute, la faute n'est
 //  pas chez eux). `normTel` est idempotent : normaliser deux fois ne coûte
 //  rien à ceux qui le faisaient déjà.
+//
+//  12.10.2026 — LE RACCOURCI wa.me CASSAIT LES ÉMOTICÔNES. Wilfrid : « même
+//  le texte quand on l'envoie n'a pas d'émoticône ». Mesuré (Edge, numéro
+//  factice, texte « 🕒 Test ») : wa.me redirige vers api.whatsapp.com/send et,
+//  dans la redirection, tout caractère sur quatre octets (les émoticônes)
+//  devient « � » (U+FFFD) ; « — » et « · » survivent. La page directe
+//  api.whatsapp.com/send garde « 🕒 ». Le lien y va donc sans détour, avec le
+//  même numéro (international, sans « + » ni « 00 ») et le même encodage.
 // ============================================================
-export function waLink(tel,msg){const d=normTel(tel);
-  return d?`https://wa.me/${d}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;}
+export function waLink(tel,msg){const d=normTel(tel);const t=encodeURIComponent(msg);
+  return d?`https://api.whatsapp.com/send?phone=${d}&text=${t}`:`https://api.whatsapp.com/send?text=${t}`;}
 export function slug(s){return clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 export const uid=()=>Math.random().toString(36).slice(2,9);
 // 02.09.2026, agents — « Le décompte de la prochaine Schicht compte à rebours

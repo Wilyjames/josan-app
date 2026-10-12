@@ -79,9 +79,21 @@ describe("le protocole de suppression SURVIT aux cascades suivantes", () => {
   it("le journal est borné — MAIS rien n'est jeté : le débordement part aux ARCHIVES", async () => {
     await sSet(EVENTLOG_KEY, Array.from({ length: 500 }, (_, i) => ({ id: "e" + i, ts: "t", domaene: "x", aktion: "a" + i })));
     await logEreignis({ domaene: "x", aktion: "neu", akteur: "X" });
+    // 12.10.2026 · n°484 — ON LE DEMANDE AU LECTEUR, PLUS À LA CLEF, et c'est
+    // le MÊME déplacement que la clause 480 a fait pour l'archive deux
+    // paragraphes plus bas. La fenêtre vive s'écrit désormais par tranches de
+    // jour : `state:eventlog` est la tranche du JOUR EN COURS, et c'est tout
+    // le correctif (250 Ko qui ne partent plus au serveur à chaque acte).
+    // Ce que ce cas garde est la BORNE et la CONSERVATION, pas un nom de clef.
+    const fenster = await verlaufListe();
+    // n°484 : la fenêtre se vide par paquets de cinquante et ne dépasse jamais
+    // sa borne — elle flotte entre 450 et 500. C'est le prix nommé du
+    // correctif ; ce que ce cas garde est la borne et la conservation.
+    expect(fenster.length, "fenêtre vive : jamais plus de 500").toBeLessThanOrEqual(500);
+    expect(fenster.length, "et jamais moins que la borne moins un paquet").toBeGreaterThan(440);
+    expect(fenster[0].aktion, "et l'entrée neuve est la plus récente").toBe("neu");
     const log = await sGet(EVENTLOG_KEY, []);
-    expect(log.length, "fenêtre vive : toujours 500").toBe(500);
-    expect(log[log.length - 1].aktion).toBe("neu");
+    expect(log[log.length - 1].aktion, "la tranche du jour porte l'acte du jour").toBe("neu");
     // Bloc 2 (mission 48) : « Conserve les historiques » — l'entrée sortie de
     // la fenêtre vit dans les archives, pas dans le néant.
     //
@@ -93,9 +105,11 @@ describe("le protocole de suppression SURVIT aux cascades suivantes", () => {
     // quatre écrans du Verlauf appellent vraiment : c'est lui qui doit rendre
     // la doyenne, quelle que soit la forme où elle dort.
     const archiv = await verlaufArchiv();
-    expect(archiv.length, "l'entrée la plus ancienne est archivée").toBe(1);
-    expect(archiv[0].aktion, "c'est bien la doyenne (a0)").toBe("a0");
-    expect((await verlaufArchiv("x")).length).toBe(1);
+    // n°484 : un paquet de cinquante est sorti, pas une seule entrée — et la
+    // DOYENNE en fait partie, ce qui est ce que ce cas garde.
+    expect(archiv.length, "l'entrée la plus ancienne est archivée").toBe(500 + 1 - fenster.length);
+    expect(archiv.some((e) => e.aktion === "a0"), "la doyenne (a0) est dedans").toBe(true);
+    expect((await verlaufArchiv("x")).length).toBe(archiv.length);
     expect((await sGet(EVENTLOG_ARCHIV_KEY, [])).length,
       "et l'ancienne clef unique n'a pas été réécrite").toBe(0);
   });

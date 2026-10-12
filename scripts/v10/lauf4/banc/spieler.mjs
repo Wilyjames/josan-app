@@ -133,8 +133,28 @@ async function wertePruefen(geste, lesen, ctx) {
     let l = null;
     if (w.schirm) l = await lesenPruefen({ profil: w.profil || geste.akteur.profil, schirm: w.schirm, anker: w.anker || "", wert: w.wert, ref: w.ref, feld: w.feld }, ctx);
     else l = lesen.find((x) => x.soll && x.soll.wert != null && w.wert != null && wertGleich(x.soll.wert, w.wert)) || null;
-    if (!l || !l.gelesen) {
-      out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: null, ok: false, quelle: null, motif: l ? l.motif : "aucun lecteur au banc pour cette valeur" });
+    if (!l) {
+      // 12.10.2026 : MÊME RÈGLE QUE POUR UNE LECTURE QUE LE GESTE NE CHIFFRE
+      // PAS. Une valeur attendue qui ne nomme aucun écran (`schirm`) et qu'aucun
+      // lecteur du geste ne porte n'est pas une faute du banc : elle est à
+      // relire à l'écran, et le comparateur la verra OFFEN. La compter FEHLER
+      // faisait rougir le joueur pour une question que le geste n'avait pas
+      // posée au banc. Elle reste NOMMÉE, jamais avalée.
+      out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: null, ok: true,
+        quelle: null, fuerEcran: true, motif: "valeur à relire à l'écran : le geste ne nomme pas l'écran qui la montre" });
+      continue;
+    }
+    if (!l.gelesen) {
+      // 12.10.2026 — « LE BANC NE SAIT PAS RELIRE » NE SE DIT QUE QUAND C'EST
+      // VRAI. Un lecteur qui a TOURNÉ et n'a pas trouvé la ligne n'est pas un
+      // lecteur manquant : c'est le monde qui ne porte pas cette ligne, et le
+      // comparateur a une classe pour cela. Seul un écran SANS lecteur
+      // (`fehlt: "leser"`) est une faute de l'outil. Mélanger les deux faisait
+      // compter 50 rouges d'outil pour des lectures que le banc avait bel et
+      // bien faites.
+      const outil = l.fehlt === "leser";
+      out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: null, ok: false,
+        quelle: outil ? null : l.schirm, monde: !outil, motif: l.motif });
       continue;
     }
     const ok = w.wert == null || wertGleich(l.gelesen.wert, w.wert);
@@ -157,7 +177,16 @@ export async function gesteSpielen(geste, { tag } = {}) {
   vi.setSystemTime(new Date(geste.uhr));
   let akteur;
   try { akteur = akteurAus(geste.akteur); }
-  catch (e) { return fertig("FEHLER", e.message); }
+  catch (e) {
+    // 12.10.2026 — UN ACTEUR QUE LE MONDE NE PORTE PAS EST UN M, PAS UN ROUGE
+    // D'OUTIL. La semaine 3 fait travailler M16, un homme que SES PROPRES
+    // gestes embauchent ; quand ces gestes ne sont pas jouables, le monde n'a
+    // pas de M16 et ses quatorze gestes du 14.12 au 16.12 n'ont personne à
+    // jouer. Le banc n'y est pour rien : c'est le monde qui manque.
+    if (/ne désigne aucun Mitarbeiter du monde|aucun compte/.test(e.message))
+      return fertig("MONDE", e.message);
+    return fertig("FEHLER", e.message);
+  }
   zeile.akteur.drole = akteur.drole;
   const ctx = { tag: tag || geste.tag, akteur, geste };
   const soll = geste.erwartet.ergebnis;
@@ -167,13 +196,26 @@ export async function gesteSpielen(geste, { tag } = {}) {
   if (geste.tor) {
     let tor;
     try { tor = await torAufloesen(geste.tor, { torDatei: geste.torDatei || null }); }
-    catch (e) { return fertig("FEHLER", e.message); }
+    catch (e) {
+      // UN GESTE D'ÉCRAN N'EST PAS UNE FAUTE DE CONVERSION. Quand le nom est
+      // celui d'une fonction de composant, le geste se joue à l'écran et le
+      // banc le dit : NICHT_SPIELBAR avec son motif, comme pour un geste que
+      // le Drehbuch déclare lui-même injouable ici. Le registre de couverture
+      // y lira ce qui reste dû à l'écran, au lieu d'un rouge d'outil.
+      if (e.imSchirm) return fertig("NICHT_SPIELBAR", e.message);
+      return fertig("FEHLER", e.message);
+    }
+    // La porte, dans le ctx : l'adaptateur par défaut y lit sa signature.
+    ctx.tor = tor;
     const vor = await zustandNehmen();
     let built;
     try { built = await rufenBauen(geste, akteur, ctx); }
     catch (e) { return fertig("FEHLER", `l'eingabe ne se construit pas : ${e.message}`); }
     aufruf = { modus: built.modus, objekt: built.objekt || null, nachlauf: built.nachlauf ? built.nachlauf.tor : null };
     if (built.monde) return fertig("MONDE", built.monde, { aufruf });
+    // L'eingabe ne dit pas ce que la porte exige : le geste retourne au lot
+    // qui l'a écrit, avec son motif (aufrufer.mjs, `{ unspielbar }`).
+    if (built.unspielbar) return fertig("NICHT_SPIELBAR", built.unspielbar, { aufruf });
     const k = {
       geste, akteur, tag: ctx.tag, torName: geste.tor, tor, built, vor, ctx, erwartet: soll,
       param: (name) => (geste.kontrollParameter && geste.kontrollParameter[name]) || {},
@@ -183,6 +225,10 @@ export async function gesteSpielen(geste, { tag } = {}) {
     // essai, chacun sur une copie de l'état d'avant ou d'après, et l'état
     // d'après rendu entre deux essais : aucun essai n'en voit un autre.
     const haupt = await rufen(tor, akteur, built);
+    // La frontiere du banc, pas une faute : une porte qui lit le navigateur
+    // (`window`, `localStorage`) ne vit que dans l'ecran (ergebnis.mjs).
+    if (haupt.art === "kein-browser")
+      return fertig("NICHT_SPIELBAR", `${haupt.motif} (${tor.datei}) : ce geste se joue a l'ecran`, { aufruf });
     k.haupt = haupt;
     k.nach = await zustandNehmen();
     ergebnis = {
@@ -208,9 +254,9 @@ export async function gesteSpielen(geste, { tag } = {}) {
     return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
   const kFehler = kontrollen.filter((x) => x.verdict === "FAIL");
   if (kFehler.length) return fertig("FAIL", `contrôle(s) en échec : ${kFehler.map((x) => `${x.kontrolle} (${x.motif})`).join(" ; ")}`, rest);
-  const ohneLeser = [...lesen.filter((x) => x.fehlt === "leser"), ...werte.filter((w) => !w.quelle && !w.ok)];
+  const ohneLeser = [...lesen.filter((x) => x.fehlt === "leser"), ...werte.filter((w) => !w.quelle && !w.ok && !w.fuerEcran)];
   if (ohneLeser.length) return fertig("FEHLER", `le banc ne sait pas relire : ${ohneLeser.map((x) => x.motif).join(" ; ")}`, rest);
-  const welt = lesen.filter((x) => x.monde);
+  const welt = [...lesen.filter((x) => x.monde), ...werte.filter((w) => w.monde)];
   if (welt.length && !geste.tor) return fertig("MONDE", welt.map((x) => x.motif).join(" ; "), rest);
   const lFehler = [...lesen.filter((x) => !x.ok), ...werte.filter((w) => !w.ok)];
   if (lFehler.length) return fertig("FAIL", `relecture en échec : ${lFehler.map((x) => `${x.schirm || x.was} (${x.motif})`).join(" ; ")}`, rest);

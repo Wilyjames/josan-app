@@ -164,9 +164,16 @@ describe("aucun magasin de module n'échappe à la sauvegarde", () => {
     // photo par `archivScheiben`, comme `chat:konv:*` par son index. On ne
     // l'excuse donc qu'à condition que cette passe existe bien (garde
     // ci-dessous), et seulement ces deux noms-là.
-    const FAMILIEN = ["state:eventlog_archiv_", "state:eventlog_archiv_tag_"];
+    // 12.10.2026 · n°484 — UNE TROISIÈME FAMILLE, pour la même raison : la
+    // FENÊTRE VIVE s'écrit elle aussi par tranches de jour
+    // (`state:eventlog_tag_`), afin de cesser d'envoyer 250 Ko au serveur à
+    // chaque acte. Elle entre dans la photo par `liveScheiben`, et on ne
+    // l'excuse qu'à cette condition — la garde ci-dessous l'exige aussi.
+    const FAMILIEN = ["state:eventlog_archiv_", "state:eventlog_archiv_tag_", "state:eventlog_tag_"];
     expect(lire("lib/backup.js"), "la photo emporte les tranches par leur famille")
       .toMatch(/const \{ zeilen, abgeschnitten \} = await archivScheiben\(\);\s*if \(abgeschnitten\) \{\s*throw new Error\("sauvegarde refusée/);
+    expect(lire("lib/backup.js"), "et celles de la fenêtre vive aussi")
+      .toMatch(/const live = await liveScheiben\(\);\s*if \(live\.abgeschnitten\) \{\s*throw new Error\("sauvegarde refusée/);
     const absents = [...vues].filter(([k]) => !BACKUP_KEYS.includes(k) && !FAMILIEN.includes(k))
       .map(([k, f]) => `${k} (${f})`);
     expect(absents,

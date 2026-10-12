@@ -1,0 +1,323 @@
+{
+  "tag": "2026-11-30",
+  "kopf": "e3ae3658c",
+  "gemessenAm": "2026-11-30T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-29.json",
+  "joubar": {
+    "gesamt": 727,
+    "spielbar": 82,
+    "ausgeschlossen": 237,
+    "fehlerhaft": 408,
+    "ordnung": 0
+  },
+  "gespielt": 82,
+  "summe": {
+    "PASS": 46,
+    "MONDE": 32,
+    "FAIL": 4
+  },
+  "dauer": {
+    "aufbau_ms": 19,
+    "gesten_ms": 990,
+    "gesamt_ms": 1009
+  },
+  "klassen": {
+    "MONDE": 32,
+    "FAIL": 4
+  },
+  "ecarts": [
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M01-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M07-B07-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M08-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M09-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M10-B02-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M11-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M12-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M13-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M14-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|vorschuss-antrag|M12#v3",
+      "tor": "sonstigeAntraegeRepository.antragStellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : ma-tab:antr (1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt)) ; Vorschuss beantragt M12 (1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt))"
+    },
+    {
+      "id": "2026-11-30|mitarbeiter|chat-bearbeiten-spaet|M01-B01#v3",
+      "tor": "chatRepository.nachrichtBearbeiten",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|fuhrpark|fuehrerschein-kontrolle|M13#stoerung",
+      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : fzfuehrerschein (9 ligne(s) au registre des permis, aucune ne porte « Piotr Zieliński · läuft in 1 Tagen ab » (états vus : geprüft)) ; fzfuehrerschein (9 ligne(s) au registre des permis, aucune ne porte « läuft in 1 Tagen ab » (états vus : geprüft))"
+    },
+    {
+      "id": "2026-11-30|fuhrpark|vorschau-lesen|M13-fuehrerschein#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "2 ligne(s) au cloche, aucune ne porte « Führerschein eines eingeplanten Fahrers ist nicht gültig » (états vus : ungelesen, gelesen) ; 56 ligne(s) au cloche, aucune ne porte « Vorschau » (états vus : ungelesen, gelesen)"
+    },
+    {
+      "id": "2026-11-30|gf|entscheidungen-lesen|M13-fuehrerschein#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au cockpit de la GF, aucune ne porte « Führerschein abgelaufen ab 02.12.2026 »"
+    },
+    {
+      "id": "2026-11-30|fahrgemeinschaft|fahrt-anlegen-refus|B04-0512#stoerung",
+      "tor": "fahrgemeinschaftRepository.anlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Kein Fahrer mit abgelaufenem Führerschein - Führerschein abgelaufen », obtenu « Fahrer ist Pflicht »"
+    },
+    {
+      "id": "2026-11-30|fuhrpark|fuehrerschein-korrigieren|M13#stoerung",
+      "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : fzfuehrerschein (9 ligne(s) au registre des permis, aucune ne porte « gültig » (états vus : geprüft)) ; fzfuehrerschein (9 ligne(s) au registre des permis, aucune ne porte « gültig » (états vus : geprüft))"
+    },
+    {
+      "id": "2026-11-30|fuhrpark|vorschau-zurueck-lesen|M13-fuehrerschein#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "2 ligne(s) au cloche, aucune ne porte « ohne Führerschein-Meldung » (états vus : ungelesen, gelesen) ; 0 ligne(s) au cockpit de la GF, aucune ne porte « ohne Führerschein-Meldung »"
+    },
+    {
+      "id": "2026-11-30|fahrgemeinschaft|fahrer-wieder-lesen|B04#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "3 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Piotr Zieliński » (états vus : Bestätigt)"
+    },
+    {
+      "id": "2026-11-30|statistiker|bilanz-ohne-kompass|smart#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « sans Kompass » (états vus : summe)"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M02-B05-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M08-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M07-B07-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M09-B04-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M12-B04-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M01-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M05-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M11-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M13-B04-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M10-B02-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M04-B07-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M14-B06-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 237,
+    "fehlerhaft": {
+      "essai interdit sans ancre": 257,
+      "basis fautif": 80,
+      "WRONG ACTOR sans basis": 80,
+      "aucune recette": 151,
+      "schirm illisible": 114
+    },
+    "beispiele": [
+      {
+        "id": "2026-11-30|k10-verwaltung-refus-plan#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-30|k10-mitarbeiter-refus-chat-chatrepository-nachrichtzuruecknehmen#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-30|k10-projektmanager-refus-erfahrung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-30|k10-statistiker-refus-antraege#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-30|k10-verwaltung-refus-notation#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 9,
+    "B": 0,
+    "C": 0,
+    "I": 0,
+    "M": 32,
+    "OFFEN": 686
+  }
+}

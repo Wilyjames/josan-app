@@ -833,6 +833,7 @@ export const AKTION_LABEL = {
   whatsapp_rueckmeldung_erfasst: "WhatsApp-Rückmeldung erfasst",
   whatsapp_rueckmeldung_validiert: "WhatsApp-Rückmeldung bestätigt",
   whatsapp_rueckmeldung_verworfen: "WhatsApp-Rückmeldung verworfen",
+  whatsapp_rueckmeldung_zurueckgenommen: "WhatsApp-Rückmeldung zurückgenommen",
   wirtschaftregeln_geaendert: "Wirtschaftsregeln geändert",
   // 05.09.2026 — code neuf de la décision n°25 de Wilfrid (« semaine courante
   // absente du plan : la CRÉER et y sauter », App.jsx l.828). Il est émis
@@ -1076,6 +1077,10 @@ export const AKTION_LABEL = {
   // codes sont nés dans la nuit des 100 scénarios, K-1676 ② les a réclamés.
   dokumentregel_geaendert: "Dokumentregel geändert",
   unterlage_angefordert: "Unterlage angefordert",
+  // 12.10.2026 · n°483 — la Verwaltung réclame une pièce depuis ses radars
+  // et son Unterlagenkasten (constat VT2609 n°12). Le code naît avec son
+  // libellé : K-1676 ② l'a réclamé le soir même, et il avait raison.
+  dokument_angefordert: "Dokument angefordert",
   // 30.09.2026 — F2, update 13 du concept (Wortlaut 219) : la décision
   // d'Unterkunft s'enregistre, se reprend avec son motif, et ses seuils de la
   // clause 224 se règlent. Trois codes, trois libellés, cinq langues : sans

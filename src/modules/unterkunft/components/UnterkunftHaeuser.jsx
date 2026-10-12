@@ -40,7 +40,7 @@ import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm, vertragsZeitraum,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés (B1…Bn par défaut).
-  bettenListe,
+  bettenNamen,
   // 05.09.2026 · S98 — la colonne 🛏 lit le conflit de la MÊME autorité que
   // le repository, et le DIT avec la même phrase : une seule définition du
   // chevauchement, une seule façon de le raconter à l'écran.
@@ -696,7 +696,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     <JosanWahl className="inp" data-testid={"uk-bett-" + u.id} value={beleg.bett || ""}
                       onChange={(e) => setBeleg({ ...beleg, bett: e.target.value })}>
                       <option value="">{tt("— kein bestimmtes Bett —")}</option>
-                      {bettenListe(u).map((b) => <option key={b} value={b}>🛏 {b}</option>)}
+                      {/* n°480 : les lits que la maison CONNAÎT — son catalogue
+                          et les noms que ses séjours portent déjà (« M06 »),
+                          sans quoi on ne pouvait pas viser un lit occupé, donc
+                          jamais voir l'avertissement de la règle 15. */}
+                      {bettenNamen(u).map((b) => <option key={b} value={b}>🛏 {b}</option>)}
                     </JosanWahl></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBeleg(null)}>{tt("Abbrechen")}</button>

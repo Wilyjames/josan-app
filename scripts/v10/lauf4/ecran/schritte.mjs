@@ -36,6 +36,41 @@ export function schritteVon(g) {
   return r && r.length ? r : null;
 }
 
+/**
+ * Les pas d'un geste, valeurs résolues : « $eingabe.<chemin> » se lit dans
+ * `eingabe`, dans l'ANCRE comme dans la valeur. C'est ce qui permet à un
+ * gabarit de famille de dire « clique l'ancre que le geste nomme »
+ * (`{ "klick": "$eingabe.antwortAnker" }`) sans que le gabarit connaisse les
+ * trois réponses possibles d'une Schicht.
+ */
+export function schritteAufloesen(schritte, eingabe) {
+  return (schritte || []).map((s) => {
+    const art = artVon(s);
+    const out = { ...s };
+    if (art && typeof s[art] === "string") out[art] = wertAufloesen(s[art], eingabe);
+    for (const k of ["wert", "text"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
+    return out;
+  });
+}
+
+/**
+ * Les pas à jouer : les siens d'abord, le gabarit de sa famille ensuite
+ * (rezepte.mjs). Rend { schritte, schirm, quelle, fehlt } ou null.
+ * `fehlt` non vide : le gabarit est le bon, le geste ne porte pas tout ce
+ * qu'il exige ; l'appelant refuse, il ne joue pas à moitié.
+ */
+export function schritteFuer(g, katalog = null, suche = null) {
+  const eigene = schritteVon(g);
+  if (eigene) return { schritte: eigene, schirm: (g.rezept && g.rezept.schirm) || null, quelle: "geste", fehlt: [] };
+  const treffer = (suche || (() => null))(g, katalog);
+  if (!treffer) return null;
+  return {
+    schritte: treffer.rezept.schritte,
+    schirm: (g.rezept && g.rezept.schirm) || treffer.rezept.schirm || null,
+    quelle: treffer.quelle, fehlt: treffer.fehlt,
+  };
+}
+
 /** Les fautes des pas (vide = jouables). */
 export function pruefeSchritte(schritte) {
   const f = [];
@@ -101,6 +136,36 @@ export function trockenAnker(schritte) {
     if (schreibt(s)) nachAktion = true;
   }
   return { geprueft: [...new Set(geprueft)], ungeprueft: [...new Set(ungeprueft)] };
+}
+
+/**
+ * LES ANCRES SEULES, POUR LE JEU À BLANC. 343 gestes convertis nomment leur
+ * famille de recette et leurs ancres (« rezept »: { familie, anker }) sans
+ * dire leurs pas : la prose du Drehbuch v3 jouait « la fonction PAR SON
+ * ANCRE ». Un clic ne s'en déduit pas sans risque — l'ancre peut être une
+ * ligne, une carte, une bande, et un clic au hasard ÉCRIRAIT dans le monde du
+ * test. Mais un jeu à blanc ne clique rien : il peut donc traverser ces
+ * gestes et vérifier que chaque ancre nommée est là, ce qui est justement la
+ * porte de sortie de la phase D (« zéro ancre manquante »). On rend donc des
+ * pas d'ATTENTE, jamais un pas qui agit, et le BEWEIS dit « ancres seules ».
+ */
+export function trockenSchritte(g) {
+  if (schritteVon(g)) return null;
+  const anker = [...new Set([...((g && g.rezept && g.rezept.anker) || []), ...((g && g.anker) || [])].filter((a) => typeof a === "string" && a.trim()))];
+  return anker.length ? anker.map((a) => ({ warte: a })) : null;
+}
+
+/**
+ * « Ce geste ne se joue qu'à blanc » : il a une porte, il n'a pas de pas
+ * (ni propres, ni par sa famille), et il nomme au moins une ancre. Le juge
+ * compte ces gestes PAR LES FAITS, et non en reconnaissant le texte d'un
+ * refus : le refus peut se reformuler sans fausser un compte. PURE.
+ */
+export function nurTrockenSpielbar(g, katalog = null, suche = null) {
+  if (!g || g.tor === null || g.tor === undefined) return false;
+  if (g.erwartet && g.erwartet.ergebnis === "refus") return false;
+  if (schritteFuer(g, katalog, suche)) return false;
+  return !!trockenSchritte(g);
 }
 
 /**

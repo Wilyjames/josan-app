@@ -40,6 +40,13 @@ const LECONS = lies("LECONS-ECRAN-LAUF-4.json");
 
 const ENTSCHEIDUNGEN = ["histoire", "element", "geste", "ecarte"];
 const MOTIFS = ["perime", "doublon", "instrument", "monde", "question", "hors-app", "retire"];
+// Les verdicts du contrôle dans le code. « defaut-a-jouer » est celui des
+// constats que l'exécution a confirmés et que Wilfrid a décidé de traiter
+// après le LAUF 4 : le test les JOUE, il ne les répare pas.
+const VERDICTS = ["corrige", "present", "partiel", "disparu", "pas-un-defaut-de-l-app", "indecis", "defaut-a-jouer"];
+// 12.10.2026 (cas ⑫) : le registre de la série n, lu pour que le numéro
+// annoncé par un `korrektur` ne soit pas un numéro inventé.
+const REGISTRE = readFileSync(join(RACINE, "docs", "TEST-ULTIME", "REGISTRE-DEFAUTS.md"), "utf8");
 
 function regressionGesten() {
   const out = [];
@@ -121,14 +128,28 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
     for (const z of zeilen.filter((x) => x.entscheidung === "element")) expect(elemente.has(z.rattache), `${z.id} : ${z.rattache}`).toBe(true);
   });
 
-  it("⑤ aucun défaut consigné sans sa ligne : chaque banc n<NNN> du disque, chaque constat des BEFUNDE", () => {
-    const max = HERITAGE.quellen.find((q) => q.id === "n-baenke").max_n;
+  it("⑤ aucun défaut consigné sans sa ligne, et les comptes se lisent dans les fichiers, jamais dans un chiffre écrit", () => {
+    // Un banc qui garde un chiffre périmé mentirait deux fois : il dirait vrai
+    // d'un fichier qui a changé, et il tairait ce qui est arrivé depuis. Tous
+    // les comptes ci-dessous se mesurent donc sur le disque à l'instant du jeu.
+    // `max_n` n'est pas un compte mais la BORNE du relevé : les bancs n<NNN>
+    // écrits après lui appartiennent aux défauts trouvés PENDANT le lauf, pas
+    // à l'héritage des tests passés. Le banc le prouve des deux côtés.
+    const quelle = HERITAGE.quellen.find((q) => q.id === "n-baenke");
+    const max = quelle.max_n;
     const banc = new Set(zeilen.filter((z) => z.art === "defaut" && z.banc).map((z) => z.banc));
-    const ohne = nBaenkeAufDisk().filter((p) => Number(basename(p).match(/^n(\d+)/)[1]) <= max && !banc.has(p));
-    expect(ohne, "bancs n<NNN> sans ligne d'héritage").toEqual([]);
+    const nVon = (p) => Number(basename(p).match(/^n(\d+)/)[1]);
+    const disk = nBaenkeAufDisk();
+    const geerbt = disk.filter((p) => nVon(p) <= max);
+    const neuer = disk.filter((p) => nVon(p) > max);
+    expect(geerbt.filter((p) => !banc.has(p)), "bancs n<NNN> du relevé sans ligne d'héritage").toEqual([]);
+    expect(banc.size, `${quelle.datei} : une ligne par banc du relevé (${neuer.length} banc(s) écrit(s) depuis : ${neuer.map((p) => basename(p)).join(", ") || "aucun"})`).toBe(geerbt.length);
+    expect(quelle.elemente, "le compte écrit dans quellen est celui du disque").toBe(geerbt.length);
     for (const q of HERITAGE.quellen.filter((x) => x.art === "defaut" && x.jsonl)) {
       const n = zeilen.filter((z) => z.quelle === q.datei).length;
-      expect(n, `${q.datei} : une ligne par constat`).toBe(jsonlZeilen(q.datei));
+      const echt = jsonlZeilen(q.datei);
+      expect(n, `${q.datei} : une ligne par constat du fichier (${echt} lignes aujourd'hui)`).toBe(echt);
+      expect(q.elemente, `${q.datei} : le compte écrit dans quellen suit le fichier`).toBe(echt);
     }
   });
 
@@ -177,6 +198,82 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
       }
     }
     expect(fehlt).toEqual([]);
+  });
+
+  it("⑪ le champ kontrolle : un verdict connu, daté, prouvé, et une gravité seulement là où il y a un défaut", () => {
+    // Ce champ est écrit par plusieurs mains (le contrôle du lot, et
+    // l'intégration quand elle instruit un constat) : sa forme est gardée ici,
+    // pour qu'un verdict neuf soit DÉCLARÉ et non glissé.
+    for (const z of zeilen.filter((x) => x.kontrolle)) {
+      const k = z.kontrolle;
+      expect(VERDICTS, `${z.id} : verdict`).toContain(k.verdict);
+      expect(/^\d{4}-\d{2}-\d{2}$/.test(k.am || ""), `${z.id} : kontrolle.am est une date`).toBe(true);
+      expect((k.explication || "").length > 20, `${z.id} : kontrolle.explication`).toBe(true);
+      const prouve = (k.preuve || []).length > 0 || (z.code || []).length > 0;
+      expect(prouve, `${z.id} : ni preuve ni chemin de code`).toBe(true);
+      for (const c of k.preuve || []) {
+        const m = String(c).match(/^([\w./-]+):(\d+)/);
+        if (!m || !existsSync(join(RACINE, m[1]))) continue;      // une mesure de session, pas un fichier
+        expect(readFileSync(join(RACINE, m[1]), "utf8").split("\n").length, `${z.id} : ${c}`).toBeGreaterThanOrEqual(+m[2]);
+      }
+      const defaut = ["present", "partiel", "defaut-a-jouer"].includes(k.verdict);
+      if (k.gravite) expect(defaut, `${z.id} : une gravité sans défaut (${k.verdict})`).toBe(true);
+      if (["present", "partiel"].includes(k.verdict)) {
+        expect((k.gravite || "").length > 2, `${z.id} : un défaut présent nomme sa gravité`).toBe(true);
+        expect((k.lire_a_l_ecran || "").length > 10, `${z.id} : un défaut présent dit ce qu'on lit à l'écran`).toBe(true);
+      }
+    }
+    const kontrolliert = zeilen.filter((x) => x.kontrolle).length;
+    expect(HERITAGE.kontrolle.geprueft, "le compte du contrôle suit les lignes contrôlées").toBeLessThanOrEqual(kontrolliert);
+  });
+
+  it("⑫ le champ korrektur : un défaut corrigé dans l'app nomme son numéro, son banc, et ce qui a été fait", () => {
+    // 12.10.2026 — Wilfrid a levé l'interdiction de toucher `src` pour les
+    // défauts encore présents. Le verdict du 11.10 n'est PAS réécrit : il
+    // reste le constat de ce jour-là. Ce champ-ci dit ce qui a été fait
+    // depuis, et il est gardé comme le verdict : un correctif annoncé sans
+    // banc, ou sur une ligne qui ne portait pas de défaut, est une faute.
+    const korrigiert = zeilen.filter((z) => z.korrektur);
+    expect(korrigiert.length, "au moins les quatorze du 12.10").toBeGreaterThanOrEqual(14);
+    for (const z of korrigiert) {
+      const k = z.korrektur;
+      expect(/^\d{4}-\d{2}-\d{2}$/.test(k.am || ""), `${z.id} : korrektur.am est une date`).toBe(true);
+      expect(/^n\d{3}$/.test(k.nummer || ""), `${z.id} : le numéro de la série n`).toBe(true);
+      expect((k.was || "").length > 40, `${z.id} : korrektur.was dit ce qui a été fait`).toBe(true);
+      // LE BANC EXISTE, et il porte bien ce numéro.
+      expect(existsSync(join(RACINE, k.banc || "")), `${z.id} : banc ${k.banc}`).toBe(true);
+      expect((k.banc || "").includes("/" + k.nummer + "-"), `${z.id} : le banc porte le numéro`).toBe(true);
+      // On ne corrige que ce qui était constaté comme un défaut.
+      expect(["present", "partiel", "defaut-a-jouer"],
+        `${z.id} : un correctif sur une ligne sans défaut`).toContain((z.kontrolle || {}).verdict);
+      // Le registre de la série n le connaît.
+      expect(REGISTRE, `${z.id} : ${k.nummer} absent du registre des défauts`)
+        .toContain("| " + k.nummer + " | ");
+    }
+    // Et le bloc de tête compte juste.
+    const bloc = HERITAGE.kontrolle.korrekturen || {};
+    expect(bloc.anzahl, "le compte écrit suit les lignes").toBe(korrigiert.length);
+    for (const offen of bloc.offen || []) {
+      const id = String(offen).split(" ")[0];
+      const z = zeilen.find((x) => x.id === id);
+      expect(z, `${id} : une ligne ouverte qui n'existe pas`).toBeTruthy();
+      expect(z.korrektur, `${id} : annoncé ouvert ET corrigé`).toBeUndefined();
+    }
+    // 12.10.2026 · n°485 — CE QUI REMPLACE « LA LISTE OUVERTE N'EST PAS VIDE ».
+    // Cette ligne exigeait `offen.length > 0`, c'est-à-dire qu'il RESTE quelque
+    // chose : elle est devenue fausse le soir où le dernier défaut a été
+    // corrigé (ordre de Wilfrid, « corrige les 3 défauts restants aussi »), et
+    // elle ne gardait rien de ce qu'on voulait garder. Ce qu'on veut garder est
+    // qu'AUCUN défaut constaté présent ne disparaisse en silence : chacun porte
+    // son correctif, ou il est NOMMÉ comme laissé ouvert. Les `defaut-a-jouer`
+    // sont hors de ce compte : ce sont des défauts POSÉS en gestes du drehbuch
+    // pour la course, pas des défauts à corriger dans src.
+    const genannt = new Set((bloc.offen || []).map((o) => String(o).split(" ")[0]));
+    const stumm = zeilen
+      .filter((z) => ["present", "partiel"].includes((z.kontrolle || {}).verdict))
+      .filter((z) => !z.korrektur && !genannt.has(z.id))
+      .map((z) => z.id);
+    expect(stumm, "un défaut présent ni corrigé ni nommé ouvert").toEqual([]);
   });
 
   it("⑨ les invariants : chacun jouable chaque soir (formule, valeurs, lecteurs) ou périmé avec sa preuve", () => {

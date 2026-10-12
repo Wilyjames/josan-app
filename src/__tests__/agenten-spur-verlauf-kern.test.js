@@ -62,7 +62,19 @@ describe("SPUR · A14 — le journal sous son propre poids", () => {
   it("SAIN — le premier seuil tient : la fenetre vive reste a 500 et le trop-plein part aux archives", async () => {
     await sSet(EVENTLOG_KEY, Array.from({ length: 500 }, (_, i) => eintrag(i)));
     await logEreignis({ domaene: "plan", aktion: "neu" });
-    expect((await sGet(EVENTLOG_KEY, [])).length, "fenetre vive").toBe(500);
+    // 12.10.2026 · n°484 — ON LE DEMANDE AU LECTEUR, PLUS A LA CLEF, et c'est
+    // le MEME deplacement que la clause 480 a fait pour l'archive trois lignes
+    // plus bas. La fenetre vive s'ecrit desormais par tranches de jour :
+    // `state:eventlog` est la tranche du JOUR EN COURS, et c'est tout le
+    // correctif (250 Ko qui ne partent plus au serveur a chaque acte). Ce que
+    // ce banc garde est la BORNE et la CONSERVATION, pas un nom de clef.
+    // La fenetre se vide par PAQUETS de cinquante et ne depasse jamais sa
+    // borne : elle flotte entre 450 et 500. C'est le prix nomme du correctif
+    // (la tranche la plus ancienne n'est plus reecrite a chaque acte, mais une
+    // fois par paquet) ; ce que ce banc garde est la borne, pas un chiffre.
+    const fenster = await verlaufListe();
+    expect(fenster.length, "fenetre vive : jamais plus de 500").toBeLessThanOrEqual(500);
+    expect(fenster.length, "et jamais moins que la borne moins un paquet").toBeGreaterThan(440);
     // 08.10.2026 · clause 480 — ON LE DEMANDE AU LECTEUR, PLUS A LA CLEF.
     // L'archive ne tient plus dans `state:eventlog_archiv` : elle s'ecrit par
     // tranches de jour, et cette clef est devenue celle des temps anciens, que
@@ -70,8 +82,10 @@ describe("SPUR · A14 — le journal sous son propre poids", () => {
     // recoit plus a chaque acte). Ce que ce banc garde est la CONSERVATION,
     // pas un nom de clef : `verlaufArchiv()` est ce que les ecrans appellent.
     const archiv = await verlaufArchiv();
-    expect(archiv.length, "la doyenne est archivee, pas jetee").toBe(1);
-    expect(archiv[0].aktion).toBe("a0");
+    // n°484 : un paquet est sorti, pas une seule entree — et la DOYENNE en
+    // fait partie, ce qui est ce que ce cas garde.
+    expect(archiv.length, "la doyenne est archivee, pas jetee").toBe(500 + 1 - fenster.length);
+    expect(archiv.some((e) => e.aktion === "a0"), "la doyenne (a0) est dedans").toBe(true);
     expect((await sGet(EVENTLOG_ARCHIV_KEY, [])).length,
       "et l'ancienne clef unique n'a pas ete reecrite").toBe(0);
   });

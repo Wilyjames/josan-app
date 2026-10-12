@@ -33,7 +33,8 @@ import { materialRepository } from "../../../modules/material/repository.js";
 import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
-import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen } from "./messung.js";
+import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -203,8 +204,16 @@ describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 vo
         expect(dok && dok.pruefung && dok.pruefung.status, `${m.testRolle} · ${t.name}`).toBe("geprueft");
       }
     }
+    // 12.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : le monde porte désormais les sept
+    // pièces des fiches étrangères qui expirent dans la fenêtre (mesurées au staging, sol :
+    // stagingPersonen.dokumentEcheancen). Ce cas parle des QUINZE : il les sépare des sept, et
+    // affirme les deux listes, pour qu'aucune des deux ne puisse grossir en silence.
+    const quinze = new Set(DATENSATZ.mitarbeiter.map((x) => x.id));
     const laufenAb = (u.maDokumente || []).filter((d) => d.ablaufAm <= DATENSATZ.periode.bis);
-    expect(laufenAb.map((d) => [d.mitarbeiterId, d.ablaufAm]).sort()).toEqual([["m06", "2026-12-02"], ["m12", "2026-12-06"]]);
+    expect(laufenAb.filter((d) => quinze.has(d.mitarbeiterId)).map((d) => [d.mitarbeiterId, d.ablaufAm]).sort())
+      .toEqual([["m06", "2026-12-02"], ["m12", "2026-12-06"]]);
+    expect(laufenAb.filter((d) => !quinze.has(d.mitarbeiterId)).map((d) => [d.mitarbeiterId, d.ablaufAm]).sort())
+      .toEqual(DATENSATZ.stagingPersonen.dokumentEcheancen.map((e) => [e.maId, e.echeance]).sort());
   });
 });
 
@@ -520,6 +529,84 @@ describe("LAUF 4 · la troisième semaine (10.12 au 16.12) et les quatre jalons"
       expect(j.welt, `${bis} · la forme du monde`).toEqual(o.welt);
     }
     expect(Object.keys(ORAKEL.jalons).filter((k) => k !== "_")).toEqual(["2026-11-30", "2026-12-05", "2026-12-09", "2026-12-16"]);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+});
+
+// ============================================================
+//  12.10.2026 · LAUF 4 — LE BANC DE GARDE DES DEUX AJOUTS DU 12.10.
+//  Il confronte le monde rejoué à l'oracle du disque. Son rouge ne dira pas que
+//  l'app a tort : il dira qu'elle a CHANGÉ, et que l'oracle doit être re-dérivé.
+// ============================================================
+describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
+  it("les sept jours d'hiver rendent ce que l'oracle dit : aucun Feiertag au monde, aucun euro, et le plan de B08 sur trois d'entre eux", async () => {
+    const w = await winterTageMessen(W);
+    expect(w).toEqual(ORAKEL.winterTage);
+    // Les faits du calendrier allemand sont dans le sol ; le banc garde les deux qui comptent pour
+    // un geste de régression : le 06.01 n'est pas férié là où vit le nouvel Auftrag, et le 24.12
+    // n'est férié nulle part. La liste du monde étant vide, le moteur ne majore ni l'un ni l'autre.
+    expect(w.tage["2027-01-06"].laender).toEqual(["BW", "BY", "ST"]);
+    expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
+    for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
+  });
+
+  it("la décision du 12.10 est tenue : aucun geste d'argent NOUVEAU de K7 ne contredit le sol", () => {
+    // 12.10.2026 · LAUF 4 — Wilfrid a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
+    // hors de la fenêtre. Ce cas LIT ses sept fichiers (il ne joue rien) et compare à ce que
+    // l'oracle a mesuré le jour de la décision. DEUX états sont justes, et les deux sont verts :
+    // les gestes connus sont encore là (K7 n'a pas bougé), ou il n'y en a plus (il a bougé). Rouge
+    // seulement si un geste d'argent NOUVEAU paraît : le banc le nomme alors par son id et son
+    // fichier, et c'est le seul signal qui doit réveiller quelqu'un.
+    const k = k7KonfliktLesen();
+    const bekannt = new Set(ORAKEL.k7Konflikt.gesten.map((g) => g.id));
+    for (const g of k.gesten) {
+      expect(bekannt.has(g.id),
+        `geste d'argent nouveau dans ${g.datei} : ${g.id} (${g.baustelle} le ${g.tag}, ${g.tor}) · ${g.grund}`).toBe(true);
+    }
+    // Et le sol, lui, ne bouge pas : rien sur B01 à B07 après le 09.12, B08 travaillé en 2027.
+    expect(DATENSATZ.woche3.k7Entscheidung.entschieden).toBe("mon sol fait foi, K7 déplace");
+    expect(k.anzahl <= ORAKEL.k7Konflikt.anzahl,
+      `K7 a ${k.anzahl} gestes d'argent dans la fenêtre, l'oracle en connaissait ${ORAKEL.k7Konflikt.anzahl}`).toBe(true);
+  });
+
+  it("les six gestes du verrou que le Drehbuch joue le 16.12 rendent ce que l'oracle dit, et le septième le prouve par le contraire", async () => {
+    // Ce cas CLÔT, ROUVRE, RATTACHE et RETIRE : il joue sur le monde en place, puis le monde est rebâti.
+    const v = await verriegelungMessen();
+    expect(v).toEqual(ORAKEL.monatsverriegelung);
+    // Les trois faits que la phase F doit savoir avant d'écrire le 16.12.
+    expect(v.endetImGeschlossenenMonat.ergebnis, "classe A du 12.10, non corrigée avant le test (décision de Wilfrid)").toBe("accepté");
+    expect(v.beginntImGeschlossenenMonat.ergebnis, "la même porte refuse un DÉBUT dans le mois clos : le verrou ne lit que zrVon").toBe("refusé");
+    expect(v.serverFunktion.monatImText, "classe C : aucun verrou de mois dans la fonction serveur").toBe(0);
+    // Et le manque du Drehbuch : son geste 2 attend « ok » là où l'app refuse.
+    expect(v.oktoberOeffnenWieImDrehbuch.drehbuchErwartet).toBe("accepté");
+    expect(v.oktoberOeffnenWieImDrehbuch.ergebnis, "rien dans la semaine ne clôt octobre : la réouverture refuse").toBe("refusé");
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+});
+
+describe("LAUF 4 · les neuf gestes des sept jours d'hiver", () => {
+  it("chaque geste de régression de K8 rend ce que l'oracle dit : semaines ISO, catégories, passage d'année, verrou du mois", async () => {
+    // Ce cas ÉCRIT (Urlaub repris, Lohn freigegeben, décembre clos) : le monde est rebâti après.
+    const g = await winterGesteMessen(W);
+    expect(g).toEqual(ORAKEL.winterGesten);
+    // Les deux faits que la prose de K8 attend et que l'app ne donne pas d'elle-même.
+    expect(g["2026-12-24"].feiertageImSol, "ni le 25 ni le 26.12 ne sont fériés dans ce monde").toEqual([]);
+    expect(g["2027-01-04"].urlaub.uebernommen, "le passage d'année ne reporte pas le reste de l'année").toBe(0);
+    // Et celui qu'elle donne : le verrou du mois refuse, en nommant le mois.
+    expect(g["2027-01-07"].ergebnis).toBe("refusé");
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+});
+
+describe("LAUF 4 · les sept échéances de document des fiches étrangères", () => {
+  it("les sept pièces mesurées au staging sonnent chacune une fois à la Verwaltung, et les deux des quinze avec elles", async () => {
+    // Ce cas ENVOIE les avis : il joue sur le monde en place, puis le monde est rebâti.
+    const a = await dokumentAblaufMessen(W, DATENSATZ.periode.bis);
+    expect(a).toEqual(ORAKEL.dokumentAblauf);
+    expect(a.fremdeFichen.anzahl).toBe(DATENSATZ.stagingPersonen.dokumentEcheancen.length);
+    expect(a.welt.je.map((x) => x.maId)).toEqual(["m06", "m12"]);
+    // Témoin contraire : un avis de plus ou de moins serait un défaut à la phase F.
+    expect(a.avisGesamt).toBe(a.fremdeFichen.anzahl + a.welt.anzahl + a.sonstige.anzahl);
     W = await mondeMitLohn(DATENSATZ.periode.bis);
   }, 300000);
 });

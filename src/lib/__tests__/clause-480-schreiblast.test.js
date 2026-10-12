@@ -178,9 +178,17 @@ describe("clause 480 — les octets ecrits par cent actes", () => {
     for (const [k, r] of apres.daten) {
       if (k.startsWith(TAG_PRAEFIX)) inTranchen += JSON.parse(r.value).length;
     }
-    const vive = JSON.parse(apres.daten.get(EVENTLOG_KEY).value);
+    // 12.10.2026 · n°484 — LA FENETRE VIVE EST A SON TOUR EN TRANCHES DE JOUR
+    // (meme remede, autre moitie du constat VT2609 n°28) : `state:eventlog`
+    // est la tranche du JOUR EN COURS, et les jours d'avant vivent sous
+    // `state:eventlog_tag_<date>`. Le COMPTE de la conservation se fait donc
+    // sur la famille, comme il se fait sur celle de l'archive juste au-dessus.
+    let vive = JSON.parse(apres.daten.get(EVENTLOG_KEY).value).length;
+    for (const [k, r] of apres.daten) {
+      if (k.startsWith("state:eventlog_tag_")) vive += JSON.parse(r.value).length;
+    }
     expect(alt, "l'archive des temps anciens est intacte, au nombre pres").toHaveLength(ARCHIV_SAAT);
-    expect(alt.length + inTranchen + vive.length,
+    expect(alt.length + inTranchen + vive,
       "semence plus cent actes, sans une entree de moins").toBe(ARCHIV_SAAT + FENSTER + AKTE);
   });
 
@@ -200,7 +208,12 @@ describe("clause 480 — les octets ecrits par cent actes", () => {
     serveur(EVENTLOG_ARCHIV_KEY, []);
     serveur(STAND_KEY, { anzahl: 0 });
     await logEreignis({ aktion: "probe", akteur: "Banc", domaene: "system" });
-    expect(lire(TAG_PRAEFIX + "2026-11-26"), "la tranche du jour de l'entree").toHaveLength(1);
+    // n°484 : par paquets de cinquante, et c'est toujours le `ts` de l'entree
+    // qui nomme sa tranche — ce que ce cas garde.
+    const tranche = lire(TAG_PRAEFIX + "2026-11-26");
+    expect(tranche.length, "la tranche du jour de l'entree").toBeGreaterThan(0);
+    expect(tranche.every((e) => String(e.ts).startsWith("2026-11-26")),
+      "et rien d'un autre jour n'y est tombe").toBe(true);
   });
 });
 
@@ -261,8 +274,15 @@ describe("clause 480 — le seuil d'alerte survit au changement de forme", () =>
     const marke = tranche.filter((e) => e.aktion === "verlauf_archiv_grenze_ueberschritten");
     expect(marke, "le journal se dit a lui-meme qu'il a franchi le seuil").toHaveLength(1);
     expect(marke[0].details.grenze).toBe(4000);
-    expect(marke[0].details.archiv, "et il dit combien il porte").toBe(4001);
-    expect(lire(STAND_KEY).anzahl, "le compteur compte aussi la marque").toBe(4002);
+    // 12.10.2026 · n°484 : la fenetre vive se vide par PAQUETS de cinquante
+    // (sans cela sa tranche la plus ancienne se reecrirait a chaque acte, le
+    // defaut meme qu'on corrige). Le seuil se franchit donc avec un paquet, et
+    // non avec une entree. Ce que ce cas garde est INTACT : le franchissement
+    // se voit, il dit son seuil, il dit combien l'archive porte, et le
+    // compteur compte aussi la marque.
+    const archiv = marke[0].details.archiv;
+    expect(archiv, "et il dit combien il porte").toBeGreaterThan(4000);
+    expect(lire(STAND_KEY).anzahl, "le compteur compte aussi la marque").toBe(archiv + 1);
   });
 
   it("compteur jamais ecrit : il se seme sur ce qui existe, sans rien perdre", async () => {
@@ -274,7 +294,15 @@ describe("clause 480 — le seuil d'alerte survit au changement de forme", () =>
     serveur(EVENTLOG_ARCHIV_KEY, eintraege(30));
     serveur(TAG_PRAEFIX + "2026-10-06", eintraege(5, 400, "2026-10-06"));
     await logEreignis({ aktion: "probe", akteur: "Banc", domaene: "system" });
-    // 30 anciennes + 5 en tranche + 1 qui vient de deborder
-    expect(lire(STAND_KEY).anzahl).toBe(36);
+    // 30 anciennes + 5 en tranche + le PAQUET qui vient de deborder (n°484 :
+    // la fenetre se vide par cinquante, pas par une).
+    const stand = lire(STAND_KEY).anzahl;
+    expect(stand, "le semis compte ce qui existe").toBeGreaterThan(35);
+    // Et rien ne se perd : archive + fenetre = ce qui etait la, plus l'acte.
+    let vive = JSON.parse(daten.get(EVENTLOG_KEY).value).length;
+    for (const [k, r] of daten) {
+      if (k.startsWith("state:eventlog_tag_")) vive += JSON.parse(r.value).length;
+    }
+    expect(stand + vive, "30 + 5 + 500 + l'acte").toBe(30 + 5 + FENSTER + 1);
   });
 });

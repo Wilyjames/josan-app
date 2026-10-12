@@ -1,6 +1,6 @@
 {
   "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
-  "erzeugt": "2026-10-11",
+  "erzeugt": "2026-10-12",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
   "periode": {
@@ -3631,5 +3631,605 @@
       "kosten": -11081.76,
       "gewinn": 11081.76
     }
+  },
+  "winterTage": {
+    "_": "Les sept jours d'hiver des gestes de régression (sol : woche3.winterTage), hors fenêtre du test. `feiertagImSol` est ce que le MOTEUR voit : la liste du monde est vide, donc aucune majoration FZ, ce qui est le fait du calendrier et non du barème (la règle reste active à 125 %).",
+    "fzRegel": {
+      "proz": 125,
+      "aktiv": true
+    },
+    "tage": {
+      "2026-12-24": {
+        "name": "Heiligabend",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-25": {
+        "name": "1. Weihnachtstag",
+        "wochentag": "Freitag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-26": {
+        "name": "2. Weihnachtstag",
+        "wochentag": "Samstag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-31": {
+        "name": "Silvester",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2027-01-04": {
+        "name": "erster Werktag des Jahres",
+        "wochentag": "Montag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      },
+      "2027-01-06": {
+        "name": "Heilige Drei Könige",
+        "wochentag": "Mittwoch",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "BW",
+          "BY",
+          "ST"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      },
+      "2027-01-07": {
+        "name": "Werktag",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      }
+    }
+  },
+  "winterGesten": {
+    "_": "Ce que les moteurs répondent aux neuf gestes des sept jours d'hiver (K8). Le monde ne porte AUCUN Feiertag : la règle FZ reste active à 125 % et ne mord sur rien, ce qui est le fait du calendrier. Les jours des gestes sont hors fenêtre : aucun euro de chantier n'y entre.",
+    "2026-12-24": {
+      "geste": "lecture des Feiertage de la semaine",
+      "isoWoche": 52,
+      "feiertageImSol": [],
+      "erwartet": "aucun Feiertag : la liste du monde est vide. Un geste qui attend le 25 et le 26.12 fériés attend un SEMIS, pas un comportement de l'app : le catalogue des Feiertage vit aux Stammdaten (`state:lohnsaetze#zuschlaege.feiertage`), et le LAUF 3 l'a laissé vide exprès (aucun férié dans sa fenêtre)."
+    },
+    "2026-12-25": {
+      "geste": "le jour du 25.12 de M01",
+      "kategorienDesMonats": [],
+      "feiertagTage": 0,
+      "erwartet": "aucune catégorie Feiertag : le 25.12 n'est ni une Schicht ni une absence du monde, et la liste des Feiertage est vide."
+    },
+    "2026-12-26": {
+      "geste": "les Feiertage payés de décembre, par Mitarbeiter",
+      "feiertagBetrag": 0,
+      "erwartet": "0,00 € : personne n'a de jour férié payé en décembre dans ce monde."
+    },
+    "2026-12-31": {
+      "geste": "numéro de la semaine du 28.12.2026",
+      "isoWoche": 53,
+      "isoWoche31": 53,
+      "erwartet": "la semaine du 28.12.2026 est la 53 : 2026 a cinquante-trois semaines ISO, et la 53 court jusqu'au 03.01.2027."
+    },
+    "2027-01-04": {
+      "geste": "Urlaub 2027 repris, et l'AZK du Vormonat de janvier",
+      "urlaub": {
+        "vorher": {
+          "anspruch": 28,
+          "genommen": 6,
+          "uebertrag": 1,
+          "jahr": 2026,
+          "zugeordnetVon": "VT2609 Verwaltung · Petra Sommer",
+          "zugeordnetAm": "2026-12-15T23:00:00.000Z"
+        },
+        "uebernommen": 0,
+        "nachher": {
+          "anspruch": 28,
+          "genommen": 6,
+          "uebertrag": 1,
+          "jahr": 2026,
+          "zugeordnetVon": "VT2609 Verwaltung · Petra Sommer",
+          "zugeordnetAm": "2026-12-15T23:00:00.000Z"
+        }
+      },
+      "azkDezember": {
+        "soll": 168,
+        "ist": 96.34,
+        "vormonat": -115.14,
+        "neu": -186.8
+      },
+      "erwartet": "le compte d'Urlaub de 2027 porte le report de 2026 (`jahresUebergang`) ; l'AZK Vormonat de janvier 2027 doit égaler le NEU de décembre 2026, mesuré ici. Janvier n'a pas de Lohn-Monat dans ce monde : les deux mois du lauf sont novembre et décembre."
+    },
+    "2027-01-06": {
+      "geste": "Lohn de décembre freigegeben, puis décembre clos",
+      "freigabe": {
+        "ergebnis": "accepté",
+        "motif": null,
+        "wert": null
+      },
+      "abschluss": {
+        "ergebnis": "accepté",
+        "motif": null,
+        "wert": null
+      },
+      "monate": {
+        "2026-11": true,
+        "2026-12": true
+      },
+      "erwartet": "les deux acceptés : au 06.01.2027 décembre est un mois PASSÉ, et la clôture ne refuse que l'avenir (`zukunftFehler`)."
+    },
+    "2027-01-07": {
+      "geste": "reprendre la Freigabe de décembre, mois clos",
+      "ergebnis": "refusé",
+      "motif": "Der Monat 2026-12 ist geschlossen. Monat wieder öffnen",
+      "kontrolle": "CLOSED MONTH",
+      "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
+    }
+  },
+  "k7Konflikt": {
+    "_": "Les gestes d'argent de K7 qui contredisent le sol, lus dans ses fichiers par la règle du sol. Aucun monde n'est bâti : c'est une lecture.",
+    "entschieden": "mon sol fait foi, K7 déplace",
+    "dateien": [
+      "2026-12-10.woche3.json",
+      "2026-12-11.woche3.json",
+      "2026-12-12.woche3.json",
+      "2026-12-13.woche3.json",
+      "2026-12-14.woche3.json",
+      "2026-12-15.woche3.json",
+      "2026-12-16.woche3.json"
+    ],
+    "anzahl": 1,
+    "jeBaustelle": {
+      "B08": 1
+    },
+    "gesten": [
+      {
+        "id": "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
+        "datei": "2026-12-14.woche3.json",
+        "tag": "2026-12-14",
+        "baustelle": "B08",
+        "tor": "planungRepository.writeWeek",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      }
+    ]
+  },
+  "monatsverriegelung": {
+    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire.",
+    "datum": "2026-12-16",
+    "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json",
+    "vorher": {
+      "2026-10": false,
+      "2026-11": true,
+      "2026-12": false
+    },
+    "bueroImGeschlossenenMonat": {
+      "maId": "m12",
+      "datum": "2026-11-30",
+      "ergebnis": "refusé",
+      "motif": "Büro-Monat 2026-11 ist geschlossen."
+    },
+    "oktoberOeffnenWieImDrehbuch": {
+      "monat": "2026-10",
+      "drehbuchErwartet": "accepté",
+      "ergebnis": "refusé",
+      "motif": "Monat ist nicht geschlossen"
+    },
+    "fehlenderSchritt": {
+      "porte": "abschlussRepository.schliessen",
+      "monat": "2026-10",
+      "regel": "à ajouter AVANT le geste 2 du 16.12 : on ne rouvre pas un mois qui n'est pas clos (src/modules/abschluss/repository.js:307). Octobre n'est clos par aucun geste du Drehbuch ni par le monde de l'oracle.",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "oktoberOeffnen": {
+      "monat": "2026-10",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "endetImGeschlossenenMonat": {
+      "kasten": "30.11-06.12.26|1",
+      "zrVon": "2026-10-28",
+      "zrBis": "2026-11-30",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "zeitraumImDepot": {
+      "bestaetigt": true,
+      "nr": "RE-VT2609-9005",
+      "betrag": 21000,
+      "von": "2026-10-28",
+      "bis": "2026-11-30"
+    },
+    "zuordnungAufheben": {
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "oktoberSchliessen": {
+      "monat": "2026-10",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "nachher": {
+      "2026-10": true,
+      "2026-11": true,
+      "2026-12": false
+    },
+    "serverFunktion": {
+      "datei": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql",
+      "zeile": "411",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
+      "monatImText": 0,
+      "zeilen": 591
+    },
+    "beginntImGeschlossenenMonat": {
+      "zrVon": "2026-11-02",
+      "zrBis": "2026-11-20",
+      "ergebnis": "refusé",
+      "motif": "Monat 2026-11 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
+    }
+  },
+  "dokumentAblauf": {
+    "am": "2026-12-16",
+    "avisGesamt": 10,
+    "fremdeFichen": {
+      "anzahl": 7,
+      "erwartet": 7,
+      "je": [
+        {
+          "maId": "fit-anon-001",
+          "fiche": "fiche-f01",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 100 SI Sicherungsposten",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ]
+        },
+        {
+          "maId": "fit-anon-002",
+          "fiche": "fiche-f02",
+          "echeance": "2026-12-11",
+          "type": "Prüfungsschein 150 SA Sakra",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-11"
+          ]
+        },
+        {
+          "maId": "fit-anon-003",
+          "fiche": "fiche-f03",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 100 SI Sicherungsposten",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ]
+        },
+        {
+          "maId": "fit-anon-004",
+          "fiche": "fiche-f04",
+          "echeance": "2026-11-29",
+          "type": "Prüfungsschein 150 SA Sakra",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-11-29"
+          ]
+        },
+        {
+          "maId": "fit-anon-005",
+          "fiche": "fiche-f05",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 250 BAE Bahnerder",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ]
+        },
+        {
+          "maId": "fit-anon-006",
+          "fiche": "fiche-f06",
+          "echeance": "2026-12-04",
+          "type": "Bahnarzt-Untersuchung",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-04"
+          ]
+        },
+        {
+          "maId": "fit-anon-007",
+          "fiche": "fiche-f07",
+          "echeance": "2026-12-03",
+          "type": "Bahnarzt-Untersuchung",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-03"
+          ]
+        }
+      ]
+    },
+    "welt": {
+      "anzahl": 2,
+      "je": [
+        {
+          "maId": "m06",
+          "datum": "2026-12-02",
+          "stufe": "abgelaufen",
+          "typ": "Psychologische Untersuchung"
+        },
+        {
+          "maId": "m12",
+          "datum": "2026-12-06",
+          "stufe": "abgelaufen",
+          "typ": "Bahnarzt-Untersuchung"
+        }
+      ]
+    },
+    "sonstige": {
+      "anzahl": 1,
+      "woher": [
+        "dn07"
+      ]
+    },
+    "_": "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les sept échéances mesurées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen) ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un)."
+  },
+  "varianteWoche3K7": {
+    "_": "Variante : la troisième semaine telle que K7 la joue (sol : woche3.k7), mesurée par les moteurs. `delta` compare au premier niveau de cet oracle.",
+    "gespielt": {
+      "wochen": [
+        {
+          "key": "B03-restabbau",
+          "tag": "07.12-13.12.26",
+          "schichten": 2,
+          "inDerWoche": 29
+        },
+        {
+          "key": "B08",
+          "tag": "14.12-20.12.26",
+          "schichten": 11,
+          "inDerWoche": 11
+        }
+      ],
+      "schichten": 13,
+      "bestaetigt": 13,
+      "rechnung": "RE-VT2609-9003-S",
+      "kfz": "a27acdb9-e56e-426b-a576-d6e0b70cad1e"
+    },
+    "lohnBaustelle": {
+      "B05": 10200,
+      "B01": 14800,
+      "B07": 8900,
+      "B02": 13600,
+      "B06": 16700,
+      "B03": 15507.2,
+      "B04": 12400,
+      "VT2609-B08 Heidelberg": 4665.6
+    },
+    "lohnTotal": 96772.8,
+    "lohnJeMonat": {
+      "2026-11": 43605.48,
+      "2026-12": 53167.32
+    },
+    "ohneSatz": {
+      "2026-11": [],
+      "2026-12": [
+        {
+          "maId": "m16-anon",
+          "name": "VT2609 Einstellung K7 · M16",
+          "ohneSatz": 2,
+          "brutto": 0
+        }
+      ]
+    },
+    "zeilen": [
+      {
+        "key": "B01",
+        "erloes": 34400,
+        "kosten": 18332.41,
+        "lohn": 14800,
+        "gewinn": 16067.59,
+        "marge": 46.7,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B02",
+        "erloes": 27500,
+        "kosten": 18339.9,
+        "lohn": 13600,
+        "gewinn": 9160.1,
+        "marge": 33.3,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B03",
+        "erloes": 32000,
+        "kosten": 22520.04,
+        "lohn": 15507.2,
+        "gewinn": 9479.96,
+        "marge": 29.6,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B04",
+        "erloes": 18500,
+        "kosten": 20443.72,
+        "lohn": 12400,
+        "gewinn": -1943.72,
+        "marge": -10.5,
+        "defizit": true,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B05",
+        "erloes": 21000,
+        "kosten": 12385.13,
+        "lohn": 10200,
+        "gewinn": 8614.87,
+        "marge": 41,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B06",
+        "erloes": 38600,
+        "kosten": 26956.27,
+        "lohn": 16700,
+        "gewinn": 11643.73,
+        "marge": 30.2,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "B07",
+        "erloes": 18700,
+        "kosten": 12539.73,
+        "lohn": 8900,
+        "gewinn": 6160.27,
+        "marge": 32.9,
+        "defizit": false,
+        "erloesFehlt": false
+      },
+      {
+        "key": "VT2609-B08 Heidelberg",
+        "erloes": 0,
+        "kosten": 4665.6,
+        "lohn": 4665.6,
+        "gewinn": -4665.6,
+        "marge": null,
+        "defizit": false,
+        "erloesFehlt": true
+      }
+    ],
+    "summe": {
+      "lohn": 96772.8,
+      "kosten": 136182.8,
+      "erloes": 190700,
+      "gewinn": 54517.2,
+      "margeGenau": 28.59,
+      "defizitaer": 1
+    },
+    "delta": {
+      "lohn": 5272.8,
+      "kosten": 5352.8,
+      "erloes": 1400,
+      "gewinn": -3952.8,
+      "zeilen": 1
+    },
+    "neueZeile": {
+      "key": "VT2609-B08 Heidelberg",
+      "erloes": 0,
+      "kosten": 4665.6,
+      "lohn": 4665.6,
+      "gewinn": -4665.6,
+      "marge": null,
+      "defizit": false,
+      "erloesFehlt": true
+    },
+    "rechnungen": 9
   }
 }

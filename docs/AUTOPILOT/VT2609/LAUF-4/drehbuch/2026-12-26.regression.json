@@ -1,7 +1,7 @@
 {
   "tag": "2026-12-26",
   "quelle": "regression",
-  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Voir HERITAGE-LAUF-4.json.",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
   "gesten": [
     {
       "quelle": "regression",
@@ -24,6 +24,18 @@
       "nach": [
         "2026-12-25|mitarbeiter|feiertag-lesen|M01#regression"
       ],
+      "rezept": {
+        "schirm": "lohnauto",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "warte": "lohn-monat-ouvrir"
+          }
+        ]
+      },
       "erwartet": {
         "ergebnis": "ok",
         "werte": [
@@ -42,16 +54,18 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir",
+          "ankerArt": "data-anker",
           "zustand": "décembre ouvert, Feiertage 25.12 et 26.12 comptés"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma:stunden",
-          "anker": "mitarbeiter-stunden",
-          "zustand": "le même Feiertag, la même catégorie",
-          "konto": "p-vt2609-m01"
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
+          "zustand": "le même Feiertag, la même catégorie"
         }
       ],
       "deckt": [
