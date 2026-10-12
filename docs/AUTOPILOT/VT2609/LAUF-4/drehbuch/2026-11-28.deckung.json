@@ -69,7 +69,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/plan/verweigert",
    "tor": "lohnKlaerungRepository.anlegen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:lohnklaerung"
+     },
+     "hinweis": "la porte écrit la clef « state:lohnklaerung » du magasin (lohn/klaerung.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : saveIst src/legacy/App.jsx:19986 (la branche mois clos n'est jamais atteinte)"
@@ -81,7 +91,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie lohnKlaerungRepository.anlegen depuis « Plan » : refusé."
+   "text": "Mitarbeiter essaie lohnKlaerungRepository.anlegen depuis « Plan » : refusé.",
+   "rezept": {
+    "anker": [
+     "lohn-klaerung-anlegen"
+    ],
+    "schirm": "ma:plan",
+    "quelle": "fiche BE|lohn|lohn-klaerung-anlegen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "lohn-klaerung-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-11-28|k10-verwaltung-dokumentation#deckung",
@@ -129,8 +149,9 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
-     "anker": "antr"
+     "schirm": "ma:antr",
+     "anker": "antr",
+     "konto": "p-vt2609-m01"
     }
    ],
    "deckt": [
@@ -265,7 +286,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "lnRepository.einreichen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:ln"
+     },
+     "hinweis": "la porte écrit la clef « state:ln » du magasin (ln/repository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : SakraLnBereich reçoit nurLesen (src/legacy/App.jsx:20887)"
@@ -277,7 +308,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie lnRepository.einreichen depuis « Anträge » : refusé."
+   "text": "Mitarbeiter essaie lnRepository.einreichen depuis « Anträge » : refusé.",
+   "rezept": {
+    "anker": [
+     "mitarbeiter-ln"
+    ],
+    "schirm": "ma:antr",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "mitarbeiter-ln"
+    ]
+   }
   },
   {
    "id": "2026-11-28|k10-fahrgemeinschaft-plan#deckung",
@@ -318,7 +359,17 @@
    "quelle": "deckung",
    "herkunft": "releve/lohn.json#menue/unbest/verweigert",
    "tor": "rueckRepository.erinnern",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:erinner"
+     },
+     "hinweis": "la porte écrit la clef « state:erinner » du magasin (bestaetigung/repository.js:87 (ERINNER_KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
@@ -330,7 +381,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Lohnbuchhaltung essaie rueckRepository.erinnern depuis « Bestätigungen » : refusé."
+   "text": "Lohnbuchhaltung essaie rueckRepository.erinnern depuis « Bestätigungen » : refusé.",
+   "rezept": {
+    "anker": [
+     "einsatzleiter-unbest-erinnern"
+    ],
+    "schirm": "unbest",
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-unbest-erinnern de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "einsatzleiter-unbest-erinnern"
+    ]
+   }
   },
   {
    "id": "2026-11-28|k10-teamleiter-abwesenheiten#deckung",
@@ -455,7 +516,17 @@
    "quelle": "deckung",
    "herkunft": "releve/fuhrpark.json#menue/assistent/verweigert",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:week:<semaine du geste>"
+     },
+     "hinweis": "la porte écrit la clef « plan:week:<semaine du geste> » du magasin (data/repositories/planung.js) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ordre « Plane … » : la porte planSchreiben (src/legacy/App.jsx:5915-5921) n'a aucune garde de droit avant updateWeek (src/lib/assistent/planTuer.js, aucun darfSchreiben), le refus tombe à la porte : Keine Berechtigung: Rolle „fuhrpark“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté."
@@ -467,7 +538,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Fuhrpark essaie planungRepository.writeWeekZusammengefuehrt depuis « Josan-Assistent » : refusé."
+   "text": "Fuhrpark essaie planungRepository.writeWeekZusammengefuehrt depuis « Josan-Assistent » : refusé.",
+   "rezept": {
+    "anker": [
+     "einsatzleiter-plan-kasten-poser"
+    ],
+    "schirm": "assistent",
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-poser de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-kasten-poser"
+    ]
+   }
   },
   {
    "id": "2026-11-28|k10-einsatzleiter-wa#deckung",
@@ -592,7 +673,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzzuord/verweigert",
    "tor": "fuhrparkRepository.protokollWiderrufen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -604,7 +695,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.protokollWiderrufen depuis « Auto ↔ Mitarbeiter » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.protokollWiderrufen depuis « Auto ↔ Mitarbeiter » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-protokoll-widerrufen"
+    ],
+    "schirm": "fzzuord",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-protokoll-widerrufen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-protokoll-widerrufen"
+    ]
+   }
   },
   {
    "id": "2026-11-28|k10-verwaltung-lage#deckung",
