@@ -159,6 +159,8 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       .slice(0, 6);
   };
   const telOf = (n) => { const m = maByName(sd, n); return (m && m.tel) || ""; };
+  // 12.10.2026 — pour solder sa cloche « Bitte bestätigen » (Wortlaut 477).
+  const maIdOf = (n) => { const m = maByName(sd, n); return (m && m.id) || null; };
 
   if (!week) return null;
   const alleVon = (name) => weekEinsaetze(week)
@@ -297,7 +299,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       // que l'écran, sinon l'un ouvre ce que l'autre refuse.
       await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung });
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
-        week, drole, schreibRechte, id: rueckmeldung.id, entschiedenVon: wer });
+        week, drole, schreibRechte, id: rueckmeldung.id, entschiedenVon: wer, maId: maIdOf(name) });
       // 12.10.2026 — sur UNE Schicht, le panneau reste ouvert : la ligne passe
       // au vert sous les yeux de celui qui vient de cliquer, et les suivantes
       // attendent avec le même motif. Il se ferme sur « Ganze Woche ».
@@ -341,7 +343,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     setBusy(true);
     try {
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
-        week, drole, schreibRechte, id: r.id, entschiedenVon: wer });
+        week, drole, schreibRechte, id: r.id, entschiedenVon: wer, maId: maIdOf(r.name) });
       if (res) {
         projiziere(r.name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
