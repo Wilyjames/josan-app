@@ -3325,7 +3325,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.sakraMeldung (src/modules/durchfuehrung/repository.js:196)",
-   "tor": "logEreignis (src/lib/verlauf.js)",
+   "tor": "logEreignis", "torDatei": "src/lib/verlauf.js",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "bi": 0,
@@ -3360,7 +3360,7 @@
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
      "erwartung": "S3 : deux Sakras signalent deux coéquipiers différents depuis deux onglets ; la porte n'écrit aucun magasin elle-même, la collision est portée par logEreignis (file et CAS sur le journal, src/lib/verlauf.js:222) ; après rejeu, le Verlauf porte les deux lignes praesenz_sakra_gemeldet",
-     "ueber": "logEreignis (src/lib/verlauf.js)"
+     "ueber": "logEreignis"
     }
    ],
    "deckt": [

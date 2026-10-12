@@ -6434,7 +6434,9 @@ export function genannteSchluessel(racine, bereiche) {
  *  Trois définitions au plus : au delà, le nom ne désigne plus rien de précis. */
 export function setzerBereich(racine, name) {
   const q = quelleLesen(racine);
-  const n = name.replace(/\$/g, "\\$");
+  // Le nom entre dans une RegExp : TOUT métacaractère s'échappe — un tor
+  // malformé « logEreignis (src/lib/verlauf.js) » a cassé le banc le 12.10.
+  const n = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const re = new RegExp("(?:const|let|var|function)\\s+" + n + "\\s*[=(]");
   const raus = [];
   for (const [rel, d] of q) for (let i = 0; i < d.nz.length; i++) {
