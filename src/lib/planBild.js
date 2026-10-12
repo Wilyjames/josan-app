@@ -18,7 +18,7 @@
 //  CE QU'ELLE NE PORTE PAS : un lien (une image ne se clique pas).
 //
 //  DEUX TEMPS : `planBildLayout` calcule tout (pur, mesurable sans
-//  navigateur) ; `zeichnePlanBild` peint sur un canvas. Aucun service
+//  navigateur) ; `zeichnePlanBilder` peint une toile par page. Aucun service
 //  extérieur : le plan ne quitte pas l'appareil avant que la Disposition
 //  l'envoie. Les mots sont ceux du dictionnaire (aucune clé neuve) ou ceux du
 //  texte WhatsApp (allemands, comme lui).
@@ -148,37 +148,36 @@ export const initialen = (name) => {
   return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] || "?").slice(0, 2)).toUpperCase();
 };
 
-/** Calcule l'image entière sans la peindre. `messe(text, font)` rend une
- *  largeur en pixels. Rend { breite, hoehe, ops, karten, fuss } : `ops` est
- *  la liste des gestes de peinture, `karten` une entrée par Schicht
- *  { tag, zustand, marke, texte, y, hoehe }. `opts.monatsName(i)` nomme le
- *  mois (0 à 11) dans la langue de l'homme ; par défaut, l'abrégé allemand. */
+// ------------------------------------------------------------
+//  12.10.2026 (soir) — L'IMAGE PREND LA LARGEUR DU TÉLÉPHONE.
+//  Wilfrid : « la photo ne prend pas la largeur du téléphone ». Une seule
+//  image de 1080 × 6800 s'ouvre dans WhatsApp ajustée à la HAUTEUR de
+//  l'écran : une bande d'un tiers de sa largeur, illisible sans zoom. Le
+//  plan se découpe donc en PAGES au format d'un téléphone (au plus
+//  1080 × 2160, soit 1 : 2), qui s'ouvrent pleine largeur et se
+//  feuillettent. Une carte ne se coupe jamais entre deux pages ; chaque page
+//  porte l'en-tête à son nom et son numéro (« 2/3 »), la dernière la demande.
+// ------------------------------------------------------------
+export const SEITE_MAX_HOEHE = 2160;
+const KOPF_GROSS = 330;
+const KOPF_KLEIN = 150;
+const SEITEN_FUSS_H = 92;
+
+/** Calcule les pages sans les peindre. `messe(text, font)` rend une largeur
+ *  en pixels. Rend { breite, seiten: [{ hoehe, ops }], karten, fuss } :
+ *  `ops` est la liste des gestes de peinture d'une page, `karten` une entrée
+ *  par Schicht { tag, zustand, marke, seite, y, hoehe, texte }.
+ *  `opts.monatsName(i)` nomme le mois (0 à 11) dans la langue de l'homme ;
+ *  par défaut, l'abrégé allemand. `opts.maxHoehe` borne une page. */
 export function planBildLayout(P, T, messe, breite = BILD_BREITE, opts = {}) {
   const monatsName = opts.monatsName || ((i) => MONATE[i] || "");
-  const ops = [];
-  const karten = [];
+  const maxHoehe = opts.maxHoehe || SEITE_MAX_HOEHE;
   const innen = breite - 2 * RAND;
-  // ---- l'en-tête, à son nom
   const vorname = String(P.name || "").trim().split(/\s+/)[0] || P.name;
-  const kopfH = 330;
-  ops.push({ art: "kopf", y: 0, h: kopfH });
-  ops.push({ art: "text", x: RAND, y: 48, px: 22, w: 800, farbe: "gold", zeilen: ["JOSAN-COCKPIT"], sperren: 4 });
-  ops.push({ art: "text", x: RAND, y: 104, px: 54, w: 800, farbe: "weiss", zeilen: [`${T("Hallo")} ${vorname},`] });
-  ops.push({ art: "text", x: RAND, y: 182, px: 26, w: 500, farbe: "weissLeise",
-    zeilen: [`${T("Einsatzplan")} · ${T("KW")} ${P.kw} · ${P.woche}`] });
-  const chips = [`${P.anzahl} ${T("Einsätze")}`, `${P.stunden} h netto`];
-  if (P.ausfaelle) chips.push(`${P.ausfaelle}× ${T("Ausfall")}`);
-  let cx = RAND;
-  for (const c of chips) {
-    const w = messe(c, F(22, 700)) + 40;
-    ops.push({ art: "pille", x: cx, y: 238, w, h: 46, grund: "goldHell", farbe: "kopfA", text: c, px: 22, gewicht: 700 });
-    cx += w + 14;
-  }
-  ops.push({ art: "avatar", cx: breite - RAND - 62, cy: 150, r: 62, text: initialen(P.name) });
-  let y = kopfH + 40;
-  // ---- une carte par Schicht
+  // ---- une carte par Schicht, chacune dans son propre repère
   const textX = RAND + PAD;
   const textBreite = innen - 2 * PAD;
+  const bloecke = [];
   for (const t of P.tage) for (const e of t.einsaetze) {
     const zustand = zustandVon(e);
     const marke = markeVon(e, T);
@@ -238,22 +237,78 @@ export function planBildLayout(P, T, messe, breite = BILD_BREITE, opts = {}) {
       h += 6;
     }
     h += PAD - 10;
-    ops.push({ art: "karte", x: RAND, y, w: innen, h, streifen: STREIFEN[zustand] || "linie" });
-    for (const o of karte) ops.push({ ...o, y: y + o.y });
-    karten.push({ tag: t.tag, zustand, marke, y, hoehe: h,
+    bloecke.push({ tag: t.tag, zustand, marke, h, ops: karte,
       texte: karte.filter((o) => o.art === "text" || o.art === "pille").map((o) => (o.zeilen ? o.zeilen.join(" ") : o.text)) });
-    y += h + KARTEN_ABSTAND;
   }
-  // ---- le pied : la demande, puis la signature
-  y += 10;
-  ops.push({ art: "linie", x: RAND + innen / 2 - 60, y, w: 120, farbe: "gold" });
-  y += 30;
+  // ---- le pied de la dernière page : la demande, puis la signature
   const bitte = umbrechen(T(PLAN_BITTE), innen, (s) => messe(s, F(30, 800)));
-  ops.push({ art: "text", x: RAND, y, px: 30, w: 800, farbe: "text", zeilen: bitte, mitte: breite / 2 });
-  y += bitte.length * zeilenHoehe(30) + 8;
-  ops.push({ art: "text", x: RAND, y, px: 20, w: 600, farbe: "leise", zeilen: ["Josan-Cockpit · Disposition"], mitte: breite / 2 });
-  y += zeilenHoehe(20) + RAND;
-  return { breite, hoehe: Math.ceil(y), ops, karten, fuss: bitte.join(" ") };
+  const fussH = 40 + bitte.length * zeilenHoehe(30) + 8 + zeilenHoehe(20);
+  // ---- la mise en pages : une carte entière, ou la page suivante
+  const seiten = [];
+  const karten = [];
+  let seite = null;
+  let y = 0;
+  const neueSeite = () => {
+    seite = { kopfH: seiten.length ? KOPF_KLEIN : KOPF_GROSS, ops: [], ende: 0 };
+    seiten.push(seite);
+    y = seite.kopfH + 40;
+  };
+  neueSeite();
+  bloecke.forEach((b, i) => {
+    const letzte = i === bloecke.length - 1;
+    const braucht = b.h + (letzte ? KARTEN_ABSTAND + fussH : 0) + SEITEN_FUSS_H;
+    if (y > seite.kopfH + 40 && y + braucht > maxHoehe) neueSeite();
+    seite.ops.push({ art: "karte", x: RAND, y, w: innen, h: b.h, streifen: STREIFEN[b.zustand] || "linie" });
+    for (const o of b.ops) seite.ops.push({ ...o, y: y + o.y });
+    karten.push({ tag: b.tag, zustand: b.zustand, marke: b.marke, seite: seiten.length - 1, y, hoehe: b.h, texte: b.texte });
+    seite.ende = y + b.h;
+    y += b.h + KARTEN_ABSTAND;
+  });
+  let fy = bloecke.length ? seite.ende + KARTEN_ABSTAND + 10 : y;
+  seite.ops.push({ art: "linie", x: RAND + innen / 2 - 60, y: fy, w: 120, farbe: "gold" });
+  fy += 30;
+  seite.ops.push({ art: "text", x: RAND, y: fy, px: 30, w: 800, farbe: "text", zeilen: bitte, mitte: breite / 2 });
+  fy += bitte.length * zeilenHoehe(30) + 8;
+  seite.ops.push({ art: "text", x: RAND, y: fy, px: 20, w: 600, farbe: "leise", zeilen: ["Josan-Cockpit · Disposition"], mitte: breite / 2 });
+  seite.ende = fy + zeilenHoehe(20);
+  // ---- l'en-tête de chaque page, à son nom, et son numéro
+  const anzahl = seiten.length;
+  const chips = [`${P.anzahl} ${T("Einsätze")}`, `${P.stunden} h netto`];
+  if (P.ausfaelle) chips.push(`${P.ausfaelle}× ${T("Ausfall")}`);
+  const kopfOps = (nr) => {
+    const k = [];
+    if (nr === 0) {
+      k.push({ art: "kopf", y: 0, h: KOPF_GROSS });
+      k.push({ art: "text", x: RAND, y: 48, px: 22, w: 800, farbe: "gold", zeilen: ["JOSAN-COCKPIT"], sperren: 4 });
+      k.push({ art: "text", x: RAND, y: 104, px: 54, w: 800, farbe: "weiss", zeilen: [`${T("Hallo")} ${vorname},`] });
+      k.push({ art: "text", x: RAND, y: 182, px: 26, w: 500, farbe: "weissLeise",
+        zeilen: [`${T("Einsatzplan")} · ${T("KW")} ${P.kw} · ${P.woche}`] });
+      let cx = RAND;
+      for (const c of chips) {
+        const w = messe(c, F(22, 700)) + 40;
+        k.push({ art: "pille", x: cx, y: 238, w, h: 46, grund: "goldHell", farbe: "kopfA", text: c, px: 22, gewicht: 700 });
+        cx += w + 14;
+      }
+      k.push({ art: "avatar", cx: breite - RAND - 62, cy: 150, r: 62, text: initialen(P.name) });
+    } else {
+      k.push({ art: "kopf", y: 0, h: KOPF_KLEIN });
+      k.push({ art: "text", x: RAND, y: 34, px: 20, w: 800, farbe: "gold", zeilen: ["JOSAN-COCKPIT"], sperren: 4 });
+      k.push({ art: "text", x: RAND, y: 70, px: 34, w: 800, farbe: "weiss",
+        zeilen: [`${vorname} · ${T("KW")} ${P.kw}`] });
+      k.push({ art: "avatar", cx: breite - RAND - 42, cy: 72, r: 42, text: initialen(P.name) });
+    }
+    return k;
+  };
+  const fertig = seiten.map((s, nr) => {
+    const ops = [...kopfOps(nr), ...s.ops];
+    let hoehe = s.ende;
+    if (anzahl > 1) {
+      ops.push({ art: "text", x: RAND, y: hoehe + 34, px: 22, w: 700, farbe: "leise", zeilen: [`${nr + 1} / ${anzahl}`], mitte: breite / 2, sperren: 2 });
+      hoehe += SEITEN_FUSS_H;
+    } else hoehe += RAND;
+    return { hoehe: Math.ceil(hoehe), ops };
+  });
+  return { breite, seiten: fertig, karten, fuss: bitte.join(" ") };
 }
 
 const rund = (ctx, x, y, w, h, r) => {
@@ -265,55 +320,59 @@ const rund = (ctx, x, y, w, h, r) => {
   ctx.closePath();
 };
 
-/** Peint le plan sur un canvas neuf et le rend. */
-export function zeichnePlanBild(P, T, doc = globalThis.document, opts = {}) {
-  const canvas = doc.createElement("canvas");
-  const ctx = canvas.getContext("2d");
-  const messe = (s, font) => { ctx.font = font; return ctx.measureText(s).width; };
+/** Peint les pages du plan, une toile par page, et les rend. */
+export function zeichnePlanBilder(P, T, doc = globalThis.document, opts = {}) {
+  const mess = doc.createElement("canvas").getContext("2d");
+  const messe = (s, font) => { mess.font = font; return mess.measureText(s).width; };
   const L = planBildLayout(P, T, messe, BILD_BREITE, opts);
-  canvas.width = L.breite; canvas.height = L.hoehe;
-  ctx.textBaseline = "top";
-  ctx.fillStyle = FARBEN.grund; ctx.fillRect(0, 0, L.breite, L.hoehe);
-  const farbe = (f) => FARBEN[f] || f;
-  const sperren = (px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = `${px || 0}px`; };
-  for (const o of L.ops) {
-    if (o.art === "kopf") {
-      const g = ctx.createLinearGradient(0, 0, L.breite, o.h);
-      g.addColorStop(0, FARBEN.kopfA); g.addColorStop(1, FARBEN.kopfB);
-      ctx.fillStyle = g; ctx.fillRect(0, o.y, L.breite, o.h);
-      ctx.fillStyle = FARBEN.gold; ctx.fillRect(0, o.y + o.h - 6, L.breite, 6);
-    } else if (o.art === "karte") {
-      ctx.save(); ctx.shadowColor = FARBEN.schatten; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
-      ctx.fillStyle = FARBEN.karte; rund(ctx, o.x, o.y, o.w, o.h, 28); ctx.fill(); ctx.restore();
-      ctx.save(); rund(ctx, o.x, o.y, o.w, o.h, 28); ctx.clip();
-      ctx.fillStyle = farbe(o.streifen); ctx.fillRect(o.x, o.y, 10, o.h); ctx.restore();
-    } else if (o.art === "linie") {
-      ctx.fillStyle = farbe(o.farbe || "linie"); ctx.fillRect(o.x, o.y, o.w, 2);
-    } else if (o.art === "flaeche") {
-      ctx.fillStyle = farbe(o.grund); rund(ctx, o.x, o.y, o.w, o.h, 14); ctx.fill();
-    } else if (o.art === "pille") {
-      ctx.fillStyle = farbe(o.grund); rund(ctx, o.x, o.y, o.w, o.h, o.h / 2); ctx.fill();
-      ctx.font = F(o.px, o.gewicht); ctx.fillStyle = farbe(o.farbe);
-      ctx.fillText(o.text, o.x + 18, o.y + (o.h - o.px) / 2 - 1);
-    } else if (o.art === "avatar") {
-      ctx.fillStyle = FARBEN.gold; ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = FARBEN.kopfA; ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r - 5, 0, Math.PI * 2); ctx.fill();
-      ctx.font = F(46, 800); ctx.fillStyle = FARBEN.gold;
-      const w = ctx.measureText(o.text).width; ctx.fillText(o.text, o.cx - w / 2, o.cy - 26);
-    } else if (o.art === "text") {
-      ctx.font = F(o.px, o.w); ctx.fillStyle = farbe(o.farbe); sperren(o.sperren);
-      o.zeilen.forEach((z, i) => {
-        const x = o.mitte ? o.mitte - ctx.measureText(z).width / 2 : o.x + (i && o.einzug ? o.einzug : 0);
-        ctx.fillText(z, x, o.y + i * zeilenHoehe(o.px));
-      });
-      sperren(0);
+  return L.seiten.map((S) => {
+    const canvas = doc.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = L.breite; canvas.height = S.hoehe;
+    ctx.textBaseline = "top";
+    ctx.fillStyle = FARBEN.grund; ctx.fillRect(0, 0, L.breite, S.hoehe);
+    const farbe = (f) => FARBEN[f] || f;
+    const sperren = (px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = `${px || 0}px`; };
+    for (const o of S.ops) {
+      if (o.art === "kopf") {
+        const g = ctx.createLinearGradient(0, 0, L.breite, o.h);
+        g.addColorStop(0, FARBEN.kopfA); g.addColorStop(1, FARBEN.kopfB);
+        ctx.fillStyle = g; ctx.fillRect(0, o.y, L.breite, o.h);
+        ctx.fillStyle = FARBEN.gold; ctx.fillRect(0, o.y + o.h - 6, L.breite, 6);
+      } else if (o.art === "karte") {
+        ctx.save(); ctx.shadowColor = FARBEN.schatten; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
+        ctx.fillStyle = FARBEN.karte; rund(ctx, o.x, o.y, o.w, o.h, 28); ctx.fill(); ctx.restore();
+        ctx.save(); rund(ctx, o.x, o.y, o.w, o.h, 28); ctx.clip();
+        ctx.fillStyle = farbe(o.streifen); ctx.fillRect(o.x, o.y, 10, o.h); ctx.restore();
+      } else if (o.art === "linie") {
+        ctx.fillStyle = farbe(o.farbe || "linie"); ctx.fillRect(o.x, o.y, o.w, 2);
+      } else if (o.art === "flaeche") {
+        ctx.fillStyle = farbe(o.grund); rund(ctx, o.x, o.y, o.w, o.h, 14); ctx.fill();
+      } else if (o.art === "pille") {
+        ctx.fillStyle = farbe(o.grund); rund(ctx, o.x, o.y, o.w, o.h, o.h / 2); ctx.fill();
+        ctx.font = F(o.px, o.gewicht); ctx.fillStyle = farbe(o.farbe);
+        ctx.fillText(o.text, o.x + 18, o.y + (o.h - o.px) / 2 - 1);
+      } else if (o.art === "avatar") {
+        ctx.fillStyle = FARBEN.gold; ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = FARBEN.kopfA; ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r - 5, 0, Math.PI * 2); ctx.fill();
+        const px = Math.round(o.r * 0.74);
+        ctx.font = F(px, 800); ctx.fillStyle = FARBEN.gold;
+        const w = ctx.measureText(o.text).width; ctx.fillText(o.text, o.cx - w / 2, o.cy - Math.round(px * 0.56));
+      } else if (o.art === "text") {
+        ctx.font = F(o.px, o.w); ctx.fillStyle = farbe(o.farbe); sperren(o.sperren);
+        o.zeilen.forEach((z, i) => {
+          const x = o.mitte ? o.mitte - ctx.measureText(z).width / 2 : o.x + (i && o.einzug ? o.einzug : 0);
+          ctx.fillText(z, x, o.y + i * zeilenHoehe(o.px));
+        });
+        sperren(0);
+      }
     }
-  }
-  return canvas;
+    return canvas;
+  });
 }
 
-/** Le PNG du plan, prêt à partager. */
-export function planBildBlob(P, T, doc = globalThis.document, opts = {}) {
-  const canvas = zeichnePlanBild(P, T, doc, opts);
-  return new Promise((ok, fehler) => canvas.toBlob((b) => (b ? ok(b) : fehler(new Error("Bild konnte nicht erzeugt werden"))), "image/png"));
+/** Les PNG du plan, une par page, prêtes à partager. */
+export function planBildBlobs(P, T, doc = globalThis.document, opts = {}) {
+  return Promise.all(zeichnePlanBilder(P, T, doc, opts).map((canvas) => new Promise((ok, fehler) =>
+    canvas.toBlob((b) => (b ? ok(b) : fehler(new Error("Bild konnte nicht erzeugt werden"))), "image/png"))));
 }
