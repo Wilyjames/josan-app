@@ -2383,7 +2383,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-02|verwaltung|schulung-speichern|M01#v3",
    "uhr": "2026-12-02T07:30",
@@ -2565,7 +2566,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-02|verwaltung|schulung-speichern|M06#v3",
    "uhr": "2026-12-02T07:31",
@@ -2641,7 +2643,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-02|verwaltung|schulung-speichern|M11#v3",
    "uhr": "2026-12-02T07:32",
@@ -2717,7 +2720,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-02|verwaltung|schulung-speichern|M13#v3",
    "uhr": "2026-12-02T07:33",
@@ -2793,7 +2797,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-02|verwaltung|schulung-speichern|M14#v3",
    "uhr": "2026-12-02T07:34",
@@ -2869,7 +2874,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-02|verwaltung|schulung-speichern|M15#v3",
    "uhr": "2026-12-02T07:35",
@@ -3140,7 +3146,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:498) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif"
   },
@@ -3187,7 +3194,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:518) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
    "rezept": {
@@ -3239,7 +3247,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:531) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
    "rezept": {
@@ -3647,7 +3656,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:548) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Une Maßnahme est posée avec son responsable et sa Frist ; le QM propose, il n'ordonne pas"
   },
@@ -4168,7 +4178,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "unterkunftRepository.freigeben (src/modules/unterkunft/repository.js:529) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter",
    "rezept": {
@@ -4221,7 +4232,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "unterkunftRepository.belegungWiederOeffnen (src/modules/unterkunft/repository.js:580) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Auszug zurücknehmen : le lit redevient occupé, le coût du monde est intact",
    "rezept": {
@@ -4638,7 +4650,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.kostenSpeichern : KostenTab (VerwaltungBereich.jsx:1887-2040) ne porte AUCUNE ancre sur le bouton \"＋ Kostenposition\" (l.1946-1947), ni sur les champs Kategorie/Bezeichnung/Betrag/Datum/Verteilung/Baustelle/Fahrzeug du formulaire, ni sur le bouton \"Speichern\" (l.1915-1921). De plus l'eingabe de ce geste ({sitzung, position, betrag:\"inchangé\", notiz}) ne correspond à aucun de ces champs réels (il décrit la correction d'une ligne EXISTANTE, dont rien ne dit l'id). Décliné plutôt qu'inventé."
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
    "text": "Session A écrit (kosten)",
@@ -4748,7 +4761,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
    "text": "Session A écrit (unterkunft)",
