@@ -72,6 +72,13 @@ describe("v10 · C1 — la couverture est un calcul, pas un registre a la main",
   // n'est pas une preuve qu'on peut aller lire. Le document les nomme et les
   // compte ; ce banc garde le PLAFOND, qui ne peut que descendre : une
   // revendication de plus doit etre une decision, jamais un glissement.
+  // 13.10.2026 . BUDGET EXPLICITE, MESURE. `kompiliere()` coute 7,1 s
+  // seul sur cette machine, et ce fichier l'appelle trois fois. Pendant la
+  // mobilisation (plus de trente agents au cloud et sur la machine) le defaut
+  // de vitest, 20 s, tombe au hasard : le banc est passe puis rouge deux fois
+  // de suite sur le MEME arbre propre, en 3b96d032b, sans aucune edition. Un
+  // rouge qui change avec la charge envoie chaque fenetre chasser un fantome.
+  // Le budget est donc nomme ici ; AUCUNE assertion n'a bouge.
   it("③b les preuves qui ne sont qu'une revendication de Revier sont comptees, listees et plafonnees", () => {
     const r = kompiliere();
     const doc = readFileSync(join(RACINE, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), "utf8");
@@ -91,7 +98,7 @@ describe("v10 · C1 — la couverture est un calcul, pas un registre a la main",
     // faire entrer cette liste la lui ferait lire comme autant de dettes.
     const dette = doc.slice(doc.indexOf("## Les regles sans preuve"), doc.indexOf("## Les numeros ambigus"));
     expect(dette).not.toContain(" · ");
-  });
+  }, 120000);
 
   // 08.10.2026 . H8 — AUCUN BANC NE POUVAIT VOIR UN DOCUMENT CALCULE PERIME.
   //
@@ -176,6 +183,13 @@ describe("v10 · C1 — la couverture est un calcul, pas un registre a la main",
     ].join("\n")).toBe(sansDatum(committe));
   });
 
+  // 13.10.2026 . BUDGET EXPLICITE, MESURE. `kompiliere()` coute 7,1 s
+  // seul sur cette machine, et ce fichier l'appelle trois fois. Pendant la
+  // mobilisation (plus de trente agents au cloud et sur la machine) le defaut
+  // de vitest, 20 s, tombe au hasard : le banc est passe puis rouge deux fois
+  // de suite sur le MEME arbre propre, en 3b96d032b, sans aucune edition. Un
+  // rouge qui change avec la charge envoie chaque fenetre chasser un fantome.
+  // Le budget est donc nomme ici ; AUCUNE assertion n'a bouge.
   it("③ la compilation ecrit le document, nomme la dette et les ambigus separement", () => {
     const r = kompiliere();
     const doc = readFileSync(join(RACINE, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), "utf8");
@@ -184,7 +198,7 @@ describe("v10 · C1 — la couverture est un calcul, pas un registre a la main",
     expect(doc).toContain("## Le code sans loi");
     // La dette est petite et NOMMEE — jamais un compte muet.
     expect(r.ohneBeweis).toBeLessThan(10);
-  });
+  }, 120000);
 });
 
 describe("v10 · C3 — le garde des questions chiffrees", () => {
