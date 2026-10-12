@@ -477,4 +477,38 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(r.grund).toMatch(/lohn\.speichern non cliqué : verbe qui agit/);
     expect(volet.journal.some((j) => j.tat === "click")).toBe(false);
   });
+
+  it("⑳ LA LOI DES TROIS FORMES, sur les deux cas réels qui l'ont motivée", () => {
+    // Décision de la coordination du 13.10 : `data-anker`, `data-testid` et
+    // `data-geste` sont tous les trois des ancres que l'APP pose. Une ancre
+    // que l'app pose et que l'outil ignore fabrique des « sans ancre » FAUX.
+    // Ce lot tient la moitié « juge et exécuteur » ; K12 tient les deux
+    // sources déclarantes, et les deux moitiés vont au même train.
+    //
+    // CAS DE K16V : le bouton générique, désambigué par `data-geste`
+    // (DossierSchirm.jsx), six gestes de `dossierRepository` y passent.
+    const g = ankerSelektor("dossier.geste", {});
+    expect(g).toContain('[data-geste="dossier.geste"]');
+    // viser UNE ligne précise se fait par l'interpolation, pas par une devinette
+    expect(wertAufloesen('[data-anker="dossier.geste"][data-geste="${eingabe.geste}"]', { geste: "wieder" }))
+      .toBe('[data-anker="dossier.geste"][data-geste="wieder"]');
+
+    // CAS DE K12 : une ancre CONSTRUITE, portée en `data-testid`. L'app écrit
+    // `data-testid={"bericht-setz-" + s}` (BerichtEingang.jsx:112) pour la
+    // porte `koordinationRepository.berichtStatusSetzen`. Il faut les DEUX
+    // moitiés : résoudre la construction, et lire cet attribut là.
+    const gebaut = wertAufloesen("bericht-setz-${eingabe.statut}", { statut: "freigegeben" });
+    expect(gebaut).toBe("bericht-setz-freigegeben");
+    const sel = ankerSelektor(gebaut, {});
+    expect(sel).toContain('[data-testid="bericht-setz-freigegeben"]');
+    expect(sel).toContain('[data-anker="bericht-setz-freigegeben"]');
+    expect(sel).toContain('[data-geste="bericht-setz-freigegeben"]');
+    // et l'attribut existe VRAIMENT dans l'app, sous cette forme construite :
+    // si la source changeait d'attribut, ce banc le dirait
+    const app = readFileSync(join(ECRAN, "..", "..", "..", "..", "src", "modules", "koordination", "components", "BerichtEingang.jsx"), "utf8");
+    expect(app).toContain('data-testid={"bericht-setz-" + s}');
+    // les trois attributs sont là, et dans cet ordre, pour toute ancre nommée
+    const ordre = ankerSelektor("x-y", {}).split(",");
+    expect(ordre.map((o) => o.replace(/[="].*/, ""))).toEqual(["[data-anker", "[data-testid", "#x-y", "[data-geste"]);
+  });
 });

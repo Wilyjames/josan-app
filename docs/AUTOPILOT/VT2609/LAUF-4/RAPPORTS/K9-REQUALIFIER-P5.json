@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-10-12T23:19:56.722Z",
+  "erzeugt": "2026-10-12T23:41:05.423Z",
   "quoi": "LAUF 4, lot K9 : la requalification des gestes ecartes pour « lecteur sur un ecran P5 sans chemin d'ouverture confirme ». Ce motif est perime : l'app dit elle-meme ou est la porte de chaque P5 (src/diagnose/schirme-nach-abbildung.json), et ecran/p5.mjs la lit. Chaque ligne dit ce que le geste DEVIENT une fois son ecran.spielbar retire. K9 n'a PAS edite les fichiers du drehbuch : ils ne sont pas a ce lot, et un fichier partage se lit avant d'etre ecrit.",
   "anzahl": {
     "concernes": 182,
