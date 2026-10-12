@@ -663,3 +663,50 @@ couleurs en dur et des règles `lnp-` mortes. Et le dernier rouge n'est pas un r
 **règle de fond violée** : le banc vérifie qu'aucun geste d'argent nouveau de K7 ne contredit
 le sol, et il en trouve un, `B08-KW01-2027` au 14.12 par `planungRepository.writeWeek`. Celui-là
 mérite un œil avant la suite du test, parce qu'il touche une décision prise, pas un compte.
+
+## 21. Quittance 8 — 12.10.2026, tête `d7e24444e` : **un seul rouge, et c'est une décision**
+
+Build fait avant la suite ; un seul passage, comme fixé après la 7e. Arbre vérifié à 0 modif
+avant le passage. Tête réelle identique à celle nommée : `d7e24444e` (20:57:21). `npm ci`
+exit 0, `package.json` et le lock inchangés depuis `04c24e2f4`.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **1 rouge, 2239 verts, 3 sautés** (2243) |
+| Essais | **1 rouge, 31 454 verts, 9 sautés** (31 464) |
+| Durée | 684,00 s |
+
+### Les sept réparations tiennent
+
+Contrôle ciblé des six fichiers de la §20, joué avant la suite : **5 verts sur 6, 107 essais
+verts sur 108**. Les trois littéraux du Drehbuch, les deux ancres de ligne et les deux fautes
+de charte sont éteints. De 8 rouges à 1 — et le passage complet confirme qu'il n'y en a pas
+d'autre ailleurs : **l'unique rouge du socle est celui de la famille 4**.
+
+### Le rouge qui reste n'est pas un défaut : c'est une question posée à Wilfrid
+
+`vt2609-welt` l. 564 compare les gestes d'argent des sept fichiers de K7 à
+`ORAKEL.k7Konflikt.gesten`, la liste mesurée le jour de la décision. Le banc porte la décision
+en clair :
+
+> 12.10.2026 · LAUF 4 — Wilfrid a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
+> hors de la fenêtre. […] DEUX états sont justes, et les deux sont verts : les gestes connus
+> sont encore là (K7 n'a pas bougé), ou il n'y en a plus (il a bougé). Rouge seulement si un
+> geste d'argent NOUVEAU paraît : le banc le nomme alors par son id et son fichier, et c'est le
+> seul signal qui doit réveiller quelqu'un.
+
+Le geste nouveau est `2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3`, dans
+`2026-12-14.woche3.json`, posé par `planungRepository.writeWeek` pour le chantier B08.
+
+Le banc fonctionne donc exactement comme prévu : il a réveillé quelqu'un. La question n'est pas
+« comment réparer » mais **« ce geste doit-il entrer dans l'oracle ? »** — si oui, `k7Konflikt`
+est re-dérivé et le banc reverdit ; si non, K7 retire le geste. L'analyse de la coordination est
+que le geste suit le calendrier du sol (`WOCHE3.auftrag.planung` au 14.12, B08 travaillé en
+2027). Ce n'est pas une mesure que je peux trancher : c'est une décision, et elle est portée à
+Wilfrid.
+
+### Lecture pour la coordination
+
+Le socle est sain à une décision près : **31 454 essais verts, un seul rouge, nommé, attendu et
+sans autre occurrence dans la suite complète**. Rien d'autre ne retient le test.
