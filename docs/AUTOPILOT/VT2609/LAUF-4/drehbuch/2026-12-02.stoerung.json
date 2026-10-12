@@ -335,7 +335,13 @@
           "smart"
         ]
       },
-      "text": "M04 a retrouvé le matériel ; le Material veut retirer le signalement sans motif : refus"
+      "text": "M04 a retrouvé le matériel ; le Material veut retirer le signalement sans motif : refus",
+      "rezept": {
+        "familie": "zurueckziehen-ohne-grund",
+        "anker": [
+          "material-nicht-angekommen"
+        ]
+      }
     },
     {
       "id": "2026-12-02|material|zurueckziehen|B07-signal#stoerung",
