@@ -168,3 +168,38 @@ Ce n'était pas demandé, et c'était pourtant la faute la plus lourde du 12.10 
 | 135 | un lecteur `mitarbeiter` dont le geste ne nomme aucun homme | les lots de gestes : `eingabe.maId`, ou l'id du geste en « …\|M03 » |
 
 Ces nombres comptent les CAUSES, non les gestes : un geste peut en porter plusieurs. Le juge les rend geste par geste, avec l'id, à chaque lancement.
+
+## 4. Les trois demandes du plan F1, mesurées le 12.10 au soir
+
+### 4.1 La garde réseau (préalable technique 1, correctif a de M3-PHASE-D §9)
+
+Le plan F1 §5.1 nomme deux endroits où la garde est due. **Le premier était déjà fait, et plus fortement que demandé ; le second manquait vraiment.**
+
+| Où | État mesuré |
+|---|---|
+| `spielen.mjs --trocken` | **Posée depuis le 12.10 après-midi, et scellée** : la garde route **tout** (`**/*`), pas seulement la base, et une seule origine répond — celle de la copie figée. Les six chemins d'écriture mesurés par M3 sont donc fermés, mais ce n'est plus la raison pour laquelle ils le sont : ils le sont parce qu'ils ne sont pas la copie figée. Le constat « aucun `context.route` » du plan F1 lisait un état antérieur à ce commit ; la garde est dans `v2-socle` (§2 ter) |
+| `anmelden.mjs` | **Posée ce soir.** C'était le vrai manque : les connexions n'écrivaient rien « par marge, pas par garde ». La garde y est posée **avant la première page**, selon les deux lois de M3 et non scellée (se connecter exige d'atteindre `/auth/v1/…`) : passent les lectures, y compris en POST (`rpc/…_lesen`, `…_laden`, `…_holen`), et toute la porte des sessions ; s'arrête tout le reste, nommé ou non. Chaque refus est compté sous `anmeldung:<compte>` et dit en fin de connexion. **Sans garde possible, la connexion ne commence pas** : la page ne s'ouvre pas |
+
+Pour re-mesurer sans navigateur : `npx vitest run src/__tests__/lauf4/ecran-netz.test.js` (huit épreuves, dont la ⑧ pour la connexion et la ⑦ qui soumet à la garde les 208 adresses que l'app construit, 206 arrêtées, 2 passées).
+
+### 4.2 Les jours que les outils balaient : 28, et pas en cassant `joubar.mjs`
+
+`imFenster` comptait déjà les 21 jours et les sept jours d'hiver ; les outils de l'écran ne balayaient que les 21. **Fait**, mais pas comme demandé, et pour une raison mesurée : ajouter les `WINTERTAGE` dans `fensterTage()` les compterait **deux fois** dans `joubar.mjs:40`, qui compose ses jours en `[...fensterTage(), ...WINTERTAGE]` (mesuré avant correction : 35 entrées pour 28 jours distincts). `fensterTage()` garde donc ses 21 jours, et les jours du test s'appellent **`testTage()`** (21 + 7), que `pruefen.mjs` et `leseplan.mjs` prennent.
+
+Mesuré : `pruefen.mjs` sans `--tag` juge **28 jours, 7 236 gestes, 2 256 jouables pour de bon, 101 de plus à blanc, 3 525 à reprendre, 0 faute de schéma**, et `joubar.mjs` garde ses 28 jours distincts.
+
+**Reste ouvert, et pas à moi** : `bilan.mjs:144` et `deckung-plan.mjs:164` définissent **leur propre** `fensterTage` sur 21 jours. La demande « `bilan.mjs --tag 2026-12-24` rend un bilan au lieu d'un refus » n'est donc pas réglée par ce commit : elle revient au lot qui tient ces deux outils, et la correction y est la même (un nom séparé, ou les sept jours ajoutés là où rien ne les respread).
+
+### 4.3 Le chemin du J0 : la fenêtre ne bloque plus, mais deux autres choses bloquent
+
+`FENSTER.j0` (2026-11-25) est la veille du jour 1, donc hors fenêtre par construction. M5 l'avait nommée d'avance (`J0-PLAN.json`, `avertissement_fenetre` : « la SEULE faute attendue, nommée et non corrigée »). Les outils de l'écran retirent cette faute, **et elle seule, pour cette date seule** (`ohneJ0Fensterfehler`, `ecran/tagesplan.mjs`) : un geste réellement hors fenêtre reste refusé, et tout le reste du schéma est jugé comme ailleurs.
+
+Mesuré sur les dix gestes du `J0-PLAN.json`, versés dans un dossier **hors du dépôt** (`pruefen.mjs --tag 2026-11-25 --drehbuch <dossier J0>`) : **0 faute de schéma**, sortie 0. Mais **0 geste jouable**, pour deux raisons qui ne sont pas la fenêtre, et chacune sur les dix :
+
+1. `akteur.konto` n'est pas un compte : « einsatzleiter·vt2609 (compte exact non relevé par M5, voir registre des comptes du LAUF 4) ». À remplacer par le compte du registre.
+2. Ni recette, ni une seule ancre : les dix ne se traversent donc même pas à blanc. Leur `tor` est un emplacement dans le source (`src/modules/bestaetigung/repository.js:349 …`) et non une porte du registre, ce qui empêche aussi l'appariement par la porte.
+
+**Donc `spielen.mjs --tag 2026-11-25 --drehbuch <dossier J0> --trocken` ne sortira pas 0 avant ces deux corrections**, et elles reviennent à M5 ou à la coordination. Je n'ai pas versé le J0 dans `drehbuch/` : ce n'est pas un fichier de ce lot, et son dossier porte son exception.
+
+**Et la vraie correction de la fenêtre n'est pas chez moi** : un mot dans `imFenster` (`geste-schema.mjs`) vaudrait pour tous les lots qui lisent le Drehbuch, au lieu d'un filtre dans les outils de l'écran. Tant qu'il n'est pas posé, le filtre évite au J0 d'être injouable pour une faute que son auteur avait nommée d'avance.
+

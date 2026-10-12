@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 54,
+    "A": 50,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 29,
+    "M": 33,
     "OFFEN": 42
   },
   "offen": 83,
@@ -1620,13 +1620,12 @@
     },
     {
       "id": "2026-12-10|statistiker|zuordnung-november|B03#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Zuordnung » : oracle \"inchangée\", banc null",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune position de coûts « Lohnkosten November · VT2609-B03 Karlsru » au registre (12 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "relecture en échec : statzuord (0 ligne(s) au registre des Zuordnungen, aucune ne porte « inchangé ») ; lohnmonat (14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « novembre clos »)"
+        "verdict": "MONDE",
+        "motif": "aucune position de coûts « Lohnkosten November · VT2609-B03 Karlsru » au registre (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1789,13 +1788,12 @@
     },
     {
       "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-12-10 au plan",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"
+        "verdict": "MONDE",
+        "motif": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-12-10 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -1824,13 +1822,12 @@
     },
     {
       "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M11#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-12-10 au plan",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"
+        "verdict": "MONDE",
+        "motif": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-12-10 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -1903,11 +1900,11 @@
       "id": "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Foto der Rückgabe ist Pflicht)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Rückgabemenge ist höher als die noch zugeordnete Menge)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Foto der Rückgabe ist Pflicht"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
       },
       "ecran": null,
       "orakel": {
@@ -2122,13 +2119,12 @@
     },
     {
       "id": "2026-12-10|material|rueckgabe-entscheiden|B03-funk#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Rückgabe nicht gefunden)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Rückgabe au registre (0 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Rückgabe nicht gefunden"
+        "verdict": "MONDE",
+        "motif": "aucune Rückgabe au registre (0 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -2852,11 +2848,11 @@
       "id": "2026-12-10|gf|urlaub-entscheiden|M02#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (ok: false)",
+      "motif": "« Urlaub M02 » : oracle \"genehmigt\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : beantragt, genehmigt))"
       },
       "ecran": null,
       "orakel": {
@@ -3136,11 +3132,11 @@
       "id": "2026-12-10|mitarbeiter|urlaub-lesen|M02#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »"
+        "motif": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « solde débité »"
       },
       "ecran": null,
       "orakel": {

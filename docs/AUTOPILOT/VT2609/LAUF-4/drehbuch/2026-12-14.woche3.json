@@ -4021,7 +4021,7 @@
      "2026-12-18"
     ],
     "wert": "plus (möchte gern arbeiten)",
-    "weg": "Profil › Verfügbarkeit, un clic par jour. Aucune porte de la maison : le gestionnaire d'écran cycVerf (src/legacy/App.jsx:21182) ne fait que setVerf, et setVerf (src/legacy/App.jsx:2036) écrit lui même la clef « state:verf » par spiegelSchreiben. App.cycVerf n'est pas au registre des portes (src/diagnose/gate-sweep.json)"
+    "weg": "Profil › Verfügbarkeit, un clic par jour. Aucune porte de la maison : le gestionnaire d'écran cycVerf (src/legacy/App.jsx:21213) ne fait que setVerf, et setVerf (src/legacy/App.jsx:2036) écrit lui même la clef « state:verf » par spiegelSchreiben. App.cycVerf n'est pas au registre des portes (src/diagnose/gate-sweep.json)"
    },
    "erwartet": {
     "ergebnis": "ok",

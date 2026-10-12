@@ -558,15 +558,15 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     // seulement si un geste d'argent NOUVEAU paraît : le banc le nomme alors par son id et son
     // fichier, et c'est le seul signal qui doit réveiller quelqu'un.
     const k = k7KonfliktLesen();
-    const bekannt = new Set(ORAKEL.k7Konflikt.gesten.map((g) => g.id));
-    for (const g of k.gesten) {
+    const bekannt = new Set(ORAKEL.k7Konflikt.bekannt);
+    for (const g of [...k.gesten, ...k.ausserhalb]) {
       expect(bekannt.has(g.id),
         `geste d'argent nouveau dans ${g.datei} : ${g.id} (${g.baustelle} le ${g.tag}, ${g.tor}) · ${g.grund}`).toBe(true);
     }
     // Et le sol, lui, ne bouge pas : rien sur B01 à B07 après le 09.12, B08 travaillé en 2027.
     expect(DATENSATZ.woche3.k7Entscheidung.entschieden).toBe("mon sol fait foi, K7 déplace");
     expect(k.anzahl <= ORAKEL.k7Konflikt.anzahl,
-      `K7 a ${k.anzahl} gestes d'argent dans la fenêtre, l'oracle en connaissait ${ORAKEL.k7Konflikt.anzahl}`).toBe(true);
+      `K7 a ${k.anzahl} gestes d'argent qui contredisent le sol, l'oracle en connaissait ${ORAKEL.k7Konflikt.anzahl}`).toBe(true);
   });
 
   it("les six gestes du verrou que le Drehbuch joue le 16.12 rendent ce que l'oracle dit, et le septième le prouve par le contraire", async () => {

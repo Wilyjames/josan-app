@@ -13,18 +13,18 @@
   "gespielt": 105,
   "summe": {
     "PASS": 46,
-    "FAIL": 41,
-    "MONDE": 5,
+    "FAIL": 25,
+    "MONDE": 21,
     "NICHT_SPIELBAR": 13
   },
   "dauer": {
-    "aufbau_ms": 190,
-    "gesten_ms": 27560,
-    "gesamt_ms": 27749
+    "aufbau_ms": 145,
+    "gesten_ms": 25077,
+    "gesamt_ms": 25223
   },
   "klassen": {
-    "FAIL": 41,
-    "MONDE": 5,
+    "FAIL": 25,
+    "MONDE": 21,
     "NICHT_SPIELBAR": 13
   },
   "ecarts": [
@@ -40,7 +40,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 457 → 458 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 457 → 458 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 463 → 464 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 463 → 464 avis)"
     },
     {
       "id": "2026-12-07|einsatzleiter|schicht-planen|M03#v3",
@@ -54,7 +54,7 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 458 → 459 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 458 → 459 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 464 → 465 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 464 → 465 avis)"
     },
     {
       "id": "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3",
@@ -68,70 +68,70 @@
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 459 → 460 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 459 → 460 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 465 → 466 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 465 → 466 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Jonas Weber au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M02-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Emre Kaya au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|kraftstoff|beleg-pruefen|nr24#v3",
       "tor": "kraftstoffRepository.belegPruefen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Tankbeleg nicht gefunden"
+      "zitat": "aucune Anfrage « nr 24 » de Burak Şahin au monde (1 au Leitstand)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M04-krank#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « krank » de Oliver Grant au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M06-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Andrei Popescu au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M07-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Kamil Nowak au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M08-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Léa Martin au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M09-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Mehmet Yıldız au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|mitarbeiter|tankbeleg-hochladen|nr12#v3",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Transaktion nicht gefunden"
+      "zitat": "aucune Anfrage « nr 12 » de Sarah Collins au monde (1 au Leitstand)"
     },
     {
       "id": "2026-12-07|fuhrpark|ereignis|KL-VT2607#v3",
@@ -143,30 +143,30 @@
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M10-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Tobias Reim au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M11-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Sarah Collins au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M12-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Ioana Dumitru au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M13-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Piotr Zieliński au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|fuhrpark|t10-7-nachuntersuchung|KL-VT2607#v3",
@@ -178,9 +178,9 @@
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M14-urlaub#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « urlaub » de Stefan Huber au registre des absences (16 en tout)"
     },
     {
       "id": "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3",
@@ -234,9 +234,9 @@
     {
       "id": "2026-12-07|statistiker|kosten-zuordnen|bremsen-hinten#v3",
       "tor": "statistikRepository.zuordnungSetzen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kosten-ID fehlt"
+      "zitat": "aucune position de coûts « Bremsen hinten » au registre (12 en tout)"
     },
     {
       "id": "2026-12-07|lnb|rechnung-9007s-refus|RE-VT2609-9007-S#v3",
@@ -285,7 +285,7 @@
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 461 → 462 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 461 → 462 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 467 → 468 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 467 → 468 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
     },
     {
       "id": "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
@@ -425,14 +425,14 @@
       "tor": "materialRepository.rueckgabeEinreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Artikel nicht gefunden"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
     },
     {
       "id": "2026-12-07|material|rueckgabe-annehmen|M03-funkgeraet#v3",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ungültige Entscheidung"
+      "zitat": "aucune Rückgabe de « VT2609 Funkgerät » de Camille Perrin au registre (0 en tout)"
     },
     {
       "id": "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
@@ -476,11 +476,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 68,
+    "A": 52,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 5,
+    "M": 21,
     "OFFEN": 160
   }
 }

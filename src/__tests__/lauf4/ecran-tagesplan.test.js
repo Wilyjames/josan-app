@@ -11,7 +11,8 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { ordneTag, tagesplan, fensterTage, agendaNachProfil, vorgaengerOffen } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
+import { ordneTag, tagesplan, fensterTage, testTage, agendaNachProfil, vorgaengerOffen, ohneJ0Fensterfehler } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
+import { FENSTER, WINTERTAGE, imFenster } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const g = (id, uhr, extra = {}) => ({
   id: `2026-11-26|${id}`, tag: "2026-11-26", uhr: `2026-11-26T${uhr}`, quelle: "v3",
@@ -47,9 +48,9 @@ describe("LAUF 4 · K9 · l'ordre d'un jour", () => {
     expect(vorgaengerOffen(g("b", "07:00", { nach: ["2026-11-26|a"] }), new Map(), heute)).toBe("2026-11-26|a");
   });
 
-  it("④ la fenêtre a 21 jours ; la journée de chaque profil se lit d'un bloc", () => {
+  it("④ les trois semaines sont les 21 premiers jours balayés ; la journée de chaque profil se lit d'un bloc", () => {
     const t = fensterTage();
-    expect(t).toHaveLength(21);
+    expect(t.slice(0, 21)).toHaveLength(21);                 // les sept jours d'hiver suivent (épreuve ⑥)
     expect([t[0], t[5], t[20]]).toEqual(["2026-11-26", "2026-12-01", "2026-12-16"]);
     const m = agendaNachProfil([g("a", "06:00"), g("b", "07:00", { akteur: { profil: "lohn", konto: "p-rolle-lohn" } }), g("c", "08:00")]);
     expect([...m.keys()]).toEqual(["einsatzleiter", "lohn"]);
@@ -67,6 +68,67 @@ describe("LAUF 4 · K9 · l'ordre d'un jour", () => {
       writeFileSync(join(dir, "2026-11-26.stoerung.json"), JSON.stringify({ tag: "2026-11-26", quelle: "stoerung", gesten: [{ ...g("s", "06:00", { quelle: "stoerung" }), erwartet: { ergebnis: "refus" } }] }));
       r = tagesplan("2026-11-26", dir);
       expect(r.fehler.join()).toMatch(/motif/);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+
+  it("⑥ les jours du test sont 28 : les 21 de la fenêtre ET les sept jours d'hiver", () => {
+    // Demande du plan F1 (§4 point 5) : `imFenster` comptait déjà les jours
+    // d'hiver, mais les outils de l'écran ne balayaient que les 21, si bien
+    // qu'un lancement sans --tag jugeait 21 jours sur 28 et que les sept
+    // derniers ne pouvaient pas être « déclarés fermés comme les autres ».
+    //
+    // `fensterTage()` garde ses 21 jours, et ce n'est pas un oubli :
+    // `joubar.mjs:40` compose `[...fensterTage(), ...WINTERTAGE]`, donc les y
+    // ajouter les lui compterait deux fois (mesuré : 35 entrées pour 28 jours).
+    expect(fensterTage()).toHaveLength(21);
+    const t = testTage();
+    expect(t).toHaveLength(28);
+    expect(t[0]).toBe(FENSTER.von);
+    expect(t[20]).toBe(FENSTER.bis);
+    expect(t.slice(21)).toEqual([...WINTERTAGE]);
+    // aucun doublon, et chaque jour balayé est bien un jour du test
+    expect(new Set(t).size).toBe(28);
+    for (const x of t) expect(imFenster(x), x).toBe(true);
+    // le J0 n'en fait pas partie : il précède la fenêtre et se joue par son dossier
+    expect(t).not.toContain(FENSTER.j0);
+  });
+
+  it("⑦ le jour zéro est un jour du test : sa seule faute de fenêtre est retirée, et elle seule", () => {
+    // M5 l'avait nommée d'avance dans son plan (J0-PLAN.json, champ
+    // `avertissement_fenetre`) : « la SEULE faute attendue, nommée et non
+    // corrigée ». Le J0 est la VEILLE du jour 1, donc hors fenêtre par
+    // construction.
+    expect(FENSTER.j0).toBe("2026-11-25");
+    expect(imFenster(FENSTER.j0)).toBe(false);          // le schéma, lui, le refuse toujours
+    const faute = (tag) => `2026-11-25.deckung.json#0 [${tag}|x] : tag hors de la fenêtre 2026-11-26 à 2026-12-16 et des jours d'hiver ciblés : ${tag}`;
+    expect(ohneJ0Fensterfehler([faute("2026-11-25")])).toEqual([]);
+    // UNIQUEMENT cette date : un autre jour hors fenêtre reste une faute
+    expect(ohneJ0Fensterfehler([faute("2026-11-24")])).toHaveLength(1);
+    expect(ohneJ0Fensterfehler([faute("2027-02-01")])).toHaveLength(1);
+    // UNIQUEMENT cette faute : tout le reste du schéma est jugé comme ailleurs
+    const autres = [
+      "2026-11-25.deckung.json#0 [a|x] : champ obligatoire absent : erwartet",
+      "2026-11-25.deckung.json#0 [a|x] : profil inconnu : chef",
+      "id en double (2 fois) : 2026-11-25|x",
+    ];
+    expect(ohneJ0Fensterfehler(autres)).toEqual(autres);
+
+    // et de bout en bout : un dossier du J0 se lit sans faute de schéma
+    const dir = mkdtempSync(join(tmpdir(), "k9-j0-"));
+    try {
+      const geste = {
+        id: "2026-11-25|einsatzleiter|retrait|M01", tag: "2026-11-25", uhr: "2026-11-25T23:50",
+        akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, quelle: "deckung",
+        tor: "planungRepository.zeileEntfernen", text: "retire la ligne hors Drehbuch",
+        erwartet: { ergebnis: "ok" }, deckt: ["tor:planungRepository.zeileEntfernen"], lesen: [],
+      };
+      writeFileSync(join(dir, "2026-11-25.deckung.json"), JSON.stringify({ tag: "2026-11-25", quelle: "deckung", gesten: [geste] }));
+      const r = tagesplan("2026-11-25", dir);
+      expect(r.fehler).toEqual([]);
+      expect(r.plan.map((x) => x.id)).toEqual(["2026-11-25|einsatzleiter|retrait|M01"]);
+      // un geste réellement hors fenêtre, dans le même dossier, est toujours refusé
+      writeFileSync(join(dir, "2026-11-24.deckung.json"), JSON.stringify({ tag: "2026-11-24", quelle: "deckung", gesten: [{ ...geste, id: "2026-11-24|x|y", tag: "2026-11-24", uhr: "2026-11-24T10:00" }] }));
+      expect(tagesplan("2026-11-25", dir).fehler.join()).toMatch(/tag hors de la fenêtre.*2026-11-24/);
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });
