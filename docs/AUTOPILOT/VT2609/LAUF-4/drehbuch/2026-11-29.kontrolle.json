@@ -12296,7 +12296,11 @@
     ],
     "baustelle": "VT2609-B02 Mannheim",
     "akteur": "Carla Ihde",
-    "lnId": null
+    "lnId": null,
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_zuordnung_manuell"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -12442,7 +12446,11 @@
     ],
     "baustelle": "VT2609-B02 Mannheim",
     "akteur": "Qualitätsmanagement",
-    "lnId": null
+    "lnId": null,
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_zuordnung_manuell"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14660,7 +14668,11 @@
      "bis": "2026-11-26"
     },
     "baustelle": "VT2609-B01 Frankfurt",
-    "datumLabel": "26.11.2026"
+    "datumLabel": "26.11.2026",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14810,7 +14822,11 @@
      "bis": "2026-11-26"
     },
     "baustelle": "VT2609-B01 Frankfurt",
-    "datumLabel": "26.11.2026"
+    "datumLabel": "26.11.2026",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18292,6 +18308,10 @@
      "weekTag": "23.11-29.11.26",
      "bi": 2,
      "tag": 3
+    },
+    "basis": {
+     "art": "rpc",
+     "rpc": "schicht_ablehnen"
     }
    },
    "erwartet": {
@@ -18473,7 +18493,11 @@
        "f": "275 MO LF"
       }
      }
-    ]
+    ],
+    "basis": {
+     "art": "rpc",
+     "rpc": "woche_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",

@@ -4922,7 +4922,11 @@
     ],
     "baustelle": "VT2609-B02 Mannheim",
     "akteur": "Carla Ihde",
-    "lnId": null
+    "lnId": null,
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_zuordnung_manuell"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",

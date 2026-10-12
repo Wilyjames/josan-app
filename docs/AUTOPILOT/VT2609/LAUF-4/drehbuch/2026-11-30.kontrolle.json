@@ -7287,7 +7287,11 @@
      "kp-kfz-steuer-fz07": "steuern"
     },
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7429,7 +7433,11 @@
      "kp-kfz-steuer-fz07": "steuern"
     },
     "akteur": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -7592,7 +7600,11 @@
     "datum": "2026-11-30",
     "kategorie": "steuern",
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7730,7 +7742,11 @@
     "datum": "2026-11-30",
     "kategorie": "steuern",
     "akteur": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17208,7 +17224,11 @@
      "kp-kfz-steuer-fz07": "steuern"
     },
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17281,7 +17301,11 @@
      "kp-kfz-steuer-fz03": "steuern"
     },
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17348,7 +17372,11 @@
     "datum": "2026-11-30",
     "kategorie": "steuern",
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17959,7 +17987,11 @@
     "wer": "Piotr Zieliński",
     "maId": "m13",
     "sprache": "pl",
-    "datum": "2026-11-26"
+    "datum": "2026-11-26",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_pruefen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18117,7 +18149,11 @@
     },
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B03 Karlsruhe",
-    "wer": "Léa Martin"
+    "wer": "Léa Martin",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_pruefen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18265,7 +18301,11 @@
     ],
     "baustelle": "VT2609-B01 Frankfurt",
     "akteur": "Carla Ihde",
-    "lnId": null
+    "lnId": null,
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_zuordnung_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19028,7 +19068,11 @@
      "bis": "2026-11-26"
     },
     "baustelle": "VT2609-B01 Frankfurt",
-    "datumLabel": "26.11.2026"
+    "datumLabel": "26.11.2026",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -26722,7 +26766,11 @@
      "kp-kfz-steuer-fz03": "steuern"
     },
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -26789,7 +26837,11 @@
      "kp-kfz-steuer-fz03": "steuern"
     },
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -26948,7 +27000,11 @@
      "kp-kfz-steuer-fz03": "steuern"
     },
     "akteur": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kosten_zuordnung_ablehnen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",

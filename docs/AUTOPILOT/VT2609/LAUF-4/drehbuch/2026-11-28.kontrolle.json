@@ -9003,7 +9003,11 @@
     },
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B03 Karlsruhe",
-    "wer": "Léa Martin"
+    "wer": "Léa Martin",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_pruefen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9145,7 +9149,11 @@
     },
     "akteur": "Qualitätsmanagement",
     "baustelle": "VT2609-B03 Karlsruhe",
-    "wer": "Léa Martin"
+    "wer": "Léa Martin",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_pruefen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -9310,7 +9318,11 @@
     ],
     "baustelle": "VT2609-B01 Frankfurt",
     "akteur": "Carla Ihde",
-    "lnId": null
+    "lnId": null,
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_zuordnung_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9456,7 +9468,11 @@
     ],
     "baustelle": "VT2609-B01 Frankfurt",
     "akteur": "Qualitätsmanagement",
-    "lnId": null
+    "lnId": null,
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_zuordnung_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -30598,7 +30614,11 @@
     "wer": "Piotr Zieliński",
     "maId": "m13",
     "sprache": "pl",
-    "datum": "2026-11-26"
+    "datum": "2026-11-26",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_pruefen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -30669,7 +30689,11 @@
     "wer": "Piotr Zieliński",
     "maId": "m13",
     "sprache": "pl",
-    "datum": "2026-11-26"
+    "datum": "2026-11-26",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_pruefen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -30825,7 +30849,11 @@
     "wer": "Piotr Zieliński",
     "maId": "m13",
     "sprache": "pl",
-    "datum": "2026-11-26"
+    "datum": "2026-11-26",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_pruefen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -39448,7 +39476,11 @@
     "wer": "Piotr Zieliński",
     "maId": "m13",
     "sprache": "pl",
-    "datum": "2026-11-26"
+    "datum": "2026-11-26",
+    "basis": {
+     "art": "rpc",
+     "rpc": "ln_pruefen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok"

@@ -1999,6 +1999,10 @@
      "weekTag": "23.11-29.11.26",
      "bi": 2,
      "tag": 3
+    },
+    "basis": {
+     "art": "rpc",
+     "rpc": "schicht_ablehnen"
     }
    },
    "erwartet": {
@@ -2170,6 +2174,10 @@
      "weekTag": "23.11-29.11.26",
      "bi": 2,
      "tag": 3
+    },
+    "basis": {
+     "art": "rpc",
+     "rpc": "schicht_ablehnen"
     }
    },
    "erwartet": {
@@ -2398,7 +2406,11 @@
        "f": "275 MO LF"
       }
      }
-    ]
+    ],
+    "basis": {
+     "art": "rpc",
+     "rpc": "woche_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2580,7 +2592,11 @@
        "f": "275 MO LF"
       }
      }
-    ]
+    ],
+    "basis": {
+     "art": "rpc",
+     "rpc": "woche_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13554,7 +13570,11 @@
     "betragVorschlag": 300,
     "dateiId": null,
     "dateiIds": [],
-    "maId": "m03"
+    "maId": "m03",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kraftstoff_anfrage_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -13714,7 +13734,11 @@
     "betragVorschlag": 300,
     "dateiId": null,
     "dateiIds": [],
-    "maId": "m03"
+    "maId": "m03",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kraftstoff_anfrage_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
