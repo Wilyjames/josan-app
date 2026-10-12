@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T22:17:53.245Z",
+ "erzeugtAm": "2026-10-12T23:38:20.551Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 1948,
-  "vues": 66,
-  "ancresIntrouvables": 781,
-  "avecCandidate": 257,
-  "sansCandidate": 524,
-  "lecturesConcernees": 3283,
-  "lecturesTotales": 13516
+  "ancresDansLeCode": 1954,
+  "vues": 67,
+  "ancresIntrouvables": 780,
+  "avecCandidate": 264,
+  "sansCandidate": 516,
+  "lecturesConcernees": 3255,
+  "lecturesTotales": 13584
  },
  "parVue": {
   "*dispo": [
@@ -2483,22 +2483,22 @@
    {
     "anker": "ma-gruss",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19468
+    "zeile": 19479
    },
    {
     "anker": "ma-tab-",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19595
+    "zeile": 19606
    },
    {
     "anker": "ma-tabbar",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19593
+    "zeile": 19604
    },
    {
     "anker": "ma-tutorial",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19472
+    "zeile": 19483
    },
    {
     "anker": "plan.import-vorschau",
@@ -3293,6 +3293,13 @@
     "anker": "ze-zusatz-fehlt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 806
+   }
+  ],
+  "antr": [
+   {
+    "anker": "antrag.",
+    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+    "zeile": 164
    }
   ],
   "assistent": [
@@ -4758,6 +4765,11 @@
    }
   ],
   "defizit": [
+   {
+    "anker": "entscheidung.",
+    "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+    "zeile": 718
+   },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
@@ -6445,7 +6457,7 @@
    {
     "anker": "kraftstoff.leitstand",
     "datei": "src/legacy/App.jsx",
-    "zeile": 14711
+    "zeile": 14722
    },
    {
     "anker": "kraftstoff.reiter-anfragen",
@@ -7546,7 +7558,7 @@
    {
     "anker": "konto.zugang-suche",
     "datei": "src/legacy/App.jsx",
-    "zeile": 17749
+    "zeile": 17760
    },
    {
     "anker": "push.aktiv",
@@ -8514,7 +8526,7 @@
    {
     "anker": "ln-klassisch-dossier",
     "datei": "src/legacy/App.jsx",
-    "zeile": 14361
+    "zeile": 14372
    },
    {
     "anker": "ln-postfach",
@@ -8924,7 +8936,7 @@
    {
     "anker": "ln-verlauf-dossier",
     "datei": "src/legacy/App.jsx",
-    "zeile": 14405
+    "zeile": 14416
    },
    {
     "anker": "ln-volet-dossier",
@@ -10040,7 +10052,7 @@
    {
     "anker": "lm-volet-zeit",
     "datei": "src/legacy/App.jsx",
-    "zeile": 16336
+    "zeile": 16347
    },
    {
     "anker": "ze-abr",
@@ -10522,12 +10534,12 @@
    {
     "anker": "ma-antrag-kraftstoff",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21145
+    "zeile": 21173
    },
    {
     "anker": "ma-antrag-urlaub",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21152
+    "zeile": 21180
    },
    {
     "anker": "ma.nk-erklaerung",
@@ -11361,7 +11373,7 @@
    {
     "anker": "heute.abweichung.tor",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19670
+    "zeile": 19681
    },
    {
     "anker": "kundenmodus",
@@ -11581,7 +11593,7 @@
    {
     "anker": "lage-ma.tor",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19640
+    "zeile": 19651
    },
    {
     "anker": "ln-unterwegs",
@@ -11841,7 +11853,7 @@
    {
     "anker": "ma-dokument-tor",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19678
+    "zeile": 19689
    },
    {
     "anker": "ma-dokument-unterwegs",
@@ -12263,19 +12275,24 @@
     "zeile": 55
    },
    {
+    "anker": "ma-anwesenheit-",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 20619
+   },
+   {
     "anker": "ma-plan-naechste",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20502
+    "zeile": 20513
    },
    {
     "anker": "ma-plan.push",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20516
+    "zeile": 20527
    },
    {
     "anker": "ma-sakra-zeit",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20449
+    "zeile": 20460
    },
    {
     "anker": "ze-abr",
@@ -12717,17 +12734,17 @@
    {
     "anker": "ma-fg-abgesprungen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19951
+    "zeile": 19962
    },
    {
     "anker": "ma-unterkunft-problem",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19828
+    "zeile": 19839
    },
    {
     "anker": "ma-verfuegbarkeit",
     "datei": "src/legacy/App.jsx",
-    "zeile": 21476
+    "zeile": 21504
    },
    {
     "anker": "push.aktiv",
@@ -12744,7 +12761,7 @@
    {
     "anker": "ma-stunden-kopf",
     "datei": "src/legacy/App.jsx",
-    "zeile": 20894
+    "zeile": 20922
    }
   ],
   "material": [
@@ -12891,42 +12908,42 @@
    {
     "anker": "mat-volet-bestand",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15276
+    "zeile": 15287
    },
    {
     "anker": "mat-volet-verbrauch",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15282
+    "zeile": 15293
    },
    {
     "anker": "mat-volet-woche",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15274
+    "zeile": 15285
    },
    {
     "anker": "mat.engpass.liste",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15303
+    "zeile": 15314
    },
    {
     "anker": "mat.engpass.position",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15303
+    "zeile": 15314
    },
    {
     "anker": "mat.position",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15316
+    "zeile": 15327
    },
    {
     "anker": "mat.position-neu",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15356
+    "zeile": 15367
    },
    {
     "anker": "mat.position-status",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15343
+    "zeile": 15354
    },
    {
     "anker": "material.journal.liste",
@@ -13036,7 +13053,7 @@
    {
     "anker": "mlv-schicht-wahl",
     "datei": "src/legacy/App.jsx",
-    "zeile": 15437
+    "zeile": 15448
    },
    {
     "anker": "mlv-storno-",
@@ -13919,12 +13936,12 @@
    {
     "anker": "barem.feinjustierung",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11111
+    "zeile": 11122
    },
    {
     "anker": "barem.satz",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11115
+    "zeile": 11126
    },
    {
     "anker": "bau-postfach-ln",
@@ -14117,6 +14134,11 @@
     "zeile": 9687
    },
    {
+    "anker": "k2-funktion",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 10534
+   },
+   {
     "anker": "kasten-auftrag",
     "datei": "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
     "zeile": 207
@@ -14199,7 +14221,7 @@
    {
     "anker": "kasten.person-loeschen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10569
+    "zeile": 10580
    },
    {
     "anker": "kasten.rund-um-die-uhr",
@@ -14249,7 +14271,7 @@
    {
     "anker": "kette.fenster",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11877
+    "zeile": 11888
    },
    {
     "anker": "kette.gesperrt",
@@ -14289,7 +14311,7 @@
    {
     "anker": "kette.oeffnen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10582
+    "zeile": 10593
    },
    {
     "anker": "kette.ohne-tuer",
@@ -14919,7 +14941,7 @@
    {
     "anker": "plan-konflikte-tuer",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11825
+    "zeile": 11836
    },
    {
     "anker": "plan-praesenz",
@@ -14944,12 +14966,12 @@
    {
     "anker": "plan.schicht-detail",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11886
+    "zeile": 11897
    },
    {
     "anker": "plan.schicht-verbunden",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11893
+    "zeile": 11904
    },
    {
     "anker": "planung.ablehnen",
@@ -15304,22 +15326,22 @@
    {
     "anker": "planung.zwilling",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11568
+    "zeile": 11579
    },
    {
     "anker": "planung.zwilling-an",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11588
+    "zeile": 11599
    },
    {
     "anker": "planung.zwilling-starten",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11571
+    "zeile": 11582
    },
    {
     "anker": "planung.zwilling-verbote",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11591
+    "zeile": 11602
    },
    {
     "anker": "schicht-detail",
@@ -15724,22 +15746,22 @@
    {
     "anker": "wochenplan.duplizieren-bogen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11745
+    "zeile": 11756
    },
    {
     "anker": "wochenplan.duplizieren-naechste",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11761
+    "zeile": 11772
    },
    {
     "anker": "wochenplan.duplizieren-ok",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11796
+    "zeile": 11807
    },
    {
     "anker": "wochenplan.duplizieren-zurueck",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11737
+    "zeile": 11748
    },
    {
     "anker": "wochenplan.fuss",
@@ -15764,52 +15786,52 @@
    {
     "anker": "wochenplan.material",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10738
+    "zeile": 10749
    },
    {
     "anker": "wochenplan.material.box",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10778
+    "zeile": 10789
    },
    {
     "anker": "wochenplan.material.einheit",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10770
+    "zeile": 10781
    },
    {
     "anker": "wochenplan.material.hinzufuegen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10789
+    "zeile": 10800
    },
    {
     "anker": "wochenplan.material.loeschen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10785
+    "zeile": 10796
    },
    {
     "anker": "wochenplan.material.menge",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10766
+    "zeile": 10777
    },
    {
     "anker": "wochenplan.material.name",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10755
+    "zeile": 10766
    },
    {
     "anker": "wochenplan.material.standort",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10783
+    "zeile": 10794
    },
    {
     "anker": "wochenplan.material.status",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10780
+    "zeile": 10791
    },
    {
     "anker": "wochenplan.material.zeile",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10754
+    "zeile": 10765
    },
    {
     "anker": "wochenplan.navigation",
@@ -15834,12 +15856,12 @@
    {
     "anker": "wochenplan.schichten-bogen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11713
+    "zeile": 11724
    },
    {
     "anker": "wochenplan.schichten-ok",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11732
+    "zeile": 11743
    },
    {
     "anker": "wochenplan.soll",
@@ -15849,12 +15871,12 @@
    {
     "anker": "wochenplan.soll-bogen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11686
+    "zeile": 11697
    },
    {
     "anker": "wochenplan.soll-ok",
     "datei": "src/legacy/App.jsx",
-    "zeile": 11706
+    "zeile": 11717
    },
    {
     "anker": "wochenplan.tage",
@@ -15869,17 +15891,17 @@
    {
     "anker": "wochenplan.unterkunft-pruefen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10666
+    "zeile": 10677
    },
    {
     "anker": "wochenplan.unterkunft-pruefen-block",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10664
+    "zeile": 10675
    },
    {
     "anker": "wochenplan.unterkunft-pruefen.grund",
     "datei": "src/legacy/App.jsx",
-    "zeile": 10668
+    "zeile": 10679
    },
    {
     "anker": "wochenplan.unvollstaendig",
@@ -16456,6 +16478,11 @@
     "zeile": 1081
    },
    {
+    "anker": "projekte.preiskatalog.",
+    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+    "zeile": 627
+   },
+   {
     "anker": "projekte.projekt",
     "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
     "zeile": 505
@@ -16871,6 +16898,11 @@
    }
   ],
   "rentab": [
+   {
+    "anker": "entscheidung.",
+    "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+    "zeile": 718
+   },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
@@ -17676,74 +17708,79 @@
     "zeile": 223
    },
    {
+    "anker": "schreibrecht.",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 18946
+   },
+   {
     "anker": "stammdaten.kombinationen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18776
+    "zeile": 18787
    },
    {
     "anker": "stammdaten.kombinationen.aktiv",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18805
+    "zeile": 18816
    },
    {
     "anker": "stammdaten.kombinationen.code",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18797
+    "zeile": 18808
    },
    {
     "anker": "stammdaten.kombinationen.entfernen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18819
+    "zeile": 18830
    },
    {
     "anker": "stammdaten.kombinationen.erste",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18801
+    "zeile": 18812
    },
    {
     "anker": "stammdaten.kombinationen.gueltigab",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18807
+    "zeile": 18818
    },
    {
     "anker": "stammdaten.kombinationen.hinzufuegen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18825
+    "zeile": 18836
    },
    {
     "anker": "stammdaten.kombinationen.kuerzel",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18799
+    "zeile": 18810
    },
    {
     "anker": "stammdaten.kombinationen.verdikt",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18812
+    "zeile": 18823
    },
    {
     "anker": "stammdaten.kombinationen.zeile",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18796
+    "zeile": 18807
    },
    {
     "anker": "stammdaten.kombinationen.zweite",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18801
+    "zeile": 18812
    },
    {
     "anker": "stammdaten.mitarbeiter-suche",
     "datei": "src/legacy/App.jsx",
-    "zeile": 18961
+    "zeile": 18972
    },
    {
     "anker": "stammdaten.verbunden-oeffnen",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19042
+    "zeile": 19053
    },
    {
     "anker": "stammdaten.verbunden-tiroir",
     "datei": "src/legacy/App.jsx",
-    "zeile": 19048
+    "zeile": 19059
    },
    {
     "anker": "verbunden-gehzu",
@@ -17827,6 +17864,11 @@
    }
   ],
   "statkosten": [
+   {
+    "anker": "entscheidung.",
+    "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+    "zeile": 718
+   },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
@@ -18159,6 +18201,11 @@
    }
   ],
   "statzuord": [
+   {
+    "anker": "entscheidung.",
+    "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+    "zeile": 718
+   },
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
@@ -20120,7 +20167,13 @@
    "buero-kalender": {
     "gestes": [
      "2026-11-27|lohn|buero-kalender-lesen|november#v3",
-     "2026-11-28|lohn|funktion|U-BK-02#v3",
+     "2026-11-28|lohn|funktion|U-BK-02#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   },
+   "lohnauto › buero-kalender": {
+    "gestes": [
      "2026-12-02|lohn|buero-kalender-lesen|november#v3"
     ],
     "ancresDeLaVue": 0,
@@ -20140,7 +20193,13 @@
   "U-BK-04": {
    "buero-kalender": {
     "gestes": [
-     "2026-11-28|lohn|funktion|U-BK-03#v3",
+     "2026-11-28|lohn|funktion|U-BK-03#v3"
+    ],
+    "ancresDeLaVue": 0,
+    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+   },
+   "lohnauto › buero-kalender": {
+    "gestes": [
      "2026-12-02|lohn|buero-kalender-lesen|november#v3"
     ],
     "ancresDeLaVue": 0,
@@ -20283,7 +20342,7 @@
     "gestes": [
      "2026-11-26|master|konten-pruefen|30#v3"
     ],
-    "ancresDeLaVue": 76
+    "ancresDeLaVue": 77
    }
   },
   "akte-r1": {
@@ -20405,78 +20464,6 @@
      "2026-12-09|qm|audit-mappe|amp-r2#v3"
     ],
     "ancresDeLaVue": 39
-   }
-  },
-  "antr": {
-   "Anträge › Check-ins › ↩ Check-in korrigieren": {
-    "gestes": [
-     "2026-11-26|einsatzleiter|ohne-g0|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
-     "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
-     "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
-     "2026-11-26|gf|veraltet|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "Anträge › Papierkorb › ↩ Wiederherstellen": {
-    "gestes": [
-     "2026-11-26|gf|ohne-g0|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
-     "2026-11-26|gf|passage|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
-     "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
-     "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "Anträge › carte Tausch genehmigt › 🔄 Tausch jetzt im Plan eintragen": {
-    "gestes": [
-     "2026-11-30|einsatzleiter|passage|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
-     "2026-11-30|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
-     "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
-     "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "Anträge › carte Tausch › Antrag zurückziehen (côté Mitarbeiter : Meine Tauschanträge › zurückziehen)": {
-    "gestes": [
-     "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
-     "2026-11-27|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
-     "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle",
-     "2026-11-27|gf|veraltet|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "Anträge › carte Tausch › ↩ Antwort des Kollegen zurücknehmen": {
-    "gestes": [
-     "2026-11-27|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
-     "2026-11-27|einsatzleiter|passage|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
-     "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
-     "2026-11-27|gf|veraltet|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "Anträge › carte genehmigt › ↩ Entscheidung zurücknehmen": {
-    "gestes": [
-     "2026-11-26|gf|ohne-grund|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
-     "2026-11-26|gf|passage|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
-     "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
-     "2026-11-26|teamleiter|veraltet|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
-   },
-   "antr": {
-    "gestes": [
-     "2026-11-27|k10-teamleiter-antr#deckung",
-     "2026-11-30|k10-lohn-antr#deckung",
-     "2026-12-01|k10-gf-antr#deckung",
-     "2026-12-07|k10-verwaltung-antr#deckung"
-    ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
    }
   },
   "assistent-eingabe": {
@@ -21072,7 +21059,7 @@
      "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
      "2026-12-14|fuhrpark|ereignisse-lesen|KA-VT2603#woche3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "wirtschaft.kosten",
@@ -21371,7 +21358,7 @@
      "2026-11-26|projektmanager|funktion|pm-nachtrag-decision#v3",
      "2026-11-26|teamleiter|funktion|teamleiter-nachtrag-einreichen#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "projekte.nachtrag-erfassen",
@@ -21451,7 +21438,7 @@
     "gestes": [
      "2026-11-28|master|ansicht-oeffnen|defizit#v3"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    },
    "entscheidungen": {
     "gestes": [
@@ -21467,7 +21454,7 @@
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    }
   },
   "chefin-schreibrechte": {
@@ -21478,7 +21465,14 @@
      "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
      "2026-12-01|gf|recht-entziehen|kraftstoff#v3"
     ],
-    "ancresDeLaVue": 76
+    "ancresDeLaVue": 77,
+    "candidates": [
+     {
+      "anker": "schreibrecht.",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 18946
+     }
+    ]
    }
   },
   "chefin-schuldfrage": {
@@ -21532,8 +21526,7 @@
      "2026-12-11|gf|digest|2026-12-11#woche3",
      "2026-12-11|lohn|vorschuss-entscheiden-refus|M09#woche3"
     ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+    "ancresDeLaVue": 1
    },
    "ma-tab:antr": {
     "gestes": [
@@ -21689,7 +21682,7 @@
      "2026-11-27|k10-statistiker-defizit#deckung",
      "2026-12-10|k10-gf-defizit#deckung"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    }
   },
   "dokument-ansicht": {
@@ -22076,8 +22069,14 @@
      "2026-12-15|mitarbeiter|krankmeldung|1415-M02#stoerung",
      "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung"
     ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+    "ancresDeLaVue": 1,
+    "candidates": [
+     {
+      "anker": "antrag.",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 164
+     }
+    ]
    },
    "ma-tab:antr": {
     "gestes": [
@@ -22107,8 +22106,14 @@
      "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
      "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3"
     ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+    "ancresDeLaVue": 1,
+    "candidates": [
+     {
+      "anker": "antrag.",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 164
+     }
+    ]
    },
    "ma-tab:antr": {
     "gestes": [
@@ -22685,7 +22690,7 @@
      "2026-12-14|verwaltung|austritt|U310-B#woche3",
      "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3"
     ],
-    "ancresDeLaVue": 482,
+    "ancresDeLaVue": 483,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -22857,7 +22862,7 @@
     "gestes": [
      "2026-12-16|einsatzleiter|unbestaetigt|B08-KW01-2027#woche3"
     ],
-    "ancresDeLaVue": 482,
+    "ancresDeLaVue": 483,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -25110,7 +25115,7 @@
      "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
      "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -25782,37 +25787,37 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15276
+      "zeile": 15287
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15282
+      "zeile": 15293
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15274
+      "zeile": 15285
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15316
+      "zeile": 15327
      },
      {
       "anker": "mat.position-neu",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15356
+      "zeile": 15367
      }
     ]
    },
@@ -25902,7 +25907,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 482,
+    "ancresDeLaVue": 483,
     "candidates": [
      {
       "anker": "wochenplan.zeile-hoch",
@@ -26020,7 +26025,7 @@
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
      "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -26058,9 +26063,9 @@
       "zeile": 1081
      },
      {
-      "anker": "projekte.projekt",
+      "anker": "projekte.preiskatalog.",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 505
+      "zeile": 627
      }
     ]
    },
@@ -26122,7 +26127,7 @@
      "2026-12-07|gf|erfahrung-dunkel|gf#v3",
      "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -26200,7 +26205,7 @@
      "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
      "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "wirtschaft.kosten",
@@ -26229,7 +26234,7 @@
      "2026-12-09|statistiker|erfahrung-dunkel|statistiker#v3",
      "2026-12-09|statistiker|erfahrung-140|statistiker#v3"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -26525,7 +26530,7 @@
      "2026-12-15|gf|urlaub-entscheiden|M12#woche3",
      "2026-12-15|gf|urlaub-entscheiden|M07#woche3"
     ],
-    "ancresDeLaVue": 482
+    "ancresDeLaVue": 483
    }
   },
   "kette.kandidat-1": {
@@ -29632,8 +29637,7 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+    "ancresDeLaVue": 1
    },
    "loehne": {
     "gestes": [
@@ -31309,12 +31313,12 @@
      "2026-11-27|verwaltung|telefon-setzen|M13#stoerung",
      "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3"
     ],
-    "ancresDeLaVue": 76,
+    "ancresDeLaVue": 77,
     "candidates": [
      {
       "anker": "stammdaten.mitarbeiter-suche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18961
+      "zeile": 18972
      }
     ]
    }
@@ -31397,7 +31401,14 @@
      "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
      "2026-11-28|gf|funktion|chefin-schreibrechte#v3"
     ],
-    "ancresDeLaVue": 76
+    "ancresDeLaVue": 77,
+    "candidates": [
+     {
+      "anker": "schreibrecht.",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 18946
+     }
+    ]
    }
   },
   "master-sperrregel": {
@@ -31592,12 +31603,12 @@
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat-verbrauchsart-ungelesen",
@@ -31607,27 +31618,27 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15276
+      "zeile": 15287
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15282
+      "zeile": 15293
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15274
+      "zeile": 15285
      },
      {
       "anker": "mat.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15316
+      "zeile": 15327
      },
      {
       "anker": "mat.position-neu",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15356
+      "zeile": 15367
      }
     ]
    }
@@ -31781,7 +31792,7 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15276
+      "zeile": 15287
      },
      {
       "anker": "mat-verbrauchsart-ungelesen",
@@ -31791,32 +31802,32 @@
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15282
+      "zeile": 15293
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15274
+      "zeile": 15285
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15316
+      "zeile": 15327
      },
      {
       "anker": "mat.position-neu",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15356
+      "zeile": 15367
      }
     ]
    }
@@ -31846,37 +31857,37 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15276
+      "zeile": 15287
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15282
+      "zeile": 15293
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15274
+      "zeile": 15285
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15316
+      "zeile": 15327
      },
      {
       "anker": "mat.position-neu",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15356
+      "zeile": 15367
      }
     ]
    }
@@ -32073,37 +32084,37 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15276
+      "zeile": 15287
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15282
+      "zeile": 15293
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15274
+      "zeile": 15285
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15316
+      "zeile": 15327
      },
      {
       "anker": "mat.position-neu",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15356
+      "zeile": 15367
      }
     ]
    }
@@ -32136,37 +32147,37 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15276
+      "zeile": 15287
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15282
+      "zeile": 15293
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15274
+      "zeile": 15285
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15316
+      "zeile": 15327
      },
      {
       "anker": "mat.position-neu",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15356
+      "zeile": 15367
      }
     ]
    },
@@ -32330,37 +32341,37 @@
      {
       "anker": "mat-volet-bestand",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15276
+      "zeile": 15287
      },
      {
       "anker": "mat-volet-verbrauch",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15282
+      "zeile": 15293
      },
      {
       "anker": "mat-volet-woche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15274
+      "zeile": 15285
      },
      {
       "anker": "mat.engpass.liste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.engpass.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15303
+      "zeile": 15314
      },
      {
       "anker": "mat.position",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15316
+      "zeile": 15327
      },
      {
       "anker": "mat.position-neu",
       "datei": "src/legacy/App.jsx",
-      "zeile": 15356
+      "zeile": 15367
      }
     ]
    },
@@ -32921,8 +32932,7 @@
      "2026-11-29|verwaltung|checkin-korrigieren-falscher-akteur|B03-M10#stoerung",
      "2026-11-29|einsatzleiter|checkin-korrigieren-ohne-grund|B03-M10#stoerung"
     ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+    "ancresDeLaVue": 1
    },
    "ma-tab:antr › Check-in": {
     "gestes": [
@@ -32960,7 +32970,7 @@
      "2026-12-16|material|team-mitteilung|B08-2027-01-08#woche3",
      "2026-12-16|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 93
+    "ancresDeLaVue": 94
    }
   },
   "mitarbeiter-connexion": {
@@ -33109,7 +33119,7 @@
      "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M06#woche3",
      "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2027-01-04-M06#woche3"
     ],
-    "ancresDeLaVue": 93
+    "ancresDeLaVue": 94
    }
   },
   "mitarbeiter-gespraech": {
@@ -33551,7 +33561,7 @@
      "2026-12-14|einsatzleiter|unbest-board|B08#woche3",
      "2026-12-14|einsatzleiter|unbest-board|B08#woche3"
     ],
-    "ancresDeLaVue": 93
+    "ancresDeLaVue": 94
    }
   },
   "mitarbeiter-schwarzes-brett": {
@@ -33657,7 +33667,7 @@
      {
       "anker": "ma-stunden-kopf",
       "datei": "src/legacy/App.jsx",
-      "zeile": 20894
+      "zeile": 20922
      }
     ]
    }
@@ -33726,7 +33736,7 @@
      {
       "anker": "ma-unterkunft-problem",
       "datei": "src/legacy/App.jsx",
-      "zeile": 19828
+      "zeile": 19839
      }
     ]
    }
@@ -33761,7 +33771,7 @@
      {
       "anker": "ma-antrag-urlaub",
       "datei": "src/legacy/App.jsx",
-      "zeile": 21152
+      "zeile": 21180
      }
     ]
    }
@@ -34296,7 +34306,7 @@
     "gestes": [
      "2026-11-27|projektmanager|funktion|pm-projekt-anlegen#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "projekte.baustellen",
@@ -34323,7 +34333,14 @@
      "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
      "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3"
     ],
-    "ancresDeLaVue": 27
+    "ancresDeLaVue": 28,
+    "candidates": [
+     {
+      "anker": "projekte.preiskatalog.",
+      "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+      "zeile": 627
+     }
+    ]
    }
   },
   "pm-nachtrag-candidat": {
@@ -34344,7 +34361,7 @@
      "2026-11-28|lnb|funktion|lnb-box-akzeptieren#v3",
      "2026-11-29|lnb|funktion|lnb-box-manuell#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "projekte.nachtrag-erfassen",
@@ -34387,7 +34404,7 @@
      "2026-12-06|projektmanager|nachtrag-erfassen|B03#v3",
      "2026-12-06|projektmanager|nachtrag-erfassen|B04#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "projekte.nachtrag-erfassen",
@@ -34420,7 +34437,7 @@
      "2026-11-28|statistiker|funktion|statistiker-projekte-lecture#v3",
      "2026-11-29|gf|funktion|chefin-nachtrag#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "projekte.nachtrag-erfassen",
@@ -34451,7 +34468,7 @@
      "2026-11-26|projektmanager|funktion|pm-nachtrag-abrechnen#v3",
      "2026-11-29|projektmanager|funktion|pm-pdf-export#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "projekte.nachtrag-pdf",
@@ -34542,7 +34559,7 @@
      "2026-11-27|projektmanager|funktion|pm-katalog-preis#v3",
      "2026-11-28|projektmanager|funktion|mb-r1#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -34580,9 +34597,9 @@
       "zeile": 1081
      },
      {
-      "anker": "projekte.projekt",
+      "anker": "projekte.preiskatalog.",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 505
+      "zeile": 627
      }
     ]
    }
@@ -34607,7 +34624,7 @@
      "2026-11-27|projektmanager|leistungszeitraum-setzen|B01#v3",
      "2026-11-27|projektmanager|abweichungen-lesen|7-projekte#v3"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    }
   },
   "psakleidung": {
@@ -34742,7 +34759,7 @@
      "2026-12-07|k10-gf-rentab#deckung",
      "2026-12-07|k10-projektmanager-rentab#deckung"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    }
   },
   "schulungen": {
@@ -34907,47 +34924,47 @@
      "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung",
      "2026-12-16|master|schreibrecht-standard|kosten#stoerung"
     ],
-    "ancresDeLaVue": 76,
+    "ancresDeLaVue": 77,
     "candidates": [
+     {
+      "anker": "schreibrecht.",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 18946
+     },
      {
       "anker": "stammdaten.kombinationen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18776
+      "zeile": 18787
      },
      {
       "anker": "stammdaten.kombinationen.aktiv",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18805
+      "zeile": 18816
      },
      {
       "anker": "stammdaten.kombinationen.code",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18797
+      "zeile": 18808
      },
      {
       "anker": "stammdaten.kombinationen.entfernen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18819
+      "zeile": 18830
      },
      {
       "anker": "stammdaten.kombinationen.erste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18801
+      "zeile": 18812
      },
      {
       "anker": "stammdaten.kombinationen.gueltigab",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18807
+      "zeile": 18818
      },
      {
       "anker": "stammdaten.kombinationen.hinzufuegen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18825
-     },
-     {
-      "anker": "stammdaten.kombinationen.kuerzel",
-      "datei": "src/legacy/App.jsx",
-      "zeile": 18799
+      "zeile": 18836
      }
     ]
    }
@@ -34958,7 +34975,7 @@
      "2026-11-26|statistiker|funktion|statistiker-alarme#v3",
      "2026-11-30|statistiker|funktion|statistiker-vorschlag-entscheiden#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -34999,7 +35016,7 @@
      "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-reset#v3",
      "2026-11-27|statistiker|funktion|statistiker-defizit#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35024,7 +35041,7 @@
     "gestes": [
      "2026-12-03|statistiker|t8-5-kosten-november|lohn#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35071,7 +35088,7 @@
     "gestes": [
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35106,8 +35123,13 @@
     "gestes": [
      "2026-12-08|gf|b04-massnahme-verfolgen|B04#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
+     {
+      "anker": "entscheidung.",
+      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+      "zeile": 718
+     },
      {
       "anker": "statistik.wirtschaft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
@@ -35119,8 +35141,13 @@
     "gestes": [
      "2026-11-26|statistiker|funktion|statistiker-entscheidung-vorschlagen#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
+     {
+      "anker": "entscheidung.",
+      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+      "zeile": 718
+     },
      {
       "anker": "statistik.wirtschaft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
@@ -35147,8 +35174,13 @@
      "2026-11-26|statistiker|funktion|statistiker-simulation#v3",
      "2026-11-27|statistiker|funktion|statistiker-defizit#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
+     {
+      "anker": "entscheidung.",
+      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+      "zeile": 718
+     },
      {
       "anker": "statistik.wirtschaft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
@@ -35165,8 +35197,13 @@
     "gestes": [
      "2026-11-27|statistiker|funktion|teamleiter-entscheidung-umsetzen#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
+     {
+      "anker": "entscheidung.",
+      "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+      "zeile": 718
+     },
      {
       "anker": "statistik.wirtschaft",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
@@ -35210,7 +35247,7 @@
      "2026-12-03|statistiker|umlage-aufteilen|kostenmodell#v3",
      "2026-12-07|statistiker|kostenmodell-aendern|modell#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35245,7 +35282,7 @@
     "gestes": [
      "2026-12-07|statistiker|kostenmodell-standard|modell#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35291,7 +35328,7 @@
      "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-N1#woche3",
      "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-N1#woche3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35343,7 +35380,7 @@
      "2026-12-07|statistiker|rentab-export|fenster#v3",
      "2027-01-06|lohn|dezember-abschluss|2026-12#regression"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35356,7 +35393,7 @@
     "gestes": [
      "2026-12-12|unterkunft|vertrag-beenden|U03#woche3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35383,7 +35420,7 @@
      "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-aendern#v3",
      "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-reset#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35401,7 +35438,7 @@
      "2026-11-27|projektmanager|funktion|pm-projekt-anlegen#v3",
      "2026-11-27|projektmanager|funktion|pm-projekt-loeschen#v3"
     ],
-    "ancresDeLaVue": 27,
+    "ancresDeLaVue": 28,
     "candidates": [
      {
       "anker": "machbarkeit.projekt-ungelesen",
@@ -35439,9 +35476,9 @@
       "zeile": 1081
      },
      {
-      "anker": "projekte.projekt",
+      "anker": "projekte.preiskatalog.",
       "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-      "zeile": 505
+      "zeile": 627
      }
     ]
    }
@@ -35454,7 +35491,7 @@
      "2026-11-26|verwaltung|funktion|verwaltung-psa-bestellung-loeschen-retour#v3",
      "2026-11-27|verwaltung|funktion|verwaltung-kosten-erfassen#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35468,7 +35505,7 @@
      "2026-12-15|unterkunft|uebersicht|U01-U04#woche3",
      "2026-12-15|statistiker|statistik-final|B03#woche3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35486,7 +35523,7 @@
      "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-korrigieren#v3",
      "2026-11-26|lnb|funktion|lnb-rechnung-abgleich#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35502,7 +35539,7 @@
      "2026-11-29|statistiker|funktion|statistiker-rentab-export#v3",
      "2026-12-07|statistiker|rentab-export|fenster#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35517,7 +35554,7 @@
     "gestes": [
      "2026-12-07|statistiker|simulation|B04#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35531,7 +35568,7 @@
      "2026-11-26|statistiker|funktion|statistiker-simulation#v3",
      "2026-11-30|statistiker|funktion|wi-r3#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35574,7 +35611,7 @@
      "2026-11-28|kraftstoff|beleg-pruefen|nr8#v3",
      "2026-11-28|kraftstoff|beleg-pruefen|nr9#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35595,7 +35632,7 @@
      "2026-11-27|verwaltung|funktion|verwaltung-kosten-erfassen#v3",
      "2026-11-27|verwaltung|funktion|verwaltung-verpflegung-baustelle#v3"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "statistik.wirtschaft",
@@ -35649,7 +35686,7 @@
      "2026-12-03|k10-master-statkosten#deckung",
      "2026-12-09|k10-gf-statkosten#deckung"
     ],
-    "ancresDeLaVue": 66,
+    "ancresDeLaVue": 67,
     "candidates": [
      {
       "anker": "wirtschaft.kosten",
@@ -35670,7 +35707,7 @@
      "2026-12-02|k10-master-statzuord#deckung",
      "2026-12-08|k10-gf-statzuord#deckung"
     ],
-    "ancresDeLaVue": 66
+    "ancresDeLaVue": 67
    }
   },
   "tasten-r1": {
@@ -35729,8 +35766,14 @@
      "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
      "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3"
     ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+    "ancresDeLaVue": 1,
+    "candidates": [
+     {
+      "anker": "antrag.",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 164
+     }
+    ]
    },
    "ma-tab:antr": {
     "gestes": [
@@ -36529,7 +36572,14 @@
      "2026-11-28|gf|funktion|chefin-schreibrechte#v3",
      "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung"
     ],
-    "ancresDeLaVue": 76
+    "ancresDeLaVue": 77,
+    "candidates": [
+     {
+      "anker": "schreibrecht.",
+      "datei": "src/legacy/App.jsx",
+      "zeile": 18946
+     }
+    ]
    }
   },
   "teamleiter-schwarzes-brett": {
@@ -37477,8 +37527,7 @@
      "2026-12-15|einsatzleiter|keine-schicht-betroffen|M02-1415#stoerung",
      "2026-12-15|verwaltung|unterweisung-team|B08#woche3"
     ],
-    "ancresDeLaVue": 0,
-    "motif": "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase"
+    "ancresDeLaVue": 1
    },
    "ma-tab:antr": {
     "gestes": [
@@ -37765,12 +37814,12 @@
     "gestes": [
      "2026-11-28|master|funktion|master-personalakte-trennen#v3"
     ],
-    "ancresDeLaVue": 76,
+    "ancresDeLaVue": 77,
     "candidates": [
      {
       "anker": "stammdaten.kombinationen.hinzufuegen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18825
+      "zeile": 18836
      }
     ]
    }
@@ -37949,7 +37998,7 @@
      "2026-11-29|verwaltung|funktion|verwaltung-medizinisch-oeffnen#v3",
      "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3"
     ],
-    "ancresDeLaVue": 76,
+    "ancresDeLaVue": 77,
     "candidates": [
      {
       "anker": "funktionsliste.rueckweg-auf",
@@ -38715,47 +38764,47 @@
      "2026-12-14|lohn|austritt-refus|U310-A#woche3",
      "2026-12-16|verwaltung|austritt-lesen|U310-B#woche3"
     ],
-    "ancresDeLaVue": 76,
+    "ancresDeLaVue": 77,
     "candidates": [
      {
       "anker": "stammdaten.kombinationen.entfernen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18819
+      "zeile": 18830
      },
      {
       "anker": "stammdaten.mitarbeiter-suche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18961
+      "zeile": 18972
      },
      {
       "anker": "stammdaten.kombinationen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18776
+      "zeile": 18787
      },
      {
       "anker": "stammdaten.kombinationen.aktiv",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18805
+      "zeile": 18816
      },
      {
       "anker": "stammdaten.kombinationen.code",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18797
+      "zeile": 18808
      },
      {
       "anker": "stammdaten.kombinationen.erste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18801
+      "zeile": 18812
      },
      {
       "anker": "stammdaten.kombinationen.gueltigab",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18807
+      "zeile": 18818
      },
      {
       "anker": "stammdaten.kombinationen.hinzufuegen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18825
+      "zeile": 18836
      }
     ]
    }
@@ -38767,47 +38816,47 @@
      "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
      "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3"
     ],
-    "ancresDeLaVue": 76,
+    "ancresDeLaVue": 77,
     "candidates": [
      {
       "anker": "stammdaten.mitarbeiter-suche",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18961
+      "zeile": 18972
      },
      {
       "anker": "stammdaten.kombinationen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18776
+      "zeile": 18787
      },
      {
       "anker": "stammdaten.kombinationen.aktiv",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18805
+      "zeile": 18816
      },
      {
       "anker": "stammdaten.kombinationen.code",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18797
+      "zeile": 18808
      },
      {
       "anker": "stammdaten.kombinationen.entfernen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18819
+      "zeile": 18830
      },
      {
       "anker": "stammdaten.kombinationen.erste",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18801
+      "zeile": 18812
      },
      {
       "anker": "stammdaten.kombinationen.gueltigab",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18807
+      "zeile": 18818
      },
      {
       "anker": "stammdaten.kombinationen.hinzufuegen",
       "datei": "src/legacy/App.jsx",
-      "zeile": 18825
+      "zeile": 18836
      }
     ]
    }

@@ -15834,6 +15834,14 @@
    },
    "fehlerDerApp": [
     {
+     "datei": "src/modules/abwesenheit/repository.js:157-161",
+     "befund": "tore.json classe abwesenheitTor.erfassen « lecture sans garde », alors que seriellesRepository(ABWESENHEIT_KEY, kv, { nurLesen: [\"liste\"], wache: torWache(\"abwesenheit\") }) enveloppe erfassen (absent de nurLesen) dans ce même torWache : le Gate Sweep sous-compte une porte d'écriture (même écart que materialRepository.annahmeKorrigieren et datencenterRepository.dokumentSetzen/bearbStatusSetzen, déjà signalés)."
+    },
+    {
+     "datei": "src/modules/notifications/repository.js:1530",
+     "befund": "tore.json classe notificationsRepository.savePushSubscription « lecture sans garde », alors que mitWache(_notificationsRepositoryRoh, torWache(\"meldungen\"), { nurLesen: [\"list\", \"meldungenVomTyp\", \"hatPushSubscription\", \"istPushKetteBereit\"] }) l'enveloppe dans ce même torWache (absente de nurLesen) : même écart d'inventaire."
+    },
+    {
      "datei": "src/modules/notifications/logic.js:292 ; src/modules/kraftstoff/repository.js:2084 ; src/legacy/App.jsx:19395",
      "befund": "La cloche tankbeleg_fehlt adressée au Mitarbeiter (ziel {tab:\"antr\"}) reçoit du registre l'action Dispo « Mitarbeiter erinnern » vers {view:\"fuel\"} ; handleAktion remplace son ziel par celui de l'action et l'onOpen du Mitarbeiter ne lit que z.tab : le bouton principal ne mène nulle part. Le type MA prévu (beleg_fehlt, « Tankbeleg hochladen », logic.js:281) n'est émis que par la démo (notifications/repository.js:154)."
     },

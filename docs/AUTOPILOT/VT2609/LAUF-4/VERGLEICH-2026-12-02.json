@@ -22,7 +22,7 @@
     "C": 0,
     "I": 22,
     "M": 38,
-    "OFFEN": 79
+    "OFFEN": 80
   },
   "offen": 126,
   "ohneGeste": [],
@@ -2310,6 +2310,23 @@
     },
     {
       "id": "2026-12-02|k10-material-todos#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-02|k10-verwaltung-nichtgetragen-experience#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",

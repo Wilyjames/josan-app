@@ -1084,20 +1084,129 @@ export const AUFRUFER = {
  * Les arguments d'un appel. Rend { args, modus, nachlauf?, objekt? } ou
  * { monde } quand le monde ne porte pas l'objet du geste.
  */
-export async function argumenteBauen(torName, eingabe, ctx) {
+// ------------------------------------------------------------
+//  UNE ENTRÉE QUI DÉCRIT SA DONNÉE AU LIEU DE LA PORTER (13.10.2026)
+// ------------------------------------------------------------
+//  Les gestes de contrôle écrivent souvent leur identifiant en PROSE :
+//  « <id de l'Aushang rendu par erstellen> », « {transaktionId} », « <id de la
+//  Zahlung de 350 € posée par zahlungErfassen> ». Mesuré sur le Drehbuch :
+//  1 032 gestes portent au moins une entrée de cette forme, et 426 d'entre eux
+//  se font refuser par la porte avec « Anschlag nicht gefunden », « Transaktion
+//  nicht gefunden » : le banc passait la PHRASE comme identifiant.
+//
+//  CE QUE FAIT L'ÉCRAN, ET DONC CE QUE FAIT LE BANC. Personne ne tape un
+//  identifiant à l'écran : on clique la ligne qu'on vient de créer. Le banc
+//  demande donc à la porte ELLE-MÊME la liste qu'elle tient (sa méthode de
+//  lecture, par convention `uebersicht`, `liste`, `list`, `alle`) et prend le
+//  dernier enregistrement, filtré par ce que la phrase NOMME (un homme M07,
+//  un chantier B05, un montant, un nom entre guillemets). C'est une
+//  inférence du banc, pas une donnée du geste : elle est donc ÉCRITE dans la
+//  preuve (`aufruf.aufgeloest`), pour qu'un relecteur sache quel
+//  enregistrement a été choisi et sur quelle phrase.
+//
+//  ET QUAND RIEN NE RÉPOND : le geste devient NICHT_SPIELBAR avec sa phrase
+//  en motif, jamais MONDE. Le monde ne manque de rien ici ; c'est le GESTE
+//  qui ne nomme pas sa donnée, et c'est à son auteur de la nommer.
+// ------------------------------------------------------------
+const BESCHREIBUNG = /^\s*[<{][^>}]{3,}[>}]\s*$/;
+const LESE_METHODEN = ["uebersicht", "liste", "list", "alle", "laden", "lesen"];
+
+/** Le champ porte-t-il un identifiant ? (`id`, `transaktionId`, `projektId`) */
+const istIdFeld = (k) => /(^|[a-z])Id$|^id$/.test(String(k));
+
+/** Une entrée qui DÉCRIT au lieu de porter : la phrase, ou null. */
+export function beschreibungVon(v) {
+  return typeof v === "string" && BESCHREIBUNG.test(v) ? v.trim() : null;
+}
+
+/** La liste que la porte tient : son tableau le plus fourni, ou null. */
+async function listeDerTor(tor) {
+  const o = tor && tor.objekt;
+  if (!o) return null;
+  for (const m of LESE_METHODEN) {
+    if (typeof o[m] !== "function") continue;
+    let r = null;
+    try { r = await o[m](); } catch { continue; }
+    if (Array.isArray(r)) return r;
+    if (r && typeof r === "object") {
+      const tableaux = Object.values(r).filter(Array.isArray);
+      if (tableaux.length) return tableaux.sort((a, b) => b.length - a.length)[0];
+    }
+  }
+  return null;
+}
+
+/** Ce que la phrase nomme : un homme, un chantier, un montant, un nom. */
+function hinweise(phrase) {
+  const h = {};
+  const m = phrase.match(/M(\d\d)/i); if (m) h.maId = `m${m[1]}`;
+  const b = phrase.match(/B(\d\d)/); if (b) h.baustelle = `B${b[1]}`;
+  const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
+  const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
+  return h;
+}
+
+/** L'enregistrement que la phrase désigne : le dernier qui tient ses indices. */
+function satzWaehlen(liste, phrase) {
+  const h = hinweise(phrase);
+  const passt = (x) => {
+    if (!x || typeof x !== "object") return false;
+    if (h.maId && ![x.mitarbeiterId, x.maId, x.person, x.personId].some((v) => String(v || "").toLowerCase() === h.maId)) return false;
+    if (h.betrag != null) {
+      const b = [x.betrag, x.belegBetrag, x.summe].find((v) => typeof v === "number");
+      if (b == null || Math.round(b * 100) !== Math.round(h.betrag * 100)) return false;
+    }
+    return true;
+  };
+  const candidats = liste.filter(passt);
+  const pool = candidats.length ? candidats : (Object.keys(h).length ? [] : liste);
+  return pool.length ? pool[pool.length - 1] : null;
+}
+
+/** Remplace chaque entrée qui DÉCRIT un identifiant par l'identifiant réel.
+ *  Rend { eingabe, aufgeloest[], offen[] } : `offen` nomme ce qui n'a pas pu
+ *  se résoudre, et c'est au geste qu'il manque, pas au monde. */
+export async function beschreibungenAufloesen(eingabe, ctx) {
   const e = eingabe || {};
-  if (Array.isArray(e.aufruf)) return { args: gabaritAufloesen(e.aufruf, ctx), modus: "explizit" };
+  const aufgeloest = []; const offen = [];
+  let liste = null; let gelesen = false;
+  const sortie = { ...e };
+  for (const [k, v] of Object.entries(e)) {
+    const phrase = beschreibungVon(v);
+    if (!phrase || !istIdFeld(k)) continue;
+    if (!gelesen) { liste = await listeDerTor(ctx && ctx.tor); gelesen = true; }
+    const satz = liste && liste.length ? satzWaehlen(liste, phrase) : null;
+    const id = satz && (satz.id ?? satz.key ?? satz.sid);
+    if (id == null) { offen.push({ feld: k, phrase }); continue; }
+    sortie[k] = id;
+    aufgeloest.push({ feld: k, phrase, gewaehlt: id, ausListe: liste.length });
+  }
+  return { eingabe: sortie, aufgeloest, offen };
+}
+
+export async function argumenteBauen(torName, eingabe, ctx) {
+  const brut = eingabe || {};
+  if (Array.isArray(brut.aufruf)) return { args: gabaritAufloesen(brut.aufruf, ctx), modus: "explizit" };
+  // Une entrée qui DÉCRIT son identifiant au lieu de le porter se résout sur
+  // la liste que la porte tient elle-même (voir au-dessus). Ce que le banc a
+  // choisi est écrit dans la preuve ; ce qu'il n'a pas pu choisir rend le
+  // geste injouable, avec sa phrase.
+  const aufl = await beschreibungenAufloesen(brut, ctx);
+  if (aufl.offen.length)
+    return { unspielbar: `l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : ${aufl.offen.map((o) => `${o.feld} = ${o.phrase}`).join(" ; ")}`,
+      modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+  const e = aufl.eingabe;
   const a = AUFRUFER[torName];
   if (a) {
     const r = await a(e, ctx);
-    if (r.monde) return { monde: r.monde, modus: "adaptateur" };
-    if (r.unspielbar) return { unspielbar: r.unspielbar, modus: "adaptateur" };
-    return { ...r, modus: "adaptateur" };
+    if (r.monde) return { monde: r.monde, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+    if (r.unspielbar) return { unspielbar: r.unspielbar, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+    return { ...r, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
   }
   // La fonction BRUTE, pas l'enveloppe que `torAufloesen` rend : c'est elle
   // qui porte les noms des paramètres.
   const roh = ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
   const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
-  if (nachSig) return { args: nachSig, modus: "signature" };
-  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(e, ctx), ctx))], modus: "objet" };
+  if (nachSig) return { args: nachSig, modus: "signature", aufgeloest: aufl.aufgeloest };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(e, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
 }
