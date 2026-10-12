@@ -2145,7 +2145,16 @@
       "torOrt": "src/lib/dokument/ablage.js:516",
       "eingabe": {
         "weg": "Wochenplan 14.12-20.12.26 › Kasten VT2609-B08 Heidelberg › Akte › Kontrolle vorbereiten",
-        "essai": "le même brouillon envoyé à la porte sous la session du Qualitätsmanagement"
+        "essai": "le même brouillon envoyé à la porte sous la session du Qualitätsmanagement",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:dokumente"
+          },
+          "hinweis": "la porte écrit la clef « state:dokumente » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -2205,9 +2214,10 @@
       "rezept": {
         "familie": "kontrolle-refus",
         "anker": [
-          "kvb-ohne-recht",
-          "kontrolle.schon-da"
-        ]
+          "kontrolle.vorbereiten"
+        ],
+        "ankerQuelle": "KontrolleVorbereiten.jsx:451",
+        "schirm": "plan › kontrolle-vorbereiten"
       }
     },
     {
