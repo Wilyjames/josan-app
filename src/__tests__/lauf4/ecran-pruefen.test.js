@@ -74,6 +74,15 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
       .toMatch(/essai par la base : un PATCH ou un DELETE sans filtre/);
     // un refus par le mois clos ou le motif manquant se prouve par l'interface seule
     expect(fautes({ ...refus, kontrollen: ["CLOSED MONTH"], rezept: { schirm: "loehne", anker: ["lohn.speichern"] } })).toBe("");
+    // ET LE GABARIT DE LA PORTE FERME LA FAUTE (demande de la phase F du
+    // 12.10) : un essai interdit engendré n'hérite pas de l'ancre du geste de
+    // scénario, mais le gabarit qui DÉCLARE sa porte la porte.
+    const kat = new Map([["rz-l", { familie: "rz-l", toren: ["lohnRepository.speichern"], schritte: [{ klick: "lohn.speichern" }] }]]);
+    const essai = { ...refus, kontrollen: ["CLOSED MONTH"], tor: "lohnRepository.speichern", rezept: { schirm: "loehne" } };
+    expect(fautes(essai)).toMatch(/sans ancre d'action/);
+    expect(pruefeGesteAmSchirm({ ...BON, ...essai }, { katalog: kat })).toEqual([]);
+    // la faute nomme désormais les trois sources, pour que le lot sache quoi écrire
+    expect(fautes(essai)).toMatch(/ni rezept\.schritte, ni rezept\.anker, ni le gabarit d'une famille ou d'une porte/);
   });
 
   it("④ un geste écarté avec son motif ne porte aucune faute ; sans motif, le schéma le refuse", () => {

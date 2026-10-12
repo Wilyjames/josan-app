@@ -1,0 +1,11 @@
+{
+  "familie": "rz-abschluss-schliessen",
+  "schirm": "lohnmonat",
+  "braucht": ["monat"],
+  "toren": ["abschlussRepository.schliessen"],
+  "schritte": [
+    { "warte": "lohn-abschluss-schliessen" },
+    { "klick": "lohn-abschluss-schliessen" }
+  ],
+  "anmerkung": "src/modules/abschluss/components/MonatsAbschluss.jsx:313, bouton « Monat schließen », data-anker=\"lohn-abschluss-schliessen\" ; l'écran est lohnmonat (confirmé par l'inventaire des 68 vues)."
+}

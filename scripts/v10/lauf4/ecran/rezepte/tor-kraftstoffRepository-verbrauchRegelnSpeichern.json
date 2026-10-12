@@ -1,0 +1,14 @@
+{
+  "familie": "tor-kraftstoffRepository-verbrauchRegelnSpeichern",
+  "schirm": "fuel",
+  "braucht": ["schwelleProzent"],
+  "toren": ["kraftstoffRepository.verbrauchRegelnSpeichern"],
+  "schritte": [
+    { "klick": "kraftstoff.leitstand", "nav": true },
+    { "klick": "kraftstoff.reiter-verbrauch", "nav": true },
+    { "warte": "kraftstoff.verbrauch-schwelle" },
+    { "fuelle": "kfv-schwelle-feld", "wert": "$eingabe.schwelleProzent" },
+    { "klick": "kraftstoff.verbrauch-schwelle-speichern" }
+  ],
+  "anmerkung": "Kraftstoff (vue fuel) › Leitstand › 📈 Verbrauch › Alarmschwelle › Speichern. Ancres : kraftstoff.leitstand = barre extérieure de KraftstoffFuelView, src/legacy/App.jsx:14711 (volet par défaut pour master/chefin/kraftstoff, l.14651 et 14656 : le clic ne change rien, il rend le chemin sûr) ; kraftstoff.reiter-verbrauch = volet 📈 du Leitstand, src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:104 (rendu VerbrauchWoche l.118) ; kraftstoff.verbrauch-schwelle = bloc du seuil, src/modules/kraftstoff/components/VerbrauchWoche.jsx:89 (rendu toujours, l.184) ; kfv-schwelle-feld = id de l'input du seuil, VerbrauchWoche.jsx:92 (unique dans src/) ; kraftstoff.verbrauch-schwelle-speichern = bouton Speichern, VerbrauchWoche.jsx:96, fermé tant que le champ est vide (l.97), qui appelle kraftstoffRepository.verbrauchRegelnSpeichern({schwelleProzent}) l.80. Aucun objet à viser : un seul seuil pour toute la maison. Recette de la maison : scripts/v10/abdeckung-455/lot-h2-kraftstoff.mjs:24-81 (vue fuel, klick kraftstoff.reiter-verbrauch, champ de kraftstoff.verbrauch-schwelle, klick kraftstoff.verbrauch-schwelle-speichern)."
+}

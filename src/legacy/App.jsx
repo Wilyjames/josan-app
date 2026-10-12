@@ -18932,7 +18932,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               <label key={r} className="lbl" style={{display:"flex",gap:4,alignItems:"center",margin:0}}>
                 {/* Q9 (03.09, Wilfrid) : les profils qui changent les droits gardent
                     le leur la ou le standard les porte — plus seulement l Administrator. */}
-                <input type="checkbox" disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}
+                <input type="checkbox" data-anker={"schreibrecht."+b+"."+r} disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}

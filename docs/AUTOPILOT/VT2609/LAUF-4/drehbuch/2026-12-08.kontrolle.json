@@ -78,7 +78,15 @@
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -212,7 +220,15 @@
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -372,7 +388,15 @@
      ]
     },
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -516,7 +540,15 @@
      ]
     },
     "von": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -672,7 +704,15 @@
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
     "schreibRechte": null,
-    "now": "2026-12-08T07:30:00.000Z"
+    "now": "2026-12-08T07:30:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -801,7 +841,15 @@
     "drole": "mitarbeiter",
     "akteur": "Marco Lenz",
     "schreibRechte": null,
-    "now": "2026-12-08T07:30:00.000Z"
+    "now": "2026-12-08T07:30:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -946,7 +994,9 @@
    "eingabe": {
     "bereich": "erfahrung",
     "rolle": "chefin",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.erfahrung.chefin",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -988,7 +1038,15 @@
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Bettina Rau",
-    "drole": "chefin"
+    "drole": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1062,7 +1120,15 @@
      ]
     },
     "von": "Bettina Rau",
-    "drole": "chefin"
+    "drole": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1127,7 +1193,15 @@
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Bettina Rau",
-    "drole": "chefin"
+    "drole": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1191,7 +1265,9 @@
    "eingabe": {
     "bereich": "erfahrung",
     "rolle": "chefin",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.erfahrung.chefin",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1237,7 +1313,9 @@
    "eingabe": {
     "bereich": "koordination",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.koordination.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1278,7 +1356,15 @@
     "id": "vt2609-bericht-einsatzleiter-02",
     "anlageId": "file-vt2609-lage-b05",
     "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1341,7 +1427,15 @@
    "tor": "koordinationRepository.berichtArchivieren",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1405,7 +1499,15 @@
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1468,7 +1570,15 @@
    "tor": "koordinationRepository.berichtLoeschen",
    "eingabe": {
     "id": "vt2609-bericht-statistiker-01",
-    "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht"
+    "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1538,7 +1648,15 @@
     "clientRequestId": "r-vt2609-bericht-einsatzleiter-01",
     "baustelle": "VT2609-B05",
     "sid": "",
-    "anlagen": []
+    "anlagen": [],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1603,7 +1721,15 @@
     "id": "vt2609-bericht-lohn-01",
     "status": "in_bearbeitung",
     "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1667,7 +1793,15 @@
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "grund": "Bericht ist noch in Bearbeitung",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1736,7 +1870,15 @@
     "sid": null,
     "baustelle": "VT2609-B04",
     "besitzer": "material",
-    "text": "Material nicht bereit"
+    "text": "Material nicht bereit",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1796,7 +1938,15 @@
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
-    "wer": "Marek Wolf"
+    "wer": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1862,7 +2012,15 @@
     "text": "Tankbeleg fehlt",
     "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
     "wer": "Marek Wolf",
-    "ziel": "fuel"
+    "ziel": "fuel",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1929,7 +2087,15 @@
     "baustelle": "VT2609-B02",
     "besitzer": "lnb",
     "text": "LN fehlt",
-    "abdruck": "ln_fehlt|1|orange"
+    "abdruck": "ln_fehlt|1|orange",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1989,7 +2155,15 @@
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
-    "wer": "Marek Wolf"
+    "wer": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2048,7 +2222,15 @@
    "tor": "koordinationRepository.todoLoeschen",
    "eingabe": {
     "id": "vt2609-aufg-lohn-01",
-    "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht"
+    "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2111,7 +2293,15 @@
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "von": "teamleiter",
-    "text": "Bitte die Bestätigung von M04 bis Montag nachreichen."
+    "text": "Bitte die Bestätigung von M04 bis Montag nachreichen.",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2173,7 +2363,15 @@
    "tor": "koordinationRepository.todoOrganisation",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
-    "organisationDeadline": "2026-11-30T00:00:00.000Z"
+    "organisationDeadline": "2026-11-30T00:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2234,7 +2432,15 @@
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
    "eingabe": {
-    "id": "vt2609-aufg-einsatzleiter-01"
+    "id": "vt2609-aufg-einsatzleiter-01",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2297,7 +2503,15 @@
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "wer": "chefin",
-    "grund": "Frist vom 30.11. war mit dem Wochenplan nicht abgestimmt"
+    "grund": "Frist vom 30.11. war mit dem Wochenplan nicht abgestimmt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2361,7 +2575,15 @@
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
     "wer": "chefin",
-    "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch"
+    "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2433,7 +2655,15 @@
     "mitwirkende": [],
     "dateien": [],
     "quelle": "zugewiesen",
-    "zugewiesenVon": "teamleiter"
+    "zugewiesenVon": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2497,7 +2727,15 @@
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "status": "erledigt",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2563,7 +2801,15 @@
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
-    "notiz": "Alle kritischen Schichten der Woche sind bestätigt."
+    "notiz": "Alle kritischen Schichten der Woche sind bestätigt.",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2627,7 +2873,15 @@
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
     "wer": "Marek Wolf",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2693,7 +2947,15 @@
     "drole": "einsatzleiter",
     "akteur": "Marek Wolf",
     "schreibRechte": null,
-    "now": "2026-12-08T07:30:00.000Z"
+    "now": "2026-12-08T07:30:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2755,7 +3017,15 @@
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
     "akteur": "Marek Wolf",
     "drole": "einsatzleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2815,7 +3085,9 @@
    "eingabe": {
     "bereich": "koordination",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.koordination.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3125,7 +3397,15 @@
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
     "akteur": "Marco Lenz",
     "drole": "teamleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3238,7 +3518,15 @@
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3384,7 +3672,15 @@
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3536,7 +3832,15 @@
     "grund": "",
     "akteur": "Marco Lenz",
     "drole": "teamleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3593,7 +3897,15 @@
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
     "akteur": "Marco Lenz",
     "drole": "teamleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3735,7 +4047,15 @@
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
     "akteur": "Marco Lenz",
     "drole": "mitarbeiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3935,12 +4255,20 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
-   "tor": "lehrenRepository.lehreSchliessen",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"

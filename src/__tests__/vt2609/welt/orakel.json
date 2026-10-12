@@ -3847,6 +3847,953 @@
       "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
     }
   },
+  "tagesZaehler": {
+    "_": "Ce que les deux compteurs doivent montrer CHAQUE jour de la fenêtre : le compte du jour, le cumul depuis le premier jour, les heures, et les hommes concernés. Lecture pure des deux dépôts, répartis par leur date ; aucun identifiant tiré n'y entre.",
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "tage": {
+      "2026-11-26": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 4,
+          "kumuliert": 4,
+          "stunden": 16,
+          "stundenKumuliert": 16,
+          "maIds": [
+            "m01",
+            "m03",
+            "m05",
+            "m10"
+          ],
+          "geprueft": 4
+        }
+      },
+      "2026-11-27": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 11,
+          "kumuliert": 15,
+          "stunden": 44,
+          "stundenKumuliert": 60,
+          "maIds": [
+            "m02",
+            "m04",
+            "m06",
+            "m07",
+            "m08",
+            "m09",
+            "m11",
+            "m12",
+            "m13",
+            "m14",
+            "m15"
+          ],
+          "geprueft": 11
+        }
+      },
+      "2026-11-28": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-11-29": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-11-30": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 0,
+          "stunden": 0,
+          "stundenKumuliert": 0,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-01": {
+        "schulungen": {
+          "neu": 3,
+          "kumuliert": 3,
+          "stunden": 24,
+          "stundenKumuliert": 24,
+          "maIds": [
+            "m02",
+            "m03",
+            "m12"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-02": {
+        "schulungen": {
+          "neu": 6,
+          "kumuliert": 9,
+          "stunden": 48,
+          "stundenKumuliert": 72,
+          "maIds": [
+            "m01",
+            "m06",
+            "m11",
+            "m13",
+            "m14",
+            "m15"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 60,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-03": {
+        "schulungen": {
+          "neu": 1,
+          "kumuliert": 10,
+          "stunden": 8,
+          "stundenKumuliert": 80,
+          "maIds": [
+            "m09"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 12,
+          "kumuliert": 27,
+          "stunden": 48,
+          "stundenKumuliert": 108,
+          "maIds": [
+            "m01",
+            "m02",
+            "m04",
+            "m05",
+            "m06",
+            "m07",
+            "m08",
+            "m10",
+            "m11",
+            "m12",
+            "m13",
+            "m15"
+          ],
+          "geprueft": 12
+        }
+      },
+      "2026-12-04": {
+        "schulungen": {
+          "neu": 5,
+          "kumuliert": 15,
+          "stunden": 40,
+          "stundenKumuliert": 120,
+          "maIds": [
+            "m04",
+            "m05",
+            "m07",
+            "m08",
+            "m10"
+          ],
+          "themen": [
+            "Sicherheitsunterweisung (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 28,
+          "stunden": 4,
+          "stundenKumuliert": 112,
+          "maIds": [
+            "m09"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-05": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 28,
+          "stunden": 0,
+          "stundenKumuliert": 112,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-06": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 28,
+          "stunden": 0,
+          "stundenKumuliert": 112,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-07": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 29,
+          "stunden": 4,
+          "stundenKumuliert": 116,
+          "maIds": [
+            "m03"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-08": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 30,
+          "stunden": 4,
+          "stundenKumuliert": 120,
+          "maIds": [
+            "m14"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-09": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 30,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-10": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 31,
+          "stunden": 4,
+          "stundenKumuliert": 124,
+          "maIds": [
+            "m14"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-11": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 2,
+          "kumuliert": 33,
+          "stunden": 8,
+          "stundenKumuliert": 132,
+          "maIds": [
+            "m03",
+            "m11"
+          ],
+          "geprueft": 2
+        }
+      },
+      "2026-12-12": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 33,
+          "stunden": 0,
+          "stundenKumuliert": 132,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-13": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 33,
+          "stunden": 0,
+          "stundenKumuliert": 132,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-14": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 15,
+          "stunden": 0,
+          "stundenKumuliert": 120,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 1,
+          "kumuliert": 34,
+          "stunden": 4,
+          "stundenKumuliert": 136,
+          "maIds": [
+            "m09"
+          ],
+          "geprueft": 1
+        }
+      },
+      "2026-12-15": {
+        "schulungen": {
+          "neu": 4,
+          "kumuliert": 19,
+          "stunden": 32,
+          "stundenKumuliert": 152,
+          "maIds": [
+            "m04",
+            "m06",
+            "m09",
+            "m10"
+          ],
+          "themen": [
+            "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
+          ]
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 34,
+          "stunden": 0,
+          "stundenKumuliert": 136,
+          "maIds": [],
+          "geprueft": 0
+        }
+      },
+      "2026-12-16": {
+        "schulungen": {
+          "neu": 0,
+          "kumuliert": 19,
+          "stunden": 0,
+          "stundenKumuliert": 152,
+          "maIds": [],
+          "themen": []
+        },
+        "buero": {
+          "neu": 0,
+          "kumuliert": 34,
+          "stunden": 0,
+          "stundenKumuliert": 136,
+          "maIds": [],
+          "geprueft": 0
+        }
+      }
+    },
+    "summe": {
+      "tage": 21,
+      "schulungen": 19,
+      "schulungenImDepot": 19,
+      "schulungStunden": 152,
+      "bueroTage": 34,
+      "bueroTageImDepot": 34,
+      "bueroStunden": 136,
+      "ausserhalbDerPeriode": {
+        "schulungen": 0,
+        "buero": 0
+      }
+    },
+    "jeMitarbeiter": {
+      "m01": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m02": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m03": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m04": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m05": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m06": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m07": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m08": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m09": {
+        "schulungen": 2,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m10": {
+        "schulungen": 2,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m11": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m12": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m13": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      },
+      "m14": {
+        "schulungen": 1,
+        "bueroTage": 3,
+        "bueroStunden": 12
+      },
+      "m15": {
+        "schulungen": 1,
+        "bueroTage": 2,
+        "bueroStunden": 8
+      }
+    }
+  },
+  "woche2027": {
+    "_": "La semaine de 2027 du nouvel Auftrag : son contenu lu dans la planification, et la preuve que pas un euro de 2026 n'en vient. Le zéro tient par l'ÉTAT des Schichten (planifiées, pas constatées), par le MOIS (janvier 2027 n'est pas un mois de paie du lauf) et par l'ANNÉE (l'ancre de la Rentabilität est le dernier jour du lauf). Lecture pure.",
+    "auftrag": {
+      "key": "B08",
+      "name": "VT2609-B08 Ludwigshafen",
+      "anr": "A9001008",
+      "budget": 14500,
+      "leistungszeitraum": {
+        "von": "2027-01-04",
+        "bis": "2027-01-08"
+      },
+      "team": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ]
+    },
+    "inhalt": {
+      "woche": "04.01-10.01.27",
+      "existiert": true,
+      "kaesten": 4,
+      "schichten": 20,
+      "jeMannUndFunktion": {
+        "m04|250 BAE": 5,
+        "m06|250 BAE": 5,
+        "m09|250 BAE": 5,
+        "m10|200 ARB": 5
+      },
+      "maenner": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ],
+      "zeiten": [
+        "06:00-18:00"
+      ],
+      "nettoMinuten": 13200,
+      "bestaetigt": 0,
+      "durchgefuehrt": 0,
+      "baustellen": [
+        "VT2609-B08 Ludwigshafen"
+      ]
+    },
+    "nullEuro": {
+      "ausDemZustand": {
+        "monat": "2027-01",
+        "zeilen": 0,
+        "brutto": 0,
+        "regel": "une ligne de paie naît d'un Einsatz CONSTATÉ : ces vingt Schichten ne sont ni confirmées ni constatées"
+      },
+      "ausDemMonat": {
+        "monateDesLaufs": [
+          "2026-11",
+          "2026-12"
+        ],
+        "januarImLauf": false
+      },
+      "ausDemJahr": {
+        "einsaetzeInDerMaterie": 20,
+        "zeilenDerRentabilitaet": 7,
+        "baustellenDerRentabilitaet": [
+          "VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern"
+        ],
+        "neueBaustelleHatZeile": false
+      }
+    }
+  },
+  "verriegelungFamilie": {
+    "_": "Chaque porte qui écrit de l'argent, jouée DEUX fois : le même geste daté dans le mois CLOS (novembre, clos depuis le 03.12) où la garde doit mordre, puis dans le mois OUVERT (décembre) où elle doit laisser passer. Chaque essai rend les clés du dépôt qui ont bougé : « accepté » sans écriture ne prouve pas que la porte a été vue, et ne compte donc pas pour un trou.",
+    "geschlossen": {
+      "tag": "2026-11-20",
+      "monat": "2026-11",
+      "woche": "23.11-29.11.26"
+    },
+    "offen": {
+      "tag": "2026-12-14",
+      "monat": "2026-12",
+      "woche": "07.12-13.12.26"
+    },
+    "pforten": {
+      "buero": {
+        "porte": "bueroRepository.eintragen",
+        "was": "un Bürotag rattrapé",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Büro-Monat 2026-11 ist geschlossen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:buero",
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:eventlog_tag_2026-12-14"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "zeitbefund": {
+        "porte": "zeitbefundRepository.istSetzen",
+        "was": "l'IST d'une Schicht du mois",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:ist",
+            "state:zeitbefunde"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "fuhrpark": {
+        "porte": "fuhrparkRepository.kfzKostenSpeichern",
+        "was": "un coût de véhicule daté",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:fuhrpark"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "material": {
+        "porte": "materialRepository.verbrauchBuchen",
+        "was": "la consommation d'un article sur une Schicht",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist geschlossen — Verbrauch erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:material"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "kraftstoff": {
+        "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
+        "was": "un justificatif de carburant daté",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:fuelreq"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "durchfuehrung": {
+        "porte": "durchfuehrungRepository.setzen",
+        "was": "constater une Schicht, SANS motif",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
+      },
+      "durchfuehrungMitGrund": {
+        "porte": "durchfuehrungRepository.setzen (notiz)",
+        "was": "le MÊME constat, avec un rôle permis ET un motif écrit",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      },
+      "bestaetigung": {
+        "porte": "bestaetigungRepository.antwort",
+        "was": "confirmer une Schicht",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:conf2",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:conf2",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      },
+      "planung": {
+        "porte": "planungRepository.writeWeek",
+        "was": "réécrire une semaine, avec un changement réel",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "plan:week:23.11-29.11.26"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "plan:week:07.12-13.12.26"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
+      }
+    },
+    "monate": {
+      "2026-11": true,
+      "2026-12": false
+    },
+    "schichten": {
+      "2026-11": {
+        "datum": "2026-11-26",
+        "name": "Jonas Weber",
+        "baustelle": "VT2609-B05 Darmstadt"
+      },
+      "2026-12": {
+        "datum": "2026-12-03",
+        "name": "Emre Kaya",
+        "baustelle": "VT2609-B05 Darmstadt"
+      }
+    },
+    "klassen": {
+      "verriegelt": {
+        "was": "refusent dans le mois clos ET laissent passer dans le mois ouvert, écriture prouvée des deux côtés",
+        "pforten": [
+          "buero",
+          "zeitbefund",
+          "fuhrpark",
+          "material",
+          "kraftstoff",
+          "durchfuehrung"
+        ]
+      },
+      "dienstTuer": {
+        "was": "passent dans le mois clos PARCE QUE l'app le prévoit : rôle permis et motif écrit, la correction entrant comme Nachtrag (durchfuehrung/abschluss.js:132-137). Règle lue, pas déduite.",
+        "pforten": [
+          "durchfuehrungMitGrund"
+        ]
+      },
+      "ohneVerriegelung": {
+        "was": "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
+        "pforten": [
+          "bestaetigung",
+          "planung"
+        ]
+      },
+      "nichtBeweisbar": {
+        "was": "acceptent sans rien écrire : la porte n'est pas prouvée vue, et cela ne compte pas pour un trou",
+        "pforten": []
+      },
+      "beidseitigAbgelehnt": {
+        "was": "refusent AUSSI dans le mois ouvert : leur refus ne prouve rien du verrou du mois",
+        "pforten": []
+      }
+    },
+    "summe": {
+      "verriegelt": 6,
+      "dienstTuer": 1,
+      "ohneVerriegelung": 2,
+      "nichtBeweisbar": 0,
+      "beidseitigAbgelehnt": 0
+    }
+  },
+  "lohnZeilen": {
+    "_": "Le nombre de LIGNES que `berechneLohnMonat` rend par mois, contre la taille de Stammdaten. Une ligne naît d'un Einsatz, pas d'une fiche : c'est ce que l'écran Lohn doit montrer.",
+    "stammdaten": 120,
+    "genannteMitarbeiter": 15,
+    "monate": {
+      "2026-11": {
+        "zeilen": 15,
+        "ohneSatz": 0,
+        "aufNull": 0,
+        "maIds": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "m15"
+        ]
+      },
+      "2026-12": {
+        "zeilen": 15,
+        "ohneSatz": 0,
+        "aufNull": 0,
+        "maIds": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "m15"
+        ]
+      }
+    }
+  },
   "k7Konflikt": {
     "_": "Les gestes d'argent de K7 lus dans ses fichiers par la règle du sol. `gesten` sont ceux qui contredisent le sol, `ausserhalb` ceux qui le jouent (un plan dont la semaine est hors fenêtre). Aucun monde n'est bâti : c'est une lecture.",
     "entschieden": "mon sol fait foi, K7 déplace",

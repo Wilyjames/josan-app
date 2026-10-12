@@ -109,9 +109,12 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
     // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
     // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    expect(namen.length).toBe(14550);
-    expect(ok).toBe(13829);
-    expect(refus).toBe(721);
+    // 13.10 · train 3 (33caaf404, dix-sept branches, +11 gestes au Drehbuch) :
+    // 14 622 noms, recompte indépendant au train — les lots ne recalibrent pas
+    // ce compteur dans leurs branches, il se recalibre à la pose.
+    expect(namen.length).toBe(14622);
+    expect(ok).toBe(13898);
+    expect(refus).toBe(724);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
@@ -152,7 +155,12 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2653); // 12.10 tard : le train des conversions (K5/K6/K10, recettes posees)
-    expect(r.nurTrocken).toBe(7); // 12.10 tard : les a-blanc tombent de 101 a 6, meme compte que joubar
+    // 13.10 · K16 (renfort conversion) : +60. Les soixante lecteurs d'écran P5 des
+    // 30.11, 01.12 et 02.12 étaient écartés au motif « P5-A-OUVRIR.json : ouverture
+    // null pour les 42 écrans » ; ce motif est PÉRIMÉ (p5.mjs ouvre par la table de
+    // l'app, src/diagnose/schirme-nach-abbildung.json, et les 60 y ont une porte).
+    // Rouverts, ils sont jouables, et le compte monte d'exactement soixante.
+    expect(r.spielbar).toBe(2751); // 13.10 train 3 : K16 (+60, motif P5-A-OUVRIR périmé) ET M7 (+7, les nurTrocken relus)
+    expect(r.nurTrocken).toBe(0); // 13.10 (M7, recompte indépendant) : les sept derniers à-blanc sont tombés
   });
 });
