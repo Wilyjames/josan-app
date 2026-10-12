@@ -2462,11 +2462,21 @@
    ],
    "text": "Le Master rouvre octobre pour une correction de facture, novembre restant clos : l'etat dont le constat A a besoin, un mois ouvert AVANT un mois clos",
    "rezept": {
-    "familie": "monat-oeffnen",
-    "anker": [
-     "master-mois-reouvrir",
-     "verlauf.liste"
-    ]
+    "schirm": "lohnmonat",
+    "schritte": [
+     {
+      "klick": "master-mois-reouvrir",
+      "nav": true
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "ankerVorschlag": [
+     "master-mois-reouvrir"
+    ],
+    "quelle": "inventaire BE|master|master-mois-reouvrir « Lohn-Monat › Monat wieder öffnen » ; MonatsAbschluss.jsx (l écran, appel a :229) ne porte aucune ancre, le nom reste a resoudre",
+    "familie": "monat-oeffnen"
    }
   },
   {
@@ -2655,9 +2665,16 @@
    "text": "Le LN-Management rattache RE-VT2609-9005 avec un Leistungszeitraum du 28.10 au 30.11 : le verrou ne juge que le debut, dans octobre ouvert, et laisse l'argent se poser sur une periode qui finit dans novembre clos. C'est le constat A, joue tel que l'app se comporte",
    "rezept": {
     "familie": "rechnung-zeitraum-ueber-abschluss",
-    "anker": [
-     "lnb-rechnung-abgleich"
-    ]
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-rechnung-manuel-zeitraum-anr"
+     }
+    ],
+    "ankerVorschlag": [
+     "lnb-rechnung-manuel-zeitraum-anr"
+    ],
+    "quelle": "inventaire BE|lnb|lnb-rechnung-manuel-zeitraum-anr, qui nomme la commande entiere « Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben ». Ni le champ de la Nummer ni le bouton ne sont nommes, ni dans le code (App.jsx:16585 par auditZuordnung, BstManuell:16493) ni dans l inventaire : la recette ne les ecrit donc pas, les valeurs restent dans eingabe"
    }
   },
   {
@@ -2824,9 +2841,19 @@
    "text": "Le chemin de retour est joue aussitot : la Zuordnung du constat est retiree avec son motif, pour que le constat soit mesure sans changer un seul chiffre du lauf",
    "rezept": {
     "familie": "rechnung-zuordnung-aufheben",
-    "anker": [
-     "lnb-rechnung-abgleich"
-    ]
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-rechnung-manuel-zeitraum-anr"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "ankerVorschlag": [
+     "lnb-rechnung-manuel-zeitraum-anr"
+    ],
+    "quelle": "meme fonction de l inventaire, qui couvre « aufheben » ; l ecran appelle rechnungRepository.aufheben a BaustellenPostfach.jsx:948 derriere une boite de question, sans ancre sur le bouton"
    }
   },
   {
@@ -3004,11 +3031,21 @@
    ],
    "text": "Le Master referme octobre : le monde du lauf est rendu tel qu'il etait, et seuls le Verlauf et le constat gardent le passage",
    "rezept": {
-    "familie": "monat-schliessen",
-    "anker": [
-     "master-mois-reouvrir",
-     "verlauf.liste"
-    ]
+    "schirm": "lohnmonat",
+    "schritte": [
+     {
+      "klick": "lohn-abschluss-schliessen",
+      "nav": true
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "ankerVorschlag": [
+     "lohn-abschluss-schliessen"
+    ],
+    "quelle": "inventaire BE|lohn|lohn-abschluss-schliessen « Monatsabschluss › fermer le mois (photo) » ; l inventaire ne le donne qu au profil lohn, le Master voit la meme vue ; MonatsAbschluss.jsx (appel a :190) ne porte aucune ancre",
+    "familie": "monat-schliessen"
    }
   },
   {
@@ -3203,9 +3240,16 @@
    },
    "rezept": {
     "familie": "rechnung-zeitraum-tabellen",
-    "anker": [
-     "lnb-rechnung-abgleich"
-    ]
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-rechnung-manuel-zeitraum-anr"
+     }
+    ],
+    "ankerVorschlag": [
+     "lnb-rechnung-manuel-zeitraum-anr"
+    ],
+    "quelle": "meme commande que le geste de 09:20 : l ecran est le meme, c est le chemin d ecriture qui change (tables au lieu du magasin)"
    }
   },
   {
