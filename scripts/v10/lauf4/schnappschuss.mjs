@@ -662,7 +662,17 @@ export function mitBancVergleichen(staging, banc) {
 // ------------------------------------------------------------
 /** Un chemin dans le dépôt ? (les valeurs n'y vont jamais) */
 export function imDepot(p) {
-  const a = resolve(p).toLowerCase(); const r = RACINE.toLowerCase();
+  const s = String(p); const r = RACINE.toLowerCase();
+  // La règle de la lettre de lecteur (quittance 5, seul rouge sur 31 187) :
+  // un chemin qui PORTE une lettre (`C:`, `D:`) est absolu par nature —
+  // `resolve()` d'un autre système (Linux) le recollerait SOUS la racine et
+  // le ferait passer pour « dans le dépôt ». Il ne l'est que si la racine
+  // porte la même lettre et tout le préfixe.
+  if (/^[A-Za-z]:[\\/]/.test(s)) {
+    const a = s.replace(/\//g, sep).toLowerCase();
+    return a === r || a.startsWith(r + sep);
+  }
+  const a = resolve(s).toLowerCase();
   return a === r || a.startsWith(r + sep) || a.startsWith(r + "/");
 }
 
