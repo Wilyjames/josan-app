@@ -647,6 +647,12 @@ export async function varianteK7Spielen() {
   await alsAkteur(AKTEURE.statistiker, () => statistikRepository.zuordnungSetzen({
     kostenId: `fuhrpark:${neu.id}`, status: "manuell", baustelle: baustelleName(k7.kfz.baustelle),
     akteur: AKTEURE.statistiker.name, drole: "statistiker", datum: k7.kfz.datum, kategorie: "frei" }));
-  out.rechnung = k7.rechnung.nr; out.kfz = neu.id;
+  // 12.10.2026 au soir — L'ORACLE NE PORTE PLUS L'ID DU KFZ. `kfzKostenSpeichern` TIRE son id
+  // (uuid) : trois dérivations rendaient trois valeurs, et un oracle qui porte un nombre qui n'est
+  // pas un fait salit chaque diff sans qu'aucun banc ne le compare. L'id reste utilisé au vol pour
+  // l'affectation ci-dessus ; ce qui entre dans l'oracle, ce sont les FAITS de la ligne.
+  out.rechnung = k7.rechnung.nr;
+  out.kfz = { art: k7.kfz.art, betrag: k7.kfz.betrag, datum: k7.kfz.datum,
+    kennzeichen: kz, zugeordnet: baustelleName(k7.kfz.baustelle), idGezogen: true };
   return out;
 }
