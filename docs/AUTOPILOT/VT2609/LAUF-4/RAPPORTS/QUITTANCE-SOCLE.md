@@ -843,3 +843,53 @@ innocente.
 
 Ce qui tient sans réserve : le rouge était réel, déterministe, et la composition de la §22
 l'aurait caché.
+
+## 25. Quittance 10 — tête `cddcb027d` : un rouge réparé, un rouge nouveau
+
+Passage complet unique, arbre vérifié à 0 modif, build fait, `npm ci` exit 0, lock inchangé.
+Tête réelle `cddcb027d` (21:39:34, « Porte 5, section 5 : les 95 fiches FIT »).
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **1 rouge, 2241 verts, 3 sautés** (2245) |
+| Essais | **1 rouge, 31 473 verts, 9 sautés** (31 483) |
+| Durée | 687,37 s |
+
+`konversion-1-7` est **réparé** : le correctif `24835ed67` (la loi du banc apprend que le profil
+`gf` joue sous `p-rolle-chefin`) tient, le fichier ne figure plus parmi les rouges.
+
+### Le rouge nouveau : une couleur hors thème
+
+`src/modules/koordination/__tests__/d1-entscheidungsfeld-21-09-ac23.test.jsx` ④ — « le sombre
+est complet, et aucune couleur n'est écrite hors du thème » :
+
+```
+couleurs en dur dans le bloc D1 : #13233A, #8A5119, #D9A05B
+```
+
+Ce banc était **vert à la quittance 9** (21 essais, 0 rouge), vérifié dans son rapport JSON.
+
+### Imputation, cette fois mesurée commit par commit
+
+`git log -S` sur chacune des trois couleurs désigne un seul commit, `d0f57782e` (« Phase D ·
+`.pet` et `.ef-offen`, et de 14 groupes sous le seuil il en reste 4 »), et elles vivent dans
+`src/styles.js`. Confirmé par mesure, banc joué seul sur arbre propre :
+
+| Tête | `d1-entscheidungsfeld` |
+| --- | --- |
+| `d0f57782e^` (= `6195ae73e`) | **21/21 vert** |
+| `d0f57782e` — Phase D de M6 | **1 rouge** |
+| `e8854f83e` — le merge de M6 au socle | **1 rouge** |
+
+L'introducteur est donc `d0f57782e`, dans la phase D de l'harmonie de M6, entré au socle par le
+merge `e8854f83e`. Trois couleurs ont été écrites en dur dans `src/styles.js` au lieu de passer
+par les jetons du thème. Même famille que les deux rouges de charte de la §20 (`wortlaut-266`),
+réparés en disant la prose sans porter de valeurs : ici les valeurs sont dans le code, pas dans
+un commentaire.
+
+### Lecture pour la coordination
+
+Un seul rouge sur 31 483 essais, déterministe, localisé au commit près et à la ligne près. Ce
+n'est pas un artefact en retard : c'est du code qui contourne le thème. À M6, qui tient
+l'harmonie. Tout le reste est vert, `konversion-1-7` compris.
