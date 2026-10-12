@@ -152,6 +152,13 @@ export async function torAufloesen(name, { torDatei = null } = {}) {
   const methode = schwanz || kopf;
   const zeile = torZeile(name);
   const datei = (zeile && zeile.datei) || torDatei;
+  // Un `.jsx` est un composant : la porte y est une fonction de l'écran, pas
+  // du magasin. On le DIT sans tenter de le charger (node ne lit pas le JSX).
+  if (datei && /\.jsx$/.test(datei)) {
+    const e = new Error(`« ${name} » est nommée dans un composant de l'app (${datei}), pas dans le magasin : ce geste se joue à l'écran`);
+    e.imSchirm = true;
+    throw e;
+  }
   if (datei) {
     const mod = await modulLaden(datei);
     const objekt = mod[repository] || (mod.default && mod.default[repository]) || null;
