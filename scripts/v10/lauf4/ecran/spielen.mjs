@@ -675,7 +675,14 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   try { marke = await serviertePruefen({ basis, manifest: JSON.parse(readFileSync(manifestPfad, "utf8")) }); }
   catch (err) { raus(2, `le marqueur de la copie figée ne se vérifie pas : ${err.message}`); }
   if (!marke.ok) raus(2, marke.grund);
+  // LE HASH DE L'ARBRE JOUÉ, À CÔTÉ DU MARQUEUR. Demandé par la coordination
+  // le 13.10 : une séance qui ne nomme pas l'arbre servi ne se vérifie pas, et
+  // l'écart avec le socle grandit train après train.
+  const manifestInhalt = JSON.parse(readFileSync(manifestPfad, "utf8"));
+  const baum = manifestInhalt.baum;
   console.log(`  ${marke.grund}`);
+  console.log(`  arbre joué : ${baum ? `${baum.commit}${baum.schmutzig ? " (arbre sale au gel)" : ""}` : "inconnu (la copie a été figée avant que le manifeste porte le commit)"}`
+    + ` ; figée le ${manifestInhalt.gefroren || "?"}`);
   const browser = await chromium.launch(startOpts);
   const spieler = new Spieler({
     browser, basis, dir, kontenErlaubt: erlaubt, trocken, maschine: arg("--maschine", hostname()), traceDir,
