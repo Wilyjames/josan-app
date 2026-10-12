@@ -181,8 +181,17 @@ beforeAll(() => {
           { id: "lohn-zuschlaege", takt: "tag" },
           { id: "lohn-datev", takt: "monat" },
         ],
+        // Le relevé approfondi (sous-agent) du lot K10 : geliefert et fehlend, avec sa preuve.
+        zuErledigen: {
+          geliefert: [{ box: "Meine Aufgaben", wo: "todos", beleg: "src/legacy/App.jsx:6047", was: "Les tâches assignées au Lohn." }],
+          fehlend: [{ box: "Lohn-Postfach", beweis: "La coque Postfach.jsx — et postfachLogik.js — n'existent pas." }],
+        },
       },
-      fuhrpark: { drole: "fuhrpark", menue: [{ view: "fuhrpark", label: "Fahrzeuge" }], aufgaben: [] },
+      fuhrpark: {
+        drole: "fuhrpark", menue: [{ view: "fuhrpark", label: "Fahrzeuge" }], aufgaben: [],
+        // Le relevé direct (script) du lot K10 : boitesVues et coquilleCommune.
+        zuErledigen: { boitesVues: ["postfach", "todos"], coquilleCommune: false, note: "Pas de Postfach commun par profil." },
+      },
     },
   }));
   MODELL = bilanRechnen(liesQuellen({ dir: DIR }));
@@ -487,5 +496,23 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("⑪ la boîte « zu erledigen » du lot K10 : approfondie ou directe, jamais le jour joué", () => {
+    const md = bilanLaufMd(MODELL);
+    expect(md).toContain("## 12. La boîte « zu erledigen » de chaque profil");
+    const bloc = md.split("## 12. La boîte « zu erledigen » de chaque profil")[1];
+    // lohn : relevé approfondi, une boîte livrée, un manque avec sa preuve
+    expect(bloc).toMatch(/\| lohn \| Meine Aufgaben \| approfondi \| Lohn-Postfach : La coque Postfach\.jsx, et postfachLogik\.js, n'existent pas\. \|/);
+    // fuhrpark : relevé direct, Postfach non unifié, la note en cause
+    expect(bloc).toMatch(/\| fuhrpark \| postfach ; todos \| direct \| Postfach unifié \(concept n° 26\) : Pas de Postfach commun par profil\. \|/);
+    // un profil du relevé sans zuErledigen (einsatzleiter n'est pas dans la fixture) : inconnu, jamais zéro
+    expect(bloc).toMatch(/\| einsatzleiter \| inconnu \| inconnu \| inconnu \|/);
+    // le point du concept que cette section ne tranche pas reste dit « inconnu », jamais fermé
+    expect(bloc).toMatch(/reste inconnu tant qu'elle manque/);
+    expect(prosaFehler(md)).toEqual([]);
+    // sans PROFILE-LAUF-4.json : la section entière se dit inconnue
+    const sansProfil = bilanLaufMd(bilanRechnen({ ...liesQuellen({ dir: DIR }), profile: { absent: true } }));
+    expect(sansProfil).toMatch(/inconnu : le relevé des profils \(PROFILE-LAUF-4\.json\) est absent\./);
   });
 });
