@@ -3767,38 +3767,300 @@
       }
     }
   },
+  "winterGesten": {
+    "_": "Ce que les moteurs répondent aux neuf gestes des sept jours d'hiver (K8). Le monde ne porte AUCUN Feiertag : la règle FZ reste active à 125 % et ne mord sur rien, ce qui est le fait du calendrier. Les jours des gestes sont hors fenêtre : aucun euro de chantier n'y entre.",
+    "2026-12-24": {
+      "geste": "lecture des Feiertage de la semaine",
+      "isoWoche": 52,
+      "feiertageImSol": [],
+      "erwartet": "aucun Feiertag : la liste du monde est vide. Un geste qui attend le 25 et le 26.12 fériés attend un SEMIS, pas un comportement de l'app : le catalogue des Feiertage vit aux Stammdaten (`state:lohnsaetze#zuschlaege.feiertage`), et le LAUF 3 l'a laissé vide exprès (aucun férié dans sa fenêtre)."
+    },
+    "2026-12-25": {
+      "geste": "le jour du 25.12 de M01",
+      "kategorienDesMonats": [],
+      "feiertagTage": 0,
+      "erwartet": "aucune catégorie Feiertag : le 25.12 n'est ni une Schicht ni une absence du monde, et la liste des Feiertage est vide."
+    },
+    "2026-12-26": {
+      "geste": "les Feiertage payés de décembre, par Mitarbeiter",
+      "feiertagBetrag": 0,
+      "erwartet": "0,00 € : personne n'a de jour férié payé en décembre dans ce monde."
+    },
+    "2026-12-31": {
+      "geste": "numéro de la semaine du 28.12.2026",
+      "isoWoche": 53,
+      "isoWoche31": 53,
+      "erwartet": "la semaine du 28.12.2026 est la 53 : 2026 a cinquante-trois semaines ISO, et la 53 court jusqu'au 03.01.2027."
+    },
+    "2027-01-04": {
+      "geste": "Urlaub 2027 repris, et l'AZK du Vormonat de janvier",
+      "urlaub": {
+        "vorher": {
+          "anspruch": 28,
+          "genommen": 6,
+          "uebertrag": 1,
+          "jahr": 2026,
+          "zugeordnetVon": "VT2609 Verwaltung · Petra Sommer",
+          "zugeordnetAm": "2026-12-15T23:00:00.000Z"
+        },
+        "uebernommen": 0,
+        "nachher": {
+          "anspruch": 28,
+          "genommen": 6,
+          "uebertrag": 1,
+          "jahr": 2026,
+          "zugeordnetVon": "VT2609 Verwaltung · Petra Sommer",
+          "zugeordnetAm": "2026-12-15T23:00:00.000Z"
+        }
+      },
+      "azkDezember": {
+        "soll": 168,
+        "ist": 96.34,
+        "vormonat": -115.14,
+        "neu": -186.8
+      },
+      "erwartet": "le compte d'Urlaub de 2027 porte le report de 2026 (`jahresUebergang`) ; l'AZK Vormonat de janvier 2027 doit égaler le NEU de décembre 2026, mesuré ici. Janvier n'a pas de Lohn-Monat dans ce monde : les deux mois du lauf sont novembre et décembre."
+    },
+    "2027-01-06": {
+      "geste": "Lohn de décembre freigegeben, puis décembre clos",
+      "freigabe": {
+        "ergebnis": "accepté",
+        "motif": null,
+        "wert": null
+      },
+      "abschluss": {
+        "ergebnis": "accepté",
+        "motif": null,
+        "wert": null
+      },
+      "monate": {
+        "2026-11": true,
+        "2026-12": true
+      },
+      "erwartet": "les deux acceptés : au 06.01.2027 décembre est un mois PASSÉ, et la clôture ne refuse que l'avenir (`zukunftFehler`)."
+    },
+    "2027-01-07": {
+      "geste": "reprendre la Freigabe de décembre, mois clos",
+      "ergebnis": "refusé",
+      "motif": "Der Monat 2026-12 ist geschlossen. Monat wieder öffnen",
+      "kontrolle": "CLOSED MONTH",
+      "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
+    }
+  },
+  "k7Konflikt": {
+    "_": "Les gestes d'argent de K7 qui contredisent le sol, lus dans ses fichiers par la règle du sol. Aucun monde n'est bâti : c'est une lecture.",
+    "entschieden": "mon sol fait foi, K7 déplace",
+    "dateien": [
+      "2026-12-10.woche3.json",
+      "2026-12-11.woche3.json",
+      "2026-12-12.woche3.json",
+      "2026-12-13.woche3.json",
+      "2026-12-14.woche3.json",
+      "2026-12-15.woche3.json",
+      "2026-12-16.woche3.json"
+    ],
+    "anzahl": 15,
+    "jeBaustelle": {
+      "B03": 6,
+      "B08": 9
+    },
+    "gesten": [
+      {
+        "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
+        "datei": "2026-12-10.woche3.json",
+        "tag": "2026-12-10",
+        "baustelle": "B03",
+        "tor": "bestaetigungRepository.antwort",
+        "grund": "un chantier du cahier travaille après baustellenEnde"
+      },
+      {
+        "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
+        "datei": "2026-12-10.woche3.json",
+        "tag": "2026-12-10",
+        "baustelle": "B03",
+        "tor": "bestaetigungRepository.antwort",
+        "grund": "un chantier du cahier travaille après baustellenEnde"
+      },
+      {
+        "id": "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
+        "datei": "2026-12-10.woche3.json",
+        "tag": "2026-12-10",
+        "baustelle": "B03",
+        "tor": "durchfuehrungRepository.setzen",
+        "grund": "un chantier du cahier travaille après baustellenEnde"
+      },
+      {
+        "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3",
+        "datei": "2026-12-10.woche3.json",
+        "tag": "2026-12-10",
+        "baustelle": "B03",
+        "tor": "zeitbefundRepository.istSetzen",
+        "grund": "un chantier du cahier travaille après baustellenEnde"
+      },
+      {
+        "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M11#woche3",
+        "datei": "2026-12-10.woche3.json",
+        "tag": "2026-12-10",
+        "baustelle": "B03",
+        "tor": "zeitbefundRepository.istSetzen",
+        "grund": "un chantier du cahier travaille après baustellenEnde"
+      },
+      {
+        "id": "2026-12-14|einsatzleiter|erste-schicht-setzen|B08-M16#woche3",
+        "datei": "2026-12-14.woche3.json",
+        "tag": "2026-12-14",
+        "baustelle": "B08",
+        "tor": "planungRepository.writeWeek",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      },
+      {
+        "id": "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
+        "datei": "2026-12-14.woche3.json",
+        "tag": "2026-12-14",
+        "baustelle": "B03",
+        "tor": "rechnungRepository.zeitraumZuordnen",
+        "grund": "un chantier du cahier travaille après baustellenEnde"
+      },
+      {
+        "id": "2026-12-15|mitarbeiter|schicht-bestaetigen|B08-M16#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2026-12-15",
+        "baustelle": "B08",
+        "tor": "bestaetigungRepository.antwort",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      },
+      {
+        "id": "2026-12-15|material|position-status|B08-2026-12-15#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2026-12-15",
+        "baustelle": "B08",
+        "tor": "planungRepository.writeWeek",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      },
+      {
+        "id": "2026-12-15|einsatzleiter|kasten-nach-plan|B08-2026-12-14#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2026-12-14",
+        "baustelle": "B08",
+        "tor": "zeitbefundRepository.kastenNachPlan",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      },
+      {
+        "id": "2026-12-15|einsatzleiter|durchfuehrung-feststellen|B08-M16#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2026-12-15",
+        "baustelle": "B08",
+        "tor": "durchfuehrungRepository.setzen",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      },
+      {
+        "id": "2026-12-15|einsatzleiter|durchfuehrung-feststellen|B08-M08-M11#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2026-12-15",
+        "baustelle": "B08",
+        "tor": "durchfuehrungRepository.setzen",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      },
+      {
+        "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M16#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2026-12-15",
+        "baustelle": "B08",
+        "tor": "zeitbefundRepository.istSetzen",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      },
+      {
+        "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M08-M11#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2026-12-15",
+        "baustelle": "B08",
+        "tor": "zeitbefundRepository.istSetzen",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      },
+      {
+        "id": "2026-12-16|mitarbeiter|schicht-bestaetigen|B08-16-12-M16#woche3",
+        "datei": "2026-12-16.woche3.json",
+        "tag": "2026-12-16",
+        "baustelle": "B08",
+        "tor": "bestaetigungRepository.antwort",
+        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+      }
+    ]
+  },
   "monatsverriegelung": {
-    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois sur le rattachement d'une facture (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Mesuré par les portes, sur un monde jetable.",
+    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire.",
     "datum": "2026-12-16",
-    "dezemberSchliessen": {
+    "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json",
+    "vorher": {
+      "2026-10": false,
+      "2026-11": true,
+      "2026-12": false
+    },
+    "bueroImGeschlossenenMonat": {
+      "maId": "m12",
+      "datum": "2026-11-30",
+      "ergebnis": "refusé",
+      "motif": "Büro-Monat 2026-11 ist geschlossen."
+    },
+    "oktoberOeffnenWieImDrehbuch": {
+      "monat": "2026-10",
+      "drehbuchErwartet": "accepté",
+      "ergebnis": "refusé",
+      "motif": "Monat ist nicht geschlossen"
+    },
+    "fehlenderSchritt": {
+      "porte": "abschlussRepository.schliessen",
+      "monat": "2026-10",
+      "regel": "à ajouter AVANT le geste 2 du 16.12 : on ne rouvre pas un mois qui n'est pas clos (src/modules/abschluss/repository.js:307). Octobre n'est clos par aucun geste du Drehbuch ni par le monde de l'oracle.",
       "ergebnis": "accepté",
       "motif": null
     },
-    "novemberOeffnen": {
+    "oktoberOeffnen": {
+      "monat": "2026-10",
       "ergebnis": "accepté",
       "motif": null
-    },
-    "monate": {
-      "2026-11": false,
-      "2026-12": true
     },
     "endetImGeschlossenenMonat": {
-      "von": "2026-11-26",
-      "bis": "2026-12-09",
+      "kasten": "30.11-06.12.26|1",
+      "zrVon": "2026-10-28",
+      "zrBis": "2026-11-30",
       "ergebnis": "accepté",
       "motif": null
     },
-    "beginntImGeschlossenenMonat": {
-      "von": "2026-12-10",
-      "bis": "2026-12-16",
-      "ergebnis": "refusé",
-      "motif": "Monat 2026-12 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
+    "zeitraumImDepot": {
+      "bestaetigt": true,
+      "nr": "RE-VT2609-9005",
+      "betrag": 21000,
+      "von": "2026-10-28",
+      "bis": "2026-11-30"
+    },
+    "zuordnungAufheben": {
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "oktoberSchliessen": {
+      "monat": "2026-10",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "nachher": {
+      "2026-10": true,
+      "2026-11": true,
+      "2026-12": false
     },
     "serverFunktion": {
       "datei": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql",
       "zeile": "411",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "monatImText": 0,
       "zeilen": 591
+    },
+    "beginntImGeschlossenenMonat": {
+      "zrVon": "2026-11-02",
+      "zrBis": "2026-11-20",
+      "ergebnis": "refusé",
+      "motif": "Monat 2026-11 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
     }
   },
   "dokumentAblauf": {
@@ -3946,7 +4208,7 @@
       "schichten": 13,
       "bestaetigt": 13,
       "rechnung": "RE-VT2609-9003-S",
-      "kfz": "a0ffee08-4ce2-47c4-a609-527adad207ec"
+      "kfz": "c7028c27-2d2e-4d0c-bf18-6575cf8e4f14"
     },
     "lohnBaustelle": {
       "B05": 10200,

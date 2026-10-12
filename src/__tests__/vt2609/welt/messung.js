@@ -7,7 +7,7 @@
 // ============================================================
 import { sGet } from "../../../lib/storage.js";
 import { allEinsaetze } from "../../../lib/woche.js";
-import { dayDate } from "../../../lib/dates.js";
+import { dayDate, weekTagFor } from "../../../lib/dates.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
 import { berechneLohnMonat, mitAbzuegen, abzuegeJeMitarbeiter } from "../../../modules/lohn/logic.js";
@@ -17,12 +17,13 @@ import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js"
 import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
+import { kaestenDerWoche } from "../../../modules/ln/management.js";
 import { baustellenBasis, rentabilitaetJeBaustelle } from "../../../modules/statistik/logic.js";
 import { abgeleiteteKosten } from "../../../modules/statistik/sammler.js";
 import { kostenAusFuhrpark } from "../../../modules/statistik/hooks.js";
 import { erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil } from "../../../modules/statistik/wirtschaft.js";
 import { TANK_PRUEFUNG_STANDARD } from "../../../modules/unterkunft/tankgeld.js";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 import { rechnungRepository } from "../../../modules/ln/rechnungRepository.js";
 import { weltBauen, stammdatenLesenNorm, DATENSATZ, baustelleName, AKTEURE, alsAkteur } from "./welt.js";
@@ -402,33 +403,133 @@ export async function winterTageMessen(W) {
 /** Le verrou du mois sur le rattachement d'une facture, MESURÉ : les trois gestes du 16.12 (sol :
  *  woche3.monatsverriegelung) joués par leurs portes, et la lecture de la fonction serveur. Ce
  *  lecteur ÉCRIT dans MEM (il clôt, rouvre et rattache) : il se joue sur un monde jetable. */
+/** 12.10.2026 · LAUF 4 — LA DÉCISION SUIVIE SUR LA TROISIÈME SEMAINE, MESURÉE DANS LES FICHIERS
+ *  DE K7. Ce lecteur ne joue RIEN et n'écrit rien : il lit les sept `*.woche3.json` et rend les
+ *  gestes qui feraient bouger l'argent de 2026 contre mon sol, par la règle que le sol porte
+ *  (`woche3.k7Entscheidung`). Lire un chiffre n'est pas un geste d'argent ; un geste que le
+ *  Drehbuch attend refusé non plus, il ne bouge rien. Deux états sont justes : des gestes trouvés
+ *  (K7 n'a pas encore bougé) ou aucun (il a bougé). Un geste NOUVEAU est une alerte, nommée. */
+export function k7KonfliktLesen() {
+  const e = DATENSATZ.woche3.k7Entscheidung;
+  const pforten = new Set(e.geldPforten);
+  const dir = new URL(`../../../../${e.quelle}/`, import.meta.url);
+  const dateien = readdirSync(dir).filter((f) => f.endsWith(".woche3.json")).sort();
+  const gesten = [];
+  for (const f of dateien) {
+    const j = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+    for (const g of j.gesten || []) {
+      if (!pforten.has(g.tor || "")) continue;
+      if (((g.erwartet || {}).ergebnis) === "refus") continue;
+      const eing = g.eingabe || {};
+      const m = String(eing.baustelle || eing.baustellen || "").match(/VT2609-B(\d\d)/);
+      if (!m) continue;
+      const nr = Number(m[1]);
+      const tag = String(eing.datum || eing.tag || g.tag || "");
+      const alt = nr <= 7 && tag > DATENSATZ.baustellenEnde && tag <= DATENSATZ.periode.bis;
+      const neu = nr === 8 && tag >= DATENSATZ.periode.von && tag <= DATENSATZ.periode.bis;
+      if (alt || neu) gesten.push({ id: g.id, datei: f, tag, baustelle: `B0${nr}`, tor: g.tor,
+        grund: alt ? "un chantier du cahier travaille après baustellenEnde" : "le nouvel Auftrag travaille dans la fenêtre" });
+    }
+  }
+  const jeBaustelle = {};
+  for (const g of gesten) jeBaustelle[g.baustelle] = (jeBaustelle[g.baustelle] || 0) + 1;
+  return { _: "Les gestes d'argent de K7 qui contredisent le sol, lus dans ses fichiers par la règle du sol. Aucun monde n'est bâti : c'est une lecture.",
+    entschieden: e.entschieden, dateien, anzahl: gesten.length, jeBaustelle, gesten };
+}
+
+/** 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, JOUÉ COMME LE DREHBUCH LE JOUE (16.12).
+ *  Les six gestes sont ceux de `drehbuch/2026-12-16.woche3.json`, dans son ordre, et chacun passe
+ *  par la porte que son geste nomme. Le septième est le témoin contraire : la MÊME porte que le
+ *  geste 3, avec un DÉBUT dans le mois clos. Ce monde ÉCRIT (il rouvre, rattache, retire, reclôt) :
+ *  l'appelant lui donne un monde jetable et le rebâtit après. */
 export async function verriegelungMessen() {
   const v = DATENSATZ.woche3.monatsverriegelung;
-  const [dez, nov] = [v.schritte[0].monat, v.schritte[1].monat];
+  const [g1, g2, g3, g4, g5, g6] = v.schritte;
   const essai = async (fn) => { try { await fn(); return { ergebnis: "accepté", motif: null }; }
     catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
-  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois sur le rattachement d'une facture (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Mesuré par les portes, sur un monde jetable.", datum: v.datum };
-  out.dezemberSchliessen = await essai(() => alsAkteur(AKTEURE.lohn, () =>
-    abschlussRepository.schliessen({ monat: dez, akteur: AKTEURE.lohn.name, rolle: "lohn" })));
-  out.novemberOeffnen = await essai(() => alsAkteur(AKTEURE.master, () =>
-    abschlussRepository.oeffnen({ monat: nov, grund: "Korrektur nach dem Abschluss (Kette T8)", akteur: AKTEURE.master.name, rolle: "master" })));
-  out.monate = { [nov]: await abschlussRepository.istGeschlossen(nov), [dez]: await abschlussRepository.istGeschlossen(dez) };
-  const r = DATENSATZ.rechnungen[0];
-  const z = v.schritte[2];
-  out.endetImGeschlossenenMonat = { von: z.von, bis: z.bis,
-    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.zeitraumZuordnen({
-      keys: ["vt2609-verriegelung-probe"], nr: r.nr, betrag: r.betrag, von: z.von, bis: z.bis,
-      akteur: AKTEURE.lnb.name, baustellen: [baustelleName(r.baustelle)] })))) };
-  // Témoin contraire : la même porte, avec un DÉBUT dans le mois clos, refuse et dit son motif.
-  out.beginntImGeschlossenenMonat = { von: `${dez}-10`, bis: `${dez}-16`,
-    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.zeitraumZuordnen({
-      keys: ["vt2609-verriegelung-probe-2"], nr: r.nr, betrag: r.betrag, von: `${dez}-10`, bis: `${dez}-16`,
-      akteur: AKTEURE.lnb.name, baustellen: [baustelleName(r.baustelle)] })))) };
-  // La classe C se LIT dans le fichier de la migration : le mot « monat » n'y paraît pas.
+  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire.", datum: v.datum, quelle: v.quelle };
+
+  // L'état des verrous AVANT : lu, jamais supposé. Novembre est clos depuis le 03.12.
+  out.vorher = {};
+  for (const m of ["2026-10", ...MONATE]) out.vorher[m] = await abschlussRepository.istGeschlossen(m);
+
+  // ① Le Bürotag rattrapé au 30.11, dans novembre clos : le verrou du Büro refuse, et dit son mois.
+  out.bueroImGeschlossenenMonat = { maId: g1.maId, datum: g1.datum,
+    ...(await essai(() => alsAkteur(AKTEURE.lohn, () => bueroRepository.eintragen({
+      maId: g1.maId, datum: g1.datum, von: g1.von, bis: g1.bis,
+      notiz: "Bürotag nachgetragen", akteur: AKTEURE.lohn.name })))) };
+
+  // ② Le master rouvre octobre, motif écrit. MESURÉ D'ABORD TEL QUE LE DREHBUCH L'ÉCRIT : il
+  //   attend « ok », et l'app REFUSE, parce que rien dans la semaine ne clôt octobre et qu'on ne
+  //   rouvre pas un mois qui n'est pas clos (repository.js:307). C'est un manque du Drehbuch, pas
+  //   un défaut de l'app : l'oracle le dit, et dit le geste qui manque.
+  const oeffnen = () => alsAkteur(AKTEURE.master, () => abschlussRepository.oeffnen({
+    monat: g2.monat, grund: "Korrektur einer Rechnung aus dem Oktober, von der Buchhaltung angefordert",
+    akteur: AKTEURE.master.name, rolle: "master" }));
+  out.oktoberOeffnenWieImDrehbuch = { monat: g2.monat, drehbuchErwartet: g2.erwartet, ...(await essai(oeffnen)) };
+  out.fehlenderSchritt = { porte: "abschlussRepository.schliessen", monat: g2.monat,
+    regel: "à ajouter AVANT le geste 2 du 16.12 : on ne rouvre pas un mois qui n'est pas clos (src/modules/abschluss/repository.js:307). Octobre n'est clos par aucun geste du Drehbuch ni par le monde de l'oracle.",
+    ...(await essai(() => alsAkteur(AKTEURE.master, () => abschlussRepository.schliessen({
+      monat: g2.monat, notiz: "Oktober geschlossen (geste manquant du Drehbuch)",
+      akteur: AKTEURE.master.name, rolle: "master" })))) };
+  // Le geste 2 rejoué sur l'état qu'il présuppose : là, il passe.
+  out.oktoberOeffnen = { monat: g2.monat, ...(await essai(oeffnen)) };
+
+  // ③ LE CONSTAT A : la facture de B05 dont le Leistungszeitraum COMMENCE dans octobre rouvert et
+  //   FINIT dans novembre CLOS. `bestaetigen` ne donne que zrVon au verrou : la période passe.
+  const kasten = await kastenSchluessel(g3);
+  out.endetImGeschlossenenMonat = { kasten, zrVon: g3.zrVon, zrBis: g3.zrBis,
+    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.bestaetigen({
+      key: kasten, nr: g3.nr, betrag: g3.betrag, akteur: AKTEURE.lnb.name, manuell: true,
+      baustelle: baustelleName(g3.baustelle), zrVon: g3.zrVon, zrBis: g3.zrBis })))) };
+  out.zeitraumImDepot = await zeitraumGelesen(kasten);
+
+  // ④ Le constat pris, le rattachement est retiré par son Rückweg.
+  out.zuordnungAufheben = { ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.aufheben({
+    key: kasten, akteur: AKTEURE.lnb.name, baustelle: baustelleName(g4.baustelle),
+    grund: "Befund A aufgenommen, Zuordnung zurueckgenommen : der Leistungszeitraum endete im geschlossenen November" })))) };
+
+  // ⑤ Octobre est reclos.
+  out.oktoberSchliessen = { monat: g5.monat,
+    ...(await essai(() => alsAkteur(AKTEURE.master, () => abschlussRepository.schliessen({
+      monat: g5.monat, notiz: "Korrektur erledigt, Oktober wieder geschlossen",
+      akteur: AKTEURE.master.name, rolle: "master" })))) };
+  out.nachher = {};
+  for (const m of ["2026-10", ...MONATE]) out.nachher[m] = await abschlussRepository.istGeschlossen(m);
+
+  // ⑥ LE CONSTAT C : la même période, par le chemin des TABLES. La fonction serveur se LIT dans le
+  //   fichier de la migration — le mot « monat » n'y paraît pas, donc elle n'a aucun verrou de mois.
   const sql = readFileSync(new URL(`../../../../${v.klasseC.datei}`, import.meta.url), "utf8");
-  out.serverFunktion = { datei: v.klasseC.datei, zeile: v.klasseC.zeile,
+  out.serverFunktion = { datei: v.klasseC.datei, zeile: v.klasseC.zeile, von: g6.von, bis: g6.bis,
     monatImText: (sql.match(/monat/gi) || []).length, zeilen: sql.split("\n").length };
+
+  // ⑦ LE TÉMOIN CONTRAIRE (le mien, pas un geste du Drehbuch) : la même porte, un DÉBUT dans le
+  //   mois clos. Elle refuse et dit son motif : la règle est bien lue sur zrVon seul.
+  out.beginntImGeschlossenenMonat = { zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis,
+    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.bestaetigen({
+      key: `${kasten}|probe`, nr: g3.nr, betrag: g3.betrag, akteur: AKTEURE.lnb.name, manuell: true,
+      baustelle: baustelleName(g3.baustelle), zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis })))) };
   return out;
+}
+
+/** Le Kasten de la Baustelle nommée, dans la semaine nommée : lu dans la planification par la
+ *  fonction de l'écran (`kaestenDerWoche`), jamais fabriqué à la main. Sa clé est celle que le
+ *  contrôle unique de la facture pose (`${week.tag}|${bi}`). */
+async function kastenSchluessel(g) {
+  const [a, m, j] = g.woche.split("-").map(Number);
+  const w = await planungRepository.readWeek(weekTagFor(new Date(a, m - 1, j)));
+  const name = baustelleName(g.baustelle);
+  const k = kaestenDerWoche(w || {}).find((x) => String(x.title || "").includes(name));
+  if (!k) throw new Error(`verriegelung: aucun Kasten de ${name} dans la semaine ${g.woche}`);
+  return k.key;
+}
+
+/** Ce que le dépôt GARDE du Leistungszeitraum : la preuve que le geste 3 a bien écrit. */
+async function zeitraumGelesen(key) {
+  const z = (await rechnungRepository.list()) || {};
+  const r = z[key] || null;
+  return r ? { bestaetigt: !!r.bestaetigt, nr: r.nr, betrag: r.betrag, von: r.zr_von || null, bis: r.zr_bis || null }
+    : { bestaetigt: false, nr: null, betrag: null, von: null, bis: null };
 }
 
 /** 12.10.2026 · LAUF 4 — LES AVIS « dokument_ablauf » DE LA FENÊTRE, MESURÉS PAR LA PORTE.
@@ -501,4 +602,72 @@ export async function varianteK7Messen(o) {
   v.neueZeile = v.zeilen.find((z) => !KEYS.includes(z.key)) || null;
   v.rechnungen = (W.fin.rechnungen || []).length;
   return v;
+}
+
+/** 12.10.2026 · LAUF 4 — CE QUE CHAQUE GESTE DES SEPT JOURS D'HIVER ATTEND.
+ *  Les neuf gestes de régression des 24, 25, 26, 31.12 et des 04, 06, 07.01 (K8,
+ *  `drehbuch/<jour>.regression.json`) lisent des fenêtres, des verrous et des échéances. Ce lecteur
+ *  joue leurs portes dans l'ordre des jours et relit ce que les moteurs répondent : l'oracle dit
+ *  donc ce que le banc attend AU PASSAGE, non ce que la prose espère. Il ÉCRIT (Urlaub repris, Lohn
+ *  freigegeben, décembre clos) : monde jetable. */
+export async function winterGesteMessen(W) {
+  const { isoWeek } = await import("../../../lib/dates.js");
+  const { nachweisReihe, kategorienAusDaten } = await import("../../../modules/lohn/nachweis.js");
+  const { abschlussRepository } = await import("../../../modules/abschluss/repository.js");
+  const { lohnRepository } = await import("../../../modules/lohn/repository.js");
+  const dez = MONATE[MONATE.length - 1];
+  const essai = async (fn) => { try { const r = await fn(); return { ergebnis: "accepté", motif: null, wert: r && r.id ? r.id : null }; }
+    catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
+  const m01 = DATENSATZ.mitarbeiter[0];
+  const ma01 = W.sd.mitarbeiter.find((x) => x.id === m01.id);
+  const kats = (monat) => kategorienAusDaten({ monat, ma: ma01, antraege: W.antraege,
+    schulungen: W.schulungen, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage });
+
+  const o = { _: "Ce que les moteurs répondent aux neuf gestes des sept jours d'hiver (K8). Le monde ne porte AUCUN Feiertag : la règle FZ reste active à 125 % et ne mord sur rien, ce qui est le fait du calendrier. Les jours des gestes sont hors fenêtre : aucun euro de chantier n'y entre." };
+
+  // 24.12 · Einsatzleitung lit les Feiertage de la semaine 52.
+  o["2026-12-24"] = { geste: "lecture des Feiertage de la semaine", isoWoche: isoWeek(new Date(2026, 11, 24)),
+    feiertageImSol: [...(DATENSATZ.zuschlaege.feiertage || [])],
+    erwartet: "aucun Feiertag : la liste du monde est vide. Un geste qui attend le 25 et le 26.12 fériés attend un SEMIS, pas un comportement de l'app : le catalogue des Feiertage vit aux Stammdaten (`state:lohnsaetze#zuschlaege.feiertage`), et le LAUF 3 l'a laissé vide exprès (aucun férié dans sa fenêtre)." };
+
+  // 25.12 · le Mitarbeiter lit son jour ; 26.12 · le Lohn lit les Feiertage payés du mois.
+  const k = kats(dez);
+  const katNamen = [...new Set((k.tage || []).map((t) => t.art || t.kategorie || t.typ).filter(Boolean))];
+  const feiertagTage = (k.tage || []).filter((t) => /feiertag/i.test(JSON.stringify(t)));
+  o["2026-12-25"] = { geste: "le jour du 25.12 de M01", kategorienDesMonats: katNamen,
+    feiertagTage: feiertagTage.length, erwartet: "aucune catégorie Feiertag : le 25.12 n'est ni une Schicht ni une absence du monde, et la liste des Feiertage est vide." };
+  o["2026-12-26"] = { geste: "les Feiertage payés de décembre, par Mitarbeiter",
+    feiertagBetrag: E2((Object.entries(k.je || {}).filter(([n]) => /feiertag/i.test(n)).reduce((s, [, v]) => s + (+((v && v.betrag) || v) || 0), 0))),
+    erwartet: "0,00 € : personne n'a de jour férié payé en décembre dans ce monde." };
+
+  // 31.12 · Einsatzleitung lit le numéro de semaine du 28.12.2026.
+  o["2026-12-31"] = { geste: "numéro de la semaine du 28.12.2026", isoWoche: isoWeek(new Date(2026, 11, 28)),
+    isoWoche31: isoWeek(new Date(2026, 11, 31)), erwartet: "la semaine du 28.12.2026 est la 53 : 2026 a cinquante-trois semaines ISO, et la 53 court jusqu'au 03.01.2027." };
+
+  // 04.01 · la Verwaltung reprend l'Urlaub de l'année ; le Lohn lit l'AZK du Vormonat.
+  const vorher = ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[m01.id] || null;
+  const ueb = await alsAkteur(AKTEURE.verwaltung, () => verwaltungRepository.urlaubJahrUebernehmen(m01.id, 2027, AKTEURE.verwaltung.name));
+  const nachher = ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[m01.id] || null;
+  const reihe = nachweisReihe({ name: ma01.name, sd: W.sd, einsaetze: W.einsaetze, maId: m01.id, monate: MONATE,
+    ist: W.ist, merk: W.merk, kategorienVon: (monat) => kats(monat) });
+  const azkDez = (reihe.find((x) => x.bereich === "baustelle" && x.kopf && x.kopf.monat === dez) || {}).azk || null;
+  o["2027-01-04"] = { geste: "Urlaub 2027 repris, et l'AZK du Vormonat de janvier",
+    urlaub: { vorher, uebernommen: ueb && ueb.uebernommen, nachher },
+    azkDezember: azkDez ? { soll: azkDez.soll, ist: azkDez.ist, vormonat: azkDez.vormonat, neu: azkDez.neu } : null,
+    erwartet: "le compte d'Urlaub de 2027 porte le report de 2026 (`jahresUebergang`) ; l'AZK Vormonat de janvier 2027 doit égaler le NEU de décembre 2026, mesuré ici. Janvier n'a pas de Lohn-Monat dans ce monde : les deux mois du lauf sont novembre et décembre." };
+
+  // 06.01 · le Lohn libère décembre puis le clôt. 07.01 · il essaie de reprendre la Freigabe.
+  const frei = await essai(() => alsAkteur(AKTEURE.lohn, () => lohnRepository.freigeben({
+    monat: dez, mitarbeiterId: m01.id, name: ma01.name, akteur: AKTEURE.lohn.name, drole: "lohn",
+    stammdaten: W.sd, lohnRes: W.monat[dez] })));
+  const zu = await essai(() => alsAkteur(AKTEURE.lohn, () => abschlussRepository.schliessen({
+    monat: dez, akteur: AKTEURE.lohn.name, rolle: "lohn" })));
+  o["2027-01-06"] = { geste: "Lohn de décembre freigegeben, puis décembre clos", freigabe: frei, abschluss: zu,
+    monate: { [MONATE[0]]: await abschlussRepository.istGeschlossen(MONATE[0]), [dez]: await abschlussRepository.istGeschlossen(dez) },
+    erwartet: "les deux acceptés : au 06.01.2027 décembre est un mois PASSÉ, et la clôture ne refuse que l'avenir (`zukunftFehler`)." };
+  const zurueck = await essai(() => alsAkteur(AKTEURE.lohn, () => lohnRepository.freigabeZuruecknehmen({
+    monat: dez, mitarbeiterId: m01.id, grund: "Korrektur nach dem Abschluss", akteur: AKTEURE.lohn.name, drole: "lohn" })));
+  o["2027-01-07"] = { geste: "reprendre la Freigabe de décembre, mois clos", ...zurueck,
+    kontrolle: "CLOSED MONTH", erwartet: "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)." };
+  return o;
 }
