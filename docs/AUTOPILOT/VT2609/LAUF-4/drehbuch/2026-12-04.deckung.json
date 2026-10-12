@@ -821,8 +821,8 @@
     }
    ],
    "deckt": [
-    "ansicht:heute",
-    "funktion:kontrolle-vorbereiten-r1",
+    "ma-tab:heute",
+    "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r1",
     "lien:DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/19",
     "lien:DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/26",
     "lien:DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/21"

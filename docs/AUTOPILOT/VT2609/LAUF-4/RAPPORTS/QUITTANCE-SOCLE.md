@@ -893,3 +893,45 @@ un commentaire.
 Un seul rouge sur 31 483 essais, déterministe, localisé au commit près et à la ligne près. Ce
 n'est pas un artefact en retard : c'est du code qui contourne le thème. À M6, qui tient
 l'harmonie. Tout le reste est vert, `konversion-1-7` compris.
+
+## 26. Pourquoi une suite complète, et non un ciblé : les deux cas mesurés
+
+Les deux dernières têtes ont chacune révélé un rouge **nouveau** qu'une mesure ciblée n'aurait
+pas vu. Les voici avec leur introducteur mesuré commit par commit, parce qu'une justification
+qui ne vit que dans une mémoire ne décide rien la fois suivante.
+
+### Cas 1 — `konversion-1-7` ⑥, tête `bb9451c96` (§23, imputation corrigée en §24)
+
+- **Le ciblé avait dit vert.** La §22 avait mesuré le périmètre annoncé — les sept lecteurs de
+  l'oracle, après une re-dérivation — et les sept étaient verts. Ils le sont restés.
+- **La suite complète a trouvé 61 écarts** : les gestes `gf` portaient le compte de rôle
+  `p-rolle-chefin` là où le banc exige le compte du profil.
+- **Introducteur mesuré** : `22a357bb5` (`22a357bb5^` rend 8/8 vert, `22a357bb5` rend 1 rouge),
+  le renommage `p-rolle-gf` → `p-rolle-chefin` dans les jours du 26.11 au 02.12, sans mise à
+  jour de la loi du banc de K5.
+- **Ce que le ciblé a manqué, et pourquoi** : mon périmètre avait été choisi d'après le
+  changement qu'on m'avait annoncé (la re-dérivation de l'oracle). Le vrai changement était
+  ailleurs, dans un autre commit du même intervalle, et touchait les **jours** — que
+  `konversion-1-7` lit et qu'aucun lecteur de l'oracle ne lit. Un ciblé mesure le changement
+  qu'on croit avoir eu lieu.
+
+### Cas 2 — `d1-entscheidungsfeld` ④, tête `cddcb027d` (§25)
+
+- **Le ciblé naturel aurait porté ailleurs** : sur `konversion-1-7`, le rouge qu'on venait de
+  réparer, et sur les bancs du registre. `d1-entscheidungsfeld` vit dans
+  `src/modules/koordination`, qu'aucune annonce ne désignait.
+- **La suite complète a trouvé trois couleurs en dur** — `#13233A`, `#8A5119`, `#D9A05B` — dans
+  `src/styles.js`.
+- **Introducteur mesuré** : `d0f57782e` (`d0f57782e^` rend 21/21 vert, `d0f57782e` rend 1 rouge,
+  et le merge `e8854f83e` le transporte sans l'écrire), phase D de l'harmonie de M6.
+- **Ce que le ciblé a manqué, et pourquoi** : la faute était dans `src/styles.js`, un fichier
+  **transverse**. Un changement transverse peut rougir n'importe quel banc de rendu, donc aucun
+  périmètre ciblé ne le borne — sauf à cibler toute l'app, c'est-à-dire la suite complète.
+
+### La leçon commune
+
+Dans les deux cas, le rouge est entré par un commit qui n'était **pas** celui que l'annonce
+mettait en avant, et dans un artefact (les jours) ou un fichier transverse (`styles.js`) que le
+périmètre ciblé ne couvrait pas. **Un ciblé mesure l'intention du poseur ; une suite complète
+mesure l'arbre.** Pour un train de 262 commits, l'écart entre les deux est exactement ce qu'on
+cherche : onze minutes contre un rouge qui passe au rapport final.

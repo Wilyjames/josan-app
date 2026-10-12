@@ -452,10 +452,30 @@ Object.assign(LESER, {
     const monat = z.monat || String(z.datum).slice(0, 7);
     const ks = (await kraftstoffRepository.lohnabzuege(monat)).map((a) => ({ art: "kraftstoff", ...a }));
     const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
-    const vs = antraege.filter((a) => (a.abzuege || []).some((x) => x.monat === monat))
-      .flatMap((a) => (a.abzuege || []).filter((x) => x.monat === monat)
-        .map((x) => ({ art: "vorschuss", maName: a.name, maId: a.mitarbeiterId, betrag: x.betrag, monat: x.monat, grund: x.grund })));
-    return zeileSuchen([...ks, ...vs], l.wert ?? l.zustand, (a) => ({
+    // 13.10.2026 — JE LISAIS L'ENSEMBLE EXACTEMENT CONTRAIRE À L'ÉCRAN.
+    //
+    //  L'onglet Abzüge de la Lohn (LohnabzuegeTab.jsx:237-268) tient TROIS
+    //  listes : les Abzüge du Kraftstoff, les Vorschüsse encore `genehmigt`
+    //  (ligne 245 : ceux qu'il reste À RETENIR, la liste « à considérer »), et
+    //  les Vorschüsse `abgezogen` (ligne 268, déjà coupés, avec leur reprise).
+    //  Mon lecteur ne gardait que les demandes portant une ligne `abzuege` du
+    //  mois, c'est-à-dire les SEULES déjà retenues. Un Vorschuss fraîchement
+    //  accordé n'en porte aucune : l'app ne crée pas de coupe à l'accord, elle
+    //  sonne chez la Lohn (antraege/repository.js:594, « Vorschuss genehmigt —
+    //  vom Lohn abziehen »), et la coupe naît au 15 par `vorschussAbziehen`.
+    //  Mesuré sur les cinq premiers jours : 26 gestes `vorschuss-entscheiden`
+    //  lisaient « 0 ligne au registre des Abzüge » pour un montant que l'écran
+    //  montre. C'est la même faute que mon lecteur `stamm` : un lecteur qui lit
+    //  la mauvaise forme est pire qu'un lecteur absent, parce qu'il rougit au
+    //  nom d'un chiffre qu'il n'a jamais lu.
+    const vorschuesse = antraege.filter((a) => a.typ === "vorschuss");
+    const vGenehmigt = vorschuesse.filter((a) => a.status === "genehmigt")
+      .map((a) => ({ art: "vorschuss-genehmigt", maName: a.name, maId: a.mitarbeiterId,
+        betrag: a.betrag, monat, grund: a.grund }));
+    const vAbgezogen = vorschuesse.flatMap((a) => (a.abzuege || []).filter((x) => x.monat === monat)
+      .map((x) => ({ art: "vorschuss", maName: a.name, maId: a.mitarbeiterId,
+        betrag: x.betrag, monat: x.monat, grund: x.grund })));
+    return zeileSuchen([...ks, ...vGenehmigt, ...vAbgezogen], l.wert ?? l.zustand, (a) => ({
       wert: a.betrag,
       zustand: { code: a.art, label: a.art },
       felder: { art: a.art, name: a.maName || a.name, maId: a.maId, betrag: a.betrag, monat: a.monat, grund: a.grund },

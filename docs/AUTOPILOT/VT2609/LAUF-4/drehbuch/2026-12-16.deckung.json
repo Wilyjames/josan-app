@@ -801,7 +801,7 @@
    ],
    "deckt": [
     "ansicht:qmcockpit",
-    "funktion:qm-ue-r4",
+    "funktion:U|qm-uebersicht|qm-ue-r4",
     "lien:DREHBUCH-14-TAGE.json#2026-12-06/qm/3"
    ],
    "kontrollen": [],
