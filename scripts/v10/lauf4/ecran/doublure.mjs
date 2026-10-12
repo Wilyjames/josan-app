@@ -365,10 +365,11 @@ export class FakeBrowser {
     this.journal = [];
     this.kontexte = [];
   }
-  async newContext({ storageState } = {}) {
+  async newContext({ storageState, ...opts } = {}) {
     const konto = storageState && storageState.konto;
     if (!konto) throw new Error("doublure : état sans compte");
     const c = new FakeContext(this, konto, storageState);
+    c.opts = opts;                        // le banc y lit serviceWorkers « block »
     this.kontexte.push(c);
     this.journal.push({ konto, tat: "newContext" });
     return c;

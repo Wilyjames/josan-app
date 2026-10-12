@@ -10,7 +10,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { darfDurch, gardeSetzen, istBasisHost, GEMESSENE_SCHREIBPFADE, LESEN_MUSTER } from "../../../scripts/v10/lauf4/ecran/netz.mjs";
-import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
+import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 
 const BASE = "https://sbiwnyrmfroabvnbjslj.supabase.co";
 
@@ -46,6 +46,32 @@ describe("LAUF 4 · K9 · la garde réseau du jeu à blanc", () => {
     expect(darfDurch("POST", "https://nominatim.openstreetmap.org/search").durch).toBe(true);
     expect(darfDurch("POST", "http://lauf4.staging.localhost:4609/x").durch).toBe(true);
     expect(darfDurch("POST", "pas une adresse").durch).toBe(true);
+  });
+
+  it("③ bis à blanc, les service workers sont bloqués : Playwright ne route pas leurs requêtes", async () => {
+    // L'app enregistre un service worker en build de production (src/main.jsx:137-141),
+    // donc sur la copie figée ; `context.route` ne voit QUE le trafic des pages.
+    const { Spieler } = await import("../../../scripts/v10/lauf4/ecran/spielen.mjs");
+    const { KontextPool } = await import("../../../scripts/v10/lauf4/ecran/konten.mjs");
+    const basis = "http://lauf4.staging.localhost:4609";
+    const bauen = (trocken) => {
+      const browser = new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene() } });
+      const fs = fakeStateFs({ "p-rolle-lohn": fakeState("p-rolle-lohn") });
+      const spieler = new Spieler({ browser, basis, dir: "/tmp/s", trocken, timeoutMs: 200, haltenMs: 0, log: () => {} });
+      spieler.pool = new KontextPool({ browser, basisUrl: basis, dir: "/tmp/s", fs, kontextOpts: spieler.kontextOpts, einrichten: (c, k) => spieler.einrichten(c, k) });
+      return { browser, spieler };
+    };
+    const t = bauen(true);
+    await t.spieler.pool.fuer("p-rolle-lohn");
+    expect(t.browser.kontexte[0].opts).toMatchObject({ serviceWorkers: "block" });
+    expect(t.browser.kontexte[0].initScripts.some((x) => x.includes("getRegistrations"))).toBe(true);
+    await t.spieler.pool.alleSchliessen();
+    // au jeu réel, le service worker fait partie de l'app qu'on mesure : rien n'est bloqué
+    const j = bauen(false);
+    await j.spieler.pool.fuer("p-rolle-lohn");
+    expect(j.browser.kontexte[0].opts.serviceWorkers).toBe(undefined);
+    expect(j.browser.kontexte[0].routen).toEqual([]);
+    await j.spieler.pool.alleSchliessen();
   });
 
   it("④ posée sur un contexte, elle abandonne l'écriture, laisse passer la lecture, et compte chaque refus", async () => {

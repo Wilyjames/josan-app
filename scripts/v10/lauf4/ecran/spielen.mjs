@@ -87,7 +87,16 @@ export class Spieler {
     this.uhr = null;                    // l'heure du geste en cours : l'horloge des contextes neufs
     this.rollbackBestaetigt = false;
     this.sonder = null;                 // le contexte persistant de la caméra, le temps d'un geste
-    this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k) });
+    // À BLANC, LES SERVICE WORKERS SONT BLOQUÉS, et c'est la moitié de la
+    // garde réseau. Playwright n'intercepte PAS les requêtes faites par un
+    // service worker (`context.route` ne voit que celles des pages) : l'app en
+    // enregistre un en build de production (src/main.jsx:137-141), donc sur la
+    // copie figée, et la cascade des cloches partirait par cette porte sans
+    // qu'aucune route ne la voie. `serviceWorkers: "block"` ramène tout le
+    // trafic dans la page, où la garde le juge. Au jeu réel, rien n'est
+    // bloqué : le service worker fait partie de l'app qu'on mesure.
+    this.kontextOpts = trocken ? { serviceWorkers: "block" } : {};
+    this.pool = pool || new KontextPool({ browser, basisUrl: basis, dir, kontenErlaubt, log, einrichten: (c, k) => this.einrichten(c, k), kontextOpts: this.kontextOpts });
   }
 
   /** Ce que chaque contexte reçoit avant sa première page. */
@@ -101,7 +110,10 @@ export class Spieler {
     // demandées. On les arrête du côté du navigateur, et on les compte.
     if (this.trocken) {
       context.__lauf4.garde = await gardeSetzen(context, (x) => context.__lauf4.schreibungen.push(x));
-      if (!context.__lauf4.garde) this.log(`  ${konto} : AUCUNE garde réseau (ce contexte n'a pas de route) — le jeu à blanc n'est pas sûr`);
+      // Un service worker déjà posé par une session d'avant survivrait au
+      // blocage de l'enregistrement : on le retire aussi, dans la page.
+      await context.addInitScript(`(() => { try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {}); } catch (e) {} })();`);
+      this.log(`  ${konto} : garde réseau ${context.__lauf4.garde ? "posée" : "ABSENTE (ce contexte n'a pas de route) — le jeu à blanc n'est pas sûr"}, service workers bloqués`);
     }
     context.on("request", (req) => {
       try {
@@ -581,7 +593,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       ...startOpts, args: kArgs, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 },
     }),
   });
-  console.log(`LAUF 4 · écran · ${tag} · ${trocken ? "À BLANC (rien ne s'écrit)" : "JEU"} · ${basis} · états ${dir}${liste ? ` · comptes ${liste.length}` : ""}${traceDir ? ` · traces ${traceDir}` : ""}`);
+  console.log(`LAUF 4 · écran · ${tag} · ${trocken ? "À BLANC (garde réseau posée, service workers bloqués : rien ne s'écrit)" : "JEU"} · ${basis} · états ${dir}${liste ? ` · comptes ${liste.length}` : ""}${traceDir ? ` · traces ${traceDir}` : ""}`);
   let r;
   try {
     r = await tagSpielen({ tag, spieler, drehbuch: arg("--drehbuch", DREHBUCH_DIR), fortsetzen: flag("--fortsetzen"), filter: gestenFilter({ nur: arg("--nur"), profil: arg("--profil"), ab: arg("--ab"), bis: arg("--bis") }) });
