@@ -141,11 +141,17 @@ describe("M3 · les illisibles du sombre — cinq fermés", () => {
     }
   });
 
+  // 12.10.2026, PLUS TARD : ces deux règles citent désormais --auf-akzent au
+  // lieu du littéral #221A08, le jour où cette encre a reçu son jeton. Ce cas
+  // épinglait une FORME, donc il s'est périmé à la première amélioration de
+  // cette forme ([[un-banc-qui-garde-un-chiffre-perime]]) ; le cas du haut, qui
+  // mesure la VALEUR résolue, n'a pas bougé. La leçon : épingler la valeur
+  // quand on peut, la forme seulement quand c'est la forme qu'on garde.
   it("AUCUNE COULEUR NEUVE : cinq jetons cités, et une couleur en dur de moins", async () => {
     const css = await feuilleJetzt();
     for (const r of [
-      ".td-seg button.on{background:var(--akzent);color:#221A08}",
-      "[data-theme=dark] .td-seg button.on{background:var(--akzent);color:#221A08}",
+      ".td-seg button.on{background:var(--akzent);color:var(--auf-akzent)}",
+      "[data-theme=dark] .td-seg button.on{background:var(--akzent);color:var(--auf-akzent)}",
       ".antrag-d{font-size:var(--fs-md);color:var(--tx-body);margin-top:3px}",
       ".kfs-umweg .linkbtn.del,.linkbtn.del{color:var(--st-gefahr)}",
       ".chat-abt-h b{font-size:var(--fs-lg);color:var(--tx-body)}",
