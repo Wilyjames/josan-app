@@ -16,7 +16,11 @@
       "tor": 2
     }
   },
-  "unterschrift_wilfrid": null,
+  "unterschrift_wilfrid": {
+    "am": "2026-10-12",
+    "wortlaut": "le reste tu decides selon ton vorschlag",
+    "rahmen": "Délégation donnée par Wilfrid après présentation de la liste (226 éléments, chacun avec son motif) dans le rapport du soir ; la coordination signe selon sa recommandation : les éléments restent exclus TANT QU AUCUN geste vivant ne les couvre, chaque ligne garde son motif, et une ligne SORT de la liste sans nouvelle signature dès qu un lot rend un geste jouable qui la couvre (le chemin préféré du plan F1 reste la conversion)."
+  },
   "elemente": [
     {
       "element": "ansicht:navigation",
