@@ -3135,7 +3135,16 @@
     "titel": "B03 abgeschlossen",
     "text": "Ergebnis B03 final",
     "zielgruppe": "alle",
-    "vonRolle": "statistiker"
+    "vonRolle": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:anschlaege"
+     },
+     "hinweis": "la porte écrit la clef « state:anschlaege » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3461,9 +3470,9 @@
    "rezept": {
     "familie": "nicht-planbar",
     "anker": [
-     "k2-gemeldet",
      "plan-assistent-knopf"
-    ]
+    ],
+    "ankerQuelle": "l assistant du plan ; « k2-gemeldet » etait un bandeau, pas une commande"
    }
   },
   {
@@ -3486,7 +3495,16 @@
      "anspruch": 0,
      "uebertrag": 0
     },
-    "grund": "Eintritt 14.12"
+    "grund": "Eintritt 14.12",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:verwaltung"
+     },
+     "hinweis": "la porte écrit la clef « state:verwaltung » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4227,7 +4245,16 @@
    "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
    "eingabe": {
     "dossier": "NK-20261215 (Absperrung Posten Nord)",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:nichtkonformitaeten"
+     },
+     "hinweis": "la porte écrit la clef « state:nichtkonformitaeten » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4282,8 +4309,10 @@
    "rezept": {
     "familie": "schliessen-refus",
     "anker": [
-     "nk.refus"
-    ]
+     "nk.geste.schliessen"
+    ],
+    "ankerQuelle": "src/modules/audit/components/NkRegister.jsx : data-anker « nk.geste.schliessen »",
+    "schirm": "abweichungen › nk-register"
    }
   },
   {
@@ -4518,7 +4547,16 @@
     "art": "sonstiges",
     "betrag": 0,
     "notiz": "Tankkarte Dezember",
-    "baustelle": "VT2609-B08 Heidelberg"
+    "baustelle": "VT2609-B08 Heidelberg",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4568,8 +4606,10 @@
    "rezept": {
     "familie": "kfzkosten-refus",
     "anker": [
-     "kraftstoff-fuhrpark-lecture"
-    ]
+     "fuhrpark-kfzkosten-erfassen"
+    ],
+    "ankerQuelle": "inventaire BE|fuhrpark|fuhrpark-kfzkosten-erfassen",
+    "schirm": "fzkosten"
    }
   },
   {
@@ -4838,6 +4878,15 @@
     "periode": "B08 ab 14.12",
     "patch": {
      "bis": "2026-12-18"
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
     }
    },
    "erwartet": {
@@ -4910,7 +4959,16 @@
     "nr": "RE-VT2609-9003-S",
     "von": "2026-12-10",
     "bis": "2026-12-10",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:statistik"
+     },
+     "hinweis": "la porte écrit la clef « state:statistik » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5490,7 +5548,16 @@
    "eingabe": {
     "aufgabe": "Aufgabe der Einsatzleitung zur Ankunft M16",
     "status": "geprueft",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:koordination"
+     },
+     "hinweis": "la porte écrit la clef « state:koordination » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5540,8 +5607,10 @@
    "rezept": {
     "familie": "aufgabe-pruefen-refus",
     "anker": [
-     "aufgabe-panel-status"
-    ]
+     "aufgabe-panel-pruefen"
+    ],
+    "ankerQuelle": "src/modules/todo/aufgabe.js:396",
+    "schirm": "todosall"
    }
   },
   {
@@ -5751,7 +5820,16 @@
     "weg": "Zeiterfassung › Durchführung",
     "name": "Nadia Schäfer",
     "schichtDatum": "2026-12-15",
-    "status": "durchgefuehrt"
+    "status": "durchgefuehrt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:durchfuehrung"
+     },
+     "hinweis": "la porte écrit la clef « state:durchfuehrung » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
