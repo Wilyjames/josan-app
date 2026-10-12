@@ -6,6 +6,45 @@ coordination (`send_message` a marché deux fois avec « État du test »,
 référence — plus stable qu'un tour de conversation — et je la tiens à jour à
 chaque push, le plus récent en haut.
 
+## 2026-10-13 (suite) — la CAUSE du zéro, pas le chiffre seul
+
+Réponse à l'adjointe 2 : mon tableau du dessous disait « dont `#v3` : 0 »
+pour les trois jours, et ça se lit mal — ce n'est NI un monde vide, NI une
+source `v3` qui ne produit rien, NI des gestes non convertis. C'est un
+quatrième cas, qu'aucune des trois lues ne nomme : **la source produit des
+centaines de gestes, ils sont déjà convertis, et mesurés jouables à 100 %.**
+
+Base épinglée, toujours `439002bca` (mon HEAD `ef8c4dba8` l'a pour parent
+direct, vérifié par `git merge-base --is-ancestor`). Preuve, geste par geste,
+lue dans les trois fichiers eux-mêmes (pas dans le résumé du juge) :
+
+```
+python3 -c "import json; d=json.load(open('docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-05.v3.json')); print(len(d['gesten']))"
+```
+
+| jour | gestes `#v3` dans le fichier (taille) | `#v3` en échec au juge | `#v3` jouables |
+|---|---|---|---|
+| 2026-12-05 | 126 (327 677 octets) | **0** | 126/126 |
+| 2026-12-06 | 141 (376 204 octets) | **0** | 141/141 |
+| 2026-12-09 | 151 (365 229 octets) | **0** | 151/151 |
+
+Mesuré par un script qui croise `liesDrehbuch()` (le compte réel des gestes
+`quelle=v3` du jour) et `pruefeFenster()` (les ids en échec qui finissent par
+`#v3`) — pas une lecture du seul résumé texte, qui aurait pu cacher la
+distinction. Les 34/76/37 « à reprendre » du tableau du dessous sont donc
+entièrement hors de `#v3` : 100 % `#kontrolle` (K4) et `#deckung` (K10),
+confirmé ligne par ligne dans mon rapport du 12.10 à « État du test ».
+
+Le fichier n'est ni absent ni placeholder : premier et dernier id de chaque
+jour cités dans mon dernier commit sur chacun (`3a92c44a8`, `196e240b0`,
+`6c3fd9f3a`), tous datés et signés avant cette page.
+
+**Proposition de suite**, puisque je reste libre : rien de neuf en lecture
+seule depuis ma dernière proposition à « État du test » (K4/`#kontrolle`
+reste le gros morceau, pas fusionné à mes trois jours, hors mandat sans feu
+vert). Je ne tranche rien de contenu/registre/oracle — je redemande du
+travail plutôt que d'en inventer.
+
 ## 2026-10-13 — RENDU, libre, en attente de réattribution
 
 Mandat initial : `2026-12-05.v3.json` et `2026-12-06.v3.json`, eux seuls
