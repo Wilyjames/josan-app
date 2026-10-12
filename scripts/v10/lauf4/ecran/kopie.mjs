@@ -110,6 +110,45 @@ export function manifestPruefen(dir, manifest) {
 }
 
 /**
+ * CE QUE LE SERVEUR SERT EST-IL BIEN LA COPIE FIGÉE ?
+ *
+ * `manifestPruefen` vérifie la copie SUR LE DISQUE. Elle ne dit rien de ce
+ * qu'un serveur répond : un Vite oublié sur le port, une copie d'avant, un
+ * serveur lancé depuis un autre arbre répondraient tout aussi bien, et on
+ * mesurerait l'app de quelqu'un d'autre en signant un vert sur la sienne.
+ *
+ * La fenêtre Plugin l'a payé le 13.10 sur son propre terrain : le volet
+ * d'aperçu lancé PAR NOM servait l'arbre du checkout principal, 1 477 670
+ * octets contre 1 628 911 attendus, et quatre marqueurs à zéro occurrence.
+ * Son terrain n'est pas le mien (un Vite avec `?dev=dispo`, pas la copie
+ * figée), mais la discipline l'est : on vérifie par marqueur AVANT de mesurer.
+ *
+ * Ici le marqueur est le meilleur possible, parce que la copie est figée : le
+ * sha256 du MORCEAU D'ENTRÉE tel qu'il est servi, comparé au manifeste. Rend
+ * { ok, grund, eintritt, erwartet, erhalten }.
+ */
+export async function serviertePruefen({ basis, manifest, holen = holenMitFetch } = {}) {
+  const eintritt = manifest && manifest.eintritt;
+  if (!eintritt) return { ok: false, grund: "le manifeste de la copie ne nomme pas son morceau d'entrée : rien à confronter" };
+  const erwartet = (manifest.dateien || {})[`assets/${eintritt}`] || (manifest.dateien || {})[eintritt] || null;
+  if (!erwartet) return { ok: false, grund: `le manifeste ne porte pas le sha256 de son morceau d'entrée (${eintritt})`, eintritt };
+  const url = new URL(`/assets/${eintritt}`, basis).toString();
+  let antwort;
+  try { antwort = await holen(url); } catch (e) { return { ok: false, grund: `le morceau d'entrée ne se charge pas (${url}) : ${e.message}`, eintritt, erwartet }; }
+  if (antwort.status !== 200) return { ok: false, grund: `le morceau d'entrée répond ${antwort.status} (${url}) : ce n'est pas la copie figée`, eintritt, erwartet };
+  const octets = antwort.body;
+  const erhalten = createHash("sha256").update(octets).digest("hex");
+  if (erhalten !== erwartet) {
+    return {
+      ok: false, eintritt, erwartet, erhalten,
+      grund: `CE QUI EST SERVI N'EST PAS LA COPIE FIGÉE : ${url} rend ${octets.length} octets de sha256 ${erhalten.slice(0, 16)}…,`
+        + ` le manifeste attend ${erwartet.slice(0, 16)}… — un autre serveur, un autre arbre, ou une copie d'avant répond sur cette adresse`,
+    };
+  }
+  return { ok: true, eintritt, erwartet, erhalten, grund: `copie figée confirmée : ${eintritt} sert le sha256 du manifeste` };
+}
+
+/**
  * dist/_headers, au format de Cloudflare : un motif de chemin en colonne 0,
  * puis ses en-têtes indentés. Rend [{ muster, kopf: [[nom, valeur]] }].
  */
