@@ -381,6 +381,23 @@ for (const f of FICHIERS) {
   }
 }
 
+/** `repoVar` est-il une PURE ÉTIQUETTE du registre, sans aucun référent dans le code — jamais
+ *  déclaré (`const`/`let`/`function`, exporté ou non) dans SON PROPRE fichier de définition ?
+ *  Le registre nomme chaque porte `repository.methode`, mais ce n'est qu'une convention ; quand
+ *  `repoVar` n'existe nulle part comme symbole réel dans ce fichier (ln.sakraAnschreiben :
+ *  « ln » n'est l'export, la const ou la fonction de rien dans src/modules/ln/hooks.js — la
+ *  porte vit en const locale D'UN HOOK, exposée par son objet de retour, sans aucun lien de nom
+ *  avec l'étiquette « ln »), aucun des mécanismes d'alias ne PEUT la relier : c'est le seul cas
+ *  où le filet de dernier recours (plus bas) est sans risque disproportionné. */
+function repoVarEstUnLabelPur(cheminDefAbs, repoVar) {
+  for (const relFichier of [relative(RACINE, cheminDefAbs), relative(RACINE, cheminDefAbs).replace(/\.js$/, ".jsx")]) {
+    const texte = CODE.get(relFichier);
+    if (!texte) continue;
+    return !new RegExp(`\\b(?:export\\s+)?(?:const|let|function)\\s+${regEch(repoVar)}\\b`).test(texte);
+  }
+  return false;
+}
+
 /** Les occurrences `alias.methode(` dans tout le code, où `alias` est RÉSOLU par import
  *  réel (résolu une fois, voir IMPORTS_PAR_FICHIER) du fichier `cheminDefAbs` dans chaque
  *  fichier candidat — pas supposé depuis le nom de la porte : couvre un alias à l'import
@@ -461,6 +478,40 @@ function appelsDePorte(repoVar, methode, cheminDefAbs, exclure, profondeurFacade
       }
     }
   }
+  // LE FILET DE DERNIER RECOURS (panne 7, arbitrage K14 du 13.10, ln.sakraAnschreiben) : une
+  // porte qui vit en CONST LOCALE d'un hook (src/modules/ln/hooks.js, useLnManagement),
+  // exposée par l'objet de retour du hook, et consommée sous le nom que L'APPELANT choisit
+  // librement (LnManagementView.jsx : `const mgmt = useLnManagement(…)`, puis
+  // `mgmt.sakraAnschreiben(…)`) — « ln » (l'étiquette du registre) et « mgmt » (le nom
+  // d'appel) n'ont AUCUNE relation que l'un des mécanismes ci-dessus puisse suivre, puisqu'il
+  // n'y en a structurellement pas : « ln » n'est l'export, la const ou la fonction de RIEN
+  // dans son propre fichier de définition — une pure étiquette du registre, sans aucun
+  // référent dans le code.
+  //
+  // BORNÉ À EXACTEMENT CE CAS, mesuré en l'essayant sans borne : un essai général (dès que
+  // rien d'autre n'a rien trouvé) a cassé CINQ des dix-sept portes confirmées sans appelante
+  // (aktenRepository.setzen, dokumentAblage.speichern, dokumentregisterRepository.ablegen,
+  // kettenRepository.abbrechen, unterkunftVertragRepository.aendern) par homonyme — `setzen`,
+  // `speichern`, `ablegen`, `abbrechen`, `aendern` sont des noms de méthode banals, partagés
+  // par des dizaines d'objets sans rapport, et CES CINQ repoVar SONT de vrais exports de leur
+  // fichier (seriellesRepository le confirme) : le filet n'a donc plus rien à chercher pour
+  // elles, les mécanismes ordinaires ayant déjà eu une chance loyale de les trouver. Le filet
+  // ne se déclenche donc QUE quand repoVar n'est déclaré nulle part dans son propre fichier de
+  // définition (`repoVarEstUnLabelPur`) : risque mesuré et accepté pour CE cas précis
+  // seulement, jamais en général. Chaque candidat porte `parFilet: true`, pour que le rapport
+  // le dise moins sûr qu'une preuve ordinaire.
+  if (aus.length === 0 && profondeurFacade === 0 && repoVarEstUnLabelPur(cheminDefAbs, repoVar)) {
+    const re = new RegExp(`\\b\\w+\\.${regEch(methode)}\\(`, "g");
+    for (const f of FICHIERS) {
+      const texte = CODE.get(f);
+      let m;
+      while ((m = re.exec(texte))) {
+        const ligne = ligneDe(texte, m.index);
+        if (exclure.has(`${f}:${ligne}`)) continue;
+        aus.push({ fichier: f, index: m.index, ligne, parFilet: true });
+      }
+    }
+  }
   return aus;
 }
 
@@ -492,7 +543,7 @@ function remonteAppelants(motifInitial, fichierDefinition, repoVar, methode, lig
     // preuve d'un écran sollicité (voir sa définition).
     for (const a of appels) {
       if (vus.has(`${a.fichier}:${a.ligne}`) || !EST_COMPOSANT.get(a.fichier) || EST_SEMIS_DEMO.get(a.fichier)) continue;
-      return [...chemin, { fichier: a.fichier, ligne: a.ligne, nature: "composant", ...(a.dynamique ? { dynamique: true } : {}) }];
+      return [...chemin, { fichier: a.fichier, ligne: a.ligne, nature: "composant", ...(a.dynamique ? { dynamique: true } : {}), ...(a.parFilet ? { parFilet: true } : {}) }];
     }
     // Sinon, chaque intermédiaire non encore vu, dans l'ordre trouvé, jusqu'à ce que L'UN
     // d'eux aboutisse (et pas seulement le premier essayé).
@@ -613,12 +664,23 @@ function classerPorte(porte, fichierDefinition, ligneDefinition, nomAppel, repoV
  *  l'appelle jamais `backup.adminProtokolleLoeschen(…)`. Les traiter comme repoVar.methode (la
  *  lecture par défaut du registre) aurait cherché un appel qui ne peut pas exister. Le `beleg`
  *  du contrôle GOOD ACTOR de gate-sweep.json porte la déclaration exacte : s'il dit une
- *  fonction exportée nue, on bascule sur la même recherche que pour FONCTIONS_NUES. */
-function estFonctionNueA(datei, zeile, methode) {
+ *  fonction exportée nue, on bascule sur la même recherche que pour FONCTIONS_NUES.
+ *
+ *  DEUXIÈME FORME, mesurée par l'arbitrage K14 du 13.10 (panne 8, unterkunft.problemMelden) :
+ *  le nom nu n'est pas toujours `methode` seul, il peut être le repoVar et methode CONCATÉNÉS
+ *  (`unterkunft.problemMelden` étiquette `export async function unterkunftProblemMelden(…)`,
+ *  src/modules/unterkunft/repository.js:2040 — un seul mot, jamais écrit `unterkunft.
+ *  problemMelden`). Rend le nom nu RÉEL trouvé (`methode` ou le concaténé), pour que l'appelant
+ *  sache lequel chercher — jamais juste un booléen, qui aurait caché LEQUEL des deux cherché. */
+function estFonctionNueA(datei, zeile, repoVar, methode) {
   const texte = CODE.get(datei);
-  if (!texte) return false;
+  if (!texte) return null;
   const ligneTexte = (texte.split("\n")[zeile - 1] || "");
-  return new RegExp(`^export\\s+(?:async\\s+)?function\\s+${regEch(methode)}\\s*\\(|^export\\s+const\\s+${regEch(methode)}\\s*=`).test(ligneTexte);
+  const concatene = repoVar + methode[0].toUpperCase() + methode.slice(1);
+  for (const nom of [methode, concatene]) {
+    if (new RegExp(`^export\\s+(?:async\\s+)?function\\s+${regEch(nom)}\\s*\\(|^export\\s+const\\s+${regEch(nom)}\\s*=`).test(ligneTexte)) return nom;
+  }
+  return null;
 }
 
 // ---- 4. l'exécution ---------------------------------------------------------
@@ -630,9 +692,9 @@ let _i = 0;
 for (const t of (GATE_SWEEP.tore || []).filter((x) => x.schreibend)) {
   if (++_i % 25 === 0) console.error(`… ${_i}`);
   const [repoVar, methode] = t.porte.split(".");
-  const nue = estFonctionNueA(t.datei, t.zeile, methode);
-  const res = nue
-    ? classerPorte(t.porte, t.datei, t.zeile, methode, null, null)
+  const nomNu = estFonctionNueA(t.datei, t.zeile, repoVar, methode);
+  const res = nomNu
+    ? classerPorte(t.porte, t.datei, t.zeile, nomNu, null, null)
     : classerPorte(t.porte, t.datei, t.zeile, t.porte, repoVar, methode);
   compte[res.classe]++;
   lignesJsonl.push({ porte: t.porte, modul: t.modul, definition: `${t.datei}:${t.zeile}`, source: "gate-sweep.json", ...res });
