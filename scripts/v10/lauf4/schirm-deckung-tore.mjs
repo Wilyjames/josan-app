@@ -103,6 +103,158 @@ function fonctionExportanteA(fichier, idx) {
   return dernier;
 }
 
+/** L'OBJET BRUT qui contient idx : la dernière `const NOM = {` ou `let NOM = {` de COLONNE 0
+ *  (jamais indentée — la convention de cette app pour le magasin brut d'un repository, qu'il
+ *  se nomme `kv`, `roh`, ou `_xRepositoryRoh`) avant idx. */
+function objetBrutEnglobant(fichier, idx) {
+  const texte = CODE.get(fichier);
+  const re = /^(?:const|let)\s+(\w+)\s*=\s*\{/gm;
+  let dernier = null, m;
+  while ((m = re.exec(texte))) { if (m.index > idx) break; dernier = { nom: m[1], index: m.index }; }
+  return dernier;
+}
+
+/** La MÉTHODE de l'objet brut qui contient idx : parmi les déclarations de méthode
+ *  (`nom(args) {` ou `async nom(args) {`, INDENTÉES — jamais en colonne 0, ce qui les distingue
+ *  d'une fonction exportée) entre le début de l'objet brut et idx, celle dont l'indentation est
+ *  la PLUS FAIBLE (une méthode directe de l'objet, jamais une fonction imbriquée plus profond
+ *  dans son corps), et la plus proche d'idx parmi celles-là. */
+function methodeEnglobanteA(fichier, idx) {
+  const obj = objetBrutEnglobant(fichier, idx);
+  if (!obj) return null;
+  const texte = CODE.get(fichier);
+  const re = /^([ \t]+)(?:async\s+)?(\w+)\s*\(([^)]*)\)\s*\{/gm;
+  const candidats = [];
+  let m;
+  while ((m = re.exec(texte))) {
+    if (m.index <= obj.index || m.index > idx) continue;
+    candidats.push({ nom: m[2], indent: m[1].length, index: m.index });
+  }
+  if (!candidats.length) return null;
+  const minIndent = Math.min(...candidats.map((c) => c.indent));
+  const retenus = candidats.filter((c) => c.indent === minIndent);
+  const choisi = retenus[retenus.length - 1];
+  return { repo: obj.nom, methode: choisi.nom, index: choisi.index };
+}
+
+/** Comment l'objet brut `rawNom` est EXPOSÉ dans ce fichier : `export const FACADE =
+ *  fabriqueQuelconque(…, rawNom, …)` (seriellesRepository, mitWache, et toute autre fabrique à
+ *  ce rôle — on ne suppose pas son nom). Cherche `rawNom` comme mot entier dans une fenêtre
+ *  après chaque `export const X = fabrique(`, assez large pour une configuration multi-lignes
+ *  (src/modules/ln/postfachRepository.js étale son appel sur plusieurs lignes) mais bornée pour
+ *  ne jamais déborder dans un export sans rapport plus loin. */
+function facadeDe(fichier, rawNom) {
+  const texte = CODE.get(fichier);
+  const re = /export\s+const\s+(\w+)\s*=\s*\w+\(/g;
+  let m;
+  while ((m = re.exec(texte))) {
+    const fenetre = texte.slice(m.index, m.index + 400);
+    if (new RegExp(`\\b${regEch(rawNom)}\\b`).test(fenetre)) return m[1];
+  }
+  return null;
+}
+
+/** L'INVERSE de facadeDe, indexé UNE SEULE FOIS pour tout le code : pour chaque façade
+ *  exportée, l'objet brut qu'elle expose (quand il vit dans le MÊME fichier qu'un autre objet
+ *  brut qui l'appelle directement PAR SON PROPRE NOM — panne mesurée, arbitrage K14 du 12.10 :
+ *  unterkunft/repository.js, `planErzeugen` — une méthode d'un AUTRE objet brut du même
+ *  fichier — appelle `_zahlungenNeu.planen(…)` directement, ni par `this.` (objets différents),
+ *  ni par le nom de la façade `unterkunftZahlungRepository` (jamais écrit dans ce fichier)).
+ *  Map<facadeNom, {fichier, rawNom}>. */
+const RAW_DE_FACADE = new Map();
+for (const f of FICHIERS) {
+  const texte = CODE.get(f);
+  const reRaw = /^(?:const|let)\s+(\w+)\s*=\s*\{/gm;
+  const rawNoms = [];
+  let mr;
+  while ((mr = reRaw.exec(texte))) rawNoms.push(mr[1]);
+  if (!rawNoms.length) continue;
+  const reFacade = /export\s+const\s+(\w+)\s*=\s*\w+\(/g;
+  let mf;
+  while ((mf = reFacade.exec(texte))) {
+    const fenetre = texte.slice(mf.index, mf.index + 400);
+    for (const rawNom of rawNoms) {
+      if (new RegExp(`\\b${regEch(rawNom)}\\b`).test(fenetre)) { RAW_DE_FACADE.set(mf[1], { fichier: f, rawNom }); break; }
+    }
+  }
+}
+
+/** La FONCTION PRIVÉE (non exportée) de premier niveau qui contient idx : `(async )?function
+ *  NOM(` de COLONNE 0, SANS `export` devant (ce qui l'exclut du regex de fonctionExportanteA).
+ *  Panne mesurée (arbitrage K14, 12.10) : durchfuehrung/repository.js, `fahrerAusfall` et
+ *  `fahrerWiederDa` ne sont jamais exportées ; elles appellent, par un import statique ordinaire
+ *  (`fahrerAusgefallen`/`fahrerZurueck` de fahrgemeinschaft/repository.js), le nom MÊME de la
+ *  porte qu'on remonte, une coïncidence qui n'est pas un alias — et fonctionExportanteA, qui ne
+ *  voit que les déclarations EXPORTÉES, retombait alors sur un export sans rapport plus haut
+ *  dans le fichier. */
+function fonctionPriveeEnglobante(fichier, idx) {
+  const texte = CODE.get(fichier);
+  const re = /^(?:async\s+)?function\s+(\w+)\s*\(/gm;
+  let dernier = null, m;
+  while ((m = re.exec(texte))) { if (m.index > idx) break; dernier = { nom: m[1], index: m.index }; }
+  return dernier;
+}
+
+/** Ce qui contient idx, généralisé à trois formes (celle qui précède idx le plus PRÈS gagne,
+ *  n'importe laquelle pouvant en masquer une autre selon où elle vit dans le fichier) :
+ *   1. une fonction exportée ordinaire (fonctionExportanteA) ;
+ *   2. une MÉTHODE D'UN OBJET BRUT exposé plus loin dans le même fichier par
+ *      seriellesRepository/mitWache (abschluss/repository.js : `kv`, jamais `export`, expose
+ *      `oeffnen` via `export const abschlussRepository = seriellesRepository(ABSCHLUSS_KEY,
+ *      kv, …)`) — si l'objet brut n'est lui-même exposé par AUCUNE fabrique dans ce fichier
+ *      (verwaltung/repository.js : `kv.mitarbeiterEntfernt` n'est jamais passé à une fabrique,
+ *      c'est `_verwaltungRepositoryRoh.mitarbeiterEntfernt`, une AUTRE méthode d'un AUTRE objet
+ *      brut, qui se contente de `return kv.mitarbeiterEntfernt(…)`), on suit CETTE délégation
+ *      dans le même fichier ;
+ *   3. une FONCTION PRIVÉE de premier niveau (fonctionPriveeEnglobante), appelable seulement
+ *      dans SON fichier : on y cherche qui l'appelle, et on remonte depuis ce point.
+ *  Les formes 2 et 3 remontent par délégation dans le MÊME fichier, jusqu'à 3 crans, avant
+ *  d'abandonner. */
+function englobanteA(fichier, idx, profondeur = 0) {
+  const fe = fonctionExportanteA(fichier, idx);
+  const meth = methodeEnglobanteA(fichier, idx);
+  const priv = fonctionPriveeEnglobante(fichier, idx);
+  const candidats = [
+    fe && { genre: "fonction", index: fe.index, nom: fe.nom },
+    meth && { genre: "methode", index: meth.index, repo: meth.repo, methode: meth.methode },
+    priv && { genre: "privee", index: priv.index, nom: priv.nom },
+  ].filter(Boolean).sort((a, b) => b.index - a.index);
+  const choix = candidats[0];
+  if (!choix) return null;
+
+  if (choix.genre === "fonction") return { type: "fonction", nom: choix.nom, index: choix.index };
+
+  const texte = CODE.get(fichier);
+
+  if (choix.genre === "methode") {
+    const facade = facadeDe(fichier, choix.repo);
+    if (facade) return { type: "porte", repo: facade, methode: choix.methode, index: choix.index };
+    if (profondeur < 3) {
+      const re = new RegExp(`\\b${regEch(choix.repo)}\\.${regEch(choix.methode)}\\(`, "g");
+      let m;
+      while ((m = re.exec(texte))) {
+        if (m.index === idx) continue;
+        const au = englobanteA(fichier, m.index, profondeur + 1);
+        if (au) return au;
+      }
+    }
+    return null;
+  }
+
+  // choix.genre === "privee".
+  if (profondeur < 3) {
+    const ligneDecl = ligneDe(texte, choix.index);
+    const re = new RegExp(`\\b${regEch(choix.nom)}\\(`, "g");
+    let m;
+    while ((m = re.exec(texte))) {
+      if (ligneDe(texte, m.index) === ligneDecl) continue; // sa propre déclaration, pas un appel.
+      const au = englobanteA(fichier, m.index, profondeur + 1);
+      if (au) return au;
+    }
+  }
+  return null;
+}
+
 /** Les occurrences `nomExporte(` ou de son ALIAS d'import résolu (`import { nomExporte as
  *  Alias } from "…"`, la même panne que pour un repository : src/modules/bestaetigung/
  *  hooks.js importe `wocheBestaetigen as wocheBefehl`). Sans `cheminDefAbs` (fonction de
@@ -258,6 +410,28 @@ function appelsDePorte(repoVar, methode, cheminDefAbs, exclure, profondeurFacade
   // Ceinture et bretelles : le nom littéral `repoVar.methode(`, pour les fichiers qui
   // réexportent le repository sous son nom d'origine sans alias détecté ci-dessus.
   for (const a of appelsDe(`${repoVar}.${methode}`, exclure)) if (!aus.some((x) => x.fichier === a.fichier && x.ligne === a.ligne)) aus.push(a);
+  // L'APPEL ENTRE MÉTHODES SŒURS DU MÊME OBJET BRUT, par `this.methode(…)` (dokumentation/
+  // repository.js : `erstellen` appelle `this.archivieren(…)`), OU PAR LE NOM PROPRE DE
+  // L'OBJET BRUT depuis un AUTRE objet brut du même fichier (unterkunft/repository.js :
+  // `planErzeugen` appelle `_zahlungenNeu.planen(…)`, ni `this.` — objets différents —, ni le
+  // nom de la façade — jamais écrit dans ce fichier). Cherché UNIQUEMENT dans le fichier de
+  // définition lui-même — ni `this` ni le nom brut n'ont ce sens ailleurs.
+  for (const relFichier of [relative(RACINE, cheminDefAbs), relative(RACINE, cheminDefAbs).replace(/\.js$/, ".jsx")]) {
+    const texte = CODE.get(relFichier);
+    if (!texte) continue;
+    const rdf = RAW_DE_FACADE.get(repoVar);
+    const prefixes = ["this", ...(rdf && rdf.fichier === relFichier ? [rdf.rawNom] : [])];
+    for (const prefixe of prefixes) {
+      const re = new RegExp(`\\b${regEch(prefixe)}\\.${regEch(methode)}\\(`, "g");
+      let m;
+      while ((m = re.exec(texte))) {
+        const ligne = ligneDe(texte, m.index);
+        if (exclure.has(`${relFichier}:${ligne}`)) continue;
+        if (!aus.some((x) => x.fichier === relFichier && x.ligne === ligne)) aus.push({ fichier: relFichier, index: m.index, ligne });
+      }
+    }
+    break;
+  }
   // On ajoute TOUJOURS les candidats dynamiques, même quand un appel littéral existe déjà
   // ailleurs (souvent un semis de démo, jamais rendu) : remonteAppelants choisit lui-même le
   // premier composant parmi toutes les pistes, littérale ou par clé.
@@ -325,14 +499,19 @@ function remonteAppelants(motifInitial, fichierDefinition, repoVar, methode, lig
     for (const a of appels) {
       if (vus.has(`${a.fichier}:${a.ligne}`) || EST_COMPOSANT.get(a.fichier)) continue;
       if (EST_SEMIS_DEMO.get(a.fichier)) continue; // jamais une preuve ni un point de passage : voir la définition ci-dessus.
-      const fe = fonctionExportanteA(a.fichier, a.index);
-      const maillon = { fichier: a.fichier, ligne: a.ligne, nature: "intermediaire", via: fe && fe.nom };
+      // englobanteA généralise fonctionExportanteA : une fonction exportée ordinaire, OU
+      // une méthode d'un objet brut exposé par seriellesRepository/mitWache plus loin dans le
+      // même fichier (panne nommée par l'arbitrage K14 du 12.10, voir sa définition).
+      const en = englobanteA(a.fichier, a.index);
+      const maillon = { fichier: a.fichier, ligne: a.ligne, nature: "intermediaire", via: en ? (en.type === "porte" ? `${en.repo}.${en.methode}` : en.nom) : null };
       const nouveauChemin = [...chemin, maillon];
       if (premierEssai === null) premierEssai = nouveauChemin;
-      if (!fe) continue;
+      if (!en) continue;
       const vus2 = new Set(vus); vus2.add(`${a.fichier}:${a.ligne}`);
-      const exclure2 = new Set(exclure); exclure2.add(`${a.fichier}:${a.ligne}`); exclure2.add(`${a.fichier}:${ligneDe(CODE.get(a.fichier), fe.index)}`);
-      const res = chercher("fonction", null, null, fe.nom, a.fichier, exclure2, vus2, niveau + 1, nouveauChemin);
+      const exclure2 = new Set(exclure); exclure2.add(`${a.fichier}:${a.ligne}`); exclure2.add(`${a.fichier}:${ligneDe(CODE.get(a.fichier), en.index)}`);
+      const res = en.type === "porte"
+        ? chercher("porte", en.repo, en.methode, null, a.fichier, exclure2, vus2, niveau + 1, nouveauChemin)
+        : chercher("fonction", null, null, en.nom, a.fichier, exclure2, vus2, niveau + 1, nouveauChemin);
       if (res) return res;
     }
     return null;
