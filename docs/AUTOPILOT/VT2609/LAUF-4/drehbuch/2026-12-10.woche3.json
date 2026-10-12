@@ -3821,7 +3821,27 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Verwaltung déclare erledigt l'Aufgabe de l'embauche posée par le Teamleiter"
+   "text": "La Verwaltung déclare erledigt l'Aufgabe de l'embauche posée par le Teamleiter",
+   "rezept": {
+    "familie": "aufgabe-erledigt",
+    "schirm": "todos",
+    "schritte": [
+     {
+      "geh": "todos"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-erledigen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-10|fahrgemeinschaft|fg-durchgefuehrt|B03-restabbau#woche3",
@@ -4644,7 +4664,27 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Lohn déclare erledigt l'Aufgabe du Grundlohn de M16"
+   "text": "Le Lohn déclare erledigt l'Aufgabe du Grundlohn de M16",
+   "rezept": {
+    "familie": "aufgabe-erledigt",
+    "schirm": "todos",
+    "schritte": [
+     {
+      "geh": "todos"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-erledigen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-10|qm|kontrolle-vorbereiten-versuch|B03#woche3",
@@ -5449,7 +5489,27 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter prüft l'Aufgabe erledigt par verwaltung"
+   "text": "Le Teamleiter prüft l'Aufgabe erledigt par verwaltung",
+   "rezept": {
+    "familie": "aufgabe-pruefen",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "geh": "todosall"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-pruefen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-lohn#woche3",
@@ -5519,7 +5579,27 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter prüft l'Aufgabe erledigt par lohn"
+   "text": "Le Teamleiter prüft l'Aufgabe erledigt par lohn",
+   "rezept": {
+    "familie": "aufgabe-pruefen",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "geh": "todosall"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-pruefen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-10|lohn|chat-antwort|M06#woche3",
