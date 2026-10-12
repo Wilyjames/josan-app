@@ -683,8 +683,8 @@
     }
    ],
    "deckt": [
-    "ansicht:heute",
-    "funktion:ma-abw-r4",
+    "ma-tab:heute",
+    "funktion:U|ma-abweichung|ma-abw-r4",
     "lien:DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/18"
    ],
    "kontrollen": [],
