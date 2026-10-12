@@ -1604,13 +1604,6 @@
         "2026-11-26|material|funktion|material-annahme-korrigieren#v3"
       ],
       "motif": "porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)"
-    },
-    {
-      "element": "schirm-p5:telefon-hochformat-474",
-      "gesten": [
-        "2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3"
-      ],
-      "motif": "CE N EST PAS UN PANNEAU, donc aucun geste ne l ouvre : « telefon-hochformat-474 » nomme une LARGEUR (le telephone en portrait, 474 px). Le drehbuch l emploie lui-meme comme CONTEXTE et non comme ecran : 78 identifiants de couverture de la forme « funktion:U|telefon-hochformat-474|<fonction> » le portent au milieu, la ou vit un contexte. Son unique geste (ci-dessus) demande que la Dispo soit repliee au-dessus de la grille A CETTE LARGEUR : une largeur se pose, elle ne se clique pas. AJOUTEE PAR M3 LE 13.10, APRES la signature du 12.10 : elle n est donc PAS couverte par la delegation de Wilfrid, qui portait sur les 226 lignes mesurees ce jour-la, et elle attend sa propre signature. A SAVOIR AUSSI : ce geste est jouable au BANC (banc.spielbar vrai) et son « ecran.spielbar faux » porte un motif CIRCULAIRE — il cite l ouverture nulle de P5-A-OUVRIR.json, c est-a-dire le travail que la porte 3 est en train de faire ; ce drapeau ne prouve donc rien ici, et l exclusion tient par le titre et par l emploi du nom, pas par lui. Reste a faire, nomme : 474 px n est pas parmi les quatre largeurs mesurees (375, 768, 1366, 2560), donc cette contrainte n est pas encore couverte a l ecran — une passe a 474 px la couvrirait."
     }
   ]
 }
