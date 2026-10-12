@@ -62,7 +62,13 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung veut constater l'absence de M01 sans choisir de motif : refus"
+      "text": "L'Einsatzleitung veut constater l'absence de M01 sans choisir de motif : refus",
+      "rezept": {
+        "familie": "nicht-durchgefuehrt-ohne-grund",
+        "anker": [
+          "df.nicht-durchgefuehrt"
+        ]
+      }
     },
     {
       "id": "2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung",
@@ -383,7 +389,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "zeiterfassung",
+          "schirm": "durchfuehrung › zeiterfassung",
           "anker": "ze-chip-durchfuehrung",
           "wert": "nicht durchgeführt"
         }
@@ -537,7 +543,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "plan.fg-indikator",
-          "wert": "Fahrer Jonas Weber"
+          "wert": "Fahrer Jonas Weber",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [],
