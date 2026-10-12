@@ -138,6 +138,34 @@ const nonEssais = [
     attendu: (m) => !m.hors.some((h) => /m3-essai-table/.test(h.el)),
   },
   {
+    // La garde du Tutorial (ordre du 12.10) : condamné, donc jamais mesuré.
+    // Sans cet essai, je dirais que la garde est là sans montrer qu'elle mord.
+    nom: "mot suspect DANS le Tutorial condamne — doit rester muet",
+    poser: () => {
+      const h = document.createElement("div");
+      h.setAttribute("data-anker", "tutorial.essai-m3");
+      h.setAttribute("style", "position:absolute;left:10px;top:560px;z-index:9");
+      h.textContent = "Kapitel: undefined — [object Object]";
+      document.body.appendChild(h);
+    },
+    attendu: (m) => !m.mots.undefined && !m.mots.objectObject,
+  },
+  {
+    nom: "element coupe DANS le Tutorial condamne — doit rester muet",
+    poser: () => {
+      const h = document.createElement("div");
+      h.className = "tutorial-leiste";
+      h.setAttribute("style", "position:absolute;left:10px;top:600px;width:40px;height:40px;z-index:9");
+      const d = document.createElement("div");
+      d.id = "m3-essai-tut-hors";
+      d.textContent = "je depasse dans le tutorial";
+      d.setAttribute("style", `position:absolute;left:${window.innerWidth - 30}px;top:0;width:300px;height:30px;background:#c0c`);
+      h.appendChild(d);
+      document.body.appendChild(h);
+    },
+    attendu: (m) => !m.hors.some((x) => /m3-essai-tut-hors/.test(x.el)),
+  },
+  {
     nom: "texte coupe MAIS avec title — doit rester muet",
     poser: () => {
       const d = document.createElement("div");

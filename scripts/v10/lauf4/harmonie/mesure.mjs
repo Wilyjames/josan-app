@@ -3,7 +3,15 @@
 // ne prouverait rien.
 export function mesurerDansLaPage() {
   const vp = { w: window.innerWidth, h: window.innerHeight };
+  // Le Tutorial est CONDAMNÉ (ordre du 12.10 : suppression totale, remplacé par
+  // un tutoriel intégré, lot K16). Son hôte est monté au-dessus de tous les
+  // écrans (TutorialHost, src/legacy/App.jsx:3203) et sa barre paraît dans
+  // chacun : un défaut qui vient de lui ferait dépenser M6 sur du code qui part.
+  // On ne le mesure donc pas, où qu'il se montre.
+  const CONDAMNE = '[data-anker^="tutorial."], [data-anker^="tut-"], .tutorial, #tutorial, [class*="tutorial"]';
+  const condamne = (e) => Boolean(e.closest && e.closest(CONDAMNE));
   const vu = (e) => {
+    if (condamne(e)) return false;
     const s = getComputedStyle(e);
     return s.display !== "none" && s.visibility !== "hidden" && Number(s.opacity) > 0.01 && e.getClientRects().length > 0;
   };
@@ -81,7 +89,15 @@ export function mesurerDansLaPage() {
   // 5. Les mots qui trahissent un trou : on lit le texte VISIBLE, et les
   //    <details> ont été ouverts avant la mesure (innerText d'un details fermé
   //    ne rend rien).
-  const txt = document.body.innerText || "";
+  // Le texte de l'écran, SANS celui du Tutorial condamné : sa barre paraît dans
+  // chaque vue, et un « undefined » venu d'elle serait mis au compte de l'écran.
+  let txt = document.body.innerText || "";
+  const retires = [];
+  for (const c of document.querySelectorAll(CONDAMNE)) {
+    if (c.parentElement && c.parentElement.closest(CONDAMNE)) continue; // la racine suffit
+    const t = (c.innerText || "").trim();
+    if (t.length > 2) { txt = txt.split(t).join(" "); retires.push(t.length); }
+  }
   const motifs = {
     undefined: /\bundefined\b/,
     NaN: /(^|[^A-Za-z])NaN([^A-Za-z]|$)/,
@@ -111,6 +127,7 @@ export function mesurerDansLaPage() {
     mots,
     laedt,
     texte_len: txt.length,
+    tutorial_retire: retires.length,
     ancres: document.querySelectorAll("[data-anker]").length,
   };
 }

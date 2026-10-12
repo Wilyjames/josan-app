@@ -47,6 +47,25 @@ const vuesDuProfil = inv
   .filter((v) => MIENS.find((m) => (v.profile || []).includes(m)) === PROFIL)
   .map((v) => v.id);
 const lot = vuesDuProfil.slice(DE, A);
+
+// CONDAMNÉES par l'ordre du 12.10 : le Tutorial est supprimé en entier et
+// remplacé par un tutoriel intégré à chaque écran (lot K16). Mesurer une vue
+// qui part ferait dépenser M6 pour rien : elle s'inscrit, elle ne se mesure pas.
+//
+// Vérifié dans l'inventaire et dans le code : AUCUNE des 68 vues n'est une page
+// du Tutorial. Celui-ci est un hôte monté AU-DESSUS des écrans (TutorialHost,
+// src/legacy/App.jsx:3203), ses ancres sont `tutorial.*`, et il n'a pas
+// d'adresse à lui. Deux vues pourraient lui être confondues, et ce n'est pas
+// lui : `schulungen` est la gestion des formations du personnel (menu
+// « PERSONAL & KOSTEN », App.jsx:3440), `showroom` le fil d'échange de la
+// Disposition (App.jsx:1172). Elles restent donc auditées.
+// La liste reste là, et vide, pour qu'une vue condamnée plus tard s'y ajoute
+// d'un mot ; le Tutorial lui-même est écarté là où il mord vraiment : son texte
+// et ses éléments sont retirés de la mesure (mesure.mjs), et aucun volet à lui
+// ne s'ouvre (plus bas).
+const VUES_CONDAMNEES = Object.freeze({
+  // "<id de vue>": "condamnée (ordre du 12.10)",
+});
 mkdirSync(CAPTURES, { recursive: true });
 
 console.log(`### PHASE H · profil ${PROFIL} · vues ${DE}..${A} (${lot.length}) · largeurs ${LARGEURS.join(",")}`);
@@ -125,6 +144,11 @@ try {
         console.log(`  ${vue.padEnd(18)} NON_ADRESSABLE : ${e.message}`);
         continue;
       }
+      if (VUES_CONDAMNEES[vue]) {
+        lignes.push({ vue, profil: PROFIL, largeur, verdict: "CONDAMNEE", motif: VUES_CONDAMNEES[vue] });
+        console.log(`  ${vue.padEnd(18)} CONDAMNEE : ${VUES_CONDAMNEES[vue]} — non mesuree`);
+        continue;
+      }
       const auMenu = await page.evaluate(seite.menueHatInDerSeite, vue);
       if (!auMenu) {
         lignes.push({ vue, profil: PROFIL, largeur, pfad: adr.pfad, verdict: "HORS_MENU" });
@@ -145,11 +169,15 @@ try {
       const nDetails = await ouvrirDetails(page);
       await page.waitForTimeout(300);
 
+      // Aucun volet du Tutorial ne s'ouvre : il est condamné (ordre du 12.10),
+      // et l'ouvrir dépenserait la mesure sur du code qui part.
       const onglets = await page.evaluate(() =>
         [...document.querySelectorAll('[role=tab], [data-anker$="-reiter"], [data-anker*="reiter-"]')]
           .filter((e) => e.getClientRects().length > 0)
+          .filter((e) => !e.closest('[data-anker^="tutorial."], .tutorial, [class*="tutorial"]'))
           .map((e) => e.getAttribute("data-anker") || (e.innerText || "").trim().slice(0, 24))
           .filter(Boolean)
+          .filter((a) => !/tutorial/i.test(a))
           .slice(0, 20),
       );
 
