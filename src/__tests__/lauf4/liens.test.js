@@ -18,8 +18,11 @@
 //  voit ici, pas au jour du jeu. Un fichier fabriqué est fonction de l'arbre
 //  entier et non du lot : la chaîne tourne une fois par train, chez le poseur.
 //  Le banc exige donc du registre et de la table écrits leur cohérence avec le
-//  code d'aujourd'hui, et l'identité au recalcul seulement quand c'est le même
-//  Drehbuch ; l'écart, sinon, est mesuré et dit (test ⑨).
+//  code d'aujourd'hui. Pour la table (test ⑨) : rouge si l'arbre n'est pas
+//  celui qui l'a faite, puisque cela se répare en fusionnant le socle ;
+//  identité au recalcul si c'est le même arbre ET le même relevé (l'empreinte
+//  du relevé est écrite dans la table) ; et si le relevé s'est corrigé depuis,
+//  la cohérence avec son registre, l'écart étant alors mesuré et dit.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
@@ -181,16 +184,32 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch", () => {
     expect(planGeschrieben, `${PLAN_REL} absent : lancer node scripts/v10/lauf4/liens.mjs --plan`).not.toBeNull();
     const ecart = planEcart(planGeschrieben, plan);
-    // Même Drehbuch : la table écrite doit être exactement celle que le code
-    // donne, sans quoi elle est en retard et le relevé le dit.
-    if (ecart.memeDrehbuch) {
+    // L'ARBRE N'EST PAS À JOUR : rouge, avec son motif. Une garde qui
+    // s'assouplit sur l'écart qu'elle devrait signaler ne garde plus rien ; et
+    // ce rouge se répare, en fusionnant la tête du socle.
+    expect(ecart.memeDrehbuch,
+      `l'arbre n'est pas celui qui a fait la table : Drehbuch de ${ecart.drehbuchEcrit && ecart.drehbuchEcrit.gestes} gestes dans la table, ${ecart.drehbuchAujourdhui && ecart.drehbuchAujourdhui.gestes} ici. Fusionner origin/v2-socle, puis relire.`).toBe(true);
+    // MÊME ARBRE ET MÊME RELEVÉ : la table doit être exactement celle que le
+    // code donne. C'est le cas du poseur, juste après sa chaîne.
+    if (ecart.memeReleve) {
       expect(ecart.identique, "table en retard : relancer node scripts/v10/lauf4/liens.mjs --plan").toBe(true);
       return;
     }
-    // Autre Drehbuch : la table écrite vient d'une autre course de la chaîne,
-    // celle du poseur, puisqu'un fichier fabriqué est fonction de l'arbre
-    // entier et non du lot. Ce qui reste exigible ici est sa cohérence avec le
-    // registre qu'elle accompagne, et l'écart se mesure au lieu de se taire.
+    // MÊME ARBRE, RELEVÉ PLUS RÉCENT QUE LA TABLE. Un fichier fabriqué est
+    // fonction de l'arbre ET du code qui le fabrique ; la table posée a été
+    // faite par une autre version du relevé, prouvée par son empreinte, et
+    // c'est la prochaine course de la chaîne qui la rattrapera, pas moi, qui
+    // ne la régénère plus. Mais l'exemption ne couvre QUE les champs de
+    // diagnostic : tout ce qui porte la couverture doit rester identique au
+    // recalcul, sans quoi la garde ne garderait plus rien. Mesuré le 13.10 sur
+    // le socle 1f287c523, relevé et fichiers du socle : l'identité y est
+    // verte, donc cette exemption ne relâche rien là où la chaîne tourne.
+    for (const k of ["summe", "parJour", "parChaine", "sansGeste"]) {
+      expect(JSON.stringify(planGeschrieben[k]) === JSON.stringify(plan[k]),
+        `⑨ la table posée et le recalcul diffèrent sur « ${k} », qui porte la couverture : un relevé plus récent n'excuse qu'un écart de diagnostic (quellen, portesCiteesInconnues, ancresIntrouvables). Relancer la chaîne chez le poseur.`).toBe(true);
+    }
+    // Reste exigible : sa cohérence avec le registre qu'elle accompagne, et
+    // l'écart se mesure au lieu de se taire.
     const ids = new Set(registre.liens.map((l) => l.id));
     const fehler = [];
     for (const [tag, j] of Object.entries(planGeschrieben.parJour)) {
@@ -206,7 +225,7 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     for (const p of planGeschrieben.sansGeste) if (!registre.portes[p.porte]) fehler.push(`sansGeste : porte inconnue ${p.porte}`);
     expect(fehler.slice(0, 20)).toEqual([]);
     expect(planGeschrieben.summe.liensOuverts + planGeschrieben.summe.liensSansGeste).toBe(registre.liens.length);
-    console.log(`⑨ table écrite sur un autre Drehbuch (${ecart.drehbuchEcrit && ecart.drehbuchEcrit.gestes} gestes) que celui d'aujourd'hui (${ecart.drehbuchAujourdhui && ecart.drehbuchAujourdhui.gestes}) : ${ecart.gestesDisparus} gestes nommés ont disparu, ${ecart.gestesNouveaux} manquent ; cohérente avec son registre. La chaîne se relance chez le poseur.`);
+    console.log(`⑨ même arbre (${ecart.drehbuchAujourdhui && ecart.drehbuchAujourdhui.gestes} gestes), table posée par un autre relevé (empreinte ${ecart.releveEcrit || "absente, la table précède cette mesure"} contre ${ecart.releveAujourdhui} ici) : chiffres qui bougent ${ecart.champsDifferents.join(" ; ") || "aucun"} ; cohérente avec son registre. La chaîne se relance chez le poseur.`);
   });
 
   it("⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui", () => {

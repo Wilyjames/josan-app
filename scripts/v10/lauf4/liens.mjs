@@ -36,6 +36,7 @@
 import fs, { readFileSync, readdirSync, statSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import path, { join, dirname, posix, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
 import { balayen, modulVon, wachenVon } from "../gardes/gate-sweep.mjs";
 import { nacktAlle } from "../gardes/g8-bildschirm-je-tuer.mjs";
 
@@ -6060,9 +6061,14 @@ async function main(argv) {
     // chez le poseur, une fois par train ; un lot contrôle sans régénérer.
     if (argv.includes("--controle")) {
       if (!avant) { console.log(`LAUF 4 · table de jeu : ${PLAN_REL} absent, rien à contrôler`); process.exitCode = 1; return; }
+      const cause = ecart.identique ? "aucune"
+        : !ecart.memeDrehbuch ? `l'arbre a bougé : le Drehbuch qu'elle a lu portait ${ecart.drehbuchEcrit && ecart.drehbuchEcrit.gestes} gestes, celui d'ici ${s.gestes}`
+        : ecart.releveInconnu ? "la table ne porte pas l'empreinte du relevé qui l'a faite : elle précède cette mesure, et la prochaine course de la chaîne la lui donnera"
+        : !ecart.memeReleve ? `le relevé s'est corrigé depuis : empreinte ${ecart.releveEcrit} dans la table, ${ecart.releveAujourdhui} ici`
+        : "même arbre et même relevé, et pourtant un écart : la table est périmée";
       console.log(ecart.identique
         ? `LAUF 4 · table de jeu : la table écrite est celle du code d'aujourd'hui (${s.gestes} gestes, ${s.liensOuverts} liens ouverts). Rien à relancer.`
-        : `LAUF 4 · table de jeu, en retard sur le code d'aujourd'hui. Le Drehbuch qu'elle a lu portait ${ecart.drehbuchEcrit && ecart.drehbuchEcrit.gestes} gestes, celui d'aujourd'hui ${s.gestes}. Gestes nommés qui n'existent plus : ${ecart.gestesDisparus} ; gestes d'aujourd'hui qui lui manquent : ${ecart.gestesNouveaux}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. À relancer par le poseur, avec toute la chaîne : node scripts/v10/lauf4/liens.mjs && node scripts/v10/lauf4/liens.mjs --plan`);
+        : `LAUF 4 · table de jeu, écart avec le code d'ici. Cause : ${cause}. Gestes nommés qui n'existent plus : ${ecart.gestesDisparus} ; gestes d'ici qui lui manquent : ${ecart.gestesNouveaux}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. À relancer par le poseur, avec toute la chaîne : node scripts/v10/lauf4/liens.mjs && node scripts/v10/lauf4/liens.mjs --plan`);
       process.exitCode = ecart.identique ? 0 : 1;
       return;
     }
@@ -6641,6 +6647,13 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     erzeugtAm: new Date().toISOString(),
     quellen: {
       registre: ZIEL_REL,
+      // L'empreinte du relevé qui a écrit cette table. Un fichier fabriqué est
+      // fonction de DEUX choses, l'arbre et le code qui le fabrique : sans
+      // cette empreinte, une table qui diffère du recalcul ne dit pas si
+      // l'arbre a bougé (elle est périmée) ou si le relevé s'est corrigé
+      // depuis (elle attend la prochaine course de la chaîne). Le banc ⑨
+      // s'appuie dessus pour rester rouge dans le premier cas.
+      releve: { fichier: "scripts/v10/lauf4/liens.mjs", empreinte: releveEmpreinte(racine) },
       drehbuch: { dossier: DREHBUCH_REL, fichiers: tage.length, jours: jours.length, gestes: gesten },
       regles: [
         "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -6768,6 +6781,15 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
   };
 }
 
+/** L'empreinte du relevé lui-même : les douze premiers signes du sha256 de
+ *  `scripts/v10/lauf4/liens.mjs`. Elle est écrite dans la table pour qu'on
+ *  sache, en la relisant, quelle version du relevé l'a faite. */
+export function releveEmpreinte(racine = RACINE) {
+  try {
+    return createHash("sha256").update(readFileSync(join(racine, "scripts", "v10", "lauf4", "liens.mjs"))).digest("hex").slice(0, 12);
+  } catch { return null; }
+}
+
 /** L'écart entre la table de jeu écrite et celle que le code d'aujourd'hui
  *  donne. Deux usages : le contrôle `--plan --controle`, qui ne rend qu'un
  *  chiffre et n'écrit rien, et le banc ⑨, qui exige l'identité quand c'est le
@@ -6789,9 +6811,17 @@ export function planEcart(ecrite, neuve) {
     const x = (ecrite.summe || {})[k], y = (neuve.summe || {})[k];
     if (JSON.stringify(x) !== JSON.stringify(y)) champs.push(k + " " + JSON.stringify(x) + " vers " + JSON.stringify(y));
   }
+  // l'empreinte du relevé qui a écrit la table, quand elle la porte : elle
+  // sépare « l'arbre a bougé » de « le relevé s'est corrigé depuis »
+  const empreinteEcrite = ((ecrite.quellen || {}).releve || {}).empreinte || null;
+  const empreinteAujourdhui = ((neuve.quellen || {}).releve || {}).empreinte || null;
   return {
     identique: sansZeit(ecrite) === sansZeit(neuve),
     memeDrehbuch,
+    memeReleve: empreinteEcrite !== null && empreinteEcrite === empreinteAujourdhui,
+    releveInconnu: empreinteEcrite === null,
+    releveEcrit: empreinteEcrite,
+    releveAujourdhui: empreinteAujourdhui,
     drehbuchEcrit: (ecrite.quellen || {}).drehbuch || null,
     drehbuchAujourdhui: (neuve.quellen || {}).drehbuch || null,
     gestesDisparus: disparus.length,
