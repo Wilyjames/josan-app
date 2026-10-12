@@ -847,7 +847,8 @@ describe("CHAÎNE · Wortlaut 263 ③ — le LN conforme s'envoie dans l'app, pa
     const text = teilenText(dok, gabarit);
     expect(text).toContain(betreff);
     const lien = whatsappLink(text, "+49 000 0000001");
-    expect(lien.startsWith("https://wa.me/"), "le lien wa.me").toBe(true);
+    // 12.10.2026 : le lien direct api.whatsapp.com/send (wa.me cassait les émoticônes)
+    expect(lien.startsWith("https://api.whatsapp.com/send?"), "le lien WhatsApp direct").toBe(true);
     expect(decodeURIComponent(lien)).toContain(betreff);
     // Sans pièce jointe, le message le DIT : un lien wa.me ne porte pas de
     // fichier, et le taire tromperait le Sakra qui l'attend.
