@@ -683,8 +683,8 @@
     }
    ],
    "deckt": [
-    "ansicht:heute",
-    "funktion:menue-r1",
+    "ma-tab:heute",
+    "funktion:U|menue|menue-r1",
     "lien:DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/27",
     "lien:DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/35",
     "lien:DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18"
@@ -945,7 +945,6 @@
    ],
    "deckt": [
     "ansicht:qmcockpit",
-    "tor:nichtkonformitaetenRepository.massnahmeHinzufuegen",
     "lien:DREHBUCH-14-TAGE.json#2026-12-02/qm/0"
    ],
    "kontrollen": [],

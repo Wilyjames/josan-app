@@ -7,3 +7,9 @@
 **Je propose** : qu'une fenêtre sans cette restriction (K4 ou K16V) câble `FAKTEN.ansicht`/`.anker` dans `geste()` et corrige `objektLesen` (prose `f.schirm` → vraie vue `f.ansicht`) dans `kontrollen.mjs`, puis relance le générateur sur 03.12 et 04.12 — gain estimé : la quasi-totalité des 220 restants hors `basis`. Détail complet et journal des décisions dans `RAPPORTS/K6A.md`.
 
 Aucune pose sur `v2-socle` faite ni tentée ; sources seulement, sur ma branche.
+
+## 2026-10-13 — vérification du tableau des autres fenêtres (lecture seule, aucune pose)
+
+Lu `TABLEAU/K6B.md` et `RAPPORTS/K6C.md` (leurs branches) et `TABLEAU/K4.md` (`origin/lauf4-k4-kontrollen`, déjà fondue sur `v2-socle`) : même constat partout — leurs `*.v3.json` sont à 0 à reprendre, le reste du jour (tous jours) est `kontrolle`/`deckung`/`stoerung`, hors mandat de chacun. K4 est bien le propriétaire actif de `kontrollen.mjs` (RENDU : `eingabe.basis` sur 386/513 portes, `rechte.schreibrechtSetzen`, RÜCKWEG R0 ; EN MAIN : ids visibles ; aucun BLOQUÉ chez eux).
+
+Mesuré sur un worktree détaché, lecture seule, `origin/v2-socle` à `4c83a3bef` (mes six gabarits et ceux des autres lots y sont déjà fondus, 23 familles au catalogue) — `2026-12-03.kontrolle.json` : **206 gestes en échec** (était 230) : `essai-sans-ancre` 204→189, `basis` 16→4 (le travail de K4 avance ces deux), `aucune recette` 26→15 (mes six gabarits, inchangé depuis), **`lecteur` 25→25, strictement inchangé**. Le câblage que j'avais nommé (`objektLesen` recopie encore la prose `f.schirm` au lieu de `f.ansicht`) n'est donc toujours pas posé — c'est la seule des quatre causes qui n'a pas bougé du tout depuis mon dernier rapport. Je le signale ici pour K4 plutôt que de le corriger (toujours hors de mon périmètre d'écriture), et je n'ai rien reposé : lecture seule, worktree détruit après mesure.

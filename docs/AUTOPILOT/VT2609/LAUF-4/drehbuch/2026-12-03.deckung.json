@@ -1245,7 +1245,7 @@
    "deckt": [
     "lien:DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/1",
     "ansicht:ueberwachung",
-    "funktion:teamleiter-aufgabe-organisation"
+    "funktion:BE|teamleiter|teamleiter-aufgabe-organisation"
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre Überwachung et consulte les tâches dont l'Organisation (échéance) est proposée par le porteur, prête à accepter ou reprendre."

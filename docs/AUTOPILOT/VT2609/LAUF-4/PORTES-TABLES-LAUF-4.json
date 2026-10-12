@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T23:37:47.154Z",
+ "erzeugtAm": "2026-10-12T23:44:14.323Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -2635,7 +2635,7 @@
   "bueroRepository.bearbeiten": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 311,
+   "zeile": 317,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -2660,48 +2660,48 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:352"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:358"
      ]
     },
     "kv:state:buero": {
-     "ecrit": "src/modules/lohn/buero.js:351"
+     "ecrit": "src/modules/lohn/buero.js:357"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:352"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:358"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:352"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:358"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:352",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:358",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:360",
+      "notificationsRepository.sende@src/modules/lohn/buero.js:366",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:845"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:824",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:360"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:366"
      ]
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1244",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:360"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:366"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:128"
@@ -2728,28 +2728,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:234"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:240"
      ]
     },
     "kv:state:buero": {
-     "ecrit": "src/modules/lohn/buero.js:233"
+     "ecrit": "src/modules/lohn/buero.js:239"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:234"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:240"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:234"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:240"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:234",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:240",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }
@@ -2758,7 +2758,7 @@
   "bueroRepository.konditionEntfernen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 558,
+   "zeile": 575,
    "art": "kv",
    "kv": [
     "state:buerokonfig"
@@ -2775,28 +2775,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:569"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:586"
      ]
     },
     "kv:state:buerokonfig": {
-     "ecrit": "src/modules/lohn/buero.js:568"
+     "ecrit": "src/modules/lohn/buero.js:585"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:569"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:586"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:569"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:586"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:569",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:586",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }
@@ -2805,7 +2805,7 @@
   "bueroRepository.konditionSetzen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 522,
+   "zeile": 539,
    "art": "kv",
    "kv": [
     "state:buerokonfig"
@@ -2822,28 +2822,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:530"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:547"
      ]
     },
     "kv:state:buerokonfig": {
-     "ecrit": "src/modules/lohn/buero.js:529"
+     "ecrit": "src/modules/lohn/buero.js:546"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:530"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:547"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:530"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:547"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:530",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:547",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }
@@ -2852,7 +2852,7 @@
   "bueroRepository.loeschen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 244,
+   "zeile": 250,
    "art": "kv",
    "kv": [
     "state:buero"
@@ -2869,28 +2869,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:264"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:270"
      ]
     },
     "kv:state:buero": {
-     "ecrit": "src/modules/lohn/buero.js:263"
+     "ecrit": "src/modules/lohn/buero.js:269"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:264"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:270"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:264"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:270"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:264",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:270",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }
@@ -2899,7 +2899,7 @@
   "bueroRepository.monatOeffnen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 708,
+   "zeile": 725,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -2924,48 +2924,48 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:726"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:743"
      ]
     },
     "kv:state:bueroabschluss": {
-     "ecrit": "src/modules/lohn/buero.js:725"
+     "ecrit": "src/modules/lohn/buero.js:742"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:726"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:743"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:726"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:743"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:726",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:743",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:737",
+      "notificationsRepository.sende@src/modules/lohn/buero.js:754",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:845"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:824",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:737"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:754"
      ]
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1244",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:737"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:754"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:128"
@@ -2975,7 +2975,7 @@
   "bueroRepository.monatPruefen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 404,
+   "zeile": 414,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -3000,48 +3000,48 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:419"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:433"
      ]
     },
     "kv:state:buero": {
-     "ecrit": "src/modules/lohn/buero.js:418"
+     "ecrit": "src/modules/lohn/buero.js:432"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:419"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:433"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:419"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:433"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:419",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:433",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:429",
+      "notificationsRepository.sende@src/modules/lohn/buero.js:443",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:845"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:824",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:429"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:443"
      ]
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1244",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:429"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:443"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:128"
@@ -3051,7 +3051,7 @@
   "bueroRepository.monatSchliessen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 582,
+   "zeile": 599,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -3076,48 +3076,48 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:652"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:669"
      ]
     },
     "kv:state:bueroabschluss": {
-     "ecrit": "src/modules/lohn/buero.js:649"
+     "ecrit": "src/modules/lohn/buero.js:666"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:652"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:669"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:652"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:669"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:652",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:669",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:689",
+      "notificationsRepository.sende@src/modules/lohn/buero.js:706",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:845"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:824",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:689"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:706"
      ]
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1244",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:689"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:706"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:128"
@@ -3127,7 +3127,7 @@
   "bueroRepository.pruefen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 373,
+   "zeile": 379,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -3152,48 +3152,48 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:380"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:390"
      ]
     },
     "kv:state:buero": {
-     "ecrit": "src/modules/lohn/buero.js:379"
+     "ecrit": "src/modules/lohn/buero.js:389"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:380"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:390"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:380"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:390"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:380",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:390",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:392",
+      "notificationsRepository.sende@src/modules/lohn/buero.js:402",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:845"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:824",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:392"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:402"
      ]
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1244",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:392"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:402"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:128"
@@ -3203,7 +3203,7 @@
   "bueroRepository.pruefungAufheben": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 463,
+   "zeile": 477,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -3228,48 +3228,48 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:478"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:495"
      ]
     },
     "kv:state:buero": {
-     "ecrit": "src/modules/lohn/buero.js:477"
+     "ecrit": "src/modules/lohn/buero.js:494"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:478"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:495"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:478"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:495"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:478",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:495",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:485",
+      "notificationsRepository.sende@src/modules/lohn/buero.js:502",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:845"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:824",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:485"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:502"
      ]
     },
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1244",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/buero.js:485"
+      "notificationsRepository.sende@src/modules/lohn/buero.js:502"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261010110000_w532_glocke_tabellen.sql:128"
@@ -3279,7 +3279,7 @@
   "bueroRepository.wiederherstellen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 274,
+   "zeile": 280,
    "art": "kv",
    "kv": [
     "state:buero"
@@ -3296,28 +3296,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:285"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:291"
      ]
     },
     "kv:state:buero": {
-     "ecrit": "src/modules/lohn/buero.js:284"
+     "ecrit": "src/modules/lohn/buero.js:290"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:285"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:291"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:285"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:291"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:285",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/buero.js:291",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     }

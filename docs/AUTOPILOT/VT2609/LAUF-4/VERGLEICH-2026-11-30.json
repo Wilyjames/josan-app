@@ -17,14 +17,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 301,
+    "A": 300,
     "B": 0,
     "C": 0,
     "I": 64,
     "M": 63,
-    "OFFEN": 299
+    "OFFEN": 301
   },
-  "offen": 428,
+  "offen": 427,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1452,13 +1452,13 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|vorschuss-antrag|M12#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Vorschuss beantragt M12 » : oracle \"150,00 €\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:antr (1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt)) ; Vorschuss beantragt M12 (1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt))"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1472,7 +1472,8 @@
             "soll": "150,00 €"
           }
         ]
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-30|material|ausgabe-qr|verbrauch-M08#v3",
@@ -2280,11 +2281,11 @@
       "id": "2026-11-30|gf|vorschuss-entscheiden|M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (états vus : kraftstoff))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (montants vus : 50,00 €))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (états vus : kraftstoff))"
+        "motif": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (montants vus : 50,00 €))"
       },
       "ecran": null,
       "orakel": {
@@ -3045,6 +3046,23 @@
     },
     {
       "id": "2026-11-30|k10-material-postfach#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-11-30|k10-einsatzleiter-nichtgetragen-einsatzleiter-cockpit-ist-zeiten#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
