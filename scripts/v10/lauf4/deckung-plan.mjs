@@ -116,7 +116,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liesDrehbuch, DREHBUCH_DIR, FENSTER, PROFILE, KONTROLLEN, RACINE } from "./geste-schema.mjs";
+import { liesDrehbuch, DREHBUCH_DIR, FENSTER, WINTERTAGE, PROFILE, KONTROLLEN, RACINE } from "./geste-schema.mjs";
 
 const LAUF4 = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 export const ZIEL = join(LAUF4, "DECKUNG-PLAN-LAUF-4.json");
@@ -160,12 +160,22 @@ export const OK_KONTROLLEN = Object.freeze(["GOOD ACTOR", "DOUBLE CLICK", "IDEMP
 /** Les contrôles qu'un autre geste que l'appel de la porte peut prouver : le Rückweg (le geste inverse), l'avis (la cloche lue), l'audit (le Verlauf lu). */
 export const FREIE_KONTROLLEN = Object.freeze(["RÜCKWEG", "NOTIFICATION", "AUDIT"]);
 
-/** Les jours de la fenêtre, du 26.11 au 16.12.2026, et lesquels sont ouvrés. */
+/** Les jours de la fenêtre, du 26.11 au 16.12.2026, PLUS les sept jours d'hiver ciblés
+ *  (WINTERTAGE, geste-schema.mjs), et lesquels sont ouvrés — exactement l'union qu'`imFenster`
+ *  (geste-schema.mjs:43) accepte déjà. Avant cette correction (constat de F1, 13.10 : « imFenster
+ *  accepte les sept jours d'hiver ; trois outils construisent leur liste de jours depuis
+ *  FENSTER.von → bis seulement et ne les voient pas »), un jour d'hiver n'avait ni perturbation
+ *  transversale (`tag-stoerung`) ni case profil × jour (`tag-profil`) dans le plan : la
+ *  couverture d'un jour d'hiver ne se fermait jamais, quel que soit le Drehbuch. */
 export function fensterTage(von = FENSTER.von, bis = FENSTER.bis) {
   const aus = [];
   for (let t = new Date(`${von}T12:00:00Z`); t <= new Date(`${bis}T12:00:00Z`); t = new Date(t.getTime() + 864e5)) {
     const d = t.toISOString().slice(0, 10);
     const wt = t.getUTCDay();
+    aus.push({ tag: d, werktag: wt >= 1 && wt <= 5 });
+  }
+  for (const d of WINTERTAGE) {
+    const wt = new Date(`${d}T12:00:00Z`).getUTCDay();
     aus.push({ tag: d, werktag: wt >= 1 && wt <= 5 });
   }
   return aus;

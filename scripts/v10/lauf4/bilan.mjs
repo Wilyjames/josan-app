@@ -32,8 +32,8 @@
 //
 //  L'outil ne joue rien, n'écrit dans aucune base, n'ouvre aucun navigateur.
 //
-//    node scripts/v10/lauf4/bilan.mjs                    (les 21 jours et le bilan du lauf)
-//    node scripts/v10/lauf4/bilan.mjs --tag 2026-12-03   (un jour)
+//    node scripts/v10/lauf4/bilan.mjs                    (les 21 jours, les 7 jours d'hiver, et le bilan du lauf)
+//    node scripts/v10/lauf4/bilan.mjs --tag 2026-12-24   (un jour, fenêtre ou hiver)
 //    options : --dir <dossier LAUF-4> --drehbuch <dossier> --aus <dossier de sortie>
 //              --voll (le bilan du lauf porte aussi chaque journée entière)
 //              --stdout (affiche au lieu d'écrire)
@@ -41,7 +41,7 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liesDrehbuch, FENSTER, PROFILE, QUELLEN, RACINE } from "./geste-schema.mjs";
+import { liesDrehbuch, FENSTER, WINTERTAGE, PROFILE, QUELLEN, RACINE } from "./geste-schema.mjs";
 
 export const LAUF4_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 export const GATE_SWEEP = join(RACINE, "src", "diagnose", "gate-sweep.json");
@@ -149,11 +149,25 @@ export function fensterTage(von = FENSTER.von, bis = FENSTER.bis) {
   return out;
 }
 
+/**
+ * La fenêtre complète que le bilan accepte (décision Porte 5, §4) : les 21
+ * jours, puis les sept jours d'hiver ciblés (WINTERTAGE de geste-schema.mjs),
+ * qui ne sont pas numérotés « jour N » (ils ne se suivent pas, et ne sont
+ * pas comptés dans les trois semaines).
+ */
+export function tageMitWinter() {
+  return [...fensterTage(), ...WINTERTAGE];
+}
+
 const JOURS_SEMAINE = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 function jourLisible(tag) {
   const d = new Date(tag + "T12:00:00Z");
   const n = fensterTage().indexOf(tag);
-  return `${JOURS_SEMAINE[d.getUTCDay()]} ${tag.slice(8, 10)}.${tag.slice(5, 7)}.${tag.slice(0, 4)}${n >= 0 ? `, jour ${n + 1}` : ""}`;
+  return `${JOURS_SEMAINE[d.getUTCDay()]} ${tag.slice(8, 10)}.${tag.slice(5, 7)}.${tag.slice(0, 4)}${n >= 0 ? `, jour ${n + 1}` : WINTERTAGE.includes(tag) ? ", jour d'hiver" : ""}`;
+}
+
+function jourCourt(tag, annee = false) {
+  return `${tag.slice(8, 10)}.${tag.slice(5, 7)}${annee ? `.${tag.slice(0, 4)}` : ""}`;
 }
 
 // ------------------------------------------------------------------
@@ -196,7 +210,7 @@ export function torModulKarte(gate) {
 }
 
 /** Lit toutes les sources d'un dossier LAUF-4 ; rien n'est interprété ici. */
-export function liesQuellen({ dir = LAUF4_DIR, drehbuchDir, tage = fensterTage(), gateSweep = GATE_SWEEP } = {}) {
+export function liesQuellen({ dir = LAUF4_DIR, drehbuchDir, tage = tageMitWinter(), gateSweep = GATE_SWEEP } = {}) {
   const { gesten, fehler } = liesDrehbuch(drehbuchDir || join(dir, "drehbuch"));
   const parJour = (muster, leser) => Object.fromEntries(tage.map((t) => [t, leser(join(dir, muster.replace("<jour>", t)))]));
   const registre = (nom) => liesJsonErste([join(dir, nom), join(dirname(dir), nom)]);
@@ -1338,12 +1352,21 @@ export function bilanTagMd(modell, tag, { erzeugt = new Date() } = {}) {
   return fertig(L);
 }
 
+/** Le titre du bilan du lauf : les trois semaines, puis les jours d'hiver de la portée, s'il y en a. */
+function titreLauf(tage) {
+  const fenetre = tage.filter((t) => t >= FENSTER.von && t <= FENSTER.bis);
+  const hiver = tage.filter((t) => WINTERTAGE.includes(t));
+  if (!fenetre.length) return `bilan de ${pl(hiver.length, "jour d'hiver", "jours d'hiver")} (${hiver.map((t) => jourCourt(t, true)).join(", ")})`;
+  const base = `bilan des trois semaines, du ${jourCourt(fenetre[0])} au ${jourCourt(fenetre[fenetre.length - 1], true)}`;
+  return hiver.length ? `${base}, et ${pl(hiver.length, "jour d'hiver", "jours d'hiver")} (${hiver.map((t) => jourCourt(t, true)).join(", ")})` : base;
+}
+
 /** Le bilan du lauf entier, en Markdown. */
 export function bilanLaufMd(modell, { erzeugt = new Date(), voll = false } = {}) {
   const tage = modell.tage;
   const z = zaehlen(modell, tage);
   const L = [];
-  L.push(`# LAUF 4 : bilan des trois semaines, du ${tage[0].slice(8, 10)}.${tage[0].slice(5, 7)} au ${tage[tage.length - 1].slice(8, 10)}.${tage[tage.length - 1].slice(5, 7)}.${tage[tage.length - 1].slice(0, 4)}`, "");
+  L.push(`# LAUF 4 : ${titreLauf(tage)}`, "");
   L.push(`Rendu par \`scripts/v10/lauf4/bilan.mjs\` le ${erzeugt.toISOString().slice(0, 16).replace("T", " ")} (UTC). Forme : \`BILAN-VORLAGE.md\`. Chaque jour a son bilan, \`BILAN-<jour>.md\`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.`, "");
   L.push("## 1. Ce que Wilfrid doit savoir", "");
   L.push(...zehnZeilen(modell, z, tage), "");
@@ -1426,7 +1449,7 @@ export function schreibeBilan({ dir = LAUF4_DIR, drehbuchDir, aus, tag, voll = f
   const ziel = aus || dir;
   const docs = [];
   if (tag) {
-    if (!modell.tage.includes(tag)) throw new Error(`bilan : ${tag} est hors de la fenêtre ${FENSTER.von} à ${FENSTER.bis}`);
+    if (!modell.tage.includes(tag)) throw new Error(`bilan : ${tag} est hors de la fenêtre ${FENSTER.von} à ${FENSTER.bis} et des jours d'hiver ciblés (${WINTERTAGE.join(", ")})`);
     docs.push({ datei: join(ziel, `BILAN-${tag}.md`), md: bilanTagMd(modell, tag, { erzeugt }) });
   } else {
     for (const t of modell.tage.filter((t) => tagHatEtwas(modell, t))) docs.push({ datei: join(ziel, `BILAN-${t}.md`), md: bilanTagMd(modell, t, { erzeugt }) });
