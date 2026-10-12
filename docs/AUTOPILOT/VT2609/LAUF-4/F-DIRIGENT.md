@@ -259,3 +259,39 @@ Le fait fondateur, mesuré par M3 : l'app écrit d'elle-même en ouvrant un écr
 ### 5.5 Ce qui ne s'écrit jamais
 
 Le mot de passe et les jetons : nulle part (DPAPI seul ; les traces Playwright portent le jeton → hors du dépôt, jamais commitées ni partagées — K9 décision 7 ; le BEWEIS ne porte jamais un secret — `beweis.mjs`). Une ligne à blanc : jamais dans `BEWEIS-<jour>.jsonl` (TROCKEN à part — K9 décision 4). Un registre d'un autre lauf : jamais dans la couverture de celui-ci (concept §12, décision 6). Et rien, jamais, sur la production.
+
+## 6. La check-list du top départ : ce qui sépare encore le J0 du premier geste
+
+Relevé le 12.10.2026 au soir, sur `origin/v2-socle` à `3b96d032b`, chaque ligne mesurée par F1 le jour même et non reprise d'un rapport. L'ordre est celui du poids : ce qui bloque le plus est en haut. Une ligne est **verte** quand sa mesure est verte ici et maintenant, **à la coordination** quand sa mesure ne peut pas se faire du cloud (elle vit sur le PC de Wilfrid), et **rouge** sinon.
+
+### 6.1 Les quatre choses qui bloquent encore, par ordre de poids
+
+| # | Ce qui manque | La mesure exacte, à rejouer | Où elle en est | À qui |
+|---|---|---|---|---|
+| 1 | **Le banc n'a pas joué les 28 jours.** Le concept est sans appel : 100 % au banc avant le premier geste d'écran (§8, porte C) | agréger les 28 `VERGLEICH-<jour>.json` : aucune entrée en classe A, et aucune entrée `OFFEN` dont `fehlt` vaut `banc` | ROUGE. **PASS 0, A 955, M 599, I 2**, et **5 179 entrées sur 7 280 disent « il manque le banc »** : environ 2 100 gestes sur 7 236 ont une ligne de banc, dont 1 556 déjà classés | K2 pour le joueur du banc ; les lots du Drehbuch pour les gestes qu'il refuse |
+| 2 | **Les 955 classes A et 599 M du banc ne sont pas instruites.** Un A est un défaut de l'app ou un oracle qui se trompe ; un M est un monde qui ne porte pas l'objet | lire les motifs groupés (F1 l'a fait : les dix plus lourds tiennent en quelques causes) et donner à chacune sa suite écrite | ROUGE. Les causes dominantes sont peu nombreuses : la semaine 30.11-06.12 absente du plan (35 M), `p-vt2609-m16` inconnu du monde avant son embauche (14 M), `eingabe.maId` absent de gestes V3 bruts (11 M), et côté A des refus/accords inversés (« l'oracle attend refus, le banc obtient ok », 13) | Opus 5 classe, K2 et K3 instruisent, les lots du Drehbuch corrigent leurs gestes |
+| 3 | **3 128 gestes ne sont pas jouables à l'écran** (le juge de K9 les refuse) | `node scripts/v10/lauf4/ecran/pruefen.mjs` → sortie 0, « 0 à reprendre » | ROUGE, mais en montée franche : **2 653 jouables pour de bon** contre 1 015 à midi ; les sept jours d'hiver sont à 100 % | les lots du Drehbuch, avec le juge comme arbitre avant tout navigateur |
+| 4 | **La porte 6 n'est pas fermée : le plan de couverture n'applique aucune exclusion** | `DECKUNG-PLAN-LAUF-4.json` : `ok: true`, et `ausschluesse.angewendet` non vide si des trous restent | ROUGE. `ok: false`, **3 386 trous**, `ausschluesse: { angewendet: [], nichtAngewendet: [] }`, **402 trous sur les 765 fonctions**. Signé sur le disque : **42 portes** hors registre (Wilfrid, 12.10) et **1 écran** (M3, 12.10). F1 mesure par ailleurs **226 éléments** sans aucun geste vivant — le nombre concorde avec celui qu'annonce la coordination, mais **le fichier qui le porterait signé n'est pas sur le disque** : qu'on m'en donne le chemin, ou qu'on le pose | K11 pour appliquer, la coordination pour la liste, Wilfrid pour la signature |
+
+### 6.2 Les trois mesures qui ne peuvent pas se faire d'ici
+
+Elles sont à la coordination, qui les a annoncées ; F1 ne les atteste pas et ne les conteste pas — il dit seulement qu'elles appartiennent à la machine.
+
+1. **Les 30 états de session vivants** (`anmelden.mjs --pruefen` → 30/30). Annoncé 30/30 ; les états vivent sous `C:\Users\wilfr\JosanV10\lauf4-state\`, invisibles du cloud.
+2. **La copie figée servie et vérifiée** (`kopie.mjs pruefen` → 0, puis `servieren --port 4609`), et le paquet égal sur les deux mondes.
+3. **La phase E** : le staging égale l'instantané du banc au J0, D0 relu après les 10 Rückwege.
+
+### 6.3 Les quatre choses à écrire avant le J0, qui ne demandent aucun code
+
+1. **La décision datée de M16** (§2.4) : son mot de passe au coffre DPAPI **avant le 14.12 du test**, son état créé entre le 11.12 10:30 et le 14.12 08:30. Sans elle, 28 gestes et la fin de la chaîne T17 tombent. **Préalable de Wilfrid.**
+2. **Le chemin d'exécution du J0** : les 10 gestes de `J0-PLAN.json` se jouent par `spielen.mjs --tag 2026-11-25 --drehbuch <dossier>` si K9 l'accepte, sinon par les primitives de K9 sous la conduite de la coordination (§1.2) — et le `pi` de chaque ligne se repère à l'écran par le nom, ce qu'un exécuteur générique ne sait pas faire.
+3. **`PROFIL-TAGE.json` régénérée** sur les 7 236 gestes (`node scripts/v10/lauf4/profil-tage.mjs`) : la table des profils par jour fait foi, et celle du disque a été dérivée de 3 835 gestes.
+4. **La façon de fermer un jour d'hiver** : ils ont maintenant juge, bilan et couverture (§1.4), donc ils se ferment comme les autres ; la ligne est à écrire une fois pour qu'on ne la rediscute pas le 24.12.
+
+### 6.4 Ce qui est prêt, et qu'on ne rouvre pas
+
+Le Drehbuch complet (**7 236 gestes, 0 faute**, cible atteinte) ; la **garde réseau renversée** dans les deux joueurs (`netz.mjs` : une seule origine répond, le reste abandonné et noté) ; la **règle P5** et les ouvertures de 41 écrans sur 42, le dernier étant une largeur et non un écran ; les **trois décisions de la porte 5** écrites avec leur exécutant ; le **compte fantôme** `p-rolle-gf` disparu du Drehbuch ; les **jours d'hiver** rentrés dans le balayage des trois outils ; le **Verlauf-Sol** des huit actes du 26.11 et les faits de monde de `J0-WELT.json`, qui restent le sol que l'oracle attend (§5.3).
+
+### 6.5 Le top départ, en une phrase
+
+**Le jeu d'écran s'ouvre le jour où le banc est vert sur les 28 jours et où le juge ne refuse plus un geste** — les deux mesures du §6.1, lignes 1 à 3. Les trois mesures de la machine (§6.2) et les quatre écrits (§6.3) se font en parallèle et ne coûtent pas de jour. Tant que la ligne 1 est rouge, aucun geste ne part à l'écran : ce n'est pas une prudence de dirigeant, c'est la porte C du concept, et elle protège le test de refaire le LAUF 3, où l'écran a été le premier endroit où le scénario s'exécutait.
