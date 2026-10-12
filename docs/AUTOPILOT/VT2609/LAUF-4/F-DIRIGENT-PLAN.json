@@ -2,7 +2,7 @@
   "art": "F-DIRIGENT-PLAN",
   "quoi": "LAUF 4, lot F1 : le plan de conduite de la phase F en données — l'ordre des jours, les comptes, les pauses, le budget, les portes et les gardes. Le texte qui fait loi est F-DIRIGENT.md, même dossier ; chaque règle y cite sa source. Ce fichier appartient au lot F1 seul.",
   "ecrit_le": "2026-10-12",
-  "socle": "tete mesuree 54ddb85c2 (socle origin/v2-socle 439002bca fusionne dans lauf4-f1-dirigent, sans conflit)",
+  "socle": "tete mesuree 4a89e62de (train 4) — cette branche porte exactement le socle : la fusion a ete un fast-forward",
   "ordre": "Wilfrid, 12.10.2026 : « le maximum d'agents, très vite »",
   "concept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §8 (phase F) et §8 bis",
   "modele_execution": {
@@ -1477,7 +1477,7 @@
       }
     }
   },
-  "relu_le": "2026-10-12 vers 23 h : troisieme releve de la journee, dans l arbre de cette fenetre. Le checkout principal de la machine est a 4fb68befc (environ 2 000 commits de retard) : aucune mesure ne vient de la. Aucune mesure d ecran dans cette livraison — F1 n ouvre pas de navigateur (TABLEAU/F1.md).",
+  "relu_le": "2026-10-13 : quatrieme releve en deux jours (3 835, 7 236, 7 267, 7 278 gestes). Aucune mesure d ecran : F1 n ouvre pas de navigateur.",
   "wintertage_balayage": {
     "constat": "imFenster (geste-schema.mjs:43) accepte les sept jours d hiver ; trois outils construisent leur liste de jours depuis FENSTER.von → bis seulement et ne les voient pas. Mesuré par F1 le 12.10.",
     "outils": [
@@ -1531,69 +1531,6 @@
     "jours_concernes": 20,
     "ce_que_l_outil_ne_garde_pas": "vorgaengerOffen (ecran/tagesplan.mjs) passe un nach qui sort du jour et ne bloque que sur un predecesseur du meme jour qui n est pas PASS : aucun outil n empechera de jouer le 16.12 alors que les gestes dont ses 58 liens dependent n ont jamais passe",
     "consequence": "l ordre des jours est la SEULE garde de ces 215 liens ; un jour saute, joue hors de son rang ou laisse rouge sans etre ferme empoisonne silencieusement les suivants, d autant plus qu on avance"
-  },
-  "etat_du_12_10_soir": {
-    "gestes": 7267,
-    "cible_de_l_ordre": 7228,
-    "fautes_de_schema": 0,
-    "juge": {
-      "jouables_pour_de_bon": 2691,
-      "a_reprendre": 3121,
-      "ecartes_avec_motif": 1455,
-      "jours_balayes": 28,
-      "jours_d_hiver": "100 % jouables",
-      "histoire": "1 015 sur 3 825 a midi, 2 653 sur 7 236 au soir, 2 691 sur 7 267 cette nuit"
-    },
-    "banc": {
-      "jours_avec_preuves": 28,
-      "pass": 0,
-      "A": 955,
-      "M": 599,
-      "I": 2,
-      "OFFEN": 5724,
-      "offen_il_manque_le_banc": 5179,
-      "offen_il_manque_l_ecran": 545,
-      "perime": "les 28 VERGLEICH portent 7 280 entrees pour 7 267 gestes : produits sur un Drehbuch anterieur, a refaire sur cette tete avant toute lecture",
-      "proprietaire": "K2, plus les lots du Drehbuch pour les gestes que le banc refuse"
-    },
-    "couverture_k11": {
-      "ok": false,
-      "trous": 3386,
-      "exclusions_appliquees": 0,
-      "fonctions": "765 au total, 363 des deux cotes, 402 trous, 0 exclue",
-      "proprietaire": "K11 : regenerer en LISANT PORTE-6-AUSSCHLUSS-LISTE.json, jamais en l ecrasant"
-    },
-    "porte_6_liste": {
-      "fichier": "docs/AUTOPILOT/VT2609/LAUF-4/PORTE-6-AUSSCHLUSS-LISTE.json",
-      "elements": 226,
-      "sortes": {
-        "funktion": 190,
-        "klausel": 16,
-        "kontrolle": 16,
-        "tor": 2,
-        "schirm-p5": 1,
-        "ansicht": 1
-      },
-      "signature": "deleguee par Wilfrid (« le reste tu decides selon ton vorschlag », commit 0a8d30c99), sous la condition qu une ligne sorte des que un lot rend un geste jouable qui la couvre ; condition tenue par scripts/v10/lauf4/porte6-maigrir.mjs (M7)",
-      "recoupement_f1": "mes 226 et les leurs concordent, mesures separement par la meme definition (mort = banc.spielbar ET ecran.spielbar faux, 371 gestes)",
-      "detruite_cette_nuit": "le registre avait ete detruit par une ecriture sans lecture, puis repose : d ou mon « fichier absent du disque » du releve du soir"
-    },
-    "p5": {
-      "entrees": 42,
-      "avec_ouverture": 42,
-      "sans_ouverture": 0,
-      "reste": "la preuve que chaque ouverture ouvre vraiment (M3 et K14)"
-    },
-    "comptes": {
-      "nommes": 31,
-      "registre": 30,
-      "hors_registre": [
-        "p-vt2609-m16 (28 gestes)"
-      ],
-      "m16": "sa decision datee n est ecrite que dans ce plan : cherchee dans tout le dossier du lauf, elle n existe nulle part ailleurs — proprietaire Wilfrid (c est un secret)"
-    },
-    "porte_5": "VERTE et elargie : cinq decisions avec leur executant, dont les sept jours d hiver juges par le comparateur et erwartet seuls (ce que ce plan demandait d ecrire) et les 95 fiches FIT en option 3",
-    "profil_tage": "regeneree sur les 7 267 gestes (2026-10-12T23:01) : elle fait foi"
   },
   "check_list_du_top_depart": {
     "ou": "F-DIRIGENT.md §6, chaque ligne avec son proprietaire",
@@ -1649,5 +1586,120 @@
     ],
     "top_depart": "le jeu d ecran s ouvre le jour ou le banc est vert sur les 28 jours de cette tete et ou le juge ne refuse plus un geste ; le reste se fait en parallele, sauf la decision de M16 qui a une echeance interne au test"
   },
-  "hash_mesure": "54ddb85c2"
+  "hash_mesure": "4a89e62de",
+  "vergleich_perimes": {
+    "mandat": "mesure demandee par la coordination ; la regeneration des comparateurs ne m appartient pas et je ne l ai pas lancee",
+    "sur_54ddb85c2": {
+      "socle": "439002bca",
+      "quand": "12.10 vers 23 h",
+      "entrees": 7280,
+      "gestes": 7267,
+      "ecart_net_trompeur": 13,
+      "en_trop": 170,
+      "cause_unique": "id absent du Drehbuch (zero doublon, zero entree datee d un autre jour)",
+      "par_jour": {
+        "2026-12-10": 20,
+        "2026-12-11": 19,
+        "2026-12-12": 16,
+        "2026-12-13": 16,
+        "2026-12-14": 31,
+        "2026-12-15": 43,
+        "2026-12-16": 25
+      },
+      "par_source": {
+        "woche3": 145,
+        "stoerung": 25
+      },
+      "jamais_compares": 157,
+      "jamais_par_source": {
+        "woche3": 97,
+        "deckung": 31,
+        "stoerung": 23,
+        "kontrolle": 6
+      },
+      "depuis_quel_hash": {
+        "les_preuves": "BEWEIS-BANC, VERGLEICH et SCHNAPPSCHUSS-BANC portent tous le meme dernier commit : ae853e66d, 12.10 16:43 (K2, onze adaptateurs de plus)",
+        "les_retraits": [
+          {
+            "hash": "3bc80d23b",
+            "heure": "12.10 13:23",
+            "quoi": "K7 voie 3, etapes 2b et 2c : B08 prend la semaine, l equipe et le vehicule du sol",
+            "ids": "KW51-B08 et les B08-* de la semaine 51"
+          },
+          {
+            "hash": "0792128e3",
+            "heure": "12.10 13:37",
+            "quoi": "K7 voie 3, etape 2d : B03 finit le 09.12, ses Abnahmen remplacent le Restabbau",
+            "ids": "B03-abbau, B03-restabbau"
+          }
+        ],
+        "conclusion": "la course du banc de 16:43 a tourne sur un arbre qui n avait pas la reecriture de K7, faite trois heures plus tot : un arbre en retard, pas une course de vitesse"
+      },
+      "defaut_d_instrument": "le champ erzeugt de chaque VERGLEICH porte la DATE DU TEST (22:59 du jour joue), jamais la date reelle de production : un fichier ne dit pas de quel Drehbuch il vient. A qui veut le corriger : K2"
+    },
+    "sur_4a89e62de": {
+      "quand": "2026-10-13",
+      "gestes": 7278,
+      "entrees": 7236,
+      "en_trop": 0,
+      "jamais_compares": 42,
+      "verifie_deux_fois": "en natif sur cette tete, et par extraction de 4c83a3bef (la tete donnee d abord) : resultat identique",
+      "les_42": [
+        {
+          "famille": "deckung",
+          "nombre": 31,
+          "quoi": "gestes de couverture k10-<profil>-nichtgetragen-… , un a deux par jour du 27.11 au 16.12",
+          "qui": "K10 les a ecrits, K2 les comparera"
+        },
+        {
+          "famille": "kontrolle",
+          "nombre": 11,
+          "quoi": "tous le 07.01, passage-ecran-final|<porte> : backup.*, baustelleCascade.*, les six *.mitarbeiterEntfernt",
+          "qui": "K4/K16 les ont ecrits, K2 les comparera"
+        }
+      ],
+      "conclusion": "rien a supprimer, personne a reprendre : la prochaine course du banc les ramasse. La seule garde a tenir est de verifier que le nombre d entrees d un comparateur egale le nombre de gestes de son jour avant de relire ses classes"
+    }
+  },
+  "etat": {
+    "gestes": 7278,
+    "cible": 7228,
+    "fautes": 0,
+    "juge": {
+      "jouables_pour_de_bon": 2751,
+      "a_reprendre": 3121,
+      "sur": 7278,
+      "pourcentage": "37,8 %",
+      "ecart_de_definition": "la coordination annonce 2 857 (39,3 %) sur la meme tete, 106 de plus que mon releve natif : signale pour qu une seule definition serve, pas conteste"
+    },
+    "banc": {
+      "joues": 6553,
+      "sans_ligne": 683,
+      "A": 2488,
+      "M": 930,
+      "I": 575,
+      "OFFEN": 3243,
+      "offen_sans_ecran": 2560,
+      "lecture": "le banc a quadruple son avance (683 gestes sans ligne contre 5 179 hier) et ses ecarts classes ont quadruple aussi : 3 993 ouverts ; les 575 classes I visent l outil du banc, pas l app"
+    },
+    "porte_3": {
+      "ouvertures": "42 sur 42",
+      "source": "lues dans src/diagnose/schirme-nach-abbildung.json, non devinees (RAPPORTS/M3-PORTE-3.md)",
+      "cinq_lectures": "25, 27, 29, 30, 41 jouees en fenetre cloud le 13.10 : les cinq ancres trouvees, aucune absence (RAPPORTS/P3-LECTURES-25-27-29-30-41.md)",
+      "nuance": "aucune entree du registre ne porte de champ de preuve : la preuve vit dans les deux rapports"
+    },
+    "porte_6": {
+      "liste": 226,
+      "angewendet": 0,
+      "trous": 3398,
+      "trous_fonction": "372, en baisse depuis 402",
+      "condition_de_ma_verification": "la liste a ete mesuree sur 7 236 gestes (summe.gesten), donc avant les 42 gestes neufs ; porte6-maigrir.mjs (M7) existe pour la faire maigrir. La liste doit etre RE-MESUREE sur 7 278 avant d etre appliquee, sinon on exclut des elements que les gestes neufs couvrent peut-etre"
+    },
+    "comptes": {
+      "nommes": 31,
+      "registre": 30,
+      "hors_registre": "p-vt2609-m16 (28 gestes), legitimement",
+      "m16": "sa decision datee n existe toujours que dans ce plan, re-cherchee sur cette tete"
+    }
+  }
 }
