@@ -65,7 +65,8 @@ for (const d of brut) {
       detail_exemple: det, occurrences: 0,
       komponente: d.komponente || null, regel_css: d.regel_css || null,
       portee_profils: d.portee_profils || null, korrektur_proposee: d.korrektur_proposee || null,
-      profils: new Set(), vues: new Set(), largeurs: new Set(), captures: [],
+      profils: new Set(), vues: new Set(), largeurs: new Set(), themes: new Set(), captures: [],
+      pires: [],
     });
   }
   const g = groupes.get(cle);
@@ -75,6 +76,8 @@ for (const d of brut) {
   if (d.profil) g.profils.add(d.profil);
   if (d.vue) g.vues.add(d.vue);
   if (d.largeur) g.largeurs.add(d.largeur);
+  if (d.theme) g.themes.add(d.theme);
+  if (typeof det.ratio === "number") g.pires.push(det.ratio);
   if (d.capture && g.captures.length < 3) g.captures.push(d.capture);
 }
 
@@ -91,16 +94,31 @@ const sortie = [...groupes.values()].map((g) => {
     komponente: g.komponente, regel_css: g.regel_css, portee_profils: g.portee_profils, korrektur_proposee: g.korrektur_proposee,
     occurrences: g.occurrences,
     profils, vues: [...g.vues].sort(), largeurs: [...g.largeurs].sort((a, b) => a - b),
+    themes: [...g.themes].sort(),
+    // L ordre du 12.10 met le poids sur le SOMBRE : un defaut qui n existe QUE
+    // la est celui qu on cherche, et il se distingue de celui que les deux
+    // themes portent (qui vient de la mise en page, pas des couleurs du theme).
+    seulement_en_sombre: g.themes.size === 1 && g.themes.has("dark"),
+    seulement_en_clair: g.themes.size === 1 && g.themes.has("light"),
+    // Un contraste a 4,45 pour un seuil de 4,5 n est pas du meme ordre qu un
+    // contraste a 2,6 : la gravite se dit, pour que la correction commence par
+    // ce qui se voit. Rien n est cache pour autant.
+    ratio_pire: g.pires.length ? Math.min(...g.pires) : null,
+    gravite: g.pires.length ? (Math.min(...g.pires) < 3 ? "franc" : Math.min(...g.pires) < 4.2 ? "net" : "limite") : null,
     captures: g.captures,
     detail_exemple: g.detail_exemple,
     note: portee === "coque"
       ? `un seul element, reaffiche par chaque ecran (${g.vues.size} vues) : a corriger UNE fois dans la coque, pas par vue`
       : "propre a cet ecran",
   };
-}).sort((a, b) => b.occurrences - a.occurrences);
+}).sort((a, b) => (a.klasse === b.klasse ? b.occurrences - a.occurrences : a.klasse === "B" ? -1 : 1));
 
+console.log("→ enchainer regles-du-groupe.mjs --ecrire : il ajoute a chaque groupe les lignes de styles.js qui posent sa couleur (ce groupeur les ecraserait sinon)");
 writeFileSync(CIBLE, [...sortie, ...horsHarmonie].map((l) => JSON.stringify(l)).join("\n") + "\n", "utf8");
-console.log(`${brut.length} lignes brutes → ${sortie.length} defaut(s) distinct(s) + ${horsHarmonie.length} constat(s) d'un autre ordre`);
-for (const g of sortie.slice(0, 8)) {
-  console.log(`  ${String(g.occurrences).padStart(4)}x ${g.portee.padEnd(5)} ${g.art} | ${g.sel || "?"} | ${[...g.textes_vus][0] ? String([...g.textes_vus][0]).slice(0,36) : "?"} | ${g.largeurs.join(",")}px | ${g.vues.length} vue(s)`);
+const aCorriger = sortie.filter((g) => g.klasse === "B");
+const aSavoir = sortie.filter((g) => g.klasse !== "B");
+console.log(`${brut.length} lignes brutes → ${aCorriger.length} DEFAUT(S) a corriger + ${aSavoir.length} constat(s) INFO + ${horsHarmonie.length} d un autre ordre`);
+console.log(`   dont propres au SOMBRE : ${aCorriger.filter((g) => g.seulement_en_sombre).length} defaut(s)`);
+for (const g of aCorriger.slice(0, 10)) {
+  console.log(`  ${String(g.occurrences).padStart(4)}x ${(g.seulement_en_sombre ? "SOMBRE" : g.themes.join("+") || "-").padEnd(11)} ${g.art.padEnd(24)} ${(g.sel || "?").padEnd(22)} ${g.gravite ? "ratio " + g.ratio_pire + " (" + g.gravite + ")" : ""} ${g.vues.length}v`);
 }
