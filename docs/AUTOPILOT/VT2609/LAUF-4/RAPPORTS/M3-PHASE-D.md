@@ -289,3 +289,21 @@ Sortie 0, tous les cas verts dans les deux états : **+2 semaines et +189 Schich
 **Ce qui n'est pas fait : l'heure nominale.** La Schicht posée sur le lundi 21.12 est née « ohne Uhrzeit · Noch niemand eingeplant », et la ligne avait disparu avant que je saisisse 08:00-16:00. Je n'ai pas réessayé : les 462 Schichten justes couvrent déjà `schichten.datum`, et une nouvelle tentative ajouterait des écritures sans apporter de preuve neuve. Si Wilfrid veut l'horaire nominal, `k14-heure.mjs` est prêt.
 
 **Deux pièges de mesure, pour qui reprendra.** Chercher un bouton par son libellé attrape le menu : « ＋ BAUSTELLE » est une majuscule de CSS que `textContent` ne porte pas, et `hasText: /BAUSTELLE/` a cliqué `menue-eintrag-postfach`. Et la cellule du lundi d'une ligne porte `wm-fach` : `[data-tag='0']` seul attrape `wm-kopf`, l'en-tête de la colonne.
+
+## L'heure nominale sur le lundi 21.12 : où ça bute, et pourquoi
+
+Demandé par Wilfrid le 12.10. **Elle n'est pas posable sur un Kasten neuf dans cette semaine, et le staging est intact** : vérificateur relancé après chaque essai, `⑪ 8 semaines / 4 justes` et `⑫ 473 / 462 justes`, zéro datée de la veille, sortie 0 — **les mêmes chiffres qu'avant**, quatre fois de suite.
+
+**Le champ existe et je le nomme** : `src/legacy/App.jsx:9972`, `ankerName="kasten-uhrzeit"`, un champ **texte** (pas un `input[type=time]`, ce qui a fait échouer mon premier essai), placeholder `07:00-15:00`, et le format est validé par `/^\d{1,2}[:.]\d{2}\s*-\s*\d{1,2}[:.]\d{2}$/` — donc `08:00-16:00` est bon. Son propre `title` avertit : « sonst zählt die Schicht 0 Stunden (Lohn/Statistik) ».
+
+**Quatre chemins essayés, aucun ne le rend :**
+1. le panneau ouvert juste après la création (`k2-head`) montre nom, adresse, exigences, n° de facture — **pas d'heure** ;
+2. le clic sur la carte du jour (`wochenplan.karte`, « Nur diesen Tag öffnen ») n'ouvre pas ce panneau ;
+3. la recherche par placeholder puis par classe : rien — **une ancre se cherche par son nom**, et même `[data-anker="kasten-uhrzeit"]` ne trouve rien, donc le champ n'est pas dans le DOM ;
+4. l'adresse propre du Kasten (`/plan/kw52-2026/kasten-<bi>`, `adresse.js:84`), atteinte par `navigieren` pour ne pas recharger : `pathname` reste `kasten-0` quel que soit l'index demandé, et zéro champ d'heure.
+
+**La cause est un cercle, et c'est le vrai constat.** Une ligne **sans contenu ne survit pas au rechargement** — mesuré trois fois : `{"ligne":false}` après chaque reload, et c'est aussi ce qui rend le retour inutile (rien à retirer). Or le panneau qui porte l'heure ne se rend que pour un Kasten **déjà en données**. Il faudrait donc l'heure pour que le Kasten persiste, et qu'il persiste pour saisir l'heure.
+
+**La voie qui marcherait**, et c'est celle que j'avais relevée avant l'ordre du 21.12 : poser l'heure sur un Kasten **qui existe déjà**, donc dans une semaine qui porte des chantiers — le lundi **12.10** (KW42) est hors de la fenêtre de campagne et ses cellules offrent `＋ « Tag für diese Baustelle planen »`. Le retrait y est le `×` de la cellule, dont le titre doit être relu avant d'être touché : sur la **dernière** Schicht d'un Kasten il supprime la Baustelle dans toute l'application. Un mot de Wilfrid et je le fais sur KW42.
+
+`scripts/v10/lauf4/harmonie/k14-heure-nominale.mjs` garde les quatre chemins et leurs verdicts, pour que personne ne les refasse.
