@@ -439,6 +439,10 @@ const WOCHE3 = {
     quelle: "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     // Les portes par lesquelles l'argent de 2026 bouge : poser un Kasten, confirmer, constater,
     // saisir l'IST, poser un coût de véhicule, rattacher une facture. Lire n'en fait pas partie.
+    // 12.10.2026 au soir — un geste de PLAN se juge par la semaine qu'il planifie, pas par le jour
+    // où il est joué : la chaîne T16 demande justement de planifier la semaine SUIVANTE dans la
+    // fenêtre. Ces deux portes sont donc lues sur leur champ `woche`.
+    planPforten: ["planungRepository.writeWeek", "zeitbefundRepository.kastenNachPlan"],
     geldPforten: ["planungRepository.writeWeek", "zeitbefundRepository.kastenNachPlan",
       "bestaetigungRepository.antwort", "durchfuehrungRepository.setzen",
       "zeitbefundRepository.istSetzen", "fuhrparkRepository.kfzKostenSpeichern",
@@ -487,6 +491,13 @@ const WOCHE3 = {
   // Bavière, PAS en Rhénanie-Palatinat où vit le nouvel Auftrag ; le 24.12 et le 31.12 ne sont fériés
   // nulle part en Allemagne. Et la liste `zuschlaege.feiertage` du monde est VIDE : le moteur ne
   // majore donc aucun de ces jours, ce qui est le fait du calendrier et non du barème.
+  // 12.10.2026 au soir — LA FENÊTRE ÉLARGIE, celle que la porte 5 §5 nomme : du premier jour du
+  // lauf au dernier jour d'hiver. C'est dans cette fenêtre que la coordination relèvera au J0 les
+  // pièces des fiches étrangères qui expirent (option 3), et c'est donc la fenêtre sur laquelle
+  // l'oracle doit dire ce que la porte des documents attend, pas seulement jusqu'au 16.12.
+  fensterErweitert: { von: "2026-11-26", bis: "2027-01-07",
+    regel: "les échéances relevées au J0 tombent dans cette fenêtre (porte 5 §5, option 3) ; l'oracle mesure les avis au dernier jour du lauf ET au dernier jour d'hiver, parce qu'un palier franchi entre les deux ne sonne qu'une fois.",
+    quelle: "docs/AUTOPILOT/VT2609/LAUF-4/ENTSCHEIDUNGEN-PORTE-5.md §5" },
   winterTage: [
     { datum: "2026-12-24", name: "Heiligabend", feiertagGesetzlich: false, laender: [] },
     { datum: "2026-12-25", name: "1. Weihnachtstag", feiertagGesetzlich: true, laender: ["alle"] },

@@ -19,8 +19,8 @@
   },
   "dauer": {
     "aufbau_ms": 25,
-    "gesten_ms": 601,
-    "gesamt_ms": 626
+    "gesten_ms": 623,
+    "gesamt_ms": 648
   },
   "klassen": {
     "MONDE": 26,

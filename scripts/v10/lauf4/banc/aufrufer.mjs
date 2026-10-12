@@ -62,9 +62,11 @@ import { kraftstoffRepository } from "../../../../src/modules/kraftstoff/reposit
 import { fuhrparkRepository } from "../../../../src/modules/fuhrpark/repository.js";
 import { chatRepository } from "../../../../src/modules/chat/repository.js";
 import { schichtKonvId, direktKonvId } from "../../../../src/modules/chat/logic.js";
-import { ABWESENHEIT_KEY } from "../../../../src/modules/abwesenheit/repository.js";
+import { ABWESENHEIT_KEY, abwesenheitTor } from "../../../../src/modules/abwesenheit/repository.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
+import { unterkunftRepository, unterkunftZahlungRepository } from "../../../../src/modules/unterkunft/repository.js";
+import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { sSet, MEM } from "../../../../src/lib/storage.js";
 import { baustelleName, maVon } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { wochenBauen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
@@ -80,6 +82,67 @@ function maDes(eingabe, ctx) {
   return id ? maVon(id) : null;
 }
 const datumDes = (eingabe, ctx) => (eingabe && eingabe.datum) || ctx.tag;
+
+/** L'Anfrage de carburant qu'un geste nomme par son NUMÉRO (« nr 7 », ou le
+ *  champ `nr`), avec l'homme qu'il nomme. Rend { a, nr, ma } ou { monde }. */
+async function anfrageVonNummer(eingabe, ctx) {
+  const brut = eingabe.nr ?? eingabe.anfrage ?? eingabe.beleg ?? null;
+  const nr = (String(brut ?? "").match(/(\d+)/) || [])[1] || null;
+  if (!nr) return { unspielbar: "Kraftstoff : le geste ne nomme pas la demande par son numéro" };
+  const ma = personVon(eingabe.maId || eingabe.mitarbeiter) || maDes(eingabe, ctx);
+  const { anfragen = [] } = await kraftstoffRepository.uebersicht(ma ? ma.id : null);
+  const marke = new RegExp(`Anfrage\\s+${nr}(?!\\d)`);
+  const a = anfragen.find((x) => marke.test(String(x.grund || x.bezeichnung || ""))
+    && (!ma || x.maId === ma.id || x.name === ma.name));
+  if (!a) return { monde: `aucune Anfrage « nr ${nr} »${ma ? ` de ${ma.name}` : ""} au monde (${anfragen.length} au Leitstand)` };
+  return { a, nr, ma };
+}
+
+/** L'article que le geste nomme par son nom, ou { monde }. */
+async function artikelVonNamen(eingabe) {
+  const nom = String(eingabe.artikel || eingabe.name || "").trim();
+  if (eingabe.artikelId) return { artikel: { id: eingabe.artikelId, name: nom || eingabe.artikelId } };
+  if (!nom) return { unspielbar: "Material : le geste ne nomme pas l'article" };
+  const { inventar = [] } = await materialRepository.uebersicht();
+  const a = inventar.find((x) => x.name === nom)
+    || inventar.find((x) => String(x.name || "").toLowerCase() === nom.toLowerCase());
+  return a ? { artikel: a } : { monde: `aucun article « ${nom} » à l'inventaire` };
+}
+
+/** Deux désignations de chantier parlent-elles du MÊME chantier ?
+ *
+ *  12.10.2026 — `baustelleName("B03")` rend « VT2609-B03 Karlsruhe », mais
+ *  `baustelleName("B08")` rend « B08 » tel quel : B07 et B08 sont des chantiers
+ *  de la SEMAINE 3, que le monde du J0 ne connaît pas encore. Comparer les deux
+ *  noms résolus faisait donc manquer toute ligne de la semaine 3 : mon
+ *  adaptateur cherchait « B08 » là où la pièce portait « VT2609-B08
+ *  Heidelberg ». Quand le nom complet ne se résout pas, c'est le CODE du
+ *  chantier que le geste et la pièce ont en commun, et c'est par lui qu'on les
+ *  rapproche. Un code absent des deux côtés ne rapproche rien. */
+export function memeBaustelle(a, b) {
+  const na = baustelleName(a || ""); const nb = baustelleName(b || "");
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  const code = (x) => (String(x).match(/\bB\d{2}\b/) || [null])[0];
+  const ca = code(na); const cb = code(nb);
+  return !!(ca && cb && ca === cb);
+}
+
+/** L'homme qu'un geste nomme, sous les trois formes que le Drehbuch emploie :
+ *  « m08 », « M11 Sarah Collins », « Léa Martin (M08) ». Le code prime (il est
+ *  stable), le nom sert de repli. Rend le Mitarbeiter du monde, ou null. */
+export function personVon(x) {
+  if (!x) return null;
+  if (typeof x === "object") return maVon(x.maId || x.id || x.name) || null;
+  const t = String(x).trim();
+  const direkt = maVon(t);
+  if (direkt) return direkt;
+  const code = t.match(/\bM\d{2,}\b/i);
+  if (code) { const m = maVon(code[0]); if (m) return m; }
+  // Le nom, débarrassé du code entre parenthèses ou en tête.
+  const nackt = t.replace(/\(([^)]*)\)/g, " ").replace(/\bM\d{2,}\b/gi, " ").replace(/\s+/g, " ").trim();
+  return (nackt && maVon(nackt)) || null;
+}
 
 /** Le véhicule qu'un Kennzeichen nomme, ou { monde }. */
 async function fahrzeugFinden(kennzeichen) {
@@ -764,9 +827,8 @@ export const AUFRUFER = {
     if (!beschrieben && roh) fg = beide.find((f) => f.id === roh) || null;
     if (!fg) {
       if (!baustelle) return { unspielbar: `Fahrgemeinschaft : le geste ne nomme ni id ni chantier (« ${roh.slice(0, 60)} »)` };
-      const bName = baustelleName(baustelle);
-      const kandidaten = beide.filter((f) => f.datum === datum && f.baustelle === bName);
-      if (!kandidaten.length) return { monde: `aucune Fahrgemeinschaft à ${bName} le ${datum} au monde` };
+      const kandidaten = beide.filter((f) => f.datum === datum && memeBaustelle(f.baustelle, baustelle));
+      if (!kandidaten.length) return { monde: `aucune Fahrgemeinschaft à ${baustelleName(baustelle)} le ${datum} au monde` };
       fg = kandidaten[kandidaten.length - 1];
     }
     const p = eingabe.person || {};
@@ -792,6 +854,206 @@ export const AUFRUFER = {
     return { args: [{ id: t.id, status: eingabe.status, wer: ctx.akteur.name, rolle: ctx.akteur.drole,
       nachbesserung: eingabe.nachbesserung, blockGrund: eingabe.blockGrund, nachweis: eingabe.nachweis }],
       objekt: { id: t.id, status: eingabe.status } };
+  },
+
+  // ============================================================
+  //  LES ONZE ADAPTATEURS DE LA PHASE C (12.10.2026, « corrige tout »)
+  //
+  //  Mesure : 232 des 648 FAIL des 28 jours sont un « l'oracle attend ok, le
+  //  banc obtient refus » dont le motif dit que la porte n'a pas TROUVÉ son
+  //  objet, ou qu'un champ lui manque. Le geste, lui, nomme bien son objet,
+  //  mais comme l'écran le montre : « nr 7 » pour une Anfrage, « M11 Sarah
+  //  Collins » pour un conducteur, « VT2609 BE-Set » pour un article. Chaque
+  //  adaptateur fait la traduction que l'écran fait, par la porte de lecture
+  //  du module, et rien de plus.
+  // ============================================================
+
+  // ① LA DÉCISION SUR UNE ABSENCE (27 gestes, le plus lourd du lot). Le geste
+  //    dit l'homme, le TYPE et le jour ; la porte veut l'id de la demande
+  //    (abwesenheit/repository.js:136) et l'unique écrivain de sa clef.
+  "abwesenheitTor.entscheiden": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.maId || eingabe.mitarbeiter || eingabe.antrag) || maDes(eingabe, ctx);
+    const typ = eingabe.art || eingabe.typ || null;
+    const liste = await abwesenheitTor.liste();
+    const seine = liste.filter((a) => a && (!ma || a.mitarbeiterId === ma.id) && (!typ || a.typ === typ));
+    if (!seine.length) return { monde: `aucune demande${typ ? ` « ${typ} »` : ""}${ma ? ` de ${ma.name}` : ""} au registre des absences (${liste.length} en tout)` };
+    // Celle qui attend une décision d'abord ; sinon la dernière, car le même
+    // clic rejoué sur une demande déjà tranchée est un geste réel.
+    const offen = seine.filter((a) => a.status === "beantragt");
+    const a = offen[offen.length - 1] || seine[seine.length - 1];
+    const schreibe = async (l) => { await sSet(ABWESENHEIT_KEY, l); return true; };
+    return { args: [{ id: a.id, status: eingabe.entscheidung || eingabe.status,
+      grund: eingabe.grund || null, jetzt: new Date(ctx.geste.uhr).toISOString(), schreibe }],
+      objekt: { id: a.id, status: eingabe.entscheidung || eingabe.status } };
+  },
+
+  // ② ET ③ LE TANKBELEG. Le geste nomme l'Anfrage par son NUMÉRO ; la porte
+  //    veut l'id de la transaction (repository.js:639) pour le dépôt, et l'id
+  //    du Beleg (repository.js:1538) pour la vérification.
+  "kraftstoffRepository.belegEinreichen": async (eingabe, ctx) => {
+    const r = await anfrageVonNummer(eingabe, ctx);
+    if (r.monde || r.unspielbar) return r;
+    const tx = r.a.transaktion || null;
+    if (!tx || !tx.id) return { monde: `l'Anfrage nr ${r.nr} n'a pas de transaction : rien à quoi attacher un Beleg` };
+    return { args: [{ maId: r.ma ? r.ma.id : null, transaktionId: tx.id,
+      dateiId: `banc-${ctx.geste.id}`, belegBetrag: eingabe.betrag ?? eingabe.belegBetrag,
+      ocrBetrag: eingabe.ocrBetrag ?? null, tankstelle: eingabe.tankstelle || "" }],
+      objekt: { transaktionId: tx.id, nr: r.nr } };
+  },
+  "kraftstoffRepository.belegPruefen": async (eingabe, ctx) => {
+    const r = await anfrageVonNummer(eingabe, ctx);
+    if (r.monde || r.unspielbar) return r;
+    const b = r.a.beleg || null;
+    if (!b || !b.id) return { monde: `l'Anfrage nr ${r.nr} ne porte aucun Tankbeleg à vérifier` };
+    return { args: [{ belegId: b.id, betragFinal: eingabe.betrag ?? eingabe.betragFinal,
+      ocrUebernommen: eingabe.ocrUebernommen ?? false, bearbeiter: ctx.akteur.name }],
+      objekt: { belegId: b.id, nr: r.nr } };
+  },
+
+  // ④ L'ACOMPTE D'UN LOGEMENT. La porte prend TROIS arguments positionnels
+  //    (unterkunft/repository.js:1398) et le geste nomme la maison par son nom.
+  "unterkunftZahlungRepository.erfassen": async (eingabe, ctx) => {
+    const nom = String(eingabe.unterkunft || eingabe.name || "").trim();
+    const monat = eingabe.monat || String(datumDes(eingabe, ctx)).slice(0, 7);
+    if (!nom) return { unspielbar: "Zahlung : le geste ne nomme pas le logement" };
+    const zahlungen = await unterkunftZahlungRepository.liste();
+    const haeuser = await unterkunftRepository.liste();
+    const u = haeuser.find((h) => h.name === nom) || haeuser.find((h) => String(h.name || "").includes(nom));
+    const z = zahlungen.find((x) => x && (x.monat === monat)
+      && (u ? (x.unterkunftId === u.id || x.unterkunft === u.name) : String(x.unterkunft || "").includes(nom)));
+    if (!z) return { monde: `aucune Zahlung de ${nom} pour ${monat} au registre (${zahlungen.length} en tout)` };
+    return { args: [z.id, { betrag: eingabe.betrag, bezahltAm: eingabe.bezahltAm || datumDes(eingabe, ctx),
+      notiz: eingabe.notiz || "" }, ctx.akteur.name], objekt: { id: z.id, monat } };
+  },
+
+  // ⑤ LA FORMATION. Le geste écrit « art » là où la porte lit « thema », et
+  //    donne un seul jour là où elle veut une période (schulungFehler).
+  "verwaltungRepository.schulungSpeichern": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.maId || eingabe.mitarbeiter || eingabe.name) || maDes(eingabe, ctx);
+    if (!ma) return { monde: "Schulung : aucun Mitarbeiter désigné" };
+    const von = eingabe.von || datumDes(eingabe, ctx);
+    const thema = eingabe.thema || eingabe.art || eingabe.titel || null;
+    if (!thema) return { unspielbar: "Schulung : le geste ne nomme pas le thème" };
+    return { args: [{ id: eingabe.id || `banc-${ctx.geste.id}`, mitarbeiterId: ma.id, name: ma.name,
+      thema, von, bis: eingabe.bis || von, stundenProTag: eingabe.stundenProTag ?? 8,
+      kosten: eingabe.kosten ?? 0, bezahlt: eingabe.bezahlt || "offen", akteur: ctx.akteur.name }],
+      objekt: { maId: ma.id, thema } };
+  },
+
+  // ⑥ ET ⑦ LE RETOUR DE MATÉRIEL. Le geste nomme l'article par son nom (la
+  //    porte veut son id, material/repository.js:1458) ; la décision se prend
+  //    sur l'id de la Rückgabe (l.1510), et le geste la nomme par son objet.
+  "materialRepository.rueckgabeEinreichen": async (eingabe, ctx) => {
+    const a = await artikelVonNamen(eingabe);
+    if (a.monde || a.unspielbar) return a;
+    const ma = personVon(eingabe.maId || eingabe.maName || eingabe.mitarbeiter) || maDes(eingabe, ctx);
+    if (!ma) return { monde: "Rückgabe : aucun Mitarbeiter désigné" };
+    return { args: [{ artikelId: a.artikel.id, baustelle: baustelleName(eingabe.baustelle),
+      menge: eingabe.menge, maId: ma.id, maName: ma.name,
+      fotoId: eingabe.fotoId || (eingabe.foto ? `banc-${ctx.geste.id}` : null),
+      fotoName: eingabe.fotoName || eingabe.foto || null,
+      notiz: eingabe.notiz || null, zustand: eingabe.zustand || null }],
+      objekt: { artikelId: a.artikel.id, maId: ma.id } };
+  },
+  "materialRepository.rueckgabeEntscheiden": async (eingabe, ctx) => {
+    const { rueckgaben = [], inventar = [] } = await materialRepository.uebersicht();
+    const nom = String(eingabe.artikel || "").trim();
+    const art = nom ? inventar.find((x) => x.name === nom) : null;
+    const ma = personVon(eingabe.maId || eingabe.maName) || null;
+    const offen = rueckgaben.filter((r) => r && r.status === "pruefung"
+      && (!art || r.artikelId === art.id) && (!ma || r.maId === ma.id));
+    const r = offen[offen.length - 1]
+      || rueckgaben.filter((x) => (!art || x.artikelId === art.id) && (!ma || x.maId === ma.id)).pop();
+    if (!r) return { monde: `aucune Rückgabe${nom ? ` de « ${nom} »` : ""}${ma ? ` de ${ma.name}` : ""} au registre (${rueckgaben.length} en tout)` };
+    // Le geste dit « freigeben » ou « annehmen » là où la porte lit
+    // « akzeptiert » (l.1508 n'en accepte que deux).
+    const MOT = { freigeben: "akzeptiert", annehmen: "akzeptiert", akzeptiert: "akzeptiert",
+      ablehnen: "abgelehnt", abgelehnt: "abgelehnt" };
+    const status = MOT[String(eingabe.entscheidung || eingabe.status || "").toLowerCase()] || null;
+    if (!status) return { unspielbar: `Rückgabe : « ${eingabe.entscheidung || eingabe.status} » n'est ni une acceptation ni un refus (material/repository.js:1508)` };
+    return { args: [{ id: r.id, status, wer: ctx.akteur.name, notiz: eingabe.notiz || eingabe.grund || null }],
+      objekt: { id: r.id, status } };
+  },
+
+  // ⑧ L'AFFECTATION D'UN COÛT. Le geste nomme la position par sa désignation ;
+  //    la porte veut son id (statistik/repository.js:250, « Kosten-ID fehlt »).
+  "statistikRepository.zuordnungSetzen": async (eingabe, ctx) => {
+    const nom = String(eingabe.bezeichnung || eingabe.kosten || "").trim();
+    const u = await statistikRepository.uebersicht();
+    const liste = u.eigeneKosten || [];
+    const k = eingabe.kostenId ? liste.find((x) => x.id === eingabe.kostenId)
+      : nom ? liste.find((x) => String(x.bezeichnung || "") === nom)
+        || liste.find((x) => String(x.bezeichnung || "").includes(nom.slice(0, 24)))
+      : null;
+    if (!k) return { monde: nom ? `aucune position de coûts « ${nom.slice(0, 40)} » au registre (${liste.length} en tout)`
+      : "le geste ne nomme ni id ni désignation de position" };
+    return { args: [{ kostenId: k.id, status: eingabe.art || eingabe.status || "manuell",
+      baustelle: eingabe.baustelle ? baustelleName(eingabe.baustelle) : null,
+      akteur: ctx.akteur.name, drole: ctx.akteur.drole, datum: datumDes(eingabe, ctx),
+      kategorie: eingabe.kategorie || null }], objekt: { kostenId: k.id } };
+  },
+
+  // ⑨ ET ⑩ LE COVOITURAGE DE LA SEMAINE 3. Le conducteur s'écrit « M11 Sarah
+  //    Collins » (fgFehler, logic.js:1390, veut un objet) et la Fahrt se nomme
+  //    par sa ligne d'écran (« date · chantier · conducteur »).
+  //    ATTENTION, DEUX REGISTRES ET DEUX FORMES. `fahrgemeinschaftenRepository`
+  //    (clef `state:fahrgn`) prend le conducteur en OBJET (`fgFehler`,
+  //    logic.js:1390) ; `fahrgemeinschaftRepository` (clef `state:fahrg`, les
+  //    « Fahrten ») prend `fahrerId` et `fahrerName` à plat (`fahrtFehler`,
+  //    logic.js:188) et lit en plus le PARC pour ses deux contrôles : le
+  //    véhicule doit exister (`fahrzeugPruefen`, repository.js:80) et son
+  //    conducteur avoir un permis valide (`fuehrerscheinPruefen`). L'écran
+  //    passe ces deux listes ; le banc les lit au parc, il ne les invente pas.
+  //    J'avais écrit UNE forme pour les deux portes : cinq gestes du 12.12 se
+  //    faisaient refuser « Fahrer ist Pflicht » alors que l'adaptateur avait
+  //    bien trouvé Sarah Collins.
+  "fahrgemeinschaftRepository.anlegen": async (eingabe, ctx) => {
+    const fahrer = personVon(eingabe.fahrer);
+    if (!fahrer) return { monde: `aucun conducteur « ${eingabe.fahrer} » dans le monde` };
+    const { fahrzeuge = [], fuehrerscheine = {} } = await fuhrparkRepository.uebersicht();
+    const kenn = (String(eingabe.fahrzeug || "").match(/[A-Z]{1,3}-[A-Z]{1,2} ?\d+/) || [null])[0];
+    const fz = kenn ? (await fahrzeugFinden(kenn)).f || null : null;
+    const daten = { datum: datumDes(eingabe, ctx), baustelle: baustelleName(eingabe.baustelle),
+      fahrerId: fahrer.id, fahrerName: fahrer.name,
+      fahrzeugId: fz ? fz.id : null, fahrzeuge, fuehrerscheine,
+      abfahrtOrt: eingabe.abfahrtOrt || eingabe.treffpunkt || "",
+      abfahrtZeit: eingabe.abfahrtZeit || eingabe.uhrzeit || "",
+      zielOrt: eingabe.zielOrt || null,
+      plaetze: eingabe.plaetze ?? null,
+      mehrfahrzeugGrund: eingabe.mehrfahrzeugGrund || eingabe.grund || null,
+      rolle: ctx.akteur.drole, schreibRechte: null };
+    return { args: [daten, ctx.akteur.name],
+      objekt: { datum: daten.datum, baustelle: daten.baustelle, fahrerId: fahrer.id } };
+  },
+  "fahrgemeinschaftRepository.einsteigen": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.mitfahrer || eingabe.maId) || maDes(eingabe, ctx);
+    if (!ma) return { monde: "Einsteigen : aucun Mitfahrer désigné" };
+    const t = String(eingabe.fahrt || "");
+    const datum = (t.match(/\d{4}-\d{2}-\d{2}/) || [])[0] || eingabe.datum || ctx.tag;
+    const bKurz = (t.match(/\bB\d{2}\b/) || [])[0] || eingabe.baustelle || null;
+    const beide = [...(await fahrgemeinschaftRepository.liste()), ...(await fahrgemeinschaftenRepository.liste())];
+    const kandidaten = beide.filter((f) => f.datum === datum && (!bKurz || memeBaustelle(f.baustelle, bKurz)));
+    if (!kandidaten.length) return { monde: `aucune Fahrt${bKurz ? ` à ${baustelleName(bKurz)}` : ""} le ${datum} au monde (${beide.length} en tout)` };
+    const f = kandidaten[kandidaten.length - 1];
+    return { args: [f.id, { maId: ma.id, name: ma.name, rolle: ctx.akteur.drole, schreibRechte: null }, ctx.akteur.name],
+      objekt: { id: f.id, maId: ma.id } };
+  },
+
+  // ⑪ L'HEURE CONSTATÉE. La porte veut l'identité de la Schicht (`sid`, `tag`,
+  //    `person`) et sa CLEF D'ORT (zeitbefund/repository.js:373-375) ; le geste
+  //    nomme l'homme « Léa Martin (M08) » et le chantier par son nom.
+  "zeitbefundRepository.istSetzen": async (eingabe, ctx) => {
+    const ma = personVon(eingabe.person || eingabe.maId || eingabe.mitarbeiter) || maDes(eingabe, ctx);
+    if (!ma) return { monde: `aucun Mitarbeiter « ${eingabe.person} » dans le monde` };
+    const datum = eingabe.tag || datumDes(eingabe, ctx);
+    const r = await einsatzFinden({ maId: ma.id, baustelle: eingabe.baustelle, datum,
+      schicht: eingabe.schicht || null });
+    if (r.monde) return r;
+    return { args: [{ sid: r.e.id, tag: datum, person: ma.name, ort: r.e.id,
+      von: eingabe.von, bis: eingabe.bis, pause: eingabe.pause ?? null,
+      abgleich: eingabe.abgleich || null, planNetto: eingabe.planNetto ?? null,
+      akteur: ctx.akteur.name, rolle: ctx.akteur.drole, kanal: eingabe.kanal || "einsatzleiter" }],
+      objekt: { sid: r.e.id, person: ma.name } };
   },
 
   "sonstigeAntraegeRepository.antragStellen": async (eingabe, ctx) => {

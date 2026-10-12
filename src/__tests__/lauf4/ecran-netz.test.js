@@ -196,4 +196,47 @@ describe("LAUF 4 · K9 · la garde réseau du jeu à blanc", () => {
     expect(o.durchgelassen.length).toBeGreaterThan(r.durchgelassen.length);
     expect(o.durchgelassen.every((d) => originVonUrl(d.url) === KOPIE || istBasisHost(new URL(d.url).hostname))).toBe(true);
   });
+
+  it("⑧ la connexion n'écrit rien PAR GARDE, et plus par marge (contrôle d'innocuité de M3)", async () => {
+    // Constat de M3, repris par le plan F1 §5.1 : `anmelden.mjs` n'écrivait
+    // rien, mais rien ne l'en empêchait — la cascade des sentinelles pouvait
+    // partir en même temps que la connexion. La garde y est due, et ce n'est
+    // PAS la garde scellée du jeu à blanc : se connecter exige d'atteindre la
+    // base (`/auth/v1/…`), et les écrans lisent.
+    const { kontoAnmelden } = await import("../../../scripts/v10/lauf4/ecran/anmelden.mjs");
+    const browser = new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene() } });
+    const lignes = [];
+    const r = await kontoAnmelden(browser, {
+      konto: "p-rolle-lohn", basis: KOPIE, dir: "/tmp/s", log: (x) => lignes.push(x),
+      porte: async () => ({ lebt: true, grund: "porte de la maison (doublure)" }),
+      schreiben: () => ({ geschrieben: true }),
+    });
+    expect(r.lebt).toBe(true);
+    const ctx = browser.kontexte[0];
+    expect(ctx.routen).toHaveLength(1);                     // la garde est posée AVANT la première page
+    // les deux lois de M3 : ce qui passe est nommé, le reste s'arrête
+    expect(await ctx.anfrageSpielen("POST", `${BASE}/auth/v1/token?grant_type=password`)).toBe("continue");
+    expect(await ctx.anfrageSpielen("POST", `${BASE}/rest/v1/rpc/stammdaten_laden`)).toBe("continue");
+    expect(await ctx.anfrageSpielen("GET", `${BASE}/rest/v1/app_state?select=*`)).toBe("continue");
+    for (const pfad of GEMESSENE_SCHREIBPFADE) {
+      for (const m of ["POST", "PATCH", "PUT", "DELETE"]) {
+        expect(await ctx.anfrageSpielen(m, `${BASE}${pfad}`), `${m} ${pfad}`).toBe("abort");
+      }
+    }
+    expect(await ctx.anfrageSpielen("POST", `${BASE}/rest/v1/rpc/pas_nomme`)).toBe("abort");   // non-GET non nommé
+    expect(await ctx.anfrageSpielen("GET", "https://fonts.googleapis.com/css")).toBe("abort"); // un tiers non plus
+    // chaque refus est compté sous la connexion, et dit
+    const r2 = await kontoAnmelden(browser, {
+      konto: "p-rolle-lohn", basis: KOPIE, dir: "/tmp/s", log: (x) => lignes.push(x),
+      porte: async () => { await browser.kontexte[browser.kontexte.length - 1].anfrageSpielen("POST", `${BASE}/rest/v1/rpc/glocke_senden`); return { lebt: true, grund: "ok" }; },
+      schreiben: () => ({ geschrieben: true }),
+    });
+    expect(r2.abgewiesen).toEqual([expect.objectContaining({ methode: "POST", pfad: "/rest/v1/rpc/glocke_senden", blockiert: true, geste: "anmeldung:p-rolle-lohn" })]);
+    expect(lignes.join(" ")).toContain("1 écriture(s) spontanée(s) arrêtée(s) par la garde");
+    // PAS PAR PROMESSE : sans garde possible, la connexion ne commence pas
+    const sansRoute = { newContext: async () => ({ addInitScript: async () => {}, on: () => {}, newPage: async () => { throw new Error("la page ne doit pas s'ouvrir"); }, close: async () => {} }) };
+    const halt = await kontoAnmelden(sansRoute, { konto: "p-rolle-lohn", basis: KOPIE, dir: "/tmp/s", log: () => {} });
+    expect(halt.lebt).toBe(false);
+    expect(halt.grund).toMatch(/la garde réseau n'a pas pu être posée.*par marge, pas par garde/s);
+  });
 });

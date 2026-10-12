@@ -13,7 +13,17 @@
    ],
    "hote_devine": "cockpit",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "cockpit",
+    "anker": "buero-kalender-karte",
+    "anker_dans": "src/modules/lohn/components/BueroTab.jsx",
+    "autres_ancres": [],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/lohn/components/BueroTab.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « buero-kalender-karte » n'est pas sur l'hote « cockpit »"
+   }
   },
   {
    "id": "dokument-ansicht",
@@ -27,7 +37,21 @@
    ],
    "hote_devine": "dokumente",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "dokumente",
+    "anker": "dokument.pdf-ansicht.unterschreiben",
+    "anker_dans": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "autres_ancres": [
+     "dokument.pdf-ansicht.bauueberwacher",
+     "dokument.pdf-ansicht.unterschreiben-grund",
+     "dokument.pdf-ansicht.bauueberwacher-grund"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/dateien/components/DokumentAnsicht.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « dokument.pdf-ansicht.unterschreiben » n'est pas sur l'hote « dokumente »"
+   }
   },
   {
    "id": "baustellen-checkliste",
@@ -41,7 +65,21 @@
    ],
    "hote_devine": "durchfuehrung",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "durchfuehrung",
+    "anker": "sakra-mappe-checkliste-leer",
+    "anker_dans": "src/components/SakraMappe.jsx",
+    "autres_ancres": [
+     "sakra-mappe-checkliste-punkt",
+     "sakra-mappe-checkliste-vollstaendig",
+     "sakra-mappe-checkliste-oeffnen"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « sakra-mappe-checkliste-leer » n'est pas sur l'hote « durchfuehrung »"
+   }
   },
   {
    "id": "kontrolle-vorbereiten",
@@ -65,7 +103,17 @@
    ],
    "hote_devine": "durchfuehrung",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "durchfuehrung",
+    "anker": "akte.kontrolle-vorbereiten",
+    "anker_dans": "src/modules/projekte/components/AkteAnsicht.jsx",
+    "autres_ancres": [],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/projekte/components/AkteAnsicht.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « akte.kontrolle-vorbereiten » n'est pas sur l'hote « durchfuehrung »"
+   }
   },
   {
    "id": "lnw-vorbereitung",
@@ -78,7 +126,16 @@
    ],
    "hote_devine": "lohnauto",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "ln",
+    "anker": "ln.lnw-vorbereitung",
+    "trace": "src/modules/ln/components/LnManagementView.jsx:1176 — <Sec n=\"LNW\" t=\"LEISTUNGSNACHWEIS VORBEREITEN\" anker=\"ln.lnw-vorbereitung\">. L ancre est posee par la SECTION elle-meme, dans la vue ln.",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "l'ancre « ln.lnw-vorbereitung » n'est pas sur l'hote « ln »"
+   },
+   "candidat_faible": null
   },
   {
    "id": "import-vorschau",
@@ -91,7 +148,21 @@
    ],
    "hote_devine": "datencenter",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "datencenter",
+    "anker": "plan.import-vorschau",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "import-vorschau",
+     "import-vorschau.kopf",
+     "import-vorschau.fehler"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « plan.import-vorschau » n'est pas sur l'hote « datencenter »"
+   }
   },
   {
    "id": "schicht-detail",
@@ -105,7 +176,21 @@
    ],
    "hote_devine": "plan",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "plan",
+    "anker": "plan.schicht-detail",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "schicht-detail",
+     "schicht-detail.kopf",
+     "schicht-detail.phasec"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « plan.schicht-detail » n'est pas sur l'hote « plan »"
+   }
   },
   {
    "id": "nachweis-panel",
@@ -119,7 +204,21 @@
    ],
    "hote_devine": "lohnauto",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "lohnauto",
+    "anker": "ma.abweichung.panel",
+    "anker_dans": "src/modules/audit/components/MaAbweichungMelden.jsx",
+    "autres_ancres": [
+     "nk.panel.abbrechen",
+     "nk.panel.senden",
+     "planung.panel"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/audit/components/MaAbweichungMelden.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « ma.abweichung.panel » n'est pas sur l'hote « lohnauto »"
+   }
   },
   {
    "id": "wochenplan-zelle-zusatz",
@@ -133,7 +232,21 @@
    ],
    "hote_devine": "plan",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "plan",
+    "anker": "wochenplan.zelle.zusatz",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "wochenplan.zelle.zusatz.leer",
+     "wochenplan.zelle.zusatz.detail",
+     "ze-zusatz-fehlt"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « wochenplan.zelle.zusatz » n'est pas sur l'hote « plan »"
+   }
   },
   {
    "id": "wochenplan-material",
@@ -147,7 +260,21 @@
    ],
    "hote_devine": "plan",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "plan",
+    "anker": "sakra-mappe-material-erwartet",
+    "anker_dans": "src/components/SakraMappe.jsx",
+    "autres_ancres": [
+     "sakra-mappe-material-posten",
+     "sakra-mappe-material-nicht-erhalten",
+     "sakra-mappe-material-eigentum"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « sakra-mappe-material-erwartet » n'est pas sur l'hote « plan »"
+   }
   },
   {
    "id": "stammdaten-kombinationen",
@@ -159,7 +286,21 @@
    ],
    "hote_devine": "stamm",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "stamm",
+    "anker": "stammdaten.kombinationen",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "stammdaten.kombinationen.zeile",
+     "stammdaten.kombinationen.code",
+     "stammdaten.kombinationen.kuerzel"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "quelque chose s est ouvert (19453 → 19485 elements) mais AUCUNE ancre portant le nom du panneau n est apparue : ce n est pas lui"
+   }
   },
   {
    "id": "kraftstoff-verbrauch-woche",
@@ -171,7 +312,17 @@
    ],
    "hote_devine": "fuel",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "fuel",
+    "anker": "kraftstoff.verbrauch-woche-wahl",
+    "anker_dans": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+    "autres_ancres": [],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/kraftstoff/components/VerbrauchWoche.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « kraftstoff.verbrauch-woche-wahl » n'est pas sur l'hote « fuel »"
+   }
   },
   {
    "id": "kraftstoff-meine-woche",
@@ -181,7 +332,17 @@
    ],
    "hote_devine": "fuel",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "fuel",
+    "anker": "kraftstoff.meine-woche",
+    "anker_dans": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+    "autres_ancres": [],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « kraftstoff.meine-woche » n'est pas sur l'hote « fuel »"
+   }
   },
   {
    "id": "kraftstoff-anfrage-motiv",
@@ -191,7 +352,20 @@
    ],
    "hote_devine": "fuel",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "fuel",
+    "anker": "kraftstoff.motiv-schicht",
+    "anker_dans": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "autres_ancres": [
+     "kraftstoff.motiv-",
+     "unterkunft-entscheidung.fall.motiv"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « kraftstoff.motiv-schicht » n'est pas sur l'hote « fuel »"
+   }
   },
   {
    "id": "nav-lupe",
@@ -214,7 +388,16 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "plan",
+    "anker": "schale-suche-oeffnen",
+    "trace": "src/legacy/App.jsx:5546 — le bouton loupe de la barre de la COQUE, qui ouvre GlobalSearch (data-anker=\"schale-suche\", GlobalSearch.jsx:95). Comme il vit dans la coque, l hote peut etre N IMPORTE QUELLE vue : plan est pris comme le plus sur.",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "quelque chose s est ouvert (1331 → 1370 elements) mais AUCUNE ancre portant le nom du panneau n est apparue : ce n est pas lui"
+   },
+   "candidat_faible": null
   },
   {
    "id": "nav-favoriten",
@@ -237,7 +420,19 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "plan",
+    "anker": "menue-favoriten",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "assistent.favoriten"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « menue-favoriten » n'est pas sur l'hote « plan »"
+   }
   },
   {
    "id": "nav-tasten",
@@ -260,7 +455,19 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "plan",
+    "anker": "nav.tasten",
+    "anker_dans": "src/modules/navigation/Tastenblatt.jsx",
+    "autres_ancres": [
+     "nav.tasten-schliessen"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/navigation/Tastenblatt.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « nav.tasten » n'est pas sur l'hote « plan »"
+   }
   },
   {
    "id": "sakra-mappe",
@@ -270,7 +477,21 @@
    ],
    "hote_devine": "auditmappe",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "auditmappe",
+    "anker": "sakra-mappe-kopfpunkte-leer",
+    "anker_dans": "src/components/SakraMappe.jsx",
+    "autres_ancres": [
+     "sakra-mappe-kopfpunkte",
+     "sakra-mappe-kopfpunkte-anzahl",
+     "sakra-mappe-kopfpunkt"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « sakra-mappe-kopfpunkte-leer » n'est pas sur l'hote « auditmappe »"
+   }
   },
   {
    "id": "bericht-leser",
@@ -282,7 +503,21 @@
    ],
    "hote_devine": "berichte",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "berichte",
+    "anker": "bericht-leser",
+    "anker_dans": "src/modules/koordination/components/BerichtLeser.jsx",
+    "autres_ancres": [
+     "bericht-leser-leer",
+     "bericht-leser-kopf",
+     "bericht-leser-gelesen"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/koordination/components/BerichtLeser.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « bericht-leser » n'est pas sur l'hote « berichte »"
+   }
   },
   {
    "id": "unterkunft-entscheidung",
@@ -298,7 +533,21 @@
    ],
    "hote_devine": "unterkunft",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "unterkunft",
+    "anker": "unterkunft-entscheidung",
+    "anker_dans": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+    "autres_ancres": [
+     "unterkunft-entscheidung.pruefung-lauf",
+     "unterkunft-entscheidung.pruefung-lauf.uebergangen",
+     "unterkunft-entscheidung.parameter"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/unterkunft/components/UnterkunftEntscheidung.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre existe mais le clic n'a pas pris"
+   }
   },
   {
    "id": "unterkunft-uebersicht",
@@ -313,7 +562,21 @@
    ],
    "hote_devine": "unterkunft",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "unterkunft",
+    "anker": "abw-volet-uebersicht",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "unterkunft.seg-uebersicht",
+     "unterkunft.uebersicht.kennzahlen",
+     "unterkunft.uebersicht.kennzahl.kapazitaet"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « abw-volet-uebersicht » n'est pas sur l'hote « unterkunft »"
+   }
   },
   {
    "id": "unterkunft-haeuser",
@@ -326,7 +589,21 @@
    ],
    "hote_devine": "unterkunft",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "unterkunft",
+    "anker": "unterkunft.seg-haeuser",
+    "anker_dans": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    "autres_ancres": [
+     "unterkunft.haeuser",
+     "unterkunft.haeuser.fokus",
+     "unterkunft.haeuser.karte"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/unterkunft/components/UnterkunftBereich.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre existe mais le clic n'a pas pris"
+   }
   },
   {
    "id": "lnw-bearbeiten",
@@ -339,7 +616,21 @@
    ],
    "hote_devine": "lohnauto",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "lohnauto",
+    "anker": "lnw-bearbeiten.gesperrt",
+    "anker_dans": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "autres_ancres": [
+     "lnw-bearbeiten.schliessen",
+     "lnw-bearbeiten",
+     "lnw-bearbeiten.refus"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/ln/components/LnwBearbeiten.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « lnw-bearbeiten.gesperrt » n'est pas sur l'hote « lohnauto »"
+   }
   },
   {
    "id": "ln-postfach",
@@ -354,7 +645,21 @@
    ],
    "hote_devine": "lohnauto",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "lohnauto",
+    "anker": "ln-postfach.zahlen",
+    "anker_dans": "src/modules/ln/components/LnPostfach.jsx",
+    "autres_ancres": [
+     "ln-postfach.zeile",
+     "ln-postfach.waehlen",
+     "ln-postfach.lage"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/ln/components/LnPostfach.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « ln-postfach.zahlen » n'est pas sur l'hote « lohnauto »"
+   }
   },
   {
    "id": "datencenter-nachweis-paket",
@@ -368,7 +673,21 @@
    ],
    "hote_devine": "datencenter",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "datencenter",
+    "anker": "datencenter.nachweis-paket",
+    "anker_dans": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+    "autres_ancres": [
+     "datencenter.nachweis-paket.kasten",
+     "datencenter.nachweis-paket.von",
+     "datencenter.nachweis-paket.bis"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/datencenter/components/DatencenterNachweisPaket.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre existe mais le clic n'a pas pris"
+   }
   },
   {
    "id": "datencenter-blicke-suche",
@@ -382,7 +701,21 @@
    ],
    "hote_devine": "datencenter",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "datencenter",
+    "anker": "schale-suche",
+    "anker_dans": "src/components/GlobalSearch.jsx",
+    "autres_ancres": [
+     "schale-suche-schliessen",
+     "schale-suche-feld",
+     "schale-suche-leer"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/components/GlobalSearch.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "le clic a NAVIGUE (/datencenter → /unterkunft) : il change d'ecran au lieu d'ouvrir un volet"
+   }
   },
   {
    "id": "datencenter-zu-klaeren",
@@ -396,7 +729,16 @@
    ],
    "hote_devine": "datencenter",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "datencenter",
+    "anker": "datencenter.blick.situationen",
+    "trace": "src/modules/datencenter/components/DatencenterView.jsx:407 — <BlickTab b=\"situationen\" anker=\"datencenter.blick.situationen\">. « Zu klaeren » est le BLICK situationen du Datencenter (App.jsx:4943 le confirme : blick===\"situationen\" rend « Zu klaeren »).",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "le clic a NAVIGUE (/datencenter → /datencenter/dc-situationen) : il change d'ecran au lieu d'ouvrir un volet"
+   },
+   "candidat_faible": null
   },
   {
    "id": "datencenter-dossiers",
@@ -410,7 +752,21 @@
    ],
    "hote_devine": "datencenter",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "datencenter",
+    "anker": "dossiers.tor",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "dossiers.schliessen",
+     "datencenter.dossiers",
+     "datencenter.dossiers.gruppe"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « dossiers.tor » n'est pas sur l'hote « datencenter »"
+   }
   },
   {
    "id": "datencenter-fiche",
@@ -424,7 +780,21 @@
    ],
    "hote_devine": "datencenter",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "datencenter",
+    "anker": "datencenter.fiche.oeffnen",
+    "anker_dans": "src/modules/datencenter/components/DatencenterView.jsx",
+    "autres_ancres": [
+     "datencenter.fiche",
+     "datencenter.fiche.herkunft",
+     "datencenter.fiche.versionen"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/datencenter/components/DatencenterView.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "le clic a NAVIGUE (/datencenter → /datencenter/dc-dok-1rnzs68) : il change d'ecran au lieu d'ouvrir un volet"
+   }
   },
   {
    "id": "nk-register",
@@ -448,7 +818,16 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "abweichungen",
+    "anker": "abweichungen.tor",
+    "trace": "« Abweichungen & Massnahmen » est une VUE du menu QUALITAET (App.jsx:3476), pas un panneau interne : elle a donc une adresse propre. L ancre abweichungen.tor est la porte relevee dans mes mesures.",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "le clic n'a rien change (1156 elements avant et apres) : cette ancre n'ouvre pas ce panneau"
+   },
+   "candidat_faible": null
   },
   {
    "id": "ln-unterwegs",
@@ -458,7 +837,21 @@
    ],
    "hote_devine": "auditmappe",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "auditmappe",
+    "anker": "ln-unterwegs-schicht",
+    "anker_dans": "src/components/UnterwegsLeiste.jsx",
+    "autres_ancres": [
+     "ln-unterwegs-kontakt",
+     "ln-unterwegs-dokumente-ungelesen",
+     "ln-unterwegs-dokumente-leer"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/components/UnterwegsLeiste.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « ln-unterwegs-schicht » n'est pas sur l'hote « auditmappe »"
+   }
   },
   {
    "id": "ma-dokument",
@@ -468,7 +861,21 @@
    ],
    "hote_devine": "dokumente",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "dokumente",
+    "anker": "ma-dokument",
+    "anker_dans": "src/components/MaDokument.jsx",
+    "autres_ancres": [
+     "ma-dokument-zurueck",
+     "ma-dokument-ohne-netz",
+     "ma-dokument-unterwegs"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/components/MaDokument.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « ma-dokument » n'est pas sur l'hote « dokumente »"
+   }
   },
   {
    "id": "pflichten-deckung",
@@ -480,7 +887,20 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "dokumente",
+    "anker": "pflichten.wirt",
+    "trace": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1182 — <div data-anker=\"pflichten.wirt\"> qui enveloppe PflichtenDeckung. L hote est l une des sept vues que VerwaltungBereich sert (App.jsx:6027 : dokumente, schulungen, urlaubverw, bestaetigungen, kosten, psakleidung, medizinisch) ; dokumente est prise comme la premiere. Le commentaire de la ligne 1178 dit que cette ancre est VOULUE comme ancre de PORTE, pas de lecture.",
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": false,
+    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
+    "vu": "l'ancre « pflichten.wirt » n'est pas sur l'hote « dokumente »"
+   },
+   "candidat_faible": {
+    "anker": "datencenter.dossiers.deckung",
+    "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx",
+    "force": "faible"
+   }
   },
   {
    "id": "erfahrung-karte",
@@ -497,7 +917,21 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "stamm",
+    "anker": "wochenplan.karte",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "erfahrung.karte",
+     "buero-kalender-karte",
+     "tutorial.karte"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « wochenplan.karte » n'est pas sur l'hote « stamm »"
+   }
   },
   {
    "id": "qm-uebersicht",
@@ -509,7 +943,21 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "qmcockpit",
+    "anker": "abw-volet-uebersicht",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "unterkunft.seg-uebersicht",
+     "unterkunft.uebersicht.kennzahlen",
+     "unterkunft.uebersicht.kennzahl.kapazitaet"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « abw-volet-uebersicht » n'est pas sur l'hote « qmcockpit »"
+   }
   },
   {
    "id": "audit-mappe",
@@ -521,7 +969,21 @@
    ],
    "hote_devine": "auditmappe",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": {
+    "hote": "auditmappe",
+    "anker": "sakra-mappe-kopfpunkte-leer",
+    "anker_dans": "src/components/SakraMappe.jsx",
+    "autres_ancres": [
+     "sakra-mappe-kopfpunkte",
+     "sakra-mappe-kopfpunkte-anzahl",
+     "sakra-mappe-kopfpunkt"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « sakra-mappe-kopfpunkte-leer » n'est pas sur l'hote « auditmappe »"
+   }
   },
   {
    "id": "ma-abweichung",
@@ -531,7 +993,21 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "ma/plan",
+    "anker": "abweichungen.tor",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "heute.abweichung.tor",
+     "ma.abweichung",
+     "ma.abweichung.zahl"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'hote « ma/plan » n'est pas au menu de master"
+   }
   },
   {
    "id": "bilanz-listen",
@@ -544,7 +1020,17 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "bilanz",
+    "anker": "checkliste.listenkopf",
+    "anker_dans": "src/modules/projekte/components/Checkliste.jsx",
+    "autres_ancres": [],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/projekte/components/Checkliste.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « checkliste.listenkopf » n'est pas sur l'hote « bilanz »"
+   }
   },
   {
    "id": "josan-tiroir",
@@ -568,7 +1054,21 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "plan",
+    "anker": "josan-tiroir.tor",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "josan-tiroir",
+     "josan-tiroir-zu",
+     "josan-tiroir-kontext"
+    ],
+    "force_de_la_correspondance": "forte",
+    "mesuree_a_l_ecran": true,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "OUVERT : ses ancres passent de 9 a 17 (et le DOM de 1336 a 1372 elements)"
+   }
   },
   {
    "id": "assistent-heute",
@@ -592,7 +1092,21 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "assistent",
+    "anker": "heute.abweichung.tor",
+    "anker_dans": "src/legacy/App.jsx",
+    "autres_ancres": [
+     "assistent.heute",
+     "assistent.heute.morgen",
+     "assistent.heute.abend"
+    ],
+    "force_de_la_correspondance": "moyenne",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « heute.abweichung.tor » n'est pas sur l'hote « assistent »"
+   }
   },
   {
    "id": "assistent-befehl",
@@ -616,7 +1130,21 @@
    ],
    "hote_devine": null,
    "quelle": "inconnu",
-   "ouverture": null
+   "ouverture": {
+    "hote": "assistent",
+    "anker": "assistent.befehl",
+    "anker_dans": "src/modules/assistent/components/AuftragKarte.jsx",
+    "autres_ancres": [
+     "assistent.befehl.fehlt",
+     "assistent.befehl.vorschau",
+     "assistent.befehl.ja"
+    ],
+    "force_de_la_correspondance": "faible",
+    "mesuree_a_l_ecran": false,
+    "trace": "ancre trouvee dans le code (src/modules/assistent/components/AuftragKarte.jsx), elle porte l id du panneau ; hote deduit du titre",
+    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
+    "vu": "l'ancre « assistent.befehl » n'est pas sur l'hote « assistent »"
+   }
   },
   {
    "id": "telefon-hochformat-474",
@@ -641,7 +1169,15 @@
    ],
    "hote_devine": "plan",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null
+   "ouverture": null,
+   "candidat_faible": null,
+   "ouverture_pourquoi_nulle": "aucune ancre du code ne porte « telefon-hochformat-474 » ni « hochformat-474 » ni « hochformat-474 » : le panneau s'ouvre par un geste qui ne se nomme pas par son id. Fichiers qui le mentionnent : aucun",
+   "INATTEIGNABLE": {
+    "motif": "CE N EST PAS UN ECRAN. « telefon-hochformat-474 » est une CONTRAINTE DE LARGEUR (le telephone en portrait, 474 px) : l inventaire la range en schirm-p5 mais elle ne designe aucun panneau, donc aucun geste ne l ouvre. Ses 70 lecteurs du Drehbuch attendent une vue ordinaire mesuree a cette largeur.",
+    "preuve": "son titre le dit en clair (« Le telephone en portrait : chaque ecran tient dans sa largeur »), aucune ancre du code ne porte son nom, et aucun composant ne le monte. Ma mesure d harmonie couvre deja cette contrainte autrement : les quatre largeurs, dont 375 px.",
+    "pour": "porte 6, exclusion motivee",
+    "signee": "M3, 12.10"
+   }
   }
  ],
  "anzahl_ohne_adresse": 42,
@@ -650,5 +1186,32 @@
  "erreichbar": [
   "lage",
   "bilanz"
- ]
+ ],
+ "porte_3": {
+  "demande": "chaque ligne avec son ouverture non nulle : l ecran hote et l ancre du pas qui l ouvre",
+  "total": 42,
+  "ouverture_MESUREE_a_l_ecran": 1,
+  "ouverture_PROPOSEE_non_prouvee": 40,
+  "ouverture_NULLE": 0,
+  "mesurees": [
+   {
+    "id": "josan-tiroir",
+    "hote": "plan",
+    "anker": "josan-tiroir.tor",
+    "vu": "OUVERT : ses ancres passent de 9 a 17 (et le DOM de 1336 a 1372 elements)"
+   }
+  ],
+  "methode": "l ancre vient du CODE (data-anker / ankerName portant un morceau de l id du P5), l hote du titre de l inventaire. Puis chaque couple est ESSAYE A L ECRAN sur un build frais : on clique l ancre sur l hote et on regarde si le DOM gagne des elements et des ancres. Un clic qui ne change rien n ouvre rien ; un clic qui change l adresse a navigue au lieu d ouvrir.",
+  "verifie_sous": "einsatzleiter puis master (master voit le plus d ecrans)",
+  "ce_qui_a_echoue": "30 ancres ABSENTES de l hote suppose, 3 clics refuses, 3 qui NAVIGUENT au lieu d ouvrir, 3 qui n ouvrent rien de leur nom, 1 hote hors menu. Chaque ligne porte son motif dans ouverture.vu.",
+  "avertissement": "LA PORTE 3 N EST PAS VERTE : UNE ouverture sur 42 est prouvee (josan-tiroir : hote plan, ancre josan-tiroir.tor, ses ancres passent de 9 a 17). Les 40 proposees portent leur force et leur motif d echec : des HYPOTHESES utilisables, pas des mesures. Une exclusion motivee et signee (telefon-hochformat-474, qui n est pas un ecran mais une contrainte de largeur) part pour la porte 6.",
+  "ce_qu_il_faudrait": "pour les 29 ancres absentes, le producteur se cherche DANS LE COMPOSANT (qui monte ce panneau et sur quel etat), pas par le nom de l ancre. C est le travail que M6 a propose pour referenz-waehlen, et il vaut pour celles-la : un nom d ancre ne dit pas quel geste l ouvre.",
+  "mesurees_a_l_ecran": 1,
+  "verifie_le": "2026-10-12",
+  "verifie_sur": "http://lauf4.staging.localhost:4609",
+  "profil_du_verificateur": "master",
+  "INATTEIGNABLE_exclusion_motivee": 1,
+  "critere_resserre": "« le DOM a grandi » ne prouvait pas que le BON panneau s ouvre : deux ancres differentes de la coque donnaient le MEME delta (175 -> 188 ancres), donc je mesurais la meme chose deux fois. Le critere est maintenant qu une ancre PORTANT LE NOM DU PANNEAU apparaisse. Il fait tomber le compte de 3 a 1, et c est la verite : les deux autres ouvraient quelque chose, pas forcement leur panneau.",
+  "les_cinq_nulles_resolues": "les six nulles ne sont plus nulles : cinq ont recu leur ouverture en cherchant le producteur DANS LE COMPOSANT (methode de M6) — lnw-vorbereitung (ln + ln.lnw-vorbereitung, LnManagementView.jsx:1176), nav-lupe (plan + schale-suche-oeffnen, App.jsx:5546), datencenter-zu-klaeren (datencenter + datencenter.blick.situationen, DatencenterView.jsx:407), nk-register (abweichungen, qui est une VUE du menu QUALITAET et non un panneau), pflichten-deckung (dokumente + pflichten.wirt, VerwaltungBereich.jsx:1182) — et la sixieme est l exclusion."
+ }
 }

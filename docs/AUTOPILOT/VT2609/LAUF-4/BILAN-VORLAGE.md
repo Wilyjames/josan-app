@@ -8,8 +8,8 @@ Ce document dit trois choses : comment le bilan se lit, ce qu'il attend de chaqu
 
 | Commande | Ce qu'elle écrit |
 |---|---|
-| `node scripts/v10/lauf4/bilan.mjs` | `BILAN-<jour>.md` pour chaque jour qui porte un geste ou une preuve, puis `BILAN-LAUF-4.md` |
-| `node scripts/v10/lauf4/bilan.mjs --tag 2026-12-03` | le seul `BILAN-2026-12-03.md` |
+| `node scripts/v10/lauf4/bilan.mjs` | `BILAN-<jour>.md` pour chaque jour qui porte un geste ou une preuve, sur les 21 jours et les sept jours d'hiver ciblés (WINTERTAGE de `geste-schema.mjs`, décision Porte 5 §4), puis `BILAN-LAUF-4.md` |
+| `node scripts/v10/lauf4/bilan.mjs --tag 2026-12-03` | le seul `BILAN-2026-12-03.md` ; un jour d'hiver (`--tag 2026-12-24`) se lit de même, sans être numéroté « jour N » |
 | `--voll` | le bilan du lauf porte aussi la journée entière de chaque profil, jour par jour (long) |
 | `--stdout` | affiche au lieu d'écrire |
 | `--dir`, `--drehbuch`, `--aus` | un autre dossier de sources, de gestes ou de sortie |

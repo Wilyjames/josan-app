@@ -24,7 +24,7 @@ import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { join } from "node:path";
 import {
   liesQuellen, bilanRechnen, bilanTagMd, bilanLaufMd, zaehlen, seitenUrteil, journeeOrdnen,
-  prosaFehler, sauber, schreibeBilan, matrix, ketten, liens, aufgabenStand, KLASSEN, fensterTage,
+  prosaFehler, sauber, schreibeBilan, matrix, ketten, liens, aufgabenStand, KLASSEN, fensterTage, tageMitWinter,
 } from "../../../scripts/v10/lauf4/bilan.mjs";
 
 const TAG = "2026-11-30";
@@ -286,11 +286,12 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
     const md = bilanTagMd(MODELL, TAG);
     expect(md).toMatch(/12345 octets de plus/);
     expect(md).toMatch(/Oracle du soir au banc : 40 sur 40 \(100 %\), fermé ; à l'écran : 38 sur 40 \(95 %\), ouvert/);
-    // le lauf entier : les jours sans comparateur sont dits inconnus
+    // le lauf entier (les 21 jours plus les 7 jours d'hiver) : les jours sans comparateur sont dits inconnus
     const zl = zaehlen(MODELL, MODELL.tage);
-    expect(zl.ohneVgl.length).toBe(20);
+    expect(MODELL.tage).toHaveLength(28);
+    expect(zl.ohneVgl.length).toBe(27);
     const lauf = bilanLaufMd(MODELL);
-    expect(lauf).toMatch(/inconnu pour 20 jours/);
+    expect(lauf).toMatch(/inconnu pour 27 jours/);
     // le registre de couverture absent : inconnu, pas zéro
     expect(lauf).toMatch(/DECKUNG-PLAN-LAUF-4\.json\) est absent : le nombre d'éléments sans geste est inconnu/);
   });
@@ -364,6 +365,13 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
     expect(readFileSync(join(aus, `BILAN-${TAG}.md`), "utf8")).toMatch(/^# LAUF 4 : bilan du lundi 30\.11\.2026, jour 5/);
     expect(() => schreibeBilan({ dir: DIR, aus, tag: "2026-12-17", stdout: true })).toThrow(/hors de la fenêtre/);
     expect(fensterTage()).toHaveLength(21);
+    // décision Porte 5, §4 : un jour d'hiver (WINTERTAGE) a son bilan comme les autres, jamais numéroté « jour N »
+    expect(tageMitWinter()).toHaveLength(28);
+    expect(() => schreibeBilan({ dir: DIR, aus, tag: "2026-01-03", stdout: true })).toThrow(/hors de la fenêtre/);
+    const hiver = schreibeBilan({ dir: DIR, aus, tag: "2026-12-24", stdout: true });
+    expect(hiver.docs[0].md).toMatch(/^# LAUF 4 : bilan du jeudi 24\.12\.2026, jour d'hiver/);
+    // le titre du lauf sépare les trois semaines des jours d'hiver, sans gonfler la portée annoncée
+    expect(bilanLaufMd(MODELL)).toMatch(/^# LAUF 4 : bilan des trois semaines, du 26\.11 au 16\.12\.2026, et 7 jours d'hiver \(24\.12\.2026, 25\.12\.2026, 26\.12\.2026, 31\.12\.2026, 04\.01\.2027, 06\.01\.2027, 07\.01\.2027\)/);
     // Pour relire les exemples rendus : BILAN_BEISPIEL_AUS=<dossier> npx vitest run src/__tests__/lauf4/bilan.test.js
     if (process.env.BILAN_BEISPIEL_AUS) schreibeBilan({ dir: DIR, aus: process.env.BILAN_BEISPIEL_AUS, voll: true });
   });

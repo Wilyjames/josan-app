@@ -374,7 +374,11 @@ export class FakeBrowser {
     this.kontexte = [];
   }
   async newContext({ storageState, ...opts } = {}) {
-    const konto = storageState && storageState.konto;
+    // Un contexte SANS état part anonyme, et c'est le cas réel de la
+    // connexion (anmelden.mjs) : elle ouvre justement la session qui manque.
+    // Un état PRÉSENT mais sans compte, lui, reste une faute : c'est le
+    // joueur qui se tromperait de dossier d'états.
+    const konto = storageState === undefined ? "(sans session)" : storageState && storageState.konto;
     if (!konto) throw new Error("doublure : état sans compte");
     const c = new FakeContext(this, konto, storageState);
     c.opts = opts;                        // le banc y lit serviceWorkers « block »
