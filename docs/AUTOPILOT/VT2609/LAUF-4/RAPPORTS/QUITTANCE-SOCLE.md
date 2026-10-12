@@ -433,3 +433,51 @@ défaut à chercher : la garde doit recevoir la règle que son banc réclame dé
 est vert, les bancs d'horloge compris. Les 8 contrôles W1/I1/R1 au stand ROT et les
 `BEWEIS-BANC-*.jsonl` périmés de 47 gestes n'ont produit aucun rouge, conformément à l'avis
 reçu.
+
+## 15. Quittance 6 — 12.10.2026, tête `77c7f4acf` : **le socle est vert**
+
+**Build fait avant la suite, contrairement à la 1re quittance.** Tête réelle identique à celle
+nommée au signal : `77c7f4acf` (13:23:37 +0200, « Le jour de contrôle 28.11 rendu au
+générateur : ma main n'avait rien à y faire »). `npm ci` exit 0, lock inchangé depuis
+`c8b34e8bd` sur les six quittances, xlsx 0.20.3, `npm run build` exit 0.
+
+### Un seul passage, comme fixé après la 5e
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **0** |
+| Fichiers | **0 rouge, 2215 verts, 2 sautés** (2217) |
+| Essais | **0 rouge, 31 291 verts, 9 sautés** (31 300) |
+| Durée | 1090,51 s (début 13:26:57) |
+
+**Aucun fichier rouge, aucun essai rouge.** C'est la première des six quittances à rendre
+EXIT 0.
+
+### Les bancs d'horloge et K15, d'abord
+
+Six fichiers ciblés, hors suite : **102 verts, 1 sauté, EXIT 0**. R17, S29, `n298` ⑪, `w2`,
+`kontrollen` et `schnappschuss` passent tous.
+
+Le correctif de K15 est celui que la §14 appelait, et il est vérifié dans le code, pas sur
+parole : `imDepot` (l. 664 et suivantes) teste désormais `/^[A-Za-z]:[\\/]/` et replie le
+chemin avec `normalize` au lieu de `resolve` — `normalize` ne recolle pas au dossier courant,
+c'est tout l'écart. Mesuré en appelant la garde sous Linux :
+`C:/Users/wilfr/…` → `false`, `D:\Temp\…` → `false`, `docs/AUTOPILOT/…` → `true`. La garde est
+durcie, pas contournée : c'est la première des deux issues proposées en §14.
+
+### Les lots
+
+| Périmètre | Mesure |
+| --- | --- |
+| `src/__tests__/lauf4` | 65 fichiers, **728 essais, 0 rouge** (annoncé 746 : périmètre ou tête, l'écart est de 18 essais et aucun n'est rouge) |
+| `src/__tests__/lauf4` + `src/modules/koordination` | 105 fichiers, **1514 essais, 0 rouge** |
+| Les deux bancs de registres | 2 fichiers, **46 essais, 0 rouge** (45 à la 5e : un essai de plus) |
+
+### Lecture pour la coordination
+
+Le socle est vert : **31 300 essais, aucun rouge, EXIT 0**. Les deux causes qui ont traversé
+les cinq premières quittances sont éteintes et je sais laquelle par quoi : `audit-schirm-rendu`
+par la correction de `seiten-abdeckung.json`, le ⑪ de `n298` par la réécriture de son banc (le
+clone, lui, n'a toujours pas de `core.hooksPath`), `schnappschuss` ⑤ par la règle de lettre de
+lecteur dans la garde. Un seul passage a été joué, comme demandé : il ne peut donc pas écarter
+un rouge intermittent qui ne serait pas sorti cette fois. Sur cette tête, rien ne le suggère.
