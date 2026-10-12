@@ -241,6 +241,140 @@ export function libFunktionenVon(text) {
   return raus;
 }
 
+// ============================================================
+//  LES PORTES DE DOMAINE (12.10.2026, fenêtre de coordination, constat
+//  classe I du LAUF 4) — des fonctions d'écriture réelles que 22 gestes du
+//  LAUF 4 nomment, et que la découverte ci-dessus n'atteint pas parce
+//  qu'elles ne vivent PAS dans un objet `xxxRepository` : ce sont des
+//  fonctions EXPORTÉES seules en tête de fichier (`export (async) function
+//  nom(`, comme `libFunktionenVon` au-dessus, mais une par une, nommées),
+//  ou des constantes LOCALES à une fonction plus grande (`App.jsx`, un
+//  hook) qu'aucun objet ne porte. La table est CURÉE à la main (22 noms
+//  donnés un par un), jamais devinée : une fonction qui n'y figure pas
+//  n'entre pas au registre par cette voie.
+// ============================================================
+
+/** Le corps d'UNE fonction nommée, qu'elle soit exportée en tête de
+ *  fichier (`export (async )?function NOM(`, forme de `libFunktionenVon`)
+ *  ou posée en constante locale n'importe où dans le fichier
+ *  (`const NOM=(...)=>{` ou `const NOM = async (...) => {`) : la forme
+ *  des trois fonctions de Stammdaten dans `App.jsx` et de `sakraAnschreiben`
+ *  dans le hook `useLnManagement`. Rend `{ name, zeile, koerper }` comme
+ *  `methodenVonObjekt`, ou `null` si le nom n'est écrit nulle part dans ce
+ *  fichier — la preuve qu'il ne faut PAS l'ajouter plutôt qu'une absence
+ *  muette. */
+export function fonctionNommeeVon(text, nom) {
+  const zeilen = text.split("\n");
+  const nz = nacktAlle(zeilen);
+  const reExport = new RegExp(`^export\\s+(?:async\\s+)?function\\s+${nom}\\s*\\(`);
+  const reConst = new RegExp(`^\\s*const\\s+${nom}\\s*=\\s*(?:async\\s*)?\\(`);
+  for (let i = 0; i < zeilen.length; i++) {
+    if (!reExport.test(nz[i]) && !reConst.test(nz[i])) continue;
+    let tiefe = 0;
+    let begonnen = false;
+    const koerper = [];
+    for (let j = i; j < zeilen.length; j++) {
+      const n = nz[j];
+      koerper.push(zeilen[j]);
+      tiefe += (n.match(/\{/g) || []).length - (n.match(/\}/g) || []).length;
+      if ((n.match(/\{/g) || []).length) begonnen = true;
+      if (begonnen && tiefe <= 0) break;
+    }
+    return { name: nom, zeile: i + 1, koerper: koerper.join("\n") };
+  }
+  return null;
+}
+
+/** LA VÉRIFICATION DU 12.10 (correction de la fenêtre de coordination,
+ *  après le constat de K5) : « pour la plupart, LA PORTE N'EXISTE PAS —
+ *  l'écran écrit par un setter brut ». Chacune des 22 fonctions nommées a
+ *  été lue en entier (corps complet, pas la seule signature), et chacune a
+ *  ENSUITE été rejouée par `balayen()` pour vérifier que `schreibend` sort
+ *  vrai — une porte que le balayage croit « Nur Lesen » (grund L, les onze
+ *  contrôles « ohne » d'un coup) serait un mensonge pire qu'une absence.
+ *  Neuf passent les deux épreuves ; `als` porte le nom canonique signé à
+ *  K5 quand il diffère du nom réel dans le code ; `such` est ce nom réel,
+ *  cherché par `fonctionNommeeVon`. Les treize autres sont dans
+ *  DOMAENE_ECARTEES, avec leur preuve. */
+export const DOMAENE_GROUPES = [
+  { datei: "src/lib/backup.js", domaene: "backup", noms: [
+    { such: "adminProtokolleLoeschen" }, { such: "backupWiederherstellen" }, { such: "dashboardsZuruecksetzen" },
+  ] },
+  { datei: "src/lib/baustelleCascade.js", domaene: "baustelleCascade", noms: [{ such: "verwaisteBaustellendatenBereinigen" }] },
+  { datei: "src/modules/demo/global.js", domaene: "global", noms: [{ such: "globalDemoAktivieren" }, { such: "globalDemoDeaktivieren" }] },
+  { datei: "src/modules/verwaltung/repository.js", domaene: "verwaltung", noms: [{ such: "dokumentRegelSetzen" }] },
+  // Noms canoniques signés à K5 (12.10), différents du nom réel dans le code :
+  //  · `unterkunftProblemMelden` → porte « unterkunft.problemMelden ».
+  { datei: "src/modules/unterkunft/repository.js", domaene: "unterkunft", noms: [{ such: "unterkunftProblemMelden", als: "problemMelden" }] },
+  //  · domaine renommé `useLnManagement` → `ln` (le nom de la fonction ne change pas).
+  { datei: "src/modules/ln/hooks.js", domaene: "ln", noms: [{ such: "sakraAnschreiben" }] },
+];
+
+/** Les treize noms de la liste du 12.10 qui n'entrent PAS au registre par
+ *  cette table, chacun avec sa preuve lue dans le code — jamais un ajout
+ *  muet, jamais un refus muet. Quatre familles :
+ *   · LE SETTER EST AILLEURS, côté serveur : la fonction ne fait
+ *     qu'invoquer une Edge Function (`konfig`, `admin-accounts`) qui, elle,
+ *     décide et écrit — hors de `src/`, dans un autre langage, sans aucun
+ *     des onze idiomes du bloc BF.
+ *   · LE SETTER EST AILLEURS, côté appelant : la fonction nommée est une
+ *     transformation PURE (elle rend un nouvel état, elle ne l'écrit pas)
+ *     ou ne pose qu'une ligne de Verlauf annexe ; le magasin partagé est
+ *     écrit par une AUTRE fonction, citée en preuve.
+ *   · L'ÉCRITURE EST LOCALE À L'APPAREIL : `listeSchreiben` /
+ *     `speicher.setItem` déposent sur CE navigateur (localStorage), jamais
+ *     dans un magasin partagé — hors du domaine que les onze contrôles
+ *     mesurent (aucun mois ne les clôt, aucune cloche d'un autre profil).
+ *   · LA PORTE EST RÉELLE (garde, écriture ET trace, lues à la main), MAIS
+ *     HORS DE PORTÉE DU BALAYAGE TEXTUEL : elle écrit par un paramètre
+ *     (`schreiben(...)`, résolu seulement à l'exécution) ou trace par une
+ *     constante imbriquée que la résolution du corps (un seul niveau,
+ *     prévu pour un objet Repository) ne suit pas dans le monolithe
+ *     `App.jsx`. L'AJOUTER PRODUIRAIT UN FAUX « NUR LESEN » (grund L, les
+ *     onze contrôles « ohne » d'un coup) sur une porte qui écrit et trace
+ *     réellement — mesuré : rejouée par `balayen()`, chacune sort
+ *     `schreibend: false`.
+ *   · UN ALIAS de la liste elle-même (même nom, même ligne, deux graphies). */
+export const DOMAENE_ECARTEES = [
+  { nom: "backendFlag.setzeReadFrom", motif: "setter brut côté serveur : invoque l'Edge Function « konfig » (service_role, RLS config.write) sans décider ni écrire elle-même — src/data/backendFlag.js:195" },
+  { nom: "backendFlag.setzeRollenV2", motif: "même écrivain réel que setzeReadFrom : Edge Function « konfig » — src/data/backendFlag.js:182" },
+  { nom: "admin-accounts.invite", motif: "réelle mais hors de src/ : Edge Function Deno, supabase/functions/admin-accounts/index.ts:137, sans les idiomes du bloc BF" },
+  { nom: "dauerauftraege.dauerauftragMerken", motif: "écriture locale à l'appareil seulement : listeSchreiben → speicher.setItem, src/lib/assistent/dauerauftraege.js:118 ; aucun magasin partagé" },
+  { nom: "aufschub.spaeter", motif: "même motif : listeSchreiben → speicher.setItem, src/lib/smart/aufschub.js:44 ; aucun magasin partagé" },
+  { nom: "merkliste.merkSchreiben", motif: "écriture locale à l'appareil seulement : speicher.setItem direct, src/lib/navigation/merkliste.js:87 ; aucun magasin partagé" },
+  { nom: "errorLog.clearFehler", motif: "tampon et localStorage de l'appareil seuls (src/modules/diagnose/errorLog.js:78) ; aucun magasin partagé" },
+  { nom: "stammdaten.mitarbeiterEntfernen", motif: "transformation pure (src/lib/stammdaten.js:225, rend un nouvel état, n'écrit rien) ; écrivain réel : mitarbeiterSchreiben, App.jsx:18001 (via mutiereStammdaten), appelée App.jsx:18135" },
+  { nom: "stammdaten.neuerMitarbeiterMitSpur", motif: "ne pose qu'une ligne de Verlauf annexe (App.jsx:18057-18060) ; l'écrivain réel de l'ajout est le même mitarbeiterSchreiben, App.jsx:18001, appelé App.jsx:18051" },
+  { nom: "stammdaten.rechtUmschalten", motif: "n'est pas la porte : rappelle rechteSetzen (App.jsx:17964) sans aucune garde propre ; la vraie porte serait rechteSetzen, mais voir le point suivant" },
+  { nom: "stammdaten.rechteStandard (rechte.schreibrechtSetzen / schreibrechtZuruecksetzen signés à K5)", motif: "rechteSetzen (App.jsx:17964) et rechteStandard (App.jsx:17976) écrivent réellement (setStammdaten) et tracent réellement (rechteSpur, App.jsx:17902, logEreignis), lu à la main — mais setStammdaten n'est pas une marque d'écriture reconnue et rechteSpur, une constante imbriquée dans le même composant, n'est pas inlinée par la résolution du corps : rejouées par balayen(), les deux sortent schreibend:false. Ajoutées, elles diraient « Nur Lesen » sur deux portes qui changent qui a le droit d'écrire" },
+  { nom: "lohnsaetze.stammdatenSchreiben", motif: "écrit par le paramètre schreiben(sdNeu) (souvent sSet ou spiegelSchreiben à l'appel, jamais nommé dans son propre corps, src/lib/lohnsaetze.js:460) : même mesure, schreibend:false rejouée par balayen()" },
+  { nom: "verwaltung/repository.dokumentRegelSetzen", motif: "alias de verwaltung.dokumentRegelSetzen (même fonction, même ligne : src/modules/verwaltung/repository.js:3304)" },
+];
+
+/** Les groupes curés, lus et rendus dans la forme de `repositoriesVon` —
+ *  un `repo` par (fichier, domaine), avec ses méthodes trouvées. `m.name`
+ *  porte le nom CANONIQUE (`als`, ou `such` s'il n'y a pas d'alias), pour
+ *  que `porte = domaine + "." + nom` soit celui que K5 a signé. Un nom de
+ *  la table absent du fichier est omis et nommé dans `manquants`, jamais
+ *  ajouté à l'aveugle. */
+export function domaenePortenVon(wurzel = join(REPO_STANDARD, "src")) {
+  const raus = [];
+  const manquants = [];
+  for (const g of DOMAENE_GROUPES) {
+    const p = join(REPO_STANDARD, g.datei);
+    if (!existsSync(p)) { manquants.push(`${g.datei} (fichier absent)`); continue; }
+    const text = readFileSync(p, "utf8");
+    const methoden = [];
+    for (const n of g.noms) {
+      const f = fonctionNommeeVon(text, n.such);
+      if (!f) { manquants.push(`${g.domaene}.${n.als || n.such} (${n.such}, ${g.datei})`); continue; }
+      methoden.push({ ...f, name: n.als || n.such });
+    }
+    if (methoden.length) raus.push({ datei: p, exportName: g.domaene, nurLesen: new Set(), methoden, domaene: true });
+  }
+  return { repos: raus, manquants };
+}
+
 /** LECTURE ou ÉCRITURE. Deux règles, dans cet ordre :
  *  ① la maison l'a déclarée `nurLesen` → lecture, sans discussion ;
  *  ② un nom de lecture est une lecture, SAUF si le corps pose quelque

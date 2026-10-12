@@ -23,15 +23,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B01 Frankfurt",
-    "anr": "A9001001",
-    "kunde": "DB InfraGO · RB Mitte",
-    "mitarbeiter": "M01",
-    "name": "Jonas Weber",
-    "funktion": "325 BÜP",
+    "maId": "m01",
+    "baustelle": "B01",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "325 BÜP"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -100,15 +96,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "anr": "A9001005",
-    "kunde": "HEAG mobilo",
-    "mitarbeiter": "M02",
-    "name": "Emre Kaya",
-    "funktion": "375 HIB",
+    "maId": "m02",
+    "baustelle": "B05",
     "von": "06:00",
     "bis": "16:00",
-    "abgerechnetAls": ""
+    "funktion": "375 HIB"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -177,15 +169,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B01 Frankfurt",
-    "anr": "A9001001",
-    "kunde": "DB InfraGO · RB Mitte",
-    "mitarbeiter": "M03",
-    "name": "Camille Perrin",
-    "funktion": "400 ATWS BED",
+    "maId": "m03",
+    "baustelle": "B01",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "400 ATWS BED"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -254,15 +242,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B07 Kaiserslautern",
-    "anr": "A9001007",
-    "kunde": "DB InfraGO · RB Südwest",
-    "mitarbeiter": "M04",
-    "name": "Oliver Grant",
-    "funktion": "300 SAS",
+    "maId": "m04",
+    "baustelle": "B07",
     "von": "06:00",
     "bis": "18:44",
-    "abgerechnetAls": ""
+    "funktion": "300 SAS"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -331,15 +315,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B01 Frankfurt",
-    "anr": "A9001001",
-    "kunde": "DB InfraGO · RB Mitte",
-    "mitarbeiter": "M05",
-    "name": "Lukas Brandt",
-    "funktion": "400 ATWS BED",
+    "maId": "m05",
+    "baustelle": "B01",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "400 ATWS BED"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -408,15 +388,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B07 Kaiserslautern",
-    "anr": "A9001007",
-    "kunde": "DB InfraGO · RB Südwest",
-    "mitarbeiter": "M07",
-    "name": "Kamil Nowak",
-    "funktion": "425 WS HFE",
+    "maId": "m07",
+    "baustelle": "B07",
     "von": "06:00",
     "bis": "17:44",
-    "abgerechnetAls": ""
+    "funktion": "425 WS HFE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -485,15 +461,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "kunde": "AVG Karlsruhe",
-    "mitarbeiter": "M08",
-    "name": "Léa Martin",
-    "funktion": "400 ATWS BED",
+    "maId": "m08",
+    "baustelle": "B03",
     "von": "06:00",
     "bis": "16:00",
-    "abgerechnetAls": ""
+    "funktion": "400 ATWS BED"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -562,15 +534,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B04 Saarbrücken",
-    "anr": "A9001004",
-    "kunde": "Saarbahn GmbH",
-    "mitarbeiter": "M09",
-    "name": "Mehmet Yıldız",
-    "funktion": "425 WS HFE",
+    "maId": "m09",
+    "baustelle": "B04",
     "von": "06:00",
     "bis": "17:48",
-    "abgerechnetAls": ""
+    "funktion": "425 WS HFE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -639,15 +607,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B02 Mannheim",
-    "anr": "A9001002",
-    "kunde": "DB InfraGO · RB Südwest",
-    "mitarbeiter": "M10",
-    "name": "Tobias Reim",
-    "funktion": "150 SA",
+    "maId": "m10",
+    "baustelle": "B02",
     "von": "06:00",
     "bis": "18:20",
-    "abgerechnetAls": ""
+    "funktion": "150 SA"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -716,15 +680,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "kunde": "AVG Karlsruhe",
-    "mitarbeiter": "M11",
-    "name": "Sarah Collins",
-    "funktion": "400 ATWS BED",
+    "maId": "m11",
+    "baustelle": "B03",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "400 ATWS BED"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -793,15 +753,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B04 Saarbrücken",
-    "anr": "A9001004",
-    "kunde": "Saarbahn GmbH",
-    "mitarbeiter": "M12",
-    "name": "Ioana Dumitru",
-    "funktion": "375 HIB",
+    "maId": "m12",
+    "baustelle": "B04",
     "von": "06:00",
     "bis": "17:55",
-    "abgerechnetAls": ""
+    "funktion": "375 HIB"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -870,15 +826,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B04 Saarbrücken",
-    "anr": "A9001004",
-    "kunde": "Saarbahn GmbH",
-    "mitarbeiter": "M13",
-    "name": "Piotr Zieliński",
-    "funktion": "425 WS HFE",
+    "maId": "m13",
+    "baustelle": "B04",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "425 WS HFE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -947,15 +899,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B06 Nürnberg",
-    "anr": "A9001006",
-    "kunde": "DB InfraGO · RB Süd",
-    "mitarbeiter": "M14",
-    "name": "Stefan Huber",
-    "funktion": "400 ATWS BED",
+    "maId": "m14",
+    "baustelle": "B06",
     "von": "06:00",
     "bis": "19:00",
-    "abgerechnetAls": ""
+    "funktion": "400 ATWS BED"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1255,10 +1203,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B01 Frankfurt",
+    "maId": "m01",
+    "baustelle": "B01",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Jonas Weber"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1340,10 +1288,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B05 Darmstadt",
+    "maId": "m02",
+    "baustelle": "B05",
     "schicht": "06:00-16:00",
-    "antwort": "bestaetigt",
-    "name": "Emre Kaya"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1425,10 +1373,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B01 Frankfurt",
+    "maId": "m03",
+    "baustelle": "B01",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Camille Perrin"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1510,10 +1458,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B07 Kaiserslautern",
+    "maId": "m04",
+    "baustelle": "B07",
     "schicht": "06:00-18:44",
-    "antwort": "bestaetigt",
-    "name": "Oliver Grant"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1595,10 +1543,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B01 Frankfurt",
+    "maId": "m05",
+    "baustelle": "B01",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Lukas Brandt"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1680,10 +1628,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B07 Kaiserslautern",
+    "maId": "m07",
+    "baustelle": "B07",
     "schicht": "06:00-17:44",
-    "antwort": "bestaetigt",
-    "name": "Kamil Nowak"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1754,7 +1702,7 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/fahrgemeinschaft/2",
-   "tor": "App.setMsgs",
+   "tor": "dispoNachricht.senden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:1928",
    "eingabe": {
@@ -1807,10 +1755,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B03 Karlsruhe",
+    "maId": "m08",
+    "baustelle": "B03",
     "schicht": "06:00-16:00",
-    "antwort": "bestaetigt",
-    "name": "Léa Martin"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1892,10 +1840,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B04 Saarbrücken",
+    "maId": "m09",
+    "baustelle": "B04",
     "schicht": "06:00-17:48",
-    "antwort": "bestaetigt",
-    "name": "Mehmet Yıldız"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1977,10 +1925,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B02 Mannheim",
+    "maId": "m10",
+    "baustelle": "B02",
     "schicht": "06:00-18:20",
-    "antwort": "bestaetigt",
-    "name": "Tobias Reim"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2062,10 +2010,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B03 Karlsruhe",
+    "maId": "m11",
+    "baustelle": "B03",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Sarah Collins"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2147,10 +2095,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B04 Saarbrücken",
+    "maId": "m12",
+    "baustelle": "B04",
     "schicht": "06:00-17:55",
-    "antwort": "bestaetigt",
-    "name": "Ioana Dumitru"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2232,10 +2180,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B04 Saarbrücken",
+    "maId": "m13",
+    "baustelle": "B04",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Piotr Zieliński"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2317,10 +2265,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-30",
-    "baustelle": "VT2609-B06 Nürnberg",
+    "maId": "m14",
+    "baustelle": "B06",
     "schicht": "06:00-19:00",
-    "antwort": "bestaetigt",
-    "name": "Stefan Huber"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2397,7 +2345,7 @@
     "konto": "p-vt2609-m01"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/0",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2456,7 +2404,7 @@
     "konto": "p-vt2609-m02"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/1",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2515,7 +2463,7 @@
     "konto": "p-vt2609-m03"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/2",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2574,7 +2522,7 @@
     "konto": "p-vt2609-m04"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/3",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2633,7 +2581,7 @@
     "konto": "p-vt2609-m05"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/4",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2756,7 +2704,7 @@
     "konto": "p-vt2609-m07"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/6",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2815,7 +2763,7 @@
     "konto": "p-vt2609-m08"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/7",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2874,7 +2822,7 @@
     "konto": "p-vt2609-m09"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/8",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2933,7 +2881,7 @@
     "konto": "p-vt2609-m10"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/9",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2992,7 +2940,7 @@
     "konto": "p-vt2609-m11"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/10",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3051,7 +2999,7 @@
     "konto": "p-vt2609-m12"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/11",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3110,7 +3058,7 @@
     "konto": "p-vt2609-m13"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/13",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3169,7 +3117,7 @@
     "konto": "p-vt2609-m14"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/14",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3291,7 +3239,7 @@
     "konto": "p-vt2609-m01"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/0",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3350,7 +3298,7 @@
     "konto": "p-vt2609-m02"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/1",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3409,7 +3357,7 @@
     "konto": "p-vt2609-m03"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/2",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3468,7 +3416,7 @@
     "konto": "p-vt2609-m04"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/3",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3527,7 +3475,7 @@
     "konto": "p-vt2609-m05"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/4",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3586,7 +3534,7 @@
     "konto": "p-vt2609-m07"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/6",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3645,7 +3593,7 @@
     "konto": "p-vt2609-m08"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/7",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3704,7 +3652,7 @@
     "konto": "p-vt2609-m09"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/8",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3763,7 +3711,7 @@
     "konto": "p-vt2609-m10"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/9",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3822,7 +3770,7 @@
     "konto": "p-vt2609-m11"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/10",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3881,7 +3829,7 @@
     "konto": "p-vt2609-m12"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/11",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3940,7 +3888,7 @@
     "konto": "p-vt2609-m13"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/13",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3999,7 +3947,7 @@
     "konto": "p-vt2609-m14"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/14",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -5275,7 +5223,7 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/18",
-   "tor": "AbwesenheitenView.setAntraege",
+   "tor": "antrag.auNachreichen",
    "torImSweep": false,
    "torOrt": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:335",
    "eingabe": {
@@ -6431,7 +6379,8 @@
    "torOrt": "src/modules/antraege/repository.js:1601",
    "aufruf": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:80",
    "eingabe": {
-    "antrag": "Vorschuss M12",
+    "maId": "m12",
+    "typ": "vorschuss",
     "status": "genehmigt",
     "notiz": "Vorschuss genehmigt"
    },
@@ -9537,7 +9486,7 @@
     "konto": "p-rolle-material"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/material/4",
-   "tor": "App.setMsgs",
+   "tor": "dispoNachricht.senden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:1928",
    "aufruf": "src/legacy/App.jsx:14871",
@@ -10797,7 +10746,7 @@
     "konto": "p-rolle-lohn"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
-   "tor": "LohnBereich.setLohnSatz",
+   "tor": "lohnKonfiguration.satzSetzen",
    "torImSweep": false,
    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1676",
    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1986",
@@ -11401,7 +11350,7 @@
     "konto": "p-rolle-lohn"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
-   "tor": "LohnBereich.setRegel",
+   "tor": "lohnKonfiguration.zuschlagSetzen",
    "torImSweep": false,
    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1684",
    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2012",
@@ -12050,7 +11999,7 @@
     "konto": "p-rolle-lohn"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
-   "tor": "LohnBereich.pauseSchreiben",
+   "tor": "lohnKonfiguration.pauseSetzen",
    "torImSweep": false,
    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1697",
    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2123",
@@ -12460,7 +12409,7 @@
     "konto": "p-rolle-lohn"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
-   "tor": "LohnBereich.setAbsenzRegel",
+   "tor": "lohnKonfiguration.absenzRegelSetzen",
    "torImSweep": false,
    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1740",
    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1893",
@@ -13158,9 +13107,9 @@
     "konto": "p-rolle-lohn"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
-   "tor": "LohnBereich.setNachweisSatz",
+   "tor": "lohnKonfiguration.nachweisSatzSetzen",
    "torImSweep": false,
-   "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1770",
+   "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1770 — à vérifier",
    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1860",
    "eingabe": {
     "datum": "2026-11-30",
@@ -13199,7 +13148,8 @@
      "lohn-nachweis-saetze"
     ]
    },
-   "text": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)"
+   "text": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)",
+   "notiz": "Nom de domaine « lohnKonfiguration.nachweisSatzSetzen » repris par K5 (même champ sd.nachweisSaetze que NachweisTab.setVormonat, déjà signé) ; absent du registre signé pour ce schreiber précis, proposé à la coordination, pas encore confirmé."
   },
   {
    "quelle": "v3",
@@ -13533,7 +13483,7 @@
     "konto": "p-rolle-lohn"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/2",
-   "tor": "NachweisTab.setVormonat",
+   "tor": "lohnKonfiguration.nachweisSatzSetzen",
    "torImSweep": false,
    "torOrt": "src/modules/lohn/components/NachweisTab.jsx:169",
    "aufruf": "src/modules/lohn/components/NachweisTab.jsx:198",
@@ -14122,7 +14072,7 @@
     "konto": "p-vt2609-m02"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/1",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14181,7 +14131,7 @@
     "konto": "p-vt2609-m08"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/7",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14379,10 +14329,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B05 06:00-16:00",
-    "name": "Emre Kaya",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m02",
+    "baustelle": "B05",
+    "schicht": "06:00-16:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14453,10 +14404,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B03 06:00-16:00",
-    "name": "Léa Martin",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m08",
+    "baustelle": "B03",
+    "schicht": "06:00-16:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14666,7 +14618,7 @@
     "konto": "p-vt2609-m07"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/6",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14725,7 +14677,7 @@
     "konto": "p-vt2609-m09"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/8",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14784,7 +14736,7 @@
     "konto": "p-vt2609-m12"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/11",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14847,10 +14799,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B07 06:00-17:44",
-    "name": "Kamil Nowak",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m07",
+    "baustelle": "B07",
+    "schicht": "06:00-17:44",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14917,7 +14870,7 @@
     "konto": "p-vt2609-m01"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/0",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14976,7 +14929,7 @@
     "konto": "p-vt2609-m03"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/2",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15035,7 +14988,7 @@
     "konto": "p-vt2609-m05"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/4",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15094,7 +15047,7 @@
     "konto": "p-vt2609-m11"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/10",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15153,7 +15106,7 @@
     "konto": "p-vt2609-m13"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/13",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15216,10 +15169,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B04 06:00-17:48",
-    "name": "Mehmet Yıldız",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m09",
+    "baustelle": "B04",
+    "schicht": "06:00-17:48",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15290,10 +15244,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B04 06:00-17:55",
-    "name": "Ioana Dumitru",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m12",
+    "baustelle": "B04",
+    "schicht": "06:00-17:55",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15364,10 +15319,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B01 06:00-18:00",
-    "name": "Jonas Weber",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m01",
+    "baustelle": "B01",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15438,10 +15394,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B01 06:00-18:00",
-    "name": "Camille Perrin",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m03",
+    "baustelle": "B01",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15512,10 +15469,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B01 06:00-18:00",
-    "name": "Lukas Brandt",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m05",
+    "baustelle": "B01",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15586,10 +15544,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B03 06:00-18:00",
-    "name": "Sarah Collins",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m11",
+    "baustelle": "B03",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15660,10 +15619,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B04 06:00-18:00",
-    "name": "Piotr Zieliński",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m13",
+    "baustelle": "B04",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15730,7 +15690,7 @@
     "konto": "p-vt2609-m10"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/9",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15793,10 +15753,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B02 06:00-18:20",
-    "name": "Tobias Reim",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m10",
+    "baustelle": "B02",
+    "schicht": "06:00-18:20",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15863,7 +15824,7 @@
     "konto": "p-vt2609-m04"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/3",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15926,10 +15887,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B07 06:00-18:44",
-    "name": "Oliver Grant",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m04",
+    "baustelle": "B07",
+    "schicht": "06:00-18:44",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15996,7 +15958,7 @@
     "konto": "p-vt2609-m14"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/14",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2113",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -16059,10 +16021,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-30 B06 06:00-19:00",
-    "name": "Stefan Huber",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-30"
+    "datum": "2026-11-30",
+    "maId": "m14",
+    "baustelle": "B06",
+    "schicht": "06:00-19:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -16863,7 +16826,7 @@
     "konto": "p-vt2609-m10"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/23",
-   "tor": "App.setPsaq",
+   "tor": "psa.melden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2045",
    "aufruf": "src/legacy/App.jsx:20513",
@@ -16913,7 +16876,7 @@
     "konto": "p-vt2609-m10"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/23",
-   "tor": "App.setMsgs",
+   "tor": "dispoNachricht.senden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:1928",
    "aufruf": "src/legacy/App.jsx:20571",

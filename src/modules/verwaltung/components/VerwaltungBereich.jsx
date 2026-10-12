@@ -108,6 +108,10 @@ function StatusChip({ status, tage }) {
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
+  // n°471 (Wortlaut 260) : le NOM ENTIER de qui signe le contrôle d'un
+  // document, bâti par l'hôte avec `unterzeichnerName`. `akteur` reste ce
+  // qu'il a toujours été, le profil qui agit pour le journal.
+  unterzeichner = "",
   // 01.10.2026 · S2 : les deux sources que cet écran n'a pas, et le geste
   // d'ouverture qui appartient à l'hôte. Voir la signature de
   // `VerwaltungBereich` pour le détail.
@@ -405,7 +409,8 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
               (strict ou non). Sans lui, le dossier jugerait au défaut de la
               maison et pourrait contredire le Wochenplan. */}
           {maId && <MaDokumente vw={vw} maId={maId} mitarbeiter={mitarbeiter} toast={toast}
-            akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg} einstellungen={einstellungen} />}
+            akteur={akteur} unterzeichner={unterzeichner} rolle={rolle} darfRueckweg={darfRueckweg}
+            einstellungen={einstellungen} />}
         </div>
       </section>
     </div>
@@ -792,7 +797,7 @@ function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", da
   );
 }
 
-function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = false,
+function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "", rolle = "", darfRueckweg = false,
   einstellungen = null }) {
   //  Le repli `|| {}` fabriquait un objet NEUF a chaque rendu, ce qui faisait
   //  changer la dependance ci-dessous a chaque fois : la memorisation ne
@@ -1020,8 +1025,13 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
         notiz = a.text;
       }
       const vorher = stempelNehmen();
-      await vw.dokumentPruefen({ id: d.id, status,
-        akteur: (verlaufAkteur() && verlaufAkteur().name) || "Verwaltung", notiz });
+      // n°471 (Wortlaut 260) : « une signature nomme une personne ou rien ».
+      // Le nom ENTIER du profil Dispo, sinon l'adresse du compte, sinon RIEN :
+      // le prénom seul du Verlauf ne distinguait pas deux homonymes, et le
+      // repli « Verwaltung » écrivait un RÔLE là où un homme doit être nommé.
+      // Vide, le journal garde l'acteur de session (logEreignis le reprend) et
+      // l'écran dit que le contrôle n'est pas signé.
+      await vw.dokumentPruefen({ id: d.id, status, akteur: clean(unterzeichner) || null, notiz });
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       toast && toast("✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));
@@ -1190,7 +1200,12 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
               return (<div className="kf-item-z">
                 <span className={"kf-chip " + (pr === "geprueft" ? "gruen" : pr === "ungeprueft" ? "orange" : "rot")}>
                   {pr === "geprueft" ? "✓ " : "⚠ "}{tt(PRUEF_LABEL[pr] || pr)}
-                  {d.pruefung && d.pruefung.wer ? ` · ${d.pruefung.wer} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
+                  {/* n°471 : « personne ayant vérifié ; DATE de vérification ».
+                      Sans nom, la date partait avec lui et le contrôle n'avait
+                      plus d'heure du tout. Elle reste, et l'absence de nom se
+                      lit au lieu de se deviner. */}
+                  {d.pruefung && d.pruefung.am
+                    ? ` · ${d.pruefung.wer || tt("ohne Namen")} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
                 <span className="grow" />
                 <span className="no-print">
                   {pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
@@ -1323,7 +1338,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
           {kommend} {tt("kommend")}</span>}
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
+          onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", stundenProTag: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
       </div>
       <div className="sec-b">
         {/* n°72 : une Schulung est une PÉRIODE von–bis (pas une Bescheinigung
@@ -1353,6 +1368,17 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                 <DatumFeld className="inp" value={form.von || form.datum || ""} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
               <label className="lbl">{tt("Bis")}
                 <DatumFeld className="inp" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+              {/* 12.10.2026 · n°469 — LES HEURES D'UNE JOURNÉE DE FORMATION.
+                  Une Schulung était une période sans durée : le Nachweis
+                  lisait un `stundenProTag` que rien n'écrivait, et payait
+                  donc huit heures par jour à toute formation, qu'elle dure
+                  une matinée ou la journée. Vide = la durée du contrat,
+                  comme avant ; saisi = ce que la formation dure vraiment. */}
+              <label className="lbl">{tt("Stunden/Tag")}
+                <input className="inp w-menge" type="number" step="0.5" min="0" max="24" inputMode="decimal"
+                  placeholder={tt("aus dem Vertrag")}
+                  value={form.stundenProTag ?? ""}
+                  onChange={(e) => setForm({ ...form, stundenProTag: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
               {/* S23 — QUI PAIE LA FORMATION. Vide = coût général (le cas de
@@ -1586,17 +1612,26 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
   // solde qui arrive : on remontre les chiffres tels quels (l'état d'avant),
   // plutôt que trois points qui ne finiraient jamais.
   const [uebernahmeFehler, setUebernahmeFehler] = useState({});
-  useEffect(() => {
+  // 12.10.2026 · LOT K8 — LE PASSAGE D'ANNEE EST UNE PORTE QUE PERSONNE NE
+  //  POUVAIT APPELER. Il ne vivait qu'au dedans de l'effet : une panne ne se
+  //  rejouait donc jamais (l'effet ne depend pas de `uebernahmeFehler`), et
+  //  l'ecran remontrait les chiffres de l'annee d'avant en silence. L'appel
+  //  sort ici : l'effet le fait au premier regard, et le bouton de la panne
+  //  le refait. Un seul chemin, un seul acteur, une seule marque.
+  const uebernehmen = (maId, { nochmal = false } = {}) => {
     const jahr = now.getFullYear();
-    const k = dossierMa ? vw.urlaubKonto[dossierMa] : null;
+    const k = maId ? vw.urlaubKonto[maId] : null;
     if (!k || !(+k.jahr > 0) || +k.jahr >= jahr) return;
-    const marke = `${dossierMa}:${jahr}`;
-    if (uebernahmeGemacht.current.has(marke)) return;
-    uebernahmeGemacht.current.add(marke);
+    const marke = `${maId}:${jahr}`;
+    if (nochmal) uebernahmeGemacht.current.delete(marke);
+    else if (uebernahmeGemacht.current.has(marke)) return;
     if (!vw.urlaubJahrUebernehmen) return;
-    const maId = dossierMa;
+    uebernahmeGemacht.current.add(marke);
     vw.urlaubJahrUebernehmen(maId, jahr, (verlaufAkteur() && verlaufAkteur().name) || "System")
       .catch(() => setUebernahmeFehler((s) => ({ ...s, [maId]: true })));
+  };
+  useEffect(() => {
+    uebernehmen(dossierMa);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dossierMa, vw.urlaubKonto]);
 
@@ -1671,8 +1706,8 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
               se replient l'un sous l'autre sous 390 px (`.kf-lt-akt`). */}
           <div className="ln-panel-t kf-lt-akt">
             {tt("Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung")}
-            <JosanWahl className="inp w-text no-print" value={dossierMa}
-              onChange={(e) => setDossierMa(e.target.value)}>
+            <JosanWahl className="inp w-text no-print" data-anker="verwaltung-urlaub-dossier-wahl"
+              value={dossierMa} onChange={(e) => setDossierMa(e.target.value)}>
               {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </JosanWahl>
           </div>
@@ -1722,6 +1757,25 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                   chargement muet : l'écran le nomme le temps qu'il dure. */}
               {wartet && <div className="hint" style={{ marginTop: 4 }}>
                 {tt("Jahreswechsel wird übernommen — der Saldo erscheint gleich.")}</div>}
+              {/* 12.10.2026 · LOT K8 — LA REPRISE D'ANNEE QUI ECHOUE SE TAISAIT.
+                  `uebernahmeFehler` rendait `wartet` faux, et l'ecran remontrait
+                  alors les chiffres de l'ANNEE PRECEDENTE comme s'ils etaient
+                  ceux de l'annee en cours : un solde de conges faux, sans un mot.
+                  Desormais la panne est nommee, l'annee du compte est dite, et
+                  le geste se rejoue par un bouton — la seule porte d'ecriture de
+                  ce passage d'annee qu'un humain puisse appeler. */}
+              {!!uebernahmeFehler[m.id] && +k.jahr > 0 && +k.jahr < now.getFullYear()
+                && <div className="kf-chip rot" data-anker="verwaltung-urlaub-jahreswechsel-fehler"
+                  style={{ marginTop: 4, display: "block" }}>
+                  ⚠ {tt("Jahreswechsel nicht übernommen: die Zahlen unten sind die von")} {k.jahr}
+                  {". "}
+                  <button className="linkbtn" data-anker="verwaltung-urlaub-jahreswechsel-wieder"
+                    onClick={() => {
+                      setUebernahmeFehler((st) => { const n = { ...st }; delete n[m.id]; return n; });
+                      uebernehmen(m.id, { nochmal: true });
+                    }}>
+                    ↻ {tt("erneut übernehmen")}</button>
+                </div>}
               {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
               {meine.map((a) => (
                 <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>
@@ -1832,7 +1886,8 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                         className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
                       <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
-                      <td className="no-print"><button className="linkbtn" onClick={() => start(m)}>✎ {tt("bearbeiten")}</button></td>
+                      <td className="no-print"><button className="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten"
+                        onClick={() => start(m)}>✎ {tt("bearbeiten")}</button></td>
                     </>}
                   </tr>
                 );
@@ -2660,6 +2715,12 @@ function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = false })
 const VORSCHAU_SCHICHT_FENSTER = 5;
 
 export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, baustellen = [], einstellungen = null, drole = "",
+  // n°471 (Wortlaut 260) : `unterzeichner` est le NOM ENTIER de qui signe —
+  // le profil Dispo, sinon l'adresse du compte, jamais un libellé de rôle.
+  // L'hôte le bâtit avec `unterzeichnerName`, comme pour PhaseCTor. Absent,
+  // le contrôle d'un document reste non signé et l'écran le dit : il ne se
+  // replie pas sur `akteur`, qui est un rôle.
+  unterzeichner = "",
   // ------------------------------------------------------------
   //  01.10.2026 · S2 (Wortlaut 274) — LES DEUX SOURCES QUE CET ECRAN N A PAS.
   //
@@ -2746,6 +2807,6 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
     case "bestaetigungen": return <BestaetigungenTab mitarbeiter={ma} maId={akteMaId} setMaId={setAkteMaId} />;
     case "dokumente":
     default:             return <DokumenteTab vw={vw} mitarbeiter={ma} toast={toast} einstellungen={einstellungen} akteur={akteur} rolle={rolle} darfRueckweg={darfRueckweg}
-      weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} />;
+      unterzeichner={unterzeichner} weeks={weeks} qualis={qualis} onVorschauAktion={onVorschauAktion} />;
   }
 }

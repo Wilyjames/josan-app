@@ -1,0 +1,82 @@
+// ============================================================
+//  LAUF 4 · K9 · UN ÉCRAN P5 N'A PAS D'ADRESSE, IL A UNE PORTE (Wortlaut 540, Wortlaut 541).
+//
+//  Constat du lot M3, phase H, 12.10.2026 : 42 des 52 écrans P5 n'ont aucune
+//  adresse, et 540 lecteurs du Drehbuch nomment l'un de ces ids. La règle
+//  tranchée ici : on ne donne pas d'adresse à un P5 (cela voudrait dire
+//  changer l'app), on arrive par sa VUE HÔTE et on ouvre son volet — et les
+//  lecteurs n'ont rien à réécrire, parce que l'app dit elle-même où est la
+//  porte de chacun (`src/diagnose/schirme-nach-abbildung.json`).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { inventarLesen, p5TuerenLesen, p5Tuer, istP5, UEBERALL } from "../../../scripts/v10/lauf4/ecran/p5.mjs";
+import { schirmAdresse } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
+
+const inv = inventarLesen();
+const GESTE = {
+  id: "2026-11-26|lnb|lesen|M03", tag: "2026-11-26", uhr: "2026-11-26T08:00", quelle: "v3",
+  akteur: { profil: "lnb", konto: "p-rolle-lnb" }, tor: null, erwartet: { ergebnis: "ok" },
+  deckt: ["tor:x"], text: "lecture", lesen: [],
+};
+const fautes = (leser) => pruefeGesteAmSchirm({ ...GESTE, lesen: [leser] }).join(" | ");
+
+describe("LAUF 4 · K9 · les écrans P5 et leur porte", () => {
+  it("① l'app nomme la porte de ses 52 écrans P5 : une vue hôte et des ancres", () => {
+    const tueren = p5TuerenLesen();
+    expect(tueren.size).toBe(52);
+    expect(inv.p5.size).toBe(52);
+    const zeit = tueren.get("zeiterfassung");
+    expect(zeit[0]).toMatchObject({ sicht: "durchfuehrung", anker: expect.arrayContaining(["df-volet-zeit"]) });
+    expect(zeit.length).toBeGreaterThan(1);                       // plusieurs portes : la première, et on le dit
+    // chaque P5 porte au moins une ancre de porte : sans elle, rien ne s'ouvrirait
+    for (const [id, t] of tueren) expect(t.some((x) => x.anker.length), id).toBe(true);
+  });
+
+  it("② la porte se résout : une vue, un onglet, ou « partout »", () => {
+    expect(p5Tuer("zeiterfassung", { inventar: inv })).toMatchObject({ schirm: "durchfuehrung", tuerenZahl: expect.any(Number) });
+    expect(p5Tuer("ln-unterwegs", { inventar: inv })).toMatchObject({ schirm: "ma/heute", voletAnker: ["sakra-mappe-unterwegs-tor"] });
+    expect(p5Tuer("menue", { inventar: inv })).toMatchObject({ schirm: null, voletAnker: ["menue-oeffnen"] });
+    // le seul P5 dont la porte ne mène à rien de connu : la faute le dit, et dit quoi écrire
+    expect(p5Tuer("buero-kalender", { inventar: inv }).fehlt).toMatch(/nomme « kalender ».*nommer sa vue hôte/);
+    expect(p5Tuer("pas-un-ecran", { inventar: inv }).fehlt).toMatch(/aucune porte connue/);
+  });
+
+  it("③ un id qui est À LA FOIS une vue et un P5 reste la vue : elle a son adresse", () => {
+    for (const id of ["lage", "bilanz"]) {
+      expect(inv.ansichten.has(id), id).toBe(true);
+      expect(istP5(id, inv), id).toBe(false);
+    }
+    expect(schirmAdresse("lage", "2026-11-26").p5).toBe(undefined);
+    expect(istP5("zeiterfassung", inv)).toBe(true);
+  });
+
+  it("④ l'adresse d'un P5 est celle de sa vue hôte, et son volet est nommé avec ses ancres", () => {
+    const z = schirmAdresse("zeiterfassung", "2026-11-26");
+    expect(z).toMatchObject({ pfad: "/durchfuehrung/kw48-2026", view: "durchfuehrung", p5: "zeiterfassung" });
+    expect(z.voletAnker).toContain("df-volet-zeit");
+    expect(z.volet).toMatch(/Durchfuehrung/);
+    // un lecteur qui nomme lui-même sa vue passe avant toute table
+    const eigen = schirmAdresse("durchfuehrung › Zeiterfassung", "2026-11-26");
+    expect(eigen).toMatchObject({ pfad: "/durchfuehrung/kw48-2026", volet: "Zeiterfassung" });
+    expect(eigen.p5).toBe(undefined);
+    // un P5 présent partout n'a pas de chemin d'arrivée
+    expect(schirmAdresse("menue", "2026-11-26").pfad).toBe(null);
+    expect(() => schirmAdresse("buero-kalender", "2026-11-26")).toThrow(/nommer sa vue hôte/);
+  });
+
+  it("⑤ la cloche est sur chaque écran, et sa ligne porte sa preuve", () => {
+    expect(Object.keys(UEBERALL)).toEqual(["cloche"]);
+    expect(UEBERALL.cloche.weg).toMatch(/App\.jsx:5536/);
+    const c = schirmAdresse("cloche", "2026-11-26");
+    expect(c).toMatchObject({ pfad: null, p5: "cloche", voletAnker: ["schale-glocke-knopf"] });
+  });
+
+  it("⑥ le juge ne tient plus un P5 pour une faute, et nomme celle qui reste", () => {
+    expect(fautes({ profil: "lnb", schirm: "ln-unterwegs", anker: "ln-unterwegs-abgelehnt" })).toBe("");
+    expect(fautes({ profil: "lnb", schirm: "zeiterfassung", anker: "ze-abschluss" })).toBe("");
+    expect(fautes({ profil: "lnb", schirm: "cloche", anker: "schale-glocke" })).toBe("");
+    expect(fautes({ profil: "lnb", schirm: "buero-kalender", anker: "x" })).toMatch(/nommer sa vue hôte/);
+    expect(fautes({ profil: "lnb", schirm: "radar", anker: "x" })).toMatch(/n'est pas un id de vue/);
+  });
+});

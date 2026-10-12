@@ -152,7 +152,7 @@ describe("③ au chargement : tout naît, rejouer ne double rien", () => {
 });
 
 describe("④ l'écran Leistungsnachweise et le Postfach comptent le document dérivé : « ohne LN » tombe", () => {
-  it("avant : sans document, chaque Schicht qui compte est « ohne LN » ; après : plus aucune, et « zur Unterschrift »", async () => {
+  it("avant : sans document, chaque Schicht qui compte est « ohne LN »", async () => {
     const m = magazin();
     await planFolgen(data, { ablage: m, von: "Test" });
     // 516 dérive du plan COURANT ; il ne refait pas ce qu'un mécanisme plus

@@ -1,7 +1,7 @@
 {
   "tag": "2027-01-04",
   "quelle": "regression",
-  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Voir HERITAGE-LAUF-4.json.",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
   "gesten": [
     {
       "quelle": "regression",
@@ -29,6 +29,22 @@
         "mitarbeiter": "M01",
         "jahr": 2027
       },
+      "rezept": {
+        "schirm": "urlaubverw",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "urlaubverw"
+          },
+          {
+            "waehle": "verwaltung-urlaub-dossier-wahl",
+            "text": "$eingabe.mitarbeiter"
+          },
+          {
+            "warte": "verwaltung-urlaubskonto-bearbeiten"
+          }
+        ]
+      },
       "erwartet": {
         "ergebnis": "ok",
         "werte": [
@@ -47,20 +63,24 @@
       "lesen": [
         {
           "profil": "verwaltung",
-          "schirm": "urlaub-verwaltung",
+          "schirm": "urlaubverw",
           "anker": "verwaltung-urlaubskonto-bearbeiten",
+          "ankerArt": "data-anker",
           "zustand": "2027 ouvert, reste reporté, date de péremption du report affichée"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "stunden",
-          "anker": "mitarbeiter-stunden",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
           "zustand": "le même reste que la Verwaltung"
         },
         {
           "profil": "teamleiter",
-          "schirm": "antraege",
+          "schirm": "antr",
           "anker": "teamleiter-antrag-urlaub",
+          "ankerArt": "be",
           "zustand": "le reste lu pour décider un Urlaub de 2027 est le même"
         }
       ],
@@ -68,7 +88,7 @@
         "tor:verwaltungRepository.urlaubJahrUebernehmen",
         "funktion:BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
       ],
-      "text": "À la reprise du 04.01, la Verwaltung fait passer le compte d'Urlaub de M01 en 2027 : le reste est reporté une seule fois, le même chiffre chez M01 et au Teamleiter"
+      "text": "À la reprise du 04.01, la Verwaltung ouvre le dossier d'Urlaub de M01 : le compte passe en 2027, le reste est reporté une seule fois, le même chiffre chez M01 et au Teamleiter"
     },
     {
       "quelle": "regression",
@@ -88,6 +108,18 @@
       "uhr": "2027-01-04T10:00",
       "herkunft": "DEF:n227,S200:169",
       "tor": null,
+      "rezept": {
+        "schirm": "lohnauto › Nachweis",
+        "ankerArt": "data-anker",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "lies": "lohn-nachweis-azk"
+          }
+        ]
+      },
       "erwartet": {
         "ergebnis": "ok",
         "werte": [
@@ -101,14 +133,17 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "nachweis",
+          "schirm": "lohnauto › Nachweis",
           "anker": "lohn-nachweis-azk",
+          "ankerArt": "data-anker",
           "zustand": "janvier : Vormonat = NEU de décembre"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "stunden",
-          "anker": "mitarbeiter-stunden",
+          "konto": "p-vt2609-m01",
+          "schirm": "ma/stunden",
+          "anker": "ma-stunden-kopf",
+          "ankerArt": "data-anker",
           "zustand": "le même solde"
         }
       ],

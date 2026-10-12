@@ -146,7 +146,20 @@
         "diagnose › notifications",
         "diagnose › verlauf"
       ],
-      "text": "Le dimanche, le Master télécharge la sauvegarde complète de la semaine ; la trace va au Verlauf et la cloche à la Geschäftsführung, qui répond de la donnée qui sort"
+      "text": "Le dimanche, le Master télécharge la sauvegarde complète de la semaine ; la trace va au Verlauf et la cloche à la Geschäftsführung, qui répond de la donnée qui sort",
+      "rezept": {
+        "familie": "backup-woche",
+        "schirm": "verlauf",
+        "schritte": [
+          {
+            "klick": "master-backup-herunterladen"
+          }
+        ],
+        "quelle": "fiche BE|master|master-backup-herunterladen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "master-backup-herunterladen"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -194,19 +207,19 @@
       "lesen": [
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "lage.kompass",
           "zustand": "lu"
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "lage.horizonte",
           "zustand": "Woche : B08 démarre le 14.12"
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "lage.dimensionen",
           "zustand": "sept dimensions nommées"
         }
@@ -268,19 +281,19 @@
       "lesen": [
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "lage.bilanz",
           "zustand": "période KW50"
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "bilanz.wochen",
           "zustand": "une photo pour KW50"
         },
         {
           "profil": "gf",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "bilanz-liste",
           "zustand": "cinq listes"
         }
@@ -496,13 +509,15 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Heidelberg",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "mitarbeiter-ganze-woche",
-          "wert": "5"
+          "wert": "5",
+          "konto": "p-vt2609-m11"
         }
       ],
       "deckt": [
@@ -612,7 +627,7 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "baustellen-checkliste",
+          "schirm": "plan › baustellen-checkliste",
           "anker": "checkliste.personal",
           "zustand": "ligne Sarah Collins (14.12 au 18.12, 06:00-16:00) passe de « geplant · nicht bestätigt » à « offen »"
         },
@@ -655,7 +670,20 @@
         "bestaetigung › fahrgemeinschaft",
         "bestaetigung › kraftstoff"
       ],
-      "text": "Sarah Collins confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent"
+      "text": "Sarah Collins confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
+      "rezept": {
+        "familie": "woche-bestaetigen",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-ganze-woche"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-ganze-woche"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -709,13 +737,15 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Heidelberg",
+          "konto": "p-vt2609-m08"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "mitarbeiter-ganze-woche",
-          "wert": "5"
+          "wert": "5",
+          "konto": "p-vt2609-m08"
         }
       ],
       "deckt": [
@@ -804,7 +834,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "mitarbeiter-ganze-woche",
-          "wert": "4"
+          "wert": "4",
+          "konto": "p-vt2609-m08"
         }
       ],
       "deckt": [
@@ -820,7 +851,23 @@
         "bestaetigung › planung",
         "bestaetigung › notifications"
       ],
-      "text": "Léa Martin confirme d'abord, sur sa carte, la Schicht du lundi 14.12, la première de B08"
+      "text": "Léa Martin confirme d'abord, sur sa carte, la Schicht du lundi 14.12, la première de B08",
+      "rezept": {
+        "familie": "schicht-bestaetigen",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-schicht-bestaetigen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+        "ankerVorschlag": [
+          "mitarbeiter-schicht-bestaetigen"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -916,7 +963,7 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "baustellen-checkliste",
+          "schirm": "plan › baustellen-checkliste",
           "anker": "checkliste.personal",
           "zustand": "ligne Léa Martin (14.12 au 18.12, 06:00-16:00) passe de « geplant · nicht bestätigt » à « offen »"
         },
@@ -952,7 +999,20 @@
         "bestaetigung › fahrgemeinschaft",
         "bestaetigung › kraftstoff"
       ],
-      "text": "Léa Martin confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent"
+      "text": "Léa Martin confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
+      "rezept": {
+        "familie": "woche-bestaetigen",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-ganze-woche"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-ganze-woche"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1006,13 +1066,15 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Heidelberg",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "mitarbeiter-ganze-woche",
-          "wert": "5"
+          "wert": "5",
+          "konto": "p-vt2609-m10"
         }
       ],
       "deckt": [
@@ -1043,7 +1105,7 @@
       },
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "eingabe": {
         "onglet": "Anträge › ⛽ Kraftstoff › Neue Anfrage",
         "schicht": "Mo 14.12 06:00-16:00 · VT2609-B08 Heidelberg",
@@ -1072,7 +1134,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "ma-antrag-kraftstoff",
-          "zustand": "refus à l'étape ①"
+          "zustand": "refus à l'étape ①",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "kraftstoff",
@@ -1091,7 +1154,13 @@
       "liens": [
         "bestaetigung › kraftstoff"
       ],
-      "text": "Tobias Reim veut préparer son carburant du lundi avant d'avoir confirmé sa semaine : la porte du Kraftstoff refuse, la confirmation d'abord"
+      "text": "Tobias Reim veut préparer son carburant du lundi avant d'avoir confirmé sa semaine : la porte du Kraftstoff refuse, la confirmation d'abord",
+      "rezept": {
+        "familie": "kraftstoff-vor-bestaetigung",
+        "anker": [
+          "ma-antrag-kraftstoff"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1159,7 +1228,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "chat-abt-karte",
-          "zustand": "Einsatzleitung, dernier message de Tobias Reim"
+          "zustand": "Einsatzleitung, dernier message de Tobias Reim",
+          "konto": "p-vt2609-m10"
         }
       ],
       "deckt": [
@@ -1175,7 +1245,20 @@
         "chat › notifications",
         "chat › verlauf"
       ],
-      "text": "Tobias Reim écrit à l'Einsatzleitung : il viendra de Mannheim avec sa propre voiture et demande comment obtenir son carburant"
+      "text": "Tobias Reim écrit à l'Einsatzleitung : il viendra de Mannheim avec sa propre voiture et demande comment obtenir son carburant",
+      "rezept": {
+        "familie": "chat-einsatzleitung",
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-chat-schicht"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-schicht de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Chat › Team-Chat par Schicht (groupe et privé) »",
+        "ankerVorschlag": [
+          "mitarbeiter-chat-schicht"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1231,13 +1314,15 @@
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "chat-abt-karte",
-          "zustand": "Einsatzleitung · Antwort, 1 non lu"
+          "zustand": "Einsatzleitung · Antwort, 1 non lu",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "schale-glocke-panel",
-          "zustand": "Neue Nachricht de l'Einsatzleitung"
+          "zustand": "Neue Nachricht de l'Einsatzleitung",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "master",
@@ -1257,7 +1342,20 @@
       "liens": [
         "chat › notifications"
       ],
-      "text": "L'Einsatzleitung répond à Tobias Reim dans son fil : il vient par ses propres moyens, il confirme d'abord sa semaine, le carburant se demande lundi depuis la Schicht"
+      "text": "L'Einsatzleitung répond à Tobias Reim dans son fil : il vient par ses propres moyens, il confirme d'abord sa semaine, le carburant se demande lundi depuis la Schicht",
+      "rezept": {
+        "familie": "chat-antwort",
+        "schirm": "msgs",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-msgs-envoyer"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-msgs-envoyer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "einsatzleiter-msgs-envoyer"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1331,13 +1429,13 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "baustellen-checkliste",
+          "schirm": "plan › baustellen-checkliste",
           "anker": "checkliste.personal",
           "zustand": "deux lignes offen, une geplant · nicht bestätigt"
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "baustellen-checkliste",
+          "schirm": "plan › baustellen-checkliste",
           "anker": "checkliste.teil-a",
           "zustand": "une ligne par article planifié avec son Eigentum"
         }
@@ -1497,7 +1595,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "mitarbeiter-chat-dispo",
-          "zustand": "Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen"
+          "zustand": "Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "einsatzleiter",
@@ -1532,7 +1631,17 @@
         "bestaetigung › chat",
         "bestaetigung › verlauf"
       ],
-      "text": "Le dimanche soir, une seule personne de B08 n'a pas confirmé : l'Einsatzleitung relance Tobias Reim depuis l'Unbestätigt-Board"
+      "text": "Le dimanche soir, une seule personne de B08 n'a pas confirmé : l'Einsatzleitung relance Tobias Reim depuis l'Unbestätigt-Board",
+      "rezept": {
+        "familie": "unbest-erinnern",
+        "schirm": "bestaetigungen",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-unbest-board-lecture"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-unbest-board-lecture de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Bestätigungen › Unbestätigt-Board ; qui n'a pas confirmé »"
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1587,13 +1696,15 @@
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "chat-abt-karte",
-          "zustand": "0 non lu"
+          "zustand": "0 non lu",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "schale-glocke-panel",
-          "zustand": "cloche du fil soldée"
+          "zustand": "cloche du fil soldée",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "einsatzleiter",
@@ -1612,7 +1723,20 @@
       "liens": [
         "chat › notifications"
       ],
-      "text": "Tobias Reim lit la réponse de l'Einsatzleitung et la relance : il sait qu'il doit confirmer avant de demander son carburant"
+      "text": "Tobias Reim lit la réponse de l'Einsatzleitung et la relance : il sait qu'il doit confirmer avant de demander son carburant",
+      "rezept": {
+        "familie": "chat-antwort-lesen",
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-chat-dispo"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-dispo de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-chat-dispo"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1709,7 +1833,7 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "baustellen-checkliste",
+          "schirm": "plan › baustellen-checkliste",
           "anker": "checkliste.personal",
           "zustand": "ligne Tobias Reim (14.12 au 18.12, 06:00-16:00) passe de « geplant · nicht bestätigt » à « offen »"
         },
@@ -1723,7 +1847,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "ma-antrag-kraftstoff",
-          "zustand": "la Schicht du Mo 14.12 se choisit sans refus (T3, demande prévue le 14.12 à 06:10)"
+          "zustand": "la Schicht du Mo 14.12 se choisit sans refus (T3, demande prévue le 14.12 à 06:10)",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "gf",
@@ -1751,7 +1876,20 @@
         "bestaetigung › fahrgemeinschaft",
         "bestaetigung › kraftstoff"
       ],
-      "text": "Tobias Reim confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent"
+      "text": "Tobias Reim confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
+      "rezept": {
+        "familie": "woche-bestaetigen",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-ganze-woche"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-ganze-woche"
+        ]
+      }
     },
     {
       "tag": "2026-12-13",
@@ -1912,13 +2050,13 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "kontrolle-vorbereiten",
+          "schirm": "plan › kontrolle-vorbereiten",
           "anker": "kontrolle.dokument",
           "zustand": "Version 1, Entwurf"
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "kontrolle-vorbereiten",
+          "schirm": "plan › kontrolle-vorbereiten",
           "anker": "kontrolle.manko",
           "zustand": "six manques au moins, aucun Pflicht"
         },
@@ -1964,7 +2102,17 @@
         "bestaetigung › dokument",
         "material › dokument"
       ],
-      "text": "La veille de son Einsatzzeitraum, l'Einsatzleitung prépare la Baustellenkontrolle de B08 sur bouton : une visite du 14.12 au 18.12, datée de la période du chantier, avec les trois personnes confirmées"
+      "text": "La veille de son Einsatzzeitraum, l'Einsatzleitung prépare la Baustellenkontrolle de B08 sur bouton : une visite du 14.12 au 18.12, datée de la période du chantier, avec les trois personnes confirmées",
+      "rezept": {
+        "familie": "kontrolle-vorbereiten",
+        "schirm": "plan › kontrolle-vorbereiten",
+        "schritte": [
+          {
+            "klick": "kontrolle.vorbereiten"
+          }
+        ],
+        "quelle": "KontrolleVorbereiten.jsx:451"
+      }
     },
     {
       "tag": "2026-12-13",
@@ -2027,7 +2175,7 @@
       "lesen": [
         {
           "profil": "einsatzleiter",
-          "schirm": "kontrolle-vorbereiten",
+          "schirm": "plan › kontrolle-vorbereiten",
           "anker": "kontrolle.schon-da",
           "wert": "Version 1"
         },
@@ -2045,7 +2193,17 @@
         "klausel:236",
         "kette:T7"
       ],
-      "text": "Un second appui sur le même bouton ne fabrique pas une seconde Kontrolle : la porte dit qu'il n'y a rien de neuf"
+      "text": "Un second appui sur le même bouton ne fabrique pas une seconde Kontrolle : la porte dit qu'il n'y a rien de neuf",
+      "rezept": {
+        "familie": "kontrolle-nochmal",
+        "schirm": "plan › kontrolle-vorbereiten",
+        "schritte": [
+          {
+            "klick": "kontrolle.vorbereiten"
+          }
+        ],
+        "quelle": "KontrolleVorbereiten.jsx:451"
+      }
     },
     {
       "tag": "2026-12-13",
@@ -2074,7 +2232,16 @@
       "torOrt": "src/lib/dokument/ablage.js:516",
       "eingabe": {
         "weg": "Wochenplan 14.12-20.12.26 › Kasten VT2609-B08 Heidelberg › Akte › Kontrolle vorbereiten",
-        "essai": "le même brouillon envoyé à la porte sous la session du Qualitätsmanagement"
+        "essai": "le même brouillon envoyé à la porte sous la session du Qualitätsmanagement",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:dokumente"
+          },
+          "hinweis": "la porte écrit la clef « state:dokumente » du magasin : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -2101,13 +2268,13 @@
       "lesen": [
         {
           "profil": "qm",
-          "schirm": "kontrolle-vorbereiten",
+          "schirm": "plan › kontrolle-vorbereiten",
           "anker": "kvb-ohne-recht",
           "zustand": "sans droit d'écriture"
         },
         {
           "profil": "qm",
-          "schirm": "kontrolle-vorbereiten",
+          "schirm": "plan › kontrolle-vorbereiten",
           "anker": "kontrolle.schon-da",
           "wert": "Version 1"
         },
@@ -2130,7 +2297,15 @@
         "dokument › qm",
         "dokument › verlauf"
       ],
-      "text": "Le Qualitätsmanagement relit la Kontrolle de B08 avant le départ et essaie de la préparer lui-même : le domaine des fichiers ne lui appartient pas, la porte refuse et le dit"
+      "text": "Le Qualitätsmanagement relit la Kontrolle de B08 avant le départ et essaie de la préparer lui-même : le domaine des fichiers ne lui appartient pas, la porte refuse et le dit",
+      "rezept": {
+        "familie": "kontrolle-refus",
+        "anker": [
+          "kontrolle.vorbereiten"
+        ],
+        "ankerQuelle": "KontrolleVorbereiten.jsx:451",
+        "schirm": "plan › kontrolle-vorbereiten"
+      }
     },
     {
       "tag": "2026-12-13",

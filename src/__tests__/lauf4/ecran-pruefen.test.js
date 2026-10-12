@@ -26,7 +26,12 @@ const fautes = (g, o) => pruefeGesteAmSchirm({ ...BON, ...g }, o).join(" | ");
 describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
   it("① un geste complet passe ; ce qui manque est nommé, geste par geste", () => {
     expect(pruefeGesteAmSchirm(BON)).toEqual([]);
-    expect(fautes({ rezept: { schirm: "ma/plan" } })).toMatch(/aucune recette/);
+    expect(fautes({ rezept: { schirm: "ma/plan" } })).toMatch(/aucune recette.*aucune ancre n'est nommée/);
+    // une porte sans pas MAIS avec ses ancres : le jeu à blanc la traverse, le jeu réel non
+    expect(fautes({ rezept: { familie: "rz-ma-schicht", schirm: "ma/plan", anker: ["bestaetigung.ja"] } }))
+      .toMatch(/recette à écrire : la porte bestaetigungRepository\.antwort n'a pas de pas ; ses ancres \(bestaetigung\.ja\) suffisent au jeu à blanc, pas au jeu réel \(famille rz-ma-schicht : un gabarit dans scripts\/v10\/lauf4\/ecran\/rezepte\/rz-ma-schicht\.json/);
+    expect(pruefeTag([{ ...BON, rezept: { familie: "f", schirm: "ma/plan", anker: ["x"] } }], "2026-11-26"))
+      .toMatchObject({ anzahl: 1, spielbar: 0, nurTrocken: 1 });
     expect(fautes({ tor: null, rezept: { schirm: "ma/plan" } })).toBe("");            // une lecture n'a pas besoin de pas
     expect(fautes({ rezept: { schirm: "wochenplan-entier", schritte: [{ klick: "a" }] } })).toMatch(/écran de départ : écran illisible/);
     expect(fautes({ rezept: { schirm: "ma/inconnu", schritte: [{ klick: "a" }] } })).toMatch(/onglet du Mitarbeiter sans adresse/);
@@ -41,9 +46,14 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
   it("② les lecteurs : un écran lisible, et un compte pour chacun", () => {
     expect(fautes({ lesen: [{ profil: "lohn", schirm: "loehne", anker: "lohn.zeile" }] })).toBe("");
     expect(fautes({ lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] })).toBe("");   // le compte de l'acteur, même profil
-    expect(fautes({ akteur: { profil: "lohn", konto: "p-rolle-lohn" }, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] }))
+    // l'homme que le geste nomme (ici dans son id, « …|M03 ») sert au lecteur
+    expect(fautes({ akteur: { profil: "lohn", konto: "p-rolle-lohn" }, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] })).toBe("");
+    expect(fautes({ id: "2026-11-26|lohn|sans-homme", akteur: { profil: "lohn", konto: "p-rolle-lohn" }, eingabe: {}, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] }))
       .toMatch(/lecteur 0 : lecteur mitarbeiter sans konto/);
     expect(fautes({ lesen: [{ profil: "lohn", schirm: "Lohn Monat", anker: "x" }] })).toMatch(/lecteur 0 \(lohn\) : écran illisible/);
+    // l'onglet nu d'un Mitarbeiter est un onglet ; le même mot est une vue pour un profil de bureau
+    expect(fautes({ lesen: [{ profil: "mitarbeiter", konto: "p-vt2609-m03", schirm: "heute", anker: "x" }] })).toBe("");
+    expect(fautes({ lesen: [{ profil: "lohn", schirm: "heute", anker: "x" }] })).toMatch(/« heute » n'est pas un id de vue/);
   });
 
   it("③ un essai interdit : son ancre d'action, et la base pour le mauvais acteur", () => {
@@ -107,8 +117,8 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     expect(fautes({ rezept: { schirm: "wochenplan", schritte: [{ klick: "a" }] } })).toMatch(/écran de départ : « wochenplan »/);
     expect(fautes({ rezept: { schirm: "ma/plan", schritte: [{ geh: "wochenplan" }, { klick: "a" }] } })).toMatch(/pas « geh » : « wochenplan »/);
     // un écran qui n'est pas une vue s'entend dire CE QU'IL EST
-    expect(fautes({ lesen: [{ profil: "lnb", schirm: "ln-unterwegs", anker: "x" }] }))
-      .toMatch(/écran illisible : « ln-unterwegs » ; c'est un écran P5/);
+    // un écran P5 n'est plus une faute : le joueur arrive par sa vue hôte (ecran-p5.test.js)
+    expect(fautes({ lesen: [{ profil: "lnb", schirm: "ln-unterwegs", anker: "x" }] })).toBe("");
     expect(fautes({ lesen: [{ profil: "mitarbeiter", konto: "p-vt2609-m03", schirm: "ma-tab:plan", anker: "x" }] })).toBe("");
     expect(fautes({ rezept: { schirm: "durchfuehrung › Zeiterfassung", schritte: [{ klick: "a" }] } })).toBe("");
     // sans inventaire, rien n'est déclaré faux : ce qu'on ne sait pas ne se juge pas
