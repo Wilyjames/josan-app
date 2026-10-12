@@ -333,6 +333,58 @@ describe("LAUF 4 · comparateur · la citation d'oracle", () => {
   });
 });
 
+// ------------------------------------------------------------
+//  UN ORACLE CITÉ MAIS INTROUVABLE NE SE REPLIE PAS EN SILENCE (13.10.2026)
+// ------------------------------------------------------------
+//  Objection de la coordination, et elle est juste à poser : `orakelWerte`
+//  calcule `e.soll = e.orakelGefunden ? e.orakelWert : e.wert`, donc une
+//  citation d'oracle qui ne trouve pas son chemin retomberait sur la valeur
+//  ÉCRITE À LA MAIN dans le geste. Un repli muet fabrique des PASS qui ne
+//  prouvent rien : le geste serait vert contre sa propre attente, et l'oracle
+//  n'aurait rien dit. Ces témoins mesurent que le repli N'A PAS LIEU, parce
+//  que le jugement refuse d'abord, avec son motif, et qu'il nomme le chemin
+//  comme le document.
+describe("LAUF 4 · comparateur · l'oracle cité et introuvable", () => {
+  const geste = (zitat) => ({ id: "g1", tag: "2026-11-26", erwartet: { ergebnis: "ok",
+    werte: [{ was: "Lohn M01", wert: "1 000,00 €", orakel: zitat }] } });
+  const bancDaccord = { verdict: "PASS", ergebnis: { erhalten: "ok" },
+    werte: [{ was: "Lohn M01", wert: "1 000,00 €", ok: true }] };
+  const orakel = { lohnJeMonat: { "2026-11": 43605.48 } };
+
+  it("① le chemin cité manque : classe A motivée, et JAMAIS un vert", () => {
+    const z = vergleicheGeste(geste("orakel.json#lohnJeMonat.2026-12"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe("A");
+    expect(z.stand).not.toBe("PASS");
+    // Le motif nomme le chemin cherché ET la citation entière, pour qu'on
+    // sache si c'est le chemin ou le document qui est en faute.
+    expect(z.motif).toMatch(/l'oracle ne porte pas le chemin « lohnJeMonat\.2026-12 »/);
+    expect(z.motif).toMatch(/orakel\.json#lohnJeMonat\.2026-12/);
+  });
+
+  it("② le chemin cité existe : c'est l'oracle qui fait le soll, pas la valeur écrite", () => {
+    // La valeur écrite à la main (1 000,00 €) est FAUSSE contre l'oracle
+    // (43 605,48) : le geste doit rougir sur le chiffre de l'oracle, ce qui
+    // prouve que le soll vient bien de lui.
+    const z = vergleicheGeste(geste("orakel.json#lohnJeMonat.2026-11"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe("A");
+    expect(z.motif).toMatch(/43605\.48/);
+  });
+
+  it("③ une citation vers un AUTRE document laisse la valeur écrite faire le soll", () => {
+    // Et c'est juste : le Gate Sweep n'est pas l'oracle, le comparateur ne
+    // prétend pas l'avoir lu. Le document est écrit dans la preuve pour qu'un
+    // relecteur voie d'où vient le soll.
+    const z = vergleicheGeste(geste("src/diagnose/gate-sweep.json#summe.rot"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe(null);
+    const w = z.orakel.werte[0];
+    expect(w.orakelDokument).toBe("src/diagnose/gate-sweep.json");
+    expect(w.orakelGefunden).toBeUndefined();
+    // Le soll reste la valeur écrite, et la preuve dit de quel document elle
+    // vient : le repli est NOMMÉ, il n'est pas muet.
+    expect(w.soll).toBe("1 000,00 €");
+  });
+});
+
 describe("LAUF 4 · comparateur · pfadLesen", () => {
   const o = { vorschuss: { m01: 300, leer: null }, liste: [{ betrag: 12.5 }, { betrag: 7 }] };
 
