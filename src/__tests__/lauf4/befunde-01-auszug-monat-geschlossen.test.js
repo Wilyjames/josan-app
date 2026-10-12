@@ -42,7 +42,7 @@ const S = await import("../../lib/storage.js");
 S.setDemo(true);
 const { verlaufListe, setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
-const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
+const { unterkunftRepository, UNTERKUNFT_KEY } = await import("../../modules/unterkunft/repository.js");
 
 const REPO_SRC = readFileSync(new URL("../../modules/unterkunft/repository.js", import.meta.url), "utf8");
 const SWEEP = JSON.parse(readFileSync(new URL("../../diagnose/gate-sweep.json", import.meta.url), "utf8"));
@@ -228,10 +228,12 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     expect(p.beleg).toContain("await monatSperrePruefen");
   });
 
-  it("L'EMPREINTE : deux portes sur quarante-deux sont vertes sur la DÉFINITION", () => {
+  it("L'EMPREINTE : deux portes sur quarante-trois sont vertes sur la DÉFINITION", () => {
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
-    // 43 depuis le 12.10 : la decouverte etendue de K4 a fait entrer
-    // unterkunft.problemMelden (porte reelle, nom signe) au registre.
+    // 12.10 : quarante-trois depuis que « unterkunft.problemMelden » est entrée
+    // au registre (constat K5, les 9 portes de domaine lues une à une). Elle ne
+    // change pas ce constat-ci : son CLOSED MONTH est « ohne » (M2), et les DEUX
+    // portes jugées sur la définition sont les mêmes, remesurées.
     expect(uk).toHaveLength(43);
     const surDieDefinition = uk.filter((t) => {
       const c = t.kontrollen["CLOSED MONTH"];
@@ -241,6 +243,6 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
       "unterkunftRepository.freigeben",
       "unterkunftRepository.mitarbeiterEntfernt",
     ]);
-    // Les quarante autres sont jugées sur un appel ou déclarées « ohne ».
+    // Les quarante et une autres sont jugées sur un appel ou déclarées « ohne ».
   });
 });
