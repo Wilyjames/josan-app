@@ -50,31 +50,38 @@
    },
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-dokumenttypen-register-3-fonction",
-   "tor": null,
+   "tor": "verwaltung.dokumentRegelSetzen",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
    },
    "rezept": {
-    "familie": "verwaltung-verwaltung-tag-couverture-dokumenttypen-regi",
+    "schirm": "dokumente",
+    "schritte": [
+     {
+      "klick": "verwaltung-dokumenttyp-pflicht"
+     }
+    ],
     "anker": [
-     "Seitenabdeckung:verwaltung-dokumenttyp-pflicht"
+     "verwaltung-dokumenttyp-pflicht"
     ]
    },
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "lage",
-     "anker": "lage"
+     "schirm": "dokumente",
+     "anker": "verwaltung-dokumenttyp-pflicht"
     }
    ],
    "deckt": [
     "lien:DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/2",
     "ansicht:lage",
-    "funktion:verwaltung-tag-couverture-dokumenttypen-regi"
+    "funktion:verwaltung-tag-couverture-dokumenttypen-regi",
+    "tor:verwaltung.dokumentRegelSetzen"
    ],
    "kontrollen": [],
-   "text": "Verwaltung, tâche type (tag) : Couverture · Dokumenttypen-Register : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « ⚠ Pflicht » — armer/désarmer le blocage [verwaltung-dokumenttyp-pflicht] ; « Warnung (Tage vo"
+   "text": "Verwaltung, tâche type (tag) : Couverture · Dokumenttypen-Register : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « ⚠ Pflicht » — armer/désarmer le blocage [verwaltung-dokumenttyp-pflicht] ; « Warnung (Tage vo",
+   "herkunftNote": "tor nommé selon TORE-AUSSER-REGISTER.json#namen_signiert (coordination 12.10, K5) : acte persiste (App.setStammdaten) sans porte de domaine encore créée."
   },
   {
    "id": "2026-12-12|k10-verwaltung-type-verwaltung-tag-couverture-psa-kleidung-4-fon#deckung",
