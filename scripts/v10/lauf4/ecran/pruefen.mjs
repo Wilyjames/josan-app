@@ -33,7 +33,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, RACINE } from "../geste-schema.mjs";
-import { ordneTag, fensterTage } from "./tagesplan.mjs";
+import { ordneTag, testTage, ohneJ0Fensterfehler } from "./tagesplan.mjs";
 import { schirmAdresse, schirmForm } from "./seite.mjs";
 import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc, nurTrockenSpielbar } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
@@ -191,8 +191,9 @@ export function pruefeTag(gesten, tag, opts = {}) {
 
 /** Toute la fenêtre, ou un seul jour. Rend { tage, fehler, anzahl, spielbar }. */
 export function pruefeFenster(dir = DREHBUCH_DIR, { tag = null, ...opts } = {}) {
-  const { gesten, fehler: schema } = liesDrehbuch(dir);
-  const tage = (tag ? [tag] : fensterTage()).map((t) => pruefeTag(gesten, t, opts)).filter((r) => tag || r.anzahl);
+  const { gesten, fehler: rohSchema } = liesDrehbuch(dir);
+  const schema = ohneJ0Fensterfehler(rohSchema);   // le J0 précède la fenêtre par construction (tagesplan.mjs)
+  const tage = (tag ? [tag] : testTage()).map((t) => pruefeTag(gesten, t, opts)).filter((r) => tag || r.anzahl);
   return {
     schema, tage,
     anzahl: tage.reduce((n, r) => n + r.anzahl, 0),

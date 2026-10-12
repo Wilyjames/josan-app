@@ -6380,7 +6380,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-07|mitarbeiter|check-in|M05#v3"
@@ -6636,7 +6647,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": []
+        "anker": [],
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ]
       },
       "nach": [
         "2026-12-07|mitarbeiter|check-in|M03#v3"

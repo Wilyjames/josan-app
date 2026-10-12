@@ -31,7 +31,7 @@ import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
+import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum } from "../lib/dates.js";
@@ -71,7 +71,7 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
-import { planBildBlob } from "../lib/planBild.js";
+import { planBildBlobs } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
@@ -12482,6 +12482,19 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // `namensSchluessel`, pour qu'une graphie divergente ne fasse pas deux
   // messages identiques vers le même téléphone.
   const names=useMemo(()=>planEmpfaenger(eins),[eins]);
+  // 12.10.2026 — LE PLAN PARTAIT À MOITIÉ TRADUIT. Mesuré sur l'aperçu de
+  // l'image : un Mitarbeiter de fiche turque lisait « Merhaba » mais
+  // « AUFTRAG » et « Noch nicht bestätigt ». Une Disposition qui travaille
+  // en allemand ne charge jamais le dictionnaire complet
+  // (`uebersetzungenLaden` ne part qu'avec la langue de l'écran) : `ttFor`
+  // ne trouvait que le noyau. Il se charge donc dès qu'un destinataire parle
+  // une autre langue, et l'écran se redessine quand il arrive (texte, image,
+  // envoi in-app).
+  const[woerterDa,setWoerterDa]=useState(0);
+  const fremdeSprache=names.map(n=>spracheVon(data.stammdaten,n)).find(s=>s&&s!=="de")||"";
+  useEffect(()=>{if(!fremdeSprache)return undefined;let weg=false;
+    uebersetzungenLaden(fremdeSprache).then(ok=>{if(ok&&!weg)setWoerterDa(x=>x+1);});
+    return()=>{weg=true;};},[fremdeSprache]);
   // n°322 : le TÉLÉPHONE se perdait sur une espace — le lien WhatsApp partait
   // vide et le plan de la semaine n'atteignait jamais l'homme.
   const telOf=(n)=>maByName(data.stammdaten,n)?.tel||"";
@@ -12653,17 +12666,26 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
   // le texte complet et l'état des réponses disent tout ce que l'image
   // dessine : si l'un change, l'image aussi
-  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}`:"";
+  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}|${woerterDa}`:"";
   useEffect(()=>{
     if(!curModell){setBild(null);return undefined;}
     let weg=false;
     const T=curSprache?(s)=>ttFor(curSprache,s):tt;
-    planBildBlob(curModell,T).then(blob=>{if(weg)return;
-      setBild(alt=>{if(alt&&alt.url)URL.revokeObjectURL(alt.url);return{fuer:bildFuer,blob,url:URL.createObjectURL(blob)};});})
+    // le mois dans SA langue (« EKİ », « OCT ») : le dictionnaire n'a pas les mois
+    const monatsName=(i)=>{try{return new Intl.DateTimeFormat(curSprache||"de",{month:"short"}).format(new Date(2026,i,15));}catch{return "";}};
+    planBildBlobs(curModell,T,document,{monatsName}).then(blobs=>{if(weg)return;
+      setBild(alt=>{if(alt)alt.urls.forEach(u=>URL.revokeObjectURL(u));
+        return{fuer:bildFuer,blobs,urls:blobs.map(b=>URL.createObjectURL(b))};});})
       .catch(e=>console.warn("[wa] Plan-Bild",e));
     return()=>{weg=true;};
   },[bildFuer]);
   const bildBereit=!!(bild&&bild.fuer===bildFuer);
+  // 12.10.2026 (soir) — une PAGE par image, au format du téléphone
+  // (planBild.js) : au PC, le presse-papiers n'en tient qu'une, donc un clic
+  // par page ; `kopierStand` retient la suivante.
+  const seitenZahl=bildBereit?bild.blobs.length:0;
+  const[kopierStand,setKopierStand]=useState(null); // { fuer, n }
+  const naechsteSeite=kopierStand&&kopierStand.fuer===bildFuer?kopierStand.n:0;
   const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
   const[kopiertHinweis,setKopiertHinweis]=useState(null); // { fuer, text }
@@ -12674,20 +12696,26 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const hinweisZeigen=(text)=>{setKopiertHinweis({fuer:cur,text});toast(text);};
   const bildSenden=async()=>{
     if(!bildBereit)return;
-    const datei=new File([bild.blob],`Einsatzplan-KW${curModell.kw}-${cur.replace(/[^\p{L}\p{N}]+/gu,"_")}.png`,{type:"image/png"});
-    if(amTelefon()&&navigator.canShare&&navigator.canShare({files:[datei]})){
-      try{await navigator.share({files:[datei],text:curBegleit});gesendet();}
+    const stamm=`Einsatzplan-KW${curModell.kw}-${cur.replace(/[^\p{L}\p{N}]+/gu,"_")}`;
+    const dateien=bild.blobs.map((b,i)=>new File([b],seitenZahl>1?`${stamm}-${i+1}.png`:`${stamm}.png`,{type:"image/png"}));
+    if(amTelefon()&&navigator.canShare&&navigator.canShare({files:dateien})){
+      try{await navigator.share({files:dateien,text:curBegleit});gesendet();}
       catch(e){if(!e||e.name!=="AbortError")console.warn("[wa] Teilen",e);}
       return;}
+    const n=naechsteSeite;
     let kopiert=false;
     try{if(navigator.clipboard&&window.ClipboardItem){
-      await navigator.clipboard.write([new window.ClipboardItem({"image/png":bild.blob})]);kopiert=true;}}
-    catch{/* presse-papiers refusé : l'image se télécharge */}
-    if(!kopiert)ladeBild(datei);
-    chatOeffnen();
-    gesendet();
-    hinweisZeigen(kopiert?tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.")
-      :tt("Bild heruntergeladen — im WhatsApp-Chat anhängen und senden."));};
+      await navigator.clipboard.write([new window.ClipboardItem({"image/png":bild.blobs[n]})]);kopiert=true;}}
+    catch{/* presse-papiers refusé : les pages se téléchargent */}
+    if(!kopiert){dateien.forEach(ladeBild);chatOeffnen();gesendet();setKopierStand(null);
+      hinweisZeigen(tt("Bild heruntergeladen — im WhatsApp-Chat anhängen und senden."));return;}
+    if(n===0)chatOeffnen();
+    const letzte=n+1>=seitenZahl;
+    setKopierStand(letzte?null:{fuer:bildFuer,n:n+1});
+    if(letzte)gesendet();
+    hinweisZeigen((seitenZahl>1?`${tt("Bild")} ${n+1}/${seitenZahl} · `:"")
+      +(letzte?tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.")
+        :tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen, dann das nächste Bild kopieren.")));};
   // le texte formaté, même geste au PC ; au téléphone le lien wa.me garde
   // ses émoticônes et part tel quel
   const textSenden=async(ev)=>{
@@ -12746,7 +12774,9 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
             <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={textSenden}>{I.send}<span>WhatsApp</span></a>
             <button className="btn-wa" disabled={!bildBereit} onClick={bildSenden}
               title={tt("Plan als Bild: am Handy über Teilen, am PC kopiert und im Chat einfügen.")}>
-              🖼 <span>{bildBereit?tt("Als Bild senden"):tt("Wird geladen …")}</span></button></div>
+              🖼 <span>{!bildBereit?tt("Wird geladen …")
+                :naechsteSeite>0?`${tt("Nächstes Bild kopieren")} (${naechsteSeite+1}/${seitenZahl})`
+                :seitenZahl>1?`${tt("Als Bild senden")} (${seitenZahl})`:tt("Als Bild senden")}</span></button></div>
         </div>
         {/* 12.10.2026 — la consigne reste là le temps de coller : un toast
             disparaît pendant que WhatsApp s'ouvre. */}
@@ -12773,7 +12803,8 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
         </div>
         {vorschau==="bild"
           ?<div className="wax-phone">{bildBereit
-            ?<img className="wax-bild" src={bild.url} alt={`${tt("Vorschau")} · ${cur}`}/>
+            ?<div className="wax-bilder">{bild.urls.map((u,i)=>(
+              <img key={u} className="wax-bild" src={u} alt={`${tt("Vorschau")} · ${cur}${seitenZahl>1?` · ${i+1}/${seitenZahl}`:""}`}/>))}</div>
             :<div className="hint">{tt("Wird geladen …")}</div>}</div>
           :<div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>}
       </div>
@@ -13375,7 +13406,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
       <button className={"tchip"+(fTopic===""?" on":"")} onClick={()=>setFTopic("")}>{tt("Alle")}</button>
       {allowed.map(t=>{const u=unreadTopic(t);
         return(<button key={t} className={"tchip"+(fTopic===t?" on":"")} style={{"--tc":TOPIC_C[t]}} onClick={()=>setFTopic(fTopic===t?"":t)}>
-          <i style={{background:TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
+          <i style={{"--tc":TOPIC_C[t]}}/>{TOPICS[t]}{u>0&&<b className="tchip-n">{u}</b>}</button>);})}
       <span className="grow"/>
       {allTopics&&<button className="btn-ghost sm" onClick={broadcast}>{tt("📢 An ALLE")}</button>}
     </div>
@@ -13429,7 +13460,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
             <em title={last?last.text:undefined}>{last?(last.from==="dispo"?"Du: ":"")+last.text.slice(0,34):tt("— noch keine Nachrichten —")}</em></span>
           <span className="mi-meta">
             {last&&<time>{new Date(last.ts).toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"})}</time>}
-            {last&&<i className="mi-dot" style={{background:TOPIC_C[msgTopic(last)]}}/>}
+            {last&&<i className="mi-dot" style={{"--tc":TOPIC_C[msgTopic(last)]}}/>}
             {u>0&&<i className="badge">{u}</i>}</span>
         </button>))}
       {!list.length&&<div className="hint" style={{padding:10}}>{tt("Keine Treffer.")}</div>}
@@ -13456,7 +13487,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
               <button className="linkbtn" onClick={()=>{const t=clean(editTxt);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEditId(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEditId(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m"><i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m"><i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleTimeString(activeLocale(),{hour:"2-digit",minute:"2-digit"})}
             {frisch&&editId!==m.id&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEditId(m.id);setEditTxt(m.text);}}>✎ {tt("bearbeiten")}</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑 {tt("löschen")}</button></span>}</div>
           </div></React.Fragment>);}):<Empty>{tt("Noch keine Nachrichten — schreib die erste.")}</Empty>}
@@ -21044,7 +21075,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
               <button className="linkbtn" onClick={()=>{const t=clean(edT);if(!t)return;setMsgs(msgs.map(x=>x.id===m.id?{...x,text:t,edit:new Date().toISOString()}:x));setEdD(null);}}>OK</button>
               <button className="linkbtn" onClick={()=>setEdD(null)}>✕</button></span>
             :<div className="bub-t">{m.text}{m.edit&&<i className="fns" style={{fontSize:"var(--fs-3xs)"}}> ({tt("bearbeitet")})</i>}</div>}
-          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
+          <div className="bub-m">{m.from==="dispo"?tt("Disposition ·"):""}<i className="topic-chip" style={{"--tc":TOPIC_C[msgTopic(m)]}}>{TOPICS[msgTopic(m)]}</i>{new Date(m.ts).toLocaleString(activeLocale(),{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}
             {frisch&&edD!==m.id&&!nurLesen&&<span className="msg-editbar"><button className="linkbtn" style={{marginLeft:8,fontSize:"var(--fs-xxs)"}} onClick={()=>{setEdD(m.id);setEdT(m.text);}}>✎</button>
               <button className="linkbtn del" style={{fontSize:"var(--fs-xxs)"}} onClick={async()=>{if(await frage({titel:tt("Diese Nachricht löschen?"),text:String(m.text||"").slice(0,140)}))setMsgs(msgs.filter(x=>x.id!==m.id));}}>🗑</button></span>}</div>
         </div>);}):<Empty>{tt("Noch keine Mitteilungen mit der Disposition.")}</Empty>}

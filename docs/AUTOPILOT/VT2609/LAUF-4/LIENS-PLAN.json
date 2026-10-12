@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-10-12T19:00:29.723Z",
+ "erzeugtAm": "2026-10-12T22:01:52.434Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 85,
    "jours": 28,
-   "gestes": 7236
+   "gestes": 7267
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -23,8 +23,8 @@
   "liens": 1670,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7236,
-  "gestesPorteurs": 5365,
+  "gestes": 7267,
+  "gestesPorteurs": 5364,
   "liensOuverts": 1670,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -32,7 +32,7 @@
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 40,
-  "lectures": 13516,
+  "lectures": 13547,
   "ancresIntrouvables": 780
  },
  "parJour": {
@@ -60030,24 +60030,6 @@
       "lien:bestaetigungRepository.antwort>tabelle:notifications",
       "lien:bestaetigungRepository.antwort>tabelle:tankbelege"
      ]
-    },
-    {
-     "id": "2026-12-09|verwaltung|comptes-inviter|M09#v3",
-     "tor": "verwaltungRepository.mitarbeiterEntfernt",
-     "akteur": "verwaltung",
-     "deckt": [
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:eventlog",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaften",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:material",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:notifv2",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:unterkunft",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung",
-      "lien:verwaltungRepository.mitarbeiterEntfernt>tabelle:notifications"
-     ]
     }
    ],
    "liens": [
@@ -60168,18 +60150,7 @@
     "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:eventlog",
     "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:notifv2",
     "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:sonstige_antraege",
-    "sonstigeAntraegeRepository.vorschussAbziehen>tabelle:notifications",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:eventlog",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaften",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:material",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:notifv2",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:unterkunft",
-    "verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung",
-    "verwaltungRepository.mitarbeiterEntfernt>tabelle:notifications"
+    "sonstigeAntraegeRepository.vorschussAbziehen>tabelle:notifications"
    ],
    "relit": []
   },
@@ -65471,7 +65442,7 @@
    ],
    "gestesCompte": 1,
    "definiEn": [
-    "src/legacy/App.jsx:21182"
+    "src/legacy/App.jsx:21213"
    ],
    "parCeQuElleAppelle": [
     "setVerf",
@@ -66222,7 +66193,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/legacy/App.jsx:18198"
+    "src/legacy/App.jsx:18229"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -66248,7 +66219,7 @@
     "rechte.schreibrechtSetzen"
    ],
    "definiEn": [
-    "src/legacy/App.jsx:18114"
+    "src/legacy/App.jsx:18145"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66276,7 +66247,7 @@
     "rechte.schreibrechtZuruecksetzen"
    ],
    "definiEn": [
-    "src/legacy/App.jsx:18117"
+    "src/legacy/App.jsx:18148"
    ],
    "appellePortes": [
     "notificationsRepository.sende"

@@ -21,7 +21,16 @@
 //    · l'état est écrit dans le dossier des états, HORS du dépôt (konten.mjs
 //      le refuse dedans), et seulement s'il porte une session ;
 //    · un compte réservé à l'autre machine (--konten) n'est jamais connecté
-//      ici : deux machines sur un compte se volent le refresh token.
+//      ici : deux machines sur un compte se volent le refresh token ;
+//    · LA GARDE RÉSEAU DE M3, posée sur le contexte de connexion. Jusqu'au
+//      12.10 au soir, les connexions n'écrivaient rien « PAR MARGE, PAS PAR
+//      GARDE » (contrôle d'innocuité de M3) : rien n'empêchait la cascade des
+//      sentinelles de partir en même temps que la connexion. Elle suit les
+//      deux lois mesurées de M3 (netz.mjs) : passent les lectures, y compris
+//      celles faites en POST (`rpc/…_lesen`), et toute la porte des sessions
+//      (`/auth/v1/…`), sans laquelle on ne peut pas se connecter du tout ;
+//      s'arrête tout le reste, nommé ou non. Et comme ailleurs : si la garde
+//      ne peut pas être posée, la connexion NE COMMENCE PAS.
 //
 //  Usage :
 //    node scripts/v10/lauf4/ecran/anmelden.mjs --konten p-rolle-lohn,p-vt2609-m03
@@ -38,6 +47,7 @@ import { anmeldenVt2609ImFenster, kampagneCoffreVorhanden } from "../../oeil/vt2
 import { stateDir, statePfad, stateBefund, stateSchreiben, kontoPruefen, kontoMail, kontenFilter, originVon, PROFIL_KONTO, MITARBEITER_KONTEN } from "./konten.mjs";
 import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
+import { gardeSetzen } from "./netz.mjs";
 
 /** Les journaux de Playwright écriraient le texte tapé : refus nommé. */
 export function journalGefahr(env = process.env) {
@@ -69,20 +79,31 @@ export function zustandDerKonten(konten, { dir, origin, lesen = (p) => readFileS
  * Connecte UN compte dans un contexte sans trace et écrit son état.
  * Rend { konto, lebt, grund } : jamais le secret, jamais le jeton.
  */
-export async function kontoAnmelden(browser, { konto, basis, dir, log = console.log }) {
+export async function kontoAnmelden(browser, { konto, basis, dir, log = console.log, porte = anmeldenVt2609ImFenster, schreiben = stateSchreiben }) {
   const k = kontoPruefen(konto);
   const gefahr = journalGefahr();
   if (gefahr) return { konto: k, lebt: false, grund: `connexion refusée : ${gefahr}` };
   const context = await browser.newContext({ locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 } });
   try {
+    // LA GARDE DE M3, AVANT LA PREMIÈRE PAGE. La connexion doit atteindre la
+    // base (sans `/auth/v1/…`, pas de jeton), donc la garde n'est pas scellée
+    // ici comme au jeu à blanc : elle laisse passer les lectures et la porte
+    // des sessions, et arrête tout le reste. Chaque refus est compté et dit.
+    const abgewiesen = [];
+    const garde = await gardeSetzen(context, (n) => abgewiesen.push(n), { basis, lesenOffen: true, geste: () => ({ id: `anmeldung:${k}` }) });
+    if (!garde) {
+      return { konto: k, lebt: false, abgewiesen, grund: "connexion refusée : la garde réseau n'a pas pu être posée sur ce contexte (aucune route) ; une connexion sans garde n'écrit rien par marge, pas par garde" };
+    }
     const page = await context.newPage();
     await page.goto(basis, { waitUntil: "domcontentloaded", timeout: 90000 });
-    const r = await anmeldenVt2609ImFenster(page, { karte: { konto: kontoMail(k), kurz: k }, sekunden: 45 });
-    if (!r.lebt) return { konto: k, lebt: false, grund: r.grund };
+    const r = await porte(page, { karte: { konto: kontoMail(k), kurz: k }, sekunden: 45 });
+    const sagen = () => { if (abgewiesen.length) log(`  ${k} : ${abgewiesen.length} écriture(s) spontanée(s) arrêtée(s) par la garde — ${[...new Set(abgewiesen.map((x) => `${x.methode} ${x.pfad}`))].join(", ")}`); };
+    if (!r.lebt) { sagen(); return { konto: k, lebt: false, abgewiesen, grund: r.grund }; }
     const state = await context.storageState();
-    const w = stateSchreiben(statePfad(dir, k), state, originVon(basis));
+    const w = schreiben(statePfad(dir, k), state, originVon(basis));
     log(`  ${k} : ${w.geschrieben ? "état écrit" : w.grund}`);
-    return { konto: k, lebt: w.geschrieben, grund: w.geschrieben ? r.grund : w.grund };
+    sagen();
+    return { konto: k, lebt: w.geschrieben, abgewiesen, grund: w.geschrieben ? r.grund : w.grund };
   } finally {
     await context.close().catch(() => {});
   }

@@ -491,6 +491,13 @@ const WOCHE3 = {
   // Bavière, PAS en Rhénanie-Palatinat où vit le nouvel Auftrag ; le 24.12 et le 31.12 ne sont fériés
   // nulle part en Allemagne. Et la liste `zuschlaege.feiertage` du monde est VIDE : le moteur ne
   // majore donc aucun de ces jours, ce qui est le fait du calendrier et non du barème.
+  // 12.10.2026 au soir — LA FENÊTRE ÉLARGIE, celle que la porte 5 §5 nomme : du premier jour du
+  // lauf au dernier jour d'hiver. C'est dans cette fenêtre que la coordination relèvera au J0 les
+  // pièces des fiches étrangères qui expirent (option 3), et c'est donc la fenêtre sur laquelle
+  // l'oracle doit dire ce que la porte des documents attend, pas seulement jusqu'au 16.12.
+  fensterErweitert: { von: "2026-11-26", bis: "2027-01-07",
+    regel: "les échéances relevées au J0 tombent dans cette fenêtre (porte 5 §5, option 3) ; l'oracle mesure les avis au dernier jour du lauf ET au dernier jour d'hiver, parce qu'un palier franchi entre les deux ne sonne qu'une fois.",
+    quelle: "docs/AUTOPILOT/VT2609/LAUF-4/ENTSCHEIDUNGEN-PORTE-5.md §5" },
   winterTage: [
     { datum: "2026-12-24", name: "Heiligabend", feiertagGesetzlich: false, laender: [] },
     { datum: "2026-12-25", name: "1. Weihnachtstag", feiertagGesetzlich: true, laender: ["alle"] },
