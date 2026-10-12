@@ -221,7 +221,9 @@ export async function ueberAlleBreiten({ els, props, ref = "HEAD", refNachher = 
 //  fabrique un plan de travail faux, et c'est le genre de faute qui ne se
 //  voit qu'à la fin ([[ein-unbekanntes-als-tatsache-zeigen]]).
 // ------------------------------------------------------------
-const CHAMPS_MODUL = ["modul", "module", "bereich", "schirm", "ecran", "view"];
+// `vue` et `volet` sont les noms que M3 emploie vraiment (schéma de son
+// paquet du 12.10 : vue/profil/largeur/volet/art/detail/pfad/capture).
+const CHAMPS_MODUL = ["modul", "module", "bereich", "schirm", "ecran", "view", "vue"];
 const CHAMPS_DATEI = ["datei", "file", "fichier", "quelle"];
 
 /** Le module d'une ligne : un champ qui le nomme, sinon le dossier de son
