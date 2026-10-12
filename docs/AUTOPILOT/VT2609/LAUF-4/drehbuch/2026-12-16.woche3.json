@@ -104,7 +104,7 @@
      },
      {
       "was": "B03",
-      "wert": "clos au 10.12, Erlös 32 000 €"
+      "wert": "clos au 09.12, Erlös 30 600 €"
      },
      {
       "was": "À faire aujourd'hui",
@@ -509,7 +509,7 @@
     "werte": [
      {
       "was": "Erlös B03",
-      "wert": "32 000 € (RE-VT2609-9003 28 000 €, 9003-N1 2 600 €, 9003-S 1 400 €)"
+      "wert": "30 600 € (RE-VT2609-9003 28 000 €, RE-VT2609-9003-N1 2 600 €)"
      },
      {
       "was": "Budget B08",
@@ -530,7 +530,7 @@
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "gf.gesamtlage",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     },
     {
      "profil": "gf",
@@ -548,7 +548,7 @@
      "profil": "statistiker",
      "schirm": "rentab",
      "anker": "statistiker-rentab-analysieren",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     }
    ],
    "kontrollen": [],
@@ -1463,7 +1463,7 @@
    }
   },
   {
-   "id": "2026-12-16|lohn|datev-dezember|B03-abbau#woche3",
+   "id": "2026-12-16|lohn|datev-dezember|B03#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T09:00",
    "akteur": {
@@ -1489,8 +1489,8 @@
       "wert": "déposée, statut aktuell, Verlauf lohn_export_abgelegt"
      },
      {
-      "was": "Restabbau de B03 du 10.12",
-      "wert": "M08 5,5 h en 200 ARB à 44,40 € (244,20 €) ; M11 5,5 h en 250 BAE au taux de décembre"
+      "was": "heures de chantier après le 09.12",
+      "wert": "aucune ; décembre porte les Schichten du 01.12 au 09.12 et, après, les absences de la troisième semaine"
      },
      {
       "was": "Pièce DATEV de décembre plus ancienne",
@@ -1539,14 +1539,14 @@
     "kontrolle:lohnExportRepository.hinterlegen|GOOD ACTOR",
     "kontrolle:lohnExportRepository.hinterlegen|IDEMPOTENCE",
     "kontrolle:lohnExportRepository.hinterlegen|AUDIT",
-    "kette:T15|10"
+    "kette:T15|14"
    ],
    "nach": [
     "2026-12-15|statistiker|statistik-final|B03#woche3",
     "2026-12-16|lohn|pruefassistent|2026-12#woche3"
    ],
    "kette": "T15",
-   "glied": 18,
+   "glied": 14,
    "maillon": "datev",
    "liens": [
     "lohn › dateien",
@@ -1558,7 +1558,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le DATEV de décembre (partiel) est déposé ; il porte les heures du Restabbau de B03 au taux de décembre",
+   "text": "Le DATEV de décembre (partiel) est déposé ; il porte les heures du 01.12 au 09.12 aux taux datés de décembre, et les absences de la troisième semaine au Grundlohn",
    "rezept": {
     "familie": "datev-dezember",
     "schirm": "lohnmonat",
@@ -3847,7 +3847,7 @@
    }
   },
   {
-   "id": "2026-12-16|lohn|lohnmonat-abbau|B03-M08#woche3",
+   "id": "2026-12-16|lohn|lohnmonat-dezember|B03-M08#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T11:30",
    "akteur": {
@@ -3861,14 +3861,14 @@
    "torOrt": null,
    "eingabe": {
     "schirm": "Lohn-Monat Dezember 2026",
-    "detail": "Léa Martin (M08), 10.12, VT2609-B03 Karlsruhe"
+    "detail": "Léa Martin (M08), 09.12, VT2609-B03 Karlsruhe"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Restabbau de M08 le 10.12",
-      "wert": "5,5 h en 200 ARB à 44,40 € = 244,20 €"
+      "was": "dernière Schicht de M08, le 09.12",
+      "wert": "au taux daté du 01.12, 44,40 € en 200 ARB"
      },
      {
       "was": "Nom payé",
@@ -3902,13 +3902,13 @@
    "deckt": [
     "ansicht:lohnmonat",
     "funktion:BE|lohn|lohn-monat-ouvrir",
-    "kette:T15"
+    "kette:T15",
+    "kette:T1",
+    "kette:T1|15"
    ],
-   "nach": [
-    "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3"
-   ],
+   "nach": [],
    "kette": "T1",
-   "glied": 16,
+   "glied": 15,
    "liens": [
     "zeitbefund › lohn"
    ],
@@ -3918,7 +3918,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T1 continue : le Lohn-Monat Dezember rend pour la dernière Schicht de M08 les mêmes 5,5 h, payées au taux daté du 01.12 (44,40 € en 200 ARB), et le nom payé est celui de M08"
+   "text": "T1 continue : le Lohn-Monat Dezember rend la dernière Schicht de M08, celle du 09.12, payée au taux daté du 01.12 (44,40 € en 200 ARB), et le nom payé est celui de M08"
   },
   {
    "id": "2026-12-16|teamleiter|aufgabe-pruefen|M16#woche3",
@@ -4017,7 +4017,7 @@
    }
   },
   {
-   "id": "2026-12-16|statistiker|statistik-abbau|B03#woche3",
+   "id": "2026-12-16|statistiker|statistik-b03|B03#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T12:00",
    "akteur": {
@@ -4038,12 +4038,12 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Heures du Restabbau de B03",
-      "wert": "11,0 h (M08 5,5 h, M11 5,5 h) le 10.12"
+      "was": "Heures de B03 après le 09.12",
+      "wert": "0,0 h : le chantier est fini"
      },
      {
-      "was": "Coût de main d'œuvre",
-      "wert": "M08 244,20 €, M11 à son taux de décembre ; les mêmes qu'au Lohn-Monat"
+      "was": "Coût de main d'œuvre de décembre sur B03",
+      "wert": "celui des Schichten du 01.12 au 09.12, le même qu'au Lohn-Monat"
      }
     ]
    },
@@ -4073,13 +4073,13 @@
    "deckt": [
     "ansicht:rentab",
     "funktion:BE|statistiker|statistiker-periode",
-    "kette:T15"
+    "kette:T15",
+    "kette:T1",
+    "kette:T1|16"
    ],
-   "nach": [
-    "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3"
-   ],
+   "nach": [],
    "kette": "T1",
-   "glied": 17,
+   "glied": 16,
    "liens": [
     "lohn › statistik"
    ],
@@ -4089,7 +4089,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T1 continue : la Statistik de décembre rend les mêmes heures et le même coût de main d'œuvre du Restabbau sur B03"
+   "text": "T1 continue : la Statistik de décembre rend les mêmes heures et le même coût de main d'œuvre que le Lohn-Monat sur B03, et aucune après le 09.12"
   },
   {
    "id": "2026-12-16|mitarbeiter|vorschuss-lesen|M09#woche3",
@@ -4474,7 +4474,7 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Restabbau de B03",
+      "was": "B03 en décembre",
       "wert": "0 € : les 2 Funkgerät sont rentrés intacts le 10.12"
      },
      {
@@ -4508,14 +4508,16 @@
    "deckt": [
     "ansicht:rentab",
     "funktion:BE|material|material-lage-cout-pour-rien",
-    "kette:T15"
+    "kette:T15",
+    "kette:T4",
+    "kette:T4|9"
    ],
    "nach": [
     "2026-12-10|material|rueckgabe-entscheiden|B03-funk#woche3",
     "2026-12-16|material|lage|B08-B03#woche3"
    ],
    "kette": "T4",
-   "glied": 10,
+   "glied": 9,
    "liens": [
     "material › statistik"
    ],
@@ -5066,11 +5068,11 @@
     "werte": [
      {
       "was": "Coûts après le 10.12",
-      "wert": "aucun : Fuhrpark clos au 10.12, Zuordnung U02 terminée au 10.12, Fahrgemeinschaft dissoute le 10.12, Material soldé le 10.12"
+      "wert": "aucun : Fuhrpark clos au 10.12, Zuordnung U02 terminée au 10.12, Fahrgemeinschaft dissoute le 10.12, Material soldé le 10.12, et plus une heure après le 09.12"
      },
      {
       "was": "Rechnungen de B03",
-      "wert": "9003, 9003-N1, 9003-S : 32 000 €"
+      "wert": "9003 et 9003-N1 : 30 600 €, et aucune troisième"
      },
      {
       "was": "Données orphelines",
@@ -5102,16 +5104,16 @@
    "deckt": [
     "ansicht:diagnose",
     "funktion:BE|master|master-baustellen-waisen · H2|master|master-baustellen-waisen",
-    "kette:T15"
+    "kette:T15",
+    "kette:T15|15"
    ],
    "nach": [
-    "2026-12-16|lohn|datev-dezember|B03-abbau#woche3",
+    "2026-12-16|lohn|datev-dezember|B03#woche3",
     "2026-12-16|master|diagnose-austritt|U310-B#woche3",
-    "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
     "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3"
    ],
    "kette": "T15",
-   "glied": 19,
+   "glied": 15,
    "maillon": "nichts-haengt",
    "liens": [
     "diagnose › statistik"
@@ -5494,7 +5496,7 @@
     "werte": [
      {
       "was": "Erlös B03",
-      "wert": "32 000 € (28 000 + 2 600 + 1 400)"
+      "wert": "30 600 € (28 000 + 2 600)"
      },
      {
       "was": "Budget B08",
@@ -5511,13 +5513,13 @@
      "profil": "statistiker",
      "schirm": "rentab",
      "anker": "statistiker-rentab-analysieren",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     },
     {
      "profil": "statistiker",
      "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     },
     {
      "profil": "statistiker",
@@ -5529,14 +5531,14 @@
      "profil": "projektmanager",
      "schirm": "rentab",
      "anker": "pm-rentabilitaet",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     },
     {
      "profil": "lnb",
      "schirm": "ln",
      "anker": "lnb-rechnung-abgleich",
-     "wert": "1 400 €",
-     "zustand": "RE-VT2609-9003-S, 10.12 au 10.12"
+     "wert": "2 600 €",
+     "zustand": "RE-VT2609-9003-N1, 01.12 au 09.12"
     }
    ],
    "kontrollen": [],
@@ -5562,7 +5564,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Statistiker relit les deux faits d'argent de la semaine sur chaque écran qui les montre : Erlös de B03 32 000 €, budget de B08 14 500 €"
+   "text": "Le Statistiker relit les deux faits d'argent de la semaine sur chaque écran qui les montre : Erlös de B03 30 600 €, budget de B08 14 500 €"
   },
   {
    "id": "2026-12-16|einsatzleiter|bautagebuch|B08#woche3",
@@ -5674,7 +5676,7 @@
     "werte": [
      {
       "was": "Réponse de l'Assistant",
-      "wert": "le résultat final de B03, Erlös 32 000 €, le même nombre que la Rentabilität"
+      "wert": "le résultat final de B03, Erlös 30 600 €, le même nombre que la Rentabilität"
      },
      {
       "was": "Source",
@@ -5687,7 +5689,7 @@
      "profil": "gf",
      "schirm": "assistent",
      "anker": "assistent.ergebnis",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     },
     {
      "profil": "gf",
@@ -5699,7 +5701,7 @@
      "profil": "statistiker",
      "schirm": "rentab",
      "anker": "statistiker-rentab-analysieren",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     }
    ],
    "kontrollen": [],
@@ -5775,7 +5777,7 @@
    ],
    "nach": [
     "2026-12-16|lohn|vorschuss-abziehen|M09#woche3",
-    "2026-12-16|lohn|datev-dezember|B03-abbau#woche3"
+    "2026-12-16|lohn|datev-dezember|B03#woche3"
    ],
    "liens": [
     "notifications › koordination"

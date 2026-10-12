@@ -45,8 +45,9 @@ const KUNDEN = ["DB InfraGO · RB Mitte", "DB InfraGO · RB Südwest", "DB Infra
 
 /** Les maillons des trois chaînes nées de la troisième semaine (concept §3 bis, point 3). */
 const MAILLONS = {
-  T15: ["projekt-abbautag", "letzte-schicht", "material-rueckgabe", "eigentum-saldiert", "fahrzeug-frei", "auszug",
-    "fg-aufgeloest", "letzter-ln", "nachweis-paket", "abnahme", "schlussrechnung", "statistik-final", "datev", "nichts-haengt"],
+  T15: ["abnahme", "material-rueckgabe", "eigentum-saldiert", "fahrzeug-frei", "auszug", "fg-aufgeloest",
+    "letzter-ln", "flotte-frei", "nachweis-paket", "kontrolle", "abnahme-geprueft", "leistungszeitraum",
+    "statistik-final", "datev", "nichts-haengt"],
   T16: ["kunde-gesaet", "projekt-budget", "machbarkeit", "baustelle", "planung-naechste-woche", "unterkunft", "fuhrpark",
     "material", "checkliste", "fahrgemeinschaft", "plan-endgueltig", "ueberall", "soll-ist"],
   T17: ["einstellung", "dokumente", "konto", "unterweisung", "einfuehrung", "erste-schicht", "austritt", "letzte-lohn",

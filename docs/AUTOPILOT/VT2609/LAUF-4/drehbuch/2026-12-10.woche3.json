@@ -4,81 +4,115 @@
  "_note": "K7 woche3, jeudi 10.12.2026 (jour 15) : fin de B03 (T15 maillons 1 à 9), naissance de B08 (T16 maillons 1 à 4), embauche de M16 (T17 maillons 1 et 2), Nachtrag GF sur M14 30.11, Vorschuss M09, Ziele et Aufgaben, Leerstand, et le travail du jour de chacun des seize profils. M10 ne travaille pas (S15, fichier stoerung).",
  "gesten": [
   {
-   "id": "2026-12-10|projektmanager|projekt-zeitraum-verlaengern|B03#woche3",
+   "id": "2026-12-10|teamleiter|abnahme-aufgaben|sieben#woche3",
    "tag": "2026-12-10",
-   "uhr": "2026-12-10T05:20",
+   "uhr": "2026-12-10T06:10",
    "akteur": {
-    "profil": "projektmanager",
-    "konto": "p-rolle-projektmanager"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "woche3",
    "herkunft": "K7 woche3",
-   "modul": "projekte",
-   "tor": "projekteRepository.aendern",
-   "torOrt": "src/modules/projekte/repository.js:225",
+   "modul": "koordination",
+   "tor": "koordinationRepository.todoSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1743",
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
    "eingabe": {
-    "projekt": "VT2609-B03 Karlsruhe",
-    "feld": "zeitraum",
-    "zeitraum": {
-     "von": "2026-11-26",
-     "bis": "2026-12-10"
-    },
-    "vorher": {
-     "bis": "2026-12-09"
-    },
-    "patch": "fonction de l'état courant (lot 522)"
+    "geste": "Aufgaben › Aufgabe zuweisen, une par chantier",
+    "aufgaben": [
+     {
+      "titel": "Endabnahme VT2609-B01 Frankfurt",
+      "zugewiesen": "einsatzleiter",
+      "deadline": "2026-12-10"
+     },
+     {
+      "titel": "Endabnahme VT2609-B02 Mannheim",
+      "zugewiesen": "einsatzleiter",
+      "deadline": "2026-12-10"
+     },
+     {
+      "titel": "Endabnahme VT2609-B04 Saarbrücken",
+      "zugewiesen": "einsatzleiter",
+      "deadline": "2026-12-10"
+     },
+     {
+      "titel": "Endabnahme VT2609-B06 Nürnberg",
+      "zugewiesen": "einsatzleiter",
+      "deadline": "2026-12-10"
+     },
+     {
+      "titel": "Endabnahme VT2609-B03 Karlsruhe",
+      "zugewiesen": "einsatzleiter",
+      "deadline": "2026-12-11"
+     },
+     {
+      "titel": "Endabnahme VT2609-B05 Darmstadt",
+      "zugewiesen": "einsatzleiter",
+      "deadline": "2026-12-11"
+     },
+     {
+      "titel": "Endabnahme VT2609-B07 Aschaffenburg",
+      "zugewiesen": "einsatzleiter",
+      "deadline": "2026-12-11"
+     }
+    ],
+    "warum": "l'app n'a pas d'Abnahme de chantier : le sol du monde la joue comme Aufgabe (generieren.mjs:404)"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Zeitraum des Projekts VT2609-B03 Karlsruhe",
-      "wert": "26.11.2026 bis 10.12.2026"
+      "was": "Aufgaben",
+      "wert": "7 offen, zugewiesen à l'Einsatzleitung, quatre au 10.12 et trois au 11.12"
      },
      {
-      "was": "Verlauf",
-      "wert": "projekt_geaendert, Feld zeitraum, Projektmanager"
+      "was": "Kosten",
+      "wert": "0,00 € : une Aufgabe ne porte aucun euro"
+     },
+     {
+      "was": "cloches",
+      "wert": "une par Aufgabe, à dispo:einsatzleiter"
      }
     ]
    },
    "lesen": [
     {
-     "profil": "statistiker",
-     "schirm": "projekte",
-     "anker": "projekte.projekt",
-     "wert": "VT2609-B03 Karlsruhe · 26.11. bis 10.12.2026"
+     "profil": "einsatzleiter",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zeile",
+     "wert": "Endabnahme VT2609-B01 Frankfurt",
+     "zustand": "offen"
     },
     {
      "profil": "gf",
-     "schirm": "projekte",
-     "anker": "projekte.titel",
-     "wert": "VT2609-B03 Karlsruhe"
+     "schirm": "todosall",
+     "anker": "aufgabe-panel-liste",
+     "zustand": "zugewiesen"
     },
     {
-     "profil": "teamleiter",
-     "schirm": "verlauf",
-     "anker": "verlauf.liste",
-     "zustand": "projekt_geaendert (zeitraum) par le Projektmanager"
+     "profil": "qm",
+     "schirm": "todosall",
+     "anker": "aufgabe-panel-liste",
+     "wert": "7 Endabnahmen"
     }
    ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "STALE VERSION/CAS",
-    "AUDIT"
-   ],
    "deckt": [
-    "funktion:BE|projektmanager|pm-projekt-bearbeiten",
-    "ansicht:projekte",
+    "tor:koordinationRepository.todoSpeichern",
+    "funktion:BE|teamleiter|teamleiter-aufgabe-zuweisen",
+    "ansicht:todosall",
     "kette:T15",
-    "tor:projekteRepository.aendern"
+    "kette:T15|1"
    ],
    "nach": [],
    "kette": "T15",
-   "glied": 1,
-   "maillon": "projekt-abbautag",
+   "maillon": "abnahme",
    "liens": [
-    "projekte › statistik",
-    "projekte › verlauf"
+    "koordination › qm",
+    "koordination › planung"
    ],
    "banc": {
     "spielbar": true
@@ -86,674 +120,21 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager prolonge le Leistungszeitraum de VT2609-B03 Karlsruhe jusqu'au 10.12 : le Restabbau d'une demi-journée entre dans le projet",
    "rezept": {
-    "familie": "projekt-zeitraum-verlaengern",
-    "schirm": "projekte",
+    "familie": "abnahme-aufgabe",
+    "schirm": "todosall",
     "schritte": [
      {
-      "klick": "pm-baustellen-uebernehmen"
+      "klick": "teamleiter-aufgabe-zuweisen"
      }
     ],
-    "quelle": "fiche BE|projektmanager|pm-baustellen-uebernehmen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; 2 fiches pour cette porte, choisie sur le titre « Projekte › Baustellen übernehmen (rattacher les numéros du plan) »",
+    "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
     "ankerVorschlag": [
-     "pm-baustellen-uebernehmen"
-    ]
-   }
-  },
-  {
-   "id": "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T05:30",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "planung",
-   "tor": "planungRepository.writeWeek",
-   "torOrt": "src/data/repositories/planung.js:787",
-   "eingabe": {
-    "woche": "07.12-13.12.26",
-    "kasten": "VT2609-B03 Karlsruhe",
-    "kunde": "AVG Karlsruhe",
-    "anr": "A9001003",
-    "tag": "2026-12-10",
-    "art": "Restabbau",
-    "von": "06:00",
-    "bis": "12:00",
-    "pause": "0:30",
-    "netto": "5,5 h",
-    "zeilen": [
-     {
-      "name": "Léa Martin",
-      "nr": "M08",
-      "funktion": "200 ARB"
-     },
-     {
-      "name": "Sarah Collins",
-      "nr": "M11",
-      "funktion": "250 BAE"
-     }
+     "teamleiter-aufgabe-zuweisen"
     ]
    },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Schicht VT2609-B03 Karlsruhe 10.12",
-      "wert": "06:00-12:00 · 5,5 h netto · 2 Zeilen"
-     },
-     {
-      "was": "Bestätigung",
-      "wert": "offen pour M08 et M11"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "wert": "VT2609-B03 Karlsruhe · 06:00-12:00 · 200 ARB",
-     "zustand": "offen",
-     "konto": "p-vt2609-m08"
-    },
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:plan",
-     "anker": "mitarbeiter-schicht-bestaetigen",
-     "wert": "VT2609-B03 Karlsruhe · 06:00-12:00 · 200 ARB",
-     "zustand": "offen",
-     "konto": "p-vt2609-m11"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
-     "zustand": "2 Schichten offen au 10.12"
-    },
-    {
-     "profil": "material",
-     "schirm": "material",
-     "anker": "mat-volet-woche",
-     "wert": "VT2609-B03 Karlsruhe · 10.12 · Restabbau"
-    },
-    {
-     "profil": "fahrgemeinschaft",
-     "schirm": "fahrgemeinschaft",
-     "anker": "fg.vorschlaege",
-     "zustand": "Vorschlag B03 du 10.12 possible après confirmation"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "STALE VERSION/CAS",
-    "DOUBLE CLICK"
-   ],
-   "deckt": [
-    "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
-    "ansicht:plan",
-    "kette:T15",
-    "tor:planungRepository.writeWeek",
-    "kette:T15|1"
-   ],
-   "nach": [
-    "2026-12-10|projektmanager|projekt-zeitraum-verlaengern|B03#woche3"
-   ],
-   "kette": "T15",
-   "glied": 2,
-   "maillon": "letzte-schicht",
-   "liens": [
-    "planung › bestaetigung",
-    "planung › material",
-    "planung › fahrgemeinschaft",
-    "planung › lohn"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "L'Einsatzleitung pose la dernière Schicht de B03 dans le Kasten de la semaine 07.12-13.12.26 : Restabbau le 10.12 de 06:00 à 12:00, M08 en 200 ARB et M11 en 250 BAE",
-   "rezept": {
-    "familie": "letzte-schicht-setzen",
-    "schirm": "plan",
-    "schritte": [
-     {
-      "klick": "einsatzleiter-plan-schicht-supprimer"
-     }
-    ],
-    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; supprimer un jour de Schicht (miniature ×) »",
-    "ankerVorschlag": [
-     "einsatzleiter-plan-schicht-supprimer"
-    ]
-   }
-  },
-  {
-   "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T05:40",
-   "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m08"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "bestaetigung",
-   "tor": "bestaetigungRepository.antwort",
-   "torOrt": "src/modules/bestaetigung/repository.js:303",
-   "eingabe": {
-    "name": "Léa Martin",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "tag": "2026-12-10",
-    "schicht": "06:00-12:00",
-    "funktion": "200 ARB",
-    "status": "bestaetigt"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Schicht M08 du 10.12",
-      "wert": "bestätigt"
-     },
-     {
-      "was": "cloche « bitte bestätigen »",
-      "wert": "soldée"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "wochenplan.zeile",
-     "zustand": "M08 bestätigt"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
-     "zustand": "M08 n'est plus unbestätigt"
-    },
-    {
-     "profil": "lohn",
-     "schirm": "lohnmonat",
-     "anker": "lm-volet-zeit",
-     "zustand": "Schicht du 10.12 bestätigt, Durchführung offen"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "deckt": [
-    "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
-    "ma-tab:plan",
-    "kette:T15",
-    "tor:bestaetigungRepository.antwort",
-    "kette:T15|1"
-   ],
-   "nach": [
-    "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3"
-   ],
-   "kette": "T15",
-   "glied": 3,
-   "maillon": "letzte-schicht",
-   "liens": [
-    "bestaetigung › planung",
-    "bestaetigung › lohn",
-    "bestaetigung › fahrgemeinschaft"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "M08 confirme la dernière Schicht de B03 (Restabbau 06:00-12:00)",
-   "rezept": {
-    "familie": "schicht-bestaetigen",
-    "schirm": "ma:plan",
-    "schritte": [
-     {
-      "klick": "mitarbeiter-schicht-bestaetigen"
-     },
-     {
-      "bestaetige": true
-     }
-    ],
-    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
-    "ankerVorschlag": [
-     "mitarbeiter-schicht-bestaetigen"
-    ]
-   }
-  },
-  {
-   "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T05:42",
-   "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m11"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "bestaetigung",
-   "tor": "bestaetigungRepository.antwort",
-   "torOrt": "src/modules/bestaetigung/repository.js:303",
-   "eingabe": {
-    "name": "Sarah Collins",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "tag": "2026-12-10",
-    "schicht": "06:00-12:00",
-    "funktion": "250 BAE",
-    "status": "bestaetigt"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Schicht M11 du 10.12",
-      "wert": "bestätigt"
-     },
-     {
-      "was": "cloche « bitte bestätigen »",
-      "wert": "soldée"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "wochenplan.zeile",
-     "zustand": "M11 bestätigt"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "unbest",
-     "anker": "teamleiter-unbest-board",
-     "zustand": "M11 n'est plus unbestätigt"
-    },
-    {
-     "profil": "lohn",
-     "schirm": "lohnmonat",
-     "anker": "lm-volet-zeit",
-     "zustand": "Schicht du 10.12 bestätigt, Durchführung offen"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "deckt": [
-    "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
-    "ma-tab:plan",
-    "kette:T15",
-    "tor:bestaetigungRepository.antwort",
-    "kette:T15|1"
-   ],
-   "nach": [
-    "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3"
-   ],
-   "kette": "T15",
-   "glied": 3,
-   "maillon": "letzte-schicht",
-   "liens": [
-    "bestaetigung › planung",
-    "bestaetigung › lohn",
-    "bestaetigung › fahrgemeinschaft"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "M11 confirme la dernière Schicht de B03 (Restabbau 06:00-12:00)",
-   "rezept": {
-    "familie": "schicht-bestaetigen",
-    "schirm": "ma:plan",
-    "schritte": [
-     {
-      "klick": "mitarbeiter-schicht-bestaetigen"
-     },
-     {
-      "bestaetige": true
-     }
-    ],
-    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
-    "ankerVorschlag": [
-     "mitarbeiter-schicht-bestaetigen"
-    ]
-   }
-  },
-  {
-   "id": "2026-12-10|fahrgemeinschaft|fg-bestaetigen|B03-restabbau#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T05:45",
-   "akteur": {
-    "profil": "fahrgemeinschaft",
-    "konto": "p-rolle-fahrgemeinschaft"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "fahrgemeinschaft",
-   "tor": "fahrgemeinschaftenRepository.bestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:721",
-   "eingabe": {
-    "datum": "2026-12-10",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "fahrer": {
-     "name": "Sarah Collins",
-     "maId": "m11"
-    },
-    "fahrzeug": "KA-VT 2603",
-    "mitfahrer": [
-     {
-      "name": "Léa Martin",
-      "maId": "m08"
-     }
-    ],
-    "treffpunkt": "Sammelplatz VT2609 Karlsruhe",
-    "abfahrt": "05:50"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Fahrgemeinschaft B03 du 10.12",
-      "wert": "Bestätigt"
-     },
-     {
-      "was": "Adresses privées",
-      "wert": "retirées, seul le Treffpunkt reste"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrgemeinschaft",
-     "wert": "Sammelplatz VT2609 Karlsruhe · 05:50",
-     "zustand": "Bestätigt",
-     "konto": "p-vt2609-m11"
-    },
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrgemeinschaft",
-     "wert": "Sammelplatz VT2609 Karlsruhe · 05:50",
-     "zustand": "Bestätigt",
-     "konto": "p-vt2609-m08"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "plan.fg-indikator",
-     "zustand": "Fahrgemeinschaft sur la ligne B03 du 10.12"
-    },
-    {
-     "profil": "fuhrpark",
-     "schirm": "fzfahrten",
-     "anker": "fuhrpark-fahrten",
-     "wert": "KA-VT 2603 · 10.12 · VT2609-B03 Karlsruhe"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "deckt": [
-    "funktion:BE|fahrgemeinschaft|fg-bestaetigen",
-    "ansicht:fahrgemeinschaft",
-    "kette:T15",
-    "tor:fahrgemeinschaftenRepository.bestaetigen"
-   ],
-   "nach": [
-    "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
-    "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3"
-   ],
-   "liens": [
-    "fahrgemeinschaft › planung",
-    "fahrgemeinschaft › fuhrpark"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "La Fahrgemeinschaft confirme le dernier trajet de B03 après les deux confirmations : M11 conduit KA-VT 2603, M08 monte au Sammelplatz",
-   "rezept": {
-    "familie": "fg-bestaetigen",
-    "schirm": "fahrgemeinschaft",
-    "schritte": [
-     {
-      "klick": "fg-bestaetigen"
-     },
-     {
-      "bestaetige": true
-     }
-    ],
-    "quelle": "fiche BE|fahrgemeinschaft|fg-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
-    "ankerVorschlag": [
-     "fg-bestaetigen"
-    ]
-   }
-  },
-  {
-   "id": "2026-12-10|mitarbeiter|fg-ich-komme|B03-M08#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T05:47",
-   "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m08"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "fahrgemeinschaft",
-   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1141",
-   "eingabe": {
-    "fahrgemeinschaft": "VT2609-B03 Karlsruhe · 10.12 · Fahrerin M11",
-    "maId": "m08",
-    "name": "Léa Martin"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Empfang M08",
-      "wert": "bestätigt à 05:47"
-     },
-     {
-      "was": "cloche chez M11",
-      "wert": "Mitfahrer bestätigt"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrgemeinschaft",
-     "wert": "Léa Martin kommt mit",
-     "konto": "p-vt2609-m11"
-    },
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrgemeinschaft",
-     "wert": "Léa Martin kommt mit",
-     "konto": "p-vt2609-m08"
-    },
-    {
-     "profil": "fahrgemeinschaft",
-     "schirm": "fahrgemeinschaft",
-     "anker": "fg.entschieden",
-     "zustand": "M08 empfangen"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "fahrgemeinschaft",
-     "anker": "fg.vorschlag",
-     "zustand": "1 von 1 Mitfahrer bestätigt"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "deckt": [
-    "funktion:BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
-    "ma-tab:profil",
-    "tor:fahrgemeinschaftenRepository.empfangBestaetigen"
-   ],
-   "nach": [
-    "2026-12-10|fahrgemeinschaft|fg-bestaetigen|B03-restabbau#woche3"
-   ],
-   "liens": [
-    "fahrgemeinschaft › notifications"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "M08 répond « Ich komme » à la Fahrgemeinschaft du Restabbau ; la conductrice M11 reçoit l'avis",
-   "rezept": {
-    "familie": "fg-ich-komme",
-    "schirm": "ma:profil",
-    "schritte": [
-     {
-      "klick": "mitarbeiter-fahrgemeinschaft"
-     }
-    ],
-    "quelle": "fiche BE|mitarbeiter|mitarbeiter-fahrgemeinschaft de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
-    "ankerVorschlag": [
-     "mitarbeiter-fahrgemeinschaft"
-    ]
-   }
-  },
-  {
-   "id": "2026-12-10|material|ausgabe-funk-abbau|B03-M11#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T06:05",
-   "akteur": {
-    "profil": "material",
-    "konto": "p-rolle-material"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "material",
-   "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2266",
-   "eingabe": {
-    "artikelId": "vt2609-art-funk",
-    "artikel": "VT2609 Funkgerät",
-    "typ": "ausgabe",
-    "menge": 2,
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "empfaenger": "Sarah Collins",
-    "empfaengerId": "m11",
-    "empfaengerGeplant": true,
-    "uebergabeArt": "direkt",
-    "kanal": "QR",
-    "wer": "Materialwirtschaft"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "VT2609 Funkgerät im Lager",
-      "wert": "16 puis 14"
-     },
-     {
-      "was": "bei Sarah Collins (B03)",
-      "wert": "2 Stück"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:material",
-     "anker": "material-ma-mein-verlauf",
-     "wert": "2 × VT2609 Funkgerät · VT2609-B03 Karlsruhe",
-     "zustand": "noch bei mir",
-     "konto": "p-vt2609-m11"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "matverfolgung",
-     "anker": "material.journal.liste",
-     "wert": "Ausgabe 2 Funkgerät an Sarah Collins"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "matverfolgung",
-     "anker": "material.journal.liste",
-     "zustand": "B03 : 2 Funkgerät dehors"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "DOUBLE CLICK",
-    "AUDIT"
-   ],
-   "deckt": [
-    "funktion:BE|material|material-ausgeben-direkt",
-    "ansicht:matverfolgung",
-    "kette:T4",
-    "kette:T15",
-    "tor:materialRepository.bewegungBuchen"
-   ],
-   "nach": [
-    "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3",
-    "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3"
-   ],
-   "kette": "T4",
-   "glied": 8,
-   "liens": [
-    "material › einsatzsteuerung"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "Le Material sort 2 × VT2609 Funkgerät pour le Restabbau de B03, au nom de M11, par QR",
-   "rezept": {
-    "familie": "ausgabe-funk-abbau",
-    "schirm": "matverfolgung",
-    "schritte": [
-     {
-      "klick": "material-ma-mitnehmen"
-     }
-    ],
-    "quelle": "fiche BE|material|material-ma-mitnehmen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; 7 fiches pour cette porte, choisie sur le titre « Mitarbeiter › Material ; « ➡ Mitnehmen » (scan QR pour prendre) »",
-    "ankerVorschlag": [
-     "material-ma-mitnehmen"
-    ]
-   }
+   "text": "Les sept chantiers ont fini le 09.12, et leur Endabnahme se joue comme le sol la joue : une Aufgabe par chantier, quatre pour le 10.12 (B01, B02, B04, B06) et trois pour le 11.12 (B03, B05, B07), parce que l'app ne connaît pas d'Abnahme de chantier",
+   "glied": 1
   },
   {
    "id": "2026-12-10|master|diagnose-pruefungen|nacht#woche3",
@@ -832,11 +213,11 @@
     "werte": [
      {
       "was": "Heute im Einsatz",
-      "wert": "VT2609-B03 Karlsruhe, Restabbau 06:00-12:00, M08 (200 ARB) et M11 (250 BAE)"
+      "wert": "aucun chantier : les sept ont fini le 09.12 ; le jour porte les Abnahmen de B01, B02, B04 et B06, l'Auszug de U02 et l'offre de Ludwigshafen"
      },
      {
       "was": "M10",
-      "wert": "absent de la ligne, retirée après son refus de 05:50 (perturbation S15)"
+      "wert": "la ligne posée par erreur à 05:32 est retirée après son refus de 05:50 (perturbation S15)"
      }
     ]
    },
@@ -859,10 +240,7 @@
     "funktion:BE|einsatzleiter|einsatzleiter-cockpit-accueil",
     "ansicht:cockpit"
    ],
-   "nach": [
-    "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
-    "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3"
-   ],
+   "nach": [],
    "liens": [],
    "banc": {
     "spielbar": true
@@ -870,7 +248,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung lit son Cockpit du jour : un seul chantier actif, le Restabbau de B03"
+   "text": "L'Einsatzleitung lit son Cockpit du jour : aucun chantier actif, et la liste des Abnahmen du jour"
   },
   {
    "id": "2026-12-10|fuhrpark|tuev-radar|dezember#woche3",
@@ -960,7 +338,7 @@
     "werte": [
      {
       "was": "Heute zuerst",
-      "wert": "Restabbau de B03, offre InfraGO Ludwigshafen à décider, embauche à faire"
+      "wert": "Abnahmen de B01, B02, B04 et B06, offre InfraGO Ludwigshafen à décider, embauche à faire"
      },
      {
       "was": "sept chantiers",
@@ -1344,7 +722,7 @@
      },
      {
       "was": "Lohn-Monat Dezember",
-      "wert": "partiel : 01.12 au 09.12 et le Restabbau du 10.12 en cours"
+      "wert": "partiel : 01.12 au 09.12, et plus une heure de chantier après"
      }
     ]
    },
@@ -3520,323 +2898,6 @@
    "text": "Le Qualitätsmanagement relit le registre des écarts de B03 avant l'Abnahme du 11.12"
   },
   {
-   "id": "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T12:15",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "durchfuehrung",
-   "tor": "durchfuehrungRepository.setzen",
-   "torOrt": "src/modules/durchfuehrung/repository.js:232",
-   "eingabe": {
-    "woche": "07.12-13.12.26",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "schichtDatum": "2026-12-10",
-    "rolle": "einsatzleiter",
-    "zeilen": [
-     {
-      "name": "Léa Martin",
-      "maId": "m08",
-      "status": "durchgefuehrt"
-     },
-     {
-      "name": "Sarah Collins",
-      "maId": "m11",
-      "status": "durchgefuehrt"
-     }
-    ]
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Durchführung 10.12",
-      "wert": "M08 et M11 durchgeführt"
-     },
-     {
-      "was": "Lohn Dezember",
-      "wert": "compte la Schicht"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "lohn",
-     "schirm": "durchfuehrung",
-     "anker": "df.durchgefuehrt",
-     "zustand": "durchgeführt"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "durchfuehrung",
-     "anker": "df.zeile"
-    },
-    {
-     "profil": "lnb",
-     "schirm": "ln",
-     "anker": "ln-postfach.erwartung",
-     "zustand": "LN du 10.12 attendu"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "deckt": [
-    "funktion:BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen",
-    "ansicht:durchfuehrung",
-    "kette:T15",
-    "tor:durchfuehrungRepository.setzen",
-    "kette:T15|1"
-   ],
-   "nach": [
-    "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
-    "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3"
-   ],
-   "kette": "T15",
-   "glied": 4,
-   "maillon": "letzte-schicht",
-   "liens": [
-    "durchfuehrung › lohn",
-    "durchfuehrung › ln"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "L'Einsatzleitung constate la Durchführung de la dernière Schicht de B03 (M08 et M11, 06:00-12:00)",
-   "rezept": {
-    "familie": "durchfuehrung-feststellen",
-    "schirm": "durchfuehrung",
-    "schritte": [
-     {
-      "klick": "einsatzleiter-durch-nicht-durchgefuehrt"
-     }
-    ],
-    "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Durchführung ; « Nicht durchgeführt » (Schicht non payée, motif obligatoire) »",
-    "ankerVorschlag": [
-     "einsatzleiter-durch-nicht-durchgefuehrt"
-    ]
-   }
-  },
-  {
-   "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T12:30",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "zeitbefund",
-   "tor": "zeitbefundRepository.istSetzen",
-   "torOrt": "src/modules/zeitbefund/repository.js:368",
-   "eingabe": {
-    "person": "Léa Martin (M08)",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "tag": "2026-12-10",
-    "von": "06:00",
-    "bis": "12:00",
-    "pause": 30,
-    "planNetto": "5,5 h",
-    "kanal": "einsatzleiter",
-    "rolle": "einsatzleiter"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Soll",
-      "wert": "5,5 h"
-     },
-     {
-      "was": "Ist",
-      "wert": "5,5 h"
-     },
-     {
-      "was": "écart",
-      "wert": "0"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "lohn",
-     "schirm": "lohnmonat",
-     "anker": "lm-volet-zeit",
-     "wert": "5,5 h"
-    },
-    {
-     "profil": "lnb",
-     "schirm": "ln › zeiterfassung",
-     "anker": "ze-export-lnw",
-     "wert": "5,5 h"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "durchfuehrung › zeiterfassung",
-     "anker": "ze-zeile",
-     "wert": "5,5 h"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT"
-   ],
-   "deckt": [
-    "funktion:U|zeiterfassung|U-ZE-01",
-    "funktion:U|zeiterfassung|U-ZE-13",
-    "schirm-p5:zeiterfassung",
-    "kette:T1",
-    "kette:T15",
-    "tor:zeitbefundRepository.istSetzen"
-   ],
-   "nach": [
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
-   ],
-   "kette": "T1",
-   "glied": 15,
-   "liens": [
-    "zeitbefund › lohn",
-    "zeitbefund › ln"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "T1 continue : la Zeiterfassung rend pour la dernière Schicht de M08 sur B03 le même Soll, le même Ist (5,5 h nettes) et un écart nul, comme la Durchführung",
-   "rezept": {
-    "familie": "zeiterfassung-abbau",
-    "schirm": "durchfuehrung",
-    "schritte": [
-     {
-      "klick": "einsatzleiter-praesenz-kontrolle"
-     }
-    ],
-    "quelle": "fiche BE|einsatzleiter|einsatzleiter-praesenz-kontrolle de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Durchführung › Präsenz-Kontrolle ; Plan ⇄ Realität »",
-    "ankerVorschlag": [
-     "einsatzleiter-praesenz-kontrolle"
-    ]
-   }
-  },
-  {
-   "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M11#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T12:31",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "zeitbefund",
-   "tor": "zeitbefundRepository.istSetzen",
-   "torOrt": "src/modules/zeitbefund/repository.js:368",
-   "eingabe": {
-    "person": "Sarah Collins (M11)",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "tag": "2026-12-10",
-    "von": "06:00",
-    "bis": "12:00",
-    "pause": 30,
-    "planNetto": "5,5 h",
-    "kanal": "einsatzleiter",
-    "rolle": "einsatzleiter"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Soll",
-      "wert": "5,5 h"
-     },
-     {
-      "was": "Ist",
-      "wert": "5,5 h"
-     },
-     {
-      "was": "écart",
-      "wert": "0"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "lohn",
-     "schirm": "lohnmonat",
-     "anker": "lm-volet-zeit",
-     "wert": "5,5 h"
-    },
-    {
-     "profil": "lnb",
-     "schirm": "ln › zeiterfassung",
-     "anker": "ze-export-lnw",
-     "wert": "5,5 h"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "durchfuehrung › zeiterfassung",
-     "anker": "ze-zeile",
-     "wert": "5,5 h"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT"
-   ],
-   "deckt": [
-    "funktion:U|zeiterfassung|U-ZE-01",
-    "funktion:U|zeiterfassung|U-ZE-13",
-    "schirm-p5:zeiterfassung",
-    "kette:T1",
-    "kette:T15",
-    "tor:zeitbefundRepository.istSetzen"
-   ],
-   "nach": [
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
-   ],
-   "liens": [
-    "zeitbefund › lohn",
-    "zeitbefund › ln"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "L'Einsatzleitung pose l'Ist de M11 pour le Restabbau : 5,5 h nettes, écart nul",
-   "rezept": {
-    "familie": "zeiterfassung-abbau",
-    "schirm": "cockpit",
-    "schritte": [
-     {
-      "klick": "einsatzleiter-cockpit-ist-zeiten"
-     },
-     {
-      "bestaetige": true
-     }
-    ],
-    "quelle": "fiche BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Cockpit ; bestätigen/ablehnen des Ist-Zeiten hors tolérance »",
-    "ankerVorschlag": [
-     "einsatzleiter-cockpit-ist-zeiten"
-    ]
-   }
-  },
-  {
    "id": "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T13:00",
@@ -3905,14 +2966,11 @@
     "ma-tab:material",
     "kette:T15",
     "tor:materialRepository.rueckgabeEinreichen",
-    "kette:T15|5"
+    "kette:T15|2"
    ],
-   "nach": [
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
-    "2026-12-10|material|ausgabe-funk-abbau|B03-M11#woche3"
-   ],
+   "nach": [],
    "kette": "T15",
-   "glied": 5,
+   "glied": 2,
    "maillon": "material-rueckgabe",
    "liens": [
     "material › notifications"
@@ -3923,7 +2981,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11 rend les 2 × VT2609 Funkgerät du Restabbau, intacts, photo",
+   "text": "M11 rend les 2 × VT2609 Funkgerät de B03, sortis pendant le chantier et gardés jusqu'à son dernier jour, intacts, photo",
    "rezept": {
     "familie": "rueckgabe-einreichen",
     "schirm": "ma:material",
@@ -4231,87 +3289,6 @@
    }
   },
   {
-   "id": "2026-12-10|fahrgemeinschaft|fg-durchgefuehrt|B03-restabbau#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T13:15",
-   "akteur": {
-    "profil": "fahrgemeinschaft",
-    "konto": "p-rolle-fahrgemeinschaft"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "fahrgemeinschaft",
-   "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
-   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1123",
-   "eingabe": {
-    "fahrgemeinschaft": "VT2609-B03 Karlsruhe · 10.12 · Fahrerin M11 · Mitfahrerin M08",
-    "ja": true,
-    "schichtStatus": "durchgefuehrt"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Fahrt",
-      "wert": "durchgeführt"
-     },
-     {
-      "was": "économie",
-      "wert": "réelle dans la Statistik"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "rentab",
-     "anker": "wirtschaft.kosten",
-     "zustand": "économie Fahrgemeinschaft réelle"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "fahrgemeinschaft",
-     "anker": "fg.reiter-fahrten",
-     "zustand": "durchgeführt"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT"
-   ],
-   "deckt": [
-    "funktion:BE|fahrgemeinschaft|fg-durchgefuehrt",
-    "ansicht:fahrgemeinschaft",
-    "kette:T15",
-    "tor:fahrgemeinschaftenRepository.durchgefuehrtSetzen"
-   ],
-   "nach": [
-    "2026-12-10|fahrgemeinschaft|fg-bestaetigen|B03-restabbau#woche3",
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
-   ],
-   "liens": [
-    "fahrgemeinschaft › statistik"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "La Fahrgemeinschaft constate que le dernier trajet de B03 a eu lieu : l'économie estimée devient réelle",
-   "rezept": {
-    "familie": "fg-durchgefuehrt",
-    "schirm": "fahrgemeinschaft",
-    "schritte": [
-     {
-      "klick": "fg-durchgefuehrt"
-     }
-    ],
-    "quelle": "fiche BE|fahrgemeinschaft|fg-durchgefuehrt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme"
-   }
-  },
-  {
    "id": "2026-12-10|verwaltung|pflichten-deckung|M16#woche3",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T13:20",
@@ -4445,13 +3422,13 @@
     "ansicht:matverfolgung",
     "kette:T15",
     "tor:materialRepository.rueckgabeEntscheiden",
-    "kette:T15|5"
+    "kette:T15|3"
    ],
    "nach": [
     "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3"
    ],
    "kette": "T15",
-   "glied": 6,
+   "glied": 3,
    "maillon": "eigentum-saldiert",
    "liens": [
     "material › statistik",
@@ -4695,14 +3672,13 @@
     "ansicht:fzzuord",
     "kette:T15",
     "tor:fuhrparkRepository.zuordnungPeriodeBearbeiten",
-    "kette:T15|6"
+    "kette:T15|4"
    ],
    "nach": [
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
     "2026-12-10|material|rueckgabe-entscheiden|B03-funk#woche3"
    ],
    "kette": "T15",
-   "glied": 7,
+   "glied": 4,
    "maillon": "fahrzeug-frei",
    "liens": [
     "fuhrpark › kraftstoff",
@@ -4807,7 +3783,7 @@
     "werte": [
      {
       "was": "KA-VT 2603",
-      "wert": "dernière Fahrt le 10.12, Restabbau B03, Fahrgemeinschaft M11 et M08"
+      "wert": "dernière Fahrt le 09.12, B03, Fahrgemeinschaft M11 et M08"
      }
     ]
    },
@@ -4840,7 +3816,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Fuhrpark lit les Fahrten de KA-VT 2603 : le dernier trajet de B03 est le 10.12"
+   "text": "Le Fuhrpark lit les Fahrten de KA-VT 2603 : le dernier trajet de B03 est le 09.12"
   },
   {
    "id": "2026-12-10|lohn|konditionen-setzen|M16#woche3",
@@ -4959,7 +3935,7 @@
     "baustelle": "VT2609-B03 Karlsruhe",
     "anr": "A9001003",
     "von": "2026-12-01",
-    "bis": "2026-12-10",
+    "bis": "2026-12-09",
     "empfaenger": [
      {
       "id": "m11",
@@ -5020,9 +3996,7 @@
     "kette:T15",
     "tor:lnAnfrageRepository.anfordern"
    ],
-   "nach": [
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
-   ],
+   "nach": [],
    "liens": [
     "ln › notifications"
    ],
@@ -5032,7 +4006,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management réclame à M11 (Sakra) le dernier Leistungsnachweis de B03, du 01.12 au 10.12",
+   "text": "Le LN-Management réclame à M11 (Sakra) le dernier Leistungsnachweis de B03, du 01.12 au 09.12",
    "rezept": {
     "familie": "ln-anfordern",
     "schirm": "ln",
@@ -5295,13 +4269,11 @@
     "ansicht:unterkunft",
     "kette:T15",
     "tor:unterkunftRepository.freigeben",
-    "kette:T15|7"
+    "kette:T15|5"
    ],
-   "nach": [
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
-   ],
+   "nach": [],
    "kette": "T15",
-   "glied": 8,
+   "glied": 5,
    "maillon": "auszug",
    "liens": [
     "unterkunft › statistik",
@@ -5349,7 +4321,7 @@
    "eingabe": {
     "zuordnung": "VT2609-U02 Karlsruhe › VT2609-B03 Karlsruhe (80 %)",
     "bis": "2026-12-10",
-    "grund": "Baustelle beendet, Restabbau am 10.12"
+    "grund": "Baustelle beendet am 09.12, Auszug am 10.12"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5397,13 +4369,13 @@
     "ansicht:unterkunft",
     "kette:T15",
     "tor:unterkunftZuordnungRepository.beenden",
-    "kette:T15|7"
+    "kette:T15|5"
    ],
    "nach": [
     "2026-12-10|unterkunft|auszug|U02-M08-M11#woche3"
    ],
    "kette": "T15",
-   "glied": 8,
+   "glied": 5,
    "maillon": "auszug",
    "liens": [
     "unterkunft › statistik"
@@ -5587,12 +4559,12 @@
       "wert": "30 600,00 € (RE-VT2609-9003 28 000 € et RE-VT2609-9003-N1 2 600 €)"
      },
      {
-      "was": "Schlussrechnung",
-      "wert": "1 400 € attendue le 14.12, la complétude le dit avant tout mot de déficit"
+      "was": "Rechnungen",
+      "wert": "deux, et aucune de plus : le Leistungszeitraum du 26.11 au 09.12 est couvert en entier"
      },
      {
       "was": "coûts Material, Fuhrpark, Unterkunft",
-      "wert": "aucune écriture après le 10.12"
+      "wert": "aucune écriture après le 09.12"
      }
     ]
    },
@@ -5613,7 +4585,7 @@
      "profil": "gf",
      "schirm": "rentab",
      "anker": "wirtschaft.vollstaendigkeit",
-     "zustand": "Schlussrechnung offen"
+     "zustand": "vollständig, zwei Rechnungen"
     }
    ],
    "kontrollen": [],
@@ -5634,7 +4606,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Statistiker lit la Rentabilität de B03 au soir de son dernier jour : la Schlussrechnung manque encore et l'écran le dit"
+   "text": "Le Statistiker lit la Rentabilität de B03 au lendemain de son dernier jour : les deux Rechnungen couvrent tout son Leistungszeitraum, et l'écran ne réclame rien"
   },
   {
    "id": "2026-12-10|lohn|pruefassistent|2026-12#woche3",
@@ -5659,8 +4631,8 @@
       "wert": "pas « ohne Satz » (Grundlohn posé au 14.12)"
      },
      {
-      "was": "Restabbau 10.12",
-      "wert": "M08 et M11, 5,5 h chacun"
+      "was": "heures de chantier après le 09.12",
+      "wert": "0"
      },
      {
       "was": "Vorschuss M09",
@@ -5687,8 +4659,7 @@
     "kette:T17"
    ],
    "nach": [
-    "2026-12-10|lohn|konditionen-setzen|M16#woche3",
-    "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3"
+    "2026-12-10|lohn|konditionen-setzen|M16#woche3"
    ],
    "liens": [],
    "banc": {
@@ -5697,7 +4668,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Lohn lit le Prüfassistent de décembre : la nouvelle personne a son taux, le Restabbau se lit"
+   "text": "Le Lohn lit le Prüfassistent de décembre : la nouvelle personne a son taux, et plus une heure de chantier ne tombe après le 09.12"
   },
   {
    "id": "2026-12-10|kraftstoff|verbrauch-woche|KW50#woche3",
@@ -6246,14 +5217,13 @@
     "ansicht:fahrgemeinschaft",
     "kette:T15",
     "tor:fahrgemeinschaftenRepository.statusSetzen",
-    "kette:T15|8"
+    "kette:T15|6"
    ],
    "nach": [
-    "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
-    "2026-12-10|fahrgemeinschaft|fg-durchgefuehrt|B03-restabbau#woche3"
+    "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3"
    ],
    "kette": "T15",
-   "glied": 9,
+   "glied": 6,
    "maillon": "fg-aufgeloest",
    "liens": [
     "fahrgemeinschaft › planung",

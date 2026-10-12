@@ -204,7 +204,7 @@
    "text": "La Geschäftsführung voit le cycle de la panne fermé"
   },
   {
-   "id": "2026-12-14|lnb|schlussrechnung-refus|RE-9003-S#stoerung",
+   "id": "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:00",
    "akteur": {
@@ -217,20 +217,20 @@
    "tor": "rechnungRepository.zeitraumZuordnen",
    "torOrt": "src/modules/ln/rechnungRepository.js:149",
    "eingabe": {
-    "nr": "RE-VT2609-9003-S",
-    "betrag": "1 400,00 €",
+    "nr": "RE-VT2609-9003",
+    "betrag": "28 000,00 €",
     "baustellen": [
      "VT2609-B03 Karlsruhe"
     ],
     "von": "2026-11-26",
-    "bis": "2026-12-10"
+    "bis": "2026-12-09"
    },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat 2026-11 ist geschlossen - die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
     "werte": [
      {
-      "was": "Zuordnung RE-VT2609-9003-S",
+      "was": "Zuordnung RE-VT2609-9003",
       "wert": "aucune"
      }
     ]
@@ -240,7 +240,7 @@
      "profil": "lnb",
      "schirm": "ln",
      "anker": "lnb-rechnung-abgleich",
-     "wert": "RE-VT2609-9003-S nicht zugeordnet"
+     "wert": "RE-VT2609-9003 unverändert zugeordnet"
     }
    ],
    "kontrollen": [
@@ -262,15 +262,15 @@
    },
    "stoerung": {
     "id": "S19",
-    "art": "Une Schlussrechnung refusée sur le mois clos",
-    "titel": "RE-VT2609-9003-S est d'abord rattachée avec le Leistungszeitraum du 26.11 au 10.12 : refus, novembre est clos",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "Le Leistungszeitraum de RE-VT2609-9003, du 26.11 au 09.12, est reposé tel quel : refus, son début tombe en novembre, qui est clos ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12",
     "module": [
      "ln",
      "abschluss",
      "statistik"
     ]
    },
-   "text": "Le LN-Management rattache la Schlussrechnung avec tout le chantier comme Leistungszeitraum : novembre est clos, refus",
+   "text": "Le LN-Management repose le Leistungszeitraum de la première Rechnung de B03, du 26.11 au 09.12 : son début tombe en novembre, qui est clos (rechnungRepository.js:80 ne juge que le début), refus",
    "rezept": {
     "familie": "schlussrechnung-refus",
     "anker": [
@@ -279,7 +279,7 @@
    }
   },
   {
-   "id": "2026-12-14|lnb|schlussrechnung-refus-wiederholt|RE-9003-S#stoerung",
+   "id": "2026-12-14|lnb|zeitraum-refus-wiederholt|RE-9003#stoerung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:02",
    "akteur": {
@@ -292,13 +292,13 @@
    "tor": "rechnungRepository.zeitraumZuordnen",
    "torOrt": "src/modules/ln/rechnungRepository.js:149",
    "eingabe": {
-    "nr": "RE-VT2609-9003-S",
-    "betrag": "1 400,00 €",
+    "nr": "RE-VT2609-9003",
+    "betrag": "28 000,00 €",
     "baustellen": [
      "VT2609-B03 Karlsruhe"
     ],
     "von": "2026-11-26",
-    "bis": "2026-12-10",
+    "bis": "2026-12-09",
     "clics": 2
    },
    "erwartet": {
@@ -320,7 +320,7 @@
     "tor:rechnungRepository.zeitraumZuordnen"
    ],
    "nach": [
-    "2026-12-14|lnb|schlussrechnung-refus|RE-9003-S#stoerung"
+    "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung"
    ],
    "banc": {
     "spielbar": true
@@ -330,8 +330,8 @@
    },
    "stoerung": {
     "id": "S19",
-    "art": "Une Schlussrechnung refusée sur le mois clos",
-    "titel": "RE-VT2609-9003-S est d'abord rattachée avec le Leistungszeitraum du 26.11 au 10.12 : refus, novembre est clos",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "RE-VT2609-9003 est d'abord rattachée avec le Leistungszeitraum du 26.11 au 10.12 : refus, novembre est clos",
     "module": [
      "ln",
      "abschluss",
@@ -391,7 +391,7 @@
     "komponente:src/modules/abschluss/components/MonatsAbschluss.jsx"
    ],
    "nach": [
-    "2026-12-14|lnb|schlussrechnung-refus|RE-9003-S#stoerung"
+    "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung"
    ],
    "banc": {
     "spielbar": true
@@ -401,8 +401,8 @@
    },
    "stoerung": {
     "id": "S19",
-    "art": "Une Schlussrechnung refusée sur le mois clos",
-    "titel": "RE-VT2609-9003-S est d'abord rattachée avec le Leistungszeitraum du 26.11 au 10.12 : refus, novembre est clos",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "Le Leistungszeitraum de RE-VT2609-9003, du 26.11 au 09.12, est reposé tel quel : refus, son début tombe en novembre, qui est clos ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12",
     "module": [
      "ln",
      "abschluss",
@@ -429,7 +429,7 @@
     "werte": [
      {
       "was": "Erlös B03",
-      "wert": "30 600,00 € (la Schlussrechnung n'est pas encore comptée)"
+      "wert": "30 600,00 € : le refus n'a rien changé, et les deux Rechnungen couvrent tout"
      }
     ]
    },
@@ -452,7 +452,7 @@
     "funktion:BE|statistiker|statistiker-finanzen-rechnung"
    ],
    "nach": [
-    "2026-12-14|lnb|schlussrechnung-refus|RE-9003-S#stoerung"
+    "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung"
    ],
    "banc": {
     "spielbar": true
@@ -462,15 +462,15 @@
    },
    "stoerung": {
     "id": "S19",
-    "art": "Une Schlussrechnung refusée sur le mois clos",
-    "titel": "RE-VT2609-9003-S est d'abord rattachée avec le Leistungszeitraum du 26.11 au 10.12 : refus, novembre est clos",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "Le Leistungszeitraum de RE-VT2609-9003, du 26.11 au 09.12, est reposé tel quel : refus, son début tombe en novembre, qui est clos ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12",
     "module": [
      "ln",
      "abschluss",
      "statistik"
     ]
    },
-   "text": "La Statistik n'a rien compté du refus ; le rattachement juste vient à 09:30 (10.12 au 10.12)"
+   "text": "La Statistik n'a rien compté du refus ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12"
   },
   {
    "id": "2026-12-14|lnb|rechnung-abgleich-lesen|B03#stoerung",
@@ -490,7 +490,7 @@
     "werte": [
      {
       "was": "Rechnung-Abgleich B03",
-      "wert": "RE-VT2609-9003 et RE-VT2609-9003-N1 rattachées, RE-VT2609-9003-S en attente"
+      "wert": "RE-VT2609-9003 et RE-VT2609-9003-N1 rattachées, aucune troisième attendue"
      }
     ]
    },
@@ -499,7 +499,7 @@
      "profil": "lnb",
      "schirm": "ln",
      "anker": "lnb-rechnung-abgleich",
-     "wert": "RE-VT2609-9003-S offen"
+     "wert": "zwei Rechnungen, keine dritte"
     }
    ],
    "kontrollen": [],
@@ -517,15 +517,15 @@
    },
    "stoerung": {
     "id": "S19",
-    "art": "Une Schlussrechnung refusée sur le mois clos",
-    "titel": "RE-VT2609-9003-S est d'abord rattachée avec le Leistungszeitraum du 26.11 au 10.12 : refus, novembre est clos",
+    "art": "Un Leistungszeitraum refusé sur le mois clos",
+    "titel": "Le Leistungszeitraum de RE-VT2609-9003, du 26.11 au 09.12, est reposé tel quel : refus, son début tombe en novembre, qui est clos ; le Leistungszeitraum qui passe est celui du Nachtrag, repris le 15.12",
     "module": [
      "ln",
      "abschluss",
      "statistik"
     ]
    },
-   "text": "Le LN-Management relit le Rechnung-Abgleich avant de reposer le bon Leistungszeitraum"
+   "text": "Le LN-Management relit le Rechnung-Abgleich : les deux Rechnungen de B03 couvrent tout son Leistungszeitraum"
   },
   {
    "id": "2026-12-14|statistiker|fuhrpark-quelle-lesen|B08#stoerung",

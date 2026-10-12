@@ -26,7 +26,7 @@
     "werte": [
      {
       "was": "Schichten heute",
-      "wert": "0 (B01 à B07 finis le 09.12, Restabbau B03 le 10.12)"
+      "wert": "0 (B01 à B07 finis le 09.12, dernier jour de chantier B03 le 10.12)"
      },
      {
       "was": "Baustelle à préparer",
@@ -92,7 +92,7 @@
     "werte": [
      {
       "was": "Warnungen B03",
-      "wert": "dernier LN de B03 attendu (01.12 au 10.12), Nachweis-Paket encore incomplet"
+      "wert": "dernier LN de B03 attendu (01.12 au 09.12), Nachweis-Paket encore incomplet"
      },
      {
       "was": "Warnungen B08",
@@ -251,7 +251,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management ouvre son Postfach : B03 (AVG Karlsruhe, halbmonat) attend son dernier Leistungsnachweis du 01.12 au 10.12, la couverture de décembre est ouverte"
+   "text": "Le LN-Management ouvre son Postfach : B03 (AVG Karlsruhe, halbmonat) attend son dernier Leistungsnachweis du 01.12 au 09.12, la couverture de décembre est ouverte"
   },
   {
    "id": "2026-12-11|kraftstoff|leitstand-morgen|belege-dezember#woche3",
@@ -350,7 +350,7 @@
     "werte": [
      {
       "was": "Quelle",
-      "wert": "dernier état du Wochenplan 07.12-13.12.26 (Restabbau du 10.12, M08 200 ARB et M11 250 BAE, 06:00-12:00, 5,5 h nettes chacun)"
+      "wert": "dernier état du Wochenplan 07.12-13.12.26 (dernier jour de chantier du 10.12, M08 200 ARB et M11 250 BAE, 06:00-12:00, 5,5 h nettes chacun)"
      }
     ]
    },
@@ -380,13 +380,11 @@
     "klausel:410",
     "klausel:237",
     "kette:T15",
-    "kette:T15|2"
+    "kette:T15|7"
    ],
-   "nach": [
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
-   ],
+   "nach": [],
    "kette": "T15",
-   "glied": 10,
+   "glied": 7,
    "maillon": "letzter-ln",
    "liens": [
     "planung › ln",
@@ -398,7 +396,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management prépare le dernier Leistungsnachweis de B03 (01.12 au 10.12) : la LNW-Vorbereitung prend le dernier état du plan et porte le Restabbau du 10.12 (M08 et M11, 5,5 h nettes chacun) ; M10, qui a refusé le 10.12, n'y figure pas"
+   "text": "Le LN-Management prépare le dernier Leistungsnachweis de B03 (01.12 au 09.12) : la LNW-Vorbereitung prend le dernier état du plan et porte le dernier jour de chantier du 10.12 (M08 et M11, 5,5 h nettes chacun) ; M10, qui a refusé le 10.12, n'y figure pas"
   },
   {
    "id": "2026-12-11|lnb|lnw-nachfuehren|B03-dezember#woche3",
@@ -424,7 +422,7 @@
     "akte": "A9001003",
     "zeitraum": {
      "von": "2026-12-01",
-     "bis": "2026-12-10"
+     "bis": "2026-12-09"
     },
     "grund": "Leistungsnachweis aus dem aktuellen Plan erzeugt"
    },
@@ -481,7 +479,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management pose le Leistungsnachweis de B03 pour 01.12 au 10.12 par la porte idempotente : un seul Nachweis par Baustelle, une version neuve quand le plan a bougé",
+   "text": "Le LN-Management pose le Leistungsnachweis de B03 pour 01.12 au 09.12 par la porte idempotente : un seul Nachweis par Baustelle, une version neuve quand le plan a bougé",
    "rezept": {
     "familie": "lnw-nachfuehren",
     "schirm": "datencenter › lnw-bearbeiten",
@@ -1687,14 +1685,14 @@
     "schirm-p5:sakra-mappe",
     "klausel:448",
     "kette:T15",
-    "kette:T15|2"
+    "kette:T15|7"
    ],
    "nach": [
     "2026-12-11|lnb|lnw-vorbereiten|B03-dezember#woche3",
     "2026-12-11|lnb|lnw-versenden|B03-dezember-M11#woche3"
    ],
    "kette": "T15",
-   "glied": 11,
+   "glied": 7,
    "maillon": "letzter-ln",
    "liens": [
     "dokument › ln"
@@ -1894,7 +1892,7 @@
    }
   },
   {
-   "id": "2026-12-11|lnb|klaerung-fragen|B03-2026-12-10#woche3",
+   "id": "2026-12-11|lnb|klaerung-fragen|B03-2026-12-09#woche3",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T10:20",
    "akteur": {
@@ -1919,7 +1917,7 @@
      "kasten": "VT2609-B03 Karlsruhe",
      "tag": "Do 10.12"
     },
-    "frage": "Restabbau 10.12, 06:00-12:00: 30 Min. Pause bestätigt, 5,5 h netto je Person für M08 und M11? Weitere Personen vor Ort?"
+    "frage": "Letzter Einsatztag 09.12: 30 Min. Pause bestätigt, 11 h netto je Person für M08 und M11? Weitere Personen vor Ort?"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1967,7 +1965,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Avant d'accepter le LN signé, le LN-Management pose sa question à l'Einsatzleitung sur la Schicht du 10.12 : la pause et les heures nettes du Restabbau",
+   "text": "Avant d'accepter le LN signé, le LN-Management pose sa question à l'Einsatzleitung sur la dernière Schicht de B03, celle du 09.12 : la pause et les heures nettes",
    "rezept": {
     "familie": "klaerung-fragen",
     "schirm": "durchfuehrung",
@@ -2167,7 +2165,7 @@
    }
   },
   {
-   "id": "2026-12-11|einsatzleiter|klaerung-antworten|B03-2026-12-10#woche3",
+   "id": "2026-12-11|einsatzleiter|klaerung-antworten|B03-2026-12-09#woche3",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T10:40",
    "akteur": {
@@ -2187,7 +2185,7 @@
     "NOTIFICATION"
    ],
    "eingabe": {
-    "antwort": "Ja: Pause 09:00-09:30, 5,5 h netto je Person (M08 200 ARB, M11 250 BAE). Niemand sonst vor Ort, M10 hatte am Morgen abgesagt."
+    "antwort": "Ja: Pause wie im Plan, 11 h netto je Person (M08 200 ARB, M11 250 BAE) am 09.12. Niemand sonst vor Ort."
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2223,7 +2221,7 @@
     "ansicht:durchfuehrung"
    ],
    "nach": [
-    "2026-12-11|lnb|klaerung-fragen|B03-2026-12-10#woche3"
+    "2026-12-11|lnb|klaerung-fragen|B03-2026-12-09#woche3"
    ],
    "liens": [
     "durchfuehrung › ln"
@@ -2234,7 +2232,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung répond depuis la Durchführung : 5,5 h nettes chacun pour M08 et M11, personne d'autre sur place",
+   "text": "L'Einsatzleitung répond depuis la Durchführung : les heures du 09.12 pour M08 et M11, personne d'autre sur place",
    "rezept": {
     "familie": "klaerung-antworten",
     "schirm": "durchfuehrung",
@@ -2357,7 +2355,7 @@
    }
   },
   {
-   "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-10#woche3",
+   "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T10:50",
    "akteur": {
@@ -2377,7 +2375,7 @@
     "NOTIFICATION"
    ],
    "eingabe": {
-    "entscheidung": "LN übernimmt 5,5 h je Person für den 10.12; Abschluss ohne Korrektur"
+    "entscheidung": "LN übernimmt die Stunden des 09.12 ohne Korrektur"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2409,7 +2407,7 @@
     "ansicht:ln"
    ],
    "nach": [
-    "2026-12-11|einsatzleiter|klaerung-antworten|B03-2026-12-10#woche3"
+    "2026-12-11|einsatzleiter|klaerung-antworten|B03-2026-12-09#woche3"
    ],
    "liens": [
     "ln › durchfuehrung"
@@ -2420,7 +2418,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management clôt le fil par sa décision : le LN garde 5,5 h par personne pour le 10.12 ; la décision revient à l'Einsatzleitung",
+   "text": "Le LN-Management clôt le fil par sa décision : le LN garde les heures du 09.12 ; la décision revient à l'Einsatzleitung",
    "rezept": {
     "familie": "klaerung-abschliessen",
     "schirm": "ln",
@@ -2573,14 +2571,14 @@
     "funktion:BE|lnb|lnb-ouvrir-avant-decider",
     "ansicht:ln",
     "kette:T15",
-    "kette:T15|2"
+    "kette:T15|7"
    ],
    "nach": [
     "2026-12-11|mitarbeiter|ln-unterschreiben|B03-dezember-M11#woche3",
-    "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-10#woche3"
+    "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3"
    ],
    "kette": "T15",
-   "glied": 12,
+   "glied": 7,
    "maillon": "letzter-ln",
    "liens": [
     "ln › datencenter",
@@ -3205,13 +3203,14 @@
     "tor:fuhrparkRepository.zuordnen",
     "funktion:BE|fuhrpark|fuhrpark-zuordnen-sofort",
     "ansicht:fzzuord",
-    "kette:T15"
+    "kette:T15",
+    "kette:T15|8"
    ],
    "nach": [
     "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3"
    ],
    "kette": "T15",
-   "maillon": "fahrzeug-frei",
+   "maillon": "flotte-frei",
    "liens": [
     "fuhrpark › planung",
     "fuhrpark › statistik"
@@ -3223,30 +3222,27 @@
     "spielbar": true
    },
    "rezept": {
-    "quelle": "src/diagnose/seiten-abdeckung.json, fiche BE|fuhrpark|fuhrpark-zuordnen-sofort (Zuordnung › Aktueller Fahrer (sofort))",
-    "anker": [
-     "fuhrpark-zuordnen-sofort"
-    ],
+    "familie": "fuhrpark-zuordnen-sofort",
+    "schirm": "fzzuord",
     "schritte": [
      {
-      "was": "ouvrir",
-      "anker": "fzzuord",
-      "wie": "l'écran Zuordnung du Fuhrpark"
+      "geh": "fzzuord"
      },
      {
-      "was": "choisir",
-      "anker": "fp.fahrzeug",
-      "wie": "la carte du véhicule"
+      "klick": "fp.fahrzeug",
+      "nav": true
      },
      {
-      "was": "agir",
-      "anker": "fuhrpark-zuordnen-sofort",
-      "wie": "menu Aktueller Fahrer (sofort), puis kein Fahrer, pour chacun des sept"
+      "klick": "fuhrpark-zuordnen-sofort"
      }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-zuordnen-sofort de src/diagnose/seiten-abdeckung.json (Zuordnung › Aktueller Fahrer (sofort))",
+    "ankerVorschlag": [
+     "fuhrpark-zuordnen-sofort"
     ]
    },
    "text": "Les sept chantiers sont finis : le Fuhrpark rend tous les véhicules sauf MA-VT 2602, le Kombi Mannheim, qui reste à M09 parce qu'il conduira l'équipe du nouvel Auftrag",
-   "glied": 7
+   "glied": 8
   },
   {
    "id": "2026-12-11|mitarbeiter|urlaub-lesen|M05-2026-12-21#woche3",
@@ -3439,7 +3435,7 @@
     "ansicht": "Datencenter › Nachweis-Paket",
     "kasten": "VT2609-B03 Karlsruhe",
     "von": "2026-12-01",
-    "bis": "2026-12-10"
+    "bis": "2026-12-09"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3488,14 +3484,14 @@
     "funktion:U|datencenter-nachweis-paket|dcnp-r1",
     "schirm-p5:datencenter-nachweis-paket",
     "kette:T15",
-    "kette:T15|2"
+    "kette:T15|9"
    ],
    "nach": [
     "2026-12-11|lnb|ln-akzeptieren|B03-dezember#woche3",
     "2026-12-11|lnb|box-akzeptieren|B03-KW50#woche3"
    ],
    "kette": "T15",
-   "glied": 13,
+   "glied": 9,
    "maillon": "nachweis-paket",
    "liens": [
     "ln › datencenter"
@@ -3506,7 +3502,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Nachweis-Paket de B03 se monte au Datencenter pour 01.12 au 10.12 : il est « vollständig », sans lacune, et porte le dernier LN signé et accepté"
+   "text": "Le Nachweis-Paket de B03 se monte au Datencenter pour 01.12 au 09.12 : il est « vollständig », sans lacune, et porte le dernier LN signé et accepté"
   },
   {
    "id": "2026-12-11|mitarbeiter|fahrzeug-lesen|MA-VT2602-M09#woche3",
@@ -4067,7 +4063,7 @@
    ],
    "eingabe": {
     "ansicht": "Durchführung › Präsenz-Kontrolle",
-    "schicht": "VT2609-B03 Karlsruhe, Do 10.12",
+    "schicht": "VT2609-B03 Karlsruhe, Mi 09.12",
     "status": "abgeschlossen",
     "basis": {
      "art": "rest",
@@ -4266,7 +4262,7 @@
    "text": "Le Material relit son Rückgabe-Radar : plus aucun article dehors sur B03, l'Eigentum du chantier est soldé avant sa réception"
   },
   {
-   "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-10#woche3",
+   "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T13:30",
    "akteur": {
@@ -4285,9 +4281,9 @@
     "AUDIT"
    ],
    "eingabe": {
-    "schicht": "VT2609-B03 Karlsruhe, Do 10.12",
+    "schicht": "VT2609-B03 Karlsruhe, Mi 09.12",
     "status": "abgeschlossen",
-    "bemerkung": "Restabbau vollständig, M08 und M11 06:00-12:00, Klärung LN abgeschlossen"
+    "bemerkung": "Letzter Einsatztag abgeschlossen, M08 und M11 am 09.12, Klärung LN abgeschlossen"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4331,7 +4327,7 @@
    ],
    "nach": [
     "2026-12-11|qm|praesenz-kontrolle-refus|B03-2026-12-10#woche3",
-    "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-10#woche3"
+    "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3"
    ],
    "liens": [
     "durchfuehrung › ln",
@@ -4343,7 +4339,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung clôt la Präsenz-Kontrolle de la dernière Schicht de B03 : le plan et la réalité du 10.12 sont validés",
+   "text": "L'Einsatzleitung clôt la Präsenz-Kontrolle de la dernière Schicht de B03 : le plan et la réalité du 09.12 sont validés",
    "rezept": {
     "familie": "praesenz-abschluss",
     "schirm": "durchfuehrung",
@@ -4442,7 +4438,7 @@
     "ansicht": "Akte B03 › Kontrolle vorbereiten",
     "vorlage": "JOS-QM-FB-IBK-001 Interne Baustellenkontrolle, Version 2.0",
     "umfang": "Schicht",
-    "tag": "Do 10.12 (Restabbau)",
+    "tag": "Do 10.12 (dernier jour de chantier)",
     "kontrolleDatum": "11.12.2026 (Abnahme)"
    },
    "erwartet": {
@@ -4487,7 +4483,7 @@
     "kette:T15"
    ],
    "nach": [
-    "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-10#woche3"
+    "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3"
    ],
    "liens": [
     "planung › dokument",
@@ -4761,15 +4757,15 @@
     "funktion:U|dokument-ansicht|dokument-ansicht-r10",
     "klausel:236",
     "kette:T15",
-    "kette:T15|3"
+    "kette:T15|10"
    ],
    "nach": [
     "2026-12-11|master|nachweis-paket|B03#woche3",
     "2026-12-11|einsatzleiter|kontrollbogen-senden|B03-qm#woche3"
    ],
    "kette": "T15",
-   "glied": 14,
-   "maillon": "abnahme",
+   "glied": 10,
+   "maillon": "kontrolle",
    "liens": [
     "qm › dokument",
     "qm › projekte"
@@ -5266,14 +5262,14 @@
     "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r8",
     "kontrolle:qmFreigabeRepository.freigabeErteilen|IDEMPOTENCE",
     "kette:T15",
-    "kette:T15|3"
+    "kette:T15|10"
    ],
    "nach": [
     "2026-12-11|qm|abnahme-kontrolle|B03#woche3"
    ],
    "kette": "T15",
-   "glied": 15,
-   "maillon": "abnahme",
+   "glied": 10,
+   "maillon": "kontrolle",
    "liens": [
     "qm › dokument"
    ],
@@ -5373,6 +5369,112 @@
    }
   },
   {
+   "id": "2026-12-11|qm|abnahme-geprueft|sieben#woche3",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T15:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "koordination",
+   "tor": "koordinationRepository.todoStatus",
+   "torOrt": "src/modules/koordination/repository.js:1744",
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "eingabe": {
+    "geste": "Aufgaben › Aufgabe › geprüft, une par chantier",
+    "aufgaben": "les sept Endabnahmen posées le 10.12",
+    "status": "geprueft"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Aufgaben",
+      "wert": "7 geprüft : quatre datées du 10.12 (B01, B02, B04, B06), trois du 11.12 (B03, B05, B07)"
+     },
+     {
+      "was": "Kosten",
+      "wert": "0,00 €"
+     },
+     {
+      "was": "cloches",
+      "wert": "une par Aufgabe, au Teamleiter et à l'Einsatzleitung"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "todosall",
+     "anker": "aufgabe-panel-status",
+     "zustand": "geprüft"
+    },
+    {
+     "profil": "gf",
+     "schirm": "todosall",
+     "anker": "chefin-aufgabe-pruefen",
+     "zustand": "geprüft"
+    },
+    {
+     "profil": "teamleiter",
+     "schirm": "todos",
+     "anker": "aufgabe-panel-zeile",
+     "wert": "Endabnahme VT2609-B03 Karlsruhe",
+     "zustand": "geprüft"
+    }
+   ],
+   "deckt": [
+    "tor:koordinationRepository.todoStatus",
+    "funktion:BE|teamleiter|teamleiter-aufgabe-pruefung",
+    "ansicht:todosall",
+    "kette:T15",
+    "kette:T15|11"
+   ],
+   "nach": [
+    "2026-12-10|teamleiter|abnahme-aufgaben|sieben#woche3",
+    "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3"
+   ],
+   "kette": "T15",
+   "maillon": "abnahme-geprueft",
+   "liens": [
+    "koordination › qm"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "rezept": {
+    "familie": "aufgabe-pruefen",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "geh": "todosall"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-pruefen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   },
+   "text": "Les sept Endabnahmen passent à « geprüft », et c'est tout ce que la maison sait dire d'une Abnahme de chantier : aucune porte ne la nomme, aucun euro ne bouge",
+   "glied": 11
+  },
+  {
    "id": "2026-12-11|qm|qm-uebersicht|B03-abnahme#woche3",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T15:30",
@@ -5470,7 +5572,7 @@
     "periode": "woche",
     "datum": "2026-12-11",
     "baustelle": "VT2609-B03 Karlsruhe",
-    "text": "Restabbau 10.12 erledigt (M08, M11, je 5,5 h). Funk zurück, KA-VT 2603 frei, U02 geräumt, Fahrgemeinschaft aufgelöst. LN 01.12 bis 10.12 unterschrieben und akzeptiert, Nachweis-Paket vollständig, Kontrollbogen vom QM unterschrieben. Offen: Schlussrechnung."
+    "text": "dernier jour de chantier 10.12 erledigt (M08, M11, je 5,5 h). Funk zurück, KA-VT 2603 frei, U02 geräumt, Fahrgemeinschaft aufgelöst. LN 01.12 bis 10.12 unterschrieben und akzeptiert, Nachweis-Paket vollständig, Kontrollbogen vom QM unterschrieben. Nichts offen: die zwei Rechnungen decken den ganzen Leistungszeitraum."
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5503,7 +5605,7 @@
      "profil": "master",
      "schirm": "berichte",
      "anker": "bericht-leser-text",
-     "wert": "Offen: Schlussrechnung"
+     "wert": "Nichts offen"
     }
    ],
    "deckt": [
@@ -6118,7 +6220,7 @@
     "werte": [
      {
       "was": "Erlös",
-      "wert": "30 600,00 € (9003 et 9003-N1), Schlussrechnung 1 400 € attendue le 14.12"
+      "wert": "30 600,00 € (9003 et 9003-N1), et aucune Rechnung de plus : tout le Leistungszeitraum est couvert"
      },
      {
       "was": "LN",
@@ -6143,7 +6245,7 @@
      "profil": "gf",
      "schirm": "rentab",
      "anker": "wirtschaft.luecken",
-     "wert": "B03 Schlussrechnung offen"
+     "wert": "B03 ohne Lücke"
     }
    ],
    "deckt": [
@@ -6162,7 +6264,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Statistiker relit B03 avant la Schlussrechnung : 30 600 € facturés, le Leistungsnachweis complet jusqu'au 10.12, la dernière facture nommée comme manque"
+   "text": "Le Statistiker relit B03 : 30 600 € facturés par les deux Rechnungen du sol, le Leistungsnachweis complet jusqu'au 10.12, la dernière facture nommée comme manque"
   },
   {
    "id": "2026-12-11|projektmanager|projekt-lesen|B08#woche3",

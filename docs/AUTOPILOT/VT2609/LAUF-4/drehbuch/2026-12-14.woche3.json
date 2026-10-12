@@ -482,7 +482,8 @@
     "komponente:src/modules/material/components/MaterialLage.jsx",
     "schirm-p5:baustellen-checkliste",
     "klausel:264",
-    "kette:T4"
+    "kette:T4",
+    "kette:T4|8"
    ],
    "nach": [],
    "liens": [
@@ -496,7 +497,7 @@
    },
    "text": "T4 continue : la Material-Lage et la Checkliste de B08 portent les cinq positions du Kasten avec leur Eigentum Josan ; rien n'est sorti du Lager, le stock n'a pas bougé (une sortie par bewegungBuchen coûterait le jour même, sammler.js:65)",
    "kette": "T4",
-   "glied": 9
+   "glied": 8
   },
   {
    "id": "2026-12-14|kraftstoff|anfrage-offen-lesen|B08-M10#woche3",
@@ -2407,10 +2408,10 @@
    "tor": "rechnungRepository.zeitraumZuordnen",
    "torOrt": "src/modules/ln/rechnungRepository.js:149",
    "eingabe": {
-    "nr": "RE-VT2609-9003-S",
-    "betrag": 1400,
-    "von": "2026-12-10",
-    "bis": "2026-12-10",
+    "nr": "RE-VT2609-9003-N1",
+    "betrag": 2600,
+    "von": "2026-12-01",
+    "bis": "2026-12-09",
     "baustelle": "VT2609-B03 Karlsruhe",
     "basis": {
      "art": "rest",
@@ -2447,7 +2448,7 @@
      "profil": "lnb",
      "schirm": "ln",
      "anker": "lnb-rechnung-manuel-zeitraum-anr",
-     "zustand": "RE-VT2609-9003-S encore à rattacher"
+     "zustand": "RE-VT2609-9003-N1 déjà rattaché"
     }
    ],
    "kontrollen": [
@@ -2471,7 +2472,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager, qui lit le Baustellen-Postfach sans y écrire, tente de rattacher lui-même la Schlussrechnung de B03 : la porte refuse en nommant le domaine",
+   "text": "Le Projektmanager, qui lit le Baustellen-Postfach sans y écrire, tente de rattacher lui-même le Nachtrag RE-VT2609-9003-N1 de B03 : la porte refuse en nommant le domaine",
    "rezept": {
     "familie": "rechnung-zuordnen-refus",
     "schirm": "ln",
@@ -2482,128 +2483,7 @@
    }
   },
   {
-   "id": "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
-   "tag": "2026-12-14",
-   "uhr": "2026-12-14T09:30",
-   "akteur": {
-    "profil": "lnb",
-    "konto": "p-rolle-lnb"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "ln",
-   "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:149",
-   "eingabe": {
-    "nr": "RE-VT2609-9003-S",
-    "betrag": 1400,
-    "von": "2026-12-10",
-    "bis": "2026-12-10",
-    "baustellen": [
-     "VT2609-B03 Karlsruhe"
-    ],
-    "akteur": "LN-Management"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Baustellen rattachées",
-      "wert": "1 (VT2609-B03 Karlsruhe)"
-     },
-     {
-      "was": "Verlauf",
-      "wert": "rechnung_zeitraum_zugeordnet"
-     },
-     {
-      "was": "cloche",
-      "wert": "Rechnung einer Baustelle zugeordnet, à la Geschäftsführung et au Projektmanager"
-     },
-     {
-      "was": "Erlös fakturiert B03",
-      "wert": "32 000 € (28 000 + 2 600 + 1 400)"
-     },
-     {
-      "was": "Erlös fakturiert VT2609",
-      "wert": "190 700 €"
-     },
-     {
-      "was": "mois",
-      "wert": "décembre ouvert, aucun verrou"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "statistiker",
-     "schirm": "finanzen",
-     "anker": "statistiker-finanzen-rechnung",
-     "wert": "1 400,00 €"
-    },
-    {
-     "profil": "statistiker",
-     "schirm": "rentab",
-     "anker": "statistiker-rentab-analysieren",
-     "wert": "32 000 €"
-    },
-    {
-     "profil": "gf",
-     "schirm": "rentab",
-     "anker": "chefin-rentab-defizit",
-     "wert": "32 000 €"
-    },
-    {
-     "profil": "projektmanager",
-     "schirm": "rentab",
-     "anker": "pm-rentabilitaet",
-     "wert": "32 000 €"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
-   ],
-   "deckt": [
-    "tor:rechnungRepository.zeitraumZuordnen",
-    "funktion:BE|lnb|lnb-rechnung-manuel-zeitraum-anr",
-    "komponente:src/modules/ln/components/RechnungAbgleich.jsx",
-    "kette:T15",
-    "kette:T15|4"
-   ],
-   "nach": [
-    "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3",
-    "2026-12-14|projektmanager|rechnung-zuordnen-refus|B03#woche3"
-   ],
-   "liens": [
-    "ln › statistik",
-    "ln › projekte",
-    "ln › koordination"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "La Schlussrechnung RE-VT2609-9003-S (1 400 €) est rattachée à B03 sur le Leistungszeitraum du 10.12 au 10.12 : B03 est le seul chantier qui a un jour dans ce Zeitraum ; la GF, le Projektmanager et la Statistik l'apprennent",
-   "kette": "T15",
-   "glied": 16,
-   "maillon": "schlussrechnung",
-   "rezept": {
-    "familie": "schlussrechnung-zuordnen",
-    "schirm": "ln",
-    "schritte": [
-     {
-      "klick": "lnb-rechnung-manuel-zeitraum-anr"
-     }
-    ],
-    "quelle": "inventaire BE|lnb|lnb-rechnung-manuel-zeitraum-anr ; ni le champ ni le bouton ne sont balises dans l app"
-   }
-  },
-  {
-   "id": "2026-12-14|statistiker|finanzen-schlussrechnung|B03#woche3",
+   "id": "2026-12-14|statistiker|finanzen-acht-rechnungen|B03#woche3",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:45",
    "akteur": {
@@ -2622,12 +2502,12 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "RE-VT2609-9003-S",
-      "wert": "1 400,00 €, 10.12 au 10.12"
+      "was": "Rechnungen de B03",
+      "wert": "deux : RE-VT2609-9003 (28 000,00 €, 26.11 au 09.12) et RE-VT2609-9003-N1 (2 600,00 €, 01.12 au 09.12, émise le 08.12)"
      },
      {
       "was": "Erlös fakturiert B03",
-      "wert": "32 000 €"
+      "wert": "30 600 €"
      }
     ]
    },
@@ -2641,7 +2521,7 @@
      "profil": "statistiker",
      "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes.fakturiert",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     },
     {
      "profil": "teamleiter",
@@ -2657,9 +2537,7 @@
     "schirm-p5:wirtschaft",
     "kette:T15"
    ],
-   "nach": [
-    "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3"
-   ],
+   "nach": [],
    "liens": [
     "ln › statistik"
    ],
@@ -2669,7 +2547,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Statistiker lit dans Finanzen la Schlussrechnung de B03 : 1 400 € sur le Leistungszeitraum du 10.12, l'Erlös facturé de B03 passe à 32 000 €"
+   "text": "Le Statistiker lit dans Finanzen les Rechnungen de B03 : les deux couvrent tout son Leistungszeitraum, du 26.11 au 09.12, et une de plus compterait le même euro deux fois"
   },
   {
    "id": "2026-12-14|verwaltung|austritt|U310-B#woche3",
@@ -2913,11 +2791,11 @@
     "werte": [
      {
       "was": "Erlös fakturiert B03",
-      "wert": "32 000 €"
+      "wert": "30 600 €"
      },
      {
       "was": "dernière Rechnung",
-      "wert": "RE-VT2609-9003-S, 1 400 €"
+      "wert": "RE-VT2609-9003-N1, 2 600 €, émise le 08.12"
      }
     ]
    },
@@ -2936,7 +2814,7 @@
      "profil": "statistiker",
      "schirm": "rentab",
      "anker": "statistiker-rentab-analysieren",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     }
    ],
    "kontrollen": [],
@@ -2945,9 +2823,7 @@
     "ansicht:rentab",
     "kette:T15"
    ],
-   "nach": [
-    "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3"
-   ],
+   "nach": [],
    "liens": [
     "ln › projekte"
    ],
@@ -2957,7 +2833,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager suit la cloche de la Rechnung et lit la Rentabilität de B03 : l'Erlös facturé vaut 32 000 €, la Schlussrechnung est la dernière pièce"
+   "text": "Le Projektmanager lit la Rentabilität de B03 : l'Erlös facturé vaut 30 600 €, et le Nachtrag du 08.12 en est la dernière pièce"
   },
   {
    "id": "2026-12-14|gf|rentabilitaet|B03#woche3",
@@ -2980,7 +2856,7 @@
     "werte": [
      {
       "was": "Erlös fakturiert B03",
-      "wert": "32 000 €"
+      "wert": "30 600 €"
      }
     ]
    },
@@ -2989,7 +2865,7 @@
      "profil": "gf",
      "schirm": "rentab",
      "anker": "chefin-rentab-defizit",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     },
     {
      "profil": "gf",
@@ -3000,7 +2876,7 @@
      "profil": "statistiker",
      "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes.fakturiert",
-     "wert": "32 000 €"
+     "wert": "30 600 €"
     }
    ],
    "kontrollen": [],
@@ -3009,9 +2885,7 @@
     "ansicht:rentab",
     "schirm-p5:wirtschaft"
    ],
-   "nach": [
-    "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3"
-   ],
+   "nach": [],
    "liens": [
     "ln › statistik"
    ],
@@ -3021,7 +2895,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung, avertie par sa cloche, lit la Rentabilität de B03 avec sa Schlussrechnung : le même 32 000 € que le Statistiker et le Projektmanager"
+   "text": "La Geschäftsführung, avertie par sa cloche, lit la Rentabilität de B03 : le même 30 600 € que le Statistiker et le Projektmanager"
   },
   {
    "id": "2026-12-14|qm|qm-uebersicht|B03-B08#woche3",
@@ -4124,7 +3998,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Material lit le Rückgabe-Radar : plus rien dehors pour B03 (les Funkgeräte du Restabbau sont rentrés le 10.12), les huit pièces de B08 restent au Lager, réservées au Kasten du 04.01.2027, rien en retard"
+   "text": "Le Material lit le Rückgabe-Radar : plus rien dehors pour B03 (les Funkgeräte de B03 sont rentrés le 10.12), les huit pièces de B08 restent au Lager, réservées au Kasten du 04.01.2027, rien en retard"
   },
   {
    "id": "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3",

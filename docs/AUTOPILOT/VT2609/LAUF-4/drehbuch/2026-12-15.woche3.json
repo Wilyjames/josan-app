@@ -2395,7 +2395,7 @@
    }
   },
   {
-   "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-S#woche3",
+   "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T09:40",
    "akteur": {
@@ -2408,19 +2408,19 @@
    "tor": "statistikRepository.rechnungZeitraumSetzen",
    "torOrt": "src/modules/statistik/repository.js:894",
    "eingabe": {
-    "nr": "RE-VT2609-9003-S",
-    "von": "2026-12-10",
-    "bis": "2026-12-10",
+    "nr": "RE-VT2609-9003-N1",
+    "von": "2026-12-01",
+    "bis": "2026-12-09",
     "akzeptiert": true,
     "baustelle": "VT2609-B03 Karlsruhe",
-    "betrag": "1 400,00 €"
+    "betrag": "2 600,00 €"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Leistungszeitraum",
-      "wert": "10.12 bis 10.12, übernommen"
+      "wert": "01.12 bis 09.12, übernommen"
      },
      {
       "was": "Monat des Erlöses",
@@ -2443,7 +2443,7 @@
      "profil": "lnb",
      "schirm": "ln",
      "anker": "lnb-rechnung-manuel-zeitraum-anr",
-     "wert": "RE-VT2609-9003-S → B03"
+     "wert": "RE-VT2609-9003-N1 → B03"
     },
     {
      "profil": "statistiker",
@@ -2462,11 +2462,10 @@
     "funktion:BE|statistiker|statistiker-leistungszeitraum",
     "tor:statistikRepository.rechnungZeitraumSetzen",
     "ansicht:rentab",
-    "kette:T15"
+    "kette:T15",
+    "kette:T15|12"
    ],
-   "nach": [
-    "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3"
-   ],
+   "nach": [],
    "liens": [
     "ln › statistik"
    ],
@@ -2476,7 +2475,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Statistiker reprend dans la Rentabilität le Leistungszeitraum de la Schlussrechnung RE-VT2609-9003-S (10.12 au 10.12) : les 1 400 € tombent sur B03 en décembre",
+   "text": "Le Statistiker reprend dans la Rentabilität le Leistungszeitraum du Nachtrag RE-VT2609-9003-N1 (01.12 au 09.12) : les 2 600 € restent sur B03 en décembre, et rien ne bouge, la Rechnung le disant déjà",
    "rezept": {
     "familie": "zeitraum-uebernehmen",
     "schirm": "rentab",
@@ -2489,7 +2488,10 @@
     "ankerVorschlag": [
      "statistiker-leistungszeitraum"
     ]
-   }
+   },
+   "maillon": "leistungszeitraum",
+   "kette": "T15",
+   "glied": 12
   },
   {
    "id": "2026-12-15|statistiker|statistik-final|B03#woche3",
@@ -2510,25 +2512,25 @@
      "Kosten-Zuordnung"
     ],
     "baustelle": "VT2609-B03 Karlsruhe",
-    "zeitraum": "26.11 bis 10.12"
+    "zeitraum": "26.11 bis 09.12"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Erlös B03",
-      "wert": "32 000,00 € (RE-VT2609-9003 28 000 €, 9003-N1 2 600 €, 9003-S 1 400 €)"
+      "wert": "30 600,00 € (RE-VT2609-9003 28 000 €, RE-VT2609-9003-N1 2 600 €)"
      },
      {
-      "was": "Lohn Restabbau 10.12",
-      "wert": "in Dezember, M08 und M11 je 5,5 h"
+      "was": "Lohn après le 09.12",
+      "wert": "aucun : plus une heure de chantier sur B03"
      },
      {
-      "was": "Unterkunft U02 nach 10.12",
+      "was": "Unterkunft U02 nach 09.12",
       "wert": "0,00 €"
      },
      {
-      "was": "Fuhrpark KA-VT 2603 nach 10.12",
+      "was": "Fuhrpark KA-VT 2603 nach 09.12",
       "wert": "0,00 € auf B03"
      },
      {
@@ -2542,25 +2544,25 @@
      "profil": "statistiker",
      "schirm": "rentab",
      "anker": "statistiker-rentab-analysieren",
-     "wert": "Erlös 32 000,00 €"
+     "wert": "Erlös 30 600,00 €"
     },
     {
      "profil": "statistiker",
      "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes",
-     "wert": "32 000,00 €"
+     "wert": "30 600,00 €"
     },
     {
      "profil": "gf",
      "schirm": "rentab",
      "anker": "chefin-rentab-defizit",
-     "wert": "32 000,00 €"
+     "wert": "30 600,00 €"
     },
     {
      "profil": "projektmanager",
      "schirm": "rentab",
      "anker": "pm-rentabilitaet",
-     "wert": "32 000,00 €"
+     "wert": "30 600,00 €"
     },
     {
      "profil": "statistiker",
@@ -2576,16 +2578,15 @@
     "ansicht:rentab",
     "schirm-p5:wirtschaft",
     "kette:T15",
-    "kette:T15|9"
+    "kette:T15|13"
    ],
    "nach": [
-    "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
     "2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3",
     "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
-    "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-S#woche3"
+    "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3"
    ],
    "kette": "T15",
-   "glied": 17,
+   "glied": 13,
    "maillon": "statistik-final",
    "liens": [
     "statistik › gf",
@@ -2597,7 +2598,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Statistik et la Rentabilität de B03 sont finales : Erlös 32 000 € (30 600 + 1 400), le Lohn du Restabbau en décembre, aucun coût d'Unterkunft ni de Fuhrpark après le 10.12"
+   "text": "La Statistik et la Rentabilität de B03 sont finales : Erlös 30 600 €, couvert par les deux Rechnungen du sol, plus une heure de chantier après le 09.12, aucun coût d'Unterkunft ni de Fuhrpark après"
   },
   {
    "id": "2026-12-15|projektmanager|rentab-lesen|B03#woche3",
@@ -2620,7 +2621,7 @@
     "werte": [
      {
       "was": "Erlös B03",
-      "wert": "32 000,00 €"
+      "wert": "30 600,00 €"
      },
      {
       "was": "Stand",
@@ -2633,13 +2634,13 @@
      "profil": "projektmanager",
      "schirm": "rentab",
      "anker": "pm-rentabilitaet",
-     "wert": "32 000,00 €"
+     "wert": "30 600,00 €"
     },
     {
      "profil": "statistiker",
      "schirm": "rentab",
      "anker": "statistiker-rentab-analysieren",
-     "wert": "32 000,00 €"
+     "wert": "30 600,00 €"
     }
    ],
    "kontrollen": [],
@@ -2763,7 +2764,7 @@
     "werte": [
      {
       "was": "Erlös B03",
-      "wert": "32 000,00 €"
+      "wert": "30 600,00 €"
      },
      {
       "was": "Defizit-Analyse",
@@ -2776,7 +2777,7 @@
      "profil": "gf",
      "schirm": "rentab",
      "anker": "chefin-rentab-defizit",
-     "wert": "32 000,00 €"
+     "wert": "30 600,00 €"
     },
     {
      "profil": "gf",
@@ -4593,7 +4594,7 @@
    }
   },
   {
-   "id": "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-S#woche3",
+   "id": "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-N1#woche3",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T15:30",
    "akteur": {
@@ -4606,9 +4607,9 @@
    "tor": "statistikRepository.rechnungZeitraumSetzen",
    "torOrt": "src/modules/statistik/repository.js:894",
    "eingabe": {
-    "nr": "RE-VT2609-9003-S",
-    "von": "2026-12-10",
-    "bis": "2026-12-10",
+    "nr": "RE-VT2609-9003-N1",
+    "von": "2026-12-01",
+    "bis": "2026-12-09",
     "drole": "teamleiter",
     "basis": {
      "art": "rest",
@@ -4626,7 +4627,7 @@
     "werte": [
      {
       "was": "Leistungszeitraum",
-      "wert": "unverändert 10.12 bis 10.12"
+      "wert": "unverändert 01.12 bis 09.12"
      }
     ]
    },
@@ -4653,7 +4654,7 @@
     "ansicht:rentab"
    ],
    "nach": [
-    "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-S#woche3"
+    "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-N1#woche3"
    ],
    "liens": [
     "statistik › koordination"
@@ -4664,7 +4665,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter, qui relit la fin de B03, essaie de reprendre lui-même le Leistungszeitraum de la Schlussrechnung : la Kosten-Zuordnung appartient au Statistiker, refus nommé",
+   "text": "Le Teamleiter, qui relit la fin de B03, essaie de reprendre lui-même le Leistungszeitraum du Nachtrag : la Kosten-Zuordnung appartient au Statistiker, refus nommé",
    "rezept": {
     "familie": "kosten-refus",
     "anker": [
