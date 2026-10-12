@@ -789,18 +789,22 @@ trois têtes, le banc joué seul sur arbre propre à chaque fois :
 | Tête | Résultat |
 | --- | --- |
 | `d7e24444e` (quittance 8) | **8/8 vert** |
-| `0a8d30c99` (re-dérivation de l'oracle, portes 5 et 6) | **1 rouge** |
+| `22a357bb5` (renommage `p-rolle-gf` → `p-rolle-chefin`) | **1 rouge** — l'introducteur |
+| `0a8d30c99` (re-dérivation de l'oracle, portes 5 et 6) | 1 rouge (hérité) |
 | `bb9451c96` (= `0a8d30c99` + ce document) | **1 rouge** |
 
-**`0a8d30c99` a donc introduit la régression**, et ce n'est pas ce document : `0a8d30c99` ne le
-contient pas et est déjà rouge. Le rouge est déterministe : reproduit hors suite, sur arbre
+**CORRIGÉ APRÈS COUP (voir §24) : l'introducteur est `22a357bb5`, pas `0a8d30c99`.** Mon bisect
+d'origine n'avait testé que les deux bouts et attribuait la cause au commit d'arrivée ; la
+coordination a nommé le vrai commit, et je l'ai mesuré : `22a357bb5^` rend 8/8 vert,
+`22a357bb5` rend 1 rouge. Ce n'est pas ce document non plus. Le rouge est déterministe : reproduit hors suite, sur arbre
 propre, sur deux têtes.
 
 ### Pourquoi la §22 ne pouvait pas le voir, et pourquoi sa réserve comptait
 
 La §22 mesurait le périmètre de la re-dérivation — les sept lecteurs de l'oracle — et les
 donnait tous verts, ce qu'ils sont toujours. `konversion-1-7` n'en fait pas partie : il lit les
-jours régénérés, que la re-dérivation a réécrits. La §22 disait « ce vert porte sur le périmètre
+jours, que le renommage de `22a357bb5` a réécrits (la dérivation de l'oracle n'écrit pas les
+jours v3). La §22 disait « ce vert porte sur le périmètre
 de la re-dérivation, non sur la tête entière » et refusait de signer la composition. **C'était
 la bonne prudence** : la composition aurait déclaré sain un socle qui porte 61 écarts de compte.
 
@@ -809,6 +813,33 @@ Onze minutes de suite complète ont donc acheté exactement ce qu'elles devaient
 ### Lecture pour la coordination
 
 Le socle n'est pas vert sur sa tête. Un seul rouge, déterministe, nommé, localisé à
-`0a8d30c99` : la re-dérivation a posé le compte de rôle `p-rolle-chefin` sur 61 gestes `gf` là
-où le banc exige le compte du profil. Ce n'est pas un artefact de ligne ni un littéral : c'est
-le contenu des jours. À K3, qui tient la dérivation. Rien d'autre ne retient le test.
+`22a357bb5` : le renommage de `p-rolle-gf` en `p-rolle-chefin` dans les jours du 26.11 au 02.12
+(68 occurrences, porte 4 de F) a laissé la loi du banc de K5 derrière lui. Ce n'est pas un
+artefact de ligne ni un littéral : c'est le contenu des jours. Rien d'autre ne retient le test.
+
+## 24. Correction de la §23 : l'introducteur, et la limite de mon bisect
+
+La §23 attribuait la régression de `konversion-1-7` à `0a8d30c99` et à la re-dérivation de
+l'oracle. **Les deux sont faux, et la §23 est corrigée en conséquence.** La coordination a nommé
+le vrai commit ; je l'ai mesuré avant de l'inscrire, banc joué seul sur arbre propre :
+
+| Tête | `konversion-1-7` |
+| --- | --- |
+| `22a357bb5^` (= `d7e24444e`) | **8/8 vert** |
+| `22a357bb5` — « Portes de F : le fantôme `p-rolle-gf` renommé chefin » | **1 rouge** |
+
+`git log -S 'p-rolle-chefin' d7e24444e..0a8d30c99` ne désigne que ce commit. L'introducteur est
+donc `22a357bb5` : le renommage de `p-rolle-gf` en `p-rolle-chefin` dans les jours du 26.11 au
+02.12 (68 occurrences, porte 4 de F), sans mise à jour de la loi du banc de K5. La dérivation de
+l'oracle n'écrit pas les jours v3 et n'y est pour rien ; `k7Konflikt` et le champ `kfz` restent
+les seuls faits de K3 dans cette histoire.
+
+**Ma faute de méthode, nommée pour qu'elle ne se répète pas** : un bisect sur deux têtes établit
+qu'une régression est entrée *dans un intervalle*, jamais qu'un commit précis l'a introduite. Il
+y avait des commits entre `d7e24444e` et `0a8d30c99`, et je n'en ai testé aucun avant d'écrire
+« `0a8d30c99` a donc introduit ». Le verdict mesuré était juste — le socle portait bien 61 écarts
+— mais l'imputation ne l'était pas, et elle aurait envoyé K3 chercher dans une dérivation
+innocente.
+
+Ce qui tient sans réserve : le rouge était réel, déterministe, et la composition de la §22
+l'aurait caché.
