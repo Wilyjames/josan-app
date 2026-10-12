@@ -1861,6 +1861,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .feed-scroll::-webkit-scrollbar-track{background:transparent}
 .feed-scroll::-webkit-scrollbar-thumb{background:rgba(120,132,150,.35);border-radius:8px}
 .feed-scroll::-webkit-scrollbar-thumb:hover{background:rgba(120,132,150,.55)}
+/* 12.10.2026 : une liste qui défile à l'écran s'imprime en entier. */
+@media print{.feed-scroll{max-height:none;overflow:visible}}
 /* Réseaux sociaux Josan (profil Mitarbeiter) */
 .soc-row{display:flex;flex-wrap:wrap;gap:10px}
 .soc{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;color:#fff;font-weight:800;font-size:var(--fs-md);text-decoration:none;box-shadow:0 4px 14px rgba(18,37,61,.12);transition:transform .12s,filter .12s,box-shadow .12s}
