@@ -1,0 +1,78 @@
+// ============================================================
+//  LAUF 4 · K16 · L'ANCRE DU STATUT DE TRAJET, POSÉE ET LIÉE À SON
+//  ÉNUMÉRATION (renfort conversion, 13.10.2026).
+//
+//  CE QUI L'A FAIT ÉCRIRE. 78 gestes du Drehbuch (`anwesenheit.fahrtStatusMelden`)
+//  étaient écartés de l'écran au motif, mesuré dans le code : « écrite par un
+//  setter d'état brut sans data-anker ; aucun pas ne peut s'y poser sans en
+//  inventer un ». Le bouton du Mitarbeiter existait pourtant : il n'avait pas
+//  de prise. Les ancres sont posées (App.jsx, les trois boutons du statut de
+//  trajet) ; ce banc les garde.
+//
+//  IL LIT LA SOURCE, et il le dit : la maison n'a pas de DOM au banc (ni jsdom
+//  ni happy-dom dans les dépendances), et la fonction `MA` d'App.jsx ne se rend
+//  pas sans la moitié de l'état de l'app. Ce qui se mesure ici est donc ce que
+//  l'écran ÉMET dans sa source, pas sa géométrie : les trois ancres, leur forme,
+//  l'attribut d'identité à côté, et le lien à l'énumération du code.
+//
+//  LA RÈGLE QU'IL TIENT, et c'est pour elle qu'il existe : une ancre est
+//  STABLE (pas de texte traduit, pas de chiffre, pas de valeur de donnée) et
+//  DISTINCTIVE (deux objets de la même liste ne portent pas la même prise).
+//  Le statut est une énumération du code : il entre dans l'ancre. La Schicht
+//  est une donnée : elle reste dans `data-schicht`, et le joueur vise les deux
+//  ensemble, ce que `selektorVon` accepte déjà comme sélecteur.
+// ============================================================
+import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { FAHRT_STATUS } from "../../modules/zeitbefund/einbindung.js";
+
+const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+
+describe("K16 · l'ancre du statut de trajet du Mitarbeiter", () => {
+  it("témoin : la source est bien lue, et elle porte encore les boutons du statut", () => {
+    expect(APP.length, "App.jsx n'a pas été lu").toBeGreaterThan(100000);
+    expect(APP.includes('className="anw-btns"'), "les boutons du statut de trajet ont disparu").toBe(true);
+  });
+
+  it("l'ancre est posée, et elle est construite depuis le statut (jamais écrite à la main)", () => {
+    expect(APP.includes('data-anker={"ma-anwesenheit-"+s}'),
+      "l'ancre du statut de trajet n'est plus posée sur le bouton").toBe(true);
+    // Écrite en dur, elle se désaccorderait de l'énumération au premier statut ajouté.
+    for (const st of FAHRT_STATUS) {
+      expect(APP.includes(`data-anker="ma-anwesenheit-${st}"`),
+        `l'ancre de « ${st} » est écrite en dur : elle doit venir du statut`).toBe(false);
+    }
+  });
+
+  it("l'identité de la Schicht est à CÔTÉ de l'ancre, pas dedans", () => {
+    expect(APP.includes("data-schicht={e.id}"),
+      "sans l'identité de la Schicht, l'ancre est la même sur chaque Schicht du jour").toBe(true);
+    // La donnée ne doit jamais entrer dans l'ancre elle-même.
+    expect(/data-anker=\{"ma-anwesenheit-"\+s\+/.test(APP),
+      "une valeur de donnée a été concaténée dans l'ancre").toBe(false);
+  });
+
+  it("les trois statuts de l'écran sont EXACTEMENT ceux de l'énumération du code", () => {
+    // Le bloc des boutons nomme ses statuts ; s'il en ajoutait un que
+    // `FAHRT_STATUS` ne connaît pas, l'ancre existerait pour un statut que la
+    // porte refuse, et le geste se jouerait dans le vide.
+    // On part de la POSE de l'ancre et on remonte : une fenêtre aveugle depuis
+    // le début du bloc tomberait dans le commentaire qui l'explique.
+    const i = APP.indexOf('data-anker={"ma-anwesenheit-"+s}');
+    expect(i, "la pose de l'ancre est introuvable").toBeGreaterThan(0);
+    const bloc = APP.slice(Math.max(0, i - 600), i);
+    const vus = [...bloc.matchAll(/\["([a-zäöüß]+)","[^"]*"\]/g)].map((m) => m[1]);
+    expect(vus.length, "aucun statut lu dans le bloc : la lecture a cessé de marcher").toBeGreaterThan(0);
+    expect([...vus].sort()).toEqual([...FAHRT_STATUS].sort());
+  });
+
+  it("et l'ancre ne porte ni mot traduit ni chiffre", () => {
+    for (const st of FAHRT_STATUS) {
+      const a = "ma-anwesenheit-" + st;
+      expect(/[0-9]/.test(a), `${a} porte un chiffre`).toBe(false);
+      expect(APP.includes(`tt("${a}")`), `${a} passe par le dictionnaire`).toBe(false);
+    }
+  });
+});

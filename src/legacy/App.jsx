@@ -20587,8 +20587,25 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">
+                    {/* 13.10.2026 · K16 (renfort conversion) — L'ANCRE DU STATUT DE TRAJET.
+                        Mesuré : 78 gestes du Drehbuch du LAUF 4 (anwesenheit.fahrtStatusMelden)
+                        étaient écartés de l'écran au motif « écrite par un setter d'état brut
+                        sans data-anker : aucun pas ne peut s'y poser sans en inventer un ».
+                        Le bouton existait, il n'avait pas de prise.
+                        LE STATUT ENTRE DANS L'ANCRE, la Schicht reste un attribut : « unterwegs »,
+                        « vorort » et « feierabend » sont une énumération du code, jamais traduite
+                        et jamais un chiffre (c'est ce que la règle des ancres stables demande,
+                        comme « ma-tab- »+id et « menue-eintrag- »+id). L'identité de la Schicht,
+                        elle, EST une donnée : elle ne va pas dans l'ancre, elle va dans
+                        `data-schicht`, et le joueur vise les deux ensemble, dans un seul
+                        sélecteur d'attributs, ce que `selektorVon` accepte déjà. (L'ancre
+                        n'est pas CITÉE ici : une citation en commentaire se fait prendre pour
+                        la pose elle-même, et un banc la compte deux fois.) Sans cet attribut, l'ancre
+                        serait la MÊME sur chaque Schicht du jour et le premier clic viserait
+                        une autre que celle du geste. */}
                     {[["unterwegs","🚗"],["vorort","🟢"],["feierabend","🏁"]].map(([s,ic])=>(
                       <button key={s} className={"anw"+(a&&a.st===s?" on":"")} {...gesperrt}
+                        data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}
                         onClick={()=>{if(nurLesen)return sperrHinweis();
                           // 24.09 : par la file, et par ENTREE (voir `mutiereAnwesen`).
                           mutiereAnwesen(e.id,{st:s,ts:new Date().toISOString(),name}).catch(()=>{});}}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
