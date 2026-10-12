@@ -86,7 +86,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager prolonge le Leistungszeitraum de VT2609-B03 Karlsruhe jusqu'au 10.12 : le Restabbau d'une demi-journée entre dans le projet"
+   "text": "Le Projektmanager prolonge le Leistungszeitraum de VT2609-B03 Karlsruhe jusqu'au 10.12 : le Restabbau d'une demi-journée entre dans le projet",
+   "rezept": {
+    "familie": "projekt-zeitraum-verlaengern",
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "klick": "pm-baustellen-uebernehmen"
+     }
+    ],
+    "quelle": "fiche BE|projektmanager|pm-baustellen-uebernehmen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; 2 fiches pour cette porte, choisie sur le titre « Projekte › Baustellen übernehmen (rattacher les numéros du plan) »",
+    "ankerVorschlag": [
+     "pm-baustellen-uebernehmen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3",
@@ -204,7 +217,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung pose la dernière Schicht de B03 dans le Kasten de la semaine 07.12-13.12.26 : Restabbau le 10.12 de 06:00 à 12:00, M08 en 200 ARB et M11 en 250 BAE"
+   "text": "L'Einsatzleitung pose la dernière Schicht de B03 dans le Kasten de la semaine 07.12-13.12.26 : Restabbau le 10.12 de 06:00 à 12:00, M08 en 200 ARB et M11 en 250 BAE",
+   "rezept": {
+    "familie": "letzte-schicht-setzen",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-schicht-supprimer"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; supprimer un jour de Schicht (miniature ×) »",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-schicht-supprimer"
+    ]
+   }
   },
   {
    "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
@@ -291,7 +317,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 confirme la dernière Schicht de B03 (Restabbau 06:00-12:00)"
+   "text": "M08 confirme la dernière Schicht de B03 (Restabbau 06:00-12:00)",
+   "rezept": {
+    "familie": "schicht-bestaetigen",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
@@ -378,7 +420,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11 confirme la dernière Schicht de B03 (Restabbau 06:00-12:00)"
+   "text": "M11 confirme la dernière Schicht de B03 (Restabbau 06:00-12:00)",
+   "rezept": {
+    "familie": "schicht-bestaetigen",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|fahrgemeinschaft|fg-bestaetigen|B03-restabbau#woche3",
@@ -479,7 +537,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrgemeinschaft confirme le dernier trajet de B03 après les deux confirmations : M11 conduit KA-VT 2603, M08 monte au Sammelplatz"
+   "text": "La Fahrgemeinschaft confirme le dernier trajet de B03 après les deux confirmations : M11 conduit KA-VT 2603, M08 monte au Sammelplatz",
+   "rezept": {
+    "familie": "fg-bestaetigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|mitarbeiter|fg-ich-komme|B03-M08#woche3",
@@ -566,8 +640,14 @@
    "text": "M08 répond « Ich komme » à la Fahrgemeinschaft du Restabbau ; la conductrice M11 reçoit l'avis",
    "rezept": {
     "familie": "fg-ich-komme",
-    "anker": [
-     "mitarbeiter-fahrgemeinschaft",
+    "schirm": "ma:profil",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-fahrgemeinschaft"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-fahrgemeinschaft de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
      "mitarbeiter-fahrgemeinschaft"
     ]
    }
@@ -660,7 +740,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Material sort 2 × VT2609 Funkgerät pour le Restabbau de B03, au nom de M11, par QR"
+   "text": "Le Material sort 2 × VT2609 Funkgerät pour le Restabbau de B03, au nom de M11, par QR",
+   "rezept": {
+    "familie": "ausgabe-funk-abbau",
+    "schirm": "matverfolgung",
+    "schritte": [
+     {
+      "klick": "material-ma-mitnehmen"
+     }
+    ],
+    "quelle": "fiche BE|material|material-ma-mitnehmen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; 7 fiches pour cette porte, choisie sur le titre « Mitarbeiter › Material ; « ➡ Mitnehmen » (scan QR pour prendre) »",
+    "ankerVorschlag": [
+     "material-ma-mitnehmen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|master|diagnose-pruefungen|nacht#woche3",
@@ -974,7 +1067,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T11 continue : le Digest de la troisième semaine et les Ziele de décembre (B03 clos sans reste, B08 démarré, embauche faite)"
+   "text": "T11 continue : le Digest de la troisième semaine et les Ziele de décembre (B03 clos sans reste, B08 démarré, embauche faite)",
+   "rezept": {
+    "familie": "ziele-dezember",
+    "schirm": "ziele",
+    "schritte": [
+     {
+      "klick": "teamleiter-ziel-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-ziel-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; aucune fiche sous le profil gf, celle du profil teamleiter est prise",
+    "ankerVorschlag": [
+     "teamleiter-ziel-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|gf|ziel-dezember|B08#woche3",
@@ -1045,7 +1151,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung pose le deuxième Ziel de décembre : B08 démarre le 14.12"
+   "text": "La Geschäftsführung pose le deuxième Ziel de décembre : B08 démarre le 14.12",
+   "rezept": {
+    "familie": "ziel-dezember",
+    "schirm": "ziele",
+    "schritte": [
+     {
+      "klick": "teamleiter-ziel-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-ziel-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; aucune fiche sous le profil gf, celle du profil teamleiter est prise",
+    "ankerVorschlag": [
+     "teamleiter-ziel-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|gf|ziel-dezember|M16#woche3",
@@ -1116,7 +1235,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung pose le troisième Ziel de décembre : l'embauche complète avant le 14.12"
+   "text": "La Geschäftsführung pose le troisième Ziel de décembre : l'embauche complète avant le 14.12",
+   "rezept": {
+    "familie": "ziel-dezember",
+    "schirm": "ziele",
+    "schritte": [
+     {
+      "klick": "teamleiter-ziel-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-ziel-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; aucune fiche sous le profil gf, celle du profil teamleiter est prise",
+    "ankerVorschlag": [
+     "teamleiter-ziel-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|kraftstoff|leitstand-lesen|morgen#woche3",
@@ -1499,7 +1631,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T11 continue : le Teamleiter pose les Aufgaben de l'arrivée de la nouvelle personne pour Verwaltung, Lohn, Einsatzleitung et Fuhrpark"
+   "text": "T11 continue : le Teamleiter pose les Aufgaben de l'arrivée de la nouvelle personne pour Verwaltung, Lohn, Einsatzleitung et Fuhrpark",
+   "rezept": {
+    "familie": "onboarding-aufgaben",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "klick": "teamleiter-aufgabe-zuweisen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-zuweisen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-lohn#woche3",
@@ -1571,7 +1716,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Aufgabe du Lohn pour l'arrivée de M16"
+   "text": "Aufgabe du Lohn pour l'arrivée de M16",
+   "rezept": {
+    "familie": "onboarding-aufgabe",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "klick": "teamleiter-aufgabe-zuweisen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-zuweisen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3",
@@ -1643,7 +1801,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Aufgabe de l'Einsatzleitung pour l'arrivée de M16"
+   "text": "Aufgabe de l'Einsatzleitung pour l'arrivée de M16",
+   "rezept": {
+    "familie": "onboarding-aufgabe",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "klick": "teamleiter-aufgabe-zuweisen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-zuweisen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|teamleiter|onboarding-aufgabe|KA-VT2603#woche3",
@@ -1715,7 +1886,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Aufgabe du Fuhrpark pour B08"
+   "text": "Aufgabe du Fuhrpark pour B08",
+   "rezept": {
+    "familie": "onboarding-aufgabe",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "klick": "teamleiter-aufgabe-zuweisen"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-zuweisen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3",
@@ -1859,7 +2043,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 150 SA à 58 €/h"
+   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 150 SA à 58 €/h",
+   "rezept": {
+    "familie": "katalog-preis",
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "klick": "pm-katalog-preis"
+     }
+    ],
+    "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "pm-katalog-preis"
+    ]
+   }
   },
   {
    "id": "2026-12-10|projektmanager|katalog-preis|FSG-175#woche3",
@@ -1930,7 +2127,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 175 SA W à 60 €/h"
+   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 175 SA W à 60 €/h",
+   "rezept": {
+    "familie": "katalog-preis",
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "klick": "pm-katalog-preis"
+     }
+    ],
+    "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "pm-katalog-preis"
+    ]
+   }
   },
   {
    "id": "2026-12-10|projektmanager|katalog-preis|FSG-200#woche3",
@@ -2001,7 +2211,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 200 ARB à 52 €/h"
+   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 200 ARB à 52 €/h",
+   "rezept": {
+    "familie": "katalog-preis",
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "klick": "pm-katalog-preis"
+     }
+    ],
+    "quelle": "fiche BE|projektmanager|pm-katalog-preis de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "pm-katalog-preis"
+    ]
+   }
   },
   {
    "id": "2026-12-10|projektmanager|projekt-anlegen|B08#woche3",
@@ -2110,7 +2333,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager crée le Projekt « VT2609-B08 Heidelberg » chez VT2609 FSG GmbH Südwest : Projekt-Nr VT2609-B08, A-Nummer A9001008, Zeitraum 14.12 au 18.12.2026, budget 24 000 €"
+   "text": "Le Projektmanager crée le Projekt « VT2609-B08 Heidelberg » chez VT2609 FSG GmbH Südwest : Projekt-Nr VT2609-B08, A-Nummer A9001008, Zeitraum 14.12 au 18.12.2026, budget 24 000 €",
+   "rezept": {
+    "familie": "projekt-anlegen",
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "klick": "pm-projekt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|projektmanager|pm-projekt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "pm-projekt-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
@@ -2191,7 +2427,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M02, sans chantier cette semaine, demande son Urlaub de fin d'année du 21.12 au 31.12"
+   "text": "M02, sans chantier cette semaine, demande son Urlaub de fin d'année du 21.12 au 31.12",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+    "ankerVorschlag": [
+     "mitarbeiter-urlaub"
+    ]
+   }
   },
   {
    "id": "2026-12-10|projektmanager|machbarkeit-variante|B08#woche3",
@@ -2417,7 +2666,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T5 continue : M09 demande un Vorschuss de 250 € en décembre"
+   "text": "T5 continue : M09 demande un Vorschuss de 250 € en décembre",
+   "rezept": {
+    "familie": "vorschuss-antrag",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-vorschuss"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-vorschuss de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Anträge › 💶 Vorschuss beantragen »",
+    "ankerVorschlag": [
+     "mitarbeiter-vorschuss"
+    ]
+   }
   },
   {
    "id": "2026-12-10|mitarbeiter|vorschuss-zweiter|M09#woche3",
@@ -3301,7 +3563,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung constate la Durchführung de la dernière Schicht de B03 (M08 et M11, 06:00-12:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la dernière Schicht de B03 (M08 et M11, 06:00-12:00)",
+   "rezept": {
+    "familie": "durchfuehrung-feststellen",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-durch-nicht-durchgefuehrt"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Durchführung ; « Nicht durchgeführt » (Schicht non payée, motif obligatoire) »",
+    "ankerVorschlag": [
+     "einsatzleiter-durch-nicht-durchgefuehrt"
+    ]
+   }
   },
   {
    "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3",
@@ -3392,7 +3667,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T1 continue : la Zeiterfassung rend pour la dernière Schicht de M08 sur B03 le même Soll, le même Ist (5,5 h nettes) et un écart nul, comme la Durchführung"
+   "text": "T1 continue : la Zeiterfassung rend pour la dernière Schicht de M08 sur B03 le même Soll, le même Ist (5,5 h nettes) et un écart nul, comme la Durchführung",
+   "rezept": {
+    "familie": "zeiterfassung-abbau",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-praesenz-kontrolle"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-praesenz-kontrolle de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Durchführung › Präsenz-Kontrolle ; Plan ⇄ Realität »",
+    "ankerVorschlag": [
+     "einsatzleiter-praesenz-kontrolle"
+    ]
+   }
   },
   {
    "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M11#woche3",
@@ -3481,7 +3769,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung pose l'Ist de M11 pour le Restabbau : 5,5 h nettes, écart nul"
+   "text": "L'Einsatzleitung pose l'Ist de M11 pour le Restabbau : 5,5 h nettes, écart nul",
+   "rezept": {
+    "familie": "zeiterfassung-abbau",
+    "schirm": "cockpit",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-cockpit-ist-zeiten"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Cockpit ; bestätigen/ablehnen des Ist-Zeiten hors tolérance »",
+    "ankerVorschlag": [
+     "einsatzleiter-cockpit-ist-zeiten"
+    ]
+   }
   },
   {
    "id": "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3",
@@ -3573,8 +3877,15 @@
    "text": "M11 rend les 2 × VT2609 Funkgerät du Restabbau, intacts, photo",
    "rezept": {
     "familie": "rueckgabe-einreichen",
-    "anker": [
-     "material-ma-mein-verlauf"
+    "schirm": "ma:material",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-material-zurueck"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-material-zurueck de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-material-zurueck"
     ]
    }
   },
@@ -3679,7 +3990,20 @@
    },
    "text": "La Verwaltung embauche par l'app : nouvelle fiche « Nadia Schäfer », Personal-Nr P-VT2609-M16, fonctions 150 SA et 200 ARB, vollzeit_168, Steuerklasse 1, Eintritt 14.12.2026, Startpunkt Pirmasenser Str. 12, 67655 Kaiserslautern",
    "torImSweep": false,
-   "torSchreiber": "App.mutiereStammdaten"
+   "torSchreiber": "App.mutiereStammdaten",
+   "rezept": {
+    "familie": "mitarbeiter-anlegen",
+    "schirm": "stamm",
+    "schritte": [
+     {
+      "klick": "verwaltung-stamm-nouveau-mitarbeiter"
+     }
+    ],
+    "quelle": "fiche BE|verwaltung|verwaltung-stamm-nouveau-mitarbeiter de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "verwaltung-stamm-nouveau-mitarbeiter"
+    ]
+   }
   },
   {
    "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
@@ -3912,7 +4236,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrgemeinschaft constate que le dernier trajet de B03 a eu lieu : l'économie estimée devient réelle"
+   "text": "La Fahrgemeinschaft constate que le dernier trajet de B03 a eu lieu : l'économie estimée devient réelle",
+   "rezept": {
+    "familie": "fg-durchgefuehrt",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-durchgefuehrt"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-durchgefuehrt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme"
+   }
   },
   {
    "id": "2026-12-10|verwaltung|pflichten-deckung|M16#woche3",
@@ -4066,7 +4400,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Material accepte la Rückgabe ; la Materialverfolgung de B03 ne porte plus aucun article dehors : l'Eigentum de B03 est soldé, Josan comme Fremdfirma"
+   "text": "Le Material accepte la Rückgabe ; la Materialverfolgung de B03 ne porte plus aucun article dehors : l'Eigentum de B03 est soldé, Josan comme Fremdfirma",
+   "rezept": {
+    "familie": "rueckgabe-entscheiden",
+    "schirm": "matverfolgung",
+    "schritte": [
+     {
+      "klick": "material-rueckgabe-freigeben"
+     }
+    ],
+    "quelle": "fiche BE|material|material-rueckgabe-freigeben de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; 2 fiches pour cette porte, choisie sur le titre « QR-Verfolgung › Prüfung ; « ✓ Freigeben » (une Rückgabe soumise par un Mitarbeiter) »",
+    "ankerVorschlag": [
+     "material-rueckgabe-freigeben"
+    ]
+   }
   },
   {
    "id": "2026-12-10|material|bestand-radar|dezember#woche3",
@@ -4305,7 +4652,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Fuhrpark clôt au 10.12 la période de KA-VT 2603 (Pritsche Karlsruhe, M11) sur B03 ; le Rückgabe-Protokoll est signé : le véhicule est libéré"
+   "text": "Le Fuhrpark clôt au 10.12 la période de KA-VT 2603 (Pritsche Karlsruhe, M11) sur B03 ; le Rückgabe-Protokoll est signé : le véhicule est libéré",
+   "rezept": {
+    "familie": "fahrzeug-freigeben",
+    "schirm": "fzzuord",
+    "schritte": [
+     {
+      "klick": "fuhrpark-periode-bearbeiten"
+     }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-periode-bearbeiten de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fuhrpark-periode-bearbeiten"
+    ]
+   }
   },
   {
    "id": "2026-12-10|einsatzleiter|fuhrpark-lesen|KA-VT2603#woche3",
@@ -4507,7 +4867,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Lohn pose le Grundlohn de M16 à 40,80 € à date d'effet du 14.12"
+   "text": "Le Lohn pose le Grundlohn de M16 à 40,80 € à date d'effet du 14.12",
+   "rezept": {
+    "familie": "konditionen-setzen",
+    "schirm": "loehne",
+    "schritte": [
+     {
+      "klick": "lohn-stundenloehne"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-stundenloehne de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme"
+   }
   },
   {
    "id": "2026-12-10|lnb|ln-anfordern|B03#woche3",
@@ -4599,7 +4969,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management réclame à M11 (Sakra) le dernier Leistungsnachweis de B03, du 01.12 au 10.12"
+   "text": "Le LN-Management réclame à M11 (Sakra) le dernier Leistungsnachweis de B03, du 01.12 au 10.12",
+   "rezept": {
+    "familie": "ln-anfordern",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-sakra-anschreiben"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-sakra-anschreiben de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Leistungsnachweise › Écrire au Sakra / Relancer tous les manquants »",
+    "ankerVorschlag": [
+     "lnb-sakra-anschreiben"
+    ]
+   }
   },
   {
    "id": "2026-12-10|lohn|aufgabe-erledigt|M16#woche3",
@@ -4868,7 +5251,24 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Unterkunft pose l'Auszug de M08 et M11 du logement VT2609-U02 Karlsruhe au 10.12 : les deux lits redeviennent libres"
+   "text": "L'Unterkunft pose l'Auszug de M08 et M11 du logement VT2609-U02 Karlsruhe au 10.12 : les deux lits redeviennent libres",
+   "rezept": {
+    "familie": "auszug",
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-belegung-datum"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-belegung-datum de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour) »",
+    "ankerVorschlag": [
+     "unterkunft-belegung-datum"
+    ]
+   }
   },
   {
    "id": "2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3",
@@ -4951,7 +5351,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Unterkunft termine au 10.12 la Zuordnung de VT2609-U02 à B03 : aucun loyer de U02 ne tombe plus sur B03 après ce jour"
+   "text": "L'Unterkunft termine au 10.12 la Zuordnung de VT2609-U02 à B03 : aucun loyer de U02 ne tombe plus sur B03 après ce jour",
+   "rezept": {
+    "familie": "zuordnung-beenden",
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "klick": "unterkunft-zuordnung-beenden"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zuordnung-beenden de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "unterkunft-zuordnung-beenden"
+    ]
+   }
   },
   {
    "id": "2026-12-10|unterkunft|leerstand|U01-U03-U04#woche3",
@@ -5339,7 +5755,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M06, sans chantier, écrit à la Lohnbuchhaltung au sujet de sa Krankmeldung du 30.11 dans la paie de novembre"
+   "text": "M06, sans chantier, écrit à la Lohnbuchhaltung au sujet de sa Krankmeldung du 30.11 dans la paie de novembre",
+   "rezept": {
+    "familie": "chat-lohn",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-schicht de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Chat › Team-Chat par Schicht (groupe et privé) »",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "id": "2026-12-10|gf|urlaub-entscheiden|M02#woche3",
