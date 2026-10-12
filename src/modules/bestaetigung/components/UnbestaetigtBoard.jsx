@@ -259,20 +259,43 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     } finally { setBusy(false); }
   };
 
-  // ---- 2) Erfassen du retour WhatsApp (file de validation, RIEN d'appliqué)
+  // ---- 2) Erfassen du retour WhatsApp, appliqué tout de suite
+  // ------------------------------------------------------------
+  //  12.10.2026 — Wilfrid, en urgence : « quand l'Einsatzleiter veut bestätigen
+  //  manuellement la Schicht, on lui demande d'attendre la décision de
+  //  l'Einsatzleitung ». La saisie posait le retour dans la file et
+  //  répondait « wartet auf Validierung durch die Einsatzleitung » — à
+  //  l'Einsatzleitung elle-même : `rueckmeldungErfassen` et
+  //  `rueckmeldungValidieren` exigent le MÊME domaine (`bestaetigung`), donc
+  //  celui qui saisit est toujours celui qui validerait. Le nom restait
+  //  rouge jusqu'à un second clic que personne ne comprenait.
+  //  La saisie VALIDE donc dans la foulée, sous le même nom : les deux lignes
+  //  du Verlauf restent (erfasst, validiert), le vert vient des impacts de la
+  //  commande comme pour `validiere`. La file ne garde que les retours déjà
+  //  en attente d'avant ce jour.
+  // ------------------------------------------------------------
   const erfasse = async (name, umfang, antwort, schichtKey) => {
     if (busy) return;
     setBusy(true);
     try {
-      // S38 : la surcharge voyage avec le rôle — la porte juge la MÊME chose
-      // que l'écran, sinon l'un ouvre ce que l'autre refuse.
-      await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung: neueRueckmeldung({
+      const rueckmeldung = neueRueckmeldung({
         tag: week.tag, name, umfang, schichtKey: schichtKey || null, antwort,
         // §3.4 : sur une Schicht passée le motif vaut pour un accord comme
         // pour un refus — il dit pourquoi c'est inscrit après coup.
-        grund: grund.trim() || null, quelle, erfasstVon: wer }) });
+        grund: grund.trim() || null, quelle, erfasstVon: wer });
+      // S38 : la surcharge voyage avec le rôle — la porte juge la MÊME chose
+      // que l'écran, sinon l'un ouvre ce que l'autre refuse.
+      await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung });
+      const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
+        week, drole, schreibRechte, id: rueckmeldung.id, entschiedenVon: wer });
       setErfassenFuer(null); setGrund("");
-      toast(tt("Rückmeldung erfasst — wartet auf Validierung durch die Einsatzleitung"));
+      if (res) {
+        projiziere(name, auswirkungen);
+        const ueber = (res.uebersprungen || []).length;
+        toast(`${tt("Erfasst — gilt sofort und fließt in die Planung ein")} · ${name} · `
+          + `${res.angewendet.length} ${tt("Schichten übernommen")}`
+          + (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
+      }
       ub.refresh();
     } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
   };
@@ -470,7 +493,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             // c'est elle qui devra chercher le remplaçant.
             const sperrtAblehnen = busy || fehltGrund;
             return (<div className="ub-erf">
-              <div className="ub-erf-h">{tt("Antwort des Mitarbeiters übernehmen")} — {tt("wartet danach auf Validierung durch die Einsatzleitung")}</div>
+              <div className="ub-erf-h">{tt("Antwort des Mitarbeiters übernehmen")}</div>
               <div className="ub-erf-row">
                 <label className="ub-erf-q">{tt("Quelle")}
                   <JosanWahl className="inp" value={quelle} disabled={busy}
