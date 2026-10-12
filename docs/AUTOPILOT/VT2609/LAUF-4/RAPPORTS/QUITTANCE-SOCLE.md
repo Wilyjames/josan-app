@@ -755,3 +755,141 @@ La décision de Wilfrid est appliquée et mesurée : **le socle est sain sans r�
 Des 6 fichiers et 9 essais rouges de la 1re quittance, il ne reste rien. Huit quittances, une
 carte des rouges et cinq contrôles ciblés y ont mené, sans qu'une seule ligne de code soit
 touchée depuis ce poste.
+
+## 23. Quittance 9 — tête `bb9451c96` : **la composition aurait signé un socle qui porte une régression**
+
+Passage complet unique, demandé pour obtenir un vert **sans composition**. Arbre vérifié à
+0 modif, build fait, `npm ci` exit 0. Tête réelle `bb9451c96` (21:24:59), dont le diff depuis
+`0a8d30c99` ne touche **qu'un seul fichier** : ce relevé lui-même (152 insertions), vérifié
+avant la mesure.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **1 rouge, 2239 verts, 3 sautés** (2243) |
+| Essais | **1 rouge, 31 454 verts, 9 sautés** (31 464) |
+| Durée | 703,15 s |
+
+### Le rouge est nouveau, et il ne serait jamais apparu sans ce passage
+
+`src/__tests__/lauf4/konversion-1-7.test.js` ⑥ — « le compte qui joue est celui du profil ;
+chaque lecteur lit par une ancre que l'app écrit » — rend **61 écarts** là où le banc en attend
+zéro. Les gestes de la Geschäftsführung portent le compte de rôle au lieu du compte du profil :
+
+```
+2026-11-26|gf|digest-lesen|morgen#v3 : p-rolle-chefin
+2026-11-26|gf|ziele-setzen|20#v3 : p-rolle-chefin
+2026-11-26|gf|vorschuss-entscheiden|M01#v3 : p-rolle-chefin
+… 61 au total
+```
+
+Ce fichier était **vert aux quittances 6, 7 et 8**, vérifié dans leurs rapports JSON. Bisect sur
+trois têtes, le banc joué seul sur arbre propre à chaque fois :
+
+| Tête | Résultat |
+| --- | --- |
+| `d7e24444e` (quittance 8) | **8/8 vert** |
+| `22a357bb5` (renommage `p-rolle-gf` → `p-rolle-chefin`) | **1 rouge** — l'introducteur |
+| `0a8d30c99` (re-dérivation de l'oracle, portes 5 et 6) | 1 rouge (hérité) |
+| `bb9451c96` (= `0a8d30c99` + ce document) | **1 rouge** |
+
+**CORRIGÉ APRÈS COUP (voir §24) : l'introducteur est `22a357bb5`, pas `0a8d30c99`.** Mon bisect
+d'origine n'avait testé que les deux bouts et attribuait la cause au commit d'arrivée ; la
+coordination a nommé le vrai commit, et je l'ai mesuré : `22a357bb5^` rend 8/8 vert,
+`22a357bb5` rend 1 rouge. Ce n'est pas ce document non plus. Le rouge est déterministe : reproduit hors suite, sur arbre
+propre, sur deux têtes.
+
+### Pourquoi la §22 ne pouvait pas le voir, et pourquoi sa réserve comptait
+
+La §22 mesurait le périmètre de la re-dérivation — les sept lecteurs de l'oracle — et les
+donnait tous verts, ce qu'ils sont toujours. `konversion-1-7` n'en fait pas partie : il lit les
+jours, que le renommage de `22a357bb5` a réécrits (la dérivation de l'oracle n'écrit pas les
+jours v3). La §22 disait « ce vert porte sur le périmètre
+de la re-dérivation, non sur la tête entière » et refusait de signer la composition. **C'était
+la bonne prudence** : la composition aurait déclaré sain un socle qui porte 61 écarts de compte.
+
+Onze minutes de suite complète ont donc acheté exactement ce qu'elles devaient acheter.
+
+### Lecture pour la coordination
+
+Le socle n'est pas vert sur sa tête. Un seul rouge, déterministe, nommé, localisé à
+`22a357bb5` : le renommage de `p-rolle-gf` en `p-rolle-chefin` dans les jours du 26.11 au 02.12
+(68 occurrences, porte 4 de F) a laissé la loi du banc de K5 derrière lui. Ce n'est pas un
+artefact de ligne ni un littéral : c'est le contenu des jours. Rien d'autre ne retient le test.
+
+## 24. Correction de la §23 : l'introducteur, et la limite de mon bisect
+
+La §23 attribuait la régression de `konversion-1-7` à `0a8d30c99` et à la re-dérivation de
+l'oracle. **Les deux sont faux, et la §23 est corrigée en conséquence.** La coordination a nommé
+le vrai commit ; je l'ai mesuré avant de l'inscrire, banc joué seul sur arbre propre :
+
+| Tête | `konversion-1-7` |
+| --- | --- |
+| `22a357bb5^` (= `d7e24444e`) | **8/8 vert** |
+| `22a357bb5` — « Portes de F : le fantôme `p-rolle-gf` renommé chefin » | **1 rouge** |
+
+`git log -S 'p-rolle-chefin' d7e24444e..0a8d30c99` ne désigne que ce commit. L'introducteur est
+donc `22a357bb5` : le renommage de `p-rolle-gf` en `p-rolle-chefin` dans les jours du 26.11 au
+02.12 (68 occurrences, porte 4 de F), sans mise à jour de la loi du banc de K5. La dérivation de
+l'oracle n'écrit pas les jours v3 et n'y est pour rien ; `k7Konflikt` et le champ `kfz` restent
+les seuls faits de K3 dans cette histoire.
+
+**Ma faute de méthode, nommée pour qu'elle ne se répète pas** : un bisect sur deux têtes établit
+qu'une régression est entrée *dans un intervalle*, jamais qu'un commit précis l'a introduite. Il
+y avait des commits entre `d7e24444e` et `0a8d30c99`, et je n'en ai testé aucun avant d'écrire
+« `0a8d30c99` a donc introduit ». Le verdict mesuré était juste — le socle portait bien 61 écarts
+— mais l'imputation ne l'était pas, et elle aurait envoyé K3 chercher dans une dérivation
+innocente.
+
+Ce qui tient sans réserve : le rouge était réel, déterministe, et la composition de la §22
+l'aurait caché.
+
+## 25. Quittance 10 — tête `cddcb027d` : un rouge réparé, un rouge nouveau
+
+Passage complet unique, arbre vérifié à 0 modif, build fait, `npm ci` exit 0, lock inchangé.
+Tête réelle `cddcb027d` (21:39:34, « Porte 5, section 5 : les 95 fiches FIT »).
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **1 rouge, 2241 verts, 3 sautés** (2245) |
+| Essais | **1 rouge, 31 473 verts, 9 sautés** (31 483) |
+| Durée | 687,37 s |
+
+`konversion-1-7` est **réparé** : le correctif `24835ed67` (la loi du banc apprend que le profil
+`gf` joue sous `p-rolle-chefin`) tient, le fichier ne figure plus parmi les rouges.
+
+### Le rouge nouveau : une couleur hors thème
+
+`src/modules/koordination/__tests__/d1-entscheidungsfeld-21-09-ac23.test.jsx` ④ — « le sombre
+est complet, et aucune couleur n'est écrite hors du thème » :
+
+```
+couleurs en dur dans le bloc D1 : #13233A, #8A5119, #D9A05B
+```
+
+Ce banc était **vert à la quittance 9** (21 essais, 0 rouge), vérifié dans son rapport JSON.
+
+### Imputation, cette fois mesurée commit par commit
+
+`git log -S` sur chacune des trois couleurs désigne un seul commit, `d0f57782e` (« Phase D ·
+`.pet` et `.ef-offen`, et de 14 groupes sous le seuil il en reste 4 »), et elles vivent dans
+`src/styles.js`. Confirmé par mesure, banc joué seul sur arbre propre :
+
+| Tête | `d1-entscheidungsfeld` |
+| --- | --- |
+| `d0f57782e^` (= `6195ae73e`) | **21/21 vert** |
+| `d0f57782e` — Phase D de M6 | **1 rouge** |
+| `e8854f83e` — le merge de M6 au socle | **1 rouge** |
+
+L'introducteur est donc `d0f57782e`, dans la phase D de l'harmonie de M6, entré au socle par le
+merge `e8854f83e`. Trois couleurs ont été écrites en dur dans `src/styles.js` au lieu de passer
+par les jetons du thème. Même famille que les deux rouges de charte de la §20 (`wortlaut-266`),
+réparés en disant la prose sans porter de valeurs : ici les valeurs sont dans le code, pas dans
+un commentaire.
+
+### Lecture pour la coordination
+
+Un seul rouge sur 31 483 essais, déterministe, localisé au commit près et à la ligne près. Ce
+n'est pas un artefact en retard : c'est du code qui contourne le thème. À M6, qui tient
+l'harmonie. Tout le reste est vert, `konversion-1-7` compris.
