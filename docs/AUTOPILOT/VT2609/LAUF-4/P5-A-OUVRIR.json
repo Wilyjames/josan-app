@@ -714,7 +714,22 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/components/GlobalSearch.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "le clic a NAVIGUE (/datencenter → /unterkunft) : il change d'ecran au lieu d'ouvrir un volet"
+    "vu": "le clic a NAVIGUE (/datencenter → /unterkunft) : il change d'ecran au lieu d'ouvrir un volet",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l ancre. « schale-suche » est la recherche de la COQUE (modale globale), pas celle du Datencenter : GlobalSearch.jsx:95, montee par App.jsx:5567 sur l etat « sucheOpen ». Cela explique le « clic a NAVIGUE /datencenter vers /unterkunft » : un resultat de la recherche globale emmene ailleurs, il n ouvre aucun volet du Datencenter.",
+     "vrai_producteur": "les trois regards sont une barre d onglets du Datencenter : DatencenterView.jsx:400 « datencenter.blicke » (role=tablist), et un BlickTab par regard aux lignes 404 (dokumente), 405 (dossiers), 407 (situationen).",
+     "vraie_ouverture": {
+      "hote": "datencenter",
+      "tor": "datencenter.blicke",
+      "panneau": "datencenter.blick.dokumente | .dossiers | .situationen"
+     },
+     "reste_a_prouver_a_l_ecran": "lire « datencenter.blicke » a l arrivee sur le Datencenter, puis le regard choisi.",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -765,7 +780,22 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « dossiers.tor » n'est pas sur l'hote « datencenter »"
+    "vu": "l'ancre « dossiers.tor » n'est pas sur l'hote « datencenter »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l ancre ET l hote. « dossiers.tor » est le TIROIR de la coque : App.jsx:5635, un <aside className=\"jd-tiroir\"> qui n apparait que si « !smartDossier && dossierStapel » (pose par App.jsx:4810 quand o.art===\"dossiers\"). Il ne vit pas sur le Datencenter, d ou « l ancre n est pas sur l hote ».",
+     "vrai_producteur": "les dossiers par objet du Datencenter sont le REGARD « dossiers » : DatencenterView.jsx:405 (BlickTab b=\"dossiers\", ancre « datencenter.blick.dossiers »), dont le contenu est monte en 411 par <DatencenterDossiers>.",
+     "vraie_ouverture": {
+      "hote": "datencenter",
+      "tor": "datencenter.blick.dossiers",
+      "panneau": "le contenu de DatencenterDossiers, monte en DatencenterView.jsx:411"
+     },
+     "reste_a_prouver_a_l_ecran": "cliquer le regard « dossiers » sur le Datencenter et lire le contenu arrive. ATTENTION : ne pas confondre avec le tiroir « dossiers.tor » de la coque, qui est un autre ecran.",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -850,7 +880,22 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/components/UnterwegsLeiste.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « ln-unterwegs-schicht » n'est pas sur l'hote « auditmappe »"
+    "vu": "l'ancre « ln-unterwegs-schicht » n'est pas sur l'hote « auditmappe »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l hote. « auditmappe » est l ecran du QM ; ce P5 est un ecran de MITARBEITER (son profil le dit : [mitarbeiter]). L hote venait du titre de l inventaire, ou le mot « Mappe » a ete lu comme l Audit-Mappe.",
+     "vrai_producteur": "chaine a trois etages : App.jsx:19643 monte <SakraMappe> sous « tab===\"heute\" && !maDokId » (l onglet du jour du Mitarbeiter) ; SakraMappe.jsx:139 monte <UnterwegsLeiste> ; l ancre « ln-unterwegs-schicht » est posee par UnterwegsLeiste.jsx:72.",
+     "vraie_ouverture": {
+      "hote": "l ecran du Mitarbeiter, onglet « heute » (atteint en developpement par ?dev=ma&mid=<id>)",
+      "tor": "aucun pas a jouer : la bande est rendue avec l onglet heute",
+      "panneau": "ln-unterwegs-schicht"
+     },
+     "reste_a_prouver_a_l_ecran": "sous ?dev=ma, lire « ln-unterwegs-schicht » sur l onglet heute. Master ne voit JAMAIS cet ecran : c est pourquoi le premier essai ne pouvait pas le trouver.",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -874,7 +919,22 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/components/MaDokument.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « ma-dokument » n'est pas sur l'hote « dokumente »"
+    "vu": "l'ancre « ma-dokument » n'est pas sur l'hote « dokumente »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l hote. « dokumente » est l ecran de la Verwaltung ; ce P5 est un ecran de MITARBEITER. De plus l ancre proposee « ma-dokument » est celle du PANNEAU (trois fois dans MaDokument.jsx, l. 70, 209 et 464), pas celle de sa porte.",
+     "vrai_producteur": "App.jsx:19677 : « tab===\"heute\" && maDokId » monte <div data-anker=\"ma-dokument-tor\"><MaDokument ...>. La porte est donc « ma-dokument-tor », et le pas qui l ouvre est onOeffnen=setMaDokId, c est-a-dire choisir un document dans la liste du jour ; SakraMappe s efface au meme moment (elle est rendue sous « !maDokId »).",
+     "vraie_ouverture": {
+      "hote": "l ecran du Mitarbeiter, onglet « heute » (?dev=ma&mid=<id>)",
+      "tor": "ma-dokument-tor",
+      "panneau": "ma-dokument"
+     },
+     "reste_a_prouver_a_l_ecran": "sous ?dev=ma, choisir un document du jour, puis lire « ma-dokument-tor » et « ma-dokument ».",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -894,7 +954,22 @@
     "force_de_la_correspondance": "forte",
     "mesuree_a_l_ecran": false,
     "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
-    "vu": "l'ancre « pflichten.wirt » n'est pas sur l'hote « dokumente »"
+    "vu": "l'ancre « pflichten.wirt » n'est pas sur l'hote « dokumente »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l hote. « dokumente » est faux : la porte est posee par la VERWALTUNG, VerwaltungBereich.jsx:1182 (<div data-anker=\"pflichten.wirt\">).",
+     "vrai_producteur": "le module le dit lui-meme, et c est une regle du registre : src/modules/pflichten/anker.js:50 a 56 ecrit que « pflichten.wirt N EST PAS » une ancre de lecture, « c est l ancre de la PORTE, posee par l hote (VerwaltungBereich.jsx) et non par cette lecture : le juge du registre interdit qu une meme ancre serve des deux cotes ». L ancre du PANNEAU est « pflichten.deckung », PflichtenDeckung.jsx:158.",
+     "vraie_ouverture": {
+      "hote": "verwaltung",
+      "tor": "pflichten.wirt",
+      "panneau": "pflichten.deckung"
+     },
+     "reste_a_prouver_a_l_ecran": "sur la Verwaltung, jouer « pflichten.wirt » et lire « pflichten.deckung ». La ligne portait deja « dokumente + pflichten.wirt » comme ouverture resolue : l ancre etait juste, l hote non.",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    },
    "candidat_faible": {
     "anker": "datencenter.dossiers.deckung",
@@ -930,7 +1005,24 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « wochenplan.karte » n'est pas sur l'hote « stamm »"
+    "vu": "l'ancre « wochenplan.karte » n'est pas sur l'hote « stamm »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l ancre ET l hote, et plus profondement la nature de la chose : ce n est PAS un ecran. « wochenplan.karte » appartient au plan ; « stamm » ne monte rien de tout cela.",
+     "vrai_producteur": "Erfahrung est une SECTION ENCASTREE, pas une vue : <ErfahrungAbschnitt bereich=...> est monte a TROIS endroits, chacun avec son perimetre — LnwTab.jsx:501 (bereich=\"ln\", lui-meme monte par LnManagementView.jsx:1186), MaterialVorschlaege.jsx:129 (bereich=\"material\"), UnterkunftEntscheidung.jsx:1026 (bereich=\"unterkunft\"). Ses ancres sont « erfahrung.statistik », « erfahrung.statistik-aussage » et « erfahrung.statistik-keine-aussage » (ErfahrungAbschnitt.jsx:81, 88, 90, 97).",
+     "vraie_ouverture": {
+      "hote": "trois hotes, un par perimetre : ln (LnwTab, « a la preparation » du titre), material (MaterialVorschlaege), unterkunft (UnterkunftEntscheidung)",
+      "tor": "aucun pas propre : la section est rendue avec son hote",
+      "panneau": "erfahrung.statistik"
+     },
+     "reste_a_prouver_a_l_ecran": "lire « erfahrung.statistik » sur l un des trois hotes ; le titre « a la preparation » designe LnwTab.",
+     "a_trancher": "une ligne P5 pour trois hotes : a la coordination de dire si elle se scinde en trois ou si le ln suffit.",
+     "piege_rencontre": "mon premier balayage a conclu « composant monte nulle part » : c etait « head -3 » qui coupait la preuve apres les lignes de commentaire de son propre fichier. Une absence se cherche sans troncature.",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -956,7 +1048,22 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « abw-volet-uebersicht » n'est pas sur l'hote « qmcockpit »"
+    "vu": "l'ancre « abw-volet-uebersicht » n'est pas sur l'hote « qmcockpit »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l ancre. « abw-volet-uebersicht » appartient a l UNTERKUNFT (ses voisines dans « autres_ancres » le disent : unterkunft.seg-uebersicht, unterkunft.uebersicht.kennzahlen) ; elle a ete retenue par ressemblance du mot « uebersicht ».",
+     "vrai_producteur": "App.jsx:5674 : « view===\"qmcockpit\" && <div data-anker=\"qmcockpit.tor\"><QmUebersicht welt={menueWelt} profil={drole} onGehZu=...> ». L ecran est une VUE du menu ; ses ancres propres sont « qm.schirm » (QmUebersicht.jsx:66), « qm.kopf » (:67), « qm.fakt » (:42), « qm.fakt.anzahl » (:47), « qm.fakt.oeffnen » (:54).",
+     "vraie_ouverture": {
+      "hote": "le menu (l entree qui pose view=qmcockpit)",
+      "tor": "qmcockpit.tor",
+      "panneau": "qm.schirm"
+     },
+     "reste_a_prouver_a_l_ecran": "aller au qmcockpit par le menu et lire « qmcockpit.tor » puis « qm.schirm » a l arrivee. Aucun clic d ouverture : la porte NAIT avec la vue.",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -982,7 +1089,22 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « sakra-mappe-kopfpunkte-leer » n'est pas sur l'hote « auditmappe »"
+    "vu": "l'ancre « sakra-mappe-kopfpunkte-leer » n'est pas sur l'hote « auditmappe »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l ancre. « sakra-mappe-kopfpunkte-leer » est la Mappe du MITARBEITER (SakraMappe.jsx:81, sous l onglet heute) : deux choses sans rapport que le mot « Mappe » a rapprochees. Ce P5 est l Audit-Mappe du QM ([qm/chefin/master]).",
+     "vrai_producteur": "App.jsx:5676 : « view===\"auditmappe\" && <div data-anker=\"auditmappe.tor\"><AuditMappe drole=...> » — et un banc tient ce couple au mot (c396-der-schirm-der-audit-mappe.test.jsx:121 attend ce litteral exact dans APP). Ancres propres : « auditmappe.gleis » (AuditMappe.jsx:106), « auditmappe.gleis.erwartet » (:112), « auditmappe.gleis.vorhanden » (:121), « auditmappe.gleis.falscheform » (:129).",
+     "vraie_ouverture": {
+      "hote": "le menu (l entree qui pose view=auditmappe)",
+      "tor": "auditmappe.tor",
+      "panneau": "auditmappe.gleis"
+     },
+     "reste_a_prouver_a_l_ecran": "aller a l auditmappe par le menu et lire « auditmappe.tor » puis « auditmappe.gleis ».",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -1006,7 +1128,23 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'hote « ma/plan » n'est pas au menu de master"
+    "vu": "l'hote « ma/plan » n'est pas au menu de master",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l ancre, et l hote etait indecidable comme pose. « abweichungen.tor » est la vue du registre des ecarts (App.jsx:5976), un ecran de bureau ; ce P5 est la porte du MITARBEITER. Le motif releve (« l hote ma/plan n est pas au menu de master ») etait juste : master ne voit pas cet ecran, il faut le profil.",
+     "vrai_producteur": "App.jsx:19670 : « tab===\"heute\" && !maDokId && <div data-anker=\"heute.abweichung.tor\"><MaAbweichungMelden me=... weeks=...> ». L ancre du panneau est « ma.abweichung » (MaAbweichungMelden.jsx:139), tenue par un banc (qm4-die-tuer-des-mitarbeiters.test.jsx:104).",
+     "vraie_ouverture": {
+      "hote": "l ecran du Mitarbeiter, onglet « heute » (?dev=ma&mid=<id>)",
+      "tor": "heute.abweichung.tor",
+      "panneau": "ma.abweichung"
+     },
+     "reste_a_prouver_a_l_ecran": "sous ?dev=ma, lire « heute.abweichung.tor » puis jouer la porte et lire « ma.abweichung ».",
+     "a_signaler": "DEUX LIGNES ONT ECHANGE LEUR ANCRE : « heute.abweichung.tor » avait ete donnee a assistent-heute (ligne 40), alors qu elle appartient a CELLE-CI. Voir le verdict de assistent-heute.",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -1029,7 +1167,23 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/modules/projekte/components/Checkliste.jsx), elle porte l id du panneau ; hote deduit du titre",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « checkliste.listenkopf » n'est pas sur l'hote « bilanz »"
+    "vu": "l'ancre « checkliste.listenkopf » n'est pas sur l'hote « bilanz »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l ancre. « checkliste.listenkopf » appartient au module PROJEKTE (Checkliste.jsx:320, declaree phasec/anker.js:261 comme « l en-tete de la fiche ») : c est une fiche de chantier, pas les listes du bilan. Le mot « liste » a fait le rapprochement.",
+     "vrai_producteur": "les cinq listes sont BilanzSchirm.jsx : « bilanz » (:39 et :46), « bilanz-liste » (:54, une par liste, avec data-liste), « bilanz-zahl » (:57), et les deux formes d absence « bilanz-ungelesen » (:41) et « bilanz-stumm » (:61). BilanzSchirm est monte par BilanzWoche.jsx:55, et BilanzWoche par App.jsx:5653 — DANS LA LAGE, en emplacement : « bilanz={bilanzSichtbar ? <div data-anker=\"lage.bilanz-tor\"><BilanzWoche ...> } ».",
+     "vraie_ouverture": {
+      "hote": "lage (le bilan n est pas une vue autonome : c est un emplacement de la Lage, sous l etat bilanzSichtbar)",
+      "tor": "lage.bilanz-tor",
+      "panneau": "bilanz-liste"
+     },
+     "reste_a_prouver_a_l_ecran": "sur la Lage, rendre le bilan visible puis lire « lage.bilanz-tor » et compter les « bilanz-liste ».",
+     "piege_a_tenir": "les deux ancres d absence (« bilanz-ungelesen », « bilanz-stumm ») disent « nicht gemessen » : ne pas lire un vide comme un zero.",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
@@ -1105,7 +1259,22 @@
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « heute.abweichung.tor » n'est pas sur l'hote « assistent »"
+    "vu": "l'ancre « heute.abweichung.tor » n'est pas sur l'hote « assistent »",
+    "beweis": {
+     "verdict": "FAUSSE",
+     "ce_qui_est_faux": "l ancre. « heute.abweichung.tor » n est pas de l assistant du tout : elle est la porte « Abweichung melden » du MITARBEITER (App.jsx:19670), c est-a-dire l ancre de la ligne 37 de cette meme liste. Les deux lignes ont echange leur ancre.",
+     "vrai_producteur": "l onglet entier porte « assistent.heute » : HeuteReiter.jsx:60, et le module le declare ainsi (assistent/anker.js:56, commentaire « l onglet entier »). HeuteReiter est monte par AssistentFrage.jsx:616 ; AssistentFrage est montee par App.jsx:5934 sous « view===\"assistent\" » dans <div data-anker=\"assistent.tor\">.",
+     "vraie_ouverture": {
+      "hote": "assistent",
+      "tor": "assistent.tor puis l onglet Heute",
+      "panneau": "assistent.heute (puis assistent.heute.morgen, .abend)"
+     },
+     "reste_a_prouver_a_l_ecran": "aller a l assistant par le menu, lire « assistent.tor », ouvrir l onglet Heute et lire « assistent.heute ».",
+     "methode": "lecture du composant (methode M6) : qui monte le panneau et sur quel etat, jamais par le nom de l ancre",
+     "mesure_sur": "worktree lauf4-p5-arriere, v2-socle 3b96d032b : les numeros de ligne cites appartiennent a cette tete",
+     "par": "fenetre P5-arriere (moitie arriere, lignes 25 a 41)",
+     "le": "2026-10-13"
+    }
    }
   },
   {
