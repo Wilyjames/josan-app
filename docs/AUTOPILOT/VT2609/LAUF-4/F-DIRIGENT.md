@@ -50,3 +50,40 @@ Chaque jour des 28 suit ces dix pas, dans cet ordre. Les commandes se tapent dep
 ### 1.4 Les jours d'hiver
 
 Même séquence. Deux particularités : le saut d'horloge (16.12 → 24.12, puis 26.12 → 31.12, etc.) ne coûte rien, le versatz est posé par geste ; et au 12.10 ces sept jours ne portent que 1 à 3 gestes chacun (mesuré) — ils ne se jouent que quand le Drehbuch complet les porte (porte 2 du §4) et que l'oracle les couvre (porte 5 du §4). La clôture de décembre au troisième jour ouvré et la correction d'après-clôture y vivent (commentaire de `WINTERTAGE`, `geste-schema.mjs:30-37`).
+
+## 2. Les comptes : qui joue quel jour, et ce qui doit exister avant
+
+### 2.1 La table qui fait foi
+
+**`PROFIL-TAGE.json` (lot K13) fait foi** pour qui joue quel jour, acteur et lecteur. Au 12.10 elle vit sur `origin/lauf4-k13-bilan` (commit `d3bbb37c0`, avec son outil `scripts/v10/lauf4/profil-tage.mjs` et son banc), dérivée des 3 835 gestes du moment. Deux conséquences :
+
+1. **Avant le départ, elle se régénère** sur le Drehbuch complet (`node scripts/v10/lauf4/profil-tage.mjs`), une fois le lot K13 posé au socle : c'est la version régénérée qui fait foi au lancement, pas la photographie du 12.10.
+2. **Ses trous sont des questions au Drehbuch, pas à la conduite** : la table nomme, jour par jour, les profils sans geste acteur alors que d'autres jouent (`trous[]`) — au 12.10, surtout les jours d'hiver. Un trou non résorbé au lancement est accepté seulement s'il est dans la liste d'exclusions signée (porte 6 du §4) ou si le jour d'hiver ne concerne pas ce métier par construction (le commentaire de `WINTERTAGE` dit ce que chaque jour d'hiver joue).
+
+L'image du 12.10, mesurée par F1 sur le même Drehbuch que K13 (les deux lisent `liesDrehbuch`) : les 16 profils jouent **chaque jour** des 21 (exceptions : projektmanager sans geste acteur les 01 et 02.12, fahrgemeinschaft le 13.12) ; les jours d'hiver sont presque vides. Le détail par jour est dans `F-DIRIGENT-PLAN.json#jours`.
+
+### 2.2 Les comptes et leurs états de session
+
+| Fait | Valeur | Source |
+|---|---|---|
+| Les comptes | **30** : les quinze rôles (`p-rolle-*`) et les quinze Mitarbeiter M01 à M15 (`p-vt2609-m*`) | README K9 §2 |
+| Le mot de passe | au **coffre DPAPI local** du PC de Wilfrid (`geheimnisLesen`, `scripts/v10/oeil/`), tapé dans le formulaire par `anmelden.mjs` ; jamais en fichier, journal, trace ni rapport | M3-PHASE-D §5 ; README K9 §2 |
+| Les états | `C:\Users\wilfr\JosanV10\lauf4-state\<compte>.json`, hors du dépôt (le joueur **refuse** un dossier d'états dans le dépôt) ; un état ne s'écrit que s'il porte une session | README K9 §2 ; K9 décision 9 |
+| Leur durée | jeton d'accès : **une heure** ; le joueur réécrit l'état après chaque geste (le refresh token tourne à chaque chargement) | M3-PHASE-D §5 ; README K9 §2 |
+| Leur origine | `http://lauf4.staging.localhost:4609` — changer de port = reconnecter tous les comptes | README K9 §1 |
+
+**Les préalables, que F1 nomme et ne crée pas :**
+
+1. **Les 30 états présents et vivants** avant le J0 : `anmelden.mjs --pruefen` dit, compte par compte, si l'état porte une session et jusqu'à quand (README K9 §2). Au 12.10 : **5 connectés** (master, einsatzleiter, fuhrpark, kraftstoff, lohn — M3-PHASE-D §5 et « Les dix gestes sous les bons profils »), 25 à créer.
+2. **La garde réseau dans `anmelden.mjs`** avant d'enregistrer les 25 restants : M3 a mesuré que les quatre connexions n'ont rien écrit **par marge, pas par garde** (« sur une machine plus prompte, une connexion écrirait » — M3-PHASE-D, « Contrôle d'innocuité ») ; voir §5.1.
+3. **Les comptes exacts du J0** : `J0-PLAN.json` écrit « compte exact non relevé par M5 » pour l'einsatzleiter — à résoudre au registre des comptes avant le 25.11.
+4. **La file d'écritures en attente des profils Chrome M01/M02** (constat 93 du LAUF 3) : à vérifier vide avant toute réutilisation d'un état de session, comme M5 le demande (« à vérifier par le lot qui jouera l'écran ») — les états `lauf4-state` étant créés neufs par `anmelden.mjs`, le risque vit dans les profils Chrome de l'œil, qui restent fermés pendant les séances (§3.4).
+
+### 2.3 Un compte jamais sur deux machines
+
+La règle est de K9 et elle est absolue : « Un compte ne s'ouvre jamais sur deux machines à la fois ni dans deux navigateurs » (README K9 §2).
+
+1. **La phase F se joue entière sur le PC de Wilfrid** : les mots de passe vivent dans le coffre DPAPI de cet ordinateur et n'en sortent pas (concept §12, décision 9). Le cloud « Josan LAUF 4 Écran » ne reçoit **aucun compte** tant que Wilfrid n'y a pas rangé lui-même `JOSAN_V10_KAMPAGNE_PASSWORT` (README K9, « Le cloud ») — ce choix déplace des identifiants, il lui revient (concept §12, décision 9).
+2. **Si ce jour venait**, la répartition se donne par `--konten @fichier` et `--maschine <nom>` : deux listes disjointes, écrites dans `F-DIRIGENT-PLAN.json#repartition` avant la séance, un compte dans UNE seule liste ; un acteur de l'autre machine est `SKIP` avec ce motif, un lecteur de l'autre machine est noté sans être ouvert (README K9, « Le cloud »).
+3. **Pendant une séance** : les profils Chrome de `scripts/v10/oeil/vt2609-profile.mjs` (qui portent la session de ces mêmes comptes sur l'adresse du staging) restent fermés — même compte, autre navigateur, même interdit.
+4. **Le push reste sur un vrai Chrome** (concept §4.2, limite 2) : ces gestes portent `ecran.spielbar: false` avec leur motif et sortent `SKIP` du joueur ; ils se jouent dans une fenêtre à part sur l'adresse publique du staging, annoncée aux autres fenêtres (concept §12, décision 2, exception), jamais pendant qu'un contexte Playwright tient le même compte.
