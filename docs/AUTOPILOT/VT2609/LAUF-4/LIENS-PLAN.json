@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T19:00:29.723Z",
+ "erzeugtAm": "2026-10-12T20:09:46.094Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -65471,7 +65471,7 @@
    ],
    "gestesCompte": 1,
    "definiEn": [
-    "src/legacy/App.jsx:21182"
+    "src/legacy/App.jsx:21213"
    ],
    "parCeQuElleAppelle": [
     "setVerf",
@@ -66222,7 +66222,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/legacy/App.jsx:18198"
+    "src/legacy/App.jsx:18229"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -66248,7 +66248,7 @@
     "rechte.schreibrechtSetzen"
    ],
    "definiEn": [
-    "src/legacy/App.jsx:18114"
+    "src/legacy/App.jsx:18145"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66276,7 +66276,7 @@
     "rechte.schreibrechtZuruecksetzen"
    ],
    "definiEn": [
-    "src/legacy/App.jsx:18117"
+    "src/legacy/App.jsx:18148"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
