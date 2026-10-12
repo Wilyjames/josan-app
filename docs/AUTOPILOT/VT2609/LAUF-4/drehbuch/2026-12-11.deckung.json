@@ -682,8 +682,8 @@
     }
    ],
    "deckt": [
-    "ansicht:plan",
-    "funktion:mitarbeiter-wecker"
+    "ma-tab:plan",
+    "funktion:BE|mitarbeiter|mitarbeiter-wecker"
    ],
    "kontrollen": [],
    "aufgabe": [
