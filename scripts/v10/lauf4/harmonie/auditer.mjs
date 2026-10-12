@@ -149,11 +149,24 @@ try {
     // donc la réponse elle-même, méthode et chemin, jamais la query (elle
     // porte des filtres, parfois des identifiants).
     const reponsesEnEchec = [];
-    page.on("response", (r) => {
+    const corpsEnEchec = [];
+    page.on("response", async (r) => {
       const c = r.status();
       if (c < 400) return;
-      const u = r.url().replace(/\?.*/, "");
+      const brut = r.url();
+      const u = brut.replace(/\?.*/, "");
       reponsesEnEchec.push(`${c} ${r.request().method()} ${u.replace(/^https?:\/\/[^/]+/, (m) => (/\.supabase\.co/.test(m) ? "<supabase>" : m))}`);
+      // Un code sans corps ne se corrige pas : le corps nomme souvent la cause
+      // (timeout, statement trop gros, RLS). La query porte la CLÉ demandée, et
+      // sa longueur dit si la demande a grossi au fil des vues.
+      const q = brut.includes("?") ? brut.slice(brut.indexOf("?") + 1) : "";
+      let corps = "";
+      try { corps = (await r.text()).slice(0, 300); } catch (e) { corps = "(corps illisible)"; }
+      corpsEnEchec.push({
+        code: c, chemin: u.replace(/^https?:\/\/[^/]+/, ""),
+        cle: decodeURIComponent((q.match(/key=([^&]*)/) || [])[1] || "(pas de filtre key)").slice(0, 200),
+        query_len: q.length, corps: corps.replace(/\s+/g, " "),
+      });
     });
 
     const pose = await seite.ankommen(page, BASE, "/", { timeoutMs: 90000 });
@@ -182,6 +195,7 @@ try {
       rouges.length = 0;
       ignorees.length = 0;
       reponsesEnEchec.length = 0;
+      corpsEnEchec.length = 0;
       await seite.navigieren(page, adr.pfad).catch(() => {});
       await attendreStable(page);
       // Le chargement se paie avant la montre : si l'app dit encore « wird
@@ -224,7 +238,7 @@ try {
         for (const t of m.tronques) trouves.push({ art: "texte_tronque", ...t });
         for (const v of m.vides) trouves.push({ art: "libelle_vide", ...v });
         for (const [k, v] of Object.entries(m.mots)) trouves.push({ art: "mot_suspect", motif: k, autour: v });
-        for (const r of [...new Set(rouges)]) trouves.push({ art: "console_erreur", texte: r, requetes_en_echec: [...new Set(reponsesEnEchec)].slice(0, 6) });
+        for (const r of [...new Set(rouges)]) trouves.push({ art: "console_erreur", texte: r, requetes_en_echec: [...new Set(reponsesEnEchec)].slice(0, 6), corps_en_echec: corpsEnEchec.slice(0, 3) });
         if (m.laedt) trouves.push({ art: "encore_en_chargement", note: "mesure prise sur un ecran qui dit encore se charger" });
 
         let capture = null;
