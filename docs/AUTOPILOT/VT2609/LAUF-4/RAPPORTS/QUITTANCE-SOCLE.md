@@ -358,3 +358,78 @@ le brut et le groupé.
 code mesuré tient à deux instruments différents, pas à un trou dans la mesure. Les deux rouges
 de la §12 sont par ailleurs routés : R17 et le ⑪ de `n298` vont à K0, l'horloge factice devant
 avancer d'un tick entre les deux actes du R17.
+
+## 14. Quittance 5 — 12.10.2026, tête `076723b45` (pose des neuf faits K4)
+
+**Build fait avant la suite, contrairement à la 1re quittance.** Tête mesurée identique à
+celle nommée au signal : `076723b45` (10:00:33 +0200, « Les tables suivent la pose : 1 664
+liens sur 511 portes, 7 275 gestes, 0 lien sans geste »). `npm ci` exit 0, lock inchangé
+depuis `c8b34e8bd`, xlsx 0.20.3, `npm run build` exit 0.
+
+### Les bancs d'horloge, d'abord
+
+Six fichiers ciblés, hors suite : **69 verts, 1 sauté, EXIT 0.** R17
+(`agenten-nachspiel-sain-schlummern`) et S29 (`agenten-konf2-S29`) passent tous deux.
+`kontrollen` : **7/7**, le chiffre annoncé est exact.
+
+**Le ⑪ de `n298` est vert pour la première fois en cinq quittances, et ce n'est pas
+l'environnement** : `git config --get core.hooksPath` est toujours vide dans ce clone. C'est le
+banc qui a changé (44 insertions depuis `c595e71c0`) pour ne plus exiger une config locale.
+La cause « environnement » que je portais depuis la §6 est donc éteinte côté banc, pas côté
+machine — la distinction compte si quelqu'un croyait le clone réparé.
+
+### Les deux passages de stabilité, sur la même tête
+
+| | Passage 1 | Passage 2 |
+| --- | --- | --- |
+| EXIT | 1 | 1 |
+| Fichiers | 1 rouge, 2195 verts, 2 sautés (2198) | 1 rouge, 2195 verts, 2 sautés (2198) |
+| Essais | 1 rouge, 31 177 verts, 9 sautés (31 187) | 1 rouge, 31 177 verts, 9 sautés (31 187) |
+| Durée | 681,43 s | 676,44 s |
+
+Le `diff` des libellés rouges entre les deux passages est **vide**. Joué seul, le fichier est
+rouge aussi (1 sur 47). **Aucune instabilité : le seul rouge du socle est déterministe.**
+
+### Le rouge de K15 : un correctif posé à moitié
+
+`schnappschuss` ⑤ est rouge de nouveau, après avoir été éteint par `3dc628a79` et quittancé
+47/47 en §11. Ce n'est pas la perte d'un correctif au merge : c'est un correctif dont une
+moitié manque.
+
+- `b03d3ba25` (« le rouge de K15 corrigé, un banc qui supposait Windows ») a touché **le banc
+  seul** : `src/__tests__/lauf4/schnappschuss.test.js` (+11 lignes) et un rapport. La garde
+  `scripts/v10/lauf4/schnappschuss.mjs` n'y figure pas.
+- Le banc exige désormais `imDepot("C:/Users/wilfr/…")` → `false` (l. 156) et
+  `imDepot("D:\Temp\…")` → `false` (l. 157), au nom d'« une lettre de lecteur n'est jamais
+  dans un dépôt qui n'en a pas ».
+- La garde ne porte pas cette règle. `imDepot` (l. 664-667) fait un `resolve` puis compare au
+  préfixe de la racine, sans rien savoir des lettres de lecteur. Aucun commit n'en a jamais
+  posé une : `git log -S 'Laufwerk'` et `-G '^[A-Za-z]:'` sur ce fichier ne rendent rien.
+- Mesuré, pas supposé : sous Linux, `resolve("C:/Users/wilfr/…")` rend
+  `/home/user/josan-app/c:/users/wilfr/…`, donc un chemin **dans** le dépôt, et `imDepot` rend
+  `true`. Idem pour `D:\Temp` : la l. 157 échouerait aussi, vitest s'arrête à la 156.
+- Le commentaire du banc cite « la règle que K0 a posée dans la garde
+  (schnappschuss.mjs:670) ». La ligne 670 contient `export function schreiben(…)`.
+
+Le banc a donc été écrit en avance sur une garde qui n'a pas changé. Deux issues possibles,
+au choix de K0 : poser dans `imDepot` le rejet d'un chemin qui commence par une lettre de
+lecteur (`/^[A-Za-z]:/`), ce que le banc réclame et qui durcit la garde pour de bon ; ou
+retirer du banc une exigence que la garde ne tient pas. La première est celle que le
+commentaire annonce.
+
+### Les lots
+
+- `src/__tests__/lauf4` + `src/modules/koordination` : 88 fichiers, **1420 essais, 1 rouge**,
+  identique aux deux passages.
+- `src/__tests__/lauf4` seul : 48 fichiers, **634 essais, 1 rouge**. L'annonce « suite lauf4
+  complète 652/652 » ne se vérifie pas ici sur deux points : je compte 634 essais et non 652
+  (périmètre), et surtout **le seul rouge du socle est dans `lauf4`** — `lauf4` n'est donc pas
+  tout vert.
+
+### Lecture pour la coordination
+
+31 187 essais, **un seul rouge**, déterministe, et c'est un correctif à finir plutôt qu'un
+défaut à chercher : la garde doit recevoir la règle que son banc réclame déjà. Tout le reste
+est vert, les bancs d'horloge compris. Les 8 contrôles W1/I1/R1 au stand ROT et les
+`BEWEIS-BANC-*.jsonl` périmés de 47 gestes n'ont produit aucun rouge, conformément à l'avis
+reçu.
