@@ -63,6 +63,8 @@ for (const d of brut) {
       sel: det.sel || null, classes: det.classes || null, chemin: det.chemin || null,
       textes_vus: new Set(),
       detail_exemple: det, occurrences: 0,
+      komponente: d.komponente || null, regel_css: d.regel_css || null,
+      portee_profils: d.portee_profils || null, korrektur_proposee: d.korrektur_proposee || null,
       profils: new Set(), vues: new Set(), largeurs: new Set(), captures: [],
     });
   }
@@ -86,6 +88,7 @@ const sortie = [...groupes.values()].map((g) => {
   return {
     klasse: g.klasse, lot: g.lot, art: g.art, portee,
     sel: g.sel, classes: g.classes, chemin: g.chemin, textes_vus: [...g.textes_vus],
+    komponente: g.komponente, regel_css: g.regel_css, portee_profils: g.portee_profils, korrektur_proposee: g.korrektur_proposee,
     occurrences: g.occurrences,
     profils, vues: [...g.vues].sort(), largeurs: [...g.largeurs].sort((a, b) => a - b),
     captures: g.captures,
