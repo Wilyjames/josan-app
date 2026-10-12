@@ -7,6 +7,63 @@ push sur `lauf4-p3-lectures-cloud`, la plus récente en haut.
 adopté, PLAN_TAG) et `P3-LECTURES.md` (adjointe 2). Tout vit ici ; l'autre nom
 ne porte qu'un renvoi, pour qu'il n'y ait pas deux vérités à entretenir.*
 
+## 13.10.2026 · push 4 — les deux catalogues commandés
+
+**État : les deux relevés sont livrés.** Tous deux en lecture seule, rien
+touché dans `src/`.
+
+- `RAPPORTS/P3-CATALOGUE-DES-VOILES.md`
+- `RAPPORTS/P3-CATALOGUE-DES-VOIES-SURES.md`
+
+**Trois trouvailles qui dépassent ce qu'on m'avait demandé de relever :**
+
+**① Le piège de l'ancre-panneau n'est pas unique : il y en a SIX.** M3 avait
+mesuré `plan.import-vorschau`. Le recensement mécanique des 2 160 ancres du
+dépôt en trouve cinq autres du même motif exact, toutes dans la coquille, et
+je les ai revérifiées une par une : `plan.schicht-detail`, `kette.fenster`,
+`wochenplan.soll-bogen`, `wochenplan.schichten-bogen`,
+`wochenplan.duplizieren-bogen`. Pire : **aucune des six ne porte de croix ni
+d'Échap**, donc le clic sur le fond est leur seule porte neutre — l'ancre à
+constater et la poignée de sortie sont le même élément.
+
+**② Deux commandes sur six écrivent au clic, sans rien demander, et rien à
+l'écran ne les distingue des quatre autres.** Dans `AufgabePanel`,
+`offenbar = !!b.braucht` ; quand `braucht` est nul, le clic tombe directement
+dans `onBefehl(b, "")`. Vérifié dans `src/modules/todo/aufgabe.js` :
+`aufgabe-panel-starten` et `aufgabe-panel-pruefen` portent `braucht: null`.
+Les quatre autres ouvrent un champ.
+
+**③ Une écriture SANS AUCUN CLIC.** `KontrolleVorbereiten` appelle la porte
+d'écriture dans un `useEffect`, au montage. La seule garde qui tient à coup sûr
+est `vorbereitung.refus` : ouvrir la Kontrolle **sans jour visé** rend le refus
+`kein_tag` et l'effet sort. Ne jamais l'ouvrir depuis une Schicht sur une AKTE
+qui porte déjà un Kontrollbogen.
+
+Et deux résultats de cadrage : **deux ancres sur trois (1 444 sur 2 160) sont
+des constats**, pas des gestes — leur présence suffit, c'est la voie sûre la
+plus large et elle est gratuite ; et **quatre des quatorze cas « D »** ne sont
+sans voie que sur une base vide. Ce qui leur manque n'est pas une voie, c'est
+une base ; à défaut, les prouver par lecture de la source, au banc, comme le
+dépôt le fait déjà pour D1.
+
+### Deux défauts de l'outil `paquet-servi.mjs`, signalés et non corrigés
+
+Il est dans la voie de M3, qui itère dessus ; je ne l'ai pas touché.
+
+- **Il PLANTE sur un Vite de développement** — le sol même des trois passes à
+  venir. Son `index.html` ne nomme aucun `assets/*.js`, donc `entree` vaut
+  `null` et `lire(null)` lève `TypeError: Cannot read properties of null
+  (reading 'startsWith')`. Un garde qui plante n'est pas un garde qui refuse.
+  Correctif minimal : `if (!chemin) return;` en tête de `lire`, et prendre
+  l'entrée du `<script type="module" src="…">` quel que soit son chemin.
+- **Son `--selbsttest` rend un VERT À VIDE hors de la machine de Wilfrid.** Ses
+  deux cas pointent des chemins Windows (`C:/Users/wilfr/…`) ; absents, la
+  boucle fait `continue`, `fautes` reste à 0, et il imprime « Les deux cas
+  tiennent : la garde VOIT le bon paquet et se TAIT sur l'ancien » avec sortie
+  0 — **n'ayant joué aucun cas.** C'est exactement ce que son propre en-tête
+  interdit (« un “ok” ne vaut que si quelque chose prouve que la garde
+  regarde »). Correctif : compter les cas joués et refuser si aucun ne l'a été.
+
 ## 13.10.2026 · push 3 — reprise sur le socle du jour, et les deux hashes
 
 **État : les cinq verdicts valent pour le socle, MESURÉS et non plus déduits.**
