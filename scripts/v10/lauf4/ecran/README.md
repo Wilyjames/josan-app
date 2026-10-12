@@ -168,6 +168,8 @@ Réponse au constat du lot M3 (phase H, 12.10) : 42 des 52 écrans P5 n'ont aucu
 | Un id qui est à la fois une vue et un P5 (`lage`, `bilanz`) | La vue gagne : elle a son adresse |
 | Un P5 dont la porte ne mène à rien de connu (mesuré : `buero-kalender` seul) | Faute nommée : le lecteur doit écrire sa vue hôte, `<vue> › buero-kalender` |
 
+La liste que M3 a levée (`docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json`, 42 entrées) est ainsi répondue sans être remplie à la main : 41 des 42 se résolvent par le registre, et elle ne garde que `buero-kalender`. Attention en la lisant : M3 y devinait l'hôte pour 30 entrées (`"quelle": "deduit du titre, A CONFIRMER"`), et le registre contredit au moins trois de ces devinettes — `dokument-ansicht` est sous `datencenter`, `baustellen-checkliste` et `kontrolle-vorbereiten` sous `plan`. L'autorité est le registre, jamais le titre.
+
 Un lecteur qui nomme lui-même sa vue (`durchfuehrung › Zeiterfassung`) passe avant toute table : c'est la forme à préférer quand un P5 a plusieurs portes (quatre en ont) et que la bonne importe.
 
 ### Un geste sans pas propres prend ceux de sa famille
