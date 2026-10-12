@@ -78,3 +78,103 @@ Invariant conservé, en toutes lettres : « Übungsmodus: Beispieldaten, nichts 
 - **Dans un module** : l'ordre du registre est l'ordre du métier — lire l'écran avant d'y agir (ex. Wochenplan : lire le raster, lire une carte, lire la besetzung, PUIS ouvrir la Schicht).
 - **Dans un profil** : `kapitelFuer(profil)` = ses chapitres propres + les communs du bureau (Kompass, Josan-Assistent), dans l'ordre métier du profil. L'anneau « x / y gesehen » du profil vit dans la feuille locale du module (une ligne qui ouvre la liste des modules du profil — réponse proposée à la question ouverte n°2 de K16). Master et Chefin gardent la vue des seize profils (Wortlaut 360) : question n°3 de K16, tranchée par la coordination, pas ici.
 
+## 6 La carte : module → scènes → ancres
+
+Dressée depuis le registre réel (82 scènes = 82 chapitres, 34 modules, 271 ancres ; `familie.* (n)` = n ancres de cette famille ; une ancre seule est nommée en entier). C'est la carte que le lot K16 branche : chaque ligne est jouable aujourd'hui par le lecteur existant, et animée demain par la mécanique du §2 sans rien lui ajouter.
+
+| Module | Scène (chapitre, dans l'ordre du registre) | Profil | Écran | Pas | Min | Ancres |
+|---|---|---|---|---|---|---|
+| Heute | `ma-heute` · Meine Schicht heute | mitarbeiter | `heute` | 7 | 2 | sakra-mappe-* (7) |
+|  | `ma-einweisung-nachweis` · Einweisung und Leistungsnachweis in der Mappe | mitarbeiter | `heute` | 5 | 2 | sakra-mappe-* (5) |
+| Plan | `ma-plan` · Mein Plan und meine Bestätigung | mitarbeiter | `plan` | 3 | 2 | ma-plan-naechste, bestaetigung.* (2) |
+| Profil | `ma-verfuegbarkeit` · Meine Verfügbarkeit | mitarbeiter | `profil` | 2 | 1 | ma-verfuegbarkeit |
+|  | `ma-benachrichtigungen` · Benachrichtigungen einschalten | mitarbeiter | `profil` | 2 | 1 | ma-profil.benachrichtigungen, push.aktivieren |
+| Stunden | `ma-stunden` · Meine Stunden | mitarbeiter | `stunden` | 2 | 1 | ma-stunden-kopf |
+|  | `lohn-stunden-pruefen` · Die Stunden des Monats prüfen | lohn | `lohnmonat` | 7 | 3 | lm-volet-zeit, ze-kopf-* (2), ze-filter, ze-kasten, ze-chip-* (3) |
+| Anträge | `ma-antraege` · Anträge und Tankbeleg | mitarbeiter | `antr` | 2 | 2 | ma-antrag-* (2) |
+| Material | `ma-material` · Mein Material | mitarbeiter | `material` | 2 | 1 | ma-material-scan |
+|  | `ma-material-vor-der-schicht` · Mein Material vor der Schicht | mitarbeiter | `heute` | 5 | 2 | sakra-mappe-* (5) |
+|  | `mat-woche` · Sehen, was diese Woche das Lager verlässt | material | `material` | 5 | 2 | mat-volet-woche, mat.* (4) |
+|  | `mat-bestand-radar` · Bestand und Radar lesen | material | `material` | 4 | 2 | mat-volet-bestand, mat.* (3) |
+|  | `mat-verbrauch` · Die Lage mit dem Verbrauch buchen | material | `material` | 7 | 3 | mat-volet-verbrauch, mlv-schicht-wahl, mlv-kopf, mlv-tbl, mlv-verbrauch-tbl, mlv-neu, mlv-storno-vorschau |
+| Wochenplan | `el-wochenplan` · Den Wochenplan lesen | einsatzleiter | `plan` | 5 | 2 | wochenplan.* (4) |
+|  | `el-wochenplan-zeilen` · Baustellen in Zeilen planen | einsatzleiter | `plan` | 4 | 2 | wochenplan.* (3) |
+| Planungsassistent | `el-planungsassistent` · Einen Posten mit dem Planungsassistenten besetzen | einsatzleiter | `plan` | 4 | 3 | planung.* (3) |
+| Checkliste | `el-checkliste` · Checkliste und Leistungsnachweis vorbereiten | einsatzleiter | `plan` | 7 | 3 | wochenplan.* (2), schicht-detail.phasec.checkliste, checkliste.* (5) |
+| Kompass | `einsatzleiter-kompass` · Dein Kompass: was heute auf dich wartet | einsatzleiter | `unbest` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `teamleiter-kompass` · Dein Kompass: was heute auf dich wartet | teamleiter | `koord` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `gf-entscheiden` · Entscheiden, was bei dir liegt | chefin | `gfcockpit` | 7 | 3 | kompass-gfcockpit, kompass-aufgabe-* (4), gf.* (2) |
+|  | `chefin-kompass` · Dein Kompass: was heute auf dich wartet | chefin | `gfcockpit` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `lohn-kompass` · Dein Kompass: was heute auf dich wartet | lohn | `lohnauto` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `verwaltung-kompass` · Dein Kompass: was heute auf dich wartet | verwaltung | `dokumente` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `material-kompass` · Dein Kompass: was heute auf dich wartet | material | `material` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `fuhrpark-kompass` · Dein Kompass: was heute auf dich wartet | fuhrpark | `fzliste` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `unterkunft-kompass` · Dein Kompass: was heute auf dich wartet | unterkunft | `unterkunft` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `fahrgemeinschaft-kompass` · Dein Kompass: was heute auf dich wartet | fahrgemeinschaft | `fahrgemeinschaft` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `lnb-kompass` · Dein Kompass: was heute auf dich wartet | lnb | `ln` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `qm-kompass` · Dein Kompass: was heute auf dich wartet | qm | `postfach` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+|  | `master-kompass` · Dein Kompass: was heute auf dich wartet | master | `gfcockpit` | 7 | 2 | kompass, kompass-anzahl, kompass-aufgabe-* (5) |
+| Josan-Assistent | `einsatzleiter-assistent` · Den Josan-Assistent fragen | einsatzleiter | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `teamleiter-assistent` · Den Josan-Assistent fragen | teamleiter | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `chefin-assistent` · Den Josan-Assistent fragen | chefin | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `lohn-assistent` · Den Josan-Assistent fragen | lohn | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `verwaltung-assistent` · Den Josan-Assistent fragen | verwaltung | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `material-assistent` · Den Josan-Assistent fragen | material | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `fuhrpark-assistent` · Den Josan-Assistent fragen | fuhrpark | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `kraftstoff-assistent` · Den Josan-Assistent fragen | kraftstoff | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `unterkunft-assistent` · Den Josan-Assistent fragen | unterkunft | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `fahrgemeinschaft-assistent` · Den Josan-Assistent fragen | fahrgemeinschaft | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `statistiker-assistent` · Den Josan-Assistent fragen | statistiker | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `lnb-assistent` · Den Josan-Assistent fragen | lnb | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `projektmanager-assistent` · Den Josan-Assistent fragen | projektmanager | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `qm-assistent` · Den Josan-Assistent fragen | qm | `assistent` | 6 | 2 | assistent.* (6) |
+|  | `master-assistent` · Den Josan-Assistent fragen | master | `assistent` | 6 | 2 | assistent.* (6) |
+| Durchführung | `tl-durchfuehrung-pruefen` · Anwesenheit und Durchführung prüfen | teamleiter | `durchfuehrung` | 7 | 3 | df-volet-board, df.* (7) |
+|  | `tl-abweichungen-lesen` · Lesen, was anders war | teamleiter | `durchfuehrung` | 4 | 2 | df-volet-board, df.* (4) |
+| Leistungsnachweis | `tl-lnw-vorbereiten` · Den Leistungsnachweis vorbereiten | teamleiter | `ln` | 5 | 2 | ln.lnw-vorbereitung, lnw.* (2), lnwv.* (2) |
+|  | `lnb-vorbereiten-freigeben` · Vorbereiten, freigeben, korrigieren | lnb | `ln` | 7 | 3 | ln-volet-postfach, ln-postfach, ln-postfach.* (6) |
+| Cockpit | `gf-stand-des-hauses` · Den Stand des Hauses lesen | chefin | `gfcockpit` | 5 | 2 | gf.* (4), kompass-gfcockpit |
+| Berichte | `gf-bericht-lesen` · Einen Bericht lesen und beantworten | chefin | `gfcockpit` | 7 | 2 | gf.* (2), bericht-leser-* (6) |
+| Lohn | `lohn-abweichung-klaeren` · Eine Abweichung klären und abrechnen | lohn | `lohnmonat` | 7 | 3 | lm-volet-zeit, ze-kopf, ze-chip-abweichung, ze-abr-* (6) |
+| Monat | `lohn-monat-abschliessen` · Den Monat abschließen | lohn | `lohnmonat` | 4 | 2 | lm-volet-zeit, ze-kopf, ze-klaerung, ze-abschluss-* (2) |
+| Nachweise | `vw-wer-ist-planbar` · Sehen, wer nicht planbar ist, und warum | verwaltung | `dokumente` | 6 | 3 | verwaltung.* (5), vorschau.verwaltung |
+| Akte | `vw-nachweis-erfassen` · Einen Nachweis erfassen | verwaltung | `dokumente` | 5 | 2 | verwaltung.* (5) |
+| Kontrolle | `vw-nachweis-pruefen` · Einen Nachweis prüfen | verwaltung | `dokumente` | 4 | 2 | verwaltung.* (3), vorschau.verwaltung |
+| Fuhrpark | `fp-fahrzeuge` · Die Fahrzeuge führen | fuhrpark | `fzliste` | 4 | 2 | fp.* (4) |
+|  | `fp-protokolle` · Übergabe und Rückgabe protokollieren | fuhrpark | `fzprotokoll` | 4 | 2 | fp.* (4) |
+|  | `fp-fristen` · Die Fristen im Blick behalten | fuhrpark | `fzwartung` | 2 | 2 | fp.* (2) |
+| Kraftstoff | `kf-anfrage-entscheiden` · Über eine Tankgeld-Anfrage entscheiden | kraftstoff | `fuel` | 7 | 3 | kraftstoff.* (7) |
+|  | `kf-belege` · Belege zuordnen und prüfen | kraftstoff | `fuel` | 6 | 2 | kraftstoff.* (6) |
+|  | `kf-salden` · Den Saldo jedes Mitarbeiters lesen | kraftstoff | `fuel` | 5 | 2 | kraftstoff.* (5) |
+| Unterkunft | `uk-wer-braucht-ein-bett` · Sehen, wer ein Bett braucht | unterkunft | `unterkunft` | 7 | 3 | unterkunft.seg-entscheidung, unterkunft-entscheidung.* (7) |
+|  | `uk-entscheiden-und-begruenden` · Entscheiden und den Grund nennen | unterkunft | `unterkunft` | 6 | 3 | unterkunft-entscheidung.* (6) |
+|  | `uk-automatische-pruefung` · Die automatische Prüfung lesen | unterkunft | `unterkunft` | 4 | 2 | unterkunft-entscheidung.* (4) |
+| Fahrgemeinschaft | `fg-abfahrten` · Die Abfahrten des Tages lesen | fahrgemeinschaft | `fahrgemeinschaft` | 5 | 2 | fg.* (6) |
+|  | `fg-auto-bestaetigen` · Ein Auto zusammenstellen und bestätigen | fahrgemeinschaft | `fahrgemeinschaft` | 5 | 2 | fg.* (6) |
+|  | `fg-nach-planaenderung` · Nach einer Planänderung nachjustieren | fahrgemeinschaft | `fahrgemeinschaft` | 3 | 2 | fg.* (3) |
+| Wirtschaft | `st-wirtschaft` · Kosten und Erlös einer Baustelle lesen | statistiker | `defizit` | 5 | 2 | wirtschaft.* (6) |
+|  | `st-beitraege` · Den Abstand durch Beiträge erklären | statistiker | `defizit` | 4 | 3 | wirtschaft.* (4) |
+|  | `st-reihen` · Vergleichen und die Reihe im Tabellenblatt lesen | statistiker | `defizit` | 6 | 3 | wirtschaft.* (7) |
+| Postfach | `lnb-postfach-lesen` · Das Postfach der Leistungsnachweise lesen | lnb | `ln` | 7 | 3 | ln-volet-postfach, ln-postfach, ln-postfach.* (6) |
+|  | `lnb-scan-zuordnen` · Einen Scan zuordnen | lnb | `ln` | 7 | 2 | ln-volet-postfach, ln-postfach, ln-postfach.* (7) |
+| Projekte | `pm-projekt-lesen` · Ein Projekt lesen | projektmanager | `projekte` | 5 | 2 | projekte.* (6) |
+|  | `pm-nachtrag` · Einen Nachtrag stellen | projektmanager | `projekte` | 6 | 2 | projekte.* (7) |
+| Machbarkeit | `pm-machbarkeit` · Die Machbarkeit prüfen | projektmanager | `projekte` | 7 | 3 | projekte.projekt, machbarkeit.* (7) |
+| Abweichungen | `qm-abweichung` · Eine Abweichung von der Meldung bis zum Abschluss | qm | `abweichungen` | 6 | 3 | nk.* (5) |
+| QM-Freigabe | `qm-freigabe` · Eine Vorlage freigeben | qm | `postfach` | 6 | 2 | bau-postfach.kontrolle, kontrolle.* (5) |
+| Audit | `qm-audit` · Ein Audit vorbereiten | qm | `postfach` | 7 | 3 | bau-postfach.akte, akte.* (6) |
+| Konten | `adm-konten-rechte` · Konten und Rechte verwalten | master | `stamm` | 2 | 2 | stammdaten.* (2) |
+| System-Health | `adm-system-health` · System-Health lesen | master | `diagnose` | 3 | 2 | dg.* (3) |
+| Verlauf | `adm-verlauf` · Den Verlauf lesen | master | `verlauf` | 5 | 2 | verlauf.* (5) |
+
+## 7 Ce que ça remplace, et ce qui manque (sans le coder)
+
+**Ce que ça remplace.** La page Tutorial (liste de tous les chapitres du profil) disparaît en phase 2 de K16 ; pour chaque module, ses lignes du tableau ci-dessus REMPLACENT sa part de la page : les mêmes chapitres, atteints depuis l'écran du module, l'état et la reprise dans la feuille locale. Le lecteur, le registre, le monde d'exercice, la progression et le bandeau `TutorialLeiste` restent — c'est le chemin d'ouverture qui change, pas la matière.
+
+**Ce qui manque, nommé sans être codé :**
+
+1. Les transitions du §2 dans `styles.js` (glissement du halo et du voile, voyage du doigt, fondu de la phrase, balayage de lecture, dépliement de la feuille) et les quelques lignes du lecteur pour que les nœuds du voile survivent au changement d'étape — étiquetées, bancs de rendu à l'appui, garde reduced-motion étendue.
+2. L'amorce par écran et les cartes dérivées : le lot K16 les livre (phase 1, sous drapeau). Ce lot n'y touche pas.
+3. Le signe du premier passage (§4.2) : une classe CSS et la lecture de la clé `angeboten` existante.
+4. La section vidéo du concept K16 (§6 de `KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md` : emplacement `video` par module, piste screencast, sa question ouverte n°4) est DÉPASSÉE par l'ordre du 12.10 (§0) : pas de vidéo, le champ reste `null` et aucun emplacement ne se montre. À constater par la coordination dans le document de K16 — pas par ce lot, qui ne touche pas ses fichiers.
+5. Rien d'autre : aucune dépendance, aucun actif, aucune clé i18n neuve (les textes des 82 chapitres sont déjà traduits et au banc des six langues).
