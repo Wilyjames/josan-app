@@ -429,7 +429,16 @@
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
      "wert": "Sammelplatz VT2609 Karlsruhe · 05:50",
-     "zustand": "Bestätigt"
+     "zustand": "Bestätigt",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "Sammelplatz VT2609 Karlsruhe · 05:50",
+     "zustand": "Bestätigt",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "einsatzleiter",
@@ -508,7 +517,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "wert": "Léa Martin kommt mit"
+     "wert": "Léa Martin kommt mit",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "Léa Martin kommt mit",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -546,7 +563,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 répond « Ich komme » à la Fahrgemeinschaft du Restabbau ; la conductrice M11 reçoit l'avis"
+   "text": "M08 répond « Ich komme » à la Fahrgemeinschaft du Restabbau ; la conductrice M11 reçoit l'avis",
+   "rezept": {
+    "familie": "fg-ich-komme",
+    "anker": [
+     "mitarbeiter-fahrgemeinschaft",
+     "mitarbeiter-fahrgemeinschaft"
+    ]
+   }
   },
   {
    "id": "2026-12-10|material|ausgabe-funk-abbau|B03-M11#woche3",
@@ -1195,7 +1219,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohn › buero-kalender",
      "anker": "bk-gitter"
     },
     {
@@ -1256,7 +1280,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.deckung"
     },
     {
@@ -1725,13 +1749,13 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "kunden",
+     "schirm": "stamm › kunden",
      "anker": "kunden.fiche",
      "wert": "VT2609 FSG GmbH Südwest · FSG 1.0 · iso_woche"
     },
     {
      "profil": "gf",
-     "schirm": "kunden",
+     "schirm": "stamm › kunden",
      "anker": "kunden.periode",
      "wert": "iso_woche"
     },
@@ -2217,13 +2241,13 @@
     },
     {
      "profil": "teamleiter",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.tabelle",
      "zustand": "200 ARB fehlt ab 15.12"
     },
     {
      "profil": "statistiker",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.wirtschaft"
     }
    ],
@@ -2434,7 +2458,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-vorschuss",
-     "zustand": "un Antrag de 250,00 €"
+     "zustand": "un Antrag de 250,00 €",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "gf",
@@ -2459,7 +2484,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M09 essaie un second Vorschuss de 300 € le même jour : la porte refuse et nomme le premier"
+   "text": "M09 essaie un second Vorschuss de 300 € le même jour : la porte refuse et nomme le premier",
+   "rezept": {
+    "familie": "vorschuss-zweiter",
+    "anker": [
+     "mitarbeiter-vorschuss"
+    ]
+   }
   },
   {
    "id": "2026-12-10|gf|nachtrag-nach-abschluss|M14-2026-11-30#woche3",
@@ -2523,13 +2554,13 @@
     },
     {
      "profil": "master",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-abr-nachtrag-marke",
      "zustand": "Nachtrag"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-abr-nachtrag",
      "zustand": "Nachtrag lisible sur la case du 30.11"
     }
@@ -2769,7 +2800,7 @@
     },
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-abschluss"
     },
     {
@@ -2835,7 +2866,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-abr-nachtrag",
      "zustand": "une seule entrée Nachtrag"
     },
@@ -3262,13 +3293,13 @@
     },
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "ze-export-lnw",
      "wert": "5,5 h"
     },
     {
      "profil": "teamleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "wert": "5,5 h"
     }
@@ -3353,13 +3384,13 @@
     },
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "ze-export-lnw",
      "wert": "5,5 h"
     },
     {
      "profil": "teamleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "wert": "5,5 h"
     }
@@ -3445,7 +3476,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:material",
      "anker": "material-ma-mein-verlauf",
-     "zustand": "Rückgabe in Prüfung"
+     "zustand": "Rückgabe in Prüfung",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [
@@ -3478,7 +3510,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11 rend les 2 × VT2609 Funkgerät du Restabbau, intacts, photo"
+   "text": "M11 rend les 2 × VT2609 Funkgerät du Restabbau, intacts, photo",
+   "rezept": {
+    "familie": "rueckgabe-einreichen",
+    "anker": [
+     "material-ma-mein-verlauf"
+    ]
+   }
   },
   {
    "id": "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3",
@@ -3492,7 +3530,7 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "stammdaten.neuerMitarbeiterMitSpur",
-   "torOrt": "src/legacy/App.jsx:18057",
+   "torOrt": "src/legacy/App.jsx:2404",
    "eingabe": {
     "name": "Nadia Schäfer",
     "personalNr": "P-VT2609-M16",
@@ -3579,7 +3617,9 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Verwaltung embauche par l'app : nouvelle fiche « Nadia Schäfer », Personal-Nr P-VT2609-M16, fonctions 150 SA et 200 ARB, vollzeit_168, Steuerklasse 1, Eintritt 14.12.2026, Startpunkt Pirmasenser Str. 12, 67655 Kaiserslautern"
+   "text": "La Verwaltung embauche par l'app : nouvelle fiche « Nadia Schäfer », Personal-Nr P-VT2609-M16, fonctions 150 SA et 200 ARB, vollzeit_168, Steuerklasse 1, Eintritt 14.12.2026, Startpunkt Pirmasenser Str. 12, 67655 Kaiserslautern",
+   "torImSweep": false,
+   "torSchreiber": "App.mutiereStammdaten"
   },
   {
    "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
@@ -3624,7 +3664,7 @@
     },
     {
      "profil": "projektmanager",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.tabelle",
      "zustand": "200 ARB couvert à partir du 15.12 une fois la Machbarkeit relancée"
     }
@@ -3826,12 +3866,12 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pflichten.offen"
     },
     {
      "profil": "gf",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pflichten.deckung",
      "zustand": "M16 non couverte"
     }
@@ -4336,7 +4376,7 @@
     },
     {
      "profil": "projektmanager",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.wirtschaft",
      "zustand": "coût 200 ARB de M16 lisible"
     }
@@ -4596,7 +4636,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Qualitätsmanagement veut préparer depuis le Baustellen-Postfach la Kontrolle de l'Abnahme de B03 : son profil n'écrit pas au domaine Dateien & Postfach"
+   "text": "Le Qualitätsmanagement veut préparer depuis le Baustellen-Postfach la Kontrolle de l'Abnahme de B03 : son profil n'écrit pas au domaine Dateien & Postfach",
+   "rezept": {
+    "familie": "kontrolle-vorbereiten-versuch",
+    "anker": [
+     "bau-postfach.kontrolle"
+    ]
+   }
   },
   {
    "id": "2026-12-10|unterkunft|auszug|U02-M08-M11#woche3",
@@ -4889,7 +4935,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-unterkunft",
-     "zustand": "beendet"
+     "zustand": "beendet",
+     "konto": "p-vt2609-m08"
     }
    ],
    "kontrollen": [],
@@ -5422,7 +5469,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "zustand": "réponse lue"
+     "zustand": "réponse lue",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "teamleiter",
@@ -5581,7 +5629,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-lohnabrechnung"
+     "anker": "mitarbeiter-lohnabrechnung",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "lohn",
@@ -5639,7 +5688,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
-     "anker": "ma-stunden-kopf"
+     "anker": "ma-stunden-kopf",
+     "konto": "p-vt2609-m12"
     },
     {
      "profil": "verwaltung",
@@ -5696,7 +5746,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-ln",
-     "zustand": "angefordert"
+     "zustand": "angefordert",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [],
@@ -5811,13 +5862,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "ma-antrag-urlaub",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m02"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "mitarbeiter-stunden",
-     "zustand": "solde débité"
+     "zustand": "solde débité",
+     "konto": "p-vt2609-m02"
     }
    ],
    "kontrollen": [],

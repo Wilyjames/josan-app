@@ -655,23 +655,23 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "lage.kompass"
     },
     {
      "profil": "master",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "lage.horizonte",
      "zustand": "B08 démarre"
     },
     {
      "profil": "gf",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "lage.dimensionen"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "lage.dossiers"
     }
    ],
@@ -740,13 +740,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-chip-praesenz",
      "zustand": "anwesend (Sakra)"
     },
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "zustand": "anwesend"
     },
@@ -836,7 +836,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "kraftstoff.meine-anfragen",
-     "zustand": "eingereicht"
+     "zustand": "eingereicht",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "lohn",
@@ -875,7 +876,13 @@
    },
    "text": "T3 continue : Tobias Reim (M10) demande son carburant depuis sa Schicht confirmée de B08 du 14.12 (Mannheim vers Heidelberg, voiture privée) ; le Leitstand reçoit la demande",
    "kette": "T3",
-   "glied": 12
+   "glied": 12,
+   "rezept": {
+    "familie": "kraftstoff-anfrage",
+    "anker": [
+     "kraftstoff.meine-anfragen"
+    ]
+   }
   },
   {
    "id": "2026-12-14|einsatzleiter|praesenz-kontrolle|B08#woche3",
@@ -917,7 +924,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-chip-praesenz",
      "zustand": "anwesend"
     },
@@ -1003,7 +1010,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.teil-a",
      "zustand": "8 articles réservés"
     },
@@ -1102,7 +1109,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.teil-a",
      "zustand": "ausgegeben"
     },
@@ -1197,7 +1204,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.teil-a",
      "zustand": "Eigentum Josan"
     },
@@ -1291,7 +1298,7 @@
     },
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kraftstoff.verbrauch-zeile",
      "wert": "150,00 € défalqués"
     },
@@ -1337,7 +1344,13 @@
    },
    "text": "T3 continue : le Leitstand libère la demande de M10 pour B08 à 150 €, avec sa Notiz ; le Beleg passe à « fehlt » et M10 reçoit la cloche",
    "kette": "T3",
-   "glied": 13
+   "glied": 13,
+   "rezept": {
+    "familie": "anfrage-freigeben",
+    "anker": [
+     "kraftstoff.verbrauch-zeile"
+    ]
+   }
   },
   {
    "id": "2026-12-14|kraftstoff|verbrauch-woche|KW51-B08#woche3",
@@ -1371,12 +1384,12 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kraftstoff.verbrauch-tabelle"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "kraftstoff-meine-woche",
+     "schirm": "ma:profil › kraftstoff-meine-woche",
      "anker": "kfm-r1",
      "zustand": "semaine B08 estimée",
      "konto": "p-vt2609-m10"
@@ -1444,7 +1457,8 @@
      "schirm": "ma:antr",
      "anker": "mitarbeiter-vorschuss",
      "wert": "250,00 €",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "lohn",
@@ -1529,11 +1543,12 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "data-uw-stand",
-     "zustand": "1 Unterweisung"
+     "zustand": "1 Unterweisung",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "verwaltung",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pflichten.liste",
      "zustand": "gültig"
     },
@@ -1587,7 +1602,13 @@
    "text": "La Sicherheitsunterweisung de Nadia Schäfer (M16) est faite à 07:30 et saisie comme Schulung datée du 14.12 : elle se lit dans son Profil, dans Pflichten und Deckung, et le plan peut la recevoir",
    "kette": "T17",
    "glied": 5,
-   "maillon": "unterweisung"
+   "maillon": "unterweisung",
+   "rezept": {
+    "familie": "unterweisung",
+    "anker": [
+     "pflichten.liste"
+    ]
+   }
   },
   {
    "id": "2026-12-14|verwaltung|aufgabe-erledigt|M16-unterweisung#woche3",
@@ -1710,7 +1731,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "zustand": "gesendet"
+     "zustand": "gesendet",
+     "konto": "p-vt2609-m02"
     },
     {
      "profil": "teamleiter",
@@ -1742,7 +1764,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Emre Kaya (M02), sans chantier depuis le 09.12, écrit au fil de l'Einsatzleitung pour savoir quand il sera replanifié ; seule l'Abteilung concernée sonne"
+   "text": "Emre Kaya (M02), sans chantier depuis le 09.12, écrit au fil de l'Einsatzleitung pour savoir quand il sera replanifié ; seule l'Abteilung concernée sonne",
+   "rezept": {
+    "familie": "chat-einsatzleitung",
+    "anker": [
+     "mitarbeiter-chat-dispo"
+    ]
+   }
   },
   {
    "id": "2026-12-14|gf|digest|morgen#woche3",
@@ -1873,7 +1901,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-krank",
-     "zustand": "AU fehlt, seit zwei Wochen"
+     "zustand": "AU fehlt, seit zwei Wochen",
+     "konto": "p-vt2609-m06"
     }
    ],
    "kontrollen": [],
@@ -1958,7 +1987,7 @@
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
      "wert": "1/32"
     }
@@ -2027,24 +2056,24 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnwv.vorlage",
      "zustand": "FSG 1.0"
     },
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnw.planzeiten"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "nachweis-panel",
+     "schirm": "plan › nachweis-panel",
      "anker": "nw-r1",
      "zustand": "même plan"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-dokument",
+     "schirm": "ma:profil › ma-dokument",
      "anker": "mad-r1",
      "zustand": "LN KW51 à signer le 18.12 par la Sakra",
      "konto": "p-vt2609-m08"
@@ -2247,7 +2276,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "data-uw-stand",
-     "zustand": "1 Unterweisung"
+     "zustand": "1 Unterweisung",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "verwaltung",
@@ -2325,18 +2355,21 @@
     {
      "profil": "mitarbeiter",
      "schirm": "mobbar",
-     "anker": "schale-mobbar"
+     "anker": "schale-mobbar",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "menue",
-     "anker": "menue-r1"
+     "anker": "menue-r1",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:heute",
      "anker": "schale-glocke",
-     "zustand": "cloches chiffrées"
+     "zustand": "cloches chiffrées",
+     "konto": "p-vt2609-m16"
     }
    ],
    "kontrollen": [],
@@ -2398,7 +2431,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "push.aktiv"
+     "anker": "push.aktiv",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
@@ -2433,7 +2467,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M16 active les notifications Push de son téléphone : les cloches de la semaine (nouvelles Schichten, relances) lui arriveront hors de l'app"
+   "text": "M16 active les notifications Push de son téléphone : les cloches de la semaine (nouvelles Schichten, relances) lui arriveront hors de l'app",
+   "rezept": {
+    "familie": "push-aktivieren",
+    "anker": [
+     "push.aktiv"
+    ]
+   }
   },
   {
    "id": "2026-12-14|einsatzleiter|chat-antwort|M02#woche3",
@@ -2470,7 +2510,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "zustand": "Antwort erhalten"
+     "zustand": "Antwort erhalten",
+     "konto": "p-vt2609-m02"
     },
     {
      "profil": "teamleiter",
@@ -2564,13 +2605,13 @@
     },
     {
      "profil": "projektmanager",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.tabelle",
      "zustand": "200 ARB couvert 15.12 et 16.12"
     },
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnw.planzeiten",
      "zustand": "M16 15.12 et 16.12"
     },
@@ -2611,7 +2652,13 @@
    "text": "L'Einsatzleitung planifie Nadia Schäfer (M16) sur B08 le 15.12 et le 16.12, 06:00-16:00, en 200 ARB : le plan accepte, ses documents et son Unterweisung sont là ; deux cloches partent vers M16",
    "kette": "T17",
    "glied": 7,
-   "maillon": "erste-schicht"
+   "maillon": "erste-schicht",
+   "rezept": {
+    "familie": "erste-schicht-setzen",
+    "anker": [
+     "einsatzleiter-unbest-board-lecture"
+    ]
+   }
   },
   {
    "id": "2026-12-14|einsatzleiter|checkliste-neu|B08#woche3",
@@ -2645,18 +2692,18 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.personal"
     },
     {
      "profil": "qm",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.versionen",
      "zustand": "nouvelle version"
     },
     {
      "profil": "material",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.teil-a",
      "zustand": "Material inchangé"
     }
@@ -2787,17 +2834,17 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.tabelle"
     },
     {
      "profil": "projektmanager",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.stand"
     },
     {
      "profil": "statistiker",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "mb-r1",
      "zustand": "même tableau"
     }
@@ -2860,13 +2907,13 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
      "wert": "1/32"
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.leerstand"
     },
     {
@@ -3122,7 +3169,7 @@
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes.fakturiert",
      "wert": "32 000 €"
     },
@@ -3166,7 +3213,7 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "stammdaten.mitarbeiterEntfernen",
-   "torOrt": "src/lib/stammdaten.js:225",
+   "torOrt": "src/legacy/App.jsx:2404",
    "eingabe": {
     "maId": "u310-b",
     "name": "U310 Person B",
@@ -3224,7 +3271,7 @@
     },
     {
      "profil": "master",
-     "schirm": "datencenter-dossiers",
+     "schirm": "datencenter › datencenter-dossiers",
      "anker": "datencenter.dossiers",
      "zustand": "U310 Sakra-Schein archiviert"
     },
@@ -3269,7 +3316,15 @@
    "text": "Austritt de « U310 Person B » (u310-b) au 14.12 : la boîte nomme ce qui part (0 Schicht future, les Schichten gardées sans confirmation), le mot LÖSCHEN est retapé ; la cascade archive son Nachweis, tient le Verlauf, ne touche ni lit, ni véhicule, ni M15",
    "kette": "T17",
    "glied": 8,
-   "maillon": "austritt"
+   "maillon": "austritt",
+   "rezept": {
+    "familie": "austritt",
+    "anker": [
+     "verwaltung-radare-dokumente"
+    ]
+   },
+   "torImSweep": false,
+   "torSchreiber": "App.mutiereStammdaten"
   },
   {
    "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
@@ -3454,7 +3509,7 @@
     },
     {
      "profil": "projektmanager",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes"
     },
     {
@@ -3523,7 +3578,7 @@
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes.fakturiert",
      "wert": "32 000 €"
     }
@@ -3579,7 +3634,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "qm-uebersicht",
+     "schirm": "qmcockpit › qm-uebersicht",
      "anker": "qm.raeume"
     },
     {
@@ -3789,7 +3844,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrgemeinschaft calcule les propositions du 15.12 pour B08 : depuis Mannheim, M10 au volant et M16 depuis VT2609-U01 ; la proposition reste une simulation tant que M16 n'a pas confirmé"
+   "text": "La Fahrgemeinschaft calcule les propositions du 15.12 pour B08 : depuis Mannheim, M10 au volant et M16 depuis VT2609-U01 ; la proposition reste une simulation tant que M16 n'a pas confirmé",
+   "rezept": {
+    "familie": "analyse",
+    "anker": [
+     "fg.vorschlag"
+    ]
+   }
   },
   {
    "id": "2026-12-14|lnb|sakra-kanal|B08-KW51#woche3",
@@ -3841,21 +3902,21 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "sakra-mappe",
+     "schirm": "ma:profil › sakra-mappe",
      "anker": "sm-r1",
      "zustand": "consigne LN KW51",
      "konto": "p-vt2609-m08"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "sakra-mappe",
+     "schirm": "ma:profil › sakra-mappe",
      "anker": "sm-r1",
      "zustand": "consigne LN KW51",
      "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "sakra-mappe",
+     "schirm": "ma:profil › sakra-mappe",
      "anker": "sm-r1",
      "zustand": "consigne LN KW51",
      "konto": "p-vt2609-m10"
@@ -3921,7 +3982,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte.zahlung",
      "zustand": "inchangé"
     },
@@ -3959,7 +4020,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Unterkunft veut encaisser en retard un reste de l'échéance de novembre de VT2609-U01 : novembre est clos, la porte refuse et renvoie au Monatsabschluss"
+   "text": "L'Unterkunft veut encaisser en retard un reste de l'échéance de novembre de VT2609-U01 : novembre est clos, la porte refuse et renvoie au Monatsabschluss",
+   "rezept": {
+    "familie": "zahlung-november-refus",
+    "anker": [
+     "unterkunft.haeuser.karte.zahlung"
+    ]
+   }
   },
   {
    "id": "2026-12-14|kraftstoff|kfz-kosten-refus|KA-VT2603#woche3",
@@ -4060,17 +4127,18 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
-     "anker": "mitarbeiter-stunden"
+     "anker": "mitarbeiter-stunden",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-abr-nachtrag-marke",
      "zustand": "+30 min"
     },
     {
      "profil": "gf",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-abr-nachtrag",
      "zustand": "Nachtrag posé le 10.12"
     }
@@ -4124,7 +4192,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
-     "anker": "mitarbeiter-stunden"
+     "anker": "mitarbeiter-stunden",
+     "konto": "p-vt2609-m12"
     },
     {
      "profil": "lohn",
@@ -4262,12 +4331,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pflichten.liste"
     },
     {
      "profil": "qm",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pflichten.grenzen"
     },
     {
@@ -4487,7 +4556,7 @@
     },
     {
      "profil": "projektmanager",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.tabelle",
      "zustand": "réserve"
     }
@@ -4639,21 +4708,21 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "sakra-mappe",
+     "schirm": "ma:profil › sakra-mappe",
      "anker": "sakra-mappe-aushaenge",
      "zustand": "1 Aushang",
      "konto": "p-vt2609-m08"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "sakra-mappe",
+     "schirm": "ma:profil › sakra-mappe",
      "anker": "sakra-mappe-aushaenge",
      "zustand": "1 Aushang",
      "konto": "p-vt2609-m10"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "sakra-mappe",
+     "schirm": "ma:profil › sakra-mappe",
      "anker": "sakra-mappe-aushaenge",
      "zustand": "1 Aushang",
      "konto": "p-vt2609-m11"
@@ -4965,7 +5034,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-vorschuss",
-     "wert": "200,00 €"
+     "wert": "200,00 €",
+     "konto": "p-vt2609-m04"
     },
     {
      "profil": "lohn",
@@ -5037,7 +5107,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "zustand": "Feierabend 16:00"
     }
@@ -5100,7 +5170,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "zustand": "Feierabend 16:00"
     }
@@ -5163,7 +5233,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "zustand": "Feierabend 16:02"
     }
@@ -5235,7 +5305,7 @@
     },
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.erwartung",
      "zustand": "LN attendu B08"
     },
@@ -5336,13 +5406,13 @@
     },
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnw.quelle-stand",
      "zustand": "Ist du 14.12"
     },
     {
      "profil": "teamleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "U-ZE-01",
      "zustand": "Soll = Ist"
     }
@@ -5494,7 +5564,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-urlaub",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "verwaltung",
@@ -5602,7 +5673,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.budget",
      "wert": "24 000 €"
     },
@@ -5613,7 +5684,7 @@
     },
     {
      "profil": "master",
-     "schirm": "datencenter-dossiers",
+     "schirm": "datencenter › datencenter-dossiers",
      "anker": "datencenter.dossiers",
      "zustand": "dossier B08"
     },
@@ -5625,7 +5696,7 @@
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte",
      "zustand": "U01 › B08"
     },
@@ -5928,12 +5999,12 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.erwartung"
     },
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.deckung"
     },
     {
@@ -6061,7 +6132,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
-     "anker": "mitarbeiter-krank"
+     "anker": "mitarbeiter-krank",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "verwaltung",
@@ -6130,7 +6202,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "anker": "mitarbeiter-fahrzeug",
+     "konto": "p-vt2609-m13"
     },
     {
      "profil": "fuhrpark",
@@ -6200,7 +6273,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte.status"
     },
     {
@@ -6270,11 +6343,12 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
-     "anker": "mitarbeiter-unterkunft"
+     "anker": "mitarbeiter-unterkunft",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte",
      "zustand": "même lit"
     }

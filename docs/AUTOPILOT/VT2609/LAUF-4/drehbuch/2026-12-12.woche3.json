@@ -165,7 +165,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master télécharge la sauvegarde complète du week-end ; le geste laisse sa ligne au Verlauf et sonne chez la Geschäftsführung"
+   "text": "Le Master télécharge la sauvegarde complète du week-end ; le geste laisse sa ligne au Verlauf et sonne chez la Geschäftsführung",
+   "rezept": {
+    "familie": "datensicherung",
+    "anker": [
+     "master-backup-herunterladen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|gf|digest|morgen#woche3",
@@ -531,25 +537,25 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.personal",
      "wert": "M08, M11, M10 · 14.12 au 18.12"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.auftrag",
      "wert": "A9001008 · VT2609 FSG GmbH Südwest"
     },
     {
      "profil": "teamleiter",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.offen",
      "zustand": "mêmes manques que l'Einsatzleitung"
     },
     {
      "profil": "lnb",
-     "schirm": "baustellen-checkliste",
+     "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.auftrag",
      "wert": "A9001008"
     }
@@ -631,13 +637,13 @@
     },
     {
      "profil": "gf",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.verluste",
      "zustand": "plus de loyer ouvert de décembre pour VT2609-U01 Mannheim"
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte",
      "zustand": "la puce « Miete offen » de décembre disparaît"
     }
@@ -663,7 +669,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U01 Mannheim (800,00 €)"
+   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U01 Mannheim (800,00 €)",
+   "rezept": {
+    "familie": "zahlung",
+    "anker": [
+     "unterkunft.haeuser.karte"
+    ]
+   }
   },
   {
    "id": "2026-12-12|unterkunft|zahlung|U02-2026-12#woche3",
@@ -718,13 +730,13 @@
     },
     {
      "profil": "gf",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.verluste",
      "zustand": "plus de loyer ouvert de décembre pour VT2609-U02 Karlsruhe"
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte",
      "zustand": "la puce « Miete offen » de décembre disparaît"
     }
@@ -753,7 +765,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U02 Karlsruhe (750,00 €)"
+   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U02 Karlsruhe (750,00 €)",
+   "rezept": {
+    "familie": "zahlung",
+    "anker": [
+     "unterkunft.haeuser.karte"
+    ]
+   }
   },
   {
    "id": "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3",
@@ -808,13 +826,13 @@
     },
     {
      "profil": "gf",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.verluste",
      "zustand": "plus de loyer ouvert de décembre pour VT2609-U04 Nürnberg"
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte",
      "zustand": "la puce « Miete offen » de décembre disparaît"
     }
@@ -841,7 +859,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U04 Nürnberg (1 000,00 €)"
+   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U04 Nürnberg (1 000,00 €)",
+   "rezept": {
+    "familie": "zahlung",
+    "anker": [
+     "unterkunft.haeuser.karte"
+    ]
+   }
   },
   {
    "id": "2026-12-12|kraftstoff|leitstand|belege-wochenende#woche3",
@@ -1857,25 +1881,25 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
      "wert": "0/32"
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.miete",
      "wert": "3 250,00 €"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "uu-r1",
      "wert": "0/32 · 3 250,00 €"
     },
     {
      "profil": "gf",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.leerstand",
      "zustand": "Leerstand rouge, lu avec ses Zuordnungen"
     }
@@ -1958,7 +1982,7 @@
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "uh-r1",
      "wert": "Vertrag 2026-11-01 → 2026-12-31 · 700,00 €/Monat"
     },
@@ -1970,7 +1994,7 @@
     },
     {
      "profil": "gf",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.miete",
      "wert": "3 250,00 € (décembre inchangé)"
     },
@@ -2012,7 +2036,13 @@
     "spielbar": false,
     "motif": "l'écran Verträge passe toujours heute() comme terme (UnterkunftVertraege.jsx:64) sans champ de date : un terme au 31.12 décidé le 12.12 ne se saisit pas à l'écran, il finirait au 12.12 ; défaut rapporté"
    },
-   "text": "T9 continue : sans chantier à Saarbrücken, le Vertrag de VT2609-U03 est terminé au 31.12 avec son motif"
+   "text": "T9 continue : sans chantier à Saarbrücken, le Vertrag de VT2609-U03 est terminé au 31.12 avec son motif",
+   "rezept": {
+    "familie": "vertrag-beenden",
+    "anker": [
+     "uh-r1"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fuhrpark|zuordnung|KA-VT2603-B08#woche3",
@@ -2141,13 +2171,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 175 SA W"
+     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 175 SA W",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "Fahrer de la Fahrt du 14.12"
+     "zustand": "Fahrer de la Fahrt du 14.12",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -2218,13 +2250,29 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins (M08)"
+     "wert": "message de Sarah Collins (M08)",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins (M10)"
+     "wert": "message de Sarah Collins (M08)",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Sarah Collins (M10)",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Sarah Collins (M10)",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "einsatzleiter",
@@ -2258,7 +2306,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11 écrit au fil de B08 le rendez-vous de lundi pour Léa et pour Tobias"
+   "text": "M11 écrit au fil de B08 le rendez-vous de lundi pour Léa et pour Tobias",
+   "rezept": {
+    "familie": "chat",
+    "anker": [
+     "mitarbeiter-chat-schicht",
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "id": "2026-12-12|mitarbeiter|woche-lesen|M08-KW51#woche3",
@@ -2296,19 +2351,43 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA"
+     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins 11:40"
+     "wert": "message de Sarah Collins 11:40",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Sarah Collins 11:40",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "Mitfahrerin de la Fahrt de M11 du 14.12"
+     "zustand": "Mitfahrerin de la Fahrt de M11 du 14.12",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "Mitfahrerin de la Fahrt de M11 du 14.12",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [],
@@ -2368,13 +2447,29 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA"
+     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins 11:40"
+     "wert": "message de Sarah Collins 11:40",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "wert": "message de Sarah Collins 11:40",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [],
@@ -2444,7 +2539,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "kraftstoff.meine-anfragen",
-     "zustand": "aucune Anfrage de M10"
+     "zustand": "aucune Anfrage de M10",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [],
@@ -2467,7 +2563,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M10 veut demander dès samedi son carburant pour lundi : la Schicht n'est pas confirmée, la demande est refusée"
+   "text": "M10 veut demander dès samedi son carburant pour lundi : la Schicht n'est pas confirmée, la demande est refusée",
+   "rezept": {
+    "familie": "kraftstoff-anfrage",
+    "anker": [
+     "kraftstoff.meine-anfragen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
@@ -2605,13 +2707,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "ma-stunden-kopf",
-     "zustand": "NETTO-ARBEITSSTUNDEN · November 2026"
+     "zustand": "NETTO-ARBEITSSTUNDEN · November 2026",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-lohnabrechnung",
-     "zustand": "bulletins déposés par la Lohnbuchhaltung"
+     "zustand": "bulletins déposés par la Lohnbuchhaltung",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "lohn",
@@ -2670,25 +2774,25 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "bilanz",
+     "schirm": "lage › lage",
      "anker": "bilanz.woche",
      "wert": "2026-W50"
     },
     {
      "profil": "gf",
-     "schirm": "bilanz-listen",
+     "schirm": "lage › lage",
      "anker": "bilanz-liste",
      "zustand": "cinq listes"
     },
     {
      "profil": "teamleiter",
-     "schirm": "bilanz",
+     "schirm": "lage › lage",
      "anker": "bilanz.woche",
      "wert": "2026-W50"
     },
     {
      "profil": "qm",
-     "schirm": "bilanz-listen",
+     "schirm": "lage › lage",
      "anker": "bilanz-liste",
      "zustand": "mêmes cinq listes"
     }

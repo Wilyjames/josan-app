@@ -86,7 +86,13 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung pose la première Schicht de M16 avant son Unterweisung : le plan accepte, aucun garde ne la retient"
+      "text": "L'Einsatzleitung pose la première Schicht de M16 avant son Unterweisung : le plan accepte, aucun garde ne la retient",
+      "rezept": {
+        "familie": "planen-vor-unterweisung",
+        "anker": [
+          "wochenplan.zeile"
+        ]
+      }
     },
     {
       "id": "2026-12-13|verwaltung|pflichten-lesen|M16#stoerung",
@@ -381,7 +387,7 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "schale-glocke-panel",
           "wert": "Aufgabe"
         }
@@ -489,7 +495,13 @@
           "notifications"
         ]
       },
-      "text": "Rückweg : l'Einsatzleitung retire la ligne de M16 ; elle sera replanifiée le 14.12 après l'Unterweisung"
+      "text": "Rückweg : l'Einsatzleitung retire la ligne de M16 ; elle sera replanifiée le 14.12 après l'Unterweisung",
+      "rezept": {
+        "familie": "zeile-zuruecknehmen",
+        "anker": [
+          "wochenplan.zeile"
+        ]
+      }
     },
     {
       "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-1512#stoerung",

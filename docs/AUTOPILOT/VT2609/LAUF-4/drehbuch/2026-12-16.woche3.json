@@ -43,7 +43,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "zustand": "bestätigt",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
@@ -98,7 +99,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M16 confirme depuis son onglet Plan sa deuxième Schicht sur B08 (16.12, 06:00-16:00, 200 ARB) ; la cloche qui la demandait se solde"
+   "text": "M16 confirme depuis son onglet Plan sa deuxième Schicht sur B08 (16.12, 06:00-16:00, 200 ARB) ; la cloche qui la demandait se solde",
+   "rezept": {
+    "familie": "schicht-bestaetigen",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-16|mitarbeiter|tankbeleg|B08-M10#woche3",
@@ -145,7 +152,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-kraftstoff-beleg",
-     "zustand": "Beleg eingereicht"
+     "zustand": "Beleg eingereicht",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "kraftstoff",
@@ -196,7 +204,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M10, revenu après sa maladie du 15.12, dépose avant la Schicht le Tankbeleg de sa demande du 14.12 pour B08 (41,30 €, photo)"
+   "text": "M10, revenu après sa maladie du 15.12, dépose avant la Schicht le Tankbeleg de sa demande du 14.12 pour B08 (41,30 €, photo)",
+   "rezept": {
+    "familie": "tankbeleg",
+    "anker": [
+     "mitarbeiter-kraftstoff-beleg"
+    ]
+   }
   },
   {
    "id": "2026-12-16|einsatzleiter|unbestaetigt|B08-16-12#woche3",
@@ -308,7 +322,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-checkin",
-     "zustand": "vor Ort"
+     "zustand": "vor Ort",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
@@ -324,7 +339,7 @@
     },
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "ze-chip-praesenz",
      "zustand": "présence du 16.12 posée"
     }
@@ -358,7 +373,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Nadia Schäfer (M16) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung"
+   "text": "Nadia Schäfer (M16) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung",
+   "rezept": {
+    "familie": "checkin",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-16|mitarbeiter|checkin|B08-M10#woche3",
@@ -393,7 +414,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-checkin",
-     "zustand": "vor Ort"
+     "zustand": "vor Ort",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "einsatzleiter",
@@ -409,7 +431,7 @@
     },
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "ze-chip-praesenz",
      "zustand": "présence du 16.12 posée"
     }
@@ -444,7 +466,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tobias Reim (M10) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung"
+   "text": "Tobias Reim (M10) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung",
+   "rezept": {
+    "familie": "checkin",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-16|mitarbeiter|checkin|B08-M11#woche3",
@@ -479,7 +507,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-checkin",
-     "zustand": "vor Ort"
+     "zustand": "vor Ort",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -495,7 +524,7 @@
     },
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "ze-chip-praesenz",
      "zustand": "présence du 16.12 posée"
     }
@@ -530,7 +559,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sarah Collins (M11) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung"
+   "text": "Sarah Collins (M11) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung",
+   "rezept": {
+    "familie": "checkin",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-16|mitarbeiter|checkin|B08-M08#woche3",
@@ -565,7 +600,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-checkin",
-     "zustand": "vor Ort"
+     "zustand": "vor Ort",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "einsatzleiter",
@@ -581,7 +617,7 @@
     },
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "ze-chip-praesenz",
      "zustand": "présence du 16.12 posée"
     }
@@ -616,7 +652,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Léa Martin (M08) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung"
+   "text": "Léa Martin (M08) pointe « Ich bin vor Ort » sur B08 avant 06:00 ; la présence entre à la Präsenz-Kontrolle et à la Zeiterfassung",
+   "rezept": {
+    "familie": "checkin",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-16|einsatzleiter|praesenz|B08-16-12#woche3",
@@ -734,19 +776,19 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "lage.kopf",
      "zustand": "briefing affiché avant toute question"
     },
     {
      "profil": "master",
-     "schirm": "assistent-heute",
+     "schirm": "assistent › assistent-heute",
      "anker": "assistent.heute.morgen",
      "zustand": "ordres du matin"
     },
     {
      "profil": "gf",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "lage.dimensionen",
      "zustand": "mêmes nombres sous la Geschäftsführung"
     }
@@ -807,7 +849,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "zustand": "message envoyé"
+     "zustand": "message envoyé",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "lohn",
@@ -842,7 +885,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M01, sans chantier cette semaine, demande au fil de la Lohnbuchhaltung si son Vorschuss de 300 € est retenu en décembre"
+   "text": "M01, sans chantier cette semaine, demande au fil de la Lohnbuchhaltung si son Vorschuss de 300 € est retenu en décembre",
+   "rezept": {
+    "familie": "chat-lohn",
+    "anker": [
+     "mitarbeiter-chat-dispo"
+    ]
+   }
   },
   {
    "id": "2026-12-16|mitarbeiter|urlaub-antrag|M14#woche3",
@@ -878,7 +927,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "ma-antrag-urlaub",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "gf",
@@ -917,7 +967,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M14, entre deux chantiers, demande son Urlaub de fin d'année du 21.12 au 31.12"
+   "text": "M14, entre deux chantiers, demande son Urlaub de fin d'année du 21.12 au 31.12",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ]
+   }
   },
   {
    "id": "2026-12-16|fuhrpark|fahrzeuge|KA-VT2603#woche3",
@@ -1452,13 +1508,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "ma-tutorial",
-     "zustand": "tutorial ouvert"
+     "zustand": "tutorial ouvert",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "tutorial.fertig",
-     "zustand": "fin du parcours"
+     "zustand": "fin du parcours",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "master",
@@ -1528,25 +1586,25 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.leerstand",
      "zustand": "U02 et U03 vides"
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte.status",
      "zustand": "U01 : 1 lit occupé"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
      "zustand": "même occupation"
     },
     {
      "profil": "verwaltung",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte",
      "zustand": "Vertrag U03 fin 31.12"
     }
@@ -1674,25 +1732,25 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.erwartung",
      "zustand": "B08 : attente de la KW51"
     },
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.deckung",
      "zustand": "B03 couvert jusqu'au 10.12"
     },
     {
      "profil": "teamleiter",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.gruppe",
      "zustand": "même tri"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.lage",
      "zustand": "aucun LN manquant pour B03"
     }
@@ -1760,7 +1818,7 @@
     },
     {
      "profil": "verwaltung",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pflichten.deckung",
      "zustand": "M16 verte"
     },
@@ -1846,7 +1904,7 @@
     },
     {
      "profil": "gf",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.tor",
      "zustand": "conditions de l'acceptation lisibles"
     }
@@ -1904,19 +1962,19 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "nk-register",
+     "schirm": "abweichungen › nk-register",
      "anker": "nk.liste",
      "zustand": "1 dossier ouvert sur B08"
     },
     {
      "profil": "qm",
-     "schirm": "nk-register",
+     "schirm": "abweichungen › nk-register",
      "anker": "nk.fehlt",
      "zustand": "Maßnahme et Wirksamkeit manquent"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-abweichung",
+     "schirm": "ma:heute › ma-abweichung",
      "anker": "ma-abw-r4",
      "zustand": "M16 voit son écart, et lui seul",
      "konto": "p-vt2609-m16"
@@ -1986,19 +2044,19 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.befunde.liste",
      "zustand": "1 Befund offen sur B08"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke",
      "zustand": "cloche « Befund VT2609-B08 Heidelberg »"
     },
     {
      "profil": "gf",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.befund",
      "zustand": "Hypothese, Frist 18.12"
     }
@@ -2034,7 +2092,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Après 08:30, le droit rendu par le Master, le Statistiker pose un Befund sur B08 : deux personnes viennent chaque jour de Mannheim, l'une avec Tankgeld, l'autre logée à U01 ; l'Einsatzleitung le porte jusqu'au 18.12"
+   "text": "Après 08:30, le droit rendu par le Master, le Statistiker pose un Befund sur B08 : deux personnes viennent chaque jour de Mannheim, l'une avec Tankgeld, l'autre logée à U01 ; l'Einsatzleitung le porte jusqu'au 18.12",
+   "rezept": {
+    "familie": "befund",
+    "anker": [
+     "wirtschaft.befunde.liste"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lohn|datev-dezember|B03-abbau#woche3",
@@ -2132,7 +2196,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le DATEV de décembre (partiel) est déposé ; il porte les heures du Restabbau de B03 au taux de décembre"
+   "text": "Le DATEV de décembre (partiel) est déposé ; il porte les heures du Restabbau de B03 au taux de décembre",
+   "rezept": {
+    "familie": "datev-dezember",
+    "anker": [
+     "lohn-export-datev",
+     "lohn.export-gesamt"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lohn|closed-month|2026-11#woche3",
@@ -2171,7 +2242,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohn › buero-kalender",
      "anker": "bk-fehler",
      "zustand": "refus nommé, rien écrit"
     },
@@ -2214,7 +2285,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T14 continue : une heure de Büro datée du 30.11 est refusée après la clôture de novembre, avec le motif du verrou"
+   "text": "T14 continue : une heure de Büro datée du 30.11 est refusée après la clôture de novembre, avec le motif du verrou",
+   "rezept": {
+    "familie": "closed-month",
+    "anker": [
+     "bk-fehler"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lohn|stundenzettel-november|M14#woche3",
@@ -2257,7 +2334,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "mitarbeiter-stunden",
-     "zustand": "cloche Stundenzettel 2026-11"
+     "zustand": "cloche Stundenzettel 2026-11",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "lohn",
@@ -2301,7 +2379,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T14 continue : une porte M2 écrit encore après la clôture ; la Lohn remet à M14 son Stundenzettel de novembre avec la colonne du Nachtrag"
+   "text": "T14 continue : une porte M2 écrit encore après la clôture ; la Lohn remet à M14 son Stundenzettel de novembre avec la colonne du Nachtrag",
+   "rezept": {
+    "familie": "stundenzettel-november",
+    "anker": [
+     "lohn-nachweis-pdf"
+    ]
+   }
   },
   {
    "id": "2026-12-16|master|monat-oeffnen|2026-10-befund#woche3",
@@ -2374,7 +2458,14 @@
    "nach": [
     "2026-12-16|lohn|closed-month|2026-11#woche3"
    ],
-   "text": "Le Master rouvre octobre pour une correction de facture, novembre restant clos : l'etat dont le constat A a besoin, un mois ouvert AVANT un mois clos"
+   "text": "Le Master rouvre octobre pour une correction de facture, novembre restant clos : l'etat dont le constat A a besoin, un mois ouvert AVANT un mois clos",
+   "rezept": {
+    "familie": "monat-oeffnen",
+    "anker": [
+     "master-mois-reouvrir",
+     "verlauf.liste"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lohn|chat-antwort|M01#woche3",
@@ -2412,13 +2503,15 @@
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
      "wert": "300,00 €",
-     "zustand": "réponse reçue"
+     "zustand": "réponse reçue",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-vorschuss",
-     "zustand": "abgezogen 2026-12"
+     "zustand": "abgezogen 2026-12",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "lohn",
@@ -2447,7 +2540,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Lohn répond à M01 sur le fil de son Abteilung : ses 300 € sont retenus sur le Lohn de décembre"
+   "text": "La Lohn répond à M01 sur le fil de son Abteilung : ses 300 € sont retenus sur le Lohn de décembre",
+   "rezept": {
+    "familie": "chat-antwort",
+    "anker": [
+     "lohn-abzuege-vorschuss"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
@@ -2551,7 +2650,13 @@
     "2026-12-16|lohn|closed-month|2026-11#woche3",
     "2026-12-16|master|monat-oeffnen|2026-10-befund#woche3"
    ],
-   "text": "Le LN-Management rattache RE-VT2609-9005 avec un Leistungszeitraum du 28.10 au 30.11 : le verrou ne juge que le debut, dans octobre ouvert, et laisse l'argent se poser sur une periode qui finit dans novembre clos. C'est le constat A, joue tel que l'app se comporte"
+   "text": "Le LN-Management rattache RE-VT2609-9005 avec un Leistungszeitraum du 28.10 au 30.11 : le verrou ne juge que le debut, dans octobre ouvert, et laisse l'argent se poser sur une periode qui finit dans novembre clos. C'est le constat A, joue tel que l'app se comporte",
+   "rezept": {
+    "familie": "rechnung-zeitraum-ueber-abschluss",
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ]
+   }
   },
   {
    "id": "2026-12-16|verwaltung|akte-m16|M16#woche3",
@@ -2592,7 +2697,7 @@
     },
     {
      "profil": "verwaltung",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pflichten.deckung",
      "zustand": "verte"
     },
@@ -2714,7 +2819,13 @@
     "2026-12-16|lohn|closed-month|2026-11#woche3",
     "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3"
    ],
-   "text": "Le chemin de retour est joue aussitot : la Zuordnung du constat est retiree avec son motif, pour que le constat soit mesure sans changer un seul chiffre du lauf"
+   "text": "Le chemin de retour est joue aussitot : la Zuordnung du constat est retiree avec son motif, pour que le constat soit mesure sans changer un seul chiffre du lauf",
+   "rezept": {
+    "familie": "rechnung-zuordnung-aufheben",
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ]
+   }
   },
   {
    "id": "2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3",
@@ -2861,7 +2972,14 @@
     "2026-12-16|lohn|closed-month|2026-11#woche3",
     "2026-12-16|lnb|rechnung-zuordnung-aufheben|B05-RE-9005#woche3"
    ],
-   "text": "Le Master referme octobre : le monde du lauf est rendu tel qu'il etait, et seuls le Verlauf et le constat gardent le passage"
+   "text": "Le Master referme octobre : le monde du lauf est rendu tel qu'il etait, et seuls le Verlauf et le constat gardent le passage",
+   "rezept": {
+    "familie": "monat-schliessen",
+    "anker": [
+     "master-mois-reouvrir",
+     "verlauf.liste"
+    ]
+   }
   },
   {
    "id": "2026-12-16|kraftstoff|beleg-pruefen|B08-M10#woche3",
@@ -2958,7 +3076,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Kraftstoff prüft le Beleg de M10 en gardant la saisie (41,30 €) ; la demande se ferme et le Beleg se range sur B08"
+   "text": "Le Kraftstoff prüft le Beleg de M10 en gardant la saisie (41,30 €) ; la demande se ferme et le Beleg se range sur B08",
+   "rezept": {
+    "familie": "beleg-pruefen",
+    "anker": [
+     "kraftstoff.salden"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3",
@@ -3046,6 +3170,12 @@
    },
    "ecran": {
     "spielbar": true
+   },
+   "rezept": {
+    "familie": "rechnung-zeitraum-tabellen",
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ]
    }
   },
   {
@@ -3204,7 +3334,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Kraftstoff, qui voit tout le parc sans y écrire, essaie de déposer une pièce au Fahrzeugpostfach : refus qui nomme le droit Fuhrpark"
+   "text": "Le Kraftstoff, qui voit tout le parc sans y écrire, essaie de déposer une pièce au Fahrzeugpostfach : refus qui nomme le droit Fuhrpark",
+   "rezept": {
+    "familie": "fahrzeugpostfach-refus",
+    "anker": [
+     "kraftstoff-fuhrpark-lecture"
+    ]
+   }
   },
   {
    "id": "2026-12-16|qm|massnahme|B08#woche3",
@@ -3242,13 +3378,13 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "nk-register",
+     "schirm": "abweichungen › nk-register",
      "anker": "nk.massnahmen",
      "zustand": "1 Maßnahme"
     },
     {
      "profil": "qm",
-     "schirm": "qm-uebersicht",
+     "schirm": "qmcockpit › qm-uebersicht",
      "anker": "qm.raum.offen",
      "zustand": "dossier B08 ouvert"
     },
@@ -3260,14 +3396,14 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-abweichung",
+     "schirm": "ma:heute › ma-abweichung",
      "anker": "ma-abw-r4",
      "zustand": "M16 voit la Maßnahme de son écart",
      "konto": "p-vt2609-m16"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "ma-abweichung",
+     "schirm": "ma:heute › ma-abweichung",
      "anker": "ma-abw-r4",
      "zustand": "M16 voit la Maßnahme de son écart",
      "konto": "p-vt2609-m11"
@@ -3304,7 +3440,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T7 continue : une Maßnahme est posée sur l'écart de B08, avec son responsable et sa Frist ; le QM propose"
+   "text": "T7 continue : une Maßnahme est posée sur l'écart de B08, avec son responsable et sa Frist ; le QM propose",
+   "rezept": {
+    "familie": "massnahme",
+    "anker": [
+     "nk.massnahmen",
+     "qm.raum.offen"
+    ]
+   }
   },
   {
    "id": "2026-12-16|qm|nk-schliessen-refus|B08#woche3",
@@ -3336,19 +3479,19 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "nk-register",
+     "schirm": "abweichungen › nk-register",
      "anker": "nk.refus",
      "zustand": "refus affiché"
     },
     {
      "profil": "qm",
-     "schirm": "nk-register",
+     "schirm": "abweichungen › nk-register",
      "anker": "nk.status",
      "zustand": "offen"
     },
     {
      "profil": "gf",
-     "schirm": "qm-uebersicht",
+     "schirm": "qmcockpit › qm-uebersicht",
      "anker": "qm.phase.offen",
      "zustand": "dossier B08 toujours ouvert"
     }
@@ -3371,7 +3514,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le QM essaie de clore le dossier de B08 aussitôt la Maßnahme posée : la porte refuse tant que la Wirksamkeit n'est pas vérifiée"
+   "text": "Le QM essaie de clore le dossier de B08 aussitôt la Maßnahme posée : la porte refuse tant que la Wirksamkeit n'est pas vérifiée",
+   "rezept": {
+    "familie": "nk-schliessen-refus",
+    "anker": [
+     "nk.refus",
+     "nk.status"
+    ]
+   }
   },
   {
    "id": "2026-12-16|fahrgemeinschaft|analyse|B08-17-12#woche3",
@@ -3423,7 +3573,7 @@
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.befunde.liste",
      "zustand": "le Befund B08 reste offen"
     }
@@ -3456,7 +3606,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Fahrgemeinschaft-Manager répond au Befund du Statistiker : il relance l'analyse des trajets de B08 pour le 17.12"
+   "text": "Le Fahrgemeinschaft-Manager répond au Befund du Statistiker : il relance l'analyse des trajets de B08 pour le 17.12",
+   "rezept": {
+    "familie": "analyse",
+    "anker": [
+     "fg.reiter-vorschlaege"
+    ]
+   }
   },
   {
    "id": "2026-12-16|material|team-mitteilung|B08-18-12#woche3",
@@ -3610,7 +3766,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "ln-postfach.erw-bestaetigen",
      "zustand": "bestätigt"
     },
@@ -3665,7 +3821,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management confirme, motif écrit, qu'un Leistungsnachweis est attendu pour la Schicht de M16 du 15.12 sur B08"
+   "text": "Le LN-Management confirme, motif écrit, qu'un Leistungsnachweis est attendu pour la Schicht de M16 du 15.12 sur B08",
+   "rezept": {
+    "familie": "ln-erwartung",
+    "anker": [
+     "ln-postfach.erw-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lohn|vorschuss-abziehen|M09#woche3",
@@ -3717,7 +3879,8 @@
      "schirm": "ma:antr",
      "anker": "mitarbeiter-vorschuss",
      "wert": "250,00 €",
-     "zustand": "abgezogen"
+     "zustand": "abgezogen",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "lohn",
@@ -3773,7 +3936,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T5 continue : le Vorschuss de M09 (250 €) est retenu sur le Lohn de décembre, au mois que la décision nomme"
+   "text": "T5 continue : le Vorschuss de M09 (250 €) est retenu sur le Lohn de décembre, au mois que la décision nomme",
+   "rezept": {
+    "familie": "vorschuss-abziehen",
+    "anker": [
+     "lohn-monat-ouvrir"
+    ]
+   }
   },
   {
    "id": "2026-12-16|verwaltung|austritt-lesen|U310-B#woche3",
@@ -3958,7 +4127,7 @@
     },
     {
      "profil": "gf",
-     "schirm": "machbarkeit",
+     "schirm": "projekte › machbarkeit",
      "anker": "machbarkeit.tor",
      "zustand": "condition « une embauche au 14.12 » remplie"
     },
@@ -3997,7 +4166,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager inscrit au Projekt B08 le personnel réel, M16 comprise : la condition d'embauche posée par la Geschäftsführung est remplie"
+   "text": "Le Projektmanager inscrit au Projekt B08 le personnel réel, M16 comprise : la condition d'embauche posée par la Geschäftsführung est remplie",
+   "rezept": {
+    "familie": "projekt-personal",
+    "anker": [
+     "projekte.soll"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lohn|ankunft-lesen|M16#woche3",
@@ -4046,7 +4221,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-detail",
      "wert": "9,00 h",
      "zustand": "15.12"
@@ -4106,13 +4281,13 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.nachfassen",
      "zustand": "relance de M16 inchangée"
     },
     {
      "profil": "teamleiter",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.alarm",
      "zustand": "lecture seule"
     }
@@ -4138,7 +4313,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter, qui voit l'Übersicht des logements sans droit d'y écrire, essaie de confirmer la Belegung de M16 : refus qui nomme l'Unterkunft"
+   "text": "Le Teamleiter, qui voit l'Übersicht des logements sans droit d'y écrire, essaie de confirmer la Belegung de M16 : refus qui nomme l'Unterkunft",
+   "rezept": {
+    "familie": "nachfass-refus",
+    "anker": [
+     "unterkunft.uebersicht.alarm"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lohn|lohnmonat-dezember|2026-12#woche3",
@@ -4267,19 +4448,19 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.nachfassen.geste",
      "zustand": "relance soldée"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.nachfassen",
      "zustand": "M16 toujours logée"
     },
     {
      "profil": "verwaltung",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte.status",
      "zustand": "lit « M16 » occupé"
     },
@@ -4318,7 +4499,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Unterkunft confirme que la Belegung de M16 à U01 reste d'actualité ; ni les nuits ni le loyer ne bougent"
+   "text": "L'Unterkunft confirme que la Belegung de M16 à U01 reste d'actualité ; ni les nuits ni le loyer ne bougent",
+   "rezept": {
+    "familie": "nachfass",
+    "anker": [
+     "unterkunft.uebersicht.nachfassen.geste"
+    ]
+   }
   },
   {
    "id": "2026-12-16|lohn|lohnmonat-abbau|B03-M08#woche3",
@@ -4360,14 +4547,14 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-detail",
      "wert": "5,5 h",
      "zustand": "Soll = Ist le 10.12"
     },
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "U-ZE-13",
      "wert": "5,5 h"
     }
@@ -4468,7 +4655,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter prüft la tâche d'arrivée que la Verwaltung a rapportée faite : il l'a donnée, il la ferme"
+   "text": "Le Teamleiter prüft la tâche d'arrivée que la Verwaltung a rapportée faite : il l'a donnée, il la ferme",
+   "rezept": {
+    "familie": "aufgabe-pruefen",
+    "anker": [
+     "teamleiter-ueberwachung-zugewiesen"
+    ]
+   }
   },
   {
    "id": "2026-12-16|statistiker|statistik-abbau|B03#woche3",
@@ -4577,13 +4770,15 @@
      "schirm": "ma:antr",
      "anker": "mitarbeiter-vorschuss",
      "wert": "250,00 €",
-     "zustand": "abgezogen"
+     "zustand": "abgezogen",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-cloche",
-     "zustand": "cloche « Vorschuss vom Lohn abgezogen »"
+     "zustand": "cloche « Vorschuss vom Lohn abgezogen »",
+     "konto": "p-vt2609-m09"
     }
    ],
    "kontrollen": [],
@@ -4642,7 +4837,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-schwarzes-brett",
-     "zustand": "gelesen & verstanden"
+     "zustand": "gelesen & verstanden",
+     "konto": "p-vt2609-m07"
     },
     {
      "profil": "gf",
@@ -4684,7 +4880,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M07 lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; la Geschäftsführung voit le compte monter"
+   "text": "M07 lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; la Geschäftsführung voit le compte monter",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "anker": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   }
   },
   {
    "id": "2026-12-16|mitarbeiter|lohnabrechnung-lesen|M03#woche3",
@@ -4722,13 +4924,15 @@
      "schirm": "ma:profil",
      "anker": "mitarbeiter-lohnabrechnung",
      "wert": "45,60 €",
-     "zustand": "novembre"
+     "zustand": "novembre",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "ma-stunden-kopf",
-     "zustand": "heures de décembre en cours"
+     "zustand": "heures de décembre en cours",
+     "konto": "p-vt2609-m03"
     }
    ],
    "kontrollen": [],
@@ -4781,13 +4985,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "mitarbeiter-stunden",
-     "zustand": "cloche Stundenzettel 2026-11 lue"
+     "zustand": "cloche Stundenzettel 2026-11 lue",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "ma-stunden-kopf",
-     "zustand": "Nachtrag visible"
+     "zustand": "Nachtrag visible",
+     "konto": "p-vt2609-m14"
     }
    ],
    "kontrollen": [],
@@ -5079,7 +5285,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-vorschuss",
-     "zustand": "abgezogen une fois"
+     "zustand": "abgezogen une fois",
+     "konto": "p-vt2609-m09"
     }
    ],
    "kontrollen": [
@@ -5221,7 +5428,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "ma-antrag-urlaub",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "verwaltung",
@@ -5238,7 +5446,7 @@
     },
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohn › buero-kalender",
      "anker": "bk-hinweis-abwesenheit",
      "zustand": "absence posée"
     }
@@ -5306,7 +5514,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "ma-antrag-urlaub",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m04"
     },
     {
      "profil": "verwaltung",
@@ -5323,7 +5532,7 @@
     },
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohn › buero-kalender",
      "anker": "bk-hinweis-abwesenheit",
      "zustand": "absence posée"
     }
@@ -5381,7 +5590,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "sakra-mappe",
+     "schirm": "ma:profil › sakra-mappe",
      "anker": "sm-r4",
      "zustand": "message du LN-Management lu par M11",
      "konto": "p-vt2609-m11"
@@ -5425,7 +5634,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management prévient la Sakra de B08 que le Leistungsnachweis FSG de la semaine se signera le 18.12"
+   "text": "Le LN-Management prévient la Sakra de B08 que le Leistungsnachweis FSG de la semaine se signera le 18.12",
+   "rezept": {
+    "familie": "sakra-kanal",
+    "anker": [
+     "lnb-sakra-kanal"
+    ]
+   }
   },
   {
    "id": "2026-12-16|master|diagnose-baustelle-zu|B03#woche3",
@@ -5750,7 +5965,7 @@
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.miete",
      "zustand": "mêmes périodes"
     },
@@ -5817,20 +6032,20 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "qm-uebersicht",
+     "schirm": "qmcockpit › qm-uebersicht",
      "anker": "qm.raum",
      "zustand": "six espaces lus"
     },
     {
      "profil": "qm",
-     "schirm": "qm-uebersicht",
+     "schirm": "qmcockpit › qm-uebersicht",
      "anker": "qm.summe.offen",
      "wert": "1",
      "zustand": "dossier ouvert"
     },
     {
      "profil": "gf",
-     "schirm": "qm-uebersicht",
+     "schirm": "qmcockpit › qm-uebersicht",
      "anker": "qm.phase.offen",
      "wert": "1"
     }
@@ -5899,13 +6114,13 @@
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes",
      "wert": "32 000 €"
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.budget",
      "wert": "24 000 €"
     },
@@ -6043,7 +6258,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "À la fin de la Schicht, l'Einsatzleitung constate en un geste les quatre Schichten de B08 du 16.12"
+   "text": "À la fin de la Schicht, l'Einsatzleitung constate en un geste les quatre Schichten de B08 du 16.12",
+   "rezept": {
+    "familie": "durchfuehrung-alle",
+    "anker": [
+     "df.alle-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-16|einsatzleiter|bautagebuch|B08#woche3",
@@ -6135,7 +6356,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T11 continue : le Bautagebuch de l'Einsatzleitung porte B08 du 14.12 au 16.12 et la fin de B03"
+   "text": "T11 continue : le Bautagebuch de l'Einsatzleitung porte B08 du 14.12 au 16.12 et la fin de B03",
+   "rezept": {
+    "familie": "bautagebuch",
+    "anker": [
+     "dokumentation.blatt"
+    ]
+   }
   },
   {
    "id": "2026-12-16|einsatzleiter|zeiterfassung|B08-16-12#woche3",
@@ -6171,26 +6398,26 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-detail",
      "wert": "9,00 h"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "U-ZE-13",
      "zustand": "les cinq portes montrent la même journée"
     },
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "ze-export-lnw",
      "wert": "36,00 h",
      "zustand": "B08 le 16.12"
     },
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-chip-durchfuehrung",
      "zustand": "durchgeführt"
     }
@@ -6321,7 +6548,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "Lohn-Monat Dezember ouvert, motif : mois en cours, partiel jusqu'au 31.12"
     },
@@ -6384,7 +6611,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "rien"
     },
@@ -6446,7 +6673,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "Befund B08, motif : Frist 18.12 ; Maßnahme du QM pour le 17.12"
     },
@@ -6458,7 +6685,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke",
      "zustand": "cloche Befund B08 ouverte sur Wirtschaft"
     }
@@ -6515,7 +6742,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "rien"
     },
@@ -6577,7 +6804,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "rien"
     },
@@ -6639,7 +6866,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "retour de KA-VT 2603 de B08 le 18.12, motif : fin de B08"
     },
@@ -6701,7 +6928,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "rien"
     },
@@ -6763,7 +6990,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12"
     },
@@ -6825,7 +7052,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "rien"
     },
@@ -6887,7 +7114,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "Befund B08 offen, motif : porté par l'Einsatzleitung jusqu'au 18.12"
     },
@@ -6949,7 +7176,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "LN FSG de la KW51, motif : dû après le 18.12"
     },
@@ -7011,7 +7238,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "rien"
     },
@@ -7073,7 +7300,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "Wirksamkeit de la Maßnahme B08, motif : Frist 17.12"
     },
@@ -7135,7 +7362,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "Rückgabe de B08 le 18.12, motif : fin de B08"
     },
@@ -7197,7 +7424,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "lage",
+     "schirm": "lage › lage",
      "anker": "schale-glocke-panel",
      "zustand": "rien, aucun protocole effacé"
     },
@@ -7262,13 +7489,15 @@
      "schirm": "ma:stunden",
      "anker": "mitarbeiter-stunden",
      "wert": "5,5 h",
-     "zustand": "10.12"
+     "zustand": "10.12",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-cloche",
-     "zustand": "une cloche Material, motif : retour le 18.12"
+     "zustand": "une cloche Material, motif : retour le 18.12",
+     "konto": "p-vt2609-m08"
     }
    ],
    "kontrollen": [],
@@ -7326,13 +7555,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "mitarbeiter-stunden",
-     "wert": "18,00 h"
+     "wert": "18,00 h",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-cloche",
-     "zustand": "vide de ce qui était dû"
+     "zustand": "vide de ce qui était dû",
+     "konto": "p-vt2609-m16"
     }
    ],
    "kontrollen": [],
@@ -7390,14 +7621,16 @@
      "schirm": "ma:antr",
      "anker": "mitarbeiter-kraftstoff-beleg",
      "wert": "41,30 €",
-     "zustand": "geprüft"
+     "zustand": "geprüft",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "mitarbeiter-stunden",
      "wert": "9,00 h",
-     "zustand": "16.12"
+     "zustand": "16.12",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [],
@@ -7459,13 +7692,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:material",
      "anker": "material-ma-mein-verlauf",
-     "zustand": "8 pièces"
+     "zustand": "8 pièces",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "zustand": "message Material lu"
+     "zustand": "message Material lu",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [],

@@ -74,7 +74,13 @@
           "statistik"
         ]
       },
-      "text": "Le Fuhrpark clôt la panne avant le départ de 05:00"
+      "text": "Le Fuhrpark clôt la panne avant le départ de 05:00",
+      "rezept": {
+        "familie": "panne-erledigt",
+        "anker": [
+          "fuhrpark-panne-erledigt"
+        ]
+      }
     },
     {
       "id": "2026-12-14|fuhrpark|kfzkosten-reparatur|KA-VT2603#stoerung",
@@ -147,7 +153,13 @@
           "statistik"
         ]
       },
-      "text": "La réparation devient une ligne de coût de 180 €"
+      "text": "La réparation devient une ligne de coût de 180 €",
+      "rezept": {
+        "familie": "kfzkosten-reparatur",
+        "anker": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
     },
     {
       "id": "2026-12-14|mitarbeiter|fg-b08-lesen|B08-M11#stoerung",
@@ -176,7 +188,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "plan.fg-indikator",
-          "wert": "du fährst · KA-VT 2603"
+          "wert": "du fährst · KA-VT 2603",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "fahrgemeinschaft",
@@ -334,7 +347,13 @@
           "statistik"
         ]
       },
-      "text": "Le LN-Management rattache la Schlussrechnung avec tout le chantier comme Leistungszeitraum : novembre est clos, refus"
+      "text": "Le LN-Management rattache la Schlussrechnung avec tout le chantier comme Leistungszeitraum : novembre est clos, refus",
+      "rezept": {
+        "familie": "schlussrechnung-refus",
+        "anker": [
+          "lnb-rechnung-abgleich"
+        ]
+      }
     },
     {
       "id": "2026-12-14|lnb|schlussrechnung-refus-wiederholt|RE-9003-S#stoerung",
@@ -396,7 +415,13 @@
           "statistik"
         ]
       },
-      "text": "Le double clic rend deux fois le même refus"
+      "text": "Le double clic rend deux fois le même refus",
+      "rezept": {
+        "familie": "schlussrechnung-refus-wiederholt",
+        "anker": [
+          "lnb-rechnung-abgleich"
+        ]
+      }
     },
     {
       "id": "2026-12-14|lohn|abschluss-lesen|2026-11#stoerung",
@@ -649,7 +674,13 @@
           "statistik"
         ]
       },
-      "text": "Le Statistiker affecte la réparation à B08, le chantier qui a retenu le véhicule"
+      "text": "Le Statistiker affecte la réparation à B08, le chantier qui a retenu le véhicule",
+      "rezept": {
+        "familie": "kosten-zuordnen",
+        "anker": [
+          "statistiker-vorschlag-entscheiden"
+        ]
+      }
     },
     {
       "id": "2026-12-14|statistiker|fuhrpark-quelle-lesen|B08#stoerung",

@@ -41,13 +41,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "wert": "DU FÄHRST 05:00"
+     "wert": "DU FÄHRST 05:00",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrzeug",
-     "wert": "KA-VT 2603"
+     "wert": "KA-VT 2603",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -125,7 +127,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "wert": "Mitfahrerin · Fahrerin Sarah Collins"
+     "wert": "Mitfahrerin · Fahrerin Sarah Collins",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "Mitfahrerin · Fahrerin Sarah Collins",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -289,7 +299,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "zustand": "bestätigt",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
@@ -352,7 +363,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M16 confirme sa première Schicht (B08, 06:00-16:00, 200 ARB) depuis son onglet Plan, ouvert par la cloche qui lui est arrivée ; la cellule du Wochenplan passe au vert"
+   "text": "M16 confirme sa première Schicht (B08, 06:00-16:00, 200 ARB) depuis son onglet Plan, ouvert par la cloche qui lui est arrivée ; la cellule du Wochenplan passe au vert",
+   "rezept": {
+    "familie": "schicht-bestaetigen",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|unbest-lesen|KW51-B08#woche3",
@@ -471,7 +488,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-checkin",
-     "zustand": "eingecheckt 06:00"
+     "zustand": "eingecheckt 06:00",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
@@ -512,7 +530,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M16 pointe « Ich bin vor Ort » à 06:00 sur B08 ; l'heure est celle du serveur, un second appui rend le même pointage"
+   "text": "M16 pointe « Ich bin vor Ort » à 06:00 sur B08 ; l'heure est celle du serveur, un second appui rend le même pointage",
+   "rezept": {
+    "familie": "checkin",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|checkin|B08-M08#woche3",
@@ -556,7 +580,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-checkin",
-     "zustand": "eingecheckt 06:00"
+     "zustand": "eingecheckt 06:00",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "einsatzleiter",
@@ -597,7 +622,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 pointe « Ich bin vor Ort » à 06:00 sur B08 ; l'heure est celle du serveur, un second appui rend le même pointage"
+   "text": "M08 pointe « Ich bin vor Ort » à 06:00 sur B08 ; l'heure est celle du serveur, un second appui rend le même pointage",
+   "rezept": {
+    "familie": "checkin",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|checkin|B08-M11#woche3",
@@ -641,7 +672,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-checkin",
-     "zustand": "eingecheckt 06:00"
+     "zustand": "eingecheckt 06:00",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -682,7 +714,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11 pointe « Ich bin vor Ort » à 06:00 sur B08 ; l'heure est celle du serveur, un second appui rend le même pointage"
+   "text": "M11 pointe « Ich bin vor Ort » à 06:00 sur B08 ; l'heure est celle du serveur, un second appui rend le même pointage",
+   "rezept": {
+    "familie": "checkin",
+    "anker": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|sakra-team-melden|B08#woche3",
@@ -737,7 +775,22 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-sakra-team",
-     "zustand": "M08 und M16 anwesend"
+     "zustand": "M08 und M16 anwesend",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "mitarbeiter-sakra-team",
+     "zustand": "M08 und M16 anwesend",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "mitarbeiter-sakra-team",
+     "zustand": "M08 und M16 anwesend",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
@@ -747,7 +800,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-chip-praesenz",
      "zustand": "Präsenz aus Sakra-Meldung"
     },
@@ -785,7 +838,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11, Sakra de B08 (175 SA W), déclare M08 et M16 présentes à 06:05 ; chaque Meldung passe la porte du Zeitbefund et laisse sa ligne de Verlauf"
+   "text": "M11, Sakra de B08 (175 SA W), déclare M08 et M16 présentes à 06:05 ; chaque Meldung passe la porte du Zeitbefund et laisse sa ligne de Verlauf",
+   "rezept": {
+    "familie": "sakra-team-melden",
+    "anker": [
+     "mitarbeiter-sakra-team",
+     "mitarbeiter-sakra-team"
+    ]
+   }
   },
   {
    "id": "2026-12-15|material|materiallage|B08#woche3",
@@ -832,7 +892,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "akte",
+     "schirm": "plan › akte",
      "anker": "checkliste.teil-b",
      "wert": "Eigentum Josan, 8 Stück auf B08"
     }
@@ -917,7 +977,7 @@
     },
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnw.planzeiten",
      "zustand": "Bemerkung folgt dem Material"
     }
@@ -946,7 +1006,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Material passe les positions de B08 du 15.12 au statut « auf Baustelle » dans la colonne Material du Wochenplan, la seule que son droit lui ouvre"
+   "text": "Le Material passe les positions de B08 du 15.12 au statut « auf Baustelle » dans la colonne Material du Wochenplan, la seule que son droit lui ouvre",
+   "rezept": {
+    "familie": "position-status",
+    "anker": [
+     "mat.position-status"
+    ]
+   }
   },
   {
    "id": "2026-12-15|material|rueckgabe-radar|B03-B08#woche3",
@@ -1050,13 +1116,13 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
      "wert": "U01 1 Bett belegt"
     },
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
+     "schirm": "unterkunft › unterkunft-haeuser",
      "anker": "unterkunft.haeuser.karte",
      "wert": "U01 Bett M16"
     },
@@ -1496,7 +1562,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "ma-antrag-urlaub",
-     "zustand": "eingereicht"
+     "zustand": "eingereicht",
+     "konto": "p-vt2609-m12"
     },
     {
      "profil": "gf",
@@ -1534,7 +1601,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M12 (sans chantier cette semaine) demande son Urlaub de fin d'année du 21.12 au 31.12"
+   "text": "M12 (sans chantier cette semaine) demande son Urlaub de fin d'année du 21.12 au 31.12",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ]
+   }
   },
   {
    "id": "2026-12-15|teamleiter|cockpit|M16-onboarding#woche3",
@@ -1714,7 +1787,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "ma-antrag-urlaub",
-     "zustand": "eingereicht"
+     "zustand": "eingereicht",
+     "konto": "p-vt2609-m07"
     },
     {
      "profil": "gf",
@@ -1752,7 +1826,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M07 (sans chantier cette semaine) demande son Urlaub de fin d'année du 21.12 au 31.12"
+   "text": "M07 (sans chantier cette semaine) demande son Urlaub de fin d'année du 21.12 au 31.12",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "anker": [
+     "ma-antrag-urlaub"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|lohn-frage|M03#woche3",
@@ -1790,7 +1870,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "zustand": "gesendet"
+     "zustand": "gesendet",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "lohn",
@@ -1820,7 +1901,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M03, sans chantier cette semaine, écrit à la Lohnbuchhaltung pour savoir si son taux de 48,00 € vaut depuis le 01.12"
+   "text": "M03, sans chantier cette semaine, écrit à la Lohnbuchhaltung pour savoir si son taux de 48,00 € vaut depuis le 01.12",
+   "rezept": {
+    "familie": "lohn-frage",
+    "anker": [
+     "mitarbeiter-chat-dispo"
+    ]
+   }
   },
   {
    "id": "2026-12-15|lohn|lohnmonat-dezember|2026-12#woche3",
@@ -1929,7 +2016,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-lohnabrechnung",
-     "zustand": "November vorhanden"
+     "zustand": "November vorhanden",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "lohn",
@@ -1987,7 +2075,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "wert": "48,00 € ab 01.12"
+     "wert": "48,00 € ab 01.12",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "lohn",
@@ -2020,7 +2109,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Lohnbuchhaltung répond à M03 : 48,00 € à partir du 01.12, novembre reste à 45,60 € et clos"
+   "text": "La Lohnbuchhaltung répond à M03 : 48,00 € à partir du 01.12, novembre reste à 45,60 € et clos",
+   "rezept": {
+    "familie": "antwort",
+    "anker": [
+     "lohn-stundenloehne"
+    ]
+   }
   },
   {
    "id": "2026-12-15|lnb|lnw-vorbereitung|B08-KW51#woche3",
@@ -2060,19 +2155,19 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnwv.vorlage",
      "wert": "FSG 1.0"
     },
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnw.quelle-stand",
      "zustand": "Stand genannt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "akte",
+     "schirm": "plan › akte",
      "anker": "akte.ln",
      "zustand": "gleiche Woche"
     }
@@ -2134,11 +2229,12 @@
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "ma-stunden-kopf",
-     "zustand": "Nachtrag sichtbar"
+     "zustand": "Nachtrag sichtbar",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-abr-nachtrag-marke",
      "wert": "+30 min"
     }
@@ -2338,7 +2434,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Fuhrpark range la facture de l'atelier (freins, 180 €) dans le Fahrzeugpostfach de KA-VT 2603 ; la Kfz-Kosten posée par S17 ne bouge pas"
+   "text": "Le Fuhrpark range la facture de l'atelier (freins, 180 €) dans le Fahrzeugpostfach de KA-VT 2603 ; la Kfz-Kosten posée par S17 ne bouge pas",
+   "rezept": {
+    "familie": "postfach-rechnung",
+    "anker": [
+     "fuhrpark-postfach-oeffnen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|fahrgemeinschaft|nicht-optimiert|B08#woche3",
@@ -2477,7 +2579,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Lohnbuchhaltung ouvre une Klärung sur la Schicht du 14.12 de M11 : conductrice de la Fahrgemeinschaft dès 05:00, le trajet compte-t-il ?"
+   "text": "La Lohnbuchhaltung ouvre une Klärung sur la Schicht du 14.12 de M11 : conductrice de la Fahrgemeinschaft dès 05:00, le trajet compte-t-il ?",
+   "rezept": {
+    "familie": "klaerung-anlegen",
+    "anker": [
+     "lohn-klaerung-anlegen",
+     "lohn-pruef-ursachen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|lohn|klaerung-fragen|M11-2026-12-14#woche3",
@@ -2545,7 +2654,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Lohn pose la question à l'Einsatzleitung ; la cloche part chez elle avec le numéro du cas"
+   "text": "Le Lohn pose la question à l'Einsatzleitung ; la cloche part chez elle avec le numéro du cas",
+   "rezept": {
+    "familie": "klaerung-fragen",
+    "anker": [
+     "lohn-klaerung-fragen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|kasten-nach-plan|B08-2026-12-14#woche3",
@@ -2598,25 +2713,25 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-nach-plan",
      "zustand": "3 Zeilen nach Plan"
     },
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-detail-quelle",
      "zustand": "Quelle nach_plan"
     },
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnw.planzeiten",
      "wert": "14.12: 27 h"
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.kosten",
      "zustand": "Lohn 14.12 B08"
     }
@@ -2648,7 +2763,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung reprend le plan comme Ist pour le Kasten B08 du 14.12 (M08, M11 et M10, 06:00-16:00, 9 h nettes chacun), confirmation explicite ; une ligne déjà saisie serait sautée et nommée"
+   "text": "L'Einsatzleitung reprend le plan comme Ist pour le Kasten B08 du 14.12 (M08, M11 et M10, 06:00-16:00, 9 h nettes chacun), confirmation explicite ; une ligne déjà saisie serait sautée et nommée",
+   "rezept": {
+    "familie": "kasten-nach-plan",
+    "anker": [
+     "ze-nach-plan"
+    ]
+   }
   },
   {
    "id": "2026-12-15|statistiker|zeitraum-uebernehmen|RE-VT2609-9003-S#woche3",
@@ -2732,7 +2853,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Statistiker reprend dans la Rentabilität le Leistungszeitraum de la Schlussrechnung RE-VT2609-9003-S (10.12 au 10.12) : les 1 400 € tombent sur B03 en décembre"
+   "text": "Le Statistiker reprend dans la Rentabilität le Leistungszeitraum de la Schlussrechnung RE-VT2609-9003-S (10.12 au 10.12) : les 1 400 € tombent sur B03 en décembre",
+   "rezept": {
+    "familie": "zeitraum-uebernehmen",
+    "anker": [
+     "statistiker-leistungszeitraum",
+     "statistiker-finanzen-rechnung"
+    ]
+   }
   },
   {
    "id": "2026-12-15|statistiker|statistik-final|B03#woche3",
@@ -2789,7 +2917,7 @@
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.erloes",
      "wert": "32 000,00 €"
     },
@@ -2890,7 +3018,7 @@
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.budget",
      "wert": "24 000,00 €"
     },
@@ -3053,7 +3181,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Statistiker essaie d'afficher au Schwarzes Brett la fin de B03 : la matrice ne lui ouvre pas les Aushänge, la porte refuse avec son motif"
+   "text": "Le Statistiker essaie d'afficher au Schwarzes Brett la fin de B03 : la matrice ne lui ouvre pas les Aushänge, la porte refuse avec son motif",
+   "rezept": {
+    "familie": "aushang-refus",
+    "anker": [
+     "statistiker-mitteilungen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|gf|rentab-lesen|B03#woche3",
@@ -3224,7 +3358,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager publie pour l'équipe de B08 un Aushang sur l'accès au site et la Vorlage FSG du Leistungsnachweis, avec lecture confirmée"
+   "text": "Le Projektmanager publie pour l'équipe de B08 un Aushang sur l'accès au site et la Vorlage FSG du Leistungsnachweis, avec lecture confirmée",
+   "rezept": {
+    "familie": "aushang",
+    "anker": [
+     "pm-aushang-suivi"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|nicht-planbar|U310-B#woche3",
@@ -3317,7 +3457,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "U310 Person B n'est plus planifiable : la liste du Wochenplan ne la propose plus pour B08 le 16.12, et son nom tapé est refusé par la porte du planning avec son motif"
+   "text": "U310 Person B n'est plus planifiable : la liste du Wochenplan ne la propose plus pour B08 le 16.12, et son nom tapé est refusé par la porte du planning avec son motif",
+   "rezept": {
+    "familie": "nicht-planbar",
+    "anker": [
+     "k2-gemeldet",
+     "plan-assistent-knopf"
+    ]
+   }
   },
   {
    "id": "2026-12-15|lohn|urlaubskonto-refus|M16#woche3",
@@ -3386,7 +3533,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Lohnbuchhaltung, en relisant M16, essaie de poser elle-même son Urlaubskonto 2026 : le domaine est celui de la Verwaltung, la porte refuse et nomme le domaine"
+   "text": "La Lohnbuchhaltung, en relisant M16, essaie de poser elle-même son Urlaubskonto 2026 : le domaine est celui de la Verwaltung, la porte refuse et nomme le domaine",
+   "rezept": {
+    "familie": "urlaubskonto-refus",
+    "anker": [
+     "verwaltung-urlaubskonto-bearbeiten"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|aushang-gelesen|jahresende-M04#woche3",
@@ -3424,7 +3577,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-schwarzes-brett",
-     "zustand": "gelesen"
+     "zustand": "gelesen",
+     "konto": "p-vt2609-m04"
     },
     {
      "profil": "gf",
@@ -3456,7 +3610,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M04, entre deux chantiers, signe « gelesen & verstanden » sous l'Aushang de fin d'année"
+   "text": "M04, entre deux chantiers, signe « gelesen & verstanden » sous l'Aushang de fin d'année",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "anker": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|abweichung-melden|B08-M16#woche3",
@@ -3510,7 +3670,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:heute",
      "anker": "ma.abweichung.meine",
-     "wert": "1 Meldung"
+     "wert": "1 Meldung",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "qm",
@@ -3568,7 +3729,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T7 continue : M16 signale un écart sur B08 (une Absperrung incomplète au poste nord) depuis son onglet Heute ; elle ne voit que le sien"
+   "text": "T7 continue : M16 signale un écart sur B08 (une Absperrung incomplète au poste nord) depuis son onglet Heute ; elle ne voit que le sien",
+   "rezept": {
+    "familie": "abweichung-melden",
+    "anker": [
+     "ma.abweichung.meine"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|sofortmassnahme|B08#woche3",
@@ -3648,7 +3815,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung, qui reçoit l'écart, pose la Sofortmaßnahme : l'Absperrung du poste nord est refermée à 12:20 avec le matériel déjà sur place. Attendu ok selon la règle Q4 du 07.10 ; le code refuse aujourd'hui (défaut rapporté)"
+   "text": "L'Einsatzleitung, qui reçoit l'écart, pose la Sofortmaßnahme : l'Absperrung du poste nord est refermée à 12:20 avec le matériel déjà sur place. Attendu ok selon la règle Q4 du 07.10 ; le code refuse aujourd'hui (défaut rapporté)",
+   "rezept": {
+    "familie": "sofortmassnahme",
+    "anker": [
+     "nk.geste.sofort"
+    ]
+   }
   },
   {
    "id": "2026-12-15|lnb|sakra-kanal|B08#woche3",
@@ -3726,7 +3899,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management écrit à M11, Sakra de B08, dans le Sakra-Kanal : le LN de la KW51 suit la Vorlage FSG 1.0 et se signe le 18.12. Attendu ok (fonction lnb-sakra-kanal) ; la garde du code refuse aujourd'hui le LN-Management (défaut rapporté)"
+   "text": "Le LN-Management écrit à M11, Sakra de B08, dans le Sakra-Kanal : le LN de la KW51 suit la Vorlage FSG 1.0 et se signe le 18.12. Attendu ok (fonction lnb-sakra-kanal) ; la garde du code refuse aujourd'hui le LN-Management (défaut rapporté)",
+   "rezept": {
+    "familie": "sakra-kanal",
+    "anker": [
+     "lnb-sakra-kanal"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|klaerung-antworten|M11-2026-12-14#woche3",
@@ -3795,7 +3974,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung répond à la Klärung du Lohn depuis le tableau de la Durchführung : départ 05:00, début 06:00, le trajet n'est pas du temps de Schicht"
+   "text": "L'Einsatzleitung répond à la Klärung du Lohn depuis le tableau de la Durchführung : départ 05:00, début 06:00, le trajet n'est pas du temps de Schicht",
+   "rezept": {
+    "familie": "klaerung-antworten",
+    "anker": [
+     "einsatzleiter-durch-klaerung-lohn"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3",
@@ -3831,7 +4016,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-vorschuss",
-     "wert": "250,00 € genehmigt"
+     "wert": "250,00 € genehmigt",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "lohn",
@@ -4018,7 +4204,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Qualitätsmanager évalue l'écart : gravité moyenne, « wesentlich » au sens de l'Auftraggeber, avec sa raison"
+   "text": "Le Qualitätsmanager évalue l'écart : gravité moyenne, « wesentlich » au sens de l'Auftraggeber, avec sa raison",
+   "rezept": {
+    "familie": "nk-bewerten",
+    "anker": [
+     "nk.wesentlich"
+    ]
+   }
   },
   {
    "id": "2026-12-15|qm|schliessen-refus|B08#woche3",
@@ -4086,7 +4278,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Qualitätsmanager essaie de clore le dossier : clore appartient aux trois décideurs (clause 287, il propose et n'ordonne pas), la porte refuse et nomme le domaine"
+   "text": "Le Qualitätsmanager essaie de clore le dossier : clore appartient aux trois décideurs (clause 287, il propose et n'ordonne pas), la porte refuse et nomme le domaine",
+   "rezept": {
+    "familie": "schliessen-refus",
+    "anker": [
+     "nk.refus"
+    ]
+   }
   },
   {
    "id": "2026-12-15|lohn|klaerung-geklaert|M11-2026-12-14#woche3",
@@ -4152,7 +4350,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Lohn tranche la Klärung : la Schicht reste 06:00-16:00, le trajet de la conductrice n'est pas du temps de travail"
+   "text": "Le Lohn tranche la Klärung : la Schicht reste 06:00-16:00, le trajet de la conductrice n'est pas du temps de travail",
+   "rezept": {
+    "familie": "klaerung-geklaert",
+    "anker": [
+     "lohn-klaerung-geklaert"
+    ]
+   }
   },
   {
    "id": "2026-12-15|lohn|klaerung-freigeben|M11-2026-12-14#woche3",
@@ -4224,7 +4428,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Lohn libère le cas pour la paie : décembre n'est plus retenu par une Klärung ouverte"
+   "text": "Le Lohn libère le cas pour la paie : décembre n'est plus retenu par une Klärung ouverte",
+   "rezept": {
+    "familie": "klaerung-freigeben",
+    "anker": [
+     "lohn-klaerung-freigeben",
+     "lohn-pruef-ursachen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|kraftstoff|fuhrpark-lesen|KA-VT2603#woche3",
@@ -4353,7 +4564,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Kraftstoff essaie de noter une position dans les Kfz-Kosten : le domaine Fuhrpark ne lui est pas ouvert, la porte refuse et nomme le domaine"
+   "text": "Le Kraftstoff essaie de noter une position dans les Kfz-Kosten : le domaine Fuhrpark ne lui est pas ouvert, la porte refuse et nomme le domaine",
+   "rezept": {
+    "familie": "kfzkosten-refus",
+    "anker": [
+     "kraftstoff-fuhrpark-lecture"
+    ]
+   }
   },
   {
    "id": "2026-12-15|gf|urlaub-entscheiden|M12#woche3",
@@ -4395,7 +4612,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "ma-antrag-urlaub",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m12"
     },
     {
      "profil": "verwaltung",
@@ -4478,7 +4696,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "ma-antrag-urlaub",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m07"
     },
     {
      "profil": "verwaltung",
@@ -4593,7 +4812,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Unterkunft écrit à M16 après sa première nuit : son lit M16 à VT2609-U01 Mannheim est réservé jusqu'au 18.12"
+   "text": "L'Unterkunft écrit à M16 après sa première nuit : son lit M16 à VT2609-U01 Mannheim est réservé jusqu'au 18.12",
+   "rezept": {
+    "familie": "nachricht",
+    "anker": [
+     "unterkunft-msgs"
+    ]
+   }
   },
   {
    "id": "2026-12-15|fahrgemeinschaft|zuordnung-refus|KA-VT2603#woche3",
@@ -4660,7 +4885,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrgemeinschaft voudrait borner elle-même au 18.12 la période de KA-VT 2603 sur B08 : la Zuordnung est au Fuhrpark, la porte refuse et nomme le domaine"
+   "text": "La Fahrgemeinschaft voudrait borner elle-même au 18.12 la période de KA-VT 2603 sur B08 : la Zuordnung est au Fuhrpark, la porte refuse et nomme le domaine",
+   "rezept": {
+    "familie": "zuordnung-refus",
+    "anker": [
+     "fuhrpark-periode-bearbeiten"
+    ]
+   }
   },
   {
    "id": "2026-12-15|teamleiter|kosten-refus|RE-VT2609-9003-S#woche3",
@@ -4725,7 +4956,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter, qui relit la fin de B03, essaie de reprendre lui-même le Leistungszeitraum de la Schlussrechnung : la Kosten-Zuordnung appartient au Statistiker, refus nommé"
+   "text": "Le Teamleiter, qui relit la fin de B03, essaie de reprendre lui-même le Leistungszeitraum de la Schlussrechnung : la Kosten-Zuordnung appartient au Statistiker, refus nommé",
+   "rezept": {
+    "familie": "kosten-refus",
+    "anker": [
+     "statistiker-leistungszeitraum"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|feierabend|B08-M16#woche3",
@@ -4764,7 +5001,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "zustand": "Feierabend",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
@@ -4791,7 +5029,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M16 pose « Feierabend » à 16:00 sur la carte du jour ; ce statut de déplacement reste dans state:anwesen et la Durchführung le lit"
+   "text": "M16 pose « Feierabend » à 16:00 sur la carte du jour ; ce statut de déplacement reste dans state:anwesen et la Durchführung le lit",
+   "rezept": {
+    "familie": "feierabend",
+    "anker": [
+     "mitarbeiter-anwesenheit"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|feierabend|B08-M08#woche3",
@@ -4830,7 +5074,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "zustand": "Feierabend",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "einsatzleiter",
@@ -4857,7 +5102,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 pose « Feierabend » à 16:00 sur la carte du jour ; ce statut de déplacement reste dans state:anwesen et la Durchführung le lit"
+   "text": "M08 pose « Feierabend » à 16:00 sur la carte du jour ; ce statut de déplacement reste dans state:anwesen et la Durchführung le lit",
+   "rezept": {
+    "familie": "feierabend",
+    "anker": [
+     "mitarbeiter-anwesenheit"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|feierabend|B08-M11#woche3",
@@ -4896,7 +5147,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-anwesenheit",
-     "zustand": "Feierabend"
+     "zustand": "Feierabend",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -4923,7 +5175,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11 pose « Feierabend » à 16:00 sur la carte du jour ; ce statut de déplacement reste dans state:anwesen et la Durchführung le lit"
+   "text": "M11 pose « Feierabend » à 16:00 sur la carte du jour ; ce statut de déplacement reste dans state:anwesen et la Durchführung le lit",
+   "rezept": {
+    "familie": "feierabend",
+    "anker": [
+     "mitarbeiter-anwesenheit"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|durchfuehrung-feststellen|B08-M16#woche3",
@@ -4986,13 +5244,13 @@
     },
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnw.planzeiten",
      "wert": "15.12 M16 9 h"
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.kosten",
      "zustand": "Lohn 15.12 B08"
     }
@@ -5029,7 +5287,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung constate la première Schicht de M16 sur B08 (06:00-16:00, 9 h nettes)"
+   "text": "L'Einsatzleitung constate la première Schicht de M16 sur B08 (06:00-16:00, 9 h nettes)",
+   "rezept": {
+    "familie": "durchfuehrung-feststellen",
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|durchfuehrung-feststellen|B08-M08-M11#woche3",
@@ -5117,7 +5381,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung constate une à une les Schichten de M08 et M11 sur B08 ; elle n'utilise pas « Alle offenen » pour ne pas toucher la ligne de M10 (S20)"
+   "text": "L'Einsatzleitung constate une à une les Schichten de M08 et M11 sur B08 ; elle n'utilise pas « Alle offenen » pour ne pas toucher la ligne de M10 (S20)",
+   "rezept": {
+    "familie": "durchfuehrung-feststellen",
+    "anker": [
+     "df.zeile"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|aufgabe-erledigt|M16-onboarding#woche3",
@@ -5196,7 +5466,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung déclare faite son Aufgabe de l'arrivée de M16, preuve à l'appui : la première Schicht est constatée"
+   "text": "L'Einsatzleitung déclare faite son Aufgabe de l'arrivée de M16, preuve à l'appui : la première Schicht est constatée",
+   "rezept": {
+    "familie": "aufgabe-erledigt",
+    "anker": [
+     "einsatzleiter-todos-meine-aufgaben"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|aufgabe-pruefen-refus|M16-onboarding#woche3",
@@ -5260,7 +5536,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung essaie de valider elle-même sa propre Aufgabe : seul celui qui l'a donnée la prüft, la porte refuse avec son motif"
+   "text": "L'Einsatzleitung essaie de valider elle-même sa propre Aufgabe : seul celui qui l'a donnée la prüft, la porte refuse avec son motif",
+   "rezept": {
+    "familie": "aufgabe-pruefen-refus",
+    "anker": [
+     "aufgabe-panel-status"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M16#woche3",
@@ -5300,13 +5582,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-ist-speichern",
      "wert": "06:00-16:00"
     },
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "wert": "9:00 h"
     },
@@ -5319,7 +5601,7 @@
     },
     {
      "profil": "lnb",
-     "schirm": "lnw-vorbereitung",
+     "schirm": "ln › lnw-vorbereitung",
      "anker": "lnw.planzeiten",
      "wert": "9 h"
     }
@@ -5350,7 +5632,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung porte dans la Zeiterfassung l'Ist de la première Schicht de M16 : 06:00-16:00, une heure de pause, 9 h nettes, sans écart au plan"
+   "text": "L'Einsatzleitung porte dans la Zeiterfassung l'Ist de la première Schicht de M16 : 06:00-16:00, une heure de pause, 9 h nettes, sans écart au plan",
+   "rezept": {
+    "familie": "ist-setzen",
+    "anker": [
+     "ze-ist-speichern"
+    ]
+   }
   },
   {
    "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M08-M11#woche3",
@@ -5396,19 +5684,19 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-gitter",
      "zustand": "3 Zeilen mit Ist"
     },
     {
      "profil": "lohn",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "wert": "je 9:00 h"
     },
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.kosten",
      "zustand": "15.12 B08"
     }
@@ -5438,7 +5726,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung porte l'Ist de M08 et M11 pour le 15.12, ligne par ligne, sans reprendre le Kasten entier"
+   "text": "L'Einsatzleitung porte l'Ist de M08 et M11 pour le 15.12, ligne par ligne, sans reprendre le Kasten entier",
+   "rezept": {
+    "familie": "ist-setzen",
+    "anker": [
+     "ze-gitter"
+    ]
+   }
   },
   {
    "id": "2026-12-15|lnb|durchfuehrung-refus|B08-M16#woche3",
@@ -5472,7 +5766,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "zeiterfassung",
+     "schirm": "ln › zeiterfassung",
      "anker": "ze-durch-wahl",
      "zustand": "Refus"
     },
@@ -5503,7 +5797,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management, qui écrit dans la Zeiterfassung, essaie de constater lui-même la Schicht de M16 : la porte interne de la Durchführung le refuse et nomme son domaine"
+   "text": "Le LN-Management, qui écrit dans la Zeiterfassung, essaie de constater lui-même la Schicht de M16 : la porte interne de la Durchführung le refuse et nomme son domaine",
+   "rezept": {
+    "familie": "durchfuehrung-refus",
+    "anker": [
+     "ze-durch-wahl"
+    ]
+   }
   },
   {
    "id": "2026-12-15|mitarbeiter|stunden-lesen|M16#woche3",
@@ -5540,11 +5840,12 @@
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "mitarbeiter-stunden",
-     "wert": "9:00 h"
+     "wert": "9:00 h",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "ze-zeile",
      "wert": "9:00 h"
     }
@@ -5601,7 +5902,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-schwarzes-brett",
-     "zustand": "gelesen"
+     "zustand": "gelesen",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "projektmanager",
@@ -5632,7 +5934,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M16 signe l'Aushang du Projektmanager sur B08 ; le Projektmanager voit une lecture"
+   "text": "M16 signe l'Aushang du Projektmanager sur B08 ; le Projektmanager voit une lecture",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "anker": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   }
   },
   {
    "id": "2026-12-15|teamleiter|aufgabe-pruefen|M16-onboarding#woche3",
@@ -5710,7 +6018,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter, qui avait donné l'Aufgabe, la valide : l'arrivée de M16 est close côté Einsatzleitung"
+   "text": "Le Teamleiter, qui avait donné l'Aufgabe, la valide : l'arrivée de M16 est close côté Einsatzleitung",
+   "rezept": {
+    "familie": "aufgabe-pruefen",
+    "anker": [
+     "teamleiter-aufgabe-pruefung"
+    ]
+   }
   },
   {
    "id": "2026-12-15|master|auto-pruefungen|2026-12-15#woche3",
