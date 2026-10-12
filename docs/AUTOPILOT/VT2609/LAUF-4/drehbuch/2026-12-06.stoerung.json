@@ -44,7 +44,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "le bouton « ✗ Kann nicht mitfahren » (src/legacy/App.jsx:19769) ne porte ni data-anker ni data-testid ni id : aucune ancre ne le presse. Le banc le joue, l écran non. Défaut relevé au compte rendu."
       },
       "stoerung": {
         "id": "S11",
@@ -418,7 +419,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "plan.fg-indikator",
-          "wert": "Fahrer Jonas Weber"
+          "wert": "Fahrer Jonas Weber",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [
