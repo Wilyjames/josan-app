@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 14,
+    "A": 16,
     "B": 0,
     "C": 0,
-    "I": 3,
-    "M": 2,
+    "I": 0,
+    "M": 3,
     "OFFEN": 214
   },
   "offen": 19,
@@ -889,13 +889,13 @@
     },
     {
       "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzkosten »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Montant » : oracle \"150,00 € (inchangé)\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzkosten »"
+        "motif": "relecture en échec : fzkosten (1 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (états vus : reparatur))"
       },
       "ecran": null,
       "orakel": {
@@ -912,13 +912,13 @@
     },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel Winterreifen · B05 » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B05 fuhrpark inchangé » (états vus : Gewinn)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+        "motif": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel Winterreifen · B05 » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B05 fuhrpark inchangé » (états vus : Gewinn)"
       },
       "ecran": null,
       "orakel": {
@@ -2070,11 +2070,11 @@
       "id": "2026-12-07|teamleiter|verlauf-lesen|reifenwechsel#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft)",
+      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft)"
+        "motif": "500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht)"
       },
       "ecran": null,
       "orakel": {
@@ -2104,13 +2104,13 @@
     },
     {
       "id": "2026-12-07|statistiker|fuhrpark-quelle-lesen|B05#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Statistik source fuhrpark B05 » : oracle \"Leasing 300 € + Reifenwechsel 150 € + Steuern et assurances inchangés\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {

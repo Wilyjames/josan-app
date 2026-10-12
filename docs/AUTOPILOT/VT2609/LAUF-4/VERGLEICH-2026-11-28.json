@@ -20,8 +20,8 @@
     "A": 14,
     "B": 0,
     "C": 0,
-    "I": 4,
-    "M": 38,
+    "I": 0,
+    "M": 42,
     "OFFEN": 759
   },
   "offen": 56,
@@ -1390,13 +1390,13 @@
     },
     {
       "id": "2026-11-28|fahrgemeinschaft|fahrer-fehlt-lesen|B05#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « VT2609-B05 Darmstadt · Fahrer fehlt » (états vus : Bestätigt) ; 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen) ; 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)"
+        "motif": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « VT2609-B05 Darmstadt · Fahrer fehlt » (états vus : Bestätigt) ; 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen) ; 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -1442,13 +1442,13 @@
     },
     {
       "id": "2026-11-28|gf|notation-lesen|M01#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 » ; 0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »"
+        "motif": "0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 » ; 0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 »"
       },
       "ecran": null,
       "orakel": {
@@ -1525,13 +1525,13 @@
     },
     {
       "id": "2026-11-28|lohn|lohnmonat-lesen|M01-2811#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M01 28.11 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M01 28.11 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -1590,11 +1590,11 @@
       "id": "2026-11-28|fahrgemeinschaft|fahrer-zurueck-lesen|B05#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "motif": "le monde ne porte pas l'objet du geste : 6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; 0 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « Fahrer Jonas Weber »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; 0 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « Fahrer Jonas Weber »"
       },
       "ecran": null,
       "orakel": {
@@ -1760,13 +1760,13 @@
     },
     {
       "id": "2026-11-28|gf|notation-zurueck-lesen|M01#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber, aucune pénalité du 28.11 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »"
+        "motif": "0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber, aucune pénalité du 28.11 »"
       },
       "ecran": null,
       "orakel": {
@@ -1798,11 +1798,11 @@
       "id": "2026-11-28|lohn|lohnmonat-zurueck-lesen|M01-2811#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : undefined n'a pas de ligne au Lohn-Monat 2026-11",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M01 28.11 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "undefined n'a pas de ligne au Lohn-Monat 2026-11"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M01 28.11 »"
       },
       "ecran": null,
       "orakel": {

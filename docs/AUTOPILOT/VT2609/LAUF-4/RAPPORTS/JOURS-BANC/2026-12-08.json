@@ -12,22 +12,20 @@
   },
   "gespielt": 61,
   "summe": {
-    "MONDE": 1,
+    "MONDE": 6,
     "PASS": 39,
-    "FAIL": 2,
-    "NICHT_SPIELBAR": 13,
-    "FEHLER": 6
+    "FAIL": 3,
+    "NICHT_SPIELBAR": 13
   },
   "dauer": {
-    "aufbau_ms": 63,
-    "gesten_ms": 5149,
-    "gesamt_ms": 5212
+    "aufbau_ms": 56,
+    "gesten_ms": 5221,
+    "gesamt_ms": 5277
   },
   "klassen": {
-    "MONDE": 1,
-    "FAIL": 2,
-    "NICHT_SPIELBAR": 13,
-    "FEHLER": 6
+    "MONDE": 6,
+    "FAIL": 3,
+    "NICHT_SPIELBAR": 13
   },
   "ecarts": [
     {
@@ -131,37 +129,37 @@
     {
       "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
       "tor": "rechnungRepository.zeitraumZuordnen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach » ; aucun lecteur au banc pour l'écran « finanzen »"
+      "zitat": "relecture en échec : postfach (0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 · 2 600,00 € ») ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « RE-VT2609-9003-N1 » (états vus : summe))"
     },
     {
       "id": "2026-12-08|lnb|rechnung-abgleich-lesen|B03#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ln »"
+      "zitat": "0 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 »"
     },
     {
       "id": "2026-12-08|gf|glocke-lesen|RE-9003-N1#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »"
+      "zitat": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « Rechnung einer Baustelle zugeordnet · RE-VT2609-9003-N1 »"
     },
     {
       "id": "2026-12-08|projektmanager|glocke-lesen|RE-9003-N1#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »"
+      "zitat": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 »"
     },
     {
       "id": "2026-12-08|statistiker|erloes-lesen|B03#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung",
@@ -173,9 +171,9 @@
     {
       "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « finanzen »"
+      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (états vus : summe)"
     },
     {
       "id": "2026-12-08|mitarbeiter|kraftstoff-entwurf|nr32#v3",
@@ -219,11 +217,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 23,
+    "A": 24,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 1,
+    "I": 0,
+    "M": 6,
     "OFFEN": 189
   }
 }

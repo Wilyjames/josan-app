@@ -12,21 +12,19 @@
   },
   "gespielt": 50,
   "summe": {
-    "PASS": 28,
-    "MONDE": 2,
-    "FAIL": 5,
-    "FEHLER": 3,
+    "PASS": 29,
+    "MONDE": 3,
+    "FAIL": 6,
     "NICHT_SPIELBAR": 12
   },
   "dauer": {
-    "aufbau_ms": 52,
-    "gesten_ms": 516,
-    "gesamt_ms": 568
+    "aufbau_ms": 66,
+    "gesten_ms": 717,
+    "gesamt_ms": 783
   },
   "klassen": {
-    "MONDE": 2,
-    "FAIL": 5,
-    "FEHLER": 3,
+    "MONDE": 3,
+    "FAIL": 6,
     "NICHT_SPIELBAR": 12
   },
   "ecarts": [
@@ -47,16 +45,16 @@
     {
       "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzkosten »"
+      "zitat": "relecture en échec : fzkosten (1 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (états vus : reparatur))"
     },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel Winterreifen · B05 » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B05 fuhrpark inchangé » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-07|fuhrpark|kfzkosten-doppelklick|reifenwechsel#stoerung",
@@ -119,7 +117,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft)"
+      "zitat": "500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht)"
     },
     {
       "id": "2026-12-07|gf|erfahrung-dunkel|gf#v3",
@@ -148,13 +146,6 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
-    },
-    {
-      "id": "2026-12-07|statistiker|fuhrpark-quelle-lesen|B05#stoerung",
-      "tor": null,
-      "verdict": "FEHLER",
-      "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
     },
     {
       "id": "2026-12-07|gf|erfahrung-140|gf#v3",
@@ -219,11 +210,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 14,
+    "A": 16,
     "B": 0,
     "C": 0,
-    "I": 3,
-    "M": 2,
+    "I": 0,
+    "M": 3,
     "OFFEN": 214
   }
 }

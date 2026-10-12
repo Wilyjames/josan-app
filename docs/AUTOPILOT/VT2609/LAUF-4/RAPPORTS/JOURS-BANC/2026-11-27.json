@@ -12,22 +12,20 @@
   },
   "gespielt": 82,
   "summe": {
-    "PASS": 41,
-    "MONDE": 32,
-    "FEHLER": 6,
-    "NICHT_SPIELBAR": 2,
-    "FAIL": 1
+    "PASS": 42,
+    "MONDE": 36,
+    "FAIL": 2,
+    "NICHT_SPIELBAR": 2
   },
   "dauer": {
-    "aufbau_ms": 14,
-    "gesten_ms": 862,
-    "gesamt_ms": 876
+    "aufbau_ms": 20,
+    "gesten_ms": 1135,
+    "gesamt_ms": 1155
   },
   "klassen": {
-    "MONDE": 32,
-    "FEHLER": 6,
-    "NICHT_SPIELBAR": 2,
-    "FAIL": 1
+    "MONDE": 36,
+    "FAIL": 2,
+    "NICHT_SPIELBAR": 2
   },
   "ecarts": [
     {
@@ -131,9 +129,9 @@
     {
       "id": "2026-11-27|mitarbeiter|vorschuss-antrag|M07#v3",
       "tor": "sonstigeAntraegeRepository.antragStellen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : 1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)"
+      "zitat": "relecture en échec : ma-tab:antr (1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)) ; Vorschuss beantragt M07 (1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt))"
     },
     {
       "id": "2026-11-27|mitarbeiter|anfrage-entwurf|nr32#v3",
@@ -159,9 +157,9 @@
     {
       "id": "2026-11-27|lohn|stundenloehne-lesen|M13#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « Piotr Zieliński · vollzeit_168 · Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-11-27|lohn|steuerklasse-veraltet|M13#stoerung",
@@ -173,23 +171,23 @@
     {
       "id": "2026-11-27|lohn|stundenloehne-neu-lesen|M13#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M13 novembre inchangé »"
     },
     {
       "id": "2026-11-27|verwaltung|stamm-lesen|M13#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm » ; aucun lecteur au banc pour l'écran « loehne »"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « 0151 2604 1313 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-11-27|gf|stundenloehne-lesen|M13#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « Piotr Zieliński · Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-11-27|gf|vorschuss-motiv-lesen|M04#v3",
@@ -197,13 +195,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "4 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt) ; 4 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)"
-    },
-    {
-      "id": "2026-11-27|master|stamm-lesen|M13#stoerung",
-      "tor": null,
-      "verdict": "FEHLER",
-      "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm »"
     },
     {
       "id": "2026-11-27|mitarbeiter|chat-bearbeiten-spaet|M07-B06#v3",
@@ -353,11 +344,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 8,
+    "A": 10,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 32,
+    "I": 0,
+    "M": 36,
     "OFFEN": 494
   }
 }

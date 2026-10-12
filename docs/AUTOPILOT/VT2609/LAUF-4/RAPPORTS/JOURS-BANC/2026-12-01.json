@@ -12,20 +12,18 @@
   },
   "gespielt": 54,
   "summe": {
-    "MONDE": 22,
-    "FEHLER": 5,
-    "FAIL": 5,
-    "PASS": 22
+    "MONDE": 25,
+    "FAIL": 6,
+    "PASS": 23
   },
   "dauer": {
-    "aufbau_ms": 17,
-    "gesten_ms": 2418,
-    "gesamt_ms": 2435
+    "aufbau_ms": 26,
+    "gesten_ms": 2414,
+    "gesamt_ms": 2440
   },
   "klassen": {
-    "MONDE": 22,
-    "FEHLER": 5,
-    "FAIL": 5
+    "MONDE": 25,
+    "FAIL": 6
   },
   "ecarts": [
     {
@@ -94,9 +92,9 @@
     {
       "id": "2026-12-01|lohn|konditionen-lesen|M03-M08#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne » ; aucun lecteur au banc pour l'écran « loehne » ; aucun lecteur au banc pour l'écran « loehne »"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-01|kraftstoff|annehmen-wieder-erlaubt|nr26#v3",
@@ -136,9 +134,9 @@
     {
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
       "tor": "lohnRepository.konditionenSetzen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+      "zitat": "relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (états vus : vollzeit_168, stamm, teilzeit_100))"
     },
     {
       "id": "2026-12-01|verwaltung|au-m10-lesen|M10#v3",
@@ -150,23 +148,16 @@
     {
       "id": "2026-12-01|statistiker|rentabilitaet-lesen|B03-B01#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « finanzen »"
+      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 Lohn Dezember » (états vus : summe)"
     },
     {
       "id": "2026-12-01|einsatzleiter|zeiterfassung-lesen|B03-M08#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung » ; aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
-    },
-    {
-      "id": "2026-12-01|master|assistent-fragen|stundensatz#stoerung",
-      "tor": null,
-      "verdict": "FEHLER",
-      "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent » ; aucun lecteur au banc pour l'écran « assistent »"
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-01|gf|abwesenheit-entscheiden|krank-M14#v3",
@@ -180,7 +171,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "undefined n'a pas de ligne au Lohn-Monat 2026-12 ; 0 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin »"
+      "zitat": "0 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin »"
     },
     {
       "id": "2026-12-01|mitarbeiter|unterweisung-lesen|M02#v3",
@@ -286,11 +277,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 5,
+    "A": 7,
     "B": 0,
     "C": 0,
-    "I": 5,
-    "M": 22,
+    "I": 0,
+    "M": 25,
     "OFFEN": 180
   }
 }

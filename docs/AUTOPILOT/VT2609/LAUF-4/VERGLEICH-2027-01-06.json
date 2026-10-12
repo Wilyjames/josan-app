@@ -31,11 +31,11 @@
       "id": "2027-01-06|lohn|freigabe-dezember|M01#regression",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Mitarbeiter ist Pflicht)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « M01 décembre : freigegeben ») ; ma/stunden (0 ligne(s) au heures du Mitarbeiter, aucune ne porte « décembre de M01 libéré »)"
       },
       "ecran": null,
       "orakel": {
@@ -54,11 +54,11 @@
       "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-119q2cr : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-19acpcw : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-3evw2ii : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0ul4kbp : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1157n5g : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1y796oq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-119q2cr : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-19acpcw : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-3evw2ii : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0ul4kbp : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1157n5g : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-1y796oq : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
       },
       "ecran": null,
       "orakel": {
@@ -77,11 +77,11 @@
       "id": "2027-01-06|lohn|datev-dezember|export#regression",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; undefined n'a pas de ligne au Lohn-Monat 2027-01",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; undefined n'a pas de ligne au Lohn-Monat 2027-01"
+        "motif": "0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »"
       },
       "ecran": null,
       "orakel": {

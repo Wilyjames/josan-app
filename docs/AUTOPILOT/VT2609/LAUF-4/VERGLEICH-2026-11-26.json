@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 42,
+    "A": 43,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 9,
+    "M": 8,
     "OFFEN": 932
   },
   "offen": 51,
@@ -2024,11 +2024,11 @@
       "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-abgelehnt#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "motif": "le monde ne porte pas l'objet du geste : 16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 ✕ Arzttermin am Nachmittag » (états vus : bestätigt, ✕ abgelehnt) ; 16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 ✕ » (états vus : bestätigt, ✕ abgelehnt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 ✕ Arzttermin am Nachmittag » (états vus : bestätigt, ✕ abgelehnt) ; 16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 ✕ » (états vus : bestätigt, ✕ abgelehnt)"
       },
       "ecran": null,
       "orakel": {
@@ -2062,13 +2062,13 @@
     },
     {
       "id": "2026-11-26|teamleiter|unbest-lesen|M10-B02#stoerung",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Unbestätigt-Board » : oracle \"M10 abgelehnt, Grund Arzttermin am Nachmittag\", banc null",
       "banc": {
-        "verdict": "MONDE",
+        "verdict": "FAIL",
         "ergebnis": null,
-        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "relecture en échec : unbest (statut lu « ✕ abgelehnt », attendu « abgelehnt »)"
       },
       "ecran": null,
       "orakel": {
@@ -2548,11 +2548,11 @@
       "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-offen#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "motif": "le monde ne porte pas l'objet du geste : 16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 » (états vus : bestätigt, ✕ abgelehnt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 » (états vus : bestätigt, ✕ abgelehnt)"
       },
       "ecran": null,
       "orakel": {

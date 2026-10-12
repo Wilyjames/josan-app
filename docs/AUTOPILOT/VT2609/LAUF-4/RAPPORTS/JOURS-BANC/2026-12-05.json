@@ -13,21 +13,19 @@
   "gespielt": 59,
   "summe": {
     "FAIL": 2,
-    "MONDE": 6,
-    "FEHLER": 6,
-    "PASS": 44,
-    "NICHT_SPIELBAR": 1
+    "MONDE": 10,
+    "NICHT_SPIELBAR": 3,
+    "PASS": 44
   },
   "dauer": {
     "aufbau_ms": 57,
-    "gesten_ms": 400,
-    "gesamt_ms": 457
+    "gesten_ms": 618,
+    "gesamt_ms": 675
   },
   "klassen": {
     "FAIL": 2,
-    "MONDE": 6,
-    "FEHLER": 6,
-    "NICHT_SPIELBAR": 1
+    "MONDE": 10,
+    "NICHT_SPIELBAR": 3
   },
   "ecarts": [
     {
@@ -47,9 +45,9 @@
     {
       "id": "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung",
       "tor": "stammdaten.rechtUmschalten",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.rechtUmschalten"
+      "zitat": "« stammdaten.rechtUmschalten » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-05|kraftstoff|glocke-entzogen|kraftstoff#stoerung",
@@ -70,14 +68,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft, buero_erfasst, tankbeleg_direkt_angelegt)"
+      "zitat": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung",
       "tor": "stammdaten.rechteStandard",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.rechteStandard"
+      "zitat": "« stammdaten.rechteStandard » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-05|kraftstoff|glocke-erhalten|kraftstoff#stoerung",
@@ -91,7 +89,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft, buero_erfasst, tankbeleg_direkt_angelegt)"
+      "zitat": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-bearbeiten-zu-spaet|M08#v3",
@@ -103,23 +101,23 @@
     {
       "id": "2026-12-05|kraftstoff|anfrage-ablehnen|nr30#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel › Anfragen »"
+      "zitat": "1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht)"
     },
     {
       "id": "2026-12-05|kraftstoff|schicht-pflicht-lesen|nr30#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel › Anfragen »"
+      "zitat": "1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht)"
     },
     {
       "id": "2026-12-05|verwaltung|au-nachreichen|M02#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abwesenheiten »"
+      "zitat": "0 ligne(s) au écran des absences, aucune ne porte « plus de relance »"
     },
     {
       "id": "2026-12-05|mitarbeiter|t13-7-mappe-offline|M03#v3",
@@ -131,9 +129,9 @@
     {
       "id": "2026-12-05|einsatzleiter|samstag-lesen|durchfuehrung#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnmonat › Zuschläge »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 »"
     }
   ],
   "injouables": {
@@ -173,8 +171,8 @@
     "A": 26,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 6,
-    "OFFEN": 170
+    "I": 0,
+    "M": 10,
+    "OFFEN": 172
   }
 }

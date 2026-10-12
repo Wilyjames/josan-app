@@ -20,8 +20,8 @@
     "A": 19,
     "B": 0,
     "C": 0,
-    "I": 5,
-    "M": 33,
+    "I": 0,
+    "M": 38,
     "OFFEN": 756
   },
   "offen": 57,
@@ -2117,13 +2117,13 @@
     },
     {
       "id": "2026-11-29|einsatzleiter|notation-vorschlag-lesen|M10#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · Vorschlag »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »"
+        "motif": "0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · Vorschlag »"
       },
       "ecran": null,
       "orakel": {
@@ -2296,13 +2296,13 @@
     },
     {
       "id": "2026-11-29|einsatzleiter|notation-lesen|M10#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · pünktlich » ; 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »"
+        "motif": "0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · pünktlich » ; 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim »"
       },
       "ecran": null,
       "orakel": {
@@ -2319,13 +2319,13 @@
     },
     {
       "id": "2026-11-29|master|gate-sweep-lesen|diagnose#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « 661 portes · 0 rouge »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose »"
+        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « 661 portes · 0 rouge »"
       },
       "ecran": null,
       "orakel": {
@@ -2867,13 +2867,13 @@
     },
     {
       "id": "2026-11-29|verwaltung|funktionen-katalog|M10#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « 6 Funktionen (inchangé) »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « 6 Funktionen (inchangé) »"
       },
       "ecran": null,
       "orakel": {
@@ -4767,13 +4767,13 @@
     },
     {
       "id": "2026-11-29|gf|eskalation-lesen|absperrmaterial-B06#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au tableau de surveillance, aucune ne porte « blockiert »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung »"
+        "motif": "0 ligne(s) au tableau de surveillance, aucune ne porte « blockiert »"
       },
       "ecran": null,
       "orakel": {

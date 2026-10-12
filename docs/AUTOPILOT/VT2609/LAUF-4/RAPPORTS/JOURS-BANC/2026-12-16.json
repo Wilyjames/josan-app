@@ -12,28 +12,26 @@
   },
   "gespielt": 121,
   "summe": {
-    "FEHLER": 63,
-    "FAIL": 26,
-    "MONDE": 11,
+    "MONDE": 67,
+    "FAIL": 33,
     "NICHT_SPIELBAR": 2,
     "PASS": 19
   },
   "dauer": {
-    "aufbau_ms": 84,
-    "gesten_ms": 11325,
-    "gesamt_ms": 11409
+    "aufbau_ms": 70,
+    "gesten_ms": 13348,
+    "gesamt_ms": 13417
   },
   "klassen": {
-    "FEHLER": 63,
-    "FAIL": 26,
-    "MONDE": 11,
+    "MONDE": 67,
+    "FAIL": 33,
     "NICHT_SPIELBAR": 2
   },
   "ecarts": [
     {
       "id": "2026-12-16|mitarbeiter|schicht-bestaetigen|B08-16-12-M16#woche3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
       "zitat": "akteur : le compte « p-vt2609-m16 » ne désigne aucun Mitarbeiter du monde"
     },
@@ -49,12 +47,12 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "la semaine 14.12-20.12.26 n'existe pas au plan ; la semaine 14.12-20.12.26 n'existe pas au plan ; la semaine 14.12-20.12.26 n'existe pas au plan ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-16|mitarbeiter|checkin|B08-M16#woche3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
       "zitat": "akteur : le compte « p-vt2609-m16 » ne désigne aucun Mitarbeiter du monde"
     },
@@ -84,14 +82,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-16|master|lage|briefing#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « assistent › assistent-heute » ; aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "180 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-16|mitarbeiter|chat-lohn|M01#woche3",
@@ -103,51 +101,51 @@
     {
       "id": "2026-12-16|mitarbeiter|urlaub-antrag|M14#woche3",
       "tor": "abwesenheitTor.erfassen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abwesenheiten » ; aucun lecteur au banc pour l'écran « urlaubverw »"
+      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « demande à décider » (états vus : beantragt)) ; abwesenheiten (statut lu « beantragt », attendu « Urlaub M14 beantragt ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « compte de M14 encore inchangé »)"
     },
     {
       "id": "2026-12-16|fuhrpark|fahrzeuge|KA-VT2603#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzliste » ; aucun lecteur au banc pour l'écran « fzzuord » ; aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « fzliste » ; aucun lecteur au banc pour l'écran « fzliste »"
+      "zitat": "8 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 en service sur B08 » (états vus : verfuegbar) ; 8 ligne(s) au registre des affectations, aucune ne porte « période B08 ouverte depuis le 14.12 » (états vus : aktiv) ; 0 ligne(s) au journal des événements du parc, aucune ne porte « 180 € » ; 8 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 disponible pour B08 » (états vus : verfuegbar) ; 8 ligne(s) au parc des véhicules, aucune ne porte « lecture seule » (états vus : verfuegbar)"
     },
     {
       "id": "2026-12-16|kraftstoff|leitstand|B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohn »"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 1 Beleg à prüfen » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » ; 120 ligne(s) au données de base, aucune ne porte « aucune retenue carburant proposée pour M10 » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-16|gf|cockpit|gleiche-fakten#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « 32 000 € » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « B08 seul chantier actif » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « Nadia Schäfer présente depuis le 14.12, U310 Person B sortie le 14.12 » (états vus : neu, offen) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-16|fahrgemeinschaft|fahrten|B08-B03#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:profil »"
+      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 seule active » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B03 au Papierkorb, rien à reprendre » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « aucun Fahrer fehlt » ; aucun Mitarbeiter désigné par le geste"
     },
     {
       "id": "2026-12-16|material|lage|B08-B03#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « ma:material »"
+      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces unterwegs sur B08 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « aucun mouvement neuf depuis le 14.12 » ; 0 ligne(s) au journal du suivi QR, aucune ne porte « retour de B08 attendu le 18.12 » ; 31 ligne(s) au inventaire du matériel, aucune ne porte « M11 : 8 pièces noch bei mir » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
     },
     {
       "id": "2026-12-16|lohn|pruefassistent|2026-12#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "undefined n'a pas de ligne au Lohn-Monat 2026-12 ; undefined n'a pas de ligne au Lohn-Monat 2026-12 ; 0 ligne(s) au registre des Abzüge, aucune ne porte « lecture seule »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « trois points, chacun avec son geste » ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « causes nommées » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « lecture seule »"
     },
     {
       "id": "2026-12-16|statistiker|kostenzuordnung-oeffnen|B08#stoerung",
@@ -159,16 +157,16 @@
     {
       "id": "2026-12-16|mitarbeiter|tutorial|M16#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
       "zitat": "akteur : le compte « p-vt2609-m16 » ne désigne aucun Mitarbeiter du monde"
     },
     {
       "id": "2026-12-16|unterkunft|uebersicht|U01-U02-U03#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-haeuser » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-haeuser »"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « U02 et U03 vides » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 : 1 lit occupé » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « même occupation » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « Vertrag U03 fin 31.12 » (états vus : frei)"
     },
     {
       "id": "2026-12-16|statistiker|glocke-entzogen|kosten#stoerung",
@@ -180,9 +178,9 @@
     {
       "id": "2026-12-16|teamleiter|ueberwachung|M16#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung »"
+      "zitat": "4 ligne(s) au tableau de surveillance, aucune ne porte « avancée lisible par Abteilung » (états vus : erledigt, offen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « statut de chaque tâche » (états vus : erledigt, offen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « même liste » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|statistiker|zuordnung-refus|reparatur-KA-VT2603#stoerung",
@@ -194,9 +192,9 @@
     {
       "id": "2026-12-16|lnb|ln-postfach|B03-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ln › ln-postfach » ; aucun lecteur au banc pour l'écran « ln › ln-postfach » ; aucun lecteur au banc pour l'écran « ln › ln-postfach » ; aucun lecteur au banc pour l'écran « ln › ln-postfach »"
+      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B08 : attente de la KW51 » (états vus : offen) ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 couvert jusqu'au 10.12 » (états vus : offen) ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même tri » (états vus : offen) ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « aucun LN manquant pour B03 » (états vus : offen)"
     },
     {
       "id": "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung",
@@ -208,16 +206,16 @@
     {
       "id": "2026-12-16|verwaltung|radare|dokumente#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente » ; aucun lecteur au banc pour l'écran « dokumente › pflichten-deckung »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « aucune alerte pour B08 » ; 0 ligne(s) au centre des documents, aucune ne porte « M16 verte » ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-16|projektmanager|soll-ist|B08-16-12#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte › machbarkeit » ; aucun lecteur au banc pour l'écran « projekte »"
+      "zitat": "1 ligne(s) au registre des projets, aucune ne porte « 24 000 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 24 000 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 24 000 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 24 000 € » (états vus : offen)"
     },
     {
       "id": "2026-12-16|statistiker|glocke-erhalten|kosten#stoerung",
@@ -243,23 +241,23 @@
     {
       "id": "2026-12-16|qm|nk-register|B08-matin#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abweichungen › nk-register » ; aucun lecteur au banc pour l'écran « abweichungen › nk-register » ; aucun lecteur au banc pour l'écran « ma:heute › ma-abweichung »"
+      "zitat": "0 ligne(s) au registre des non-conformités, aucune ne porte « 1 dossier ouvert sur B08 » ; 0 ligne(s) au registre des non-conformités, aucune ne porte « Maßnahme et Wirksamkeit manquent » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-16|statistiker|befund|B08#woche3",
       "tor": "befundRepository.befundAnlegen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « defizit › wirtschaft » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « defizit › wirtschaft »"
+      "zitat": "relecture en échec : defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « 1 Befund offen sur B08 ») ; lage › lage (105 ligne(s) au cloche, aucune ne porte « cloche « Befund VT2609-B08 Heidelberg » » (états vus : ungelesen, gelesen)) ; defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « Hypothese, Frist 18.12 »)"
     },
     {
       "id": "2026-12-16|lohn|datev-dezember|B03-abbau#woche3",
       "tor": "lohnExportRepository.hinterlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnmonat (undefined n'a pas de ligne au Lohn-Monat 2026-12) ; lohnmonat (undefined n'a pas de ligne au Lohn-Monat 2026-12) ; lohnmonat (undefined n'a pas de ligne au Lohn-Monat 2026-12) ; verlauf (500 ligne(s) au journal, aucune ne porte « lohn_export_abgelegt 2026-12 » (états vus : befund_angelegt, checkin_gebucht, zugriff_verweigert, rechnung_zeitraum_gesetzt, schulung_angelegt, anfrage_eingereicht))"
+      "zitat": "relecture en échec : lohnmonat (15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « fichier sorti ») ; lohnmonat (15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « une pièce aktuell pour 2026-12 ») ; lohnmonat (15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « même pièce ») ; verlauf (500 ligne(s) au journal, aucune ne porte « lohn_export_abgelegt 2026-12 » (états vus : befund_angelegt, checkin_gebucht, zugriff_verweigert, rechnung_zeitraum_gesetzt, schulung_angelegt, anfrage_eingereicht))"
     },
     {
       "id": "2026-12-16|lohn|closed-month|2026-11#woche3",
@@ -285,37 +283,37 @@
     {
       "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
       "tor": "rechnungRepository.bestaetigen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « ln »"
+      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Gewinn)) ; rentab (valeur lue 10450.47, attendue \"21 000,00 €\") ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Gewinn)) ; ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (500 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, befund_angelegt, checkin_gebucht, zugriff_verweigert, rechnung_zeitraum_gesetzt, schulung_angelegt))"
     },
     {
       "id": "2026-12-16|verwaltung|akte-m16|M16#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente » ; aucun lecteur au banc pour l'écran « dokumente › pflichten-deckung » ; aucun lecteur au banc pour l'écran « schulungen »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « quatre pièces, toutes valides » ; 0 ligne(s) au centre des documents, aucune ne porte « verte » ; 1 ligne(s) au registre des formations, aucune ne porte « Unterweisung du 14.12 » (états vus : geplant) ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « aucune Dokument-Sperre pour M16 » ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-16|lnb|rechnung-zuordnung-aufheben|B05-RE-9005#woche3",
       "tor": "rechnungRepository.aufheben",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « ln »"
+      "zitat": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 ne porte plus cette Zuordnung » (états vus : Gewinn)) ; ln (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « sans Zuordnung » (états vus : offen))"
     },
     {
       "id": "2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3",
       "tor": "koordinationRepository.todoStatus",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Aufgabe nicht gefunden"
+      "zitat": "aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (4 au registre)"
     },
     {
       "id": "2026-12-16|master|monat-schliessen|2026-10-befund#woche3",
       "tor": "abschlussRepository.schliessen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « monat »"
+      "zitat": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (500 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet, befund_angelegt))"
     },
     {
       "id": "2026-12-16|kraftstoff|beleg-pruefen|B08-M10#woche3",
@@ -362,16 +360,16 @@
     {
       "id": "2026-12-16|fahrgemeinschaft|analyse|B08-17-12#woche3",
       "tor": "fgVorschlagRepository.speichern",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « defizit › wirtschaft »"
+      "zitat": "relecture en échec : fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « résultat du 17.12 affiché ») ; fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « proposition à valider s'il y en a une ») ; defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « le Befund B08 reste offen »)"
     },
     {
       "id": "2026-12-16|material|team-mitteilung|B08-18-12#woche3",
       "tor": "notificationsRepository.sendeAlle",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « msgs »"
+      "zitat": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « M11 : message Material du 18.12 ») ; ma:chat (0 ligne(s) au fils de chat, aucune ne porte « M11 : message Material du 18.12 ») ; ma:chat (0 ligne(s) au fils de chat, aucune ne porte « M11 : message Material du 18.12 ») ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; msgs (0 ligne(s) au fils de chat, aucune ne porte « message au fil Material »)"
     },
     {
       "id": "2026-12-16|lnb|ln-erwartung|B08-15-12-M16#woche3",
@@ -390,16 +388,16 @@
     {
       "id": "2026-12-16|verwaltung|austritt-lesen|U310-B#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm » ; aucun lecteur au banc pour l'écran « stamm »"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « U310 Person B introuvable parmi les actifs » (états vus : vollzeit_168, stamm, teilzeit_100) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « U310 Person B avec Austritt 14.12 »"
     },
     {
       "id": "2026-12-16|einsatzleiter|urlaub-sehen|M14#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abwesenheiten »"
+      "zitat": "19 ligne(s) au écran des Anträge, aucune ne porte « lecture seule » (états vus : beantragt)"
     },
     {
       "id": "2026-12-16|projektmanager|projekt-personal|B08#woche3",
@@ -411,9 +409,9 @@
     {
       "id": "2026-12-16|lohn|ankunft-lesen|M16#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 40,80 € » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-16|teamleiter|nachfass-refus|U01-M16#woche3",
@@ -425,9 +423,9 @@
     {
       "id": "2026-12-16|lohn|lohnmonat-dezember|2026-12#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Vormonat de novembre repris » ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « décembre partiel » ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 48,00 € » ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-16|unterkunft|nachfass|U01-M16#woche3",
@@ -439,23 +437,23 @@
     {
       "id": "2026-12-16|lohn|lohnmonat-abbau|B03-M08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung » ; aucun lecteur au banc pour l'écran « ln › zeiterfassung »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 244,20 € » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-16|teamleiter|aufgabe-pruefen|M16#woche3",
       "tor": "koordinationRepository.todoStatus",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Aufgabe nicht gefunden"
+      "zitat": "aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (4 au registre)"
     },
     {
       "id": "2026-12-16|statistiker|statistik-abbau|B03#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 244,20 € »"
     },
     {
       "id": "2026-12-16|mitarbeiter|vorschuss-lesen|M09#woche3",
@@ -467,44 +465,44 @@
     {
       "id": "2026-12-16|mitarbeiter|aushang-gelesen|M07#woche3",
       "tor": "anschlaegeRepository.alsGelesen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « msgs » ; aucun lecteur au banc pour l'écran « msgs »"
+      "zitat": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « gelesen & verstanden ») ; msgs (0 ligne(s) au fils de chat, aucune ne porte « une Lesung de plus sur l'Aushang Jahresende ») ; msgs (0 ligne(s) au fils de chat, aucune ne porte « même compte »)"
     },
     {
       "id": "2026-12-16|mitarbeiter|lohnabrechnung-lesen|M03#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:profil » ; aucun lecteur au banc pour l'écran « ma:stunden »"
+      "zitat": "8 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
     },
     {
       "id": "2026-12-16|mitarbeiter|stundenzettel-lesen|M14#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:stunden » ; aucun lecteur au banc pour l'écran « ma:stunden »"
+      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « cloche Stundenzettel 2026-11 lue » ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « Nachtrag visible »"
     },
     {
       "id": "2026-12-16|statistiker|kraftstoff-dezember|B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 41,30 € » (états vus : Gewinn) ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 41,30 € » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-16|statistiker|material-dezember|B03-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "relecture en échec : rentab (valeur lue 13761.28, attendue \"0 €\") ; material (valeur lue \"VT2609 ATWS-Set\", attendue \"0 €\") ; rentab (valeur lue 13761.28, attendue \"0 €\")"
     },
     {
       "id": "2026-12-16|master|diagnose-austritt|U310-B#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 500 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-16|verwaltung|vorschuss-abziehen-refus|M09#woche3",
@@ -516,9 +514,9 @@
     {
       "id": "2026-12-16|statistiker|fuhrpark-dezember|B03-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « fzkosten » ; aucun lecteur au banc pour l'écran « fzkosten »"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 180 € » (états vus : Gewinn) ; 2 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (états vus : reparatur, sonstiges) ; 2 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (états vus : reparatur, sonstiges)"
     },
     {
       "id": "2026-12-16|gf|urlaub-entscheiden|M14#woche3",
@@ -544,23 +542,23 @@
     {
       "id": "2026-12-16|master|diagnose-baustelle-zu|B03#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « datencenter »"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « 0 donnée orpheline pour B03 » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B03 complet »"
     },
     {
       "id": "2026-12-16|master|gate-sweep|diagnose#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose »"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « tableau lu à l'écran » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « auto-contrôles lus, rien relancé »"
     },
     {
       "id": "2026-12-16|master|seitenabdeckung|diagnose#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose »"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « registre lu à l'écran » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « aucun constat neuf »"
     },
     {
       "id": "2026-12-16|master|verlauf|tag#woche3",
@@ -572,177 +570,177 @@
     {
       "id": "2026-12-16|statistiker|unterkunft-dezember|B03-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « unterkunft par chantier » (états vus : Gewinn) ; 4 ligne(s) au registre des logements, aucune ne porte « mêmes périodes » (états vus : frei) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « U01 sur B08 » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-16|qm|qm-uebersicht|B03-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « qmcockpit › qm-uebersicht » ; aucun lecteur au banc pour l'écran « qmcockpit › qm-uebersicht » ; aucun lecteur au banc pour l'écran « qmcockpit › qm-uebersicht »"
+      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « six espaces lus » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-16|statistiker|rentab-final|B03-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « defizit › wirtschaft » ; aucun lecteur au banc pour l'écran « defizit › wirtschaft » ; aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « ln » ; aucun lecteur au banc pour l'écran « defizit › wirtschaft »"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn) ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 32 000 € » ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 24 000 € » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn) ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 1 400 € » (états vus : offen) ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 24 000 € »"
     },
     {
       "id": "2026-12-16|einsatzleiter|durchfuehrung-alle|B08-16-12#woche3",
       "tor": "durchfuehrungRepository.alleDurchgefuehrt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; lohnmonat (undefined n'a pas de ligne au Lohn-Monat 2026-12) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge)"
+      "zitat": "relecture en échec : durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; lohnmonat (15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 9,00 h ») ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge)"
     },
     {
       "id": "2026-12-16|einsatzleiter|zeiterfassung|B08-16-12#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung » ; aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung » ; aucun lecteur au banc pour l'écran « ln › zeiterfassung » ; aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 36,00 h » (états vus : offen) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-16|gf|assistent-b03|B03#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent » ; aucun lecteur au banc pour l'écran « assistent » ; aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-16|lohn|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "15 ligne(s) au cloche, aucune ne porte « Lohn-Monat Dezember ouvert, motif : mois en cours, partiel jusqu'au 31.12 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|verwaltung|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "11 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|einsatzleiter|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "105 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM pour le 17.12 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen) ; 105 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-16|gf|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "14 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|teamleiter|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "8 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|fuhrpark|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "3 ligne(s) au cloche, aucune ne porte « retour de KA-VT 2603 de B08 le 18.12, motif : fin de B08 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|kraftstoff|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "12 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|unterkunft|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "12 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|fahrgemeinschaft|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "32 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|statistiker|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "3 ligne(s) au cloche, aucune ne porte « Befund B08 offen, motif : porté par l'Einsatzleitung jusqu'au 18.12 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|lnb|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "3 ligne(s) au cloche, aucune ne porte « LN FSG de la KW51, motif : dû après le 18.12 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|projektmanager|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "4 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|qm|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "2 ligne(s) au cloche, aucune ne porte « Wirksamkeit de la Maßnahme B08, motif : Frist 17.12 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|material|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "4 ligne(s) au cloche, aucune ne porte « Rückgabe de B08 le 18.12, motif : fin de B08 » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|master|zu-erledigen|abend#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "184 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 4 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:stunden »"
+      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 5,5 h » ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M16#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
       "zitat": "akteur : le compte « p-vt2609-m16 » ne désigne aucun Mitarbeiter du monde"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M10#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:stunden »"
+      "zitat": "1 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (états vus : beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
     },
     {
       "id": "2026-12-16|mitarbeiter|abend|M11#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:material » ; aucun lecteur au banc pour l'écran « ma:chat »"
+      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au fils de chat, aucune ne porte « message Material lu »"
     }
   ],
   "injouables": {
@@ -777,11 +775,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 26,
+    "A": 33,
     "B": 0,
     "C": 0,
-    "I": 63,
-    "M": 11,
+    "I": 0,
+    "M": 67,
     "OFFEN": 43
   }
 }

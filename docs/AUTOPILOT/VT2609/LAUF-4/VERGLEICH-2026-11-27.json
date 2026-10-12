@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 8,
+    "A": 10,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 32,
+    "I": 0,
+    "M": 36,
     "OFFEN": 494
   },
   "offen": 46,
@@ -996,13 +996,13 @@
     },
     {
       "id": "2026-11-27|mitarbeiter|vorschuss-antrag|M07#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : 1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Vorschuss beantragt M07 » : oracle \"250,00 €\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : 1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)"
+        "motif": "relecture en échec : ma-tab:antr (1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)) ; Vorschuss beantragt M07 (1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {
@@ -1768,13 +1768,13 @@
     },
     {
       "id": "2026-11-27|lohn|stundenloehne-lesen|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « Piotr Zieliński · vollzeit_168 · Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « Piotr Zieliński · vollzeit_168 · Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1870,13 +1870,13 @@
     },
     {
       "id": "2026-11-27|lohn|stundenloehne-neu-lesen|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M13 novembre inchangé »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M13 novembre inchangé »"
       },
       "ecran": null,
       "orakel": {
@@ -1899,13 +1899,13 @@
     },
     {
       "id": "2026-11-27|verwaltung|stamm-lesen|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm » ; aucun lecteur au banc pour l'écran « loehne »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 0151 2604 1313 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm » ; aucun lecteur au banc pour l'écran « loehne »"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « 0151 2604 1313 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1962,13 +1962,13 @@
     },
     {
       "id": "2026-11-27|gf|stundenloehne-lesen|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « Piotr Zieliński · Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « Piotr Zieliński · Steuerklasse 1 » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -2025,13 +2025,13 @@
     },
     {
       "id": "2026-11-27|master|stamm-lesen|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Fiche M13 aux Stammdaten » : oracle \"Telefon 0151 2604 1313 ; une seule version de la ligne après la collision\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {

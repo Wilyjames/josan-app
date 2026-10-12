@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 23,
+    "A": 24,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 1,
+    "I": 0,
+    "M": 6,
     "OFFEN": 189
   },
   "offen": 30,
@@ -2667,13 +2667,13 @@
     },
     {
       "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach » ; aucun lecteur au banc pour l'écran « finanzen »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Zuordnung RE-VT2609-9003-N1 » : oracle \"une seule, B03, 2 600,00 €\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach » ; aucun lecteur au banc pour l'écran « finanzen »"
+        "motif": "relecture en échec : postfach (0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 · 2 600,00 € ») ; finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « RE-VT2609-9003-N1 » (états vus : summe))"
       },
       "ecran": null,
       "orakel": {
@@ -2702,13 +2702,13 @@
     },
     {
       "id": "2026-12-08|lnb|rechnung-abgleich-lesen|B03#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ln »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ln »"
+        "motif": "0 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 Rechnungen B03 »"
       },
       "ecran": null,
       "orakel": {
@@ -2725,13 +2725,13 @@
     },
     {
       "id": "2026-12-08|gf|glocke-lesen|RE-9003-N1#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « Rechnung einer Baustelle zugeordnet · RE-VT2609-9003-N1 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »"
+        "motif": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « Rechnung einer Baustelle zugeordnet · RE-VT2609-9003-N1 »"
       },
       "ecran": null,
       "orakel": {
@@ -2748,13 +2748,13 @@
     },
     {
       "id": "2026-12-08|projektmanager|glocke-lesen|RE-9003-N1#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »"
+        "motif": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « RE-VT2609-9003-N1 »"
       },
       "ecran": null,
       "orakel": {
@@ -2771,13 +2771,13 @@
     },
     {
       "id": "2026-12-08|statistiker|erloes-lesen|B03#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (états vus : Gewinn)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · Erlös 30 600,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (états vus : Gewinn)"
       },
       "ecran": null,
       "orakel": {
@@ -2900,13 +2900,13 @@
     },
     {
       "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « finanzen »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (états vus : summe)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « finanzen »"
+        "motif": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 · 30 600,00 € » (états vus : summe)"
       },
       "ecran": null,
       "orakel": {

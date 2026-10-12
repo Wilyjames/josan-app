@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 6,
+    "A": 9,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 29,
+    "I": 0,
+    "M": 32,
     "OFFEN": 686
   },
   "offen": 41,
@@ -1277,13 +1277,13 @@
     },
     {
       "id": "2026-11-30|mitarbeiter|vorschuss-antrag|M12#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : 1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt)",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Vorschuss beantragt M12 » : oracle \"150,00 €\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : 1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt)"
+        "motif": "relecture en échec : ma-tab:antr (1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt)) ; Vorschuss beantragt M12 (1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {
@@ -2055,13 +2055,13 @@
     },
     {
       "id": "2026-11-30|fuhrpark|fuehrerschein-kontrolle|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzfuehrerschein » ; aucun lecteur au banc pour l'écran « fzfuehrerschein »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Führerschein M13 » : oracle \"läuft in 1 Tagen ab (laeuft_ab), geprüft am 30.11.2026\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzfuehrerschein » ; aucun lecteur au banc pour l'écran « fzfuehrerschein »"
+        "motif": "relecture en échec : fzfuehrerschein (9 ligne(s) au registre des permis, aucune ne porte « Piotr Zieliński · läuft in 1 Tagen ab » (états vus : geprüft)) ; fzfuehrerschein (9 ligne(s) au registre des permis, aucune ne porte « läuft in 1 Tagen ab » (états vus : geprüft))"
       },
       "ecran": null,
       "orakel": {
@@ -2161,13 +2161,13 @@
     },
     {
       "id": "2026-11-30|gf|entscheidungen-lesen|M13-fuehrerschein#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « entscheidungen »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au cockpit de la GF, aucune ne porte « Führerschein abgelaufen ab 02.12.2026 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « entscheidungen »"
+        "motif": "0 ligne(s) au cockpit de la GF, aucune ne porte « Führerschein abgelaufen ab 02.12.2026 »"
       },
       "ecran": null,
       "orakel": {
@@ -2217,13 +2217,13 @@
     },
     {
       "id": "2026-11-30|fuhrpark|fuehrerschein-korrigieren|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzfuehrerschein » ; aucun lecteur au banc pour l'écran « fzfuehrerschein »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Führerschein M13 » : oracle \"gültig bis 31.12.2029\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzfuehrerschein » ; aucun lecteur au banc pour l'écran « fzfuehrerschein »"
+        "motif": "relecture en échec : fzfuehrerschein (9 ligne(s) au registre des permis, aucune ne porte « gültig » (états vus : geprüft)) ; fzfuehrerschein (9 ligne(s) au registre des permis, aucune ne porte « gültig » (états vus : geprüft))"
       },
       "ecran": null,
       "orakel": {
@@ -2306,13 +2306,13 @@
     },
     {
       "id": "2026-11-30|fuhrpark|vorschau-zurueck-lesen|M13-fuehrerschein#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « entscheidungen »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au cloche, aucune ne porte « ohne Führerschein-Meldung » (états vus : ungelesen, gelesen) ; 0 ligne(s) au cockpit de la GF, aucune ne porte « ohne Führerschein-Meldung »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « entscheidungen »"
+        "motif": "2 ligne(s) au cloche, aucune ne porte « ohne Führerschein-Meldung » (états vus : ungelesen, gelesen) ; 0 ligne(s) au cockpit de la GF, aucune ne porte « ohne Führerschein-Meldung »"
       },
       "ecran": null,
       "orakel": {
@@ -4505,13 +4505,13 @@
     },
     {
       "id": "2026-11-30|statistiker|bilanz-ohne-kompass|smart#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « bilanz »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au pilotage du Statistiker, aucune ne porte « sans Kompass » (états vus : summe)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « bilanz »"
+        "motif": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « sans Kompass » (états vus : summe)"
       },
       "ecran": null,
       "orakel": {

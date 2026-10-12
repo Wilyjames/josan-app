@@ -13,21 +13,19 @@
   "gespielt": 120,
   "summe": {
     "PASS": 63,
-    "MONDE": 33,
+    "MONDE": 38,
     "NICHT_SPIELBAR": 16,
-    "FAIL": 3,
-    "FEHLER": 5
+    "FAIL": 3
   },
   "dauer": {
-    "aufbau_ms": 16,
-    "gesten_ms": 982,
-    "gesamt_ms": 998
+    "aufbau_ms": 25,
+    "gesten_ms": 1167,
+    "gesamt_ms": 1192
   },
   "klassen": {
-    "MONDE": 33,
+    "MONDE": 38,
     "NICHT_SPIELBAR": 16,
-    "FAIL": 3,
-    "FEHLER": 5
+    "FAIL": 3
   },
   "ecarts": [
     {
@@ -257,9 +255,9 @@
     {
       "id": "2026-11-29|einsatzleiter|notation-vorschlag-lesen|M10#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »"
+      "zitat": "0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · Vorschlag »"
     },
     {
       "id": "2026-11-29|verwaltung|checkin-korrigieren-falscher-akteur|B03-M10#stoerung",
@@ -285,16 +283,16 @@
     {
       "id": "2026-11-29|master|gate-sweep-lesen|diagnose#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose »"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « 661 portes · 0 rouge »"
     },
     {
       "id": "2026-11-29|einsatzleiter|notation-lesen|M10#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »"
+      "zitat": "0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · pünktlich » ; 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim »"
     },
     {
       "id": "2026-11-29|teamleiter|praesenz-lesen|B03-M10#stoerung",
@@ -306,16 +304,16 @@
     {
       "id": "2026-11-29|verwaltung|funktionen-katalog|M10#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « 6 Funktionen (inchangé) »"
     },
     {
       "id": "2026-11-29|gf|eskalation-lesen|absperrmaterial-B06#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung »"
+      "zitat": "0 ligne(s) au tableau de surveillance, aucune ne porte « blockiert »"
     },
     {
       "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M01-B01-0600#v3",
@@ -467,8 +465,8 @@
     "A": 19,
     "B": 0,
     "C": 0,
-    "I": 5,
-    "M": 33,
+    "I": 0,
+    "M": 38,
     "OFFEN": 756
   }
 }

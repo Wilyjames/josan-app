@@ -20,8 +20,8 @@
     "A": 28,
     "B": 0,
     "C": 0,
-    "I": 1,
-    "M": 5,
+    "I": 0,
+    "M": 6,
     "OFFEN": 230
   },
   "offen": 34,
@@ -354,13 +354,13 @@
     },
     {
       "id": "2026-12-06|fuhrpark|glocke-lesen|absage-M02#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzliste »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au parc des véhicules, aucune ne porte « Fahrzeug DA-VT 2605 » (états vus : verfuegbar)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzliste »"
+        "motif": "8 ligne(s) au parc des véhicules, aucune ne porte « Fahrzeug DA-VT 2605 » (états vus : verfuegbar)"
       },
       "ecran": null,
       "orakel": {
@@ -462,11 +462,11 @@
       "id": "2026-12-06|einsatzleiter|wochenplan-lesen|B05-fg#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « Problem » ; 0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « M02 06:00-18:00 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « Problem » ; 0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « M02 06:00-18:00 »"
       },
       "ecran": null,
       "orakel": {
@@ -591,11 +591,11 @@
       "id": "2026-12-06|einsatzleiter|wochenplan-lesen|B05-fg-bestaetigt#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « Bestätigt »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « Bestätigt »"
       },
       "ecran": null,
       "orakel": {

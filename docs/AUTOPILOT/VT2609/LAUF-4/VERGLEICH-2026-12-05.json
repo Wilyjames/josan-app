@@ -20,11 +20,11 @@
     "A": 26,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 6,
-    "OFFEN": 170
+    "I": 0,
+    "M": 10,
+    "OFFEN": 172
   },
-  "offen": 38,
+  "offen": 36,
   "ohneGeste": [],
   "gesten": [
     {
@@ -1348,12 +1348,12 @@
     },
     {
       "id": "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.rechtUmschalten",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechtUmschalten » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.rechtUmschalten"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« stammdaten.rechtUmschalten » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1378,7 +1378,8 @@
             "soll": "schreibrechte_geaendert"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-05|kraftstoff|glocke-entzogen|kraftstoff#stoerung",
@@ -1430,11 +1431,11 @@
       "id": "2026-12-05|master|verlauf-lesen|recht-kraftstoff#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft, buero_erfasst, tankbeleg_direkt_angelegt)",
+      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft, buero_erfasst, tankbeleg_direkt_angelegt)"
+        "motif": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
       },
       "ecran": null,
       "orakel": {
@@ -1451,12 +1452,12 @@
     },
     {
       "id": "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.rechteStandard",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechteStandard » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.rechteStandard"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« stammdaten.rechteStandard » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1475,7 +1476,8 @@
             "soll": "Schreibrecht erhalten"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-gruppe-schreiben|M08#v3",
@@ -1569,11 +1571,11 @@
       "id": "2026-12-05|teamleiter|verlauf-lesen|recht-kraftstoff#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft, buero_erfasst, tankbeleg_direkt_angelegt)",
+      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft, buero_erfasst, tankbeleg_direkt_angelegt)"
+        "motif": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : anfrage_eingereicht, durchfuehrung_durchgefuehrt, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
       },
       "ecran": null,
       "orakel": {
@@ -1805,13 +1807,13 @@
     },
     {
       "id": "2026-12-05|kraftstoff|anfrage-ablehnen|nr30#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel › Anfragen »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel › Anfragen »"
+        "motif": "1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht)"
       },
       "ecran": null,
       "orakel": {
@@ -1875,13 +1877,13 @@
     },
     {
       "id": "2026-12-05|kraftstoff|schicht-pflicht-lesen|nr30#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel › Anfragen »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel › Anfragen »"
+        "motif": "1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune Anfrage nr 30 » (états vus : eingereicht)"
       },
       "ecran": null,
       "orakel": {
@@ -2071,13 +2073,13 @@
     },
     {
       "id": "2026-12-05|verwaltung|au-nachreichen|M02#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abwesenheiten »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au écran des absences, aucune ne porte « plus de relance »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abwesenheiten »"
+        "motif": "0 ligne(s) au écran des absences, aucune ne porte « plus de relance »"
       },
       "ecran": null,
       "orakel": {
@@ -3991,13 +3993,13 @@
     },
     {
       "id": "2026-12-05|einsatzleiter|samstag-lesen|durchfuehrung#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnmonat › Zuschläge »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnmonat › Zuschläge »"
+        "motif": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 »"
       },
       "ecran": null,
       "orakel": {

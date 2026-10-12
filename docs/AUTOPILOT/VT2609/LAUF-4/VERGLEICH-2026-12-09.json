@@ -20,8 +20,8 @@
     "A": 30,
     "B": 0,
     "C": 0,
-    "I": 4,
-    "M": 2,
+    "I": 0,
+    "M": 6,
     "OFFEN": 197
   },
   "offen": 36,
@@ -1545,13 +1545,13 @@
     },
     {
       "id": "2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ln » ; aucun lecteur au banc pour l'écran « postfach »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ln » ; aucun lecteur au banc pour l'écran « postfach »"
+        "motif": "0 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
       },
       "ecran": null,
       "orakel": {
@@ -1665,11 +1665,11 @@
       "id": "2026-12-09|lohn|abschluss-lesen|2026-11#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : undefined n'a pas de ligne au Lohn-Monat 2026-12 ; undefined n'a pas de ligne au Lohn-Monat 2026-12",
+      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "undefined n'a pas de ligne au Lohn-Monat 2026-12 ; undefined n'a pas de ligne au Lohn-Monat 2026-12"
+        "motif": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 »"
       },
       "ecran": null,
       "orakel": {
@@ -1686,13 +1686,13 @@
     },
     {
       "id": "2026-12-09|statistiker|erloes-lesen|B07-B01#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « monat »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au pilotage du Statistiker, aucune ne porte « novembre inchangé » (états vus : summe)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « monat »"
+        "motif": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « novembre inchangé » (états vus : summe)"
       },
       "ecran": null,
       "orakel": {
@@ -1739,13 +1739,13 @@
     },
     {
       "id": "2026-12-09|master|nachweis-paket-lesen|B07#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « datencenter »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « B07 vollständig »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « datencenter »"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « B07 vollständig »"
       },
       "ecran": null,
       "orakel": {
@@ -1790,11 +1790,11 @@
       "id": "2026-12-09|lohn|lohnmonat-lesen|B07-november#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : undefined n'a pas de ligne au Lohn-Monat 2026-12",
+      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « B07 novembre »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "undefined n'a pas de ligne au Lohn-Monat 2026-12"
+        "motif": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « B07 novembre »"
       },
       "ecran": null,
       "orakel": {
@@ -1811,13 +1811,13 @@
     },
     {
       "id": "2026-12-09|einsatzleiter|postfach-lesen|B07#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »"
+        "motif": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
       },
       "ecran": null,
       "orakel": {
