@@ -25,7 +25,7 @@ import { writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, RACINE } from "../geste-schema.mjs";
-import { ordneTag, fensterTage } from "./tagesplan.mjs";
+import { ordneTag, testTage } from "./tagesplan.mjs";
 import { schirmForm, schirmAdresse } from "./seite.mjs";
 import { inventarLesen, istP5, p5Tuer } from "./p5.mjs";
 import { kontoFuerLeser } from "./konten.mjs";
@@ -96,7 +96,7 @@ export function leseplanBauen({ drehbuch = DREHBUCH_DIR, tag = null } = {}) {
   const { gesten, fehler: schema } = liesDrehbuch(drehbuch);
   const inv = inventarLesen();
   const tage = [];
-  for (const t of tag ? [tag] : fensterTage()) {
+  for (const t of tag ? [tag] : testTage()) {
     const { plan, fehler } = ordneTag(gesten, t);
     const passagen = passagenVonTag(plan, inv);
     if (!passagen.length && !fehler.length) continue;
