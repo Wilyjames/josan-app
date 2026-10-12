@@ -12133,7 +12133,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "même porte (abschlussRepository.oeffnen) que master-mois-reouvrir, même constat : aucune ancre réelle vérifiée"
    },
    "id": "2026-11-30|gf|funktion|chefin-monat-oeffnen#v3",
    "uhr": "2026-11-30T13:06",
