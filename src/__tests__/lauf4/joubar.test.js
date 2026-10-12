@@ -85,12 +85,10 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
   });
 
   it("⑤ une phrase du juge tombe dans une cause nommée, jamais dans le vide", () => {
-    expect(ursacheVon("aucune recette : une porte sans un seul pas ne se joue pas (rezept.schritte ou rezept.anker)")).toBe("aucune recette");
     expect(ursacheVon("écran de départ : « wochenplan » n'est pas un id de vue de l'app (l'inventaire en porte 68)")).toBe("schirm hors inventaire");
     expect(ursacheVon("lecteur 4 (mitarbeiter) : « cloche » n'est pas un id de vue de l'app (l'inventaire en porte 68)")).toBe("schirm hors inventaire");
     expect(ursacheVon("lecteur 2 : lecteur mitarbeiter sans konto : le geste doit nommer le compte de l'homme qui lit")).toBe("lecteur sans konto");
-    expect(ursacheVon("recette à écrire : la porte bestaetigungRepository.antwort n'a pas de pas ; ses ancres (bestaetigung.zeile) suffisent au jeu à blanc, pas au jeu réel")).toBe("recette à écrire");
-    expect(ursacheVon("aucune recette : une porte sans un seul pas ne se joue pas, et aucune ancre n'est nommée (rezept.schritte ou rezept.anker)")).toBe("aucune recette");
+    expect(ursacheVon("aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée. L'exécuteur générique ne devine pas un geste. À écrire : poser rezept.familie sur le geste, ou ses pas dans rezept.schritte. Et il ne nomme pas une seule ancre : même à blanc, il ne se traverse pas.")).toBe("aucune recette");
     expect(ursacheVon("une phrase que le juge n'a jamais dite")).toBe("autre");
   });
 });
