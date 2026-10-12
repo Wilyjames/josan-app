@@ -168,7 +168,14 @@
    "text": "Le Master télécharge la sauvegarde complète du week-end ; le geste laisse sa ligne au Verlauf et sonne chez la Geschäftsführung",
    "rezept": {
     "familie": "datensicherung",
-    "anker": [
+    "schirm": "diagnose",
+    "schritte": [
+     {
+      "klick": "master-backup-herunterladen"
+     }
+    ],
+    "quelle": "fiche BE|master|master-backup-herunterladen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
      "master-backup-herunterladen"
     ]
    }
@@ -672,8 +679,19 @@
    "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U01 Mannheim (800,00 €)",
    "rezept": {
     "familie": "zahlung",
-    "anker": [
-     "unterkunft.haeuser.karte"
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-zahlung-erfassen-legacy"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zahlung-erfassen-legacy de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › 💶 Zahlung erfassen (encaissement rapide) »",
+    "ankerVorschlag": [
+     "unterkunft-zahlung-erfassen-legacy"
     ]
    }
   },
@@ -768,8 +786,19 @@
    "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U02 Karlsruhe (750,00 €)",
    "rezept": {
     "familie": "zahlung",
-    "anker": [
-     "unterkunft.haeuser.karte"
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-zahlung-erfassen-legacy"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zahlung-erfassen-legacy de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › 💶 Zahlung erfassen (encaissement rapide) »",
+    "ankerVorschlag": [
+     "unterkunft-zahlung-erfassen-legacy"
     ]
    }
   },
@@ -862,8 +891,19 @@
    "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U04 Nürnberg (1 000,00 €)",
    "rezept": {
     "familie": "zahlung",
-    "anker": [
-     "unterkunft.haeuser.karte"
+    "schirm": "unterkunft › unterkunft-haeuser",
+    "schritte": [
+     {
+      "klick": "unterkunft.seg-haeuser",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft-zahlung-erfassen-legacy"
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zahlung-erfassen-legacy de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › 💶 Zahlung erfassen (encaissement rapide) »",
+    "ankerVorschlag": [
+     "unterkunft-zahlung-erfassen-legacy"
     ]
    }
   },
@@ -1071,7 +1111,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrgemeinschaft de B08 est créée : Fahrer M11 (KA-VT 2603), Mitfahrer M08, Treffpunkt Sammelplatz VT2609 Karlsruhe, départ 05:00"
+   "text": "La Fahrgemeinschaft de B08 est créée : Fahrer M11 (KA-VT 2603), Mitfahrer M08, Treffpunkt Sammelplatz VT2609 Karlsruhe, départ 05:00",
+   "rezept": {
+    "familie": "fg-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-14-M08#woche3",
@@ -1163,7 +1216,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 14.12 conduite par M11"
+   "text": "M08 monte dans la Fahrt B08 du 14.12 conduite par M11",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-15#woche3",
@@ -1254,7 +1320,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrt B08 du Di 15.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe"
+   "text": "La Fahrt B08 du Di 15.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-15-M08#woche3",
@@ -1332,7 +1411,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 15.12 conduite par M11"
+   "text": "M08 monte dans la Fahrt B08 du 15.12 conduite par M11",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-16#woche3",
@@ -1423,7 +1515,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrt B08 du Mi 16.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe"
+   "text": "La Fahrt B08 du Mi 16.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-16-M08#woche3",
@@ -1501,7 +1606,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 16.12 conduite par M11"
+   "text": "M08 monte dans la Fahrt B08 du 16.12 conduite par M11",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-17#woche3",
@@ -1592,7 +1710,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrt B08 du Do 17.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe"
+   "text": "La Fahrt B08 du Do 17.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-17-M08#woche3",
@@ -1670,7 +1801,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 17.12 conduite par M11"
+   "text": "M08 monte dans la Fahrt B08 du 17.12 conduite par M11",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-18#woche3",
@@ -1761,7 +1905,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrt B08 du Fr 18.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe"
+   "text": "La Fahrt B08 du Fr 18.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3",
@@ -1839,7 +1996,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 18.12 conduite par M11"
+   "text": "M08 monte dans la Fahrt B08 du 18.12 conduite par M11",
+   "rezept": {
+    "familie": "einsteigen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-einsteigen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-einsteigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-einsteigen"
+    ]
+   }
   },
   {
    "id": "2026-12-12|unterkunft|leerstand|U01-U04#woche3",
@@ -2309,8 +2479,14 @@
    "text": "M11 écrit au fil de B08 le rendez-vous de lundi pour Léa et pour Tobias",
    "rezept": {
     "familie": "chat",
-    "anker": [
-     "mitarbeiter-chat-schicht",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-schicht de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Chat › Team-Chat par Schicht (groupe et privé) »",
+    "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ]
    }
@@ -2665,7 +2841,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M04, sans chantier depuis le 09.12, demande son Urlaub de fin d'année du 21.12 au 31.12 ; la GF décidera"
+   "text": "M04, sans chantier depuis le 09.12, demande son Urlaub de fin d'année du 21.12 au 31.12 ; la GF décidera",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+    "ankerVorschlag": [
+     "mitarbeiter-urlaub"
+    ]
+   }
   },
   {
    "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
