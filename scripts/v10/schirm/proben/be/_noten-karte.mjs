@@ -63,10 +63,16 @@ export function notenUebersichtLesen(ziel) {
   }
   const karten = [...sec.querySelectorAll(".st-liste .kf-item")];
   const titel = (x) => n((x.querySelector(".kf-item-t") || {}).innerText || "");
-  const k = karten.find((x) => x.querySelector(".kf-lt-akt.st-akt button")
+  const k = karten.find((x) => x.querySelector(".kf-lt-akt.st-akt button:not(.jw-knopf)")
     && (!ziel || titel(x) === ziel));
   const tor = sec.querySelector(".ma-ohne-note");
   const sel = tor && tor.querySelector("select");
+  // AUDIT DU 08.10.2026 (lot 1) : le choix du premier Mitarbeiter est une
+  // JosanWahl (StellungnahmeBereich.jsx l.879) ; ses options ne sont dans le
+  // DOM que feuille ouverte. Le compte devient alors INCONNU (null), pas zero,
+  // et son bouton `.jw-knopf` vit dans `.kf-lt-akt.st-akt` avec les boutons
+  // de notation : il est ecarte de leur liste.
+  const jw = !sel && tor ? tor.querySelector(".jw-knopf") : null;
   const namen = sel ? [...sel.options].filter((o) => o.value) : [];
   return {
     bereit: true,
@@ -86,9 +92,10 @@ export function notenUebersichtLesen(ziel) {
     korrekturTor: !!sec.querySelector(".noten-posten .linkbtn, .noten-posten-z"),
     saat: {
       da: !!tor,
-      anzahl: namen.length,
+      anzahl: jw ? null : namen.length,
+      wahlArt: sel ? "nativ" : (jw ? "hauswahl" : null),
       namen: namen.map((o) => n(o.text)).slice(0, 5),
-      knoepfe: tor ? [...tor.querySelectorAll(".kf-lt-akt.st-akt button")].map((b) => n(b.innerText)).slice(0, 5) : [],
+      knoepfe: tor ? [...tor.querySelectorAll(".kf-lt-akt.st-akt button:not(.jw-knopf)")].map((b) => n(b.innerText)).slice(0, 5) : [],
     },
     grund: k ? null
       : ziel ? `la carte de « ${ziel} » n'est pas dans NOTEN-ÜBERSICHT avec ses boutons de notation`

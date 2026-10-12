@@ -1,0 +1,423 @@
+// ============================================================
+//  LAUF 4 · LE BANC · LES CONTRÔLES DU GATE SWEEP JOUÉS (Wortlaut 540, §5).
+//
+//  Le Gate Sweep d'aujourd'hui (src/diagnose/gate-sweep.json) est une preuve
+//  TEXTUELLE : une ligne de source par contrôle et par porte. Ici chaque
+//  contrôle devient un ESSAI, joué sur une copie du monde (sandkasten.mjs)
+//  qui est rendue ensuite. Un exécuteur par contrôle ; chacun rend
+//    { kontrolle, verdict: PASS | FAIL | NICHT_SPIELBAR, stand, motif, mesure }.
+//  `stand` est ce que le registre affirme pour cette porte : « gruen » (la
+//  garde existe, l'essai doit la voir agir) ou « ohne:<code> » (la porte
+//  affirme un autre comportement, et l'essai joue CE comportement : G0
+//  l'écriture sans motif passe, M2 elle passe après la clôture, N0 aucun avis
+//  ne part, I0 et D2 et D4 la répétition ne double rien, V1 il n'y a pas de
+//  droit à retirer, W3 un constat ne se refuse pas). Un code dont l'essai
+//  n'est pas encore écrit rend NICHT_SPIELBAR avec son code : rien n'est vert
+//  par défaut.
+//
+//  LES ESSAIS, tels que le §5 les décrit :
+//    GOOD ACTOR          la porte écrit pour le bon rôle (le passage du geste)
+//    WRONG ACTOR         la même écriture sous un profil sans droit du domaine :
+//                        refus, et le monde n'a pas bougé
+//    LIVE RIGHT REMOVED  le droit retiré dans la matrice (setSchreibRechteAktuell)
+//                        entre deux appels de la même session : refus
+//    CLOSED MONTH        le mois du geste clos par sa porte (Monatsabschluss et
+//                        Büro), l'horloge au 3 du mois suivant : l'écriture datée
+//                        du mois clos est refusée
+//    MISSING REASON      le champ du motif vidé : refus
+//    STALE VERSION/CAS   deux écritures préparées sur la même lecture : la
+//                        seconde est refusée, collision nommée
+//    DOUBLE CLICK        deux appels en vol : le monde est celui d'un seul appel
+//    IDEMPOTENCE         le geste rejoué : le monde ne change pas
+//    AUDIT               l'acte est au journal (state:eventlog), avec l'acteur
+//                        et le motif
+//    NOTIFICATION        l'avis existe pour le destinataire que le geste nomme
+//                        (`kontrollParameter.NOTIFICATION.an`, un nom ou une
+//                        liste), livré à sa cloche par la règle de l'app, et à
+//                        lui seul : aucun autre avis ne part, et aucune autre
+//                        cloche ne le reçoit
+//    RÜCKWEG             le geste inverse remet l'état d'avant
+//
+//  Paramètres facultatifs d'un essai : `geste.kontrollParameter[<contrôle>]`
+//  (bereich, akteur, monat, feld, eingabe, tor, an). Sans eux, l'essai se
+//  déduit du registre et de l'eingabe.
+// ============================================================
+import { vi } from "vitest";
+import { setSchreibRechteAktuell, schreibRollen, unentziehbar } from "../../../../src/lib/roles.js";
+import { notificationsRepository } from "../../../../src/modules/notifications/repository.js";
+import { abschlussRepository } from "../../../../src/modules/abschluss/repository.js";
+import { bueroRepository } from "../../../../src/modules/lohn/buero.js";
+import { DATENSATZ } from "../../../../src/__tests__/vt2609/welt/welt.js";
+import { akteurAus, akteurVonDrole, alsSitzung, falscherProfil, ALLE_PROFILE } from "./akteure.mjs";
+import { torAufloesen, torBereich, kontrollStand, rueckwegTor } from "./tore.mjs";
+import { aufrufen, istKollisionsMotif } from "./ergebnis.mjs";
+import { argumenteBauen } from "./aufrufer.mjs";
+import { zustandNehmen, zustandSetzen, fussabdruck, unterschiede, neueJournalEintraege, neueMeldungen, kanonisch } from "./sandkasten.mjs";
+import { LESER } from "./leser.mjs";
+
+/** Ce que les lecteurs du geste relisent dans l'état courant (pour le Rückweg). */
+async function ablesen(lesen, ctx) {
+  const out = [];
+  for (const l of lesen) {
+    try {
+      const g = await LESER[l.schirm](l, ctx);
+      out.push({ schirm: l.schirm, gefunden: !!g.gefunden, wert: g.gefunden ? g.wert ?? null : null, zustand: g.gefunden && g.zustand ? g.zustand.label : null });
+    } catch (e) { out.push({ schirm: l.schirm, fehler: e.message }); }
+  }
+  return out;
+}
+
+const PASS = "PASS"; const FAIL = "FAIL"; const NS = "NICHT_SPIELBAR";
+const r = (kontrolle, verdict, stand, motif, mesure = null) => ({ kontrolle, verdict, stand, motif, mesure });
+
+/** Le stand du registre en une chaîne : « gruen », « ohne:G0 », ou « inconnu ». */
+function standVon(k, kontrolle) {
+  const s = kontrollStand(k.torName, kontrolle);
+  if (!s) return { text: "inconnu", code: null, gruen: true };
+  return s.stand === "gruen" ? { text: "gruen", code: null, gruen: true } : { text: `ohne:${s.grund}`, code: s.grund, gruen: false };
+}
+
+/** Attendre que les écritures non attendues (trace de refus, cloche) se posent. */
+export async function ruhe() { for (let i = 0; i < 3; i++) await new Promise((res) => setImmediate(res)); }
+
+/** Les portes que l'écran appelle avant celle du bouton (adaptateur, `vorlauf`). */
+export async function vorlaufSpielen(built) {
+  for (const v of built.vorlauf || []) {
+    const t = await torAufloesen(v.tor);
+    const r = await aufrufen(t.fn, v.args);
+    if (r.ergebnis !== "ok") return { ...r, motif: `avant le geste, ${v.tor} : ${r.motif}` };
+  }
+  return null;
+}
+
+/** Appelle la porte (et ses appels d'avant et de suite) SANS poser de session. */
+export async function rufenRoh(tor, built, { ohneVorlauf = false } = {}) {
+  if (!ohneVorlauf) {
+    const v = await vorlaufSpielen(built);
+    if (v) return { ...v, vorlauf: false };
+  }
+  const h = await aufrufen(tor.fn, built.args);
+  if (h.ergebnis === "ok" && built.nachlauf) {
+    const n = await torAufloesen(built.nachlauf.tor);
+    const nr = await aufrufen(n.fn, built.nachlauf.args);
+    h.nachlauf = { tor: built.nachlauf.tor, ergebnis: nr.ergebnis, motif: nr.motif };
+    if (nr.ergebnis !== "ok") return { ...h, ergebnis: "refus", motif: `appel de suite ${built.nachlauf.tor} : ${nr.motif}` };
+  }
+  return h;
+}
+/** Appelle la porte sous la session d'un acteur. */
+export const rufen = (tor, akteur, built) => alsSitzung(akteur, async () => { const h = await rufenRoh(tor, built); await ruhe(); return h; });
+
+/** Les chemins où deux valeurs canoniques diffèrent (trois au plus), pour nommer un écart. */
+export function wo(a, b, pfad = "", out = []) {
+  if (out.length >= 3) return out;
+  const x = JSON.stringify(a); const y = JSON.stringify(b);
+  if (x === y) return out;
+  if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) wo(a[k], b[k], pfad ? `${pfad}.${k}` : k, out);
+    return out;
+  }
+  if (Array.isArray(a) && Array.isArray(b) && a.length === b.length) {
+    a.forEach((v, i) => wo(v, b[i], `${pfad}[${i}]`, out));
+    return out;
+  }
+  out.push(`${pfad || "<racine>"} : ${x === undefined ? "absent" : x.slice(0, 80)} → ${y === undefined ? "absent" : y.slice(0, 80)}`);
+  return out;
+}
+function abweichung(z1, z2, { mitMeldungen = true } = {}) {
+  const f1 = fussabdruck(z1); const f2 = fussabdruck(z2);
+  if (!mitMeldungen) { delete f1["<meldungen>"]; delete f2["<meldungen>"]; }
+  const keys = unterschiede(f1, f2);
+  const details = keys.slice(0, 3).flatMap((key) => key === "<meldungen>"
+    ? [`<meldungen> : ${(z1.meldungen || []).length} → ${(z2.meldungen || []).length} avis`]
+    : wo(kanonisch((z1.mem || {})[key]), kanonisch((z2.mem || {})[key]), key));
+  return { keys, details };
+}
+
+const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "aenderungsGrund", "ablehnungsgrund"];
+const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);
+const folgeMonat3 = (monat) => { const [y, m] = monat.split("-").map(Number); return new Date(y, m, 3, 9, 0); };
+const MASTER = () => akteurVonDrole("master");
+
+// ------------------------------------------------------------
+//  Les exécuteurs
+// ------------------------------------------------------------
+export const PRUEFER = {
+  async "GOOD ACTOR"(k) {
+    const s = standVon(k, "GOOD ACTOR");
+    if (k.erwartet === "refus") return r("GOOD ACTOR", NS, s.text, "le geste est lui-même un refus attendu : le bon acteur se joue dans un autre geste");
+    return k.haupt.ergebnis === "ok"
+      ? r("GOOD ACTOR", PASS, s.text, `accepté pour ${k.akteur.drole}`)
+      : r("GOOD ACTOR", FAIL, s.text, `refusé au bon acteur (${k.akteur.drole}) : ${k.haupt.motif}`);
+  },
+
+  async "WRONG ACTOR"(k) {
+    const s = standVon(k, "WRONG ACTOR");
+    if (["W0", "W2", "W4"].includes(s.code)) return r("WRONG ACTOR", NS, s.text, `code ${s.code} : le refus appartient à la porte qui appelle celle-ci, ou au fait du dossier`);
+    const p = k.param("WRONG ACTOR");
+    const bereich = p.bereich || torBereich(k.torName);
+    const falsch = p.akteur ? akteurAus(p.akteur)
+      : bereich ? (falscherProfil(bereich, { ausser: k.akteur.drole }) && akteurVonDrole(falscherProfil(bereich, { ausser: k.akteur.drole }))) : null;
+    if (!falsch) return r("WRONG ACTOR", NS, s.text, bereich ? `tous les profils écrivent dans « ${bereich} »` : "domaine de la garde inconnu");
+    await zustandSetzen(k.vor);
+    const h = await rufen(k.tor, falsch, k.built);
+    const nach = await zustandNehmen();
+    const ab = abweichung(k.vor, nach, { mitMeldungen: false });
+    await zustandSetzen(k.vor);
+    const mesure = { bereich, akteur: falsch.drole, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
+    if (s.code === "W3") return h.ergebnis === "ok" ? r("WRONG ACTOR", PASS, s.text, "W3 : un constat ne se refuse pas, et il passe", mesure)
+      : r("WRONG ACTOR", FAIL, s.text, `W3 : le constat est refusé (${h.motif})`, mesure);
+    if (h.ergebnis !== "refus") return r("WRONG ACTOR", FAIL, s.text, `accepté sous « ${falsch.drole} », qui n'a pas le droit « ${bereich} »`, mesure);
+    if (ab.keys.length) return r("WRONG ACTOR", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
+    return r("WRONG ACTOR", PASS, s.text, `refusé sous « ${falsch.drole} » : ${h.motif}`, mesure);
+  },
+
+  async "LIVE RIGHT REMOVED"(k) {
+    const s = standVon(k, "LIVE RIGHT REMOVED");
+    const a = k.akteur;
+    if (a.drole === "mitarbeiter") return r("LIVE RIGHT REMOVED", NS, s.text, "un Mitarbeiter n'a pas de droit dans la matrice (src/lib/torwache.js:77) : rien à retirer");
+    const bereich = k.param("LIVE RIGHT REMOVED").bereich || torBereich(k.torName);
+    if (!bereich) return r("LIVE RIGHT REMOVED", NS, s.text, "domaine de la garde inconnu");
+    if (unentziehbar(bereich).includes(a.drole) || a.drole === "master")
+      return r("LIVE RIGHT REMOVED", NS, s.text, `« ${a.drole} » garde son droit dans « ${bereich} » (src/lib/roles.js, unentziehbar, Q9)`);
+    const rest = schreibRollen(bereich, null).filter((x) => x !== a.drole);
+    await zustandSetzen(k.vor);
+    setSchreibRechteAktuell({ [bereich]: rest.length ? rest : ["master"] });
+    const h = await rufen(k.tor, a, k.built);
+    setSchreibRechteAktuell(null);
+    const nach = await zustandNehmen();
+    const ab = abweichung(k.vor, nach, { mitMeldungen: false });
+    await zustandSetzen(k.vor);
+    const mesure = { bereich, entzogen: a.drole, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
+    if (s.code === "V1") return h.ergebnis === "ok" ? r("LIVE RIGHT REMOVED", PASS, s.text, "V1 : aucune garde, l'écriture passe encore", mesure)
+      : r("LIVE RIGHT REMOVED", FAIL, s.text, `V1 affirmé, mais refus : ${h.motif}`, mesure);
+    if (h.ergebnis !== "refus") return r("LIVE RIGHT REMOVED", FAIL, s.text, `droit « ${bereich} » retiré à « ${a.drole} », l'écriture passe encore`, mesure);
+    if (ab.keys.length) return r("LIVE RIGHT REMOVED", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
+    return r("LIVE RIGHT REMOVED", PASS, s.text, `droit retiré, refus : ${h.motif}`, mesure);
+  },
+
+  async "CLOSED MONTH"(k) {
+    const s = standVon(k, "CLOSED MONTH");
+    if (["M0", "M3"].includes(s.code)) return r("CLOSED MONTH", NS, s.text, `code ${s.code} : la porte est le verrou, ou le verrou appartient à la porte qui l'appelle`);
+    const monat = k.param("CLOSED MONTH").monat || monatDes(k);
+    await zustandSetzen(k.vor);
+    vi.setSystemTime(folgeMonat3(monat));
+    const m = MASTER();
+    const zu = await alsSitzung(m, async () => {
+      const a = await aufrufen((x) => abschlussRepository.schliessen(x),
+        [{ monat, schnappschuss: {}, akteur: m.name, rolle: "master", notiz: "LAUF 4 · CLOSED MONTH" }]);
+      const b = await aufrufen((...x) => bueroRepository.monatSchliessen(...x), [monat, m.name, "master"]);
+      return { abschluss: a, buero: b };
+    });
+    if (zu.abschluss.ergebnis !== "ok") {
+      vi.setSystemTime(new Date(k.geste.uhr));
+      await zustandSetzen(k.vor);
+      return r("CLOSED MONTH", NS, s.text, `le mois ${monat} ne se clôt pas au banc : ${zu.abschluss.motif}`);
+    }
+    const geschlossen = await zustandNehmen();
+    const h = await rufen(k.tor, k.akteur, k.built);
+    const nach = await zustandNehmen();
+    const ab = abweichung(geschlossen, nach, { mitMeldungen: false });
+    vi.setSystemTime(new Date(k.geste.uhr));
+    await zustandSetzen(k.vor);
+    const mesure = { monat, buero: zu.buero.ergebnis, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
+    if (s.code === "M2") return h.ergebnis === "ok" ? r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure)
+      : r("CLOSED MONTH", FAIL, s.text, `M2 affirmé, mais refus après la clôture : ${h.motif}`, mesure);
+    if (h.ergebnis !== "refus") return r("CLOSED MONTH", FAIL, s.text, `${monat} clos, l'écriture datée de ${monat} passe`, mesure);
+    if (!/geschlossen|abgeschlossen/i.test(h.motif || "")) return r("CLOSED MONTH", FAIL, s.text, `refus, mais pas pour le mois clos : ${h.motif}`, mesure);
+    if (ab.keys.length) return r("CLOSED MONTH", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
+    return r("CLOSED MONTH", PASS, s.text, `refus : ${h.motif}`, mesure);
+  },
+
+  async "MISSING REASON"(k) {
+    const s = standVon(k, "MISSING REASON");
+    if (s.code && s.code !== "G0") return r("MISSING REASON", NS, s.text, `code ${s.code} : essai propre au code à écrire`);
+    const e = k.geste.eingabe || {};
+    const feld = k.param("MISSING REASON").feld || MOTIF_FELDER.find((f) => typeof e[f] === "string" && e[f].trim());
+    if (!feld) {
+      if (s.code === "G0") return k.haupt.ergebnis === "ok"
+        ? r("MISSING REASON", PASS, s.text, "G0 : l'écriture du geste, sans motif, est passée")
+        : r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais le geste sans motif est refusé : ${k.haupt.motif}`);
+      return r("MISSING REASON", NS, s.text, "aucun champ de motif dans l'eingabe du geste");
+    }
+    await zustandSetzen(k.vor);
+    const b = await alsSitzung(k.akteur, () => argumenteBauen(k.torName, { ...e, [feld]: "" }, k.ctx));
+    if (b.monde) { await zustandSetzen(k.vor); return r("MISSING REASON", NS, s.text, `sans motif, l'eingabe ne se construit pas : ${b.monde}`); }
+    const h = await rufen(k.tor, k.akteur, b);
+    const nach = await zustandNehmen();
+    const ab = abweichung(k.vor, nach, { mitMeldungen: false });
+    await zustandSetzen(k.vor);
+    const mesure = { feld, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
+    if (s.code === "G0") return h.ergebnis === "ok" ? r("MISSING REASON", PASS, s.text, `G0 : sans « ${feld} », l'écriture passe`, mesure)
+      : r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais refus sans « ${feld} » : ${h.motif}`, mesure);
+    if (h.ergebnis !== "refus") return r("MISSING REASON", FAIL, s.text, `sans « ${feld} », l'écriture passe`, mesure);
+    if (ab.keys.length) return r("MISSING REASON", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
+    return r("MISSING REASON", PASS, s.text, `sans « ${feld} », refus : ${h.motif}`, mesure);
+  },
+
+  async "STALE VERSION/CAS"(k) {
+    const s = standVon(k, "STALE VERSION/CAS");
+    if (s.code) return r("STALE VERSION/CAS", NS, s.text, `code ${s.code} : la version est tenue par la porte qui écrit vraiment`);
+    const p = k.param("STALE VERSION/CAS");
+    await zustandSetzen(k.vor);
+    // Les deux écritures sont préparées sur la MÊME lecture, avant la première.
+    const b2 = p.eingabe ? await alsSitzung(k.akteur, () => argumenteBauen(k.torName, p.eingabe, k.ctx)) : k.built;
+    if (b2.monde) { await zustandSetzen(k.vor); return r("STALE VERSION/CAS", NS, s.text, `la seconde écriture ne se construit pas : ${b2.monde}`); }
+    const zweiter = p.akteur ? akteurAus(p.akteur) : k.akteur;
+    const h1 = await rufen(k.tor, k.akteur, k.built);
+    const h2 = await rufen(k.tor, zweiter, b2);
+    await zustandSetzen(k.vor);
+    const mesure = { erste: h1.ergebnis, zweite: h2.ergebnis, motif: h2.motif, zweiteEingabe: !!p.eingabe };
+    if (h1.ergebnis !== "ok") return r("STALE VERSION/CAS", FAIL, s.text, `la première écriture est refusée : ${h1.motif}`, mesure);
+    if (istKollisionsMotif(h2)) return r("STALE VERSION/CAS", PASS, s.text, `la seconde est refusée, collision nommée : ${h2.motif}`, mesure);
+    // En démo, le magasin ne tient pas de version (src/lib/storage.js:691 : `if(DEMO){…return;}`
+    // avant `window.storage.set(key, json, version)`) : la collision du magasin ne se
+    // produit qu'en mode équipe. Le banc le dit au lieu de le colorer.
+    return r("STALE VERSION/CAS", NS, s.text,
+      `la seconde écriture ${h2.ergebnis === "ok" ? "passe" : `est refusée sans collision (${h2.motif})`} : en MEM la version du magasin est inerte (storage.js:691), l'essai se juge à l'écran`, mesure);
+  },
+
+  async "DOUBLE CLICK"(k) {
+    const s = standVon(k, "DOUBLE CLICK");
+    if (["D3", "D5"].includes(s.code)) return r("DOUBLE CLICK", NS, s.text, `code ${s.code} : un second clic est une seconde sortie réelle, qui doit sa ligne`);
+    if (k.haupt.ergebnis !== "ok") return r("DOUBLE CLICK", NS, s.text, "le geste est refusé : il n'y a pas d'écriture à doubler");
+    await zustandSetzen(k.vor);
+    const [h1, h2] = await alsSitzung(k.akteur, async () => {
+      // Le double clic porte sur le bouton, pas sur la création de la semaine qui le précède.
+      const v = await vorlaufSpielen(k.built);
+      if (v) return [v, v];
+      const both = await Promise.all([rufenRoh(k.tor, k.built, { ohneVorlauf: true }), rufenRoh(k.tor, k.built, { ohneVorlauf: true })]);
+      await ruhe();
+      return both;
+    });
+    const nach = await zustandNehmen();
+    const ab = abweichung(k.nach, nach);
+    await zustandSetzen(k.nach);
+    const mesure = { erste: h1.ergebnis, zweite: h2.ergebnis, motif: h2.motif || h1.motif, abweichung: ab.keys };
+    if (h1.ergebnis !== "ok" && h2.ergebnis !== "ok") return r("DOUBLE CLICK", FAIL, s.text, "deux appels en vol, aucun n'écrit", mesure);
+    if (ab.keys.length) return r("DOUBLE CLICK", FAIL, s.text, `deux appels en vol n'égalent pas un appel : ${ab.details.join(" ; ")}`, mesure);
+    return r("DOUBLE CLICK", PASS, s.text, `deux appels en vol, une écriture${h2.ergebnis === "refus" || h1.ergebnis === "refus" ? ` (second refusé : ${h2.motif || h1.motif})` : ""}`, mesure);
+  },
+
+  async IDEMPOTENCE(k) {
+    const s = standVon(k, "IDEMPOTENCE");
+    if (k.haupt.ergebnis !== "ok") return r("IDEMPOTENCE", NS, s.text, "le geste est refusé : rien à rejouer");
+    await zustandSetzen(k.nach);
+    const b = await alsSitzung(k.akteur, () => argumenteBauen(k.torName, k.geste.eingabe, k.ctx));
+    if (b.monde) { await zustandSetzen(k.nach); return r("IDEMPOTENCE", FAIL, s.text, `le geste ne se rejoue plus : ${b.monde}`); }
+    const h = await rufen(k.tor, k.akteur, b);
+    const nach = await zustandNehmen();
+    const ab = abweichung(k.nach, nach);
+    await zustandSetzen(k.nach);
+    const mesure = { ergebnis: h.ergebnis, motif: h.motif, abweichung: ab.keys };
+    if (ab.keys.length) return r("IDEMPOTENCE", FAIL, s.text, `le geste rejoué change le monde : ${ab.details.join(" ; ")}`, mesure);
+    return r("IDEMPOTENCE", PASS, s.text, `rejoué, rien ne double${h.ergebnis === "refus" ? ` (refus : ${h.motif})` : ""}`, mesure);
+  },
+
+  async AUDIT(k) {
+    const s = standVon(k, "AUDIT");
+    if (s.code) return r("AUDIT", NS, s.text, `code ${s.code} : la porte n'écrit pas elle-même au journal`);
+    const neu = neueJournalEintraege(k.vor, k.nach);
+    const mesure = { eintraege: neu.map((e) => ({ domaene: e.domaene, aktion: e.aktion, akteur: e.akteur, rolle: e.rolle, grund: e.grund || null })) };
+    if (k.erwartet === "refus") {
+      const spur = neu.filter((e) => e.aktion === "zugriff_verweigert");
+      return spur.length ? r("AUDIT", PASS, s.text, `refus tracé (${spur[0].grund || spur[0].aktion})`, mesure)
+        : r("AUDIT", NS, s.text, "refus attendu sans trace « zugriff_verweigert » : le refus vient d'une règle de la porte, pas de la garde", mesure);
+    }
+    const wer = k.param("AUDIT").akteur || k.akteur.name;
+    const treffer = neu.filter((e) => e.akteur === wer);
+    if (!neu.length) return r("AUDIT", FAIL, s.text, "aucune entrée au journal", mesure);
+    if (!treffer.length) return r("AUDIT", FAIL, s.text, `aucune entrée au nom de « ${wer} » (vus : ${[...new Set(neu.map((e) => e.akteur))].join(", ")})`, mesure);
+    const grund = (k.geste.eingabe || {}).grund;
+    if (grund && !treffer.some((e) => e.grund === grund)) return r("AUDIT", FAIL, s.text, `le motif « ${grund} » n'est pas au journal`, mesure);
+    return r("AUDIT", PASS, s.text, `${treffer.map((e) => e.aktion).join(", ")} au nom de ${wer}`, mesure);
+  },
+
+  async NOTIFICATION(k) {
+    const s = standVon(k, "NOTIFICATION");
+    const neu = neueMeldungen(k.vor, k.nach);
+    const mesure = { avis: neu.map((n) => ({ an: n.an, typ: n.typ, titel: n.titel })) };
+    if (s.code === "N0") return neu.length ? r("NOTIFICATION", FAIL, s.text, `N0 affirmé, mais ${neu.length} avis partent`, mesure)
+      : r("NOTIFICATION", PASS, s.text, "N0 : aucun avis ne part", mesure);
+    if (s.code) return r("NOTIFICATION", NS, s.text, `code ${s.code} : essai propre au code à écrire`, mesure);
+    if (k.erwartet === "refus") return neu.length ? r("NOTIFICATION", FAIL, s.text, "un refus a fait partir un avis", mesure)
+      : r("NOTIFICATION", PASS, s.text, "refus : aucun avis", mesure);
+    if (!neu.length) return r("NOTIFICATION", FAIL, s.text, "aucun avis n'est parti", mesure);
+    // Le geste nomme son destinataire, ou ses destinataires quand un même
+    // geste en sert plusieurs (`an: ["dispo:lohn", "ma:m01"]`).
+    const annonce = [].concat(k.param("NOTIFICATION").an || (k.geste.erwartet && k.geste.erwartet.an) || []);
+    if (!annonce.length) return r("NOTIFICATION", PASS, s.text, `avis pour ${[...new Set(neu.map((n) => n.an))].join(", ")} (destinataire non dit par le geste)`, mesure);
+    // « ET POUR LUI SEUL » (§5) se juge sur TOUS les avis du geste, pas sur le
+    // seul avis attendu : un second avis parti à quelqu'un que le geste ne
+    // nomme pas est précisément ce que ce contrôle doit voir.
+    const fremd = [...new Set(neu.map((n) => n.an).filter((x) => !annonce.includes(x)))];
+    if (fremd.length) return r("NOTIFICATION", FAIL, s.text, `le geste fait aussi partir un avis non annoncé pour ${fremd.join(", ")}`, mesure);
+    const an = annonce[0];
+    const seine = neu.filter((n) => annonce.includes(n.an));
+    if (!seine.length) return r("NOTIFICATION", FAIL, s.text, `aucun avis pour « ${annonce.join(", ")} » (partis : ${neu.map((n) => n.an).join(", ")})`, mesure);
+    // La livraison, par la règle de l'app (wirdGeliefert) : la cloche du destinataire, et nulle autre.
+    const ids = new Set(seine.map((n) => n.id));
+    const empfaenger = [
+      ...ALLE_PROFILE.map((p) => ({ wer: `dispo:${p}`, who: { art: "dispo", drole: p } })),
+      ...DATENSATZ.mitarbeiter.map((m) => ({ wer: `ma:${m.id}`, who: { art: "ma", id: m.id } })),
+    ];
+    const erreicht = [];
+    for (const e of empfaenger) {
+      const liste = await notificationsRepository.list(e.who);
+      if (liste.some((n) => ids.has(n.id))) erreicht.push(e.wer);
+    }
+    mesure.erreicht = erreicht;
+    // Le master voit toute adresse « dispo » (SIEHT_ALLE_DISPO, notifications/logic.js:70) : il n'est pas « un autre ».
+    const andere = erreicht.filter((w) => !annonce.includes(w) && w !== "dispo:master");
+    const fehlt = annonce.filter((w) => !erreicht.includes(w));
+    if (fehlt.length) return r("NOTIFICATION", FAIL, s.text, `l'avis pour « ${fehlt.join(", ")} » n'arrive pas à sa cloche`, mesure);
+    if (andere.length) return r("NOTIFICATION", FAIL, s.text, `l'avis pour « ${an} » arrive aussi chez ${andere.join(", ")}`, mesure);
+    return r("NOTIFICATION", PASS, s.text, `avis « ${seine[0].typ || seine[0].titel} » à ${annonce.join(", ")}, et à ${annonce.length > 1 ? "eux seuls" : "lui seul"}`, mesure);
+  },
+
+  async "RÜCKWEG"(k) {
+    const s = standVon(k, "RÜCKWEG");
+    const p = k.param("RÜCKWEG");
+    if (!p.tor && s.code) return r("RÜCKWEG", NS, s.text, `code ${s.code} : le geste inverse se nomme dans kontrollParameter`);
+    if (k.haupt.ergebnis !== "ok") return r("RÜCKWEG", NS, s.text, "le geste est refusé : rien à défaire");
+    const inverse = p.tor || rueckwegTor(k.torName);
+    if (!inverse) return r("RÜCKWEG", NS, s.text, "aucune porte de Rückweg nommée");
+    const eingabe = { ...(p.eingabe || k.geste.eingabe || {}) };
+    if (eingabe.grund === undefined) eingabe.grund = `LAUF 4 · Rückweg de ${k.geste.id}`;
+    const wer = p.akteur ? akteurAus(p.akteur) : k.akteur;
+    await zustandSetzen(k.nach);
+    let tor;
+    try { tor = await torAufloesen(inverse, { torDatei: p.torDatei || k.geste.torDatei || null }); }
+    catch (e) { await zustandSetzen(k.nach); return r("RÜCKWEG", NS, s.text, `porte du Rückweg introuvable : ${e.message}`); }
+    const b = await alsSitzung(wer, () => argumenteBauen(inverse, eingabe, k.ctx));
+    if (b.monde) { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `l'objet à défaire est introuvable : ${b.monde}`); }
+    const h = await rufen(tor, wer, b);
+    const zurueck = await zustandNehmen();
+    // L'état d'avant se juge comme l'écran le relit (§5 : « joué à l'écran,
+    // l'état relu ») : les lecteurs du geste, sur l'état d'avant et sur l'état
+    // remis. La trace que le Rückweg garde exprès (corbeille, n°430 ; la
+    // décision reprise, `gepruefetZurueck`) n'est pas un écart. Sans lecteur,
+    // on retombe sur le footprint du magasin, plus strict.
+    const lesen = (k.geste.lesen || []).filter((l) => LESER[l.schirm] && l.zustand !== "absent");
+    const ab = abweichung(k.vor, zurueck, { mitMeldungen: false });
+    const mesure = { tor: inverse, ergebnis: h.ergebnis, motif: h.motif, magasin: ab.keys, details: ab.details };
+    if (h.ergebnis !== "ok") { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `${inverse} refuse : ${h.motif}`, mesure); }
+    if (lesen.length) {
+      const nachher = await ablesen(lesen, k.ctx);
+      await zustandSetzen(k.vor);
+      const vorher = await ablesen(lesen, k.ctx);
+      await zustandSetzen(k.nach);
+      mesure.relu = { vorher, nachher };
+      const anders = vorher.map((v, i) => [v, nachher[i]]).filter(([v, n]) => JSON.stringify(v) !== JSON.stringify(n));
+      if (anders.length) return r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas ce que l'écran relit : ${anders.map(([v, n]) => `${v.schirm} ${JSON.stringify(v.zustand ?? v.wert)} avant, ${JSON.stringify(n.zustand ?? n.wert)} après`).join(" ; ")}`, mesure);
+      return r("RÜCKWEG", PASS, s.text, `${inverse} remet ce que les ${lesen.length} lecteur(s) relisaient avant${ab.keys.length ? ` (le magasin garde une trace dans ${ab.keys.join(", ")})` : ""}`, mesure);
+    }
+    await zustandSetzen(k.nach);
+    if (ab.keys.length) return r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure);
+    return r("RÜCKWEG", PASS, s.text, `${inverse} remet l'état d'avant`, mesure);
+  },
+};
+
+/** L'ordre de jeu : d'abord les essais sur l'état d'avant, puis le geste, puis ceux d'après. */
+export const VOR = ["WRONG ACTOR", "LIVE RIGHT REMOVED", "CLOSED MONTH", "MISSING REASON", "STALE VERSION/CAS"];
+export const NACH = ["GOOD ACTOR", "AUDIT", "NOTIFICATION", "DOUBLE CLICK", "IDEMPOTENCE", "RÜCKWEG"];

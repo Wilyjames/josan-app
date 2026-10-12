@@ -217,6 +217,7 @@ import { homedir } from "node:os";
 import { createHash } from "node:crypto";
 import { warten, schreibungenAbwarten, maName } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 // 24.09.2026 — apres un rechargement : la maison attendue par element, le
 // formulaire de connexion releve par la seconde chance d anfang.
 import { nachDemNeuladen } from "../_vt2609-gemeinsam.mjs";
@@ -589,18 +590,22 @@ async function keineModaleOffen(page) {
  *  compte que la fenetre VIVE, un FIFO de 500 : le nombre rendu est un
  *  PLANCHER marque d un « + », et deux planchers ne se soustraient pas.
  *  Depliee, `voll && !mitArchiv` tombe a faux et le compte est entier. Le
- *  bouton 🗄 est le SEUL `button` de `.vlf-filter`, et il n existe que si
- *  l archive n est pas vide ; sa classe `on` dit son etat. */
+ *  bouton 🗄 est le seul `button` ENFANT DIRECT de `.vlf-filter`, et il
+ *  n existe que si l archive n est pas vide ; sa classe `on` dit son etat.
+ *  AUDIT DU 08.10.2026 (lot 1) : il n est plus le seul `button` du filtre.
+ *  Les listes Bereich et Zeitraum sont des JosanWahl (VerlaufView.jsx l.437
+ *  et l.450), dont le BOUTON vient avant lui dans le DOM : `.vlf-filter
+ *  button` ouvrait la feuille des domaines au lieu de deplier l archive. */
 async function archivEntfalten(page) {
   const zustand = () => page.evaluate(() => {
-    const b = document.querySelector(".vlf-filter button");
+    const b = document.querySelector(".vlf-filter > button");
     return b ? { da: true, an: b.classList.contains("on") } : { da: false, an: false };
   });
   let z = await zustand().catch(() => ({ da: false, an: false }));
   if (!z.da) return { entfaltet: false, knopf: false };
   if (z.an) return { entfaltet: true, knopf: true, schon: true };
   const geklickt = await page.evaluate(() => {
-    const b = document.querySelector(".vlf-filter button");
+    const b = document.querySelector(".vlf-filter > button");
     if (!b || b.disabled) return false;
     b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
@@ -640,7 +645,7 @@ async function verlaufZaehlen(page, o, code) {
     const feld = document.querySelector("input.vlf-such");
     const z = nu((document.querySelector(".vlf-zahl") || {}).innerText);
     const m = /-?\d+/.exec(z);
-    const arch = document.querySelector(".vlf-filter button");
+    const arch = document.querySelector(".vlf-filter > button");
     return {
       roh: z,
       feld: feld ? String(feld.value || "") : null,
@@ -807,7 +812,8 @@ const kontenLesen = (page) => page.evaluate(() => {
     speichern: !!box.querySelector(".kf-lt-akt button.btn-prim"),
   } : { offen: false };
   const mailFeld = sek ? sek.querySelector("input.inp[type=email]") : null;
-  const rolleWahl = sek ? sek.querySelector("select.inp") : null;
+  // Audit lot 1 : la Rolle de l invitation est une JosanWahl (App.jsx l.17490).
+  const rolleWahl = sek ? (sek.querySelector("select.inp") || sek.querySelector(".rowbtns .jw-knopf")) : null;
   const einladen = sek ? [...sek.querySelectorAll("button.btn-prim")].find((b) => !b.closest(".kf-item")) : null;
   return {
     da: true,
@@ -901,6 +907,8 @@ async function eigenerZugangSichern(page, o, g) {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(f, mail);
     f.dispatchEvent(new Event("input", { bubbles: true }));
     f.dispatchEvent(new Event("change", { bubbles: true }));
+    document.querySelectorAll("[data-be-ziel=\"zugang-sek\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    sek.setAttribute("data-be-ziel", "zugang-sek");
     const s = sek.querySelector("select.inp");
     let gewaehlt = null;
     if (s) {
@@ -911,9 +919,27 @@ async function eigenerZugangSichern(page, o, g) {
         gewaehlt = opt.value;
       }
     }
-    return { ok: true, gewaehlt };
+    return { ok: true, gewaehlt, nativ: !!s };
   }, { mail, rolle: ZUGANG_ROLLE });
   if (!gesetzt.ok) return { ok: false, grund: gesetzt.grund };
+  // AUDIT DU 08.10.2026 (lot 1) · LA ROLLE EST UNE JOSANWAHL (App.jsx
+  // l.17490), sans ancre, premiere liste de la rangee `.rowbtns` de la section
+  // « TEAM & ROLLEN ». L ancien geste ne trouvait pas `select.inp`, laissait
+  // `gewaehlt` a null, et CLIQUAIT « Einladen » quand meme : le compte serait
+  // ne avec la Rolle par defaut (`einsatzleiter`, l.17230) au lieu de
+  // « statistiker ». Ses options sont ["master", ...DROLE_ORDER] (roles.js
+  // l.13), libelles traduits : la Rolle se pose par son RANG, et sans elle
+  // AUCUNE invitation ne part.
+  if (!gesetzt.nativ) {
+    const rang = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker",
+      "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"].indexOf(ZUGANG_ROLLE);
+    const r = rang < 0 ? { ok: false, grund: `la Rolle « ${ZUGANG_ROLLE} » n est pas dans DROLE_ORDER` }
+      : await waehlen(page, null, { innerhalb: "[data-be-ziel=\"zugang-sek\"] .rowbtns", index: 0 }, rang, { marke: "zugang-rolle" });
+    if (!r.ok) return { ok: false, grund: `la Rolle « ${ZUGANG_ROLLE} » ne se choisit pas : ${r.grund} — aucune invitation n est envoyee` };
+    gesetzt.gewaehlt = ZUGANG_ROLLE;
+    gesetzt.gewaehlt_text = r.text;
+  }
+  if (gesetzt.gewaehlt !== ZUGANG_ROLLE) return { ok: false, grund: `la Rolle « ${ZUGANG_ROLLE} » n est pas offerte par la liste de l invitation : aucune invitation n est envoyee` };
   await warten(500);
   const geklickt = await page.evaluate(() => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();

@@ -1,0 +1,663 @@
+{
+ "tag": "2026-12-01",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-01|k10-gf-psakleidung#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T08:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/psakleidung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "psakleidung",
+     "anker": "psakleidung"
+    }
+   ],
+   "deckt": [
+    "ansicht:psakleidung"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « PSA & Kleidung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-master-cockpit#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T08:36",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/cockpit",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "cockpit",
+     "anker": "cockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:cockpit"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-qm-entscheidungen#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T08:54",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/entscheidungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:entscheidungen"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Entscheidungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-mitarbeiter-refus-chat-chatrepository-senden#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T09:12",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/chat/verweigert",
+   "tor": "chatRepository.senden",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `if (nurLesen || …) return` src/modules/chat/components/MaChatSchichten.jsx:331, champ Disposition désactivé avec le mot src/legacy/App.jsx:20835-20836"
+   },
+   "deckt": [
+    "ma-tab:chat",
+    "tor:chatRepository.senden"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie chatRepository.senden depuis « Chat » : refusé."
+  },
+  {
+   "id": "2026-12-01|k10-unterkunft-assistent#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T09:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-teamleiter-monat#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T10:06",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-lohn-abwesenheiten#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T10:24",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-master-fzfuehrerschein#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T10:42",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzfuehrerschein",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzfuehrerschein",
+     "anker": "fzfuehrerschein"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfuehrerschein"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-qm-lohnauto#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T11:00",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/lohnauto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Lohn (automatisch) » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-mitarbeiter-refus-profil-fuhrparkrepository-pannemelden#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T11:18",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
+   "tor": "fuhrparkRepository.panneMelden",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `if(nurLesen)return toast(…)` src/legacy/App.jsx:19791 et bouton `gesperrt` :19850"
+   },
+   "deckt": [
+    "ma-tab:profil",
+    "tor:fuhrparkRepository.panneMelden"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie fuhrparkRepository.panneMelden depuis « Profil » : refusé."
+  },
+  {
+   "id": "2026-12-01|k10-fahrgemeinschaft-postfach#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T11:36",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-lohn-refus-abweichungen-nichtkonformitaetenrepository-schliessen#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T11:54",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/abweichungen/verweigert",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Lohnbuchhaltung essaie nichtkonformitaetenRepository.schliessen depuis « Abweichungen & Maßnahmen » : refusé."
+  },
+  {
+   "id": "2026-12-01|k10-teamleiter-stamm#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T12:12",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/stamm",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "stamm",
+     "anker": "stamm"
+    }
+   ],
+   "deckt": [
+    "ansicht:stamm"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-material-datencenter#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T12:30",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Materialwirtschaft ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-gf-berichte#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T12:48",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/berichte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "berichte",
+     "anker": "berichte"
+    }
+   ],
+   "deckt": [
+    "ansicht:berichte"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Berichte » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-statistiker-postfach#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T13:42",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-fuhrpark-refus-postfach-dokumentablage-archivieren#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/postfach/verweigert",
+   "tor": "dokumentAblage.archivieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:postfach",
+    "tor:dokumentAblage.archivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fuhrpark essaie dokumentAblage.archivieren depuis « Baustellen-Postfach » : refusé."
+  },
+  {
+   "id": "2026-12-01|k10-einsatzleiter-abwesenheiten#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:18",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-fuhrpark-datencenter#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:36",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-gf-antr#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:54",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/antr",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ansicht:antr"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-lnb-dokumentation#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T15:48",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-kraftstoff-refus-fzereignis-fuhrparkrepository-ereignisspeichern#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T16:06",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzereignis/verweigert",
+   "tor": "fuhrparkRepository.ereignisSpeichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzereignis",
+    "tor:fuhrparkRepository.ereignisSpeichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.ereignisSpeichern depuis « Ereignisse » : refusé."
+  },
+  {
+   "id": "2026-12-01|k10-verwaltung-plan#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T16:24",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-kraftstoff-bilanz#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T16:42",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

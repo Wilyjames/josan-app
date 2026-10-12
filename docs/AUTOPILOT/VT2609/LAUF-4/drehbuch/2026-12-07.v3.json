@@ -3128,7 +3128,7 @@
       "prosa": "B07 : la Rechnung RE-VT2609-9007-S est POSÉE, puis STORNÉE avec son motif ; son rattachement à B07 est ensuite essayé et REFUSÉ (une pièce stornée ne porte pas un Erlös) ; B05 : la Rechnung absente est rattachée (B05 cesse d'être unvollständig)",
       "text": "La LNB storne RE-VT2609-9007-S avec son motif",
       "tor": "rechnungRepository.aufheben",
-      "torOrt": "src/modules/ln/rechnungRepository.js:230",
+      "torOrt": "src/modules/ln/rechnungRepository.js:249",
       "eingabe": {
         "nummer": "RE-VT2609-9007-S",
         "baustelle": "B07",

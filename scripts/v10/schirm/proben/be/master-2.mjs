@@ -166,6 +166,17 @@ import { stagingWache, SICHERUNG_ORDNER, STAND_DATEI, SEPT_MONAT, standLesen, st
 // Le panneau MonatsAbschluss vit chez master-4 : on relit septembre avec SES
 // outils, pour qu une seule lecture du panneau existe.
 import { lohnMonatOeffnen, abschlussLage, abschlussSummen } from "./master-4.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+/** Audit lot 1 (08.10.2026) : le libelle allemand d un profil, retourne en
+ *  son code. Recopie de DROLE_LABEL (src/lib/roles.js l.42) : la liste de
+ *  l invitation est une JosanWahl dont la valeur n est plus dans le DOM. */
+const ROLLE_VON_LABEL = Object.fromEntries(Object.entries({
+  master: "Administrator", chefin: "Geschäftsführung", teamleiter: "Teamleiter", einsatzleiter: "Einsatzleitung",
+  statistiker: "Statistiker", kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", verwaltung: "Verwaltung",
+  lohn: "Lohnbuchhaltung", material: "Materialwirtschaft", lnb: "LN-Management", projektmanager: "Projektmanager",
+  unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", qm: "Qualitätsmanagement",
+}).map(([code, label]) => [label, code]));
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -3117,6 +3128,11 @@ export const GESTE = {
       }
       const feld = s.querySelector('input[type="email"]');
       const wahl = s.querySelector("select");
+      // Audit lot 1 : la Rolle est une JosanWahl (App.jsx l.17490), premiere
+      // liste de la rangee `.rowbtns` ; un repere sur la section la vise.
+      const jw = wahl ? null : s.querySelector(".rowbtns .jw-knopf");
+      document.querySelectorAll("[data-be-ziel=\"team-rollen\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+      s.setAttribute("data-be-ziel", "team-rollen");
       const knopf = [...s.querySelectorAll("button.btn-prim")][0] || null;
       const tabelle = s.querySelector("table.tbl");
       return {
@@ -3127,7 +3143,8 @@ export const GESTE = {
           unter: nu((s.querySelector(".sec-sub") || {}).innerText) || null,
           feld: feld ? { platzhalter: feld.placeholder || null, wert: feld.value } : null,
           rollen: wahl ? [...wahl.options].map((op) => ({ wert: op.value, text: nu(op.text) })) : null,
-          gewaehlt: wahl ? wahl.value : null,
+          wahlArt: wahl ? "nativ" : (jw ? "hauswahl" : null),
+          gewaehlt: wahl ? wahl.value : (jw ? nu((jw.querySelector(".jw-wert") || {}).innerText) : null),
           knopf: knopf ? { text: nu(knopf.innerText), aus: !!knopf.disabled, klassen: knopf.className } : null,
           hinweise: [...s.querySelectorAll(".hint")].map((h) => nu(h.innerText)).slice(0, 4),
           kopf: tabelle ? [...tabelle.querySelectorAll("thead th")].map((th) => nu(th.innerText)) : null,
@@ -3143,7 +3160,22 @@ export const GESTE = {
       };
     });
 
-    const da = await warteBis(lesen, (x) => x && x.sektion && x.sektion.feld && x.sektion.rollen, { sekunden: 40, pas: 700 });
+    // Audit lot 1 : sur la JosanWahl, les profils se lisent feuille ouverte,
+    // par leur LIBELLE ; le code se retrouve par DROLE_LABEL (roles.js l.42),
+    // dont l allemand est la langue du compte de campagne. Un libelle inconnu
+    // garde `wert: null` : il ne se compte pas comme un profil offert.
+    const lesenVoll = async () => {
+      const x = await lesen();
+      if (x && x.sektion && !x.sektion.rollen && x.sektion.wahlArt === "hauswahl") {
+        const r = await wahlOptionenLesen(page, { innerhalb: "[data-be-ziel=\"team-rollen\"] .rowbtns", index: 0 });
+        if (r.ok) {
+          x.sektion.rollen = r.optionen.map((op) => ({ wert: ROLLE_VON_LABEL[op.text] || null, text: op.text }));
+          x.sektion.gewaehlt = ROLLE_VON_LABEL[x.sektion.gewaehlt] || x.sektion.gewaehlt;
+        } else x.sektion.rollen_grund = r.grund;
+      }
+      return x;
+    };
+    const da = await warteBis(lesenVoll, (x) => x && x.sektion && x.sektion.feld && x.sektion.rollen, { sekunden: 40, pas: 700 });
     const l = da.letzte;
     if (!l || !l.schirm_da) {
       return { statut: "BLOCKED", lu: l, grund: "l ecran « Mein Konto » (vue konto) n a rendu aucune section : la page n est pas venue" };
@@ -3265,17 +3297,32 @@ export const GESTE = {
       if (!s) return { ok: false, grund: "la section 🔐 a disparu" };
       const f = s.querySelector('input[type="email"]');
       const w = s.querySelector("select");
-      if (!f || !w) return { ok: false, grund: "le champ e-mail ou le selecteur de role est absent" };
+      const jw = s.querySelector(".rowbtns .jw-knopf");
+      if (!f || (!w && !jw)) return { ok: false, grund: "le champ e-mail ou le selecteur de role est absent" };
       const setF = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
       f.focus(); setF.call(f, email);
       f.dispatchEvent(new Event("input", { bubbles: true }));
       f.dispatchEvent(new Event("change", { bubbles: true }));
+      if (!w) return { ok: true, email: f.value, rolle: null, hauswahl: true };
       const setW = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
       setW.call(w, rolle);
       w.dispatchEvent(new Event("change", { bubbles: true }));
       return { ok: true, email: f.value, rolle: w.value };
     }, { email: SCHARF.einladenEmail, rolle });
     if (!gesetzt.ok) return { statut: "BLOCKED", lu: { gesetzt }, grund: gesetzt.grund };
+    // Audit lot 1 : la Rolle de la maison se pose par son RANG dans la liste
+    // lue plus haut, se relit sur le bouton, et sans elle rien ne part.
+    if (gesetzt.hauswahl) {
+      const rang = k.rollen.findIndex((r) => r.wert === rolle);
+      const r = rang < 0 ? { ok: false, grund: `« ${rolle} » n est pas dans la liste lue` }
+        : await waehlen(page, null, { innerhalb: "[data-be-ziel=\"team-rollen\"] .rowbtns", index: 0 }, rang, { marke: "team-rolle" });
+      if (!r.ok || ROLLE_VON_LABEL[r.text] !== rolle) {
+        return { statut: "BLOCKED", lu: { gesetzt, wahl: r },
+          grund: `la Rolle « ${rolle} » ne se pose pas dans la liste de l invitation (${r.grund || `relu « ${r.text} »`}) : aucune invitation n est envoyee` };
+      }
+      gesetzt.rolle = rolle;
+      await warten(400);
+    }
 
     const geklickt = await page.evaluate(() => {
       const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();

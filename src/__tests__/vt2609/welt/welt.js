@@ -24,7 +24,7 @@
 //
 //  IDEMPOTENT : deux appels rendent le même monde.
 // ============================================================
-import { readFileSync } from "node:fs";
+import { DATENSATZ as SOL_ENTFALTEN } from "./entfalten.js";
 import { MEM, sGet, sSet, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { _resetDemo } from "../../../modules/notifications/repository.js";
@@ -38,8 +38,14 @@ import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
 import { unterkunftRepository, unterkunftZuordnungRepository } from "../../../modules/unterkunft/repository.js";
 import { materialRepository } from "../../../modules/material/repository.js";
 
-export const DATENSATZ = JSON.parse(
-  readFileSync(new URL("./datensatz.json", import.meta.url), "utf8"));
+// 11.10.2026 · LAUF 4 — UN SEUL SOL EN MÉMOIRE. Depuis le 08.10, `entfalten.js` lisait
+// datensatz.json de son côté (pour les sondes hors vitest), et ce module du sien : deux objets pour
+// un fichier. La dérivation « ausgleich » remet à zéro les Ausgleich et les deltas dans le
+// calendrier de CE module, puis rejoue le monde par `kalenderEntfalten`, qui lisait L'AUTRE : elle
+// mesurait le monde déjà résolu, trouvait des écarts nuls et ne refermait plus aucune cellule. Les
+// cinq commandes de WELT.md ne re-dérivaient plus l'oracle depuis ce jour-là (mesuré le 11.10 sur
+// origin/v2-socle). Ce module prend donc le sol que `entfalten.js` a lu : un fichier, un objet.
+export const DATENSATZ = SOL_ENTFALTEN;
 /** Le jour par jour des 14 jours — dans le sol, exporté d'ici. */
 export const KALENDER = DATENSATZ.kalender;
 /** Les trois actes du cahier (BB) — le temps métier. */
@@ -116,7 +122,13 @@ export function stammdatenBauen() {
       //  l'adresse de départ arrivait toujours vide, jamais préremplie. Ce
       //  n'était pas un défaut de l'application, c'était le nom du champ.
       start: m.startpunkt, adresse: m.startpunkt, startpunkt: m.startpunkt,
-    })),
+    })).concat(
+      // 11.10.2026 · LAUF 4 : les 105 autres fiches du staging, ANONYMES (sol : stagingPersonen).
+      // Pas de Stundenlohn (le staging n'en porte que dix-huit) : rien ne les paie.
+      ((DATENSATZ.stagingPersonen && DATENSATZ.stagingPersonen.personen) || []).map((p) => ({
+        id: p.id, name: p.name, personalnr: p.personalnr, funktionen: [...p.funktionen],
+        ...(p.elbaId ? { elbaId: p.elbaId } : {}),
+      }))),
     kunden: [...new Set(DATENSATZ.baustellen.map((b) => b.kunde))],
     loehne,
     funktionsZusaetze: { ...DATENSATZ.funktionsZusaetze },
@@ -146,6 +158,11 @@ export async function weltBauen() {
   if (_resetDemo) _resetDemo();
   lohnsaetzeVergessen();
   setBestaetigungsTor(null);
+  // 11.10.2026 · LAUF 4 : les taux à date d'effet sont un état de MODULE (lib/lohn.js#setLohnSdAm),
+  // que vider MEM ne vide pas. Un banc qui en pose (la variante `satzDatiert` de l'oracle) les
+  // laisserait au monde suivant, qui paierait M03 et M08 au taux d'un autre monde. Relire le magasin
+  // vide les remet à rien : même geste que l'app au démarrage.
+  await lohnRepository.konditionen();
 
   const ids = {
     mitarbeiter: {}, baustellen: {}, profile: {},
@@ -251,11 +268,14 @@ export async function weltBauen() {
       //  donc intact, et le covoiturage part de la porte du logement.
       const BEWOHNER = { "vt2609-uk-01": ["m06", "m09", "m10"], "vt2609-uk-02": ["m08", "m11"],
         "vt2609-uk-03": ["m12", "m13"], "vt2609-uk-04": ["m07", "m14", "m15"] };
+      // 11.10.2026 · LAUF 4 : le séjour finit avec le CHANTIER (le 09.12), et non avec la fenêtre.
+      // Les deux coïncidaient sur quatorze jours ; sur vingt et un, `periode.bis` aurait gardé
+      // chaque lit une semaine de trop, et l'Auszug de la troisième semaine n'aurait rien eu à clore.
       for (const maId of BEWOHNER[u.id] || []) {
         const ma = maVon(maId);
         await unterkunftRepository.belegen(neu.id, {
           maId: ma.id, name: ma.name, von: DATENSATZ.periode.von,
-          bis: ma.austritt || DATENSATZ.periode.bis, bett: `${ma.testRolle}`,
+          bis: ma.austritt || DATENSATZ.baustellenEnde, bett: `${ma.testRolle}`,
         }, AKTEURE.unterkunft.name);
       }
     }
