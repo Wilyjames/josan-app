@@ -34970,6 +34970,9 @@
     "spielbar": true
    },
    "text": "Marek Wolf : un Schichttausch encore ouvert (kollege ou beantragt) retiré : statut entfallen, avec le motif du demandeur ou de la Disposition (sonstigeAntraegeRepository.tauschZurueckziehen), passage du geste",
+   "rezept": {
+    "familie": "tausch-zurueckziehen-buero"
+   },
    "nach": [
     "2026-11-26|mitarbeiter|passage|sonstigeAntraegeRepository.antragStellen#kontrolle"
    ]

@@ -209,6 +209,9 @@
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
    ],
+   "rezept": {
+    "familie": "tausch-kollege-antwort-ja"
+   },
    "nach": [
     "2026-11-27|mitarbeiter|ohne-g0|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle"
    ]
@@ -368,6 +371,9 @@
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-tausch-antwort"
    ],
+   "rezept": {
+    "familie": "tausch-kollege-antwort-nein"
+   },
    "nach": [
     "2026-11-27|mitarbeiter|passage|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle"
    ]
@@ -13168,6 +13174,9 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit sonstigeAntraegeRepository.tauschZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "familie": "tausch-zurueckziehen-ma"
+   },
    "nach": [
     "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.tauschZurueckziehen#kontrolle"
    ]

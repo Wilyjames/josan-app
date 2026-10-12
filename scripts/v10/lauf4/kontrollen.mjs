@@ -69,6 +69,17 @@ export const RECHTE_HERKUNFT = "src/legacy/App.jsx:17998";
 export const RECHTE_FUNKTION = "funktion:BE|master|master-schreibrecht-case";
 export const UNENTZIEHBAR_QUELLE = "src/lib/roles.js:1847";
 
+/** UNE PORTE, PLUSIEURS CHEMINS D'ÉCRAN (ordre coordination, 12.10 soir) : le
+ *  chemin dépend d'une variante de l'entrée (ja/nein, MA/bureau), pas de
+ *  l'identité de la porte seule. `principale` nomme la famille du passage
+ *  (eingabe telle qu'écrite), `zweite` celle du second onglet (STALE
+ *  VERSION/CAS, qui joue réellement eingabe.cas.zweite). CET écrit un
+ *  gabarit par famille nommée ici. */
+const FAMILLE_VARIANTE = Object.freeze({
+  "sonstigeAntraegeRepository.tauschKollegeAntwort": { principale: "tausch-kollege-antwort-ja", zweite: "tausch-kollege-antwort-nein" },
+  "sonstigeAntraegeRepository.tauschZurueckziehen": { principale: "tausch-zurueckziehen-buero", zweite: "tausch-zurueckziehen-ma" },
+});
+
 /** Les personnes du monde VT2609 (src/__tests__/vt2609/welt/datensatz.json). */
 export const NAMEN = Object.freeze({
   master: "Wilfrid Nya", gf: "Bettina Rau", teamleiter: "Marco Lenz", einsatzleiter: "Marek Wolf",
@@ -169,7 +180,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     else { p.grund = k.grund; p.bedeutung = sweep.gruende[k.grund]; }
     return Object.assign(p, extra);
   };
-  const geste = ({ tag, profil, k, familie, t, tor, eingabe, erwartet, lesen, pruefungen, text, nach, banc, ecran, extra }) => {
+  const geste = ({ tag, profil, k, familie, t, tor, eingabe, erwartet, lesen, pruefungen, text, nach, banc, ecran, extra, rezept }) => {
     const ziel = [...new Set(pruefungen.map((x) => x.porte))];
     const g = {
       id: `${tag}|${profil}|${familie}|${t ? t.porte : extra.objekt}#kontrolle`,
@@ -190,6 +201,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     };
     if (extra && extra.deckt) g.deckt.push(...extra.deckt);
     if (extra && extra.funktion && extra.funktion.length) g.funktion = extra.funktion;
+    if (rezept) g.rezept = rezept;
     if (nach && nach.length) g.nach = nach;
     return g;
   };
@@ -377,12 +389,14 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       bericht.verschmolzen.push({ hin: h, rueckweg: t.porte });
     }
     if (R(t).grund === "R0") { const hp = h || hinVon(t); if (hp && passageId.has(hp)) nach.push(passageId.get(hp)); }
+    const variante = FAMILLE_VARIANTE[t.porte];
     const pass = ablage(tag, ph, geste({
       tag, profil: a, k: ak, familie: "passage", t, tor: t.porte, eingabe: f.eingabe,
       erwartet: { ergebnis: "ok", ...(werte.length ? { werte } : {}) },
       lesen, pruefungen: im, nach: [...nach, ...vorher.filter((x) => x.tag <= tag).map((x) => x.id)].filter((x, i, l) => l.indexOf(x) === i),
       text: `${NAMEN[a] || a} : ${f.objekt} (${t.porte}), passage du geste`,
       extra: { funktion: f.funktion },
+      ...(variante ? { rezept: { familie: variante.principale } } : {}),
     }), rang);
     passageId.set(t.porte, pass.id);
 
@@ -427,6 +441,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         nach: [pass.id],
         text: `${NAMEN[zweiter] || zweiter}, second onglet ouvert avant le passage, écrit ${t.porte} depuis sa lecture périmée : collision, reprise sur l'état frais`,
         extra: { funktion: f.funktion },
+        ...(variante ? { rezept: { familie: variante.zweite } } : {}),
       }), rang);
     }
     // ⑤ les essais « sans objet » qui ne tiennent pas dans le passage
