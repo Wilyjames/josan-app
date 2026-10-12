@@ -1,0 +1,647 @@
+{
+ "zweck": "Les ecrans P5 que schirmAdresse ne sait pas atteindre : des panneaux internes qui s ouvrent par un clic dans un ecran hote. La phase H les mesure quand ils vivent sous un onglet que l auditeur ouvre ; nommes ici pour qu un lot leur donne un chemin d ouverture (ecran hote + ancre a cliquer). L hote est DEDUIT du titre : a confirmer.",
+ "lot": "M3 phase H",
+ "anzahl": 42,
+ "schirme": [
+  {
+   "id": "buero-kalender",
+   "titel": "Buero-Kalender — la saisie des heures de bureau par exception",
+   "profile": [
+    "lohn",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "cockpit",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "dokument-ansicht",
+   "titel": "Dokument-Ansicht",
+   "profile": [
+    "einsatzleiter",
+    "lnb",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "dokumente",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "baustellen-checkliste",
+   "titel": "Baustellen-Checkliste",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "durchfuehrung",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "kontrolle-vorbereiten",
+   "titel": "Kontrolle vorbereiten",
+   "profile": [
+    "mitarbeiter",
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "durchfuehrung",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "lnw-vorbereitung",
+   "titel": "LNW-Vorbereitung (onglet)",
+   "profile": [
+    "lnb",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "lohnauto",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "import-vorschau",
+   "titel": "Import-Vorschau — les quatre états d'une lecture de classeur",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "datencenter",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "schicht-detail",
+   "titel": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "plan",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "nachweis-panel",
+   "titel": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents)",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "lohnauto",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "wochenplan-zelle-zusatz",
+   "titel": "Wochenplan — la bande du Zusatz d'une cellule",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "plan",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "wochenplan-material",
+   "titel": "Wochenplan — la table de Material d'un jour",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "material",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "plan",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "stammdaten-kombinationen",
+   "titel": "Stammdaten — les Kombinationen (un code propre pour une paire)",
+   "profile": [
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "stamm",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "kraftstoff-verbrauch-woche",
+   "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil",
+   "profile": [
+    "kraftstoff",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "fuel",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "kraftstoff-meine-woche",
+   "titel": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "hote_devine": "fuel",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "kraftstoff-anfrage-motiv",
+   "titel": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "hote_devine": "fuel",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "nav-lupe",
+   "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "nav-favoriten",
+   "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "nav-tasten",
+   "titel": "La feuille des raccourcis — ouverte par « ? »",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "sakra-mappe",
+   "titel": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16)",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "hote_devine": "auditmappe",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "bericht-leser",
+   "titel": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches",
+   "profile": [
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "berichte",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "unterkunft-entscheidung",
+   "titel": "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13)",
+   "profile": [
+    "unterkunft",
+    "einsatzleiter",
+    "teamleiter",
+    "fahrgemeinschaft",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "unterkunft",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "unterkunft-uebersicht",
+   "titel": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer",
+   "profile": [
+    "unterkunft",
+    "einsatzleiter",
+    "teamleiter",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "unterkunft",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "unterkunft-haeuser",
+   "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création",
+   "profile": [
+    "unterkunft",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "unterkunft",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "lnw-bearbeiten",
+   "titel": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②)",
+   "profile": [
+    "lnb",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "lohnauto",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "ln-postfach",
+   "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung",
+   "profile": [
+    "lnb",
+    "einsatzleiter",
+    "teamleiter",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "lohnauto",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "datencenter-nachweis-paket",
+   "titel": "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "verwaltung"
+   ],
+   "hote_devine": "datencenter",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "datencenter-blicke-suche",
+   "titel": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "verwaltung"
+   ],
+   "hote_devine": "datencenter",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "datencenter-zu-klaeren",
+   "titel": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "verwaltung"
+   ],
+   "hote_devine": "datencenter",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "datencenter-dossiers",
+   "titel": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt »",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "verwaltung"
+   ],
+   "hote_devine": "datencenter",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "datencenter-fiche",
+   "titel": "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "verwaltung"
+   ],
+   "hote_devine": "datencenter",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "nk-register",
+   "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "ln-unterwegs",
+   "titel": "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "hote_devine": "auditmappe",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "ma-dokument",
+   "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "hote_devine": "dokumente",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "pflichten-deckung",
+   "titel": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide",
+   "profile": [
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "erfahrung-karte",
+   "titel": "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation",
+   "profile": [
+    "lnb",
+    "unterkunft",
+    "material",
+    "einsatzleiter",
+    "verwaltung",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "qm-uebersicht",
+   "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
+   "profile": [
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "audit-mappe",
+   "titel": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet",
+   "profile": [
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "hote_devine": "auditmappe",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  },
+  {
+   "id": "ma-abweichung",
+   "titel": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "bilanz-listen",
+   "titel": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "qm"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "josan-tiroir",
+   "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "assistent-heute",
+   "titel": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "assistent-befehl",
+   "titel": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "hote_devine": null,
+   "quelle": "inconnu",
+   "ouverture": null
+  },
+  {
+   "id": "telefon-hochformat-474",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502)",
+   "profile": [
+    "mitarbeiter",
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "hote_devine": "plan",
+   "quelle": "deduit du titre, A CONFIRMER",
+   "ouverture": null
+  }
+ ]
+}

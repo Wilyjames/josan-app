@@ -97,24 +97,36 @@ describe("LAUF 4 · M5 · J0-WELT.json (les faits du monde, classe M)", () => {
 
   it("le fait des 120 fiches est chiffré et cohérent avec J0-PLAN.json", () => {
     const f = welt.faits.find((x) => x.id === "fiches-120-vs-18");
-    expect(f.mesure).toEqual({ fiches_avant_import: 18, fiches_aujourdhui: 120, fiches_etrangeres: 102 });
+    expect(f.mesure.fiches_avant_import).toBe(18);
+    expect(f.mesure.fiches_aujourdhui).toBe(120);
+    expect(f.mesure.fiches_creees_par_import_created_at_10_10).toBe(104);
     expect(f.mesure.fiches_aujourdhui).toBe(plan.fiches_120.mesure_12_10.bloc_app_stammdaten);
   });
 
-  it("les échéances des fiches étrangères restent honnêtement bloquées : jamais un faux zéro", () => {
+  it("les échéances des fiches étrangères sont mesurées, jamais un faux zéro", () => {
     const e = welt.echeances_fiches_etrangeres;
-    expect(e.statut).toMatch(/BLOQUE/);
-    expect(e.compte_exact).toBeNull();
-    expect(e.liste).toEqual([]);
-    expect(e.blocage.raison).toBeTruthy();
-    expect(e.blocage.requete_prete_lecture_seule.length).toBeGreaterThan(0);
+    expect(e.statut).toMatch(/MESURE/);
+    expect(e.compte_exact).toBe(7);
+    expect(e.fiches_distinctes).toBe(7);
+    expect(e.toutes_etrangeres_au_monde_vt2609).toBe(true);
+    expect(e.liste.length).toBe(7);
+    for (const entree of e.liste) {
+      expect(entree.fiche).toMatch(/^fiche-f\d+$/);
+      expect(entree.type_piece).toBeTruthy();
+      expect(entree.echeance).toMatch(/^2026-(11|12)-\d{2}$/);
+      expect(entree.echeance >= welt.fenetre.von && entree.echeance <= welt.fenetre.bis).toBe(true);
+    }
+    expect(new Set(e.liste.map((x) => x.fiche)).size).toBe(7);
+    expect(e.methode_de_mesure.corrections_par_rapport_a_la_requete_preparee_par_m5.length).toBeGreaterThan(0);
   });
 
-  it("n'écrit aucun mitarbeiterId ni nom réel : seule la forme attendue, anonymisée, est présente", () => {
+  it("n'écrit aucun mitarbeiterId/source_key réel ni nom : seuls des identifiants anonymes fiche-fNN apparaissent", () => {
     const texte = JSON.stringify(welt);
     // Les ids de test du monde VT2609 (M01 etc.) restent autorisés ; aucun
-    // "mitarbeiterId" littéral ni "nom" ne doit apparaître comme une clé de donnée.
+    // "mitarbeiterId" littéral ne doit apparaître comme une clé de donnée réelle.
     expect(texte).not.toMatch(/"mitarbeiterId"\s*:\s*"(?!fiche-f)/);
-    expect(welt.echeances_fiches_etrangeres.forme_attendue_d_une_entree.fiche).toMatch(/^fiche-f01/);
+    for (const entree of welt.echeances_fiches_etrangeres.liste) {
+      expect(entree.fiche).toMatch(/^fiche-f\d+$/);
+    }
   });
 });

@@ -15,8 +15,15 @@
 //       « #regression », ne renvoie (nach) qu'aux gestes du lot, et sert une ligne ;
 //    4. le chemin de code qu'une ligne garde existe encore aujourd'hui
 //       (le fichier, et le symbole relevé à la pose).
-//  Il garde aussi INVARIANTS-LAUF-4.json (chaque invariant jouable ou périmé
-//  avec sa preuve) et LECONS-ECRAN-LAUF-4.json (chaque piège a son contrôle).
+//  Il garde aussi HERITAGE-INVARIANTS-LAUF-4.json (chaque invariant jouable ou
+//  périmé avec sa preuve) et LECONS-ECRAN-LAUF-4.json (chaque piège a son
+//  contrôle).
+//  12.10.2026 — CE FICHIER S'APPELAIT `INVARIANTS-LAUF-4.json`, à une lettre
+//  de `INVARIANTEN-LAUF-4.json` (lot M7, les invariants du soir que le moteur
+//  évalue). Deux documents voisins par le nom et différents par la nature — ici
+//  l'héritage DÉCRIT, là le juge EXÉCUTÉ — se confondent à la lecture comme au
+//  tri alphabétique. Renommé sur demande de Wilfrid, dans la famille de son
+//  frère `HERITAGE-LAUF-4.json` et de ce banc.
 //  Fenêtre : les 21 jours (26.11 au 16.12.2026) et les sept jours d'hiver
 //  ciblés (décision de Wilfrid du 11.10.2026 au soir), lus dans le schéma.
 // ============================================================
@@ -28,7 +35,7 @@ import { pruefeGeste, liesDrehbuch, imFenster, DREHBUCH_DIR, RACINE } from "../.
 const LAUF4 = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 const lies = (n) => JSON.parse(readFileSync(join(LAUF4, n), "utf8"));
 const HERITAGE = lies("HERITAGE-LAUF-4.json");
-const INVARIANTS = lies("INVARIANTS-LAUF-4.json");
+const INVARIANTS = lies("HERITAGE-INVARIANTS-LAUF-4.json");
 const LECONS = lies("LECONS-ECRAN-LAUF-4.json");
 
 const ENTSCHEIDUNGEN = ["histoire", "element", "geste", "ecarte"];
