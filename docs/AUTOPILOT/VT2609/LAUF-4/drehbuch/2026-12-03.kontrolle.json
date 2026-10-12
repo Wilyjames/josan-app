@@ -51,7 +51,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Monatsabschluss (pied de page)",
+     "schirm": "lohnmonat",
      "anker": "lohn-abschluss-schliessen"
     },
     {
@@ -209,7 +209,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Lohn-Monat › Monatsabschluss (pied de page)",
+     "schirm": "lohnmonat",
      "anker": "lohn-abschluss-schliessen"
     }
    ],
@@ -246,6 +246,12 @@
     "BE|lohn|lohn-abschluss-erzwungen",
     "BE|gf|chefin-monat-schliessen"
    ],
+   "rezept": {
+    "anker": [
+     "lohn-abschluss-schliessen"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle"
    ]
@@ -289,12 +295,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Monatsabschluss (pied de page)",
+     "schirm": "lohnmonat",
      "anker": "lohn-abschluss-schliessen"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat › Monatsabschluss (pied de page)",
+     "schirm": "lohnmonat",
      "anker": "lohn-abschluss-schliessen"
     }
    ],
@@ -335,6 +341,12 @@
     "BE|lohn|lohn-abschluss-erzwungen",
     "BE|gf|chefin-monat-schliessen"
    ],
+   "rezept": {
+    "anker": [
+     "lohn-abschluss-schliessen"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle"
    ]
@@ -384,7 +396,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung"
     },
     {
@@ -523,7 +535,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung"
     }
    ],
@@ -599,12 +611,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung"
     }
    ],
@@ -692,7 +704,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.ursache"
     },
     {
@@ -849,7 +861,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.ursache"
     }
    ],
@@ -925,12 +937,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.ursache"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.ursache"
     }
    ],
@@ -1010,7 +1022,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.speichern"
     },
     {
@@ -1152,7 +1164,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.speichern"
     }
    ],
@@ -1184,6 +1196,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente lohnRepository.konditionenSetzen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "kondition.speichern"
+    ],
+    "schirm": "loehne"
+   },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
    ]
@@ -1230,12 +1248,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.speichern"
     },
     {
      "profil": "gf",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.speichern"
     }
    ],
@@ -1311,7 +1329,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-speichern"
     }
    ],
@@ -1341,7 +1359,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de zeitbefundRepository.abrechnungSetzen : G0 selon le code, mais la source le contredit : abrechnungFehler exige « text » (le fait du terrain) ; sans texte, refus"
+   "text": "MISSING REASON (G0) de zeitbefundRepository.abrechnungSetzen : G0 selon le code, mais la source le contredit : abrechnungFehler exige « text » (le fait du terrain) ; sans texte, refus",
+   "rezept": {
+    "anker": [
+     "ze-abr-speichern"
+    ],
+    "schirm": "lohnmonat"
+   }
   },
   {
    "id": "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle",
@@ -1400,7 +1424,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-speichern"
     },
     {
@@ -1556,7 +1580,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-speichern"
     }
    ],
@@ -1588,6 +1612,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abrechnungSetzen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "ze-abr-speichern"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
    ]
@@ -1645,12 +1675,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-speichern"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-speichern"
     }
    ],
@@ -1755,7 +1785,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat",
+     "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir"
     }
    ],
@@ -1836,7 +1866,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Monatsabschluss (pied de page)",
+     "schirm": "lohnmonat",
      "anker": "lohn-abschluss-schliessen"
     }
    ],
@@ -1873,6 +1903,12 @@
     "BE|lohn|lohn-abschluss-erzwungen",
     "BE|gf|chefin-monat-schliessen"
    ],
+   "rezept": {
+    "anker": [
+     "lohn-abschluss-schliessen"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-03|master|rechte-entzug|abschluss|lohn#kontrolle"
    ]
@@ -1991,7 +2027,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Anfragen",
+     "schirm": "fuel",
      "anker": "kraftstoff-ablehnen"
     }
    ],
@@ -2065,7 +2101,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-wieder-oeffnen"
     }
    ],
@@ -2132,7 +2168,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Anfragen",
+     "schirm": "fuel",
      "anker": "kraftstoff-annehmen"
     }
    ],
@@ -2196,7 +2232,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-aufrechnung"
     }
    ],
@@ -2271,7 +2307,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt »)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-beleg"
     }
    ],
@@ -2346,7 +2382,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen »)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-beleg"
     }
    ],
@@ -2408,7 +2444,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege & Konten › Prüfung",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-pruefen"
     }
    ],
@@ -2480,7 +2516,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-belegverlust"
     }
    ],
@@ -2553,7 +2589,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-belegverlust-zuruecknehmen"
     }
    ],
@@ -2626,7 +2662,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-buchung-zuruecknehmen"
     }
    ],
@@ -2698,7 +2734,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)",
+     "schirm": "fuel",
      "anker": "fuel"
     }
    ],
@@ -2786,7 +2822,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden »)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -2856,7 +2892,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-erinnern"
     }
    ],
@@ -2930,7 +2966,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-freigabe-korrigieren"
     }
    ],
@@ -3001,7 +3037,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-lohnabzug-vorschlagen"
     }
    ],
@@ -3066,7 +3102,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-pruefung-wieder-oeffnen"
     }
    ],
@@ -3140,7 +3176,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-rueckzahlung-anfordern"
     }
    ],
@@ -3211,7 +3247,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-rueckzahlung-erledigen"
     }
    ],
@@ -3285,7 +3321,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-rueckzahlung-wieder-oeffnen"
     }
    ],
@@ -3350,7 +3386,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-papierkorb"
     }
    ],
@@ -3414,7 +3450,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -3486,7 +3522,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "schirm": "fuel",
      "anker": "kfv-r3"
     }
    ],
@@ -3558,7 +3594,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-nicht-zurueckgezahlt"
     }
    ],
@@ -3741,7 +3777,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-anlegen"
     }
    ],
@@ -3813,7 +3849,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-verwerfen"
     }
    ],
@@ -3884,7 +3920,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-fragen"
     }
    ],
@@ -3956,7 +3992,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-freigabe-zurueck"
     }
    ],
@@ -4026,7 +4062,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-freigeben"
     }
    ],
@@ -4097,7 +4133,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-geklaert"
     }
    ],
@@ -4169,7 +4205,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-verwerfen"
     }
    ],
@@ -4242,7 +4278,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Lohn-Monat",
+     "schirm": "lohnauto",
      "anker": "lohn-freigabe-zurueck"
     }
    ],
@@ -4278,6 +4314,12 @@
     "BE|lohn|lohn-freigabe-zurueck",
     "BE|gf|chefin-lohn-freigabe-zurueck"
    ],
+   "rezept": {
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ],
+    "schirm": "lohnauto"
+   },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
    ]
@@ -4316,7 +4358,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Lohn-Monat",
+     "schirm": "lohnauto",
      "anker": "lohn-freigeben"
     }
    ],
@@ -4352,6 +4394,12 @@
     "BE|lohn|lohn-freigeben",
     "BE|gf|chefin-lohn-freigeben"
    ],
+   "rezept": {
+    "anker": [
+     "lohn-freigeben"
+    ],
+    "schirm": "lohnauto"
+   },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
    ]
@@ -4390,7 +4438,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.speichern"
     }
    ],
@@ -4422,6 +4470,12 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnRepository.konditionenSetzen : refus",
+   "rezept": {
+    "anker": [
+     "kondition.speichern"
+    ],
+    "schirm": "loehne"
+   },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
    ]
@@ -4459,7 +4513,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.ruecknahme-los"
     }
    ],
@@ -4491,6 +4545,12 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente lohnRepository.konditionenZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "kondition.ruecknahme-los"
+    ],
+    "schirm": "loehne"
+   },
    "nach": [
     "2026-12-03|master|rechte-entzug|lohn|lohn#kontrolle"
    ]
@@ -4520,7 +4580,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Automatischer Lohn",
+     "schirm": "lohnauto",
      "anker": "lohn-konfig-auto"
     }
    ],
@@ -4586,7 +4646,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Nachweis",
+     "schirm": "lohnauto",
      "anker": "lohn-nachweis-pdf"
     }
    ],
@@ -4663,7 +4723,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+     "schirm": "lohnauto",
      "anker": "lohnauto"
     }
    ],
@@ -4834,7 +4894,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › am 15. abgezogen / abziehen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss"
     }
    ],
@@ -4900,7 +4960,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-durch-alle-bestaetigen"
     }
    ],
@@ -4959,7 +5019,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-treffpunkt-aendern"
     }
    ],
@@ -5030,7 +5090,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge (ouverture du jour)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg.vorschlaege"
     }
    ],
@@ -5057,7 +5117,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Nils Broder écrit fahrgemeinschaftenRepository.aktualitaetPruefen daté de novembre après la clôture : refus"
+   "text": "Nils Broder écrit fahrgemeinschaftenRepository.aktualitaetPruefen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "fg.vorschlaege"
+    ],
+    "schirm": "fahrgemeinschaft"
+   }
   },
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.bestaetigen#kontrolle",
@@ -5110,7 +5176,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-bestaetigen"
     }
    ],
@@ -5172,7 +5238,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Profil › Meine Fahrgemeinschaft › ✓ Ich komme",
+     "schirm": "ma",
      "anker": "mitarbeiter-fahrgemeinschaft"
     }
    ],
@@ -5231,7 +5297,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt)",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-fg-fahrer-fehlt"
     }
    ],
@@ -5290,7 +5356,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-melden-vorschlaege"
     }
    ],
@@ -5351,7 +5417,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten",
+     "schirm": "fahrgemeinschaft",
      "anker": "fahrgemeinschaft"
     }
    ],
@@ -5418,7 +5484,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › + Fahrt anlegen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-anlegen"
     }
    ],
@@ -5480,7 +5546,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-einsteigen"
     }
    ],
@@ -5539,7 +5605,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt)",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-fg-fahrer-fehlt"
     }
    ],
@@ -5625,7 +5691,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-analyse"
     }
    ],
@@ -5684,7 +5750,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Ereignisse › ＋ Ereignis",
+     "schirm": "fzereignis",
      "anker": "fuhrpark-ereignis-anlegen"
     }
    ],
@@ -5745,7 +5811,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Kfz-Kosten › ＋ Kfz-Kosten",
+     "schirm": "fzkosten",
      "anker": "fuhrpark-kfzkosten-erfassen"
     }
    ],
@@ -5805,7 +5871,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Profil › Mein Fahrzeug › ⚠ Panne melden",
+     "schirm": "ma",
      "anker": "fuhrpark-panne-melden-ma"
     }
    ],
@@ -5864,7 +5930,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Ereignisse › ➡ Rechnung an die Leitung senden",
+     "schirm": "fzereignis",
      "anker": "fuhrpark-panne-leitung"
     }
    ],
@@ -5930,7 +5996,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Versicherung › ＋ Versicherung / ✎ Bearbeiten",
+     "schirm": "fzversicherung",
      "anker": "fuhrpark-versicherung-anlegen"
     }
    ],
@@ -5992,7 +6058,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Anfragen",
+     "schirm": "fuel",
      "anker": "kraftstoff-annehmen"
     }
    ],
@@ -6059,7 +6125,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt »)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-beleg"
     }
    ],
@@ -6121,7 +6187,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen »)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-beleg"
     }
    ],
@@ -6178,7 +6244,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege & Konten › Prüfung",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-pruefen"
     }
    ],
@@ -6260,7 +6326,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden »)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -6318,7 +6384,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-decide"
     }
    ],
@@ -6377,7 +6443,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-lohnabzug-vorschlagen"
     }
    ],
@@ -6438,7 +6504,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-rueckzahlung-anfordern"
     }
    ],
@@ -6496,7 +6562,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-rueckzahlung-erledigen"
     }
    ],
@@ -6558,7 +6624,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-hochladen"
     }
    ],
@@ -6617,7 +6683,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-nicht-zurueckgezahlt"
     }
    ],
@@ -6677,7 +6743,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › LN-Dossier › Phase setzen",
+     "schirm": "ln",
      "anker": "lnd-phase-setzen"
     }
    ],
@@ -6706,7 +6772,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit lnDossierRepository.phaseSetzen daté de novembre après la clôture : refus"
+   "text": "Carla Ihde écrit lnDossierRepository.phaseSetzen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "lnd-phase-setzen"
+    ],
+    "schirm": "ln"
+   }
   },
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxNeuZuordnen#kontrolle",
@@ -6752,7 +6824,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box",
+     "schirm": "ln",
      "anker": "lnb-box-neu-zuordnen"
     }
    ],
@@ -6821,7 +6893,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)",
+     "schirm": "ln",
      "anker": "lnb-neu-zuordnen"
     }
    ],
@@ -6893,7 +6965,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen",
+     "schirm": "ma",
      "anker": "mitarbeiter-ln"
     }
    ],
@@ -6956,7 +7028,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Bestätigen & RE setzen",
+     "schirm": "ln",
      "anker": "lnb-rechnung-abgleich"
     }
    ],
@@ -7026,7 +7098,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum",
+     "schirm": "ln",
      "anker": "lnb-rechnung-manuel-zeitraum-anr"
     }
    ],
@@ -7086,7 +7158,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-bearbeiten"
     }
    ],
@@ -7147,7 +7219,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-eintragen"
     }
    ],
@@ -7211,7 +7283,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-konditionen"
     }
    ],
@@ -7268,7 +7340,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen"
     }
    ],
@@ -7326,7 +7398,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-abschluss"
     }
    ],
@@ -7383,7 +7455,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-pruefen"
     }
    ],
@@ -7443,7 +7515,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Lohn-Monat",
+     "schirm": "lohnauto",
      "anker": "lohn-freigeben"
     }
    ],
@@ -7476,7 +7548,13 @@
    "funktion": [
     "BE|lohn|lohn-freigeben",
     "BE|gf|chefin-lohn-freigeben"
-   ]
+   ],
+   "rezept": {
+    "anker": [
+     "lohn-freigeben"
+    ],
+    "schirm": "lohnauto"
+   }
   },
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenSetzen#kontrolle",
@@ -7508,7 +7586,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.speichern"
     }
    ],
@@ -7538,6 +7616,12 @@
     "spielbar": true
    },
    "text": "Sabine Krug écrit lohnRepository.konditionenSetzen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "kondition.speichern"
+    ],
+    "schirm": "loehne"
+   },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle"
    ]
@@ -7571,7 +7655,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+     "schirm": "lohnauto",
      "anker": "lohnauto"
     }
    ],
@@ -7637,7 +7721,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Material-Lage mit Verbrauch",
+     "schirm": "material",
      "anker": "mlv-neu-buchen"
     }
    ],
@@ -7666,7 +7750,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tim Reuter écrit materialRepository.verbrauchBuchen daté de novembre après la clôture : refus"
+   "text": "Tim Reuter écrit materialRepository.verbrauchBuchen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "mlv-neu-buchen"
+    ],
+    "schirm": "material"
+   }
   },
   {
    "id": "2026-12-03|lohn|ohne-m3|notationRepository.bewertungEinmalig#kontrolle",
@@ -7760,7 +7850,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note)",
+     "schirm": "ma",
      "anker": "mitarbeiter-checkin"
     }
    ],
@@ -7819,7 +7909,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.aufgabe"
     }
    ],
@@ -7848,7 +7938,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter écrit befundRepository.aufgabeVerknuepfen daté de novembre après la clôture : refus"
+   "text": "Jonas Reuter écrit befundRepository.aufgabeVerknuepfen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "wirtschaft.befund.aufgabe"
+    ],
+    "schirm": "defizit"
+   }
   },
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAbschliessen#kontrolle",
@@ -7875,7 +7971,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Abschließen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.abschliessen"
     }
    ],
@@ -7904,7 +8000,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter écrit befundRepository.befundAbschliessen daté de novembre après la clôture : refus"
+   "text": "Jonas Reuter écrit befundRepository.befundAbschliessen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "wirtschaft.befund.abschliessen"
+    ],
+    "schirm": "defizit"
+   }
   },
   {
    "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAnlegen#kontrolle",
@@ -7945,7 +8047,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Befund anlegen",
+     "schirm": "defizit",
      "anker": "wi-r2"
     }
    ],
@@ -8010,7 +8112,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kostenmodell",
+     "schirm": "statkosten",
      "anker": "statistiker-eigene-kosten-erfassen"
     }
    ],
@@ -8071,7 +8173,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-kostenmodell-aendern"
     }
    ],
@@ -8133,7 +8235,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Rentabilität je Baustelle",
+     "schirm": "rentab",
      "anker": "statistiker-leistungszeitraum"
     }
    ],
@@ -8200,7 +8302,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-masse-ablehnen"
     }
    ],
@@ -8262,7 +8364,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-vorschlag-entscheiden"
     }
    ],
@@ -8334,7 +8436,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung festhalten",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.festhalten"
     }
    ],
@@ -8367,7 +8469,13 @@
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2",
     "U|unterkunft-entscheidung|ue-r1"
-   ]
+   ],
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.festhalten"
+    ],
+    "schirm": "unterkunft"
+   }
   },
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -8394,7 +8502,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     }
    ],
@@ -8423,7 +8531,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Rita Falk écrit unterkunftEntscheidungRepository.schrittSetzen daté de novembre après la clôture : refus"
+   "text": "Rita Falk écrit unterkunftEntscheidungRepository.schrittSetzen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "schirm": "unterkunft"
+   }
   },
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.freigeben#kontrolle",
@@ -8450,7 +8564,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute",
+     "schirm": "unterkunft",
      "anker": "unterkunft-auszieht-heute"
     }
    ],
@@ -8511,7 +8625,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › 💶 Zahlung erfassen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
@@ -8575,7 +8689,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
@@ -8698,7 +8812,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -8806,7 +8920,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen",
+     "schirm": "abwesenheiten",
      "anker": "einsatzleiter-freigabe-decider"
     }
    ],
@@ -8870,7 +8984,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Kosten › ＋ Kostenposition / Verpflegung je Baustelle",
+     "schirm": "kosten",
      "anker": "verwaltung-kosten-erfassen"
     }
    ],
@@ -8927,7 +9041,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Bestellungen › ✓ Buchen",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-livraison"
     }
    ],
@@ -8989,7 +9103,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › ＋ Bestellung",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-bestellung-anlegen"
     }
    ],
@@ -9050,7 +9164,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Schulungen › ＋ Schulung",
+     "schirm": "schulungen",
      "anker": "verwaltung-schulung-anlegen"
     }
    ],
@@ -9174,7 +9288,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-speichern"
     }
    ],
@@ -9204,6 +9318,12 @@
     "spielbar": true
    },
    "text": "Sabine Krug écrit zeitbefundRepository.abrechnungSetzen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-abr-speichern"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-03|lohn|passage|zeitbefundRepository.abrechnungSetzen#kontrolle"
    ]
@@ -9240,7 +9360,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-abwesenheit"
     }
    ],
@@ -9269,7 +9389,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf écrit zeitbefundRepository.abwesenheitEintragen daté de novembre après la clôture : refus"
+   "text": "Marek Wolf écrit zeitbefundRepository.abwesenheitEintragen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-abwesenheit"
+    ],
+    "schirm": "abwesenheit"
+   }
   },
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.istSetzen#kontrolle",
@@ -9312,7 +9438,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-ist-speichern"
     }
    ],
@@ -9341,7 +9467,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf écrit zeitbefundRepository.istSetzen daté de novembre après la clôture : refus"
+   "text": "Marek Wolf écrit zeitbefundRepository.istSetzen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-ist-speichern"
+    ],
+    "schirm": "durchfuehrung"
+   }
   },
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.kastenNachPlan#kontrolle",
@@ -9385,7 +9517,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-nach-plan"
     }
    ],
@@ -9414,7 +9546,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf écrit zeitbefundRepository.kastenNachPlan daté de novembre après la clôture : refus"
+   "text": "Marek Wolf écrit zeitbefundRepository.kastenNachPlan daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-nach-plan"
+    ],
+    "schirm": "durchfuehrung"
+   }
   },
   {
    "id": "2026-12-03|mitarbeiter|monat-zu|zeitbefundRepository.melden#kontrolle",
@@ -9456,7 +9594,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mappe (App Mitarbeiter) › Zeiterfassung — mein Team",
+     "schirm": "ma",
      "anker": "ze-praesenz-wahl"
     }
    ],
@@ -9485,7 +9623,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter écrit zeitbefundRepository.melden daté de novembre après la clôture : refus"
+   "text": "mitarbeiter écrit zeitbefundRepository.melden daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-praesenz-wahl"
+    ],
+    "schirm": "ma"
+   }
   },
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.qualifizieren#kontrolle",
@@ -9525,7 +9669,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-praesenz-wahl"
     }
    ],
@@ -9554,7 +9698,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf écrit zeitbefundRepository.qualifizieren daté de novembre après la clôture : refus"
+   "text": "Marek Wolf écrit zeitbefundRepository.qualifizieren daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-praesenz-wahl"
+    ],
+    "schirm": "durchfuehrung"
+   }
   },
   {
    "id": "2026-12-03|lohn|monat-zu|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
@@ -9583,7 +9733,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss-storno"
     }
    ],
@@ -9644,7 +9794,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › Check-ins › ↩ Check-in korrigieren",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -9723,7 +9873,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnen"
     }
    ],
@@ -9782,7 +9932,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-bestaetigung-aufheben"
     }
    ],
@@ -9844,7 +9994,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren",
+     "schirm": "ma",
      "anker": "mitarbeiter-fahrgemeinschaft"
     }
    ],
@@ -9902,7 +10052,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück)",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-fg-fahrer-fehlt"
     }
    ],
@@ -9964,7 +10114,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren",
+     "schirm": "ma",
      "anker": "mitarbeiter-fahrgemeinschaft"
     }
    ],
@@ -10079,7 +10229,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › ↩ (nom du passager)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-aussteigen"
     }
    ],
@@ -10137,7 +10287,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück)",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-fg-fahrer-fehlt"
     }
    ],
@@ -10196,7 +10346,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-loeschen"
     }
    ],
@@ -10253,7 +10403,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Ereignisse › 🗑 Ereignis entfernen",
+     "schirm": "fzereignis",
      "anker": "fuhrpark-ereignis-loeschen"
     }
    ],
@@ -10310,7 +10460,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Kfz-Kosten › 🗑 Kostenposition entfernen",
+     "schirm": "fzkosten",
      "anker": "fuhrpark-kfzkosten-loeschen"
     }
    ],
@@ -10369,7 +10519,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Übergabe-Protokolle › ↩ Protokoll widerrufen",
+     "schirm": "fzprotokoll",
      "anker": "fuhrpark-protokoll-widerrufen"
     }
    ],
@@ -10429,7 +10579,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Anfragen",
+     "schirm": "fuel",
      "anker": "kraftstoff-ablehnen"
     }
    ],
@@ -10490,7 +10640,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-belegverlust-zuruecknehmen"
     }
    ],
@@ -10550,7 +10700,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-buchung-zuruecknehmen"
     }
    ],
@@ -10611,7 +10761,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-freigabe-korrigieren"
     }
    ],
@@ -10669,7 +10819,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-decide"
     }
    ],
@@ -10729,7 +10879,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen »)",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-storno"
     }
    ],
@@ -10789,7 +10939,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-pruefung-wieder-oeffnen"
     }
    ],
@@ -10849,7 +10999,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-rueckzahlung-wieder-oeffnen"
     }
    ],
@@ -10908,7 +11058,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › LN-Dossier › Phase zurücknehmen",
+     "schirm": "ln",
      "anker": "lnd-phase-zurueck"
     }
    ],
@@ -10937,7 +11087,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde écrit lnDossierRepository.phaseZuruecknehmen daté de novembre après la clôture : refus"
+   "text": "Carla Ihde écrit lnDossierRepository.phaseZuruecknehmen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "lnd-phase-zurueck"
+    ],
+    "schirm": "ln"
+   }
   },
   {
    "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.ablehnen#kontrolle",
@@ -10976,7 +11132,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus)",
+     "schirm": "ln",
      "anker": "lnb-ablehnen"
     }
    ],
@@ -11050,7 +11206,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Akzeptanz zurücknehmen",
+     "schirm": "ln",
      "anker": "lnb-akzeptanz-zurueck"
     }
    ],
@@ -11113,7 +11269,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré)",
+     "schirm": "ln",
      "anker": "lnb-box-zuordnung-aufheben"
     }
    ],
@@ -11187,7 +11343,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Entkoppeln (le chantier a disparu)",
+     "schirm": "ln",
      "anker": "lnb-entkoppeln"
     }
    ],
@@ -11248,7 +11404,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Vorschlag ablehnen",
+     "schirm": "ln",
      "anker": "lnb-rechnung-abgleich"
     }
    ],
@@ -11307,7 +11463,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-konditionen"
     }
    ],
@@ -11366,7 +11522,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-corbeille"
     }
    ],
@@ -11425,7 +11581,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-abschluss"
     }
    ],
@@ -11484,7 +11640,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-pruefung-aufheben"
     }
    ],
@@ -11543,7 +11699,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-verwerfen"
     }
    ],
@@ -11602,7 +11758,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-freigabe-zurueck"
     }
    ],
@@ -11662,7 +11818,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Lohn-Monat",
+     "schirm": "lohnauto",
      "anker": "lohn-freigabe-zurueck"
     }
    ],
@@ -11695,7 +11851,13 @@
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
     "BE|gf|chefin-lohn-freigabe-zurueck"
-   ]
+   ],
+   "rezept": {
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ],
+    "schirm": "lohnauto"
+   }
   },
   {
    "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -11722,7 +11884,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.ruecknahme-los"
     }
    ],
@@ -11751,7 +11913,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug écrit lohnRepository.konditionenZuruecknehmen daté de novembre après la clôture : refus"
+   "text": "Sabine Krug écrit lohnRepository.konditionenZuruecknehmen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "kondition.ruecknahme-los"
+    ],
+    "schirm": "loehne"
+   }
   },
   {
    "id": "2026-12-03|material|monat-zu|materialRepository.bewegungMengeKorrigieren#kontrolle",
@@ -11780,7 +11948,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ✎ Menge",
+     "schirm": "matverfolgung",
      "anker": "material-menge-korrigieren"
     }
    ],
@@ -11840,7 +12008,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Material-Lage mit Verbrauch › Verbrauch widerrufen",
+     "schirm": "material",
      "anker": "material"
     }
    ],
@@ -11896,7 +12064,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › Note corriger (retirer un point manuellement)",
+     "schirm": "notation",
      "anker": "chefin-note-korrektur"
     }
    ],
@@ -12245,7 +12413,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kostenmodell",
+     "schirm": "statkosten",
      "anker": "statistiker-eigene-kosten-loeschen"
     }
    ],
@@ -12305,7 +12473,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-kostenmodell-standard"
     }
    ],
@@ -12369,7 +12537,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Rentabilität je Baustelle",
+     "schirm": "rentab",
      "anker": "statistiker-leistungszeitraum-reset"
     }
    ],
@@ -12436,7 +12604,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-alle-zuruecksetzen"
     }
    ],
@@ -12494,7 +12662,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung zurücknehmen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.zuruecknehmen"
     }
    ],
@@ -12526,7 +12694,13 @@
    "text": "Rita Falk écrit unterkunftEntscheidungRepository.entscheidungZuruecknehmen daté de novembre après la clôture : refus",
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
-   ]
+   ],
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.zuruecknehmen"
+    ],
+    "schirm": "unterkunft"
+   }
   },
   {
    "id": "2026-12-03|unterkunft|monat-zu|unterkunftRepository.belegungWiederOeffnen#kontrolle",
@@ -12553,7 +12727,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › ligne de la Belegung close, ↺",
+     "schirm": "unterkunft",
      "anker": "unterkunft-auszug-zuruecknehmen"
     }
    ],
@@ -12612,7 +12786,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › badge de paiement, ×",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-loeschen-legacy"
     }
    ],
@@ -12670,7 +12844,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-wieder-oeffnen"
     }
    ],
@@ -12731,7 +12905,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-korrigieren"
     }
    ],
@@ -12789,7 +12963,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-faelligkeit-loeschen"
     }
    ],
@@ -12847,7 +13021,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zuordnung-wieder-oeffnen"
     }
    ],
@@ -12906,7 +13080,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen",
+     "schirm": "abwesenheiten",
      "anker": "einsatzleiter-freigabe-zuruecknehmen"
     }
    ],
@@ -12965,7 +13139,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Kosten › 🗑 Kostenposition entfernen",
+     "schirm": "kosten",
      "anker": "verwaltung-kosten-loeschen-retour"
     }
    ],
@@ -13074,7 +13248,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Bestellungen › 🗑 (Papierkorb)",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-bestellung-loeschen-retour"
     }
    ],
@@ -13133,7 +13307,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-livraison"
     }
    ],
@@ -13191,7 +13365,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Schulungen › 🗑 (Papierkorb)",
+     "schirm": "schulungen",
      "anker": "verwaltung-schulung-loeschen-retour"
     }
    ],
@@ -13250,7 +13424,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung › ↩ Verfall aufheben",
+     "schirm": "urlaubverw",
      "anker": "verwaltung-verfall-aufheben"
     }
    ],
@@ -13309,7 +13483,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -13338,7 +13512,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf écrit zeitbefundRepository.abwesenheitZuruecknehmen daté de novembre après la clôture : refus"
+   "text": "Marek Wolf écrit zeitbefundRepository.abwesenheitZuruecknehmen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "abwesenheit"
+   }
   },
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.kastenNachPlanZuruecknehmen#kontrolle",
@@ -13380,7 +13560,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -13409,7 +13589,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf écrit zeitbefundRepository.kastenNachPlanZuruecknehmen daté de novembre après la clôture : refus"
+   "text": "Marek Wolf écrit zeitbefundRepository.kastenNachPlanZuruecknehmen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "durchfuehrung"
+   }
   },
   {
    "id": "2026-12-03|lohn|monat-zu|zeitbefundRepository.korrigieren#kontrolle",
@@ -13448,7 +13634,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-korrektur"
     }
    ],
@@ -13477,7 +13663,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug écrit zeitbefundRepository.korrigieren daté de novembre après la clôture : refus"
+   "text": "Sabine Krug écrit zeitbefundRepository.korrigieren daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-korrektur"
+    ],
+    "schirm": "durchfuehrung"
+   }
   },
   {
    "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle",
@@ -13515,7 +13707,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -13544,7 +13736,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf écrit zeitbefundRepository.qualifizierungZuruecknehmen daté de novembre après la clôture : refus"
+   "text": "Marek Wolf écrit zeitbefundRepository.qualifizierungZuruecknehmen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "durchfuehrung"
+   }
   },
   {
    "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnungAufheben#kontrolle",
@@ -13570,7 +13768,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnung-aufheben"
     }
    ],
@@ -13629,7 +13827,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-wiederherstellen"
     }
    ],
@@ -13689,7 +13887,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-wieder-oeffnen"
     }
    ],
@@ -13749,7 +13947,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-papierkorb"
     }
    ],
@@ -13807,7 +14005,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Büro",
+     "schirm": "lohnauto",
      "anker": "lohn-buero-corbeille"
     }
    ],
@@ -13866,7 +14064,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-verwerfen"
     }
    ],
@@ -13926,7 +14124,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ↺ Storno aufheben",
+     "schirm": "matverfolgung",
      "anker": "material-storno-aufheben"
     }
    ],
@@ -13985,7 +14183,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kostenmodell",
+     "schirm": "statkosten",
      "anker": "statistiker-eigene-kosten-wiederherstellen"
     }
    ],
@@ -14044,7 +14242,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Archivierte Dokumente › 🗑 Endgültig löschen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-endgueltig"
     }
    ],
@@ -14103,7 +14301,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-entfernen-retour"
     }
    ],
@@ -14162,7 +14360,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Kosten › Papierkorb › ↩ wiederherstellen",
+     "schirm": "kosten",
      "anker": "verwaltung-kosten-loeschen-retour"
     }
    ],
@@ -14221,7 +14419,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung)",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-bestellung-loeschen-retour"
     }
    ],
@@ -14280,7 +14478,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Schulungen › Papierkorb › ↩ wiederherstellen",
+     "schirm": "schulungen",
      "anker": "verwaltung-schulung-loeschen-retour"
     }
    ],
@@ -14339,7 +14537,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lohn-Monat",
+     "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir"
     }
    ],
@@ -14409,7 +14607,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lohn-Monat",
+     "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir"
     },
     {
@@ -14565,7 +14763,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Lohn-Monat",
+     "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir"
     }
    ],
@@ -14645,12 +14843,12 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lohn-Monat",
+     "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat",
+     "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir"
     }
    ],
@@ -14720,7 +14918,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -14782,7 +14980,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -14863,7 +15061,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung-zurueck"
     },
     {
@@ -15029,7 +15227,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.ruecknahme-los"
     }
    ],
@@ -15058,7 +15256,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug tente lohnRepository.konditionenZuruecknehmen sans motif : refus (une version datée du taux horaire reprise : marquée zurückgenommen avec motif, elle cesse de payer)"
+   "text": "Sabine Krug tente lohnRepository.konditionenZuruecknehmen sans motif : refus (une version datée du taux horaire reprise : marquée zurückgenommen avec motif, elle cesse de payer)",
+   "rezept": {
+    "anker": [
+     "kondition.ruecknahme-los"
+    ],
+    "schirm": "loehne"
+   }
   },
   {
    "id": "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle",
@@ -15101,7 +15305,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.ruecknahme-los"
     },
     {
@@ -15251,7 +15455,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.ruecknahme-los"
     }
    ],
@@ -15283,6 +15487,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente lohnRepository.konditionenZuruecknehmen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "kondition.ruecknahme-los"
+    ],
+    "schirm": "loehne"
+   },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle"
    ]
@@ -15326,12 +15536,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.ruecknahme-los"
     },
     {
      "profil": "gf",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.ruecknahme-los"
     }
    ],
@@ -15367,6 +15577,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lohnRepository.konditionenZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "kondition.ruecknahme-los"
+    ],
+    "schirm": "loehne"
+   },
    "nach": [
     "2026-12-03|lohn|passage|lohnRepository.konditionenZuruecknehmen#kontrolle"
    ]
@@ -15411,7 +15627,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.ursache"
     }
    ],
@@ -15472,7 +15688,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Stundenlöhne › Konditionen mit Gültig-ab",
+     "schirm": "loehne",
      "anker": "kondition.speichern"
     }
    ],
@@ -15552,7 +15768,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-speichern"
     }
    ],

@@ -29,7 +29,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
@@ -59,7 +59,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de unterkunftEntscheidungRepository.rueckblickSetzen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif quand la réponse est « nicht wieder » : sans remarque, refus"
+   "text": "MISSING REASON (G0) de unterkunftEntscheidungRepository.rueckblickSetzen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif quand la réponse est « nicht wieder » : sans remarque, refus",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.rueckblick.speichern"
+    ],
+    "schirm": "unterkunft"
+   }
   },
   {
    "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -103,7 +109,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     },
     {
@@ -228,7 +234,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
@@ -260,6 +266,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftEntscheidungRepository.rueckblickSetzen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.rueckblick.speichern"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
    ]
@@ -302,12 +314,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
@@ -370,7 +382,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › × (Austritt)",
+     "schirm": "stamm",
      "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
@@ -433,7 +445,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › × (Austritt)",
+     "schirm": "stamm",
      "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     },
     {
@@ -563,7 +575,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Stammdaten › × (Austritt)",
+     "schirm": "stamm",
      "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
@@ -639,12 +651,12 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › × (Austritt)",
+     "schirm": "stamm",
      "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     },
     {
      "profil": "gf",
-     "schirm": "Stammdaten › × (Austritt)",
+     "schirm": "stamm",
      "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
@@ -763,7 +775,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.schliessen"
     }
    ],
@@ -796,6 +808,12 @@
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente nichtkonformitaetenRepository.schliessen : refus",
+   "rezept": {
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle"
    ]
@@ -835,7 +853,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wiedereroeffnen"
     }
    ],
@@ -996,7 +1014,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.parameter.bestaetigen"
     }
    ],
@@ -1028,6 +1046,12 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRegelnRepository.parameterSetzen : refus",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.parameter.bestaetigen"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1078,7 +1102,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung festhalten",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.festhalten"
     }
    ],
@@ -1114,6 +1138,12 @@
     "U|unterkunft-entscheidung|ue-r2",
     "U|unterkunft-entscheidung|ue-r1"
    ],
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.festhalten"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1150,7 +1180,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung zurücknehmen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.zuruecknehmen"
     }
    ],
@@ -1185,6 +1215,12 @@
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
    ],
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.zuruecknehmen"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1221,7 +1257,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat entfernen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -1296,7 +1332,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat hinzufügen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.kandidat-neu.anlegen"
     }
    ],
@@ -1328,6 +1364,12 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.kandidatHinzufuegen : refus",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.kandidat-neu.anlegen"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1366,7 +1408,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
@@ -1398,6 +1440,12 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.rueckblickSetzen : refus",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.rueckblick.speichern"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1435,7 +1483,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     }
    ],
@@ -1467,6 +1515,12 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.schrittSetzen : refus",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1504,7 +1558,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Regeln",
+     "schirm": "unterkunft",
      "anker": "unterkunft-regeln"
     }
    ],
@@ -1577,7 +1631,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › ✏️ Ändern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-aendern"
     }
    ],
@@ -1661,7 +1715,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte",
+     "schirm": "unterkunft",
      "anker": "unterkunft-anlegen"
     }
    ],
@@ -1740,7 +1794,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › + einquartieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-einquartieren"
     }
    ],
@@ -1817,7 +1871,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › tableau des Belegungen, champs von/bis/lit",
+     "schirm": "unterkunft",
      "anker": "unterkunft-belegung-datum"
     }
    ],
@@ -1890,7 +1944,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › ligne de la Belegung close, ↺",
+     "schirm": "unterkunft",
      "anker": "unterkunft-auszug-zuruecknehmen"
     }
    ],
@@ -1962,7 +2016,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute",
+     "schirm": "unterkunft",
      "anker": "unterkunft-auszieht-heute"
     }
    ],
@@ -2025,7 +2079,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › 🗑 Löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-loeschen"
     }
    ],
@@ -2098,7 +2152,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Übersicht › ⏰ Noch aktuell",
+     "schirm": "unterkunft",
      "anker": "unterkunft.uebersicht.nachfassen.geste"
     }
    ],
@@ -2133,6 +2187,12 @@
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
    ],
+   "rezept": {
+    "anker": [
+     "unterkunft.uebersicht.nachfassen.geste"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -2171,7 +2231,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Wochenplan › Einsatztabelle, colonne Unterkunft d'un jour",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -2244,7 +2304,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › 💶 Zahlung erfassen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
@@ -2318,7 +2378,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › badge de paiement, ×",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-loeschen-legacy"
     }
    ],
@@ -2468,7 +2528,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-anlegen"
     }
    ],
@@ -2540,7 +2600,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-beenden"
     }
    ],
@@ -2611,7 +2671,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-wieder-oeffnen"
     }
    ],
@@ -2686,7 +2746,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
@@ -2760,7 +2820,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -2834,7 +2894,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-korrigieren"
     }
    ],
@@ -2905,7 +2965,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-faelligkeit-loeschen"
     }
    ],
@@ -3052,7 +3112,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -3125,7 +3185,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Baustellen › champs geplant / tatsächlich d'une Zuordnung",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -3199,7 +3259,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Baustellen › + Zuordnung anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zuordnung-anlegen"
     }
    ],
@@ -3271,7 +3331,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Baustellen › ⏹ Zuordnung beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zuordnung-beenden"
     }
    ],
@@ -3342,7 +3402,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zuordnung-wieder-oeffnen"
     }
    ],
@@ -3532,7 +3592,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › Mitarbeiter nach Funktion einordnen",
+     "schirm": "stamm",
      "anker": "stammdaten.funktionen"
     }
    ],
@@ -3595,7 +3655,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen",
+     "schirm": "stamm",
      "anker": "stammdaten.funktionen"
     }
    ],
@@ -3658,7 +3718,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »",
+     "schirm": "stammdaten",
      "anker": "master-sperrregel"
     }
    ],
@@ -3723,7 +3783,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "schirm": "verwaltung",
      "anker": "verwaltung.dokument-anfordern"
     }
    ],
@@ -3755,6 +3815,12 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentAnfordern : refus",
+   "rezept": {
+    "anker": [
+     "verwaltung.dokument-anfordern"
+    ],
+    "schirm": "verwaltung"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
    ]
@@ -3784,7 +3850,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Archivierte Dokumente › 🗑 Endgültig löschen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-endgueltig"
     }
    ],
@@ -3855,7 +3921,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › 🗑 retirer un document",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-entfernen-retour"
     }
    ],
@@ -3920,7 +3986,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-pruefen"
     }
    ],
@@ -3990,7 +4056,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-hinzufuegen"
     }
    ],
@@ -4063,7 +4129,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › endgültig löschen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
@@ -4134,7 +4200,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › 🗑 supprimer un type",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
@@ -4204,7 +4270,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-pflicht"
     }
    ],
@@ -4277,7 +4343,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf)",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-warnung"
     }
    ],
@@ -4350,7 +4416,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › ↩ wiederherstellen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
@@ -4422,7 +4488,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-entfernen-retour"
     }
    ],
@@ -4499,7 +4565,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › Funktionen bearbeiten",
+     "schirm": "dokumente",
      "anker": "verwaltung-funktionen"
     }
    ],
@@ -4562,7 +4628,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Kosten › 🗑 Kostenposition entfernen",
+     "schirm": "kosten",
      "anker": "verwaltung-kosten-loeschen-retour"
     }
    ],
@@ -4639,7 +4705,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Kosten › ＋ Kostenposition / Verpflegung je Baustelle",
+     "schirm": "kosten",
      "anker": "verwaltung-kosten-erfassen"
     }
    ],
@@ -4704,7 +4770,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Kosten › Papierkorb › ↩ wiederherstellen",
+     "schirm": "kosten",
      "anker": "verwaltung-kosten-loeschen-retour"
     }
    ],
@@ -4774,7 +4840,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Medizinische Unterlagen › 🔓 Öffnen (protokolliert)",
+     "schirm": "medizinisch",
      "anker": "verwaltung-medizinisch-oeffnen"
     }
    ],
@@ -4838,7 +4904,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › × (Austritt)",
+     "schirm": "stamm",
      "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
@@ -4909,7 +4975,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › PSA-Artikel › 🗑 (Papierkorb)",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-artikel"
     }
    ],
@@ -4983,7 +5049,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › ＋ PSA-Artikel",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-artikel"
     }
    ],
@@ -5055,7 +5121,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Papierkorb › ↩ wiederherstellen",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-artikel"
     }
    ],
@@ -5124,7 +5190,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Bestellungen › ✓ Buchen",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-livraison"
     }
    ],
@@ -5195,7 +5261,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Bestellungen › 🗑 (Papierkorb)",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-bestellung-loeschen-retour"
     }
    ],
@@ -5270,7 +5336,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › ＋ Bestellung",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-bestellung-anlegen"
     }
    ],
@@ -5342,7 +5408,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung)",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-bestellung-loeschen-retour"
     }
    ],
@@ -5414,7 +5480,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-livraison"
     }
    ],
@@ -5485,7 +5551,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Schulungen › 🗑 (Papierkorb)",
+     "schirm": "schulungen",
      "anker": "verwaltung-schulung-loeschen-retour"
     }
    ],
@@ -5559,7 +5625,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Schulungen › ＋ Schulung",
+     "schirm": "schulungen",
      "anker": "verwaltung-schulung-anlegen"
     }
    ],
@@ -5632,7 +5698,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Schulungen › Papierkorb › ↩ wiederherstellen",
+     "schirm": "schulungen",
      "anker": "verwaltung-schulung-loeschen-retour"
     }
    ],
@@ -5704,7 +5770,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung › ↩ Verfall aufheben",
+     "schirm": "urlaubverw",
      "anker": "verwaltung-verfall-aufheben"
     }
    ],
@@ -5791,7 +5857,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung (à l'ouverture de l'écran, sans bouton)",
+     "schirm": "urlaubverw",
      "anker": "urlaubverw"
     }
    ],
@@ -5859,7 +5925,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung (à l'ouverture d'un dossier, sans bouton)",
+     "schirm": "urlaubverw",
      "anker": "urlaubverw"
     }
    ],
@@ -5937,7 +6003,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten",
+     "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten"
     }
    ],
@@ -5972,6 +6038,12 @@
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
    ],
+   "rezept": {
+    "anker": [
+     "verwaltung-urlaubskonto-bearbeiten"
+    ],
+    "schirm": "urlaubverw"
+   },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
    ]
@@ -6009,7 +6081,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -6082,7 +6154,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Anträge › Urlaub genehmigen",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -6145,7 +6217,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung › 🗑 Vorlage entfernen",
+     "schirm": "urlaubverw",
      "anker": "verwaltung-urlaub-vorlage"
     }
    ],
@@ -6216,7 +6288,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung › 📤 Vorlage hochladen",
+     "schirm": "urlaubverw",
      "anker": "verwaltung-urlaub-vorlage"
     }
    ],
@@ -6541,7 +6613,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
@@ -6571,6 +6643,12 @@
     "spielbar": true
    },
    "text": "Rita Falk écrit unterkunftEntscheidungRepository.rueckblickSetzen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.rueckblick.speichern"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
    ]
@@ -6598,7 +6676,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › × (Austritt)",
+     "schirm": "stamm",
      "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
@@ -6724,7 +6802,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wiedereroeffnen"
     }
    ],
@@ -7096,7 +7174,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wiedereroeffnen"
     }
    ],
@@ -7163,7 +7241,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wiedereroeffnen"
     }
    ],
@@ -7239,12 +7317,12 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wiedereroeffnen"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wiedereroeffnen"
     }
    ],
@@ -7659,7 +7737,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],

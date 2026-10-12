@@ -56,7 +56,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation (cascade interne à erstellen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     },
     {
@@ -200,7 +200,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Dokumentation (cascade interne à erstellen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -283,12 +283,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation (cascade interne à erstellen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     },
     {
      "profil": "gf",
-     "schirm": "Dokumentation (cascade interne à erstellen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -368,7 +368,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     },
     {
@@ -515,7 +515,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -588,7 +588,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -646,7 +646,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     },
     {
@@ -770,7 +770,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -831,7 +831,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -893,7 +893,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Dokumentation (cascade interne à abschlussRepository.schliessen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     },
     {
@@ -1026,7 +1026,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Dokumentation (cascade interne à abschlussRepository.schliessen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -1085,7 +1085,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Dokumentation (cascade interne à abschlussRepository.schliessen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -1158,7 +1158,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Baustellen-Postfach",
+     "schirm": "postfach",
      "anker": "postfach"
     },
     {
@@ -1302,7 +1302,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Baustellen-Postfach",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -1372,7 +1372,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Baustellen-Postfach",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -1447,7 +1447,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     },
     {
@@ -1580,7 +1580,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -1656,12 +1656,12 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     },
     {
      "profil": "gf",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -1747,7 +1747,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     },
     {
@@ -1886,7 +1886,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -1958,7 +1958,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -2035,7 +2035,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.schliessen"
     },
     {
@@ -2190,7 +2190,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.schliessen"
     }
    ],
@@ -2222,6 +2222,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.schliessen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
    ]
@@ -2266,12 +2272,12 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.schliessen"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.schliessen"
     }
    ],
@@ -2307,6 +2313,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.schliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
    ]
@@ -2356,7 +2368,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wirksamkeit"
     },
     {
@@ -2508,7 +2520,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wirksamkeit"
     }
    ],
@@ -2584,12 +2596,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wirksamkeit"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wirksamkeit"
     }
    ],
@@ -2668,7 +2680,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben",
+     "schirm": "plan",
      "anker": "kontrolle.freigeben"
     },
     {
@@ -2809,7 +2821,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben",
+     "schirm": "plan",
      "anker": "kontrolle.freigeben"
     }
    ],
@@ -2841,6 +2853,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente qmFreigabeRepository.freigabeErteilen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "kontrolle.freigeben"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
    ]
@@ -2882,12 +2900,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben",
+     "schirm": "plan",
      "anker": "kontrolle.freigeben"
     },
     {
      "profil": "gf",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben",
+     "schirm": "plan",
      "anker": "kontrolle.freigeben"
     }
    ],
@@ -3012,7 +3030,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation (cascade interne à erstellen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -3086,7 +3104,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -3149,7 +3167,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -3209,7 +3227,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation (cascade interne à abschlussRepository.schliessen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -3280,7 +3298,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Baustellen-Postfach",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -3350,7 +3368,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -3424,7 +3442,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -3590,7 +3608,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.bewerten"
     }
    ],
@@ -3622,6 +3640,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente nichtkonformitaetenRepository.bewerten : refus",
+   "rezept": {
+    "anker": [
+     "nk.geste.bewerten"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|nichtkonformitaet|qm#kontrolle"
    ]
@@ -3663,7 +3687,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung"
     }
    ],
@@ -3735,7 +3759,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung-zurueck"
     }
    ],
@@ -3807,7 +3831,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.korrektur"
     }
    ],
@@ -3882,7 +3906,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.massnahme"
     }
    ],
@@ -3954,7 +3978,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.zuruecknehmen"
     }
    ],
@@ -4025,7 +4049,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.sofort"
     }
    ],
@@ -4103,7 +4127,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.ursache"
     }
    ],
@@ -4176,7 +4200,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wirksamkeit"
     }
    ],
@@ -4340,7 +4364,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben",
+     "schirm": "plan",
      "anker": "kontrolle.freigeben"
     }
    ],
@@ -4372,6 +4396,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente qmFreigabeRepository.freigabeErteilen : refus",
+   "rezept": {
+    "anker": [
+     "kontrolle.freigeben"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
    ]
@@ -4409,7 +4439,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen",
+     "schirm": "plan",
      "anker": "kontrolle.freigabe-zurueckziehen"
     }
    ],
@@ -4441,6 +4471,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente qmFreigabeRepository.freigabeZurueckziehen : refus",
+   "rezept": {
+    "anker": [
+     "kontrolle.freigabe-zurueckziehen"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
    ]
@@ -4534,7 +4570,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation (cascade interne à erstellen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -4603,7 +4639,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -4660,7 +4696,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -4715,7 +4751,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Dokumentation (cascade interne à abschlussRepository.schliessen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -4781,7 +4817,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Baustellen-Postfach",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -4846,7 +4882,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -4915,7 +4951,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -4981,7 +5017,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.schliessen"
     }
    ],
@@ -5049,7 +5085,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wirksamkeit"
     }
    ],
@@ -5113,7 +5149,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben",
+     "schirm": "plan",
      "anker": "kontrolle.freigeben"
     }
    ],
@@ -5177,7 +5213,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen",
+     "schirm": "plan",
      "anker": "kontrolle.freigabe-zurueckziehen"
     }
    ],
@@ -5250,7 +5286,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wiedereroeffnen"
     },
     {
@@ -5406,7 +5442,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen",
+     "schirm": "plan",
      "anker": "kontrolle.freigabe-zurueckziehen"
     }
    ],
@@ -5435,7 +5471,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement tente qmFreigabeRepository.freigabeZurueckziehen sans motif : refus (retire la libération QM d'un modèle, avec son motif : l'entrée disparaît de state:qm_freigaben)"
+   "text": "Qualitätsmanagement tente qmFreigabeRepository.freigabeZurueckziehen sans motif : refus (retire la libération QM d'un modèle, avec son motif : l'entrée disparaît de state:qm_freigaben)",
+   "rezept": {
+    "anker": [
+     "kontrolle.freigabe-zurueckziehen"
+    ],
+    "schirm": "plan"
+   }
   },
   {
    "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
@@ -5478,7 +5520,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen",
+     "schirm": "plan",
      "anker": "kontrolle.freigabe-zurueckziehen"
     },
     {
@@ -5633,7 +5675,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen",
+     "schirm": "plan",
      "anker": "kontrolle.freigabe-zurueckziehen"
     }
    ],
@@ -5665,6 +5707,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente qmFreigabeRepository.freigabeZurueckziehen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "kontrolle.freigabe-zurueckziehen"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
    ]
@@ -5706,12 +5754,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen",
+     "schirm": "plan",
      "anker": "kontrolle.freigabe-zurueckziehen"
     },
     {
      "profil": "gf",
-     "schirm": "Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen",
+     "schirm": "plan",
      "anker": "kontrolle.freigabe-zurueckziehen"
     }
    ],
@@ -5792,7 +5840,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation (cascade interne à erstellen — aucun bouton dédié)",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -5850,7 +5898,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -5915,7 +5963,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -5984,7 +6032,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Dokumentation",
+     "schirm": "dokumentation",
      "anker": "dokumentation"
     }
    ],
@@ -6052,7 +6100,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.schliessen"
     }
    ],
@@ -6083,6 +6131,12 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.schliessen : R2 ne colle pas : une fois fermé, schliessen refuse tout second appel (schon_geschlossen), le seul vrai retour est wiedereroeffnen, une porte SÉPARÉE",
+   "rezept": {
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
    ]
@@ -6122,7 +6176,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.wirksamkeit"
     }
    ],

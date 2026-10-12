@@ -32,7 +32,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat hinzufügen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.kandidat-neu.anlegen"
     }
    ],
@@ -109,7 +109,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat hinzufügen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.kandidat-neu.anlegen"
     },
     {
@@ -244,7 +244,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Entscheidung › Kandidat hinzufügen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.kandidat-neu.anlegen"
     }
    ],
@@ -276,6 +276,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftEntscheidungRepository.kandidatHinzufuegen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.kandidat-neu.anlegen"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
    ]
@@ -323,12 +329,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat hinzufügen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.kandidat-neu.anlegen"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Entscheidung › Kandidat hinzufügen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.kandidat-neu.anlegen"
     }
    ],
@@ -391,7 +397,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     }
    ],
@@ -421,7 +427,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de unterkunftEntscheidungRepository.schrittSetzen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif pour un pas en arrière : de gebucht à angebot_gefunden sans motif, refus"
+   "text": "MISSING REASON (G0) de unterkunftEntscheidungRepository.schrittSetzen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif pour un pas en arrière : de gebucht à angebot_gefunden sans motif, refus",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "schirm": "unterkunft"
+   }
   },
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -464,7 +476,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     },
     {
@@ -593,7 +605,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     }
    ],
@@ -625,6 +637,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftEntscheidungRepository.schrittSetzen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.schritt.weiter"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle"
    ]
@@ -666,12 +684,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     }
    ],
@@ -743,7 +761,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "schirm": "verwaltung",
      "anker": "verwaltung.dokument-anfordern"
     },
     {
@@ -870,7 +888,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "schirm": "verwaltung",
      "anker": "verwaltung.dokument-anfordern"
     }
    ],
@@ -902,6 +920,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente verwaltungRepository.dokumentAnfordern : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "verwaltung.dokument-anfordern"
+    ],
+    "schirm": "verwaltung"
+   },
    "nach": [
     "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle"
    ]
@@ -930,7 +954,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "schirm": "verwaltung",
      "anker": "verwaltung.dokument-anfordern"
     }
    ],
@@ -1003,7 +1027,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-abwesenheit"
     },
     {
@@ -1134,7 +1158,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-abwesenheit"
     }
    ],
@@ -1166,6 +1190,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abwesenheitEintragen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "ze-abwesenheit"
+    ],
+    "schirm": "abwesenheit"
+   },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle"
    ]
@@ -1214,12 +1244,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-abwesenheit"
     },
     {
      "profil": "gf",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-abwesenheit"
     }
    ],
@@ -1289,7 +1319,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat entfernen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -1360,7 +1390,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat entfernen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     },
     {
@@ -1509,7 +1539,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Entscheidung › Kandidat entfernen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -1583,12 +1613,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat entfernen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Entscheidung › Kandidat entfernen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -1661,7 +1691,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-ruecknahme"
     },
     {
@@ -1801,7 +1831,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     }
    ],
@@ -1858,7 +1888,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "schirm": "verwaltung",
      "anker": "verwaltung.dokument-anfordern"
     }
    ],

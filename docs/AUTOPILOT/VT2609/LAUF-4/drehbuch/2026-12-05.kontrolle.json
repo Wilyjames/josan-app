@@ -42,7 +42,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
+     "schirm": "msgs",
      "anker": "msgs"
     },
     {
@@ -183,7 +183,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -254,12 +254,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
+     "schirm": "msgs",
      "anker": "msgs"
     },
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -319,7 +319,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -386,7 +386,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
+     "schirm": "msgs",
      "anker": "msgs"
     },
     {
@@ -509,7 +509,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -583,12 +583,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
+     "schirm": "msgs",
      "anker": "msgs"
     },
     {
      "profil": "gf",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -670,7 +670,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.korrektur"
     },
     {
@@ -826,7 +826,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.korrektur"
     }
    ],
@@ -903,12 +903,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.korrektur"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.korrektur"
     }
    ],
@@ -1021,7 +1021,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -1088,7 +1088,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil ouvert (lecture automatique à l'ouverture)",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -1160,7 +1160,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -1219,7 +1219,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Wochenplan › Kasten dupliquer",
+     "schirm": "plan",
      "anker": "einsatzleiter-plan-kasten-dupliquer"
     }
    ],
@@ -1289,7 +1289,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren)",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -1361,7 +1361,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min)",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -1433,7 +1433,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht)",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -1504,7 +1504,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -1580,7 +1580,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil de la Baustelle › ➤ Senden",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -1701,7 +1701,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -1765,7 +1765,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -1832,7 +1832,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.korrektur"
     }
    ],
@@ -1895,7 +1895,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -1959,7 +1959,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.zuruecknehmen"
     }
    ],
@@ -2025,7 +2025,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
+     "schirm": "msgs",
      "anker": "msgs"
     },
     {
@@ -2169,7 +2169,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -2242,12 +2242,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
+     "schirm": "msgs",
      "anker": "msgs"
     },
     {
      "profil": "gf",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -2321,7 +2321,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.zuruecknehmen"
     }
    ],
@@ -2388,7 +2388,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.zuruecknehmen"
     }
    ],
@@ -2465,12 +2465,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.zuruecknehmen"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.zuruecknehmen"
     }
    ],
@@ -2532,7 +2532,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
+     "schirm": "msgs",
      "anker": "msgs"
     }
    ],
@@ -2602,7 +2602,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.korrektur"
     }
    ],

@@ -34,7 +34,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen",
+     "schirm": "diagnose",
      "anker": "master-dashboards-zuruecksetzen"
     },
     {
@@ -101,7 +101,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren",
+     "schirm": "diagnose",
      "anker": "master-protokolle-leeren"
     },
     {
@@ -168,7 +168,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen",
+     "schirm": "diagnose",
      "anker": "master-baustellen-waisen"
     },
     {
@@ -243,7 +243,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen",
+     "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne"
     },
     {
@@ -314,7 +314,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › ⚙ Bewertungsregeln › Auf Standard zurücksetzen",
+     "schirm": "notation",
      "anker": "notation"
     },
     {
@@ -700,7 +700,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › × (Austritt)",
+     "schirm": "stamm",
      "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     },
     {
@@ -770,7 +770,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen",
+     "schirm": "diagnose",
      "anker": "master-backup-mois-reouvert"
     },
     {

@@ -43,7 +43,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch genehmigt › 🔄 Tausch jetzt im Plan eintragen",
+     "schirm": "antr",
      "anker": "antr"
     },
     {
@@ -190,7 +190,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Anträge › carte Tausch genehmigt › 🔄 Tausch jetzt im Plan eintragen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -264,12 +264,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch genehmigt › 🔄 Tausch jetzt im Plan eintragen",
+     "schirm": "antr",
      "anker": "antr"
     },
     {
      "profil": "gf",
-     "schirm": "Anträge › carte Tausch genehmigt › 🔄 Tausch jetzt im Plan eintragen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -353,7 +353,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › am 15. abgezogen / abziehen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss"
     },
     {
@@ -499,7 +499,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › am 15. abgezogen / abziehen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss"
     }
    ],
@@ -580,12 +580,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › am 15. abgezogen / abziehen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › am 15. abgezogen / abziehen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss"
     }
    ],
@@ -668,7 +668,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Nachweis-Paket › vorbereiten",
+     "schirm": "datencenter",
      "anker": "datencenter.nachweis-paket.vorbereiten"
     },
     {
@@ -816,7 +816,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Datencenter › Nachweis-Paket › vorbereiten",
+     "schirm": "datencenter",
      "anker": "datencenter.nachweis-paket.vorbereiten"
     }
    ],
@@ -851,6 +851,12 @@
    "funktion": [
     "U|datencenter-nachweis-paket|dcnp-r1"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.nachweis-paket.vorbereiten"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-11-30|master|passage|dokumentkatalogRepository.katalogBeobachten#kontrolle"
    ]
@@ -895,12 +901,12 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Nachweis-Paket › vorbereiten",
+     "schirm": "datencenter",
      "anker": "datencenter.nachweis-paket.vorbereiten"
     },
     {
      "profil": "gf",
-     "schirm": "Datencenter › Nachweis-Paket › vorbereiten",
+     "schirm": "datencenter",
      "anker": "datencenter.nachweis-paket.vorbereiten"
     }
    ],
@@ -984,7 +990,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-treffpunkt-aendern"
     },
     {
@@ -1153,7 +1159,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-treffpunkt-aendern"
     }
    ],
@@ -1230,12 +1236,12 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-treffpunkt-aendern"
     },
     {
      "profil": "gf",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-treffpunkt-aendern"
     }
    ],
@@ -1299,7 +1305,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-melden-vorschlaege"
     }
    ],
@@ -1373,7 +1379,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-melden-vorschlaege"
     },
     {
@@ -1500,7 +1506,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-melden-vorschlaege"
     }
    ],
@@ -1576,12 +1582,12 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-melden-vorschlaege"
     },
     {
      "profil": "gf",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-melden-vorschlaege"
     }
    ],
@@ -1653,7 +1659,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+     "schirm": "fzliste",
      "anker": "fuhrpark-verbrauch-einstellungen"
     },
     {
@@ -1778,7 +1784,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+     "schirm": "fzliste",
      "anker": "fuhrpark-verbrauch-einstellungen"
     }
    ],
@@ -1852,12 +1858,12 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+     "schirm": "fzliste",
      "anker": "fuhrpark-verbrauch-einstellungen"
     },
     {
      "profil": "gf",
-     "schirm": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+     "schirm": "fzliste",
      "anker": "fuhrpark-verbrauch-einstellungen"
     }
    ],
@@ -1937,7 +1943,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › ✎ Periode bearbeiten",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-bearbeiten"
     },
     {
@@ -2070,7 +2076,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Zuordnung › Historie › ✎ Periode bearbeiten",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-bearbeiten"
     }
    ],
@@ -2144,12 +2150,12 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › ✎ Periode bearbeiten",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-bearbeiten"
     },
     {
      "profil": "gf",
-     "schirm": "Zuordnung › Historie › ✎ Periode bearbeiten",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-bearbeiten"
     }
    ],
@@ -2233,7 +2239,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › ➕ Neue Periode (von–bis)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-periode"
     },
     {
@@ -2370,7 +2376,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Zuordnung › ➕ Neue Periode (von–bis)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-periode"
     }
    ],
@@ -2448,12 +2454,12 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › ➕ Neue Periode (von–bis)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-periode"
     },
     {
      "profil": "gf",
-     "schirm": "Zuordnung › ➕ Neue Periode (von–bis)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-periode"
     }
    ],
@@ -2537,7 +2543,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-hochladen"
     },
     {
@@ -2674,7 +2680,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-hochladen"
     }
    ],
@@ -2752,12 +2758,12 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-hochladen"
     },
     {
      "profil": "gf",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-hochladen"
     }
    ],
@@ -2835,7 +2841,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "schirm": "fuel",
      "anker": "kfv-r3"
     },
     {
@@ -2969,7 +2975,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "schirm": "fuel",
      "anker": "kfv-r3"
     }
    ],
@@ -3045,12 +3051,12 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "schirm": "fuel",
      "anker": "kfv-r3"
     },
     {
      "profil": "gf",
-     "schirm": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "schirm": "fuel",
      "anker": "kfv-r3"
     }
    ],
@@ -3124,7 +3130,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Automatischer Lohn",
+     "schirm": "lohnauto",
      "anker": "lohn-konfig-auto"
     },
     {
@@ -3251,7 +3257,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Lohn (automatisch) › Konditionen › Automatischer Lohn",
+     "schirm": "lohnauto",
      "anker": "lohn-konfig-auto"
     }
    ],
@@ -3327,12 +3333,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Automatischer Lohn",
+     "schirm": "lohnauto",
      "anker": "lohn-konfig-auto"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn (automatisch) › Konditionen › Automatischer Lohn",
+     "schirm": "lohnauto",
      "anker": "lohn-konfig-auto"
     }
    ],
@@ -3404,7 +3410,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Nachweis",
+     "schirm": "lohnauto",
      "anker": "lohn-nachweis-pdf"
     },
     {
@@ -3536,7 +3542,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Lohn (automatisch) › Nachweis",
+     "schirm": "lohnauto",
      "anker": "lohn-nachweis-pdf"
     }
    ],
@@ -3601,7 +3607,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Nachweis",
+     "schirm": "lohnauto",
      "anker": "lohn-nachweis-pdf"
     }
    ],
@@ -3684,7 +3690,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+     "schirm": "lohnauto",
      "anker": "lohnauto"
     },
     {
@@ -3829,7 +3835,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+     "schirm": "lohnauto",
      "anker": "lohnauto"
     }
    ],
@@ -3903,12 +3909,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+     "schirm": "lohnauto",
      "anker": "lohnauto"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+     "schirm": "lohnauto",
      "anker": "lohnauto"
     }
    ],
@@ -3986,8 +3992,8 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar (édition rapide d'un champ)",
-     "anker": "material-artikel-modifier"
+     "schirm": "material",
+     "anker": "material"
     },
     {
      "profil": "master",
@@ -4083,10 +4089,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tim Reuter : un champ de la fiche d'article (bestand, mindest ou preis) posé par l'édition rapide de la table (materialRepository.inventarFeld), passage du geste",
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ]
+   "text": "Tim Reuter : un champ de la fiche d'article (bestand, mindest ou preis) posé par l'édition rapide de la table (materialRepository.inventarFeld), passage du geste"
   },
   {
    "id": "2026-11-30|qm|falscher-akteur|materialRepository.inventarFeld#kontrolle",
@@ -4120,8 +4123,8 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Material › Bestand & Radar (édition rapide d'un champ)",
-     "anker": "material-artikel-modifier"
+     "schirm": "material",
+     "anker": "material"
     }
    ],
    "kontrollen": [
@@ -4152,9 +4155,6 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente materialRepository.inventarFeld : refus, l'action est visible et refusée",
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle"
    ]
@@ -4195,13 +4195,13 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar (édition rapide d'un champ)",
-     "anker": "material-artikel-modifier"
+     "schirm": "material",
+     "anker": "material"
     },
     {
      "profil": "gf",
-     "schirm": "Material › Bestand & Radar (édition rapide d'un champ)",
-     "anker": "material-artikel-modifier"
+     "schirm": "material",
+     "anker": "material"
     }
    ],
    "kontrollen": [
@@ -4234,9 +4234,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.inventarFeld depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle"
    ]
@@ -4286,7 +4283,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › + Artikel",
+     "schirm": "material",
      "anker": "material-artikel-anlegen"
     },
     {
@@ -4426,7 +4423,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Material › Bestand & Radar › + Artikel",
+     "schirm": "material",
      "anker": "material-artikel-anlegen"
     }
    ],
@@ -4507,12 +4504,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › + Artikel",
+     "schirm": "material",
      "anker": "material-artikel-anlegen"
     },
     {
      "profil": "gf",
-     "schirm": "Material › Bestand & Radar › + Artikel",
+     "schirm": "material",
      "anker": "material-artikel-anlegen"
     }
    ],
@@ -4595,7 +4592,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-freigeben"
     },
     {
@@ -4734,7 +4731,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-freigeben"
     }
    ],
@@ -4811,12 +4808,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-freigeben"
     },
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-freigeben"
     }
    ],
@@ -4883,7 +4880,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer"
     }
    ],
@@ -4959,7 +4956,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer"
     },
     {
@@ -5089,7 +5086,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer"
     }
    ],
@@ -5165,12 +5162,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer"
     },
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer"
     }
    ],
@@ -5242,7 +5239,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren",
+     "schirm": "matverfolgung",
      "anker": "material-transferieren"
     }
    ],
@@ -5324,7 +5321,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren",
+     "schirm": "matverfolgung",
      "anker": "material-transferieren"
     },
     {
@@ -5465,7 +5462,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren",
+     "schirm": "matverfolgung",
      "anker": "material-transferieren"
     }
    ],
@@ -5547,12 +5544,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren",
+     "schirm": "matverfolgung",
      "anker": "material-transferieren"
     },
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren",
+     "schirm": "matverfolgung",
      "anker": "material-transferieren"
     }
    ],
@@ -5637,7 +5634,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Vorschläge",
+     "schirm": "matverfolgung",
      "anker": "material-vorschlaege-radar"
     },
     {
@@ -5780,7 +5777,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "QR-Verfolgung › Vorschläge",
+     "schirm": "matverfolgung",
      "anker": "material-vorschlaege-radar"
     }
    ],
@@ -5863,12 +5860,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Vorschläge",
+     "schirm": "matverfolgung",
      "anker": "material-vorschlaege-radar"
     },
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Vorschläge",
+     "schirm": "matverfolgung",
      "anker": "material-vorschlaege-radar"
     }
    ],
@@ -5937,7 +5934,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren",
+     "schirm": "ma",
      "anker": "schale-glocke-panel"
     }
    ],
@@ -5966,7 +5963,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "mitarbeiter tente notificationsRepository.ablehnungGrundKorrigieren sans motif : refus (la phrase d'un refus (ag) dans l'espace de statut du destinataire, avec ligne notification_ablehnung_grund_korrigiert (ancienne et nouvelle phrase) ; le refus lui-même reste un fait daté)"
+   "text": "mitarbeiter tente notificationsRepository.ablehnungGrundKorrigieren sans motif : refus (la phrase d'un refus (ag) dans l'espace de statut du destinataire, avec ligne notification_ablehnung_grund_korrigiert (ancienne et nouvelle phrase) ; le refus lui-même reste un fait daté)",
+   "rezept": {
+    "anker": [
+     "schale-glocke-panel"
+    ],
+    "schirm": "ma"
+   }
   },
   {
    "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
@@ -6004,7 +6007,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren",
+     "schirm": "ma",
      "anker": "schale-glocke-panel"
     },
     {
@@ -6135,7 +6138,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren",
+     "schirm": "ma",
      "anker": "schale-glocke-panel"
     }
    ],
@@ -6167,6 +6170,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf (sans le droit) tente notificationsRepository.ablehnungGrundKorrigieren : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "schale-glocke-panel"
+    ],
+    "schirm": "ma"
+   },
    "nach": [
     "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle"
    ]
@@ -6211,12 +6220,12 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren",
+     "schirm": "ma",
      "anker": "schale-glocke-panel"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren",
+     "schirm": "ma",
      "anker": "schale-glocke-panel"
     }
    ],
@@ -6285,7 +6294,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.aufgabe"
     },
     {
@@ -6409,7 +6418,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.aufgabe"
     }
    ],
@@ -6441,6 +6450,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente befundRepository.aufgabeVerknuepfen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "wirtschaft.befund.aufgabe"
+    ],
+    "schirm": "defizit"
+   },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle"
    ]
@@ -6480,12 +6495,12 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.aufgabe"
     },
     {
      "profil": "gf",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.aufgabe"
     }
    ],
@@ -6548,7 +6563,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Abschließen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.abschliessen"
     }
    ],
@@ -6578,7 +6593,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de befundRepository.befundAbschliessen : le code G0 dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus"
+   "text": "MISSING REASON (G0) de befundRepository.befundAbschliessen : le code G0 dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus",
+   "rezept": {
+    "anker": [
+     "wirtschaft.befund.abschliessen"
+    ],
+    "schirm": "defizit"
+   }
   },
   {
    "id": "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
@@ -6621,7 +6642,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Abschließen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.abschliessen"
     },
     {
@@ -6754,7 +6775,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Abschließen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.abschliessen"
     }
    ],
@@ -6786,6 +6807,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente befundRepository.befundAbschliessen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "wirtschaft.befund.abschliessen"
+    ],
+    "schirm": "defizit"
+   },
    "nach": [
     "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle"
    ]
@@ -6827,12 +6854,12 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Abschließen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.abschliessen"
     },
     {
      "profil": "gf",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Abschließen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.abschliessen"
     }
    ],
@@ -6917,7 +6944,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Befund anlegen",
+     "schirm": "defizit",
      "anker": "wi-r2"
     },
     {
@@ -7060,7 +7087,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Befund anlegen",
+     "schirm": "defizit",
      "anker": "wi-r2"
     }
    ],
@@ -7150,12 +7177,12 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Befund anlegen",
+     "schirm": "defizit",
      "anker": "wi-r2"
     },
     {
      "profil": "gf",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Befund anlegen",
+     "schirm": "defizit",
      "anker": "wi-r2"
     }
    ],
@@ -7224,7 +7251,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-masse-ablehnen"
     }
    ],
@@ -7309,7 +7336,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-masse-ablehnen"
     },
     {
@@ -7447,7 +7474,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-masse-ablehnen"
     }
    ],
@@ -7535,12 +7562,12 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-masse-ablehnen"
     },
     {
      "profil": "gf",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-masse-ablehnen"
     }
    ],
@@ -7622,7 +7649,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-vorschlag-entscheiden"
     },
     {
@@ -7756,7 +7783,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-vorschlag-entscheiden"
     }
    ],
@@ -7834,12 +7861,12 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-vorschlag-entscheiden"
     },
     {
      "profil": "gf",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-vorschlag-entscheiden"
     }
    ],
@@ -7923,7 +7950,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.parameter.bestaetigen"
     },
     {
@@ -8057,7 +8084,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.parameter.bestaetigen"
     }
    ],
@@ -8089,6 +8116,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftEntscheidungRegelnRepository.parameterSetzen : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.parameter.bestaetigen"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle"
    ]
@@ -8132,12 +8165,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.parameter.bestaetigen"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.parameter.bestaetigen"
     }
    ],
@@ -8229,7 +8262,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung festhalten",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.festhalten"
     },
     {
@@ -8399,7 +8432,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung festhalten",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.festhalten"
     }
    ],
@@ -8435,6 +8468,12 @@
     "U|unterkunft-entscheidung|ue-r2",
     "U|unterkunft-entscheidung|ue-r1"
    ],
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.festhalten"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
    ]
@@ -8489,12 +8528,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung festhalten",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.festhalten"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung festhalten",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.festhalten"
     }
    ],
@@ -8573,7 +8612,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Regeln",
+     "schirm": "unterkunft",
      "anker": "unterkunft-regeln"
     },
     {
@@ -8707,7 +8746,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Regeln",
+     "schirm": "unterkunft",
      "anker": "unterkunft-regeln"
     }
    ],
@@ -8783,12 +8822,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Regeln",
+     "schirm": "unterkunft",
      "anker": "unterkunft-regeln"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Regeln",
+     "schirm": "unterkunft",
      "anker": "unterkunft-regeln"
     }
    ],
@@ -9170,7 +9209,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-anlegen"
     },
     {
@@ -9313,7 +9352,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-anlegen"
     }
    ],
@@ -9397,12 +9436,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-anlegen"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-anlegen"
     }
    ],
@@ -9466,7 +9505,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-beenden"
     }
    ],
@@ -9540,7 +9579,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-beenden"
     },
     {
@@ -9676,7 +9715,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-beenden"
     }
    ],
@@ -9752,12 +9791,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-beenden"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-beenden"
     }
    ],
@@ -9842,7 +9881,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     },
     {
@@ -9982,7 +10021,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
@@ -10063,12 +10102,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
@@ -10134,7 +10173,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -10208,7 +10247,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     },
     {
@@ -10335,7 +10374,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -10411,12 +10450,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -10807,7 +10846,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     },
     {
@@ -10941,7 +10980,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -11016,12 +11055,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -11104,7 +11143,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub genehmigen",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     },
     {
@@ -11240,7 +11279,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Anträge › Urlaub genehmigen",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -11317,12 +11356,12 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub genehmigen",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     },
     {
      "profil": "verwaltung",
-     "schirm": "Anträge › Urlaub genehmigen",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -11440,7 +11479,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss-storno"
     }
    ],
@@ -11512,7 +11551,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › Vorschuss › Genehmigen / Ablehnen",
+     "schirm": "antr",
      "anker": "chefin-vorschuss"
     }
    ],
@@ -11658,7 +11697,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen)",
+     "schirm": "ma",
      "anker": "mitarbeiter-vorschuss"
     }
    ],
@@ -11731,7 +11770,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › Papierkorb › ↩ Wiederherstellen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -11792,7 +11831,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort »",
+     "schirm": "ma",
      "anker": "mitarbeiter-checkin"
     }
    ],
@@ -11858,7 +11897,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › Check-ins › ↩ Check-in korrigieren",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -11927,7 +11966,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte genehmigt › ↩ Entscheidung zurücknehmen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -11996,7 +12035,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir)",
+     "schirm": "ma",
      "anker": "mitarbeiter-tausch-antwort"
     }
    ],
@@ -12068,7 +12107,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch › ↩ Antwort des Kollegen zurücknehmen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -12136,7 +12175,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch genehmigt › 🔄 Tausch jetzt im Plan eintragen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -12205,7 +12244,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch › Antrag zurückziehen (côté Mitarbeiter : Meine Tauschanträge › zurückziehen)",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -12277,7 +12316,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › am 15. abgezogen / abziehen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss"
     }
    ],
@@ -12463,7 +12502,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnen"
     }
    ],
@@ -12535,7 +12574,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnung-aufheben"
     }
    ],
@@ -12609,7 +12648,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-treffpunkt-aendern"
     }
    ],
@@ -12685,7 +12724,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge (ouverture du jour)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg.vorschlaege"
     }
    ],
@@ -12717,6 +12756,12 @@
     "spielbar": true
    },
    "text": "Nils Broder, droit retiré dans la même session, tente fahrgemeinschaftenRepository.aktualitaetPruefen : refus",
+   "rezept": {
+    "anker": [
+     "fg.vorschlaege"
+    ],
+    "schirm": "fahrgemeinschaft"
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|fahrgemeinschaft|fahrgemeinschaft#kontrolle"
    ]
@@ -12772,7 +12817,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-bestaetigen"
     }
    ],
@@ -12844,7 +12889,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-bestaetigung-aufheben"
     }
    ],
@@ -12916,7 +12961,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-durchgefuehrt"
     }
    ],
@@ -12990,7 +13035,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Profil › Meine Fahrgemeinschaft › ✓ Ich komme",
+     "schirm": "ma",
      "anker": "mitarbeiter-fahrgemeinschaft"
     }
    ],
@@ -13065,7 +13110,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren",
+     "schirm": "ma",
      "anker": "mitarbeiter-fahrgemeinschaft"
     }
    ],
@@ -13129,7 +13174,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt)",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-fg-fahrer-fehlt"
     }
    ],
@@ -13192,7 +13237,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück)",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-fg-fahrer-fehlt"
     }
    ],
@@ -13267,7 +13312,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren",
+     "schirm": "ma",
      "anker": "mitarbeiter-fahrgemeinschaft"
     }
    ],
@@ -13339,7 +13384,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-melden-vorschlaege"
     }
    ],
@@ -13414,7 +13459,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › ✎ Fahrt bearbeiten",
+     "schirm": "fahrgemeinschaft",
      "anker": "fahrgemeinschaft"
     }
    ],
@@ -13494,7 +13539,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › + Fahrt anlegen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-anlegen"
     }
    ],
@@ -13566,7 +13611,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › ↩ (nom du passager)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-aussteigen"
     }
    ],
@@ -13641,7 +13686,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-einsteigen"
     }
    ],
@@ -13705,7 +13750,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt)",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-fg-fahrer-fehlt"
     }
    ],
@@ -13768,7 +13813,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück)",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-fg-fahrer-fehlt"
     }
    ],
@@ -13832,7 +13877,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-loeschen"
     }
    ],
@@ -13896,7 +13941,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-wiederherstellen"
     }
    ],
@@ -13967,7 +14012,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Probleme › ✓ klären",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-klaeren"
     }
    ],
@@ -14039,7 +14084,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Profil › Meine Fahrgemeinschaft › ⚠ Problem melden",
+     "schirm": "ma",
      "anker": "mitarbeiter-fahrgemeinschaft"
     }
    ],
@@ -14111,7 +14156,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Probleme › ↺ wieder öffnen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-wieder-oeffnen"
     }
    ],
@@ -14191,7 +14236,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Statistik › ✏ Regeln ändern",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-regeln"
     }
    ],
@@ -14362,7 +14407,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-analyse"
     }
    ],
@@ -14537,7 +14582,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+     "schirm": "fzliste",
      "anker": "fuhrpark-verbrauch-einstellungen"
     }
    ],
@@ -14607,7 +14652,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Ereignisse › 🗑 Ereignis entfernen",
+     "schirm": "fzereignis",
      "anker": "fuhrpark-ereignis-loeschen"
     }
    ],
@@ -14681,7 +14726,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Ereignisse › ＋ Ereignis",
+     "schirm": "fzereignis",
      "anker": "fuhrpark-ereignis-anlegen"
     }
    ],
@@ -14751,7 +14796,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten",
+     "schirm": "fzprotokoll",
      "anker": "fuhrpark-anfrage-beantworten"
     }
    ],
@@ -14823,7 +14868,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Profil › Mein Fahrzeug › 🙋 Fahrzeug anfragen",
+     "schirm": "ma",
      "anker": "fuhrpark-anfrage-ma"
     }
    ],
@@ -14898,7 +14943,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugpostfach › 📎 Dokument hochladen",
+     "schirm": "fzpostfach",
      "anker": "fuhrpark-postfach-hochladen"
     }
    ],
@@ -14970,7 +15015,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugpostfach › 🗑 Dokument entfernen",
+     "schirm": "fzpostfach",
      "anker": "fuhrpark-postfach-loeschen"
     }
    ],
@@ -15044,7 +15089,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › FÜHRERSCHEIN-DATENBANK",
+     "schirm": "fzfuehrerschein",
      "anker": "fuhrpark-fuehrerschein-datenbank"
     }
    ],
@@ -15114,7 +15159,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Kfz-Kosten › 🗑 Kostenposition entfernen",
+     "schirm": "fzkosten",
      "anker": "fuhrpark-kfzkosten-loeschen"
     }
    ],
@@ -15188,7 +15233,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Kfz-Kosten › ＋ Kfz-Kosten",
+     "schirm": "fzkosten",
      "anker": "fuhrpark-kfzkosten-erfassen"
     }
    ],
@@ -15259,7 +15304,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › 🗑 Löschen",
+     "schirm": "fzliste",
      "anker": "fuhrpark-fahrzeug-loeschen"
     }
    ],
@@ -15332,7 +15377,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Profil › Mein Fahrzeug › ⚠ Panne melden",
+     "schirm": "ma",
      "anker": "fuhrpark-panne-melden-ma"
     }
    ],
@@ -15404,7 +15449,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Ereignisse › ➡ Rechnung an die Leitung senden",
+     "schirm": "fzereignis",
      "anker": "fuhrpark-panne-leitung"
     }
    ],
@@ -15489,7 +15534,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben",
+     "schirm": "fzprotokoll",
      "anker": "fuhrpark-protokoll-unterschreiben"
     }
    ],
@@ -15562,7 +15607,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Übergabe-Protokolle › ↩ Protokoll widerrufen",
+     "schirm": "fzprotokoll",
      "anker": "fuhrpark-protokoll-widerrufen"
     }
    ],
@@ -15630,7 +15675,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten",
+     "schirm": "fzliste",
      "anker": "fuhrpark-fahrzeug-anlegen"
     }
    ],
@@ -15701,7 +15746,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Versicherung › 🗑 Vertrag löschen",
+     "schirm": "fzversicherung",
      "anker": "fuhrpark-versicherung-loeschen"
     }
    ],
@@ -15778,7 +15823,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Versicherung › ＋ Versicherung / ✎ Bearbeiten",
+     "schirm": "fzversicherung",
      "anker": "fuhrpark-versicherung-anlegen"
     }
    ],
@@ -15851,7 +15896,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Aktueller Fahrer (sofort)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-sofort"
     }
    ],
@@ -15921,7 +15966,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › ✎ Periode bearbeiten",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-bearbeiten"
     }
    ],
@@ -15991,7 +16036,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › 🗑 Periode löschen",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-loeschen"
     }
    ],
@@ -16065,7 +16110,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › ➕ Neue Periode (von–bis)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-periode"
     }
    ],
@@ -16303,7 +16348,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.aufgabe"
     }
    ],
@@ -16335,6 +16380,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter, droit retiré dans la même session, tente befundRepository.aufgabeVerknuepfen : refus",
+   "rezept": {
+    "anker": [
+     "wirtschaft.befund.aufgabe"
+    ],
+    "schirm": "defizit"
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
    ]
@@ -16372,7 +16423,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Abschließen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.abschliessen"
     }
    ],
@@ -16404,6 +16455,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter, droit retiré dans la même session, tente befundRepository.befundAbschliessen : refus",
+   "rezept": {
+    "anker": [
+     "wirtschaft.befund.abschliessen"
+    ],
+    "schirm": "defizit"
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|kosten|statistiker#kontrolle"
    ]
@@ -16447,7 +16504,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Befund anlegen",
+     "schirm": "defizit",
      "anker": "wi-r2"
     }
    ],
@@ -16656,7 +16713,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Rentabilität je Baustelle (dépôt automatique à l'ouverture, sans bouton)",
+     "schirm": "rentab",
      "anker": "rentab"
     }
    ],
@@ -16725,7 +16782,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kostenmodell",
+     "schirm": "statkosten",
      "anker": "statistiker-eigene-kosten-loeschen"
     }
    ],
@@ -16803,7 +16860,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kostenmodell",
+     "schirm": "statkosten",
      "anker": "statistiker-eigene-kosten-erfassen"
     }
    ],
@@ -16876,7 +16933,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kostenmodell",
+     "schirm": "statkosten",
      "anker": "statistiker-eigene-kosten-wiederherstellen"
     }
    ],
@@ -16949,7 +17006,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-kostenmodell-aendern"
     }
    ],
@@ -17022,7 +17079,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-kostenmodell-standard"
     }
    ],
@@ -17089,7 +17146,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Rentabilität je Baustelle",
+     "schirm": "rentab",
      "anker": "statistiker-leistungszeitraum"
     }
    ],
@@ -17158,7 +17215,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Rentabilität je Baustelle",
+     "schirm": "rentab",
      "anker": "statistiker-leistungszeitraum-reset"
     }
    ],
@@ -17238,7 +17295,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-masse-ablehnen"
     }
    ],
@@ -17315,7 +17372,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-alle-zuruecksetzen"
     }
    ],
@@ -17386,7 +17443,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-vorschlag-entscheiden"
     }
    ],
@@ -17459,7 +17516,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern",
+     "schirm": "rentab",
      "anker": "statistiker-wirtschaftsregeln-aendern"
     }
    ],
@@ -17529,7 +17586,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen",
+     "schirm": "rentab",
      "anker": "statistiker-wirtschaftsregeln-reset"
     }
    ],
@@ -17705,7 +17762,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Klärung › Entscheidung",
+     "schirm": "ln",
      "anker": "lnb-klaerung-reponse-cloture"
     }
    ],
@@ -17782,7 +17839,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Klärung › Frage an die Einsatzleitung",
+     "schirm": "ln",
      "anker": "lnb-klaerung-fragen"
     }
    ],
@@ -17855,7 +17912,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › LN-Dossier › Phase setzen",
+     "schirm": "ln",
      "anker": "lnd-phase-setzen"
     }
    ],
@@ -17887,6 +17944,12 @@
     "spielbar": true
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente lnDossierRepository.phaseSetzen : refus",
+   "rezept": {
+    "anker": [
+     "lnd-phase-setzen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
    ]
@@ -17924,7 +17987,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › LN-Dossier › Phase zurücknehmen",
+     "schirm": "ln",
      "anker": "lnd-phase-zurueck"
     }
    ],
@@ -17956,6 +18019,12 @@
     "spielbar": true
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente lnDossierRepository.phaseZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "lnd-phase-zurueck"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|ln|lnb#kontrolle"
    ]
@@ -18001,7 +18070,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus)",
+     "schirm": "ln",
      "anker": "lnb-ablehnen"
     }
    ],
@@ -18088,7 +18157,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Akzeptanz zurücknehmen",
+     "schirm": "ln",
      "anker": "lnb-akzeptanz-zurueck"
     }
    ],
@@ -18163,7 +18232,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › ✓ Akzeptieren",
+     "schirm": "ln",
      "anker": "lnb-akzeptieren"
     }
    ],
@@ -18236,7 +18305,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › « per WhatsApp / analog erhalten »",
+     "schirm": "ln",
      "anker": "lnb-als-erhalten"
     }
    ],
@@ -18315,7 +18384,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)",
+     "schirm": "ln",
      "anker": "lnb-box-akzeptieren"
     }
    ],
@@ -18406,7 +18475,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box",
+     "schirm": "ln",
      "anker": "lnb-box-neu-zuordnen"
     }
    ],
@@ -18482,7 +18551,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré)",
+     "schirm": "ln",
      "anker": "lnb-box-zuordnung-aufheben"
     }
    ],
@@ -18569,7 +18638,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -18656,7 +18725,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Entkoppeln (le chantier a disparu)",
+     "schirm": "ln",
      "anker": "lnb-entkoppeln"
     }
    ],
@@ -18739,7 +18808,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)",
+     "schirm": "ln",
      "anker": "lnb-neu-zuordnen"
     }
    ],
@@ -18809,7 +18878,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Zuordnung freigeben",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -18880,7 +18949,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Vorschlag verwerfen",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -19001,7 +19070,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)",
+     "schirm": "ln",
      "anker": "lnb-zeitraum-multi"
     }
    ],
@@ -19082,7 +19151,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen",
+     "schirm": "ma",
      "anker": "mitarbeiter-ln"
     }
    ],
@@ -19144,7 +19213,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen",
+     "schirm": "ma",
      "anker": "mitarbeiter-ln"
     }
    ],
@@ -19218,7 +19287,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Vorschlag ablehnen",
+     "schirm": "ln",
      "anker": "lnb-rechnung-abgleich"
     }
    ],
@@ -19294,7 +19363,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Bestätigen & RE setzen",
+     "schirm": "ln",
      "anker": "lnb-rechnung-abgleich"
     }
    ],
@@ -19366,7 +19435,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Vorschlag wiederherstellen",
+     "schirm": "ln",
      "anker": "lnb-rechnung-abgleich"
     }
    ],
@@ -19545,7 +19614,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-decide"
     }
    ],
@@ -19615,7 +19684,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-decide"
     }
    ],
@@ -19688,7 +19757,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen »)",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-storno"
     }
    ],
@@ -19848,7 +19917,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Journal › ↩ Storno",
+     "schirm": "matverfolgung",
      "anker": "material-storno-position"
     }
    ],
@@ -19927,7 +19996,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material-QR › Artikel › Ausgeben (Ausgabe par QR)",
+     "schirm": "matverfolgung",
      "anker": "material-ausgeben-direkt"
     }
    ],
@@ -20001,7 +20070,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen",
+     "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne"
     }
    ],
@@ -20073,7 +20142,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › 🗑 Verlaufszeile löschen",
+     "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne"
     }
    ],
@@ -20148,7 +20217,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ✎ Menge",
+     "schirm": "matverfolgung",
      "anker": "material-menge-korrigieren"
     }
    ],
@@ -20219,7 +20288,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ↺ Fehlschlag aufheben",
+     "schirm": "matverfolgung",
      "anker": "material-fehlschlag-aufheben"
     }
    ],
@@ -20290,7 +20359,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ⚠ Nicht angekommen (Fehlschlag)",
+     "schirm": "matverfolgung",
      "anker": "material-nicht-angekommen"
     }
    ],
@@ -20361,8 +20430,8 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar (édition rapide d'un champ)",
-     "anker": "material-artikel-modifier"
+     "schirm": "material",
+     "anker": "material"
     }
    ],
    "kontrollen": [
@@ -20393,9 +20462,6 @@
     "spielbar": true
    },
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.inventarFeld : refus",
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
    ]
@@ -20432,7 +20498,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › 🗑 Artikel entfernen",
+     "schirm": "material",
      "anker": "material-artikel-supprimer"
     }
    ],
@@ -20508,7 +20574,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › + Artikel",
+     "schirm": "material",
      "anker": "material-artikel-anlegen"
     }
    ],
@@ -20588,7 +20654,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Mitarbeiter-App › Heute › Sakra-Mappe › Material › Nicht erhalten",
+     "schirm": "ma",
      "anker": "sakra-mappe-material-nicht-erhalten"
     }
    ],
@@ -20620,6 +20686,12 @@
     "spielbar": true
    },
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.nichtErhaltenMelden : refus",
+   "rezept": {
+    "anker": [
+     "sakra-mappe-material-nicht-erhalten"
+    ],
+    "schirm": "ma"
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
    ]
@@ -20725,7 +20797,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator)",
+     "schirm": "matverfolgung",
      "anker": "material-etiketten-qr-einzel"
     }
    ],
@@ -20802,7 +20874,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen",
+     "schirm": "ma",
      "anker": "mitarbeiter-material-zurueck"
     }
    ],
@@ -20875,7 +20947,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-freigeben"
     }
    ],
@@ -20948,7 +21020,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer"
     }
    ],
@@ -21021,7 +21093,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ↺ Storno aufheben",
+     "schirm": "matverfolgung",
      "anker": "material-storno-aufheben"
     }
    ],
@@ -21099,7 +21171,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren",
+     "schirm": "matverfolgung",
      "anker": "material-transferieren"
     }
    ],
@@ -21171,7 +21243,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen",
+     "schirm": "ma",
      "anker": "mitarbeiter-material-uebergabe"
     }
    ],
@@ -21254,7 +21326,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Material-Lage mit Verbrauch",
+     "schirm": "material",
      "anker": "mlv-neu-buchen"
     }
    ],
@@ -21286,6 +21358,12 @@
     "spielbar": true
    },
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.verbrauchBuchen : refus",
+   "rezept": {
+    "anker": [
+     "mlv-neu-buchen"
+    ],
+    "schirm": "material"
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
    ]
@@ -21325,7 +21403,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › colonne Verbrauchsart",
+     "schirm": "material",
      "anker": "material"
     }
    ],
@@ -21395,7 +21473,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Material-Lage mit Verbrauch › Verbrauch widerrufen",
+     "schirm": "material",
      "anker": "material"
     }
    ],
@@ -21470,7 +21548,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden",
+     "schirm": "matverfolgung",
      "anker": "material-verlust-melden"
     }
    ],
@@ -21550,7 +21628,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Vorschläge",
+     "schirm": "matverfolgung",
      "anker": "material-vorschlaege-radar"
     }
    ],
@@ -21727,7 +21805,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren",
+     "schirm": "ma",
      "anker": "schale-glocke-panel"
     }
    ],
@@ -21759,6 +21837,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.ablehnungGrundKorrigieren : refus",
+   "rezept": {
+    "anker": [
+     "schale-glocke-panel"
+    ],
+    "schirm": "ma"
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ]
@@ -21830,6 +21914,11 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.erinnern : refus",
+   "rezept": {
+    "anker": [
+     "schale-glocke-panel"
+    ]
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ]
@@ -21900,6 +21989,11 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.letzteLesemarkierungZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "schale-glocke-panel"
+    ]
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ]
@@ -21969,6 +22063,11 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente notificationsRepository.markAlleGelesen : refus",
+   "rezept": {
+    "anker": [
+     "schale-glocke-panel"
+    ]
+   },
    "nach": [
     "2026-11-30|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
    ]
@@ -22457,7 +22556,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Verlauf › Richtigstellung d'une ligne",
+     "schirm": "verlauf",
      "anker": "teamleiter-verlauf-richtigstellen"
     }
    ],
@@ -22578,7 +22677,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss-storno"
     }
    ],
@@ -22655,7 +22754,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss-storno"
     },
     {
@@ -22820,7 +22919,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss-storno"
     }
    ],
@@ -22900,12 +22999,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss-storno"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-vorschuss-storno"
     }
    ],
@@ -22996,7 +23095,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnen"
     }
    ],
@@ -23079,7 +23178,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Fahrgemeinschaft › Vorschläge",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnen"
     }
    ],
@@ -23179,12 +23278,12 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnen"
     },
     {
      "profil": "gf",
-     "schirm": "Fahrgemeinschaft › Vorschläge",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnen"
     }
    ],
@@ -23258,7 +23357,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-bestaetigung-aufheben"
     }
    ],
@@ -23324,7 +23423,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-bestaetigung-aufheben"
     }
    ],
@@ -23401,12 +23500,12 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-bestaetigung-aufheben"
     },
     {
      "profil": "gf",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-bestaetigung-aufheben"
     }
    ],
@@ -23481,7 +23580,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › 🗑 Löschen",
+     "schirm": "fzliste",
      "anker": "fuhrpark-fahrzeug-loeschen"
     }
    ],
@@ -23547,7 +23646,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Fahrzeugliste › 🗑 Löschen",
+     "schirm": "fzliste",
      "anker": "fuhrpark-fahrzeug-loeschen"
     }
    ],
@@ -23622,12 +23721,12 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › 🗑 Löschen",
+     "schirm": "fzliste",
      "anker": "fuhrpark-fahrzeug-loeschen"
     },
     {
      "profil": "gf",
-     "schirm": "Fahrzeugliste › 🗑 Löschen",
+     "schirm": "fzliste",
      "anker": "fuhrpark-fahrzeug-loeschen"
     }
    ],
@@ -23699,7 +23798,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › 🗑 Periode löschen",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-loeschen"
     }
    ],
@@ -23772,7 +23871,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › 🗑 Periode löschen",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-loeschen"
     },
     {
@@ -23908,7 +24007,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Zuordnung › Historie › 🗑 Periode löschen",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-loeschen"
     }
    ],
@@ -23982,12 +24081,12 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › 🗑 Periode löschen",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-loeschen"
     },
     {
      "profil": "gf",
-     "schirm": "Zuordnung › Historie › 🗑 Periode löschen",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-loeschen"
     }
    ],
@@ -24050,7 +24149,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-decide"
     }
    ],
@@ -24115,7 +24214,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Lohn (automatisch) › Abzüge",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-decide"
     }
    ],
@@ -24192,12 +24291,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-decide"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn (automatisch) › Abzüge",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-decide"
     }
    ],
@@ -24274,7 +24373,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen »)",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-storno"
     }
    ],
@@ -24342,7 +24441,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen »)",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-storno"
     }
    ],
@@ -24421,12 +24520,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen »)",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-storno"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen »)",
+     "schirm": "lohnauto",
      "anker": "lohn-abzuege-kraftstoff-storno"
     }
    ],
@@ -24501,7 +24600,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-entfernen"
     }
    ],
@@ -24575,7 +24674,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-entfernen"
     },
     {
@@ -24713,7 +24812,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-entfernen"
     }
    ],
@@ -24788,12 +24887,12 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-entfernen"
     },
     {
      "profil": "gf",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-entfernen"
     }
    ],
@@ -24875,7 +24974,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -24950,7 +25049,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -25034,12 +25133,12 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -25112,7 +25211,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Journal › ↩ Storno",
+     "schirm": "matverfolgung",
      "anker": "material-storno-position"
     }
    ],
@@ -25179,7 +25278,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "QR-Verfolgung › Übersicht / Journal › ↩ Storno",
+     "schirm": "matverfolgung",
      "anker": "material-storno-position"
     }
    ],
@@ -25255,12 +25354,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Journal › ↩ Storno",
+     "schirm": "matverfolgung",
      "anker": "material-storno-position"
     },
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Übersicht / Journal › ↩ Storno",
+     "schirm": "matverfolgung",
      "anker": "material-storno-position"
     }
    ],
@@ -25334,7 +25433,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › 🗑 Artikel entfernen",
+     "schirm": "material",
      "anker": "material-artikel-supprimer"
     }
    ],
@@ -25408,7 +25507,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › 🗑 Artikel entfernen",
+     "schirm": "material",
      "anker": "material-artikel-supprimer"
     },
     {
@@ -25555,7 +25654,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Material › Bestand & Radar › 🗑 Artikel entfernen",
+     "schirm": "material",
      "anker": "material-artikel-supprimer"
     }
    ],
@@ -25630,12 +25729,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › 🗑 Artikel entfernen",
+     "schirm": "material",
      "anker": "material-artikel-supprimer"
     },
     {
      "profil": "gf",
-     "schirm": "Material › Bestand & Radar › 🗑 Artikel entfernen",
+     "schirm": "material",
      "anker": "material-artikel-supprimer"
     }
    ],
@@ -26780,7 +26879,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-alle-zuruecksetzen"
     }
    ],
@@ -26859,7 +26958,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-alle-zuruecksetzen"
     },
     {
@@ -27014,7 +27113,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-alle-zuruecksetzen"
     }
    ],
@@ -27101,12 +27200,12 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-alle-zuruecksetzen"
     },
     {
      "profil": "gf",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-alle-zuruecksetzen"
     }
    ],
@@ -27179,7 +27278,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung zurücknehmen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.zuruecknehmen"
     }
    ],
@@ -27211,7 +27310,13 @@
    "text": "Rita Falk tente unterkunftEntscheidungRepository.entscheidungZuruecknehmen sans motif : refus (une décision de logement reprise (zurueckgenommen true, motif, auteur) ; le contrat reste, coût et urgence se recalculent)",
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
-   ]
+   ],
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.zuruecknehmen"
+    ],
+    "schirm": "unterkunft"
+   }
   },
   {
    "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
@@ -27253,7 +27358,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung zurücknehmen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.zuruecknehmen"
     },
     {
@@ -27422,7 +27527,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung zurücknehmen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.zuruecknehmen"
     }
    ],
@@ -27457,6 +27562,12 @@
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
    ],
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.zuruecknehmen"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle"
    ]
@@ -27499,12 +27610,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung zurücknehmen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.zuruecknehmen"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Entscheidung › Entscheidung zurücknehmen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.fall.zuruecknehmen"
     }
    ],
@@ -27543,6 +27654,12 @@
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
    ],
+   "rezept": {
+    "anker": [
+     "unterkunft-entscheidung.fall.zuruecknehmen"
+    ],
+    "schirm": "unterkunft"
+   },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle"
    ]
@@ -27571,7 +27688,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-wieder-oeffnen"
     }
    ],
@@ -27646,7 +27763,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-wieder-oeffnen"
     },
     {
@@ -27793,7 +27910,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-wieder-oeffnen"
     }
    ],
@@ -27868,12 +27985,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-wieder-oeffnen"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-wieder-oeffnen"
     }
    ],
@@ -27941,7 +28058,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-korrigieren"
     }
    ],
@@ -28019,7 +28136,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-korrigieren"
     },
     {
@@ -28160,7 +28277,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-korrigieren"
     }
    ],
@@ -28238,12 +28355,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-korrigieren"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-korrigieren"
     }
    ],
@@ -28316,7 +28433,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-faelligkeit-loeschen"
     }
    ],
@@ -28390,7 +28507,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-faelligkeit-loeschen"
     },
     {
@@ -28537,7 +28654,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-faelligkeit-loeschen"
     }
    ],
@@ -28612,12 +28729,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-faelligkeit-loeschen"
     },
     {
      "profil": "gf",
-     "schirm": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-faelligkeit-loeschen"
     }
    ],
@@ -28692,7 +28809,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Verlauf › Richtigstellung d'une ligne",
+     "schirm": "verlauf",
      "anker": "teamleiter-verlauf-richtigstellen"
     }
    ],
@@ -28761,7 +28878,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Verlauf › Richtigstellung d'une ligne",
+     "schirm": "verlauf",
      "anker": "teamleiter-verlauf-richtigstellen"
     }
    ],
@@ -28832,7 +28949,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Verlauf › Richtigstellung d'une ligne",
+     "schirm": "verlauf",
      "anker": "teamleiter-verlauf-richtigstellen"
     }
    ],
@@ -28901,7 +29018,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -28976,7 +29093,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     },
     {
@@ -29107,7 +29224,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -29183,12 +29300,12 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     },
     {
      "profil": "verwaltung",
-     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -29261,7 +29378,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnung-aufheben"
     }
    ],
@@ -29327,7 +29444,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnung-aufheben"
     }
    ],
@@ -29404,12 +29521,12 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnung-aufheben"
     },
     {
      "profil": "gf",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-ablehnung-aufheben"
     }
    ],
@@ -29478,7 +29595,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-papierkorb"
     }
    ],
@@ -29547,7 +29664,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-papierkorb"
     },
     {
@@ -29675,7 +29792,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-papierkorb"
     }
    ],
@@ -29754,12 +29871,12 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-papierkorb"
     },
     {
      "profil": "gf",
-     "schirm": "Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-papierkorb"
     }
    ],
@@ -29850,7 +29967,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -29941,12 +30058,12 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -30021,7 +30138,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ↺ Storno aufheben",
+     "schirm": "matverfolgung",
      "anker": "material-storno-aufheben"
     }
    ],
@@ -30089,7 +30206,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "QR-Verfolgung › Journal › ↺ Storno aufheben",
+     "schirm": "matverfolgung",
      "anker": "material-storno-aufheben"
     }
    ],
@@ -30166,12 +30283,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ↺ Storno aufheben",
+     "schirm": "matverfolgung",
      "anker": "material-storno-aufheben"
     },
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Journal › ↺ Storno aufheben",
+     "schirm": "matverfolgung",
      "anker": "material-storno-aufheben"
     }
    ],
@@ -30236,7 +30353,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch genehmigt › 🔄 Tausch jetzt im Plan eintragen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -30297,7 +30414,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-treffpunkt-aendern"
     }
    ],
@@ -30356,7 +30473,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren)",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-melden-vorschlaege"
     }
    ],
@@ -30413,7 +30530,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+     "schirm": "fzliste",
      "anker": "fuhrpark-verbrauch-einstellungen"
     }
    ],
@@ -30470,7 +30587,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › ✎ Periode bearbeiten",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-bearbeiten"
     }
    ],
@@ -30531,7 +30648,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › ➕ Neue Periode (von–bis)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-periode"
     }
    ],
@@ -30590,7 +30707,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "schirm": "fuel",
      "anker": "kfv-r3"
     }
    ],
@@ -30649,7 +30766,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Automatischer Lohn",
+     "schirm": "lohnauto",
      "anker": "lohn-konfig-auto"
     }
    ],
@@ -30710,7 +30827,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Nachweis",
+     "schirm": "lohnauto",
      "anker": "lohn-nachweis-pdf"
     }
    ],
@@ -30774,7 +30891,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+     "schirm": "lohnauto",
      "anker": "lohnauto"
     }
    ],
@@ -30829,8 +30946,8 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar (édition rapide d'un champ)",
-     "anker": "material-artikel-modifier"
+     "schirm": "material",
+     "anker": "material"
     }
    ],
    "kontrollen": [
@@ -30858,9 +30975,6 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de materialRepository.inventarFeld : R2 : poser mindest 5, puis reposer l'ancienne valeur (1) par la même porte et relire : la table montre mindest 1 (eingabe = l'ancienne valeur)",
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle"
    ]
@@ -30895,7 +31009,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Vorschläge",
+     "schirm": "matverfolgung",
      "anker": "material-vorschlaege-radar"
     }
    ],
@@ -30953,7 +31067,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Aufgabe anlegen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.aufgabe"
     }
    ],
@@ -31009,7 +31123,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Wirtschaft › Befunde und Aufgaben › Abschließen",
+     "schirm": "defizit",
      "anker": "wirtschaft.befund.abschliessen"
     }
    ],
@@ -31068,7 +31182,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Statistik › Kosten-Zuordnung",
+     "schirm": "statzuord",
      "anker": "statistiker-vorschlag-entscheiden"
     }
    ],
@@ -31129,7 +31243,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.parameter.bestaetigen"
     }
    ],
@@ -31185,7 +31299,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Regeln",
+     "schirm": "unterkunft",
      "anker": "unterkunft-regeln"
     }
    ],
@@ -31301,7 +31415,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-anlegen"
     }
    ],
@@ -31360,7 +31474,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-beenden"
     }
    ],
@@ -31422,7 +31536,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
@@ -31484,7 +31598,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -31543,7 +31657,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub genehmigen",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -31610,7 +31724,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-entfernen"
     }
    ],
@@ -31678,7 +31792,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -31739,7 +31853,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-tankbeleg-papierkorb"
     }
    ],
@@ -31799,7 +31913,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-freigeben",
      "zustand": "l'état d'avant le passage"
     }
@@ -31860,7 +31974,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer",
      "zustand": "l'état d'avant le passage"
     }
@@ -31926,7 +32040,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren",
+     "schirm": "matverfolgung",
      "anker": "material-transferieren",
      "zustand": "l'état d'avant le passage"
     }

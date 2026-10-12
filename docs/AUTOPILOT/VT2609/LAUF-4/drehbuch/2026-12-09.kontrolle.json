@@ -41,7 +41,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Neue Mappe anlegen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.anlegen"
     },
     {
@@ -178,7 +178,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Qualität › Audit-Mappe › Neue Mappe anlegen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.anlegen"
     }
    ],
@@ -213,6 +213,12 @@
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],
+   "rezept": {
+    "anker": [
+     "auditmappe.anlegen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle"
    ]
@@ -251,12 +257,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Neue Mappe anlegen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.anlegen"
     },
     {
      "profil": "gf",
-     "schirm": "Qualität › Audit-Mappe › Neue Mappe anlegen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.anlegen"
     }
    ],
@@ -322,7 +328,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.glied.setzen"
     }
    ],
@@ -387,7 +393,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.glied.setzen"
     },
     {
@@ -510,7 +516,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.glied.setzen"
     }
    ],
@@ -542,6 +548,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.befundSetzen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
    ]
@@ -587,12 +599,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.glied.setzen"
     },
     {
      "profil": "gf",
-     "schirm": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.glied.setzen"
     }
    ],
@@ -628,6 +640,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.befundSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
    ]
@@ -677,7 +695,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern",
+     "schirm": "auditmappe",
      "anker": "auditmappe.gleis.speichern"
     },
     {
@@ -818,7 +836,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern",
+     "schirm": "auditmappe",
      "anker": "auditmappe.gleis.speichern"
     }
    ],
@@ -850,6 +868,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.gleisSetzen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
    ]
@@ -897,12 +921,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern",
+     "schirm": "auditmappe",
      "anker": "auditmappe.gleis.speichern"
     },
     {
      "profil": "gf",
-     "schirm": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern",
+     "schirm": "auditmappe",
      "anker": "auditmappe.gleis.speichern"
     }
    ],
@@ -938,6 +962,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.gleisSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
    ]
@@ -1005,7 +1035,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.ziehen"
     },
     {
@@ -1167,7 +1197,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.ziehen"
     }
    ],
@@ -1202,6 +1232,12 @@
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],
+   "rezept": {
+    "anker": [
+     "auditmappe.ziehen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
    ]
@@ -1258,12 +1294,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.ziehen"
     },
     {
      "profil": "gf",
-     "schirm": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.ziehen"
     }
    ],
@@ -1302,6 +1338,12 @@
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],
+   "rezept": {
+    "anker": [
+     "auditmappe.ziehen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle"
    ]
@@ -1378,7 +1420,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Neue Mappe anlegen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.anlegen"
     }
    ],
@@ -1413,6 +1455,12 @@
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],
+   "rezept": {
+    "anker": [
+     "auditmappe.anlegen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
    ]
@@ -1444,7 +1492,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.glied.setzen"
     }
    ],
@@ -1476,6 +1524,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.befundSetzen : refus",
+   "rezept": {
+    "anker": [
+     "auditmappe.glied.setzen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
    ]
@@ -1517,7 +1571,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern",
+     "schirm": "auditmappe",
      "anker": "auditmappe.gleis.speichern"
     }
    ],
@@ -1549,6 +1603,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.gleisSetzen : refus",
+   "rezept": {
+    "anker": [
+     "auditmappe.gleis.speichern"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
    ]
@@ -1608,7 +1668,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.ziehen"
     }
    ],
@@ -1643,6 +1703,12 @@
    "funktion": [
     "U|audit-mappe|amp-r2"
    ],
+   "rezept": {
+    "anker": [
+     "auditmappe.ziehen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
    ]
@@ -1670,7 +1736,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.wiederherstellen"
     }
    ],
@@ -1702,6 +1768,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.wiederherstellen : refus",
+   "rezept": {
+    "anker": [
+     "auditmappe.wiederherstellen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
    ]
@@ -1730,7 +1802,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.zurueckziehen"
     }
    ],
@@ -1762,6 +1834,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement, droit retiré dans la même session, tente auditMappeRepository.zurueckziehen : refus",
+   "rezept": {
+    "anker": [
+     "auditmappe.zurueckziehen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
    ]
@@ -1836,7 +1914,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Neue Mappe anlegen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.anlegen"
     }
    ],
@@ -1897,7 +1975,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.glied.setzen"
     }
    ],
@@ -1965,7 +2043,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern",
+     "schirm": "auditmappe",
      "anker": "auditmappe.gleis.speichern"
     }
    ],
@@ -2051,7 +2129,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.ziehen"
     }
    ],
@@ -2109,7 +2187,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.zurueckziehen"
     }
    ],
@@ -2160,7 +2238,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.wiederherstellen"
     }
    ],
@@ -2214,7 +2292,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.zurueckziehen"
     }
    ],
@@ -2243,7 +2321,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement tente auditMappeRepository.zurueckziehen sans motif : refus (le retrait d'une Audit-Mappe ouverte avec son motif (zurueckgezogen : am, von, grund) ; la Mappe reste lisible, garde ses versions et n'accepte plus d'écriture)"
+   "text": "Qualitätsmanagement tente auditMappeRepository.zurueckziehen sans motif : refus (le retrait d'une Audit-Mappe ouverte avec son motif (zurueckgezogen : am, von, grund) ; la Mappe reste lisible, garde ses versions et n'accepte plus d'écriture)",
+   "rezept": {
+    "anker": [
+     "auditmappe.zurueckziehen"
+    ],
+    "schirm": "auditmappe"
+   }
   },
   {
    "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
@@ -2277,7 +2361,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.zurueckziehen"
     },
     {
@@ -2419,7 +2503,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.zurueckziehen"
     }
    ],
@@ -2451,6 +2535,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.zurueckziehen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "auditmappe.zurueckziehen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle"
    ]
@@ -2493,12 +2583,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.zurueckziehen"
     },
     {
      "profil": "gf",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückziehen (avec motif)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.zurueckziehen"
     }
    ],
@@ -2534,6 +2624,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.zurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "auditmappe.zurueckziehen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle"
    ]
@@ -2569,7 +2665,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.wiederherstellen"
     },
     {
@@ -2707,7 +2803,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.wiederherstellen"
     }
    ],
@@ -2739,6 +2835,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente auditMappeRepository.wiederherstellen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "auditmappe.wiederherstellen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle"
    ]
@@ -2780,12 +2882,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.wiederherstellen"
     },
     {
      "profil": "gf",
-     "schirm": "Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.wiederherstellen"
     }
    ],
@@ -2821,6 +2923,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit auditMappeRepository.wiederherstellen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "auditmappe.wiederherstellen"
+    ],
+    "schirm": "auditmappe"
+   },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle"
    ]
@@ -2850,7 +2958,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › maillon › état (von Hand)",
+     "schirm": "auditmappe",
      "anker": "auditmappe.glied.setzen"
     }
    ],
@@ -2910,7 +3018,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern",
+     "schirm": "auditmappe",
      "anker": "auditmappe.gleis.speichern"
     }
    ],
@@ -2993,7 +3101,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Qualität › Audit-Mappe › Umfang › Stichprobe ziehen",
+     "schirm": "auditmappe",
      "anker": "auditmappe.ziehen"
     }
    ],

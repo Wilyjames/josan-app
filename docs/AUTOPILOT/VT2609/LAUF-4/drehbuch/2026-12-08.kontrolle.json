@@ -28,7 +28,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-schliessen"
     }
    ],
@@ -61,7 +61,13 @@
    "text": "MISSING REASON (G0) de lehrenRepository.lehreSchliessen : G0 contredit par la source : sans motif la porte refuse la clôture, la carte exige aussi le motif (boîte frage, champ Pflicht)",
    "funktion": [
     "U|erfahrung-karte|erf-r4"
-   ]
+   ],
+   "rezept": {
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "schirm": "ln"
+   }
   },
   {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
@@ -104,7 +110,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-schliessen"
     },
     {
@@ -238,7 +244,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-schliessen"
     }
    ],
@@ -273,6 +279,12 @@
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
+   "rezept": {
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
    ]
@@ -316,12 +328,12 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-schliessen"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-schliessen"
     }
    ],
@@ -360,6 +372,12 @@
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
+   "rezept": {
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle"
    ]
@@ -414,7 +432,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern"
     },
     {
@@ -558,7 +576,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern"
     }
    ],
@@ -593,6 +611,12 @@
    "funktion": [
     "U|erfahrung-karte|erf-r3"
    ],
+   "rezept": {
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle"
    ]
@@ -643,12 +667,12 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern"
     }
    ],
@@ -1056,7 +1080,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-schliessen"
     }
    ],
@@ -1092,6 +1116,12 @@
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
+   "rezept": {
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
    ]
@@ -1138,7 +1168,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern"
     }
    ],
@@ -1174,6 +1204,12 @@
    "funktion": [
     "U|erfahrung-karte|erf-r3"
    ],
+   "rezept": {
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
    ]
@@ -1211,7 +1247,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen"
     }
    ],
@@ -1247,6 +1283,12 @@
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
+   "rezept": {
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
    ]
@@ -1374,7 +1416,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht"
     }
    ],
@@ -1445,7 +1487,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Berichte › 🗂 Archivieren",
+     "schirm": "berichte",
      "anker": "chefin-bericht-archivieren"
     }
    ],
@@ -1517,7 +1559,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli)",
+     "schirm": "koord",
      "anker": "bericht-leser"
     }
    ],
@@ -1553,6 +1595,12 @@
     "BE|teamleiter|teamleiter-berichte-lesen",
     "BE|gf|chefin-bericht-lesen"
    ],
+   "rezept": {
+    "anker": [
+     "bericht-leser"
+    ],
+    "schirm": "koord"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -1588,7 +1636,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Berichte › 🗑 Bericht löschen",
+     "schirm": "berichte",
      "anker": "chefin-bericht-loeschen"
     }
    ],
@@ -1666,7 +1714,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Bericht an die Leitung › ＋ Bericht",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht"
     }
    ],
@@ -1739,7 +1787,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung",
+     "schirm": "koord",
      "anker": "bericht-leser-status-in_bearbeitung"
     }
    ],
@@ -1775,6 +1823,12 @@
     "BE|teamleiter|teamleiter-berichte-lesen",
     "BE|gf|chefin-bericht-lesen"
    ],
+   "rezept": {
+    "anker": [
+     "bericht-leser-status-in_bearbeitung"
+    ],
+    "schirm": "koord"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -1811,7 +1865,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Berichte › Archiv › Bericht wiederherstellen",
+     "schirm": "berichte",
      "anker": "chefin-bericht-wiederherstellen"
     }
    ],
@@ -1956,7 +2010,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report)",
+     "schirm": "entscheidungen",
      "anker": "dossier.tor"
     }
    ],
@@ -1988,6 +2042,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungAufschubZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "dossier.tor"
+    ],
+    "schirm": "entscheidungen"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -2030,7 +2090,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen",
+     "schirm": "entscheidungen",
      "anker": "dossier.tor"
     }
    ],
@@ -2062,6 +2122,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungSchliessen : refus",
+   "rezept": {
+    "anker": [
+     "dossier.tor"
+    ],
+    "schirm": "entscheidungen"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -2105,7 +2171,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Aufschieben bis …",
+     "schirm": "entscheidungen",
      "anker": "dossier.tor"
     }
    ],
@@ -2137,6 +2203,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungVertagen : refus",
+   "rezept": {
+    "anker": [
+     "dossier.tor"
+    ],
+    "schirm": "entscheidungen"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -2173,7 +2245,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen",
+     "schirm": "entscheidungen",
      "anker": "dossier.tor"
     }
    ],
@@ -2205,6 +2277,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "dossier.tor"
+    ],
+    "schirm": "entscheidungen"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -2240,7 +2318,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben › 🗑 (corbeille d'une tâche)",
+     "schirm": "todosall",
      "anker": "teamleiter-aufgabe-loeschen"
     }
    ],
@@ -2311,7 +2389,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben › 💬 Kommentare",
+     "schirm": "todosall",
      "anker": "teamleiter-aufgabe-kommentare"
     }
    ],
@@ -2381,7 +2459,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Organisation vorschlagen (Frist)",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-meine-aufgaben"
     }
    ],
@@ -2450,7 +2528,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Überwachung › Organisation akzeptieren",
+     "schirm": "ueberwachung",
      "anker": "teamleiter-aufgabe-organisation"
     }
    ],
@@ -2521,7 +2599,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Überwachung › Organisation zurücknehmen",
+     "schirm": "ueberwachung",
      "anker": "chefin-organisation-zuruecknehmen"
     }
    ],
@@ -2593,7 +2671,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben › Prüfung aufheben",
+     "schirm": "todosall",
      "anker": "chefin-pruefung-aufheben"
     }
    ],
@@ -2673,7 +2751,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben › ＋ Aufgabe zuweisen",
+     "schirm": "todosall",
      "anker": "teamleiter-aufgabe-zuweisen"
     }
    ],
@@ -2745,7 +2823,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › ✓ Erledigt",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-meine-aufgaben"
     }
    ],
@@ -2819,7 +2897,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Ziele & Bericht › Rückmeldung",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht"
     }
    ],
@@ -2891,7 +2969,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)",
+     "schirm": "ziele",
      "anker": "teamleiter-ziel-pruefung"
     }
    ],
@@ -3163,7 +3241,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-schliessen"
     }
    ],
@@ -3232,7 +3310,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern"
     }
    ],
@@ -3348,7 +3426,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen"
     }
    ],
@@ -3468,7 +3546,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen"
     }
    ],
@@ -3501,7 +3579,13 @@
    "text": "MISSING REASON (G0) de lehrenRepository.lehreWiederoeffnen : G0 contredit par la source : sans motif la porte refuse la réouverture, la carte exige aussi le motif (boîte frage, champ Pflicht)",
    "funktion": [
     "U|erfahrung-karte|erf-r4"
-   ]
+   ],
+   "rezept": {
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "schirm": "ln"
+   }
   },
   {
    "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
@@ -3544,7 +3628,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen"
     },
     {
@@ -3690,7 +3774,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen"
     }
    ],
@@ -3725,6 +3809,12 @@
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
+   "rezept": {
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
    ]
@@ -3768,12 +3858,12 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen"
     }
    ],
@@ -3812,6 +3902,12 @@
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
+   "rezept": {
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle"
    ]
@@ -4276,7 +4372,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
+     "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen"
     }
    ],
@@ -4336,7 +4432,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern",
      "zustand": "l'état d'avant le passage"
     }

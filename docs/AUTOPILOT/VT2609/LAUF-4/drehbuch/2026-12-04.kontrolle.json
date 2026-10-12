@@ -43,7 +43,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.bestaetigen"
     },
     {
@@ -186,7 +186,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.bestaetigen"
     }
    ],
@@ -221,6 +221,12 @@
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlag.bestaetigen"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle"
    ]
@@ -261,12 +267,12 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.bestaetigen"
     },
     {
      "profil": "gf",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.bestaetigen"
     }
    ],
@@ -712,7 +718,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › ✦ Vorschläge suchen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlaege.suchen"
     },
     {
@@ -864,7 +870,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Datencenter › Zu klären › ✦ Vorschläge suchen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlaege.suchen"
     }
    ],
@@ -899,6 +905,12 @@
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlaege.suchen"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle"
    ]
@@ -948,12 +960,12 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › ✦ Vorschläge suchen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlaege.suchen"
     },
     {
      "profil": "gf",
-     "schirm": "Datencenter › Zu klären › ✦ Vorschläge suchen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlaege.suchen"
     }
    ],
@@ -1037,7 +1049,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "App Mitarbeiter › Meine Erklärungen (Anträge)",
+     "schirm": "ma",
      "anker": "ma.nk-erklaerung-senden"
     },
     {
@@ -1199,7 +1211,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "App Mitarbeiter › Meine Erklärungen (Anträge)",
+     "schirm": "ma",
      "anker": "ma.nk-erklaerung-senden"
     }
    ],
@@ -1231,6 +1243,12 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente nichtkonformitaetenRepository.erklaerungAbgeben : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "ma.nk-erklaerung-senden"
+    ],
+    "schirm": "ma"
+   },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
    ]
@@ -1275,12 +1293,12 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "App Mitarbeiter › Meine Erklärungen (Anträge)",
+     "schirm": "ma",
      "anker": "ma.nk-erklaerung-senden"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "App Mitarbeiter › Meine Erklärungen (Anträge)",
+     "schirm": "ma",
      "anker": "ma.nk-erklaerung-senden"
     }
    ],
@@ -1316,6 +1334,12 @@
     "spielbar": true
    },
    "text": "mitarbeiter, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erklaerungAbgeben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "ma.nk-erklaerung-senden"
+    ],
+    "schirm": "ma"
+   },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
    ]
@@ -1367,7 +1391,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.massnahme"
     },
     {
@@ -1521,7 +1545,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.massnahme"
     }
    ],
@@ -1598,12 +1622,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.massnahme"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.massnahme"
     }
    ],
@@ -1680,7 +1704,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-nachtrag"
     }
    ],
@@ -1710,7 +1734,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de zeitbefundRepository.abrechnungNachtragen : G0 selon le code, mais la source le contredit nettement : abrechnungNachtragen exige DEUX motifs distincts, le fait du terrain (text, via abrechnungFehler) ET le pourquoi après la clôture (grund, sa propre constante NACHTRAG_OHNE_GRUND) ; sans grund, refus avant même d'interroger le mois"
+   "text": "MISSING REASON (G0) de zeitbefundRepository.abrechnungNachtragen : G0 selon le code, mais la source le contredit nettement : abrechnungNachtragen exige DEUX motifs distincts, le fait du terrain (text, via abrechnungFehler) ET le pourquoi après la clôture (grund, sa propre constante NACHTRAG_OHNE_GRUND) ; sans grund, refus avant même d'interroger le mois",
+   "rezept": {
+    "anker": [
+     "ze-abr-nachtrag"
+    ],
+    "schirm": "lohnmonat"
+   }
   },
   {
    "id": "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
@@ -1770,7 +1800,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-nachtrag"
     },
     {
@@ -1927,7 +1957,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-nachtrag"
     }
    ],
@@ -1959,6 +1989,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abrechnungNachtragen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "ze-abr-nachtrag"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
    ]
@@ -2017,12 +2053,12 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-nachtrag"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-nachtrag"
     }
    ],
@@ -2102,7 +2138,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-gesehen"
     },
     {
@@ -2246,7 +2282,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-gesehen"
     }
    ],
@@ -2278,6 +2314,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.korrekturAlsGelesen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "ze-abr-gesehen"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle"
    ]
@@ -2320,12 +2362,12 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-gesehen"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-gesehen"
     }
    ],
@@ -2523,7 +2565,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Baustellen-Postfach › Foto hinzufügen",
+     "schirm": "postfach",
      "anker": "einsatzleiter-postfach-foto"
     }
    ],
@@ -2588,7 +2630,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Baustellen-Postfach › 🗑 Foto entfernen",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -2659,7 +2701,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Baustellen-Postfach › Foto in ein anderes Postfach verschieben",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -2721,7 +2763,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Baustellen-Postfach › Papierkorb › Foto wiederherstellen",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -2793,7 +2835,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Datencenter › ✕ Stand entfernen",
+     "schirm": "datencenter",
      "anker": "datencenter"
     }
    ],
@@ -2863,7 +2905,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz)",
+     "schirm": "datencenter",
      "anker": "verwaltung-datencenter-pruefen"
     }
    ],
@@ -2940,7 +2982,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Datencenter › tableau des pièces (tri, renommer, corbeille)",
+     "schirm": "datencenter",
      "anker": "datencenter"
     }
    ],
@@ -3009,7 +3051,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Datencenter › Dokument prüfen › 📨 Dokument anfordern",
+     "schirm": "datencenter",
      "anker": "verwaltung-datencenter-anfordern"
     }
    ],
@@ -3084,7 +3126,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Datencenter › Nachweis-Paket › vorbereiten",
+     "schirm": "datencenter",
      "anker": "datencenter.nachweis-paket.vorbereiten"
     }
    ],
@@ -3119,6 +3161,12 @@
    "funktion": [
     "U|datencenter-nachweis-paket|dcnp-r1"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.nachweis-paket.vorbereiten"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -3393,7 +3441,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.bestaetigen"
     }
    ],
@@ -3428,6 +3476,12 @@
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlag.bestaetigen"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -3465,7 +3519,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.verwerfen"
     }
    ],
@@ -3500,6 +3554,12 @@
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlag.verwerfen"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -3614,7 +3674,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Datencenter › Zu klären › ✦ Vorschläge suchen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlaege.suchen"
     }
    ],
@@ -3649,6 +3709,12 @@
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r1"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlaege.suchen"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -3835,7 +3901,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-hochladen"
     }
    ],
@@ -3906,7 +3972,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-entfernen"
     }
    ],
@@ -3977,7 +4043,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen",
+     "schirm": "ln",
      "anker": "ln-postfach.annehmen"
     }
    ],
@@ -4012,6 +4078,12 @@
    "funktion": [
     "U|ln-postfach|lnp-r4"
    ],
+   "rezept": {
+    "anker": [
+     "ln-postfach.annehmen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4152,6 +4224,11 @@
     "spielbar": true
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.exportieren : refus",
+   "rezept": {
+    "anker": [
+     "dokument.pdf"
+    ]
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4180,7 +4257,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben)",
+     "schirm": "ln",
      "anker": "dokument.freigeben"
     }
    ],
@@ -4216,6 +4293,12 @@
     "U|dokument-ansicht|dokument-ansicht-r8",
     "U|dokument-ansicht|dokument-ansicht-r21"
    ],
+   "rezept": {
+    "anker": [
+     "dokument.freigeben"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4254,7 +4337,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern)",
+     "schirm": "plan",
      "anker": "dokument.korrektur-anfordern"
     }
    ],
@@ -4290,6 +4373,12 @@
     "U|dokument-ansicht|dokument-ansicht-r12",
     "U|dokument-ansicht|dokument-ansicht-r26"
    ],
+   "rezept": {
+    "anker": [
+     "dokument.korrektur-anfordern"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4339,7 +4428,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Dokument-Ansicht › Bearbeiten (LNW bearbeiten) › Speichern",
+     "schirm": "ln",
      "anker": "lnw-bearbeiten.speichern"
     }
    ],
@@ -4378,6 +4467,12 @@
     "U|dokument-ansicht|dokument-ansicht-r9",
     "U|dokument-ansicht|dokument-ansicht-r22"
    ],
+   "rezept": {
+    "anker": [
+     "lnw-bearbeiten.speichern"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4428,7 +4523,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen",
+     "schirm": "ln",
      "anker": "lnw.schirm"
     }
    ],
@@ -4464,6 +4559,12 @@
     "U|baustellen-checkliste|baustellen-checkliste-r7",
     "U|lnw-vorbereitung|lnw-vorbereitung-r4"
    ],
+   "rezept": {
+    "anker": [
+     "lnw.schirm"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4500,7 +4601,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen",
+     "schirm": "ln",
      "anker": "ln-postfach.papier-anlegen"
     }
    ],
@@ -4536,6 +4637,12 @@
     "U|ln-postfach|lnp-r3",
     "U|ln-postfach|lnp-r9"
    ],
+   "rezept": {
+    "anker": [
+     "ln-postfach.papier-anlegen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4569,7 +4676,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Akte › Dokument-Ansicht › Rückgabe hinterlegen",
+     "schirm": "plan",
      "anker": "dokument.rueckgabe-waehlen"
     }
    ],
@@ -4601,6 +4708,12 @@
     "spielbar": true
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente dokumentAblage.rueckgabe : refus",
+   "rezept": {
+    "anker": [
+     "dokument.rueckgabe-waehlen"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4704,7 +4817,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Akte › Dokument-Ansicht › Neue Version anlegen",
+     "schirm": "plan",
      "anker": "dokument.neue-version"
     }
    ],
@@ -4739,6 +4852,12 @@
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
    ],
+   "rezept": {
+    "anker": [
+     "dokument.neue-version"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4784,7 +4903,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen",
+     "schirm": "ln",
      "anker": "ln-postfach.zu-speichern"
     }
    ],
@@ -4821,6 +4940,12 @@
     "U|ln-postfach|lnp-r4",
     "U|ln-postfach|lnp-r9"
    ],
+   "rezept": {
+    "anker": [
+     "ln-postfach.zu-speichern"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4858,7 +4983,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Akte › Dokument-Ansicht › Als gesendet markieren",
+     "schirm": "plan",
      "anker": "dokument.versenden"
     }
    ],
@@ -4893,6 +5018,12 @@
    "funktion": [
     "U|dokument-ansicht|dokument-ansicht-r15"
    ],
+   "rezept": {
+    "anker": [
+     "dokument.versenden"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -4936,7 +5067,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Zuordnung manuelle (période ajustée à la main)",
+     "schirm": "ln",
      "anker": "lnb-box-manuell"
     }
    ],
@@ -5017,7 +5148,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -5098,7 +5229,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Uploader lui-même un LN (3ᵉ source)",
+     "schirm": "ln",
      "anker": "lnb-ln-hochladen"
     }
    ],
@@ -5171,7 +5302,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Zuordnung aufheben",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -5244,7 +5375,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Tankbeleg-Datei entfernen",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -5329,7 +5460,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Zuordnen (Zeitraum / A-Nr)",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -5400,7 +5531,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Ausnahme nennen",
+     "schirm": "ln",
      "anker": "ln-postfach.ausnahme-setzen"
     }
    ],
@@ -5432,6 +5563,12 @@
     "spielbar": true
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.ausnahmeSetzen : refus",
+   "rezept": {
+    "anker": [
+     "ln-postfach.ausnahme-setzen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -5468,7 +5605,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen",
+     "schirm": "ln",
      "anker": "ln-postfach.ausnahme-zuruecknehmen"
     }
    ],
@@ -5500,6 +5637,12 @@
     "spielbar": true
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.ausnahmeZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "ln-postfach.ausnahme-zuruecknehmen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -5538,7 +5681,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Erwartung bestätigen",
+     "schirm": "ln",
      "anker": "lnp-r7"
     }
    ],
@@ -5609,7 +5752,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Bestätigung zurücknehmen",
+     "schirm": "ln",
      "anker": "lnp-r7"
     }
    ],
@@ -5680,7 +5823,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen",
+     "schirm": "ln",
      "anker": "ln-postfach.kw-oeffnen"
     }
    ],
@@ -5712,6 +5855,12 @@
     "spielbar": true
    },
    "text": "Carla Ihde, droit retiré dans la même session, tente lnPostfachRepository.kwOeffnen : refus",
+   "rezept": {
+    "anker": [
+     "ln-postfach.kw-oeffnen"
+    ],
+    "schirm": "ln"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|dateien|lnb#kontrolle"
    ]
@@ -5750,7 +5899,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Woche abschließen",
+     "schirm": "ln",
      "anker": "lnp-r5"
     }
    ],
@@ -5822,7 +5971,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Zu tun › Priorität",
+     "schirm": "ln",
      "anker": "lnp-r8"
     }
    ],
@@ -5894,7 +6043,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Zuordnung aufheben",
+     "schirm": "ln",
      "anker": "lnb-rechnung-manuel-zeitraum-anr"
     }
    ],
@@ -5976,7 +6125,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum",
+     "schirm": "ln",
      "anker": "lnb-rechnung-manuel-zeitraum-anr"
     }
    ],
@@ -6192,7 +6341,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erfassen"
     }
    ],
@@ -6224,6 +6373,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente nichtkonformitaetenRepository.erfassen : refus",
+   "rezept": {
+    "anker": [
+     "nk.geste.erfassen"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle"
    ]
@@ -6263,7 +6418,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "App Mitarbeiter › Meine Erklärungen (Anträge)",
+     "schirm": "ma",
      "anker": "ma.nk-erklaerung-senden"
     }
    ],
@@ -6295,6 +6450,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente nichtkonformitaetenRepository.erklaerungAbgeben : refus",
+   "rezept": {
+    "anker": [
+     "ma.nk-erklaerung-senden"
+    ],
+    "schirm": "ma"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|nichtkonformitaet_melden|einsatzleiter#kontrolle"
    ]
@@ -6437,7 +6598,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-nachtrag"
     }
    ],
@@ -6469,6 +6630,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abrechnungNachtragen : refus",
+   "rezept": {
+    "anker": [
+     "ze-abr-nachtrag"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -6522,7 +6689,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-speichern"
     }
    ],
@@ -6554,6 +6721,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abrechnungSetzen : refus",
+   "rezept": {
+    "anker": [
+     "ze-abr-speichern"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -6592,7 +6765,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-zurueck"
     }
    ],
@@ -6624,6 +6797,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abrechnungZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "ze-abr-zurueck"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -6660,7 +6839,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-abwesenheit"
     }
    ],
@@ -6692,6 +6871,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abwesenheitEintragen : refus",
+   "rezept": {
+    "anker": [
+     "ze-abwesenheit"
+    ],
+    "schirm": "abwesenheit"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -6721,7 +6906,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -6753,6 +6938,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.abwesenheitZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "abwesenheit"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -6800,7 +6991,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-durch-wahl"
     }
    ],
@@ -6832,6 +7023,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.durchfuehrungSetzen : refus",
+   "rezept": {
+    "anker": [
+     "ze-durch-wahl"
+    ],
+    "schirm": "durchfuehrung"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -6877,7 +7074,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-ist-speichern"
     }
    ],
@@ -6909,6 +7106,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.istSetzen : refus",
+   "rezept": {
+    "anker": [
+     "ze-ist-speichern"
+    ],
+    "schirm": "durchfuehrung"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -6975,7 +7178,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-nach-plan"
     }
    ],
@@ -7007,6 +7210,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.kastenNachPlan : refus",
+   "rezept": {
+    "anker": [
+     "ze-nach-plan"
+    ],
+    "schirm": "durchfuehrung"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -7051,7 +7260,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -7083,6 +7292,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.kastenNachPlanZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "durchfuehrung"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -7121,7 +7336,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-gesehen"
     }
    ],
@@ -7153,6 +7368,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.korrekturAlsGelesen : refus",
+   "rezept": {
+    "anker": [
+     "ze-abr-gesehen"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -7202,7 +7423,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-korrektur"
     }
    ],
@@ -7234,6 +7455,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.korrigieren : refus",
+   "rezept": {
+    "anker": [
+     "ze-korrektur"
+    ],
+    "schirm": "durchfuehrung"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -7278,7 +7505,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Mappe (App Mitarbeiter) › Zeiterfassung — mein Team",
+     "schirm": "ma",
      "anker": "ze-praesenz-wahl"
     }
    ],
@@ -7310,6 +7537,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.melden : refus",
+   "rezept": {
+    "anker": [
+     "ze-praesenz-wahl"
+    ],
+    "schirm": "ma"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -7352,7 +7585,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-praesenz-wahl"
     }
    ],
@@ -7384,6 +7617,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.qualifizieren : refus",
+   "rezept": {
+    "anker": [
+     "ze-praesenz-wahl"
+    ],
+    "schirm": "durchfuehrung"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -7424,7 +7663,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -7456,6 +7695,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente zeitbefundRepository.qualifizierungZuruecknehmen : refus",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "durchfuehrung"
+   },
    "nach": [
     "2026-12-04|master|rechte-entzug|zeitbefund|einsatzleiter#kontrolle"
    ]
@@ -7542,7 +7787,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Mitteilungen › Schwarzes Brett › ✎ Ändern",
+     "schirm": "msgs",
      "anker": "pm-aushang-suivi"
     }
    ],
@@ -7598,7 +7843,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Chat › Schwarzes Brett (gelesen & verstanden ✓)",
+     "schirm": "ma",
      "anker": "mitarbeiter-schwarzes-brett"
     }
    ],
@@ -7658,7 +7903,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Mitteilungen › Schwarzes Brett › Veröffentlichen",
+     "schirm": "msgs",
      "anker": "pm-aushang-veroeffentlichen"
     }
    ],
@@ -7718,7 +7963,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Vorschuss › Genehmigen / Ablehnen",
+     "schirm": "antr",
      "anker": "chefin-vorschuss"
     }
    ],
@@ -7781,7 +8026,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Anträge › 💶 Vorschuss beantragen (et 🔄 Schicht-Tausch beantragen)",
+     "schirm": "ma",
      "anker": "mitarbeiter-vorschuss"
     }
    ],
@@ -7838,7 +8083,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Anträge › 📍 Check-in « Ich bin vor Ort »",
+     "schirm": "ma",
      "anker": "mitarbeiter-checkin"
     }
    ],
@@ -7894,7 +8139,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Anträge › Antwort sur une demande de Tausch (✓ Ich tausche mit dir)",
+     "schirm": "ma",
      "anker": "mitarbeiter-tausch-antwort"
     }
    ],
@@ -7949,7 +8194,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch genehmigt › 🔄 Tausch jetzt im Plan eintragen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -8034,7 +8279,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen",
+     "schirm": "ma",
      "anker": "mitarbeiter-schicht-bestaetigen"
     }
    ],
@@ -8090,7 +8335,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Kasten › dupliquer",
+     "schirm": "plan",
      "anker": "einsatzleiter-plan-kasten-dupliquer"
     }
    ],
@@ -8170,7 +8415,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter › Plan › Wochenplan bestätigen",
+     "schirm": "ma",
      "anker": "mitarbeiter-ganze-woche"
     }
    ],
@@ -8303,7 +8548,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Bestätigungen › Unbestätigt-Board › Rückmeldung erfassen",
+     "schirm": "unbest",
      "anker": "einsatzleiter-unbest-rueckmeldung-erfassen"
     }
    ],
@@ -8360,7 +8605,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Bestätigungen › Unbestätigt-Board › ⏰ Alle erinnern",
+     "schirm": "unbest",
      "anker": "einsatzleiter-unbest-erinnern"
     }
    ],
@@ -8423,7 +8668,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Bestätigungen › Planungs-Fall › ✓ Als entschieden markieren",
+     "schirm": "unbest",
      "anker": "einsatzleiter-unbest-fall-erledigt"
     }
    ],
@@ -8481,7 +8726,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Bestätigungen › Unbestätigt-Board › ✓ Validieren & übernehmen",
+     "schirm": "unbest",
      "anker": "einsatzleiter-unbest-valider"
     }
    ],
@@ -8535,7 +8780,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Chat › Schichten › fil ouvert (lecture automatique à l'ouverture)",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -8589,7 +8834,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Kasten dupliquer",
+     "schirm": "plan",
      "anker": "einsatzleiter-plan-kasten-dupliquer"
     }
    ],
@@ -8646,7 +8891,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min)",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -8710,7 +8955,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Chat › Schichten › fil de la Baustelle › ➤ Senden",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -8766,7 +9011,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Konflikte (PlanKonflikte) › meine nehmen / die andere behalten",
+     "schirm": "plan",
      "anker": "plan-konflikt-0-nimm-meins"
     }
    ],
@@ -8817,7 +9062,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › pastille de présence du Kasten ouvert",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -8867,7 +9112,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › changement de semaine ou sortie de l'écran (la pastille part)",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -8918,7 +9163,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › fermeture ou rechargement de la page (dernier souffle de la sauvegarde)",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -8979,7 +9224,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › liste des semaines (WeekPicker, enregistrement complet)",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -9030,7 +9275,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › enregistrement complet (persistAll) de la semaine",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -9081,7 +9326,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › sauvegarde automatique de la semaine (Kasten posé, nommé, équipe, jour désactivé, copie de semaine)",
+     "schirm": "plan",
      "anker": "einsatzleiter-plan-kasten-poser"
     }
    ],
@@ -9224,7 +9469,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Baustellen-Postfach › Foto hinzufügen",
+     "schirm": "postfach",
      "anker": "einsatzleiter-postfach-foto"
     }
    ],
@@ -9290,7 +9535,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Baustellen-Postfach › Foto in ein anderes Postfach verschieben",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -9352,7 +9597,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz)",
+     "schirm": "datencenter",
      "anker": "verwaltung-datencenter-pruefen"
     }
    ],
@@ -9420,7 +9665,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Export DATEV",
+     "schirm": "lohnmonat",
      "anker": "lohn-export-datev"
     }
    ],
@@ -9493,7 +9738,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › tableau des pièces (tri, renommer, corbeille)",
+     "schirm": "datencenter",
      "anker": "datencenter"
     }
    ],
@@ -9554,7 +9799,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Datencenter › Dokument prüfen › 📨 Dokument anfordern",
+     "schirm": "datencenter",
      "anker": "verwaltung-datencenter-anfordern"
     }
    ],
@@ -9613,7 +9858,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Nachweis-Paket › vorbereiten",
+     "schirm": "datencenter",
      "anker": "datencenter.nachweis-paket.vorbereiten"
     }
    ],
@@ -9813,7 +10058,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✓ Bestätigen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.bestaetigen"
     }
    ],
@@ -9952,7 +10197,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › ✦ Vorschläge suchen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlaege.suchen"
     }
    ],
@@ -10079,7 +10324,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › MASTER-SCHALTER › Demo einschalten",
+     "schirm": "diagnose",
      "anker": "master-demo-globale-on"
     }
    ],
@@ -10141,7 +10386,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN",
+     "schirm": "diagnose",
      "anker": "master-demo-globale-off"
     }
    ],
@@ -10203,7 +10448,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Plan › ⭐ Team melden (Sakra)",
+     "schirm": "ma",
      "anker": "mitarbeiter-sakra-team"
     }
    ],
@@ -10269,7 +10514,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt",
+     "schirm": "durchfuehrung",
      "anker": "teamleiter-durchfuehrung-abschluss"
     }
    ],
@@ -10337,7 +10582,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Durchführung › Präsenz-Kontrolle (Plan ⇄ Realität)",
+     "schirm": "durchfuehrung",
      "anker": "teamleiter-praesenz-kontrolle"
     }
    ],
@@ -10400,7 +10645,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Planungsassistent › Barème (stratégie ou Eigene Gewichtung › Speichern)",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -10452,7 +10697,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Kasten › nommer le chantier et son adresse",
+     "schirm": "plan",
      "anker": "einsatzleiter-plan-kasten-nommer"
     }
    ],
@@ -10517,7 +10762,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Entfernungs-Matrix › ✎ Entfernung korrigieren",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -10582,7 +10827,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Entfernungs-Matrix (GeoLauf) › Strecken berechnen",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -10644,7 +10889,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Fälle (Planungs-Fälle) › Antworten",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -10697,7 +10942,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-durchgefuehrt"
     }
    ],
@@ -10760,7 +11005,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Probleme › ✓ klären",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-klaeren"
     }
    ],
@@ -10824,7 +11069,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Profil › Meine Fahrgemeinschaft › ⚠ Problem melden",
+     "schirm": "ma",
      "anker": "mitarbeiter-fahrgemeinschaft"
     }
    ],
@@ -10897,7 +11142,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Statistik › ✏ Regeln ändern",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-regeln"
     }
    ],
@@ -10951,7 +11196,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+     "schirm": "fzliste",
      "anker": "fuhrpark-verbrauch-einstellungen"
     }
    ],
@@ -11005,7 +11250,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten",
+     "schirm": "fzprotokoll",
      "anker": "fuhrpark-anfrage-beantworten"
     }
    ],
@@ -11061,7 +11306,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Profil › Mein Fahrzeug › 🙋 Fahrzeug anfragen",
+     "schirm": "ma",
      "anker": "fuhrpark-anfrage-ma"
     }
    ],
@@ -11120,7 +11365,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugpostfach › 📎 Dokument hochladen",
+     "schirm": "fzpostfach",
      "anker": "fuhrpark-postfach-hochladen"
     }
    ],
@@ -11180,7 +11425,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › FÜHRERSCHEIN-DATENBANK",
+     "schirm": "fzfuehrerschein",
      "anker": "fuhrpark-fuehrerschein-datenbank"
     }
    ],
@@ -11247,7 +11492,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben",
+     "schirm": "fzprotokoll",
      "anker": "fuhrpark-protokoll-unterschreiben"
     }
    ],
@@ -11308,7 +11553,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten",
+     "schirm": "fzliste",
      "anker": "fuhrpark-fahrzeug-anlegen"
     }
    ],
@@ -11366,7 +11611,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Aktueller Fahrer (sofort)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-sofort"
     }
    ],
@@ -11420,7 +11665,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › ✎ Periode bearbeiten",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-bearbeiten"
     }
    ],
@@ -11479,7 +11724,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › ➕ Neue Periode (von–bis)",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-periode"
     }
    ],
@@ -11542,7 +11787,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Koordination › Berichte der Abteilungen › Bericht lesen",
+     "schirm": "koord",
      "anker": "bericht-leser"
     }
    ],
@@ -11612,7 +11857,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Koordination › Bericht-Leser › Anhang nachreichen",
+     "schirm": "koord",
      "anker": "bericht-leser-anlage-senden"
     }
    ],
@@ -11674,7 +11919,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Berichte › 🗂 Archivieren",
+     "schirm": "berichte",
      "anker": "chefin-bericht-archivieren"
     }
    ],
@@ -11738,7 +11983,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli)",
+     "schirm": "koord",
      "anker": "bericht-leser"
     }
    ],
@@ -11801,7 +12046,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Bericht an die Leitung › ＋ Bericht",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht"
     }
    ],
@@ -11866,7 +12111,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung",
+     "schirm": "koord",
      "anker": "bericht-leser-status-in_bearbeitung"
     }
    ],
@@ -11936,7 +12181,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen",
+     "schirm": "entscheidungen",
      "anker": "dossier.tor"
     }
    ],
@@ -11995,7 +12240,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Aufschieben bis …",
+     "schirm": "entscheidungen",
      "anker": "dossier.tor"
     }
    ],
@@ -12055,7 +12300,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Alle Aufgaben › 💬 Kommentare",
+     "schirm": "todosall",
      "anker": "teamleiter-aufgabe-kommentare"
     }
    ],
@@ -12109,7 +12354,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Organisation vorschlagen (Frist)",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-meine-aufgaben"
     }
    ],
@@ -12170,7 +12415,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Überwachung › Organisation akzeptieren",
+     "schirm": "ueberwachung",
      "anker": "teamleiter-aufgabe-organisation"
     }
    ],
@@ -12233,7 +12478,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Alle Aufgaben › ＋ Aufgabe zuweisen",
+     "schirm": "todosall",
      "anker": "teamleiter-aufgabe-zuweisen"
     }
    ],
@@ -12297,7 +12542,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › ✓ Erledigt",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-meine-aufgaben"
     }
    ],
@@ -12363,7 +12608,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Ziele & Bericht › Rückmeldung",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht"
     }
    ],
@@ -12421,7 +12666,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Ziele › ＋ Ziel anlegen",
+     "schirm": "ziele",
      "anker": "teamleiter-ziel-anlegen"
     }
    ],
@@ -12485,7 +12730,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)",
+     "schirm": "ziele",
      "anker": "teamleiter-ziel-pruefung"
     }
    ],
@@ -12542,7 +12787,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-aufrechnung"
     }
    ],
@@ -12606,7 +12851,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-belegverlust"
     }
    ],
@@ -12670,7 +12915,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)",
+     "schirm": "fuel",
      "anker": "fuel"
     }
    ],
@@ -12729,7 +12974,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › Belege (« 🔔 Erinnern »)",
+     "schirm": "fuel",
      "anker": "kraftstoff-erinnern"
     }
    ],
@@ -12793,7 +13038,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern »)",
+     "schirm": "fuel",
      "anker": "kfv-r3"
     }
    ],
@@ -12847,7 +13092,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren",
+     "schirm": "diagnose",
      "anker": "master-protokolle-leeren"
     }
    ],
@@ -12904,7 +13149,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen",
+     "schirm": "diagnose",
      "anker": "master-backup-mois-reouvert"
     }
    ],
@@ -12958,7 +13203,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen",
+     "schirm": "diagnose",
      "anker": "master-dashboards-zuruecksetzen"
     }
    ],
@@ -13012,7 +13257,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen",
+     "schirm": "diagnose",
      "anker": "master-baustellen-waisen"
     }
    ],
@@ -13075,7 +13320,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen",
+     "schirm": "ln",
      "anker": "ln-postfach.annehmen"
     }
    ],
@@ -13138,7 +13383,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Akte › Dokument-Ansicht › Archivieren",
+     "schirm": "plan",
      "anker": "dokument.archivieren"
     }
    ],
@@ -13306,7 +13551,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Leistungsnachweis-Postfach › Bereit zur Unterschrift (ou Dokument-Ansicht › Zur Unterschrift freigeben)",
+     "schirm": "ln",
      "anker": "dokument.freigeben"
     }
    ],
@@ -13362,7 +13607,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe)",
+     "schirm": "ma",
      "anker": "sakra-mappe-dokument-oeffnen"
     }
    ],
@@ -13425,7 +13670,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Akte › Dokument-Ansicht › Per WhatsApp",
+     "schirm": "plan",
      "anker": "dokument.whatsapp"
     }
    ],
@@ -13545,7 +13790,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Akte › Dokument-Ansicht › Angaben stimmen nicht (ou Leistungsnachweis-Postfach › Korrektur anfordern)",
+     "schirm": "plan",
      "anker": "dokument.korrektur-anfordern"
     }
    ],
@@ -13615,7 +13860,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen",
+     "schirm": "ln",
      "anker": "lnw.schirm"
     }
    ],
@@ -13683,7 +13928,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen",
+     "schirm": "ln",
      "anker": "ln-postfach.papier-anlegen"
     }
    ],
@@ -13744,7 +13989,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Akte › Dokument-Ansicht › Rückgabe hinterlegen",
+     "schirm": "plan",
      "anker": "dokument.rueckgabe-waehlen"
     }
    ],
@@ -13865,7 +14110,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter › Heute › Dokument › Unterschrift speichern",
+     "schirm": "ma",
      "anker": "dokument.unterschrift-speichern"
     }
    ],
@@ -13932,7 +14177,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Akte › Dokument-Ansicht › In der App senden",
+     "schirm": "plan",
      "anker": "dokument.app-senden"
     }
    ],
@@ -13995,7 +14240,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Akte › Dokument-Ansicht › Neue Version anlegen",
+     "schirm": "plan",
      "anker": "dokument.neue-version"
     }
    ],
@@ -14058,7 +14303,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen",
+     "schirm": "ln",
      "anker": "ln-postfach.zu-speichern"
     }
    ],
@@ -14124,7 +14369,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Akte › Dokument-Ansicht › Als gesendet markieren",
+     "schirm": "plan",
      "anker": "dokument.versenden"
     }
    ],
@@ -14190,7 +14435,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -14257,7 +14502,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -14379,7 +14624,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.start"
     }
    ],
@@ -14442,7 +14687,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.kandidat-1"
     }
    ],
@@ -14507,7 +14752,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.bewerten"
     }
    ],
@@ -14577,7 +14822,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erfassen"
     }
    ],
@@ -14640,7 +14885,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "App Mitarbeiter › Meine Erklärungen (Anträge)",
+     "schirm": "ma",
      "anker": "ma.nk-erklaerung-senden"
     }
    ],
@@ -14708,7 +14953,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung"
     }
    ],
@@ -14775,7 +15020,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.massnahme"
     }
    ],
@@ -14841,7 +15086,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.sofort"
     }
    ],
@@ -14911,7 +15156,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.ursache"
     }
    ],
@@ -14969,7 +15214,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › Sakra-Kanal (ouverture du fil)",
+     "schirm": "ln",
      "anker": "teamleiter-sakra-kanal"
     }
    ],
@@ -15031,7 +15276,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › Sakra-Kanal › 📌 épingler",
+     "schirm": "ln",
      "anker": "lnb-sakra-kanal"
     }
    ],
@@ -15092,7 +15337,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › Sakra-Kanal",
+     "schirm": "ln",
      "anker": "teamleiter-sakra-kanal"
     }
    ],
@@ -15156,7 +15401,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Klärung › Entscheidung",
+     "schirm": "ln",
      "anker": "lnb-klaerung-reponse-cloture"
     }
    ],
@@ -15219,7 +15464,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › KLÄRUNGEN DES LN-MANAGEMENTS › 💬 Antworten",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-durch-klaerung-ln"
     }
    ],
@@ -15280,7 +15525,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Klärung › Frage an die Einsatzleitung",
+     "schirm": "ln",
      "anker": "lnb-klaerung-fragen"
     }
    ],
@@ -15339,7 +15584,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › ohne LN/RE › Sakra anschreiben",
+     "schirm": "ln",
      "anker": "lnb-sakra-anschreiben"
     }
    ],
@@ -15406,7 +15651,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi)",
+     "schirm": "ln",
      "anker": "lnb-ln-anfordern"
     }
    ],
@@ -15524,7 +15769,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › ✓ Akzeptieren",
+     "schirm": "ln",
      "anker": "lnb-akzeptieren"
     }
    ],
@@ -15581,7 +15826,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › « per WhatsApp / analog erhalten »",
+     "schirm": "ln",
      "anker": "lnb-als-erhalten"
     }
    ],
@@ -15646,7 +15891,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)",
+     "schirm": "ln",
      "anker": "lnb-box-akzeptieren"
     }
    ],
@@ -15711,7 +15956,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Zuordnung manuelle (période ajustée à la main)",
+     "schirm": "ln",
      "anker": "lnb-box-manuell"
     }
    ],
@@ -15775,7 +16020,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Uploader lui-même un LN (3ᵉ source)",
+     "schirm": "ln",
      "anker": "lnb-ln-hochladen"
     }
    ],
@@ -15845,7 +16090,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Zuordnen (Zeitraum / A-Nr)",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -15902,7 +16147,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Zuordnen",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -15958,7 +16203,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Zuordnung freigeben",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -16040,7 +16285,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)",
+     "schirm": "ln",
      "anker": "lnb-zeitraum-multi"
     }
    ],
@@ -16095,7 +16340,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Ausnahme nennen",
+     "schirm": "ln",
      "anker": "ln-postfach.ausnahme-setzen"
     }
    ],
@@ -16149,7 +16394,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Erwartung bestätigen",
+     "schirm": "ln",
      "anker": "lnp-r7"
     }
    ],
@@ -16206,7 +16451,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Woche abschließen",
+     "schirm": "ln",
      "anker": "lnp-r5"
     }
    ],
@@ -16262,7 +16507,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Zu tun › Priorität",
+     "schirm": "ln",
      "anker": "lnp-r8"
     }
    ],
@@ -16320,7 +16565,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-anlegen"
     }
    ],
@@ -16383,7 +16628,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Klärungen des Lohnbüros",
+     "schirm": "durchfuehrung",
      "anker": "einsatzleiter-durch-klaerung-lohn"
     }
    ],
@@ -16446,7 +16691,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-fragen"
     }
    ],
@@ -16508,7 +16753,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-freigeben"
     }
    ],
@@ -16571,7 +16816,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Klärung",
+     "schirm": "lohnauto",
      "anker": "lohn-klaerung-geklaert"
     }
    ],
@@ -16627,7 +16872,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Konditionen › Automatischer Lohn",
+     "schirm": "lohnauto",
      "anker": "lohn-konfig-auto"
     }
    ],
@@ -16685,7 +16930,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn (automatisch) › Nachweis",
+     "schirm": "lohnauto",
      "anker": "lohn-nachweis-pdf"
     }
    ],
@@ -16756,7 +17001,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material-QR › Artikel › Ausgeben (Ausgabe par QR)",
+     "schirm": "matverfolgung",
      "anker": "material-ausgeben-direkt"
     }
    ],
@@ -16823,7 +17068,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ⚠ Nicht angekommen (Fehlschlag)",
+     "schirm": "matverfolgung",
      "anker": "material-nicht-angekommen"
     }
    ],
@@ -16886,8 +17131,8 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar (édition rapide d'un champ)",
-     "anker": "material-artikel-modifier"
+     "schirm": "material",
+     "anker": "material"
     }
    ],
    "kontrollen": [
@@ -16914,10 +17159,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de materialRepository.inventarFeld : M2 : la fiche ne porte pas de date et ne nourrit aucun document payé ; le 04.12, novembre étant clos, poser le Mindestbestand passe encore",
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ]
+   "text": "CLOSED MONTH (M2) de materialRepository.inventarFeld : M2 : la fiche ne porte pas de date et ne nourrit aucun document payé ; le 04.12, novembre étant clos, poser le Mindestbestand passe encore"
   },
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.inventarSpeichern#kontrolle",
@@ -16954,7 +17196,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › + Artikel",
+     "schirm": "material",
      "anker": "material-artikel-anlegen"
     }
    ],
@@ -17026,7 +17268,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Heute › Sakra-Mappe › Material › Nicht erhalten",
+     "schirm": "ma",
      "anker": "sakra-mappe-material-nicht-erhalten"
     }
    ],
@@ -17086,7 +17328,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator)",
+     "schirm": "matverfolgung",
      "anker": "material-etiketten-qr-einzel"
     }
    ],
@@ -17155,7 +17397,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Material › Noch bei mir › Ins Lager zurückbringen",
+     "schirm": "ma",
      "anker": "mitarbeiter-material-zurueck"
     }
    ],
@@ -17220,7 +17462,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-freigeben"
     }
    ],
@@ -17285,7 +17527,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern",
+     "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer"
     }
    ],
@@ -17355,7 +17597,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren",
+     "schirm": "matverfolgung",
      "anker": "material-transferieren"
     }
    ],
@@ -17419,7 +17661,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Material › Übergabe am Einsatzort bestätigen",
+     "schirm": "ma",
      "anker": "mitarbeiter-material-uebergabe"
     }
    ],
@@ -17486,7 +17728,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › colonne Verbrauchsart",
+     "schirm": "material",
      "anker": "material"
     }
    ],
@@ -17553,7 +17795,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden",
+     "schirm": "matverfolgung",
      "anker": "material-verlust-melden"
     }
    ],
@@ -17625,7 +17867,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Vorschläge",
+     "schirm": "matverfolgung",
      "anker": "material-vorschlaege-radar"
     }
    ],
@@ -17693,7 +17935,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › Noten-Übersicht › LN verspätet (composante objective)",
+     "schirm": "notation",
      "anker": "notation"
     }
    ],
@@ -17754,7 +17996,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Notation & Stellungnahme › Notenpunkt vorgeschlagen › annehmen / ablehnen",
+     "schirm": "notation",
      "anker": "notation"
     }
    ],
@@ -17814,7 +18056,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › ⚙ Bewertungsregeln › Speichern",
+     "schirm": "notation",
      "anker": "notation"
     }
    ],
@@ -17876,7 +18118,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › ⚖ Schuldfrage entscheiden",
+     "schirm": "notation",
      "anker": "chefin-schuldfrage"
     }
    ],
@@ -17934,7 +18176,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › Stellungnahme › Antwort erfassen",
+     "schirm": "notation",
      "anker": "notation"
     }
    ],
@@ -17993,7 +18235,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › 📝 Stellungnahme erfassen › Speichern",
+     "schirm": "notation",
      "anker": "notation"
     }
    ],
@@ -18052,7 +18294,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › Stellungnahme › ✓ Erledigt",
+     "schirm": "notation",
      "anker": "notation"
     }
    ],
@@ -18108,7 +18350,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Glocke › ↩ Entscheidung ändern › ✎ Grund der Ablehnung korrigieren",
+     "schirm": "ma",
      "anker": "schale-glocke-panel"
     }
    ],
@@ -18426,7 +18668,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Akte anlegen",
+     "schirm": "ln",
      "anker": "lnw-vorbereitung-r3"
     }
    ],
@@ -18567,7 +18809,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Projekte › fiche du projet › Soll, Budget, Preise",
+     "schirm": "projekte",
      "anker": "pm-projekt-bearbeiten"
     }
    ],
@@ -18631,7 +18873,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Projekte › ➕ Neues Projekt",
+     "schirm": "projekte",
      "anker": "pm-projekt-anlegen"
     }
    ],
@@ -18695,7 +18937,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Projekte › Kundenkatalog (prix par code)",
+     "schirm": "projekte",
      "anker": "pm-katalog-preis"
     }
    ],
@@ -18765,7 +19007,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Projekte › fiche du projet › Nachträge › ⚖ Als Nachtrag erfassen",
+     "schirm": "projekte",
      "anker": "pm-nachtrag-candidat"
     }
    ],
@@ -18833,7 +19075,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Projekte › fiche du projet › Nachträge › → einreichen (Prüfung → Eingereicht)",
+     "schirm": "projekte",
      "anker": "pm-nachtrag-circuit"
     }
    ],
@@ -18910,7 +19152,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Projekte › fiche du projet › Machbarkeit › Gespeicherte Varianten › Unter Bedingungen annehmen",
+     "schirm": "projekte",
      "anker": "machbarkeit.annehmen-0"
     }
    ],
@@ -19005,7 +19247,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Projekte › fiche du projet › Machbarkeit prüfen › Variante speichern",
+     "schirm": "projekte",
      "anker": "machbarkeit.variante.speichern"
     }
    ],
@@ -19069,7 +19311,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture)",
+     "schirm": "lage",
      "anker": "bilanz.tor"
     }
    ],
@@ -19125,7 +19367,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage (constat automatique à l'ouverture de la Lage, sans bouton)",
+     "schirm": "lage",
      "anker": "lage"
     }
    ],
@@ -19190,7 +19432,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage › Verbunden › le dossier s'ouvre sur le fait",
+     "schirm": "lage",
      "anker": "dossier.tor"
     }
    ],
@@ -19246,7 +19488,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage › Dossier › Aufschieben",
+     "schirm": "lage",
      "anker": "dossier.geste"
     }
    ],
@@ -19302,7 +19544,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage › Dossier › Entscheiden",
+     "schirm": "lage",
      "anker": "dossier.geste"
     }
    ],
@@ -19356,7 +19598,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage › Dossier › Kette öffnen (suivre la chaîne du fait)",
+     "schirm": "lage",
      "anker": "dossier.geste"
     }
    ],
@@ -19411,7 +19653,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage › Dossier › Lösung bestätigen",
+     "schirm": "lage",
      "anker": "dossier.geste"
     }
    ],
@@ -19468,7 +19710,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage › Dossier › Weitergeben",
+     "schirm": "lage",
      "anker": "dossier.geste"
     }
    ],
@@ -19521,7 +19763,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Assistent › Wörterbuch › Annehmen",
+     "schirm": "assistent",
      "anker": "woerterbuch-annehmen"
     }
    ],
@@ -19631,7 +19873,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)",
+     "schirm": "rentab",
      "anker": "teamleiter-entscheidung-umsetzen"
     }
    ],
@@ -19696,7 +19938,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Rentabilität › Wirtschafts-Cockpit › Entscheidung vorschlagen",
+     "schirm": "rentab",
      "anker": "statistiker-entscheidung-vorschlagen"
     }
    ],
@@ -19756,7 +19998,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen",
+     "schirm": "rentab",
      "anker": "rentab"
     }
    ],
@@ -19810,7 +20052,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Rentabilität je Baustelle (dépôt automatique à l'ouverture, sans bouton)",
+     "schirm": "rentab",
      "anker": "rentab"
     }
    ],
@@ -19863,7 +20105,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Rentabilität › Wirtschafts-Cockpit › Wirtschafts-Regeln ändern",
+     "schirm": "rentab",
      "anker": "statistiker-wirtschaftsregeln-aendern"
     }
    ],
@@ -19920,7 +20162,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Profil › Meine Unterkunft › Problem melden",
+     "schirm": "profil",
      "anker": "mitarbeiter-unterkunft"
     }
    ],
@@ -19986,7 +20228,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.parameter.bestaetigen"
     }
    ],
@@ -20045,7 +20287,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat hinzufügen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-entscheidung.kandidat-neu.anlegen"
     }
    ],
@@ -20106,7 +20348,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › Regeln",
+     "schirm": "unterkunft",
      "anker": "unterkunft-regeln"
     }
    ],
@@ -20163,7 +20405,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › ✏️ Ändern",
+     "schirm": "unterkunft",
      "anker": "unterkunft-aendern"
     }
    ],
@@ -20227,7 +20469,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte",
+     "schirm": "unterkunft",
      "anker": "unterkunft-anlegen"
     }
    ],
@@ -20290,7 +20532,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › + einquartieren",
+     "schirm": "unterkunft",
      "anker": "unterkunft-einquartieren"
     }
    ],
@@ -20351,7 +20593,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › tableau des Belegungen, champs von/bis/lit",
+     "schirm": "unterkunft",
      "anker": "unterkunft-belegung-datum"
     }
    ],
@@ -20416,7 +20658,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Übersicht › ⏰ Noch aktuell",
+     "schirm": "unterkunft",
      "anker": "unterkunft.uebersicht.nachfassen.geste"
     }
    ],
@@ -20473,7 +20715,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Einsatztabelle, colonne Unterkunft d'un jour",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -20588,7 +20830,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-anlegen"
     }
    ],
@@ -20644,7 +20886,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-vertrag-beenden"
     }
    ],
@@ -20700,7 +20942,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -20757,7 +20999,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Baustellen › champs geplant / tatsächlich d'une Zuordnung",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -20815,7 +21057,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Baustellen › + Zuordnung anlegen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zuordnung-anlegen"
     }
    ],
@@ -20871,7 +21113,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Baustellen › ⏹ Zuordnung beenden",
+     "schirm": "unterkunft",
      "anker": "unterkunft-zuordnung-beenden"
     }
    ],
@@ -20934,7 +21176,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › Mitarbeiter nach Funktion einordnen",
+     "schirm": "stamm",
      "anker": "stammdaten.funktionen"
     }
    ],
@@ -20989,7 +21231,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »",
+     "schirm": "stammdaten",
      "anker": "master-sperrregel"
     }
    ],
@@ -21100,7 +21342,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "schirm": "verwaltung",
      "anker": "verwaltung.dokument-anfordern"
     }
    ],
@@ -21153,7 +21395,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-pruefen"
     }
    ],
@@ -21214,7 +21456,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-hinzufuegen"
     }
    ],
@@ -21277,7 +21519,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-pflicht"
     }
    ],
@@ -21334,7 +21576,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf)",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-warnung"
     }
    ],
@@ -21399,7 +21641,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre)",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -21468,7 +21710,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › Funktionen bearbeiten",
+     "schirm": "dokumente",
      "anker": "verwaltung-funktionen"
     }
    ],
@@ -21530,7 +21772,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Medizinische Unterlagen › 🔓 Öffnen (protokolliert)",
+     "schirm": "medizinisch",
      "anker": "verwaltung-medizinisch-oeffnen"
     }
    ],
@@ -21588,7 +21830,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › ＋ PSA-Artikel",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-artikel"
     }
    ],
@@ -21667,7 +21909,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung (à l'ouverture de l'écran, sans bouton)",
+     "schirm": "urlaubverw",
      "anker": "urlaubverw"
     }
    ],
@@ -21727,7 +21969,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung (à l'ouverture d'un dossier, sans bouton)",
+     "schirm": "urlaubverw",
      "anker": "urlaubverw"
     }
    ],
@@ -21789,7 +22031,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten",
+     "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten"
     }
    ],
@@ -21846,7 +22088,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub genehmigen",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -21901,7 +22143,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung › 📤 Vorlage hochladen",
+     "schirm": "urlaubverw",
      "anker": "verwaltung-urlaub-vorlage"
     }
    ],
@@ -21976,7 +22218,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-nachtrag"
     }
    ],
@@ -22004,6 +22246,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau écrit zeitbefundRepository.abrechnungNachtragen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-abr-nachtrag"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle"
    ]
@@ -22046,7 +22294,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Durchführung › Zeiterfassung",
+     "schirm": "durchfuehrung",
      "anker": "ze-durch-wahl"
     }
    ],
@@ -22108,7 +22356,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-gesehen"
     }
    ],
@@ -22165,7 +22413,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Chat › Schwarzes Brett › Lesebestätigung zurücknehmen",
+     "schirm": "ma",
      "anker": "mitarbeiter-schwarzes-brett"
     }
    ],
@@ -22222,7 +22470,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Mitteilungen › Schwarzes Brett › ✕ Löschen",
+     "schirm": "msgs",
      "anker": "pm-aushang-suivi"
     }
    ],
@@ -22330,7 +22578,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › carte genehmigt › ↩ Entscheidung zurücknehmen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -22383,7 +22631,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch › ↩ Antwort des Kollegen zurücknehmen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -22436,7 +22684,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Anträge › carte Tausch › Antrag zurückziehen (côté Mitarbeiter : Meine Tauschanträge › zurückziehen)",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -22489,7 +22737,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Wochenplan › Kasten › Personenzeile löschen (🗑)",
+     "schirm": "plan",
      "anker": "kasten.person-loeschen"
     }
    ],
@@ -22541,7 +22789,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "WhatsApp-Rückmeldung › Bestätigung zurücknehmen",
+     "schirm": "wa",
      "anker": "einsatzleiter-wa-rueckmeldung"
     }
    ],
@@ -22596,7 +22844,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Bestätigungen › Unbestätigt-Board › ✕ Verwerfen",
+     "schirm": "unbest",
      "anker": "einsatzleiter-unbest-verwerfen"
     }
    ],
@@ -22655,7 +22903,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Bestätigungen › Entschieden › ↩ Rückgängig",
+     "schirm": "unbest",
      "anker": "unbest"
     }
    ],
@@ -22706,7 +22954,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren)",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -22763,7 +23011,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht)",
+     "schirm": "ma",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -22820,7 +23068,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Baustellen-Postfach › 🗑 Foto entfernen",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -22884,7 +23132,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Datencenter › ✕ Stand entfernen",
+     "schirm": "datencenter",
      "anker": "datencenter"
     }
    ],
@@ -22998,7 +23246,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.verwerfen"
     }
    ],
@@ -23122,7 +23370,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Wochenplan › 🌱 SAAT (?saat=1) › Strecken purgieren",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -23182,7 +23430,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Wochenplan › 🌱 SAAT (?saat=1) › Fall-Fäden purgieren",
+     "schirm": "plan",
      "anker": "plan"
     }
    ],
@@ -23242,7 +23490,7 @@
    "lesen": [
     {
      "profil": "fahrgemeinschaft",
-     "schirm": "Fahrgemeinschaft › Probleme › ↺ wieder öffnen",
+     "schirm": "fahrgemeinschaft",
      "anker": "fg-problem-wieder-oeffnen"
     }
    ],
@@ -23352,7 +23600,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugpostfach › 🗑 Dokument entfernen",
+     "schirm": "fzpostfach",
      "anker": "fuhrpark-postfach-loeschen"
     }
    ],
@@ -23407,7 +23655,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Fahrzeugliste › 🗑 Löschen",
+     "schirm": "fzliste",
      "anker": "fuhrpark-fahrzeug-loeschen"
     }
    ],
@@ -23461,7 +23709,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Versicherung › 🗑 Vertrag löschen",
+     "schirm": "fzversicherung",
      "anker": "fuhrpark-versicherung-loeschen"
     }
    ],
@@ -23515,7 +23763,7 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Zuordnung › Historie › 🗑 Periode löschen",
+     "schirm": "fzzuord",
      "anker": "fuhrpark-periode-loeschen"
     }
    ],
@@ -23579,7 +23827,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen",
+     "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht"
     }
    ],
@@ -23642,7 +23890,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Berichte › 🗑 Bericht löschen",
+     "schirm": "berichte",
      "anker": "chefin-bericht-loeschen"
     }
    ],
@@ -23705,7 +23953,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Berichte › Archiv › Bericht wiederherstellen",
+     "schirm": "berichte",
      "anker": "chefin-bericht-wiederherstellen"
     }
    ],
@@ -23834,7 +24082,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report)",
+     "schirm": "entscheidungen",
      "anker": "dossier.tor"
     }
    ],
@@ -23894,7 +24142,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen",
+     "schirm": "entscheidungen",
      "anker": "dossier.tor"
     }
    ],
@@ -23953,7 +24201,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Alle Aufgaben › 🗑 (corbeille d'une tâche)",
+     "schirm": "todosall",
      "anker": "teamleiter-aufgabe-loeschen"
     }
    ],
@@ -24016,7 +24264,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Überwachung › Organisation zurücknehmen",
+     "schirm": "ueberwachung",
      "anker": "chefin-organisation-zuruecknehmen"
     }
    ],
@@ -24080,7 +24328,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Alle Aufgaben › Prüfung aufheben",
+     "schirm": "todosall",
      "anker": "chefin-pruefung-aufheben"
     }
    ],
@@ -24143,7 +24391,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Ziele › 🗑 Ziel löschen",
+     "schirm": "ziele",
      "anker": "teamleiter-ziel-loeschen"
     }
    ],
@@ -24206,7 +24454,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "Baustellen-Postfach › ⛽ Tankbeleg › 🗑 Tankbeleg entfernen",
+     "schirm": "postfach",
      "anker": "kraftstoff-postfach-entfernen"
     }
    ],
@@ -24262,7 +24510,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable)",
+     "schirm": "ma",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -24317,7 +24565,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter › Heute › Dokument › An den LN-Manager zurück",
+     "schirm": "ma",
      "anker": "dokument.zurueck-an-manager"
     }
    ],
@@ -24394,7 +24642,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Dokument-Ansicht › Bearbeiten (LNW bearbeiten) › Speichern",
+     "schirm": "ln",
      "anker": "lnw-bearbeiten.speichern"
     }
    ],
@@ -24526,7 +24774,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -24590,7 +24838,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung-zurueck"
     }
    ],
@@ -24651,7 +24899,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -24707,7 +24955,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Zuordnung aufheben",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -24764,7 +25012,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Tankbeleg-Datei entfernen",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -24819,7 +25067,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Tankbelege › Vorschlag verwerfen",
+     "schirm": "ln",
      "anker": "lnb-tankbeleg"
     }
    ],
@@ -24874,7 +25122,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen",
+     "schirm": "ln",
      "anker": "ln-postfach.ausnahme-zuruecknehmen"
     }
    ],
@@ -24926,7 +25174,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Bestätigung zurücknehmen",
+     "schirm": "ln",
      "anker": "lnp-r7"
     }
    ],
@@ -24981,7 +25229,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen",
+     "schirm": "ln",
      "anker": "ln-postfach.kw-oeffnen"
     }
    ],
@@ -25032,7 +25280,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen",
+     "schirm": "ma",
      "anker": "mitarbeiter-ln"
     }
    ],
@@ -25096,7 +25344,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Zuordnung aufheben",
+     "schirm": "ln",
      "anker": "lnb-rechnung-manuel-zeitraum-anr"
     }
    ],
@@ -25159,7 +25407,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Übersicht / Journal › ↩ Storno",
+     "schirm": "matverfolgung",
      "anker": "material-storno-position"
     }
    ],
@@ -25222,7 +25470,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen",
+     "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne"
     }
    ],
@@ -25286,7 +25534,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › 🗑 Verlaufszeile löschen",
+     "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne"
     }
    ],
@@ -25350,7 +25598,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "QR-Verfolgung › Journal › ↺ Fehlschlag aufheben",
+     "schirm": "matverfolgung",
      "anker": "material-fehlschlag-aufheben"
     }
    ],
@@ -25413,7 +25661,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "Material › Bestand & Radar › 🗑 Artikel entfernen",
+     "schirm": "material",
      "anker": "material-artikel-supprimer"
     }
    ],
@@ -25535,7 +25783,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › ⚙ Bewertungsregeln › Auf Standard zurücksetzen",
+     "schirm": "notation",
      "anker": "notation"
     }
    ],
@@ -25594,7 +25842,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Notation & Stellungnahme › Stellungnahme › Löschen (motif obligatoire à l'écran)",
+     "schirm": "notation",
      "anker": "notation"
     }
    ],
@@ -25810,7 +26058,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Projekte › fiche du projet › Projekt löschen",
+     "schirm": "projekte",
      "anker": "pm-projekt-loeschen"
     }
    ],
@@ -25877,7 +26125,7 @@
    "lesen": [
     {
      "profil": "projektmanager",
-     "schirm": "Projekte › fiche du projet › Machbarkeit › Gespeicherte Varianten › Verwerfen",
+     "schirm": "projekte",
      "anker": "machbarkeit.verwerfen-0"
     }
    ],
@@ -25935,7 +26183,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lage › Dossier › Wieder öffnen",
+     "schirm": "lage",
      "anker": "dossier.geste"
     }
    ],
@@ -25989,7 +26237,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Assistent › Wörterbuch › Ablehnen (motif)",
+     "schirm": "assistent",
      "anker": "woerterbuch-ablehnen"
     }
    ],
@@ -26052,7 +26300,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Rentabilität › Wirtschafts-Cockpit › Vorschlag korrigieren",
+     "schirm": "rentab",
      "anker": "statistiker-entscheidung-korrigieren"
     }
    ],
@@ -26106,7 +26354,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Rentabilität › Wirtschafts-Cockpit › ↺ Auf Standard zurücksetzen",
+     "schirm": "rentab",
      "anker": "statistiker-wirtschaftsregeln-reset"
     }
    ],
@@ -26169,7 +26417,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Entscheidung › Kandidat entfernen",
+     "schirm": "unterkunft",
      "anker": "unterkunft"
     }
    ],
@@ -26221,7 +26469,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft › Unterkünfte › 🗑 Löschen",
+     "schirm": "unterkunft",
      "anker": "unterkunft-loeschen"
     }
    ],
@@ -26287,7 +26535,7 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Verlauf › Richtigstellung d'une ligne",
+     "schirm": "verlauf",
      "anker": "teamleiter-verlauf-richtigstellen"
     }
    ],
@@ -26345,7 +26593,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen",
+     "schirm": "stamm",
      "anker": "stammdaten.funktionen"
     }
    ],
@@ -26405,7 +26653,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Unterlagenkasten › 🗑 retirer un document",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokument-entfernen-retour"
     }
    ],
@@ -26469,7 +26717,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › 🗑 supprimer un type",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
@@ -26524,7 +26772,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › PSA-Artikel › 🗑 (Papierkorb)",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-artikel"
     }
    ],
@@ -26588,7 +26836,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub"
     }
    ],
@@ -26643,7 +26891,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Urlaub-Verwaltung › 🗑 Vorlage entfernen",
+     "schirm": "urlaubverw",
      "anker": "verwaltung-urlaub-vorlage"
     }
    ],
@@ -26702,7 +26950,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-zurueck"
     }
    ],
@@ -26731,7 +26979,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug écrit zeitbefundRepository.abrechnungZuruecknehmen daté de novembre après la clôture : refus"
+   "text": "Sabine Krug écrit zeitbefundRepository.abrechnungZuruecknehmen daté de novembre après la clôture : refus",
+   "rezept": {
+    "anker": [
+     "ze-abr-zurueck"
+    ],
+    "schirm": "lohnmonat"
+   }
   },
   {
    "id": "2026-12-04|gf|ohne-m2|sonstigeAntraegeRepository.antragWiederherstellen#kontrolle",
@@ -26756,7 +27010,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Anträge › Papierkorb › ↩ Wiederherstellen",
+     "schirm": "antr",
      "anker": "antr"
     }
    ],
@@ -26810,7 +27064,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Baustellen-Postfach › Papierkorb › Foto wiederherstellen",
+     "schirm": "postfach",
      "anker": "postfach"
     }
    ],
@@ -26878,7 +27132,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "schirm": "ln",
      "anker": "lnb-datei-loeschen"
     }
    ],
@@ -26933,7 +27187,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "Leistungsnachweise › Rechnung › Vorschlag wiederherstellen",
+     "schirm": "ln",
      "anker": "lnb-rechnung-abgleich"
     }
    ],
@@ -26997,7 +27251,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › endgültig löschen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
@@ -27061,7 +27315,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › ↩ wiederherstellen",
+     "schirm": "dokumente",
      "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
@@ -27125,7 +27379,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "PSA & Kleidung › Papierkorb › ↩ wiederherstellen",
+     "schirm": "psakleidung",
      "anker": "verwaltung-psa-artikel"
     }
    ],
@@ -27191,7 +27445,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.verwerfen"
     }
    ],
@@ -27223,7 +27477,13 @@
    "text": "Wilfrid Nya tente dokumentregisterZeigerRepository.vorschlagVerwerfen sans motif : refus (écarte une proposition de rattachement : la clôt avec son motif (par zeigerSchliessen), elle reste lisible au Verlauf et ne revient pas)",
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
-   ]
+   ],
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlag.verwerfen"
+    ],
+    "schirm": "datencenter"
+   }
   },
   {
    "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
@@ -27266,7 +27526,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.verwerfen"
     },
     {
@@ -27420,7 +27680,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.verwerfen"
     }
    ],
@@ -27455,6 +27715,12 @@
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlag.verwerfen"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle"
    ]
@@ -27498,12 +27764,12 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.verwerfen"
     },
     {
      "profil": "gf",
-     "schirm": "Datencenter › Zu klären › Zuordnungen zu bestätigen › ✕ Verwerfen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlag.verwerfen"
     }
    ],
@@ -27542,6 +27808,12 @@
    "funktion": [
     "U|datencenter-zu-klaeren|dcz-r2"
    ],
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlag.verwerfen"
+    ],
+    "schirm": "datencenter"
+   },
    "nach": [
     "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle"
    ]
@@ -27951,7 +28223,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung-zurueck"
     }
    ],
@@ -28018,7 +28290,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung-zurueck"
     }
    ],
@@ -28095,12 +28367,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung-zurueck"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erklaerung-zurueck"
     }
    ],
@@ -28184,7 +28456,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.zuruecknehmen"
     },
     {
@@ -28351,7 +28623,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-zurueck"
     }
    ],
@@ -28380,7 +28652,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug tente zeitbefundRepository.abrechnungZuruecknehmen sans motif : refus (la reprise d'un décompte (posé par abrechnungSetzen ou abrechnungNachtragen) : l'entrée reste (append-only), marquée zurueckgenommen avec son motif)"
+   "text": "Sabine Krug tente zeitbefundRepository.abrechnungZuruecknehmen sans motif : refus (la reprise d'un décompte (posé par abrechnungSetzen ou abrechnungNachtragen) : l'entrée reste (append-only), marquée zurueckgenommen avec son motif)",
+   "rezept": {
+    "anker": [
+     "ze-abr-zurueck"
+    ],
+    "schirm": "lohnmonat"
+   }
   },
   {
    "id": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
@@ -28424,7 +28702,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-zurueck"
     },
     {
@@ -28576,7 +28854,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-zurueck"
     }
    ],
@@ -28608,6 +28886,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abrechnungZuruecknehmen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "ze-abr-zurueck"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle"
    ]
@@ -28652,12 +28936,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-zurueck"
     },
     {
      "profil": "gf",
-     "schirm": "Lohn-Monat › Zeiterfassung",
+     "schirm": "lohnmonat",
      "anker": "ze-abr-zurueck"
     }
    ],
@@ -28693,6 +28977,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.abrechnungZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "ze-abr-zurueck"
+    ],
+    "schirm": "lohnmonat"
+   },
    "nach": [
     "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle"
    ]
@@ -28720,7 +29010,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Datencenter › Zu klären › ✦ Vorschläge suchen",
+     "schirm": "datencenter",
      "anker": "datencenter.vorschlaege.suchen"
     }
    ],
@@ -28792,7 +29082,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "App Mitarbeiter › Meine Erklärungen (Anträge)",
+     "schirm": "ma",
      "anker": "ma.nk-erklaerung-senden"
     }
    ],
@@ -28823,6 +29113,12 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.erklaerungAbgeben : R2 ne colle pas littéralement : une fois répondu, erklaerungAbgeben refuse tout second appel (schon_erklaert), on ne peut PAS reposer une autre réponse par la même porte ; tenter de « reposer l'ancienne » valeur se heurte au même refus",
+   "rezept": {
+    "anker": [
+     "ma.nk-erklaerung-senden"
+    ],
+    "schirm": "ma"
+   },
    "nach": [
     "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle"
    ]
@@ -28850,7 +29146,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "Lohn-Monat",
+     "schirm": "lohnmonat",
      "anker": "master-mois-reouvrir"
     }
    ],
@@ -28923,7 +29219,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Lohn-Monat › Monatsabschluss (pied de page)",
+     "schirm": "lohnmonat",
      "anker": "lohn-abschluss-schliessen"
     }
    ],

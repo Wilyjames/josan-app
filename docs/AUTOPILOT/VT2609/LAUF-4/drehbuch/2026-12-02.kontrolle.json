@@ -46,7 +46,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
@@ -182,7 +182,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -257,12 +257,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "gf",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -347,7 +347,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
@@ -490,7 +490,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -565,12 +565,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "gf",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -950,7 +950,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.start"
     },
     {
@@ -1083,7 +1083,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.start"
     }
    ],
@@ -1115,6 +1115,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.starten : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "kette.start"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
    ]
@@ -1155,12 +1161,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.start"
     },
     {
      "profil": "gf",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.start"
     }
    ],
@@ -1249,7 +1255,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.kandidat-1"
     },
     {
@@ -1391,7 +1397,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.kandidat-1"
     }
    ],
@@ -1474,12 +1480,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.kandidat-1"
     },
     {
      "profil": "gf",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.kandidat-1"
     }
    ],
@@ -1562,7 +1568,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.bewerten"
     },
     {
@@ -1714,7 +1720,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.bewerten"
     }
    ],
@@ -1746,6 +1752,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.bewerten : refus, l'action est visible et refusée",
+   "rezept": {
+    "anker": [
+     "nk.geste.bewerten"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
    ]
@@ -1789,12 +1801,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.bewerten"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.bewerten"
     }
    ],
@@ -1882,7 +1894,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erfassen"
     },
     {
@@ -2044,7 +2056,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erfassen"
     }
    ],
@@ -2077,6 +2089,12 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente nichtkonformitaetenRepository.erfassen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "nk.geste.erfassen"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
    ]
@@ -2128,12 +2146,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erfassen"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erfassen"
     }
    ],
@@ -2169,6 +2187,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "nk.geste.erfassen"
+    ],
+    "schirm": "abweichungen"
+   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
    ]
@@ -2216,7 +2240,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.sofort"
     },
     {
@@ -2366,7 +2390,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.sofort"
     }
    ],
@@ -2440,12 +2464,12 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.sofort"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.sofort"
     }
    ],
@@ -2629,7 +2653,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -2704,7 +2728,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -2846,7 +2870,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -2914,7 +2938,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.start"
     }
    ],
@@ -2946,6 +2970,12 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.starten : refus",
+   "rezept": {
+    "anker": [
+     "kette.start"
+    ],
+    "schirm": "plan"
+   },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ]
@@ -2993,7 +3023,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.kandidat-1"
     }
    ],
@@ -3491,7 +3521,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -3566,7 +3596,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
@@ -3720,7 +3750,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -3796,12 +3826,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "gf",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -3866,7 +3896,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -3895,7 +3925,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente zeitbefundRepository.abwesenheitZuruecknehmen sans motif : refus (la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance)"
+   "text": "Marek Wolf tente zeitbefundRepository.abwesenheitZuruecknehmen sans motif : refus (la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance)",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "abwesenheit"
+   }
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -3922,7 +3958,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -3954,6 +3990,12 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abwesenheitZuruecknehmen : refus, l'action est absente de son écran",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "abwesenheit"
+   },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"
    ]
@@ -3997,12 +4039,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-ruecknahme"
     },
     {
      "profil": "gf",
-     "schirm": "Abwesenheiten › Zeiterfassung",
+     "schirm": "abwesenheit",
      "anker": "ze-ruecknahme"
     }
    ],
@@ -4038,6 +4080,12 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "anker": [
+     "ze-ruecknahme"
+    ],
+    "schirm": "abwesenheit"
+   },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"
    ]
@@ -4079,7 +4127,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
@@ -4214,7 +4262,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.bewerten"
     }
    ],
@@ -4280,7 +4328,7 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.sofort"
     }
    ],
@@ -4336,7 +4384,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "schirm": "plan",
      "anker": "kette.start",
      "zustand": "l'état d'avant le passage"
     }
@@ -4394,7 +4442,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abweichungen & Maßnahmen",
+     "schirm": "abweichungen",
      "anker": "nk.geste.erfassen",
      "zustand": "l'état d'avant le passage"
     }
