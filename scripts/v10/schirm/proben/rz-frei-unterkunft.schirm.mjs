@@ -8,6 +8,7 @@ import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 // 08.10.2026 (LAUF 3) — LA FENÊTRE DU LAUF, POUR LA GARDE CI-DESSOUS.
 import { PERIODE } from "./_vt2609-l3-recours.mjs";
+import { gesteSpielen, sitzung } from "./_vt2609-l3-anker.mjs";
 
 const uhr = (page, iso) => page.evaluate((z) => window.__josanUhr && window.__josanUhr.setzen(z), iso);
 const tab = (page, label) => page.evaluate((label) => {
@@ -39,14 +40,31 @@ export const probe = {
     //  ([[refus-motif-obligatoire]]) ; et une garde se respecte, elle ne se
     //  contourne pas ([[une-garde-se-respecte-elle-ne-se-contourne-pas]]).
     // ============================================================
-    const horsFenster = gesten.filter((x) => !(x.params || {}).was);
-    if (horsFenster.length) {
-      for (const x of horsFenster) {
-        gesteErgebnis(o, x, "BLOCKED", { was: null, lauf_von: PERIODE.von, lauf_bis: PERIODE.bis },
-          `cette recette a été écrite pour une autre fenêtre et son corps porte des dates écrites qui partiraient dans l'application : aucun sous-fait ne reconnaît la phrase de ce geste, et rien n'a été posé. La fenêtre du lauf est ${PERIODE.von} au ${PERIODE.bis} (datensatz.json#periode) ; la table SOUS_FAITS de « rz-frei-unterkunft » est vide et le dit`);
-      }
-      return;
+    // 09.10.2026, audit 4 du LAUF 3 : LA GARDE LAISSAIT PASSER UN SILENCE.
+    // Elle ne refusait que les gestes SANS sous-fait. Or le sous-fait commun
+    // « anker » (SOUS_FAIT_ANKER, _vt2609-l3-recours.mjs) passe AVANT la table
+    // de chaque recette : un geste de couverture du profil unterkunft arrivait
+    // ici avec `was: "anker"`, franchissait la garde, et ne trouvait ensuite
+    // aucun des trois identifiants de septembre que le corps attend. Il
+    // sortait sans AUCUN verdict. Désormais : le sous-fait « anker » se lit
+    // par ses ancres comme chez les autres profils ; tout autre geste dont
+    // l'identifiant n'est pas un des trois de septembre est refusé, nommé.
+    const CORPS_SEPTEMBRE = ["2026-09-30|unterkunft|0#problem-gelesen", "2026-09-30|unterkunft|0", "2026-10-06|unterkunft|0"];
+    const ankerGesten = gesten.filter((x) => (x.params || {}).was === "anker");
+    const horsFenster = gesten.filter((x) => (x.params || {}).was !== "anker" && !CORPS_SEPTEMBRE.includes(x.id));
+    for (const x of horsFenster) {
+      gesteErgebnis(o, x, "BLOCKED", { was: (x.params || {}).was || null, lauf_von: PERIODE.von, lauf_bis: PERIODE.bis },
+        `cette recette a été écrite pour une autre fenêtre et son corps porte des dates écrites qui partiraient dans l'application : aucun sous-fait ne reconnaît la phrase de ce geste, et rien n'a été posé. La fenêtre du lauf est ${PERIODE.von} au ${PERIODE.bis} (datensatz.json#periode) ; la table SOUS_FAITS de « rz-frei-unterkunft » est vide et le dit`);
     }
+    if (ankerGesten.length) {
+      const m = await sitzung(page, o, ankerGesten[0].tag, "09:00");
+      for (const x of ankerGesten) {
+        if (!m.ok) { gesteErgebnis(o, x, "BLOCKED", { session: m.grund }, `session absente : ${m.grund}`); continue; }
+        try { await gesteSpielen(page, o, x, { stunde: (x.params || {}).stunde || "09:00" }); }
+        catch (e) { gesteErgebnis(o, x, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+      }
+    }
+    if (!gesten.some((x) => CORPS_SEPTEMBRE.includes(x.id))) return;
 
     if (!(await anfang(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
     const nav = await naviZu(page, o, "UNTERKUNFT & FAHRTEN", "Unterkunft");

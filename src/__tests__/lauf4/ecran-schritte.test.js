@@ -1,0 +1,200 @@
+// ============================================================
+//  LAUF 4 · K9 · LES PAS D'UN GESTE, LES VALEURS LUES, LA CAMÉRA (Wortlaut 540, Wortlaut 541).
+//
+//  Le joueur de l'écran ne devine pas un geste : la recette dit ses pas en
+//  données (`rezept.schritte`), et c'est le même geste que le banc lit. Ce
+//  banc garde les modules purs qui portent cette loi :
+//    ① la forme d'un pas, et la faute nommée quand elle manque ;
+//    ② ce qui agit sur l'app (donc ce que le jeu à blanc ne joue jamais) ;
+//    ③ les valeurs écrites une seule fois (« $eingabe.… ») ;
+//    ④ les ancres qu'un jeu à blanc peut vérifier, et celles qui dépendent du clic ;
+//    ⑤ la confrontation au balisage rendu par le banc, avant le premier clic ;
+//    ⑥ les valeurs lues à l'écran : un nombre à l'allemande, un état par attribut ;
+//    ⑦ l'assertion qui réessaie (« Wird geladen » n'est pas un sol vide) ;
+//    ⑧ la fausse caméra : les folies, les drapeaux de Chrome, le décodeur réel ;
+//    ⑨ le README ne nomme aucune option que le code n'a pas, et n'en oublie aucune.
+//    ⑩ l'adresse d'un écran vient des fonctions de l'app, l'ancre de ses trois écritures.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, ankerGegenBanc,
+} from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
+import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
+
+const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
+const el = (x = {}) => ({ text: "", wert: null, anzeige: null, sichtbar: true, zustand: {}, ...x });
+
+describe("LAUF 4 · K9 · les pas d'un geste", () => {
+  it("① la forme d'un pas, et la faute nommée quand elle manque", () => {
+    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "taste", "bestaetige", "warte", "lies"]);
+    expect(schrittArt({ klick: "a" })).toBe("klick");
+    expect(schrittArt({ inconnu: "a" })).toBe(null);
+    expect(pruefeSchritte([{ geh: "plan" }, { klick: "a" }, { fuelle: "b", wert: "x" }, { waehle: "c", rang: 0 }, { taste: "Enter" }, { bestaetige: true }])).toEqual([]);
+    expect(pruefeSchritte([{ fuelle: "b" }]).join()).toMatch(/fuelle sans wert/);
+    expect(pruefeSchritte([{ waehle: "c" }]).join()).toMatch(/sans text, rang ni wert/);
+    expect(pruefeSchritte([{ klick: "" }]).join()).toMatch(/klick sans ancre/);
+    expect(pruefeSchritte([{ geh: "" }]).join()).toMatch(/sorte inconnue|geh sans écran/);
+    expect(pruefeSchritte([{ tippen: "x" }]).join()).toMatch(/sorte inconnue \(tippen\)/);
+    // le geste porte ses pas dans rezept, ou dans eingabe ; une liste vide vaut « aucune recette »
+    expect(schritteVon({ rezept: { schritte: [{ klick: "a" }] } })).toHaveLength(1);
+    expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }] } })).toHaveLength(1);
+    expect(schritteVon({ rezept: { schritte: [] } })).toBe(null);
+    expect(schritteVon({})).toBe(null);
+  });
+
+  it("② ce qui agit sur l'app : un clic de navigation n'agit pas, un clic d'action oui", () => {
+    expect(schreibt({ klick: "a" })).toBe(true);
+    expect(schreibt({ klick: "a", nav: true })).toBe(false);
+    expect(schreibt({ geh: "plan" })).toBe(false);
+    expect(schreibt({ warte: "a" })).toBe(false);
+    expect(schreibt({ lies: "a" })).toBe(false);
+    for (const a of ["doppelklick", "fuelle", "waehle", "taste", "bestaetige"]) expect(schreibt({ [a]: "x" }), a).toBe(true);
+  });
+
+  it("③ une valeur s'écrit une seule fois, dans le geste", () => {
+    const eingabe = { antwort: "ja", schicht: { von: "06:00", tief: { x: 0 } } };
+    expect(wertAufloesen("$eingabe.antwort", eingabe)).toBe("ja");
+    expect(wertAufloesen("$eingabe.schicht.von", eingabe)).toBe("06:00");
+    expect(wertAufloesen("$eingabe.schicht.tief.x", eingabe)).toBe(0);
+    expect(wertAufloesen("06:00", eingabe)).toBe("06:00");
+    expect(wertAufloesen(42, eingabe)).toBe(42);
+    expect(() => wertAufloesen("$eingabe.fehlt", eingabe)).toThrow(/introuvable/);
+    expect(() => wertAufloesen("$eingabe.antwort.zu.tief", eingabe)).toThrow(/introuvable/);
+  });
+
+  it("④ le jeu à blanc : les ancres d'avant l'action, l'action elle-même, et ce qui dépend du clic", () => {
+    const s = [{ geh: "ma/plan" }, { warte: "bestaetigung.zeile" }, { klick: "ma-tab-plan", nav: true }, { klick: "bestaetigung.ja" }, { lies: "bestaetigung.zeile" }, { klick: "weiter" }];
+    expect(trockenAnker(s)).toEqual({ geprueft: ["bestaetigung.zeile", "ma-tab-plan", "bestaetigung.ja"], ungeprueft: ["bestaetigung.zeile", "weiter"] });
+    expect(trockenAnker([])).toEqual({ geprueft: [], ungeprueft: [] });
+    // l'ancre de l'action d'un geste : le dernier pas qui agit, sinon la recette
+    expect(aktionsAnker({ rezept: { schritte: s } })).toBe("weiter");
+    expect(aktionsAnker({ rezept: { anker: ["lohn.speichern"] } })).toBe("lohn.speichern");
+    expect(aktionsAnker({})).toBe(null);
+    // DOUBLE CLICK : le dernier clic qui agit devient un vrai double clic, les autres pas ne bougent pas
+    const d = mitDoppelklick(s);
+    expect(d.map(schrittArt)).toEqual(["geh", "warte", "klick", "klick", "lies", "doppelklick"]);
+    expect(d[2]).toEqual({ klick: "ma-tab-plan", nav: true });
+    expect(s[5]).toEqual({ klick: "weiter" });                    // l'original n'est pas touché
+  });
+
+  it("⑤ une ancre que le banc n'a pas rendue arrête la recette avant le premier clic", () => {
+    const g = { tag: "2026-11-26", akteur: { profil: "mitarbeiter" } };
+    const banc = { "2026-11-26|mitarbeiter|ma/plan": ["bestaetigung.zeile", "bestaetigung.ja"] };
+    expect(ankerGegenBanc(g, "ma/plan", ["bestaetigung.ja"], banc)).toEqual({ geprueft: true, fehlend: [] });
+    expect(ankerGegenBanc(g, "ma/plan", ["bestaetigung.ja", "bestaetigung.vielleicht"], banc)).toEqual({ geprueft: true, fehlend: ["bestaetigung.vielleicht"] });
+    expect(ankerGegenBanc(g, "plan", ["x"], banc)).toMatchObject({ geprueft: false, grund: expect.stringMatching(/le banc n'a pas rendu 2026-11-26\|mitarbeiter\|plan/) });
+    expect(ankerGegenBanc(g, "ma/plan", ["x"], null)).toEqual({ geprueft: false, fehlend: [] });
+  });
+
+  it("⑥ la valeur lue : un nombre à l'allemande, un texte normalisé, un état par attribut", () => {
+    expect(zahlLesen("1.234,56 €")).toBe(1234.56);
+    expect(zahlLesen("12,5 h")).toBe(12.5);
+    expect(zahlLesen("1.000")).toBe(1000);
+    expect(zahlLesen("−42,00 €")).toBe(-42);
+    expect(zahlLesen("ohne Zahl")).toBe(null);
+    expect(wertPasst(el({ text: "1.234,56 €" }), 1234.56)).toBe(true);
+    expect(wertPasst(el({ text: "1.234,57 €" }), 1234.56)).toBe(false);
+    expect(wertPasst(el({ anzeige: "VT2609-B05 Darmstadt" }), "vt2609-b05 darmstadt")).toBe(true);
+    expect(wertPasst(el({ text: "M03 Emre Kaya" }), { enthaelt: "M03" })).toBe(true);
+    expect(wertPasst(el({ text: "M01 Jonas" }), { enthaelt: "M03" })).toBe(false);
+    expect(wertPasst(el({ wert: "b01" }), "b01")).toBe(true);
+    expect(wertPasst(el(), undefined)).toBe(true);
+    expect(zustandPasst(el({ zustand: { disabled: true } }), "disabled")).toBe(true);
+    expect(zustandPasst(el({ zustand: { disabled: true } }), "aktiv")).toBe(false);
+    expect(zustandPasst(el({ zustand: { selected: "true" } }), "selected")).toBe(true);
+    expect(zustandPasst(el({ zustand: { status: "bestaetigt" } }), "bestaetigt")).toBe(true);
+    expect(zustandPasst(el({ zustand: { klassen: "mcard bst-pill on" } }), "on")).toBe(true);
+    expect(zustandPasst(el({ zustand: { titel: "Keine Berechtigung" } }), "keine berechtigung")).toBe(true);
+    expect(zustandPasst(el({ zustand: {} }), "bestaetigt")).toBe(false);
+    expect(zustandPasst(el(), undefined)).toBe(true);
+  });
+
+  it("⑦ l'assertion réessaie jusqu'à son délai, et rend le dernier relevé", async () => {
+    let t = 1000;
+    const horloge = { jetzt: () => t, warten: async (ms) => { t += ms; } };
+    let n = 0;
+    const spaet = await wiederholtPruefen(async () => ({ ok: ++n >= 3, n }), { timeoutMs: 5000, taktMs: 400, ...horloge });
+    expect(spaet).toMatchObject({ ok: true, n: 3, versuche: 3 });
+    n = 0;
+    const nie = await wiederholtPruefen(async () => ({ ok: false, n: ++n }), { timeoutMs: 1000, taktMs: 400, ...horloge });
+    expect(nie).toMatchObject({ ok: false, versuche: 4 });
+    const kaputt = await wiederholtPruefen(async () => { throw new Error("contexte détruit"); }, { timeoutMs: 0, taktMs: 1, ...horloge });
+    expect(kaputt).toMatchObject({ ok: false, fehler: "contexte détruit" });
+  });
+
+  it("⑧ la fausse caméra : les folies du geste, les drapeaux de Chrome, le décodage réel par jsQR", () => {
+    expect(kameraFolien({})).toBe(null);
+    expect(kameraFolien({ eingabe: { kamera: { qr: "MAT-0042" } } })).toEqual([{ text: "", sekunden: 2 }, { text: "MAT-0042", sekunden: 8 }]);
+    expect(kameraFolien({ eingabe: { kamera: { folien: [{ text: "A" }, { text: "B", sekunden: 3 }] } } })).toEqual([{ text: "A", sekunden: 6 }, { text: "B", sekunden: 3 }]);
+    expect(() => kameraFolien({ eingabe: { kamera: {} } })).toThrow(/sans qr ni folien/);
+    const geschrieben = [], kopiert = [], gemacht = [];
+    const r = kameraVorbereiten({
+      wurzel: "/u/JosanV10/lauf4-kamera", konto: "p-vt2609-m03", folien: [{ text: "MAT-0042", sekunden: 8 }],
+      schreiben: (p, f) => { geschrieben.push([p, f]); }, kopieren: (a, b) => kopiert.push([a, b]), mkdir: (d) => gemacht.push(d),
+    });
+    // Chrome ne lit fiablement la vidéo que SOUS le dossier du profil (mesure du 11.09)
+    expect(r.profilDir).toBe(join("/u/JosanV10/lauf4-kamera", "kamera-p-vt2609-m03"));
+    expect(r.y4m).toBe(join(r.profilDir, "josan-lauf4-kamera.y4m"));
+    expect(gemacht).toEqual([r.profilDir]);
+    expect(kopiert).toEqual([[join("/u/JosanV10/lauf4-kamera", "kamera-p-vt2609-m03.y4m"), r.y4m]]);
+    expect(geschrieben[0][1]).toEqual([{ text: "MAT-0042", sekunden: 8 }]);
+    expect(r.args).toEqual(kameraArgs(r.y4m));
+    expect(r.args).toContain("--use-fake-device-for-media-stream");
+    expect(r.args).toContain("--use-fake-ui-for-media-stream");
+    expect(r.args[2]).toBe(`--use-file-for-fake-video-capture=${r.y4m}`);
+    // le polyfill décode vraiment : jsQR, celle du banc de l'app, jamais un texte reposé d'avance
+    const quelle = barcodeQuelle("self.jsQR = () => ({ data: 'MAT-0042' });");
+    expect(quelle).toContain("window.BarcodeDetector = BarcodeDetector");
+    expect(quelle).toContain("const module = undefined, exports = undefined, define = undefined;");
+    expect(quelle).not.toMatch(/rawValue:\s*["'`]/);
+    expect(barcodeQuelle()).toContain("jsQR");
+  });
+
+  it("⑩ l'adresse d'un écran vient de l'app elle-même ; l'ancre se cherche sous ses trois écritures", () => {
+    // le lundi de la semaine d'un jour (la fenêtre commence un jeudi)
+    expect(montagVon("2026-11-26").toDateString()).toBe(new Date(2026, 10, 23).toDateString());
+    expect(montagVon("2026-11-23").toDateString()).toBe(new Date(2026, 10, 23).toDateString());
+    expect(montagVon("2026-11-29").toDateString()).toBe(new Date(2026, 10, 23).toDateString());
+    // les adresses, construites par src/lib/navigation/adresse.js (clause 407)
+    expect(schirmAdresse("plan", "2026-11-26")).toEqual({ pfad: "/plan/kw48-2026", view: "plan", volet: null });
+    expect(schirmAdresse("plan", "2026-12-16")).toEqual({ pfad: "/plan/kw51-2026", view: "plan", volet: null });
+    expect(schirmAdresse("datencenter", "2026-11-26")).toEqual({ pfad: "/datencenter", view: "datencenter", volet: null });
+    expect(schirmAdresse("ma/stunden", "2026-11-26")).toEqual({ pfad: "/ma/stunden", view: "ma/stunden", volet: null });
+    expect(schirmAdresse("/plan/kw48-2026/kasten-3", "2026-11-26")).toEqual({ pfad: "/plan/kw48-2026/kasten-3", view: null, volet: null });
+    expect(schirmAdresse({ view: "plan", objekt: { art: "kasten", bi: 3 } }, "2026-11-26").pfad).toBe("/plan/kw48-2026/kasten-3");
+    expect(() => schirmAdresse("ma/inconnu", "2026-11-26")).toThrow(/onglet du Mitarbeiter sans adresse/);
+    // LA FORME DE LA MAISON, telle que les 877 gestes convertis l'écrivent :
+    // la vue porte l'adresse, le volet et la précision sont gardés, nommés.
+    expect(schirmForm("durchfuehrung › Zeiterfassung")).toEqual({ kopf: "durchfuehrung", volet: "Zeiterfassung" });
+    expect(schirmForm("defizit (Wirtschaft)")).toEqual({ kopf: "defizit", volet: "Wirtschaft" });
+    expect(schirmForm("antr (KOMMUNIKATION › Anträge)")).toEqual({ kopf: "antr", volet: "KOMMUNIKATION › Anträge" });
+    for (const f of ["ma-tab:plan", "ma-tab-plan", "ma-plan", "ma/plan"]) expect(schirmForm(f), f).toEqual({ kopf: "ma/plan", volet: null });
+    expect(schirmAdresse("durchfuehrung › Zeiterfassung", "2026-11-26")).toEqual({ pfad: "/durchfuehrung/kw48-2026", view: "durchfuehrung", volet: "Zeiterfassung" });
+    expect(schirmAdresse("ma-tab:antr › Kraftstoff (étape ①)", "2026-11-26")).toEqual({ pfad: "/ma/antr", view: "ma/antr", volet: "Kraftstoff › étape ①" });
+    expect(schirmAdresse("plan (Kasten)", "2026-11-26").volet).toBe("Kasten");
+    expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/illisible/);
+    expect(() => schirmAdresse("", "2026-11-26")).toThrow(/non nommé/);
+    // l'ancre : data-anker, data-testid, id ; et la résolution du LAUF 3 quand elle en a une
+    expect(ankerSelektor("bestaetigung.ja", {})).toBe('[data-anker="bestaetigung.ja"],[data-testid="bestaetigung.ja"],#bestaetigung\\.ja');
+    expect(ankerSelektor("nav-lupe", { "nav-lupe": ["schale-suche", "nav.favorit"] })).toMatch(/schale-suche.*nav\.favorit/);
+    expect(ankerSelektor(".wp .jw-knopf", {})).toBe(".wp .jw-knopf");
+    expect(() => ankerSelektor("", {})).toThrow(/ancre vide/);
+  });
+
+  it("⑨ le README ne nomme aucune option que le code n'a pas, et n'oublie aucune option du joueur", () => {
+    const readme = readFileSync(join(ECRAN, "README.md"), "utf8");
+    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs"].map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
+    const imCode = new Set([...code.matchAll(/"(--[a-z][a-z-]+)"/g)].map((m) => m[1]));
+    const imReadme = new Set([...readme.matchAll(/--[a-z][a-z-]+/g)].map((m) => m[0]));
+    expect([...imReadme].filter((o) => !imCode.has(o))).toEqual([]);
+    const spielen = readFileSync(join(ECRAN, "spielen.mjs"), "utf8");
+    const spielenOptionen = [...spielen.matchAll(/(?:arg|flag)\("(--[a-z][a-z-]+)"/g)].map((m) => m[1]);
+    expect([...new Set(spielenOptionen)].filter((o) => !imReadme.has(o))).toEqual([]);
+    // et les trois commandes de kopie.mjs sont celles que le README fait taper
+    for (const b of ["einfrieren", "pruefen", "servieren", "herunterladen"]) expect(readme, b).toContain(`kopie.mjs ${b}`);
+  });
+});

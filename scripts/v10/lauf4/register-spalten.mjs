@@ -271,8 +271,15 @@ export function kontrolleAusDeckt(d) {
 
 const torAusDeckt = (d) => (String(d || "").startsWith("tor:") ? String(d).slice(4).trim() : null);
 
-/** Le verdict d'un contrôle nommé dans un objet `kontrollen`, sinon celui de la ligne ; et son statut brut. */
+/** Le verdict d'un contrôle nommé dans `kontrollen`, sinon celui de la ligne ; et son statut brut.
+ *  Trois formes vivent dans les preuves : la liste de noms (le geste), l'objet
+ *  nom → verdict, et — depuis le joueur du banc de K2 — la liste d'objets
+ *  résultats { kontrolle, verdict, … }, un par exécuteur joué. */
 function verdiktFuer(z, k) {
+  if (Array.isArray(z.kontrollen)) {
+    const e = z.kontrollen.find((x) => x && typeof x === "object" && String(x.kontrolle) === k);
+    if (e && "verdict" in e) return { v: verdictVon(e.verdict), roh: e.verdict === undefined || e.verdict === null ? "" : String(e.verdict) };
+  }
   if (z.kontrollen && !Array.isArray(z.kontrollen) && typeof z.kontrollen === "object" && k in z.kontrollen) {
     const roh = z.kontrollen[k];
     return { v: verdictVon(roh), roh: roh === undefined || roh === null ? "" : String(roh) };
@@ -280,7 +287,8 @@ function verdiktFuer(z, k) {
   return { v: z.verdikt, roh: z.roh };
 }
 
-const kontrollNamen = (kn) => (Array.isArray(kn) ? kn.map(String)
+const kontrollNamen = (kn) => (Array.isArray(kn)
+  ? kn.map((k) => (k && typeof k === "object" && k.kontrolle !== undefined ? String(k.kontrolle) : String(k)))
   : (kn && typeof kn === "object" ? Object.keys(kn) : []));
 
 /**

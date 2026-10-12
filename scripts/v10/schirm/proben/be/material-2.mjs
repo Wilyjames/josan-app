@@ -159,6 +159,7 @@
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -263,26 +264,45 @@ async function reiterSetzen(page, idx) {
 //  LES POSITIONS DU PLAN (onglet Woche). C est la matiere des quatre
 //  fonctions de lecture de ce lot : sans elles, les ecrans sont vides.
 // ------------------------------------------------------------
-const bloeckeLesen = (page) => page.evaluate(() => {
+// AUDIT DU 08.10.2026 (lot 1) : meme defaut que be/material-1 (voir son
+// bloeckeLesen). La colonne « Box » (App.jsx l.15105, UPDATE 15) decalait
+// Status, Standort et croix d un rang, et Tag et Status sont des JosanWahl.
+// Les cellules se reconnaissent par ce qu elles portent ; le Tag se rend par
+// son RANG dans DAYS_S (src/lib/dates.js l.4), qui est sa valeur.
+const MAT_TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+/** MAT_STATUS sans sa valeur vide, recopie de src/lib/woche.js l.236. */
+const MAT_STATUS_VOLL = ["Ausgabe geplant", "Ausgabe in Prüfung", "Rückgabe in Prüfung", "Rückgabe abgelehnt", "auf Baustelle",
+  "bei Mitarbeiter", "im Lager", "in Rückgabe", "nicht im Bestand", "defekt", "unterwegs", "nicht geliefert", "abgelehnt",
+  "teilweise erhalten", "fehlgeschlagen", "storniert", "reserviert", "zugewiesen", "auf Baustelle angekommen",
+  "vollständig angenommen", "teilweise angenommen", "Rückgabe ausstehend", "zurück im Lager", "umgebucht",
+  "Ausgabe fehlgeschlagen", "ausstehend", "teilweise geliefert"];
+const bloeckeLesen = (page) => page.evaluate((tage) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const wahlText = (td) => { const w = td ? td.querySelector(".jw-knopf .jw-wert") : null; return w ? n(w.innerText) : null; };
   return [...document.querySelectorAll("section.sec")].map((s, i) => {
     const zeilen = [...s.querySelectorAll("table.tbl tbody tr")].map((tr) => {
       const tds = [...tr.querySelectorAll("td")];
       const el = (k, sel) => (tds[k] ? tds[k].querySelector(sel) : null);
-      const name = el(1, "input"), menge = el(2, "input"), stat = el(3, "select"), ort = el(4, "input");
+      let si = tds.findIndex((td) => td.querySelector('[data-anker="mat.position-status"]'));
+      if (si < 0) si = tds.findIndex((td, k) => k > 0 && td.querySelector("select"));
+      if (si < 0) si = 3;
+      const name = el(1, "input"), menge = el(2, "input"), stat = el(si, "select"), ort = el(si + 1, "input");
+      const tagSel = el(0, "select");
+      const tagText = tagSel ? null : wahlText(tds[0]);
+      const statText = stat ? null : wahlText(tds[si]);
       return {
-        tagWert: (el(0, "select") || {}).value || null,
+        tagWert: tagSel ? (tagSel.value || null) : (tagText != null && tage.indexOf(tagText) >= 0 ? String(tage.indexOf(tagText)) : null),
         datum: n((el(0, ".fns") || {}).innerText),
         name: name ? name.value : "", menge: menge ? menge.value : "",
-        status: stat ? stat.value : "", standort: ort ? ort.value : "",
-        loeschbar: !!el(5, "button.edp-del"),
+        status: stat ? stat.value : (statText && !/:/.test(statText) ? statText : ""), standort: ort ? ort.value : "",
+        loeschbar: !!tr.querySelector("button.edp-del"),
       };
     });
     return { index: i, titel: n((s.querySelector(".sec-t") || {}).innerText),
       sub: n((s.querySelector(".sec-sub") || {}).innerText),
       zeilen, hinzufuegen: !!s.querySelector("button.btn-addp") };
   });
-});
+}, MAT_TAGE);
 
 /** Ajoute une ligne vide au bloc `bi` et attend qu elle PARAISSE. On mesure
  *  le nombre de lignes, jamais le clic. */
@@ -308,8 +328,46 @@ async function positionAnlegen(page, bi) {
  *  `StabilesFeld` : ils n ecrivent au magasin qu apres l evenement `input`,
  *  et rendent la verite du magasin au blur (S01, 05.09). */
 async function positionSetzen(page, bi, zi, feld, wert) {
-  const spalte = { tag: 0, name: 1, menge: 2, status: 3, standort: 4 }[feld];
-  if (spalte == null) return { ok: false, grund: `champ inconnu « ${feld} »` };
+  if (!["tag", "name", "menge", "status", "standort"].includes(feld)) return { ok: false, grund: `champ inconnu « ${feld} »` };
+  // Audit lot 1 : la cellule par ce qu elle porte (voir bloeckeLesen) ; une
+  // liste de la maison se pose par waehlen() : le Tag par son RANG, le Status
+  // (valeur absente du DOM) est refuse avec son motif.
+  const lage = await page.evaluate(({ bi, zi, feld }) => {
+    const s = [...document.querySelectorAll("section.sec")][bi];
+    const tr = s ? [...s.querySelectorAll("table.tbl tbody tr")][zi] : null;
+    if (!tr) return { ok: false, grund: "la ligne n est plus rendue" };
+    const tds = [...tr.querySelectorAll("td")];
+    let si = tds.findIndex((td) => td.querySelector('[data-anker="mat.position-status"]'));
+    if (si < 0) si = tds.findIndex((td, k) => k > 0 && td.querySelector("select"));
+    if (si < 0) si = 3;
+    const spalte = { tag: 0, name: 1, menge: 2, status: si, standort: si + 1 }[feld];
+    const td = tds[spalte];
+    document.querySelectorAll("[data-be-ziel=\"mat-zelle\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    if (td && td.querySelector(".jw-knopf") && !td.querySelector("select")) {
+      td.setAttribute("data-be-ziel", "mat-zelle");
+      return { ok: true, hauswahl: true, spalte };
+    }
+    return { ok: true, spalte };
+  }, { bi, zi, feld });
+  if (!lage.ok) return lage;
+  if (lage.hauswahl) {
+    if (feld === "status") {
+      // Rang 0 = « Automatisch: … » (la valeur vide), puis MAT_STATUS sans le
+      // vide, dans l ordre de src/lib/woche.js l.236 (libelles traduits).
+      const rangS = wert === "" ? 0 : MAT_STATUS_VOLL.indexOf(String(wert)) + 1;
+      if (rangS < 0 || (wert !== "" && rangS === 0)) return { ok: false, grund: `le Status « ${wert} » n est pas dans MAT_STATUS` };
+      const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"mat-zelle\"]", index: 0 }, rangS, { marke: "mat-status" });
+      await warten(450);
+      return w.ok ? { ok: true, text: w.text } : { ok: false, grund: w.grund };
+    }
+    if (feld !== "tag") return { ok: false, grund: `le champ « ${feld} » est une liste de la maison dont la valeur n est pas lisible : ce lot ne le pose pas` };
+    const rang = Number(wert);
+    if (!(rang >= 0 && rang < MAT_TAGE.length)) return { ok: false, grund: `le Tag « ${wert} » n est pas un rang de DAYS_S` };
+    const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"mat-zelle\"]", index: 0 }, rang, { marke: "mat-tag" });
+    await warten(450);
+    return w.ok ? { ok: true, text: w.text } : { ok: false, grund: w.grund };
+  }
+  const spalte = lage.spalte;
   const r = await page.evaluate(({ bi, zi, spalte, wert }) => {
     const s = [...document.querySelectorAll("section.sec")][bi];
     const tr = s ? [...s.querySelectorAll("table.tbl tbody tr")][zi] : null;
@@ -1045,7 +1103,39 @@ async function sheetModus(page, pikto) {
  *  select par INDEX (0 = Baustelle, 1 = Übergabeart, 2 = Empfänger,
  *  3 = Zustand en mode Ausgabe ; 0 = Baustelle, 1 = Zustand en mode
  *  Rückgabe), `menge`, ou `notiz` (le DERNIER champ texte du formulaire). */
+//
+//  AUDIT DU 08.10.2026 (lot 1) : Baustelle, Übergabeart et Zustand sont des
+//  JosanWahl (MaterialAktionSheet.jsx l.268, 277, 302 ; en Rückgabe l.334 et
+//  341) ; seul le destinataire a optgroups reste un <select> natif (l.283).
+//  « select » n° 0 et n° 1 visent donc les deux premieres listes de la
+//  maison, dans l ordre du JSX. La VALEUR n est plus dans le DOM : la
+//  Baustelle se retrouve par son LIBELLE (« <nom> » en Ausgabe, « <nom>
+//  (<quantite>) » en Rückgabe, jamais une inclusion qui elirait B01 dans
+//  B012), l Übergabeart et le Zustand par leur RANG dans l ordre du JSX.
+const SHEET_UEBERGABE = ["direkt", "depot"];
+const SHEET_ZUSTAND = ["einsatzbereit", "gebraucht", "beschaedigt", "unvollstaendig", "defekt"];
 async function sheetFeld(page, was, wert, idx = 0) {
+  if (was === "select") {
+    const hauswahl = await page.evaluate(() => {
+      const form = document.querySelector(".modal.mat-aktion-sheet .fp-form");
+      return !!(form && form.querySelector(".jw-knopf"));
+    });
+    if (hauswahl && idx <= 1) {
+      const W = { innerhalb: ".modal.mat-aktion-sheet .fp-form", index: idx };
+      const w = String(wert);
+      let rang = SHEET_UEBERGABE.indexOf(w) >= 0 && idx === 1 ? SHEET_UEBERGABE.indexOf(w)
+        : SHEET_ZUSTAND.indexOf(w) >= 0 ? SHEET_ZUSTAND.indexOf(w) : -1;
+      if (rang < 0) {
+        const o = await wahlOptionenLesen(page, W);
+        if (!o.ok) return { ok: false, grund: `la liste n° ${idx} de la fiche ne se lit pas : ${o.grund}` };
+        rang = o.optionen.findIndex((x) => x.text === w || x.text.startsWith(w + " ("));
+        if (rang < 0) return { ok: false, grund: `la valeur « ${w} » n est pas offerte`, offen: o.optionen.map((x) => x.text).slice(0, 30) };
+      }
+      const r = await waehlen(page, null, W, rang, { marke: `mat-sheet-${idx}` });
+      await warten(350);
+      return r.ok ? { ok: true, text: r.text } : { ok: false, grund: r.grund };
+    }
+  }
   const r = await page.evaluate(({ was, wert, idx }) => {
     const form = document.querySelector(".modal.mat-aktion-sheet .fp-form");
     if (!form) return { ok: false, grund: "le formulaire de la fiche n est pas rendu" };
@@ -1401,7 +1491,14 @@ async function paarWaehlen(page, o, g) {
     const modus = await sheetModus(page, "➡");
     if (!modus.ok) { await sheetSchliessen(page); continue; }
     const form = await sheetLesen(page);
-    const bsOptionen = ((form.selects || [])[0] || { optionen: [] }).optionen.filter(Boolean);
+    let bsOptionen = ((form.selects || [])[0] || { optionen: [] }).optionen.filter(Boolean);
+    // Audit lot 1 : la Baustelle est une JosanWahl (MaterialAktionSheet.jsx
+    // l.268) ; ses options se lisent feuille ouverte, le rang 0 est l invite
+    // « Baustelle wählen » (valeur vide), le libelle des autres EST le nom.
+    if (await page.evaluate(() => !!document.querySelector(".modal.mat-aktion-sheet .fp-form .jw-knopf"))) {
+      const o = await wahlOptionenLesen(page, { innerhalb: ".modal.mat-aktion-sheet .fp-form", index: 0 });
+      bsOptionen = o.ok ? o.optionen.slice(1).map((x) => x.text).filter(Boolean) : [];
+    }
     for (const bs of bsOptionen) {
       if (belegt.has(`${k.name}|${bs}`)) continue;
       const gesetzt = await sheetFeld(page, "select", bs, 0);
@@ -2921,7 +3018,23 @@ export const SAAT = {
 //  de « BE-MAT2 <jour> ») et `abwGrund` (le motif Pflicht d un destinataire
 //  hors plan) ; sans elles, rien ne change pour les ancres de ce lot.
 // ============================================================
+/** AUDIT DU 08.10.2026 (lot 1) : les Baustellen offertes par le formulaire
+ *  ouvert de la fiche, sous les deux formes. Sur la JosanWahl
+ *  (MaterialAktionSheet.jsx l.268 en Ausgabe), le rang 0 est l invite
+ *  « Baustelle wählen » et le libelle des autres EST le nom. Un <select>
+ *  natif garde sa lecture d avant (les valeurs non vides du premier). */
+async function sheetBaustellen(page) {
+  const hauswahl = await page.evaluate(() => !!document.querySelector(".modal.mat-aktion-sheet .fp-form .jw-knopf"));
+  if (!hauswahl) {
+    const f = await sheetLesen(page);
+    return (((f && f.selects) || [])[0] || { optionen: [] }).optionen.filter(Boolean);
+  }
+  const o = await wahlOptionenLesen(page, { innerhalb: ".modal.mat-aktion-sheet .fp-form", index: 0 });
+  return o.ok ? o.optionen.slice(1).map((x) => x.text).filter(Boolean) : [];
+}
+
 export {
   zumQr, qrReiter, QR, QR_SEK, abwarten, artikelSuche, sheetOeffnen, sheetModus, sheetLesen,
   sheetFeld, sheetSchliessen, empfaengerSetzen, ausgabeBuchen, journalLesen, journalAbwarten,
+  sheetBaustellen,
 };

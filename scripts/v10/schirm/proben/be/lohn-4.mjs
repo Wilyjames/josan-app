@@ -127,6 +127,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { warten, schreibungenAbwarten, zahl } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 // 24.09.2026 — LEÇON B (gf-3.mjs, S49 « Monat wieder öffnen », l.2218-2260) :
 // le bouton « Öffnen » reste `disabled={busy || !grund.trim()}` tant que
 // l ECRITURE de la porte n a pas fini de repondre (magasin serialise par clef,
@@ -2584,7 +2585,10 @@ const lohnViewLesen = (page) => page.evaluate(() => {
   const liste = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).textContent) === "≡");
   const m = liste ? /\((\d+)\)\s*$/.exec(n((liste.querySelector(".sec-t") || {}).textContent)) : null;
   const anzahl = m ? Number(m[1]) : null;
-  return form ? { form: true, anzahl, maOptionen: [...(form.querySelector("select") || { options: [] }).options].map((o) => ({ v: o.value, t: n(o.text) })), bloecke } : null;
+  // Audit lot 1 : le Mitarbeiter du depot est une JosanWahl (App.jsx
+  // l.13363) ; ses options ne sont dans le DOM que feuille ouverte.
+  const hauswahl = form ? (!form.querySelector("select") && !!form.querySelector(".jw-knopf")) : false;
+  return form ? { form: true, anzahl, hauswahl, maOptionen: [...(form.querySelector("select") || { options: [] }).options].map((o) => ({ v: o.value, t: n(o.text) })), bloecke } : null;
 }).catch(() => null);
 
 const lohnUnsere = (v) => ((v && v.bloecke) || []).filter((b) => b.name === LOHN_SAAT_MA)
@@ -2625,8 +2629,17 @@ export const SAAT = {
     if (alle.length && !alle.some((z) => z.kreuz.da && !z.kreuz.aus)) {
       return { statut: "BLOCKED", lu: { zeilen: alle.length }, grund: "les bulletins deposes ne portent aucune croix de retrait libre (`.edp-del`) : la porte de retour du semoir n est pas prouvee, on ne depose rien" };
     }
-    const ma = (vorher.maOptionen || []).find((x) => x.t === LOHN_SAAT_MA);
+    // AUDIT DU 08.10.2026 (lot 1) : sur la JosanWahl, l homme se choisit par
+    // son NOM en egalite (les options s ecrivent `m.name`), et se relit sur le
+    // bouton ; plus de valeur (id) a comparer.
+    const hauswahl = !!vorher.hauswahl;
+    const ma = hauswahl ? { v: null, t: LOHN_SAAT_MA } : (vorher.maOptionen || []).find((x) => x.t === LOHN_SAAT_MA);
     if (!ma) return { statut: "BLOCKED", lu: { optionen: (vorher.maOptionen || []).map((x) => x.t) }, grund: `« ${LOHN_SAAT_MA} » n est pas offert par le selecteur « Mitarbeiter » du depot` };
+    if (hauswahl) {
+      const w = await waehlen(page, null, { innerhalb: ".lohn-form", index: 0 }, LOHN_SAAT_MA, { genau: true, marke: "lohn-depot-ma" });
+      if (!w.ok) return { statut: "BLOCKED", lu: { wahl: w.grund }, grund: `« ${LOHN_SAAT_MA} » n est pas offert par le selecteur « Mitarbeiter » du depot : ${w.grund}` };
+      await warten(300);
+    }
 
     // ② le formulaire : l homme, le mois, le fichier temoin
     const gesetzt = await page.evaluate(({ v, monat }) => {
@@ -2634,9 +2647,11 @@ export const SAAT = {
       if (!form) return "formulaire_absent";
       const sel = form.querySelector("select");
       const mon = form.querySelector("input[type=month]");
-      if (!sel || !mon) return "champs_absents";
-      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, v);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      if ((v != null && !sel) || !mon) return "champs_absents";
+      if (sel && v != null) {
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, v);
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
       mon.focus();
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(mon, monat);
       mon.dispatchEvent(new Event("input", { bubbles: true }));
@@ -2651,13 +2666,16 @@ export const SAAT = {
     const bereit = await abwarten(page, (d) => {
       const form = document.querySelector(".lohn-form");
       const sel = form && form.querySelector("select");
+      const jw = form && !sel ? form.querySelector(".jw-knopf .jw-wert") : null;
       const mon = form && form.querySelector("input[type=month]");
       const lbl = form && form.querySelector("label.filebtn span");
       const txt = String((lbl || {}).textContent || "").trim();
-      return form && txt === d ? { ma: sel && sel.value, monat: mon && mon.value, datei: txt } : null;
+      return form && txt === d ? { ma: sel ? sel.value : null, maText: jw ? String(jw.textContent || "").replace(/\s+/g, " ").trim() : null,
+        monat: mon && mon.value, datei: txt } : null;
     }, LOHN_SAAT_DATEI, 12);
     if (!bereit) return { statut: "BLOCKED", grund: `le fichier temoin « ${LOHN_SAAT_DATEI} » n a pas ete pris par le formulaire (son nom ne parait pas dans le bouton de fichier)` };
-    if (bereit.ma !== ma.v || bereit.monat !== ZIEL_MONAT) return { statut: "BLOCKED", lu: bereit, grund: `le formulaire n a pas tenu l homme ou le mois (lu : ${JSON.stringify(bereit)}) : rien n a ete depose` };
+    const maTenu = hauswahl ? bereit.maText === LOHN_SAAT_MA : bereit.ma === ma.v;
+    if (!maTenu || bereit.monat !== ZIEL_MONAT) return { statut: "BLOCKED", lu: bereit, grund: `le formulaire n a pas tenu l homme ou le mois (lu : ${JSON.stringify(bereit)}) : rien n a ete depose` };
 
     // ③ le depot, guetteur arme avant le clic ; l effet : NOTRE ligne sous M01
     const vorToasts = await toastsLesen(page).catch(() => []);

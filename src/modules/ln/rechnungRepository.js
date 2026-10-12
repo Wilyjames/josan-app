@@ -101,14 +101,26 @@ const _rechnungRepositoryRoh = {
    *  (= akteur, champ historique du sidecar). */
   async bestaetigen({ key, nr, betrag, akteur, baustelle, manuell = false, zrVon = null, zrBis = null }) {
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
-    const zuBest = await rechnungMonatVerriegelt(zrVon);
-    if (zuBest) throw new Error(zuBest);
     // 17.09.2026 (Gate Sweep ⑦) — la même facture, sur le même Kasten, pour le
     // même montant : rien à réécrire, et pas une seconde cloche à la
     // Geschäftsführung ni au Projektmanager pour un seul geste.
+    //
+    // 12.10.2026 · n°465 — CETTE QUESTION PASSE MAINTENANT DEVANT LE VERROU DU
+    // MOIS, et c'est l'ordre qui compte : le verrou protège une ÉCRITURE, et
+    // il n'y a rien à protéger quand il n'y en a aucune. Posé après lui, il
+    // refusait un geste REJOUÉ À L'IDENTIQUE dès la clôture du mois de son
+    // Leistungszeitraum — un double clic, une recette qui se relance, le même
+    // jour rejoué depuis son instantané. L'appel ne rendait plus l'attribution
+    // déjà écrite : il levait une erreur sur un acte qui n'écrivait rien, et
+    // le vert IDEMPOTENCE du Gate Sweep ne valait plus sur un mois clos. La
+    // fonction serveur (`rechnung_zeitraum_zuordnen`, migration
+    // 20260717360000) juge d'abord elle aussi la répétition, par `log_event` :
+    // les deux chemins répondent désormais la même chose.
     const altBest = (z || {})[key];
     if (altBest && altBest.bestaetigt && String(altBest.nr || "") === String(nr || "")
       && String(altBest.betrag) === String(betrag)) return { zuordnung: z, rec: altBest };
+    const zuBest = await rechnungMonatVerriegelt(zrVon);
+    if (zuBest) throw new Error(zuBest);
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
       bestaetigt: true, manuell: !!manuell,
@@ -137,15 +149,19 @@ const _rechnungRepositoryRoh = {
   async zeitraumZuordnen({ keys = [], nr, betrag, von, bis, akteur, baustellen = [], anr = null }) {
     if (!nr || !keys.length) return { zuordnung: await sGet(RECHNUNG_ZUORDNUNG_KEY, {}) };
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
-    const zuZeitraum = await rechnungMonatVerriegelt(von);
-    if (zuZeitraum) throw new Error(zuZeitraum);
     // 17.09.2026 (Gate Sweep ⑦) — le lot est déjà posé, à l'identique : on ne
     // réécrit pas et on ne renvoie pas la cloche du lot.
+    // 12.10.2026 · n°465 — devant le verrou du mois, pour la raison dite à
+    // `bestaetigen` : un lot rejoué tel quel n'écrit rien, donc rien n'est à
+    // geler. Un lot INCOMPLET (une seule Baustelle de plus) reste jugé par le
+    // verrou, parce que celui-là écrit.
     const alleDa = keys.every((k) => {
       const a = (z || {})[k];
       return a && a.bestaetigt && String(a.nr || "") === String(nr || "");
     });
     if (alleDa) return { zuordnung: z };
+    const zuZeitraum = await rechnungMonatVerriegelt(von);
+    if (zuZeitraum) throw new Error(zuZeitraum);
     const neu = { ...(z || {}) };
     const ts = new Date().toISOString();
     const perAnr = !!clean(anr);
@@ -182,14 +198,17 @@ const _rechnungRepositoryRoh = {
     // 17.09.2026 (Gate Sweep ④) — le mois se lit dans la clé du Kasten
     // (`01.09-07.09.26|2` : le lundi de la semaine). Un mois clos ne se rejuge
     // pas, dans un sens comme dans l'autre.
-    const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
-    const zuAb = wo ? await rechnungMonatVerriegelt(`20${wo[3]}-${wo[2]}-01`) : null;
-    if (zuAb) throw new Error(zuAb);
     const z = await sGet(RECHNUNG_ZUORDNUNG_KEY, {});
     // 17.09.2026 (Gate Sweep ⑦) — déjà refusée : on ne repose ni la trace ni
     // la cloche.
+    // 12.10.2026 · n°465 — et cette question passe devant le verrou du mois,
+    // comme aux deux portes d'attribution : un refus rejoué tel quel n'écrit
+    // rien.
     const altAb = (z || {})[key];
     if (altAb && altAb.abgelehnt) return { zuordnung: z, rec: altAb };
+    const wo = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})/.exec(String(key || ""));
+    const zuAb = wo ? await rechnungMonatVerriegelt(`20${wo[3]}-${wo[2]}-01`) : null;
+    if (zuAb) throw new Error(zuAb);
     const ts = new Date().toISOString();
     const rec = {
       nr: nr || "", betrag: betrag == null ? null : betrag,
