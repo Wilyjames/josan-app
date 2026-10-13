@@ -728,6 +728,18 @@ est DÉJÀ une comparaison d'une quantité dérivée contre une autre, c'est à 
 l'étage ① bien fait. Un banc absent de la carte peut être absent parce qu'il n'a
 rien à convertir.
 
+LE SECOND BALAYAGE A DONC ÉTÉ FAIT EN CLASSANT ET NON EN COMPTANT, et il ajoute
+ZÉRO conversion. Les trois formes manquées : 133 BORNES littérales
+(`toBeGreaterThan` et ses variantes), qui sont déjà des planchers, c'est à dire
+l'étage ③ ; 728 attendus VARIABLES, qui sont déjà des comparaisons dérivées,
+c'est à dire l'étage ① ; et 21 littéraux CACHÉS dans une expression, dont 20 dans
+un seul fichier. Les vingt et un ont été lus un par un : ce sont tous des seuils
+de longueur minimale sur des champs de texte, `length > 0`, `> 5`, `> 10`, `> 20`,
+`> 40`, et un `akteur === 0`. Des LOIS, pas des mesures. La liste reste donc à
+149, et annoncer « 149 devenus 170 » aurait envoyé onze fenêtres corriger des
+assertions qui sont justes. LA FORME DÉSIGNE OÙ REGARDER, SEULE LA LECTURE
+TRANCHE, et c'est vrai du second balayage comme du premier.
+
 **LES TROIS NATURES D'UNE FERMETURE, et un tableau de verts qui ne les distingue
 pas donne une sécurité qu'il n'a pas.** STRUCTURELLE quand le banc est réancré au
 composant, donc il suivra le code. PAR LE REGISTRE quand la donnée revient mais
@@ -759,6 +771,22 @@ dire exactement l'amélioration que ce gardien appelait. On met alors la LOI à
 jour chez son propriétaire, on ne rend pas la ligne. Avec le motif qui vaut
 au delà du cas : une loi écrite en arithmétique dérive, une loi écrite en jours
 de Berlin ne dérive plus.
+
+**TROIS FAÇONS D'ATTRIBUER UN BANC, ET LA TROISIÈME TRANCHE.** L'EN-TÊTE dit ce
+que l'auteur a voulu ANNONCER. Le DOMAINE DU LOT dit ce qui est PLAUSIBLE. Le
+COMMIT DE CRÉATION dit ce qui S'EST PASSÉ, par
+`git log --follow --diff-filter=A -- <fichier>`. Les deux premières se
+contredisent parfois, la troisième tranche parce qu'elle est un FAIT et non une
+déclaration, et elle fonctionne même quand l'en-tête est absent.
+
+Mesuré sur les SEPT bancs sans en-tête, dont l'attribution avait été faite au
+domaine faute de mieux : le commit de création confirme les SEPT, `bilan` à K13,
+`banc-vergleich`, `banc-spielen` et `banc-last` à K2, `deckung-plan` à K11,
+`register-tafel` à K12, `heritage` à K8. Donc le domaine avait raison sept fois
+sur sept, et pourtant il fallait le vérifier : une attribution plausible n'est
+pas une attribution sûre, et c'est une attribution fausse qui avait coûté trois
+trains de collisions sur un autre banc. Vérifier a coûté une minute par fichier
+et a transformé sept suppositions justes en sept faits.
 
 **ET UN TITRE QUI MENT EST UN DÉFAUT, PAS UN DÉTAIL.** Vérifié :
 `gardien-cockpit-jour-semaine.test.js` s'intitule « le jour de semaine du Cockpit
