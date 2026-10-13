@@ -33,6 +33,16 @@ Leur attendu suppose un objet qu'un geste **antérieur de la même chaîne** dev
 
 Treize des 19 « à nommer à la main » ont pour `obtenu` une erreur JavaScript et non un refus : « Cannot destructure property 'monat' of 'undefined' », « (paare || []).filter is not a function ». La porte a été appelée sans son argument, ou avec une forme qu'elle n'attend pas. Elles corrigent mon propre titre sur les 407, et la correction est inscrite dans `K3-404-REFUS.md` : pour ces lignes, **aucune garde n'a parlé**, donc je ne peux pas affirmer qu'une garde est présente. La cause est un appel mal monté et non une garde manquante, mais la nuance compte, et je préfère la dire que la laisser passer pour une preuve.
 
+## Fait le 13.10 au soir : la Freigabe est entrée au jalon, et les tranchées passent de 4 à 12
+
+Sur l'accord de la coordination, et avec sa condition, qui était la bonne : **tous les lecteurs du « dix-neuf compteurs » reprises dans le même geste**. Les compteurs passent de dix-neuf à **vingt-trois** : l'état de la Freigabe, libérée et reprise, et les dossiers de clarification, en tout et ouverts.
+
+**Les huit lignes de paie sont tranchées, mais pas dans la famille que j'avais prévue, et la nuance est tout l'intérêt de la mesure.** L'oracle dit que ces quatre compteurs valent zéro **tous les jours de la fenêtre** : le calendrier ne libère aucune paie et n'ouvre aucun dossier de clarification. Un geste qui attend « Der Lohn ist bereits freigegeben » ne demande donc pas un objet absent, il demande un état que **seul un geste antérieur de sa propre chaîne** peut créer. Les huit vont à **l'ordre de la chaîne**, pas à l'entrée. Les ranger avec les 238 aurait envoyé les lots chercher un champ manquant là où il manque un geste.
+
+**Nouveau compte : 12 tranchées, 87 ouvertes** — 55 par la matrice des droits, 15 par l'ordre de la chaîne, 17 à nommer à la main.
+
+**Et un lecteur du nombre que je n'avais pas listé, trouvé par ma propre garde.** J'avais compté cinq lecteurs ; il y en avait six. Mon assertion « chaque compteur bouge au moins une fois dans la fenêtre » est tombée rouge dès l'ajout, parce que les quatre compteurs neufs ne bougent jamais. Elle nomme maintenant ces quatre et exige que les dix-neuf autres bougent. C'est exactement le scénario que la coordination redoutait, un correctif juste qui casse par un lecteur oublié, et il a été attrapé par le banc avant d'être poussé.
+
 ## Ce que mon oracle pourrait porter de plus, et ce que cela trancherait
 
 L'exemple que la coordination citait, « Der Lohn ist bereits freigegeben » attendu contre « Lohn-Freigabe wartet auf Klärung: K-2026-11-001 » obtenu, est exactement une ligne que mon oracle **devrait** savoir trancher et ne sait pas : le jalon quotidien porte les montants de la paie, pas l'état de sa **Freigabe** ni ses dossiers de clarification. Ajouter ces deux états aux compteurs du jalon trancherait les cinq lignes de `lohnRepository` et les trois de `lohnKlaerungRepository`, soit huit. C'est dans mon lot, c'est de l'argent, et cela se dérive. Je ne l'ai pas fait dans ce rendu pour ne pas changer la forme des dix-neuf compteurs au milieu d'une instruction ; c'est ma proposition suivante, et elle attend un mot.

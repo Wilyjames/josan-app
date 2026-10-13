@@ -2,6 +2,18 @@
  "_": "Les 99 lignes non tranchées des VERGLEICH, passées au jalon quotidien de l'oracle. Tranchée = le compteur que la porte touche est à ZÉRO le jour du geste, donc son objet ne peut pas exister. Non tranchée = l'oracle sait qu'il y a des objets mais pas lequel est dans quel état, et la raison est écrite.",
  "vomOrakelEntschieden": [
   {
+   "id": "2026-11-26|gf|veraltet|lohnRepository.freigeben#kontrolle",
+   "tag": "2026-11-26",
+   "tor": "lohnRepository.freigeben",
+   "torOrt": null,
+   "attendu": "Der Lohn ist bereits freigegeben",
+   "obtenu": "Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant",
+   "zaehler": "lohnFreigabe.freigegeben",
+   "wert": 0,
+   "urteil": "l'ordre de la chaîne",
+   "grund": "l'oracle dit lohnFreigabe.freigegeben = 0 au 2026-11-26, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne"
+  },
+  {
    "id": "2026-11-28|gf|veraltet|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
    "tag": "2026-11-28",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
@@ -38,6 +50,42 @@
    "grund": "l'oracle dit vorschuesse.beantragt = 0 au 2026-11-29 : l'objet que le geste reprend ne peut pas exister ce jour-là"
   },
   {
+   "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.fallVerwerfen#kontrolle",
+   "tag": "2026-11-29",
+   "tor": "lohnKlaerungRepository.fallVerwerfen",
+   "torOrt": null,
+   "attendu": "Grund ist Pflicht",
+   "obtenu": "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
+   "zaehler": "lohnKlaerung.faelle",
+   "wert": 0,
+   "urteil": "l'ordre de la chaîne",
+   "grund": "l'oracle dit lohnKlaerung.faelle = 0 au 2026-11-29, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne"
+  },
+  {
+   "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
+   "tag": "2026-11-29",
+   "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
+   "torOrt": null,
+   "attendu": "Grund ist Pflicht",
+   "obtenu": "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
+   "zaehler": "lohnKlaerung.faelle",
+   "wert": 0,
+   "urteil": "l'ordre de la chaîne",
+   "grund": "l'oracle dit lohnKlaerung.faelle = 0 au 2026-11-29, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne"
+  },
+  {
+   "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
+   "tag": "2026-11-29",
+   "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
+   "torOrt": null,
+   "attendu": "Grund ist Pflicht",
+   "obtenu": "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
+   "zaehler": "lohnKlaerung.faelle",
+   "wert": 0,
+   "urteil": "l'ordre de la chaîne",
+   "grund": "l'oracle dit lohnKlaerung.faelle = 0 au 2026-11-29, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne"
+  },
+  {
    "id": "2026-11-30|gf|veraltet|sonstigeAntraegeRepository.abzugStornieren#kontrolle",
    "tag": "2026-11-30",
    "tor": "sonstigeAntraegeRepository.abzugStornieren",
@@ -48,21 +96,57 @@
    "wert": 0,
    "urteil": "le refus juge l'entrée",
    "grund": "l'oracle dit vorschuesse.beantragt = 0 au 2026-11-30 : l'objet que le geste reprend ne peut pas exister ce jour-là"
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle",
+   "tag": "2026-12-03",
+   "tor": "lohnRepository.freigabeZuruecknehmen",
+   "torOrt": null,
+   "attendu": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+   "obtenu": "Dieser Lohn ist nicht freigegeben",
+   "zaehler": "lohnFreigabe.freigegeben",
+   "wert": 0,
+   "urteil": "l'ordre de la chaîne",
+   "grund": "l'oracle dit lohnFreigabe.freigegeben = 0 au 2026-12-03, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne"
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigabeZuruecknehmen#kontrolle",
+   "tag": "2026-12-03",
+   "tor": "lohnRepository.freigabeZuruecknehmen",
+   "torOrt": null,
+   "attendu": "Der Monat {monat} ist geschlossen.",
+   "obtenu": "Dieser Lohn ist nicht freigegeben",
+   "zaehler": "lohnFreigabe.freigegeben",
+   "wert": 0,
+   "urteil": "l'ordre de la chaîne",
+   "grund": "l'oracle dit lohnFreigabe.freigegeben = 0 au 2026-12-03, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne"
+  },
+  {
+   "id": "2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3",
+   "tag": "2026-12-04",
+   "tor": "lohnRepository.freigabeZuruecknehmen",
+   "torOrt": "src/modules/lohn/repository.js:599",
+   "attendu": "Der Monat 2026-11 ist geschlossen. Monat wieder öffnen",
+   "obtenu": "Dieser Lohn ist nicht freigegeben",
+   "zaehler": "lohnFreigabe.freigegeben",
+   "wert": 0,
+   "urteil": "l'ordre de la chaîne",
+   "grund": "l'oracle dit lohnFreigabe.freigegeben = 0 au 2026-12-04, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne"
+  },
+  {
+   "id": "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3",
+   "tag": "2026-12-07",
+   "tor": "lohnRepository.freigeben",
+   "torOrt": "src/modules/lohn/repository.js:542",
+   "attendu": "Nur Administrator, Geschäftsführung, Lohnbuchhaltung dürfen den Lohn freigeben",
+   "obtenu": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+   "zaehler": "lohnFreigabe.freigegeben",
+   "wert": 0,
+   "urteil": "l'ordre de la chaîne",
+   "grund": "l'oracle dit lohnFreigabe.freigegeben = 0 au 2026-12-07, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne"
   }
  ],
  "weiterOffen": [
-  {
-   "id": "2026-11-26|gf|veraltet|lohnRepository.freigeben#kontrolle",
-   "tag": "2026-11-26",
-   "tor": "lohnRepository.freigeben",
-   "torOrt": null,
-   "attendu": "Der Lohn ist bereits freigegeben",
-   "obtenu": "Lohn-Freigabe wartet auf Klärung: K-2026-11-001 · Oliver Grant",
-   "zaehler": null,
-   "grund": "aucun compteur du jalon ne dit si la matière de lohnRepository.freigeben existe : l'oracle ne peut pas trancher sans deviner",
-   "instrument": "l'ordre de la chaîne : le geste qui crée l'objet doit être joué d'abord",
-   "warumNichtDasOrakel": "l'objet est un artefact d'un geste ANTÉRIEUR de la même chaîne (une marque de lecture, une corbeille, un pas de chaîne, une restauration) : aucun compteur du monde ne le suit, parce que ce n'est pas un fait du monde"
-  },
   {
    "id": "2026-11-26|lohn|ohne-g0|bueroRepository.monatOeffnen#kontrolle",
    "tag": "2026-11-26",
@@ -240,42 +324,6 @@
    "obtenu": "Ohne Grund wird kein Leistungsnachweis archiviert. · archiv_ohne_grund",
    "zaehler": null,
    "grund": "aucun compteur du jalon ne dit si la matière de dokumentAblage.archivieren existe : l'oracle ne peut pas trancher sans deviner",
-   "instrument": "la matrice des droits et l'ACTEUR du geste",
-   "warumNichtDasOrakel": "le fait qui tranche est QUI joue le geste, et il est dans le Drehbuch, pas dans le monde : un oracle du monde ne peut pas et ne doit pas le trancher"
-  },
-  {
-   "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.fallVerwerfen#kontrolle",
-   "tag": "2026-11-29",
-   "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": null,
-   "attendu": "Grund ist Pflicht",
-   "obtenu": "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
-   "zaehler": null,
-   "grund": "aucun compteur du jalon ne dit si la matière de lohnKlaerungRepository.fallVerwerfen existe : l'oracle ne peut pas trancher sans deviner",
-   "instrument": "la matrice des droits et l'ACTEUR du geste",
-   "warumNichtDasOrakel": "le fait qui tranche est QUI joue le geste, et il est dans le Drehbuch, pas dans le monde : un oracle du monde ne peut pas et ne doit pas le trancher"
-  },
-  {
-   "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.freigabeZuruecknehmen#kontrolle",
-   "tag": "2026-11-29",
-   "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": null,
-   "attendu": "Grund ist Pflicht",
-   "obtenu": "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
-   "zaehler": null,
-   "grund": "aucun compteur du jalon ne dit si la matière de lohnKlaerungRepository.freigabeZuruecknehmen existe : l'oracle ne peut pas trancher sans deviner",
-   "instrument": "la matrice des droits et l'ACTEUR du geste",
-   "warumNichtDasOrakel": "le fait qui tranche est QUI joue le geste, et il est dans le Drehbuch, pas dans le monde : un oracle du monde ne peut pas et ne doit pas le trancher"
-  },
-  {
-   "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
-   "tag": "2026-11-29",
-   "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": null,
-   "attendu": "Grund ist Pflicht",
-   "obtenu": "Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
-   "zaehler": null,
-   "grund": "aucun compteur du jalon ne dit si la matière de lohnKlaerungRepository.verwerfenZuruecknehmen existe : l'oracle ne peut pas trancher sans deviner",
    "instrument": "la matrice des droits et l'ACTEUR du geste",
    "warumNichtDasOrakel": "le fait qui tranche est QUI joue le geste, et il est dans le Drehbuch, pas dans le monde : un oracle du monde ne peut pas et ne doit pas le trancher"
   },
@@ -545,18 +593,6 @@
    "warumNichtDasOrakel": "le fait qui tranche est QUI joue le geste, et il est dans le Drehbuch, pas dans le monde : un oracle du monde ne peut pas et ne doit pas le trancher"
   },
   {
-   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle",
-   "tag": "2026-12-03",
-   "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": null,
-   "attendu": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
-   "obtenu": "Dieser Lohn ist nicht freigegeben",
-   "zaehler": null,
-   "grund": "aucun compteur du jalon ne dit si la matière de lohnRepository.freigabeZuruecknehmen existe : l'oracle ne peut pas trancher sans deviner",
-   "instrument": "la matrice des droits et l'ACTEUR du geste",
-   "warumNichtDasOrakel": "le fait qui tranche est QUI joue le geste, et il est dans le Drehbuch, pas dans le monde : un oracle du monde ne peut pas et ne doit pas le trancher"
-  },
-  {
    "id": "2026-12-03|kraftstoff|monat-zu|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
    "tag": "2026-12-03",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
@@ -590,17 +626,6 @@
    "zaehler": "schichten",
    "wert": 99,
    "grund": "l'oracle dit schichten = 99 au 2026-12-03 : la matière existe, mais le jalon ne dit pas lequel est dans quel état",
-   "instrument": "à nommer à la main"
-  },
-  {
-   "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigabeZuruecknehmen#kontrolle",
-   "tag": "2026-12-03",
-   "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": null,
-   "attendu": "Der Monat {monat} ist geschlossen.",
-   "obtenu": "Dieser Lohn ist nicht freigegeben",
-   "zaehler": null,
-   "grund": "aucun compteur du jalon ne dit si la matière de lohnRepository.freigabeZuruecknehmen existe : l'oracle ne peut pas trancher sans deviner",
    "instrument": "à nommer à la main"
   },
   {
@@ -684,17 +709,6 @@
    "grund": "l'oracle dit schulungen = 10 au 2026-12-03 : la matière existe, mais le jalon ne dit pas lequel est dans quel état",
    "instrument": "l'ordre de la chaîne : le geste qui crée l'objet doit être joué d'abord",
    "warumNichtDasOrakel": "l'objet est un artefact d'un geste ANTÉRIEUR de la même chaîne (une marque de lecture, une corbeille, un pas de chaîne, une restauration) : aucun compteur du monde ne le suit, parce que ce n'est pas un fait du monde"
-  },
-  {
-   "id": "2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3",
-   "tag": "2026-12-04",
-   "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:599",
-   "attendu": "Der Monat 2026-11 ist geschlossen. Monat wieder öffnen",
-   "obtenu": "Dieser Lohn ist nicht freigegeben",
-   "zaehler": null,
-   "grund": "aucun compteur du jalon ne dit si la matière de lohnRepository.freigabeZuruecknehmen existe : l'oracle ne peut pas trancher sans deviner",
-   "instrument": "à nommer à la main"
   },
   {
    "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterRepository.ablegen#kontrolle",
@@ -861,18 +875,6 @@
    "obtenu": "Diese Frage wurde zurückgezogen. · erklaerung_zurueckgezogen",
    "zaehler": null,
    "grund": "aucun compteur du jalon ne dit si la matière de nichtkonformitaetenRepository.erklaerungZurueckziehen existe : l'oracle ne peut pas trancher sans deviner",
-   "instrument": "la matrice des droits et l'ACTEUR du geste",
-   "warumNichtDasOrakel": "le fait qui tranche est QUI joue le geste, et il est dans le Drehbuch, pas dans le monde : un oracle du monde ne peut pas et ne doit pas le trancher"
-  },
-  {
-   "id": "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3",
-   "tag": "2026-12-07",
-   "tor": "lohnRepository.freigeben",
-   "torOrt": "src/modules/lohn/repository.js:542",
-   "attendu": "Nur Administrator, Geschäftsführung, Lohnbuchhaltung dürfen den Lohn freigeben",
-   "obtenu": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
-   "zaehler": null,
-   "grund": "aucun compteur du jalon ne dit si la matière de lohnRepository.freigeben existe : l'oracle ne peut pas trancher sans deviner",
    "instrument": "la matrice des droits et l'ACTEUR du geste",
    "warumNichtDasOrakel": "le fait qui tranche est QUI joue le geste, et il est dans le Drehbuch, pas dans le monde : un oracle du monde ne peut pas et ne doit pas le trancher"
   },
@@ -1187,14 +1189,14 @@
   }
  ],
  "compte": {
-  "entschieden": 4,
-  "offen": 95,
-  "ohneZaehler": 82,
+  "entschieden": 12,
+  "offen": 87,
+  "ohneZaehler": 74,
   "mitZaehlerAberNichtNull": 13,
   "parInstrument": {
-   "l'ordre de la chaîne : le geste qui crée l'objet doit être joué d'abord": 16,
-   "la matrice des droits et l'ACTEUR du geste": 60,
-   "à nommer à la main": 19
+   "la matrice des droits et l'ACTEUR du geste": 55,
+   "l'ordre de la chaîne : le geste qui crée l'objet doit être joué d'abord": 15,
+   "à nommer à la main": 17
   }
  }
 }

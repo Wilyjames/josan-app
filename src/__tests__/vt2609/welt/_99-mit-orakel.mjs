@@ -40,7 +40,30 @@ const ZAEHLER = {
   "rechnungRepository.zeitraumZuordnen": "rechnungen",
   "statistikRepository.rechnungZeitraumSetzen": "rechnungen",
   "sonstigeAntraegeRepository.abzugStornieren": "vorschuesse.beantragt",
+  // 13.10.2026 au soir — les portes de la paie, que le jalon sait désormais trancher : son état de
+  // Freigabe et ses dossiers de clarification sont entrés dans les compteurs.
+  "lohnRepository.freigeben": "lohnFreigabe.freigegeben",
+  "lohnRepository.freigabeZuruecknehmen": "lohnFreigabe.freigegeben",
+  "lohnKlaerungRepository.fallVerwerfen": "lohnKlaerung.faelle",
+  "lohnKlaerungRepository.freigabeZuruecknehmen": "lohnKlaerung.faelle",
+  "lohnKlaerungRepository.verwerfenZuruecknehmen": "lohnKlaerung.faelle",
   "sonstigeAntraegeRepository.checkinKorrigieren": "vorschuesse.beantragt",
+};
+
+// CE QUE SIGNIFIE UN ZÉRO, PORTE PAR PORTE. Pour la plupart, un compteur à zéro veut dire que
+// l'objet que le geste reprend n'existe pas encore : le refus juge l'entrée. Pour les portes de la
+// paie c'est autre chose, et le nuancer est tout l'intérêt de la mesure : le calendrier ne libère
+// AUCUNE paie dans la fenêtre et n'ouvre AUCUN dossier de clarification, donc un geste qui attend
+// « déjà libéré » ne demande pas un objet absent, il demande un état que SEUL un geste antérieur
+// de sa propre chaîne peut créer. L'oracle prouve que le monde ne le fournit pas ; la ligne va donc
+// à l'ordre de la chaîne, et pas à l'entrée. Ranger les huit avec les 238 aurait envoyé les lots
+// chercher un champ manquant là où il manque un geste.
+const URTEIL_BEI_NULL = {
+  "lohnRepository.freigeben": "l'ordre de la chaîne",
+  "lohnRepository.freigabeZuruecknehmen": "l'ordre de la chaîne",
+  "lohnKlaerungRepository.fallVerwerfen": "l'ordre de la chaîne",
+  "lohnKlaerungRepository.freigabeZuruecknehmen": "l'ordre de la chaîne",
+  "lohnKlaerungRepository.verwerfenZuruecknehmen": "l'ordre de la chaîne",
 };
 
 const [, , quelle, ziel] = process.argv;
@@ -60,8 +83,10 @@ for (const r of c.zuEntscheiden.je) {
   if (!z) { rec.grund = `aucun compteur du jalon ne dit si la matière de ${r.tor} existe : l'oracle ne peut pas trancher sans deviner`; out.weiterOffen.push(rec); continue; }
   rec.wert = j[z];
   if (Number(j[z]) === 0) {
-    rec.urteil = "le refus juge l'entrée";
-    rec.grund = `l'oracle dit ${z} = 0 au ${r.tag} : l'objet que le geste reprend ne peut pas exister ce jour-là`;
+    rec.urteil = URTEIL_BEI_NULL[r.tor] || "le refus juge l'entrée";
+    rec.grund = URTEIL_BEI_NULL[r.tor]
+      ? `l'oracle dit ${z} = 0 au ${r.tag}, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne`
+      : `l'oracle dit ${z} = 0 au ${r.tag} : l'objet que le geste reprend ne peut pas exister ce jour-là`;
     out.vomOrakelEntschieden.push(rec);
   } else {
     rec.grund = `l'oracle dit ${z} = ${j[z]} au ${r.tag} : la matière existe, mais le jalon ne dit pas lequel est dans quel état`;
