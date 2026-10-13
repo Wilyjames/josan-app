@@ -71,6 +71,11 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(ids.has(v), `${g.id} → ${v}`).toBe(true);
       expect(ids.get(v).uhr <= g.uhr, `${g.id} dépend d'un geste plus tardif`).toBe(true);
     }
+    // la forme d'une porte citée, jamais une prose entre parenthèses (défaut
+    // relevé le 13.10 : "logEreignis (src/lib/verlauf.js)" n'est pas un nom de
+    // porte, un nom s'écrit « repository.methode ») — ferme la famille plutôt
+    // que le seul cas déjà corrigé.
+    for (const g of GESTEN) if (g.tor) expect(g.tor, g.id).toMatch(/^[A-Za-z_][\w]*\.[A-Za-z_][\w]*$/);
   });
 
   it("③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé", () => {
@@ -171,6 +176,9 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("⑦ chaque motif cité se lit à sa ligne de source", () => {
     const pruefe = (motif, quelle, wo) => {
+      // `src\/` exige un slash, jamais l'antislash de l'OS qui régénère (le
+      // même défaut de famille que le `tor` validé plus haut, en ②, pour
+      // l'autre champ de citation) : une citation à l'antislash échoue déjà ici.
       const m = String(quelle).match(/^(src\/[^:]+):(\d+)$/);
       expect(m, `${wo} : quelle ${quelle}`).toBeTruthy();
       const L = lies(m[1]);
