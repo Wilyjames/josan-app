@@ -1,9 +1,11 @@
 {
   "familie": "tor-lohnKlaerungRepository-anlegen",
   "schirm": "lohnauto",
-  "braucht": ["name", "schicht", "grund", "frist"],
+  "braucht": ["monat", "name", "schicht", "grund", "frist"],
   "toren": ["lohnKlaerungRepository.anlegen"],
   "schritte": [
+    { "warte": ".klr-leiste" },
+    { "waehle": ".klr-leiste .jw-knopf", "wert": "$eingabe.monat" },
     { "warte": ".klr-neu" },
     { "waehle": ".klr-neu .jw-knopf", "wert": "$eingabe.name" },
     { "fuelle": ".klr-neu input.inp", "wert": "$eingabe.schicht" },
@@ -11,5 +13,5 @@
     { "fuelle": ".klr-neu textarea.inp", "wert": "$eingabe.grund" },
     { "klick": ".klr-neu button:has-text(\"Fall anlegen\")" }
   ],
-  "anmerkung": "src/modules/lohn/components/KlaerungTab.jsx:220-252 : carte .klr-neu (\"Fall von Hand anlegen\"), seule carte avec cette classe dans l'écran. JosanWahl Mitarbeiter (:223-227, option value={m.name} — la valeur EST le nom) sans data-anker → sélecteur .jw-knopf scopé à .klr-neu (seule JosanWahl de la carte). input.inp Schicht (:228-229, seul <input className=\"inp\"> nu de la carte — Frist utilise DatumFeld dont l'input interne n'a PAS la classe inp, vérifié src/components/DatumFeld.jsx:85-95 : le span extérieur porte \"inp\", l'input type=date intérieur n'a aucune classe). textarea.inp Grund (:238-239). Bouton :248-250 (.btn-mini, texte \"Fall anlegen\", désactivé sans name/grund) → anlegen({name,schicht,grund,frist}) (:140-144) → lohnKlaerungRepository.anlegen({name,monat,schicht,grund,frist}, akteur) ; `monat` vient de l'état PROPRE de l'écran (monthKey(new Date()), ligne 85), jamais d'un champ du formulaire — aucun pas ne le lit, braucht n'en porte donc pas. DOUTE : .klr-neu button:has-text(\"Fall anlegen\") doit rester scopé à cette carte — un AUTRE bouton \"Fall anlegen\" existe pour les candidats suggérés (ligne ~215), mais hors de .klr-neu (vérifié par la structure du fichier)."
+  "anmerkung": "REPRISE après le renvoi de CET (relecture du 13.10) : `monat` vient de la JosanWahl du mois (KlaerungTab.jsx:179-182, dans .klr-leiste, défaut monthKey(new Date()) ligne 85) — le gabarit ne la réglait pas, donc le cas se créait sur le mois courant du test réel au lieu de eingabe.monat (ex. variante ohne-m2, geste du 04.12, eingabe.monat='2026-11' : sans ce pas, le cas s'ouvrirait en décembre). Ajouté en premier pas : {\"waehle\":\".klr-leiste .jw-knopf\",\"wert\":\"$eingabe.monat\"} — l'option porte value={m} (:180), la clé mois brute (\"2026-11\"), identique au format de eingabe.monat. .klr-leiste est le seul conteneur de cette classe sur l'écran et ne porte qu'une JosanWahl (vérifié par grep). braucht += 'monat'. Le reste inchangé : carte .klr-neu (\"Fall von Hand anlegen\", :220-252), JosanWahl Mitarbeiter (option value={m.name}), input.inp Schicht, input[type=date] Frist (DatumFeld, l'input interne sans classe), textarea.inp Grund, bouton .btn-mini \"Fall anlegen\" (:248-250) → anlegen() (:140-144) → lohnKlaerungRepository.anlegen({name,monat,schicht,grund,frist}, akteur)."
 }

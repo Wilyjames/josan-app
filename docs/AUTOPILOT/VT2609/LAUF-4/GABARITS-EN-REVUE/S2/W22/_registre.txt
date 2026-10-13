@@ -19,7 +19,8 @@
     "note": "eingabe.id = « <id du cas au statut « für Lohn freigegeben »> » — valeur de remplacement. Même obstacle que fragen."
   },
   "lohnKlaerungRepository.anlegen": {
-    "etat": "ecrit"
+    "etat": "ecrit",
+    "note": "REPRIS après renvoi de CET (monat ne se réglait pas) : ajouté waehle sur .klr-leiste .jw-knopf avec wert=$eingabe.monat avant d'ouvrir la carte .klr-neu, braucht += monat."
   },
   "lohnKlaerungRepository.geklaert": {
     "etat": "non",

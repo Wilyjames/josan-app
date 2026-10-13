@@ -20,7 +20,8 @@
     "note": "eingabe.id = « {id de la Fahrt manuelle ..., au Papierkorb} » — valeur de remplacement."
   },
   "fahrgemeinschaftRepository.anlegen": {
-    "etat": "ecrit"
+    "etat": "ecrit",
+    "note": "REPRIS après renvoi de CET (datum ne se réglait pas) : ajouté fuelle sur le DatumFeld \"Tag\" avec wert=$eingabe.datum en premier pas, braucht += datum."
   },
   "fahrgemeinschaftRepository.einsteigen": {
     "etat": "non",
