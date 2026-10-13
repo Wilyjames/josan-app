@@ -1,0 +1,11 @@
+{
+  "familie": "tor-dokumentationRepository-monatArchivieren",
+  "schirm": "lohnmonat",
+  "braucht": ["monat"],
+  "toren": ["dokumentationRepository.monatArchivieren"],
+  "schritte": [
+    { "warte": "lohn-abschluss-schliessen" },
+    { "klick": "lohn-abschluss-schliessen" }
+  ],
+  "anmerkung": "MÊME clic que le gabarit déjà au catalogue scripts/v10/lauf4/ecran/rezepte/rz-abschluss-schliessen.json (abschlussRepository.schliessen) : src/modules/abschluss/repository.js:284-293 (schliessen) appelle D'ABORD la clôture PUIS, en best-effort (try/catch qui ne fait pas échouer la clôture), dokumentationRepository.monatArchivieren({monat,akteur,drole}) (:288-292) — décision ⑤ (Wortlaut 197) : « au Monatsabschluss, le livre du mois de CHAQUE Abteilung se produit et s'archive de lui-même ». Aucun autre appelant dans tout src/ (grep monatArchivieren) : ce n'est jamais une action autonome, seulement cette cascade. Mêmes pas que le gabarit frère (bouton « Monat schließen », data-anker=lohn-abschluss-schliessen, MonatsAbschluss.jsx:313), toren différents donc pas de doublon."
+}
