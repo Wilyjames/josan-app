@@ -1,0 +1,13 @@
+{
+  "familie": "tor-verwaltungRepository-psaArtikelWiederherstellen",
+  "schirm": "psakleidung",
+  "braucht": ["id", "grund"],
+  "toren": ["verwaltungRepository.psaArtikelWiederherstellen"],
+  "schritte": [
+    { "klick": "details.vw-korb:has-text(\"entfernte PSA-Artikel\") > summary", "nav": true },
+    { "klick": "[data-testid=\"psa-artikel-zurueck-${eingabe.id}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2728-2737 (écran psakleidung) : <details> Papierkorb repliée, <summary>🗑 Papierkorb — entfernte PSA-Artikel</summary> → RueckwegKnopf testId=\"psa-artikel-zurueck-\"+a.id. Catalogue vérifié sans doublon."
+}
