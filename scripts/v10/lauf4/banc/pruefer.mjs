@@ -199,6 +199,35 @@ function istRechtRefus(motif) {
   return RECHT_REFUS.test(String(motif || ""));
 }
 
+/** Un refus PARLE-T-IL de ce que le contrôle éprouve ? (13.10.2026)
+ *
+ *  La même règle que pour GOOD ACTOR, étendue aux trois contrôles qui posent
+ *  une situation puis attendent un refus. Un refus qui parle d'autre chose ne
+ *  dit RIEN de la situation posée : le contrôle n'a pas pu éprouver, et le
+ *  compter en échec accuse l'app d'un défaut d'entrée.
+ *
+ *  MESURÉ sur les preuves des 28 jours, avant correctif :
+ *    STALE VERSION/CAS : 217 échecs sur 217 étaient « la PREMIÈRE écriture est
+ *      refusée ». Pas un seul défaut de collision. Sans première écriture, il
+ *      n'y a pas de seconde, donc rien à éprouver.
+ *    CLOSED MONTH : 225 échecs, dont 61 « refus, mais pas pour le mois clos »
+ *      et une cinquantaine de « M2 affirmé, mais refus » dont le motif dit
+ *      « Dieses Dokument gibt es nicht », « Grund ist Pflicht ». Les vrais
+ *      constats sont les 19 « le mois clos laisse écrire » : une écriture datée
+ *      d'un mois clos qui passe est un défaut, et il reste rouge.
+ *    MISSING REASON : 155 échecs, dont 154 « G0 affirmé, mais refus ». Sur ces
+ *      154, seuls 32 ont un refus qui PARLE du motif (« Grund ist Pflicht ») :
+ *      ce sont de vrais désaccords entre le registre et le code, un par porte,
+ *      et ils restent rouges. Les 122 autres disent « Antrag nicht gefunden »,
+ *      « Bericht nicht gefunden », « ohne_ziel » : le contrôle n'a pas pu
+ *      éprouver si un motif est dû, faute d'objet sur quoi l'éprouver.
+ *
+ *  Au total, sur ces trois contrôles, 51 constats réels contre 546 situations
+ *  qui n'ont pas pu être éprouvées. Les ranger ensemble rendait les deux
+ *  illisibles. */
+const MOTIF_WORT = /grund|motif|begründ|begruend|reason/i;
+const MONAT_WORT = /geschlossen|abgeschlossen/i;
+
 function motifGefordert(torName) {
   const s = kontrollStand(torName, "MISSING REASON");
   return !!(s && s.stand === "gruen");
@@ -300,10 +329,18 @@ export const PRUEFER = {
     vi.setSystemTime(new Date(k.geste.uhr));
     await zustandSetzen(k.vor);
     const mesure = { monat, buero: zu.buero.ergebnis, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
-    if (s.code === "M2") return h.ergebnis === "ok" ? r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure)
-      : r("CLOSED MONTH", FAIL, s.text, `M2 affirmé, mais refus après la clôture : ${h.motif}`, mesure);
+    if (s.code === "M2") {
+      if (h.ergebnis === "ok") return r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure);
+      // Un refus qui parle du mois contredit vraiment M2 ; un refus qui parle
+      // d'autre chose (« Dieses Dokument gibt es nicht ») ne dit rien de M2.
+      return MONAT_WORT.test(h.motif || "")
+        ? r("CLOSED MONTH", FAIL, s.text, `M2 affirmé, mais refus pour le mois clos : ${h.motif}`, mesure)
+        : r("CLOSED MONTH", NS, s.text, `refus qui ne parle pas du mois clos (${h.motif}) : M2 n'est ni confirmé ni démenti`, mesure);
+    }
     if (h.ergebnis !== "refus") return r("CLOSED MONTH", FAIL, s.text, `${monat} clos, l'écriture datée de ${monat} passe`, mesure);
-    if (!/geschlossen|abgeschlossen/i.test(h.motif || "")) return r("CLOSED MONTH", FAIL, s.text, `refus, mais pas pour le mois clos : ${h.motif}`, mesure);
+    // Le verrou n'est éprouvé que si le refus parle du mois. Un « Antrag nicht
+    // gefunden » ne dit pas si le verrou tient : 61 échecs étaient ce cas.
+    if (!MONAT_WORT.test(h.motif || "")) return r("CLOSED MONTH", NS, s.text, `refus qui ne parle pas du mois clos (${h.motif}) : le verrou de ${monat} n'a pas pu être éprouvé`, mesure);
     if (ab.keys.length) return r("CLOSED MONTH", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
     return r("CLOSED MONTH", PASS, s.text, `refus : ${h.motif}`, mesure);
   },
@@ -327,11 +364,27 @@ export const PRUEFER = {
     const ab = abweichung(k.vor, nach, { mitMeldungen: false });
     await zustandSetzen(k.vor);
     const mesure = { feld, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
-    if (s.code === "G0") return h.ergebnis === "ok" ? r("MISSING REASON", PASS, s.text, `G0 : sans « ${feld} », l'écriture passe`, mesure)
-      : r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais refus sans « ${feld} » : ${h.motif}`, mesure);
+    if (s.code === "G0") {
+      if (h.ergebnis === "ok") return r("MISSING REASON", PASS, s.text, `G0 : sans « ${feld} », l'écriture passe`, mesure);
+      // Le désaccord registre/code n'est établi que si le refus PARLE du
+      // motif. Sur 154 échecs, 32 le faisaient (« Grund ist Pflicht ») et
+      // restent rouges ; les 122 autres disaient « Antrag nicht gefunden ».
+      return MOTIF_WORT.test(h.motif || "")
+        ? r("MISSING REASON", FAIL, s.text, `G0 affirmé, mais la porte exige un motif : ${h.motif}`, mesure)
+        : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${h.motif}) : sans objet sur quoi l'éprouver, G0 n'est ni confirmé ni démenti`, mesure);
+    }
     if (h.ergebnis !== "refus") return r("MISSING REASON", FAIL, s.text, `sans « ${feld} », l'écriture passe`, mesure);
     if (ab.keys.length) return r("MISSING REASON", FAIL, s.text, `refusé, mais le monde a bougé : ${ab.details.join(" ; ")}`, mesure);
-    return r("MISSING REASON", PASS, s.text, `sans « ${feld} », refus : ${h.motif}`, mesure);
+    // UN VERT ICI DOIT ÊTRE MÉRITÉ, et il ne l'était pas (13.10.2026). Ce
+    // chemin accordait PASS à TOUT refus : une porte qui refuse « Titel ist
+    // Pflicht » faisait dire au contrôle « sans motif, refus », c'est-à-dire
+    // « la règle du motif tient », alors qu'elle n'avait pas été éprouvée du
+    // tout. C'est le symétrique du défaut que je venais de corriger plus haut,
+    // et c'est mon propre témoin qui l'a trouvé : un faux VERT coûte plus
+    // cher qu'un faux rouge, parce que personne ne vient le relire.
+    return MOTIF_WORT.test(h.motif || "")
+      ? r("MISSING REASON", PASS, s.text, `sans « ${feld} », refus qui parle du motif : ${h.motif}`, mesure)
+      : r("MISSING REASON", NS, s.text, `refus qui ne parle pas du motif (${h.motif}) : la règle du motif n'a pas pu être éprouvée`, mesure);
   },
 
   async "STALE VERSION/CAS"(k) {
@@ -347,7 +400,9 @@ export const PRUEFER = {
     const h2 = await rufen(k.tor, zweiter, b2);
     await zustandSetzen(k.vor);
     const mesure = { erste: h1.ergebnis, zweite: h2.ergebnis, motif: h2.motif, zweiteEingabe: !!p.eingabe };
-    if (h1.ergebnis !== "ok") return r("STALE VERSION/CAS", FAIL, s.text, `la première écriture est refusée : ${h1.motif}`, mesure);
+    // Sans première écriture, il n'y a pas de seconde : rien à éprouver. 217
+    // échecs sur 217 étaient CE cas, et pas un défaut de collision.
+    if (h1.ergebnis !== "ok") return r("STALE VERSION/CAS", NS, s.text, `la première écriture est refusée (${h1.motif}) : sans elle il n'y a pas de collision à éprouver, et le refus est jugé par l'issue du geste`, mesure);
     if (istKollisionsMotif(h2)) return r("STALE VERSION/CAS", PASS, s.text, `la seconde est refusée, collision nommée : ${h2.motif}`, mesure);
     // En démo, le magasin ne tient pas de version (src/lib/storage.js:691 : `if(DEMO){…return;}`
     // avant `window.storage.set(key, json, version)`) : la collision du magasin ne se

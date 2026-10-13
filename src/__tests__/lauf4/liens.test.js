@@ -190,32 +190,55 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     }
     const c = erste.quellen.documents;
     expect(c.eintraege).toBe(c.bestaetigt + c.gestrichen + c.ohneLien);
+    // UNE RADIATION SIGNÉE PORTE SA DÉCISION. Un lien rayé sort du registre,
+    // mais sa décision, son motif et sa preuve restent lisibles : sans quoi la
+    // rayure se relirait comme un oubli, et quelqu'un redemanderait pourquoi.
+    const ids = new Set(erste.liens.map((l) => l.id));
+    for (const r of erste.rayesSignes || []) {
+      expect(r.decision, `${r.id} : radiation sans décision citée`).toBeTruthy();
+      expect(r.motif, `${r.id} : radiation sans motif`).toBeTruthy();
+      expect(r.preuve && r.preuve.length, `${r.id} : radiation sans preuve`).toBeGreaterThan(0);
+      if (r.etat === "rayé du registre") expect(ids.has(r.id), `${r.id} : rayé mais encore dans liens`).toBe(false);
+    }
+    expect(erste.summe.rayesSignes).toBe((erste.rayesSignes || []).filter((r) => r.etat === "rayé du registre").length);
   });
 
   it("⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent", () => {
     expect(plan, "le registre doit être écrit avant la table").not.toBeNull();
     const ids = new Set(erste.liens.map((l) => l.id));
+    // UN LIEN RAYÉ N'EST PAS UN LIEN INCONNU. La table posée nomme encore le
+    // lien que la coordination a signé rayé, puisqu'elle précède la rayure :
+    // c'est un constat pour les lots qui ont écrit ces gestes, pas une table
+    // qui invente. On les compte à part et on les nomme, au lieu de rougir.
+    const rayes = new Set((erste.rayesSignes || []).filter((r) => r.etat === "rayé du registre").map((r) => r.id));
+    const surRaye = new Set();
+    const connu = (x) => ids.has(x) || (rayes.has(x) && (surRaye.add(x), true));
     const gestenIds = new Set(drehbuchLesen(RACINE).flatMap((t) => t.gesten.map((g) => g && g.id)));
     const fehler = [];
     const geoeffnet = new Set();
+    const gestesSurRaye = new Set();
     for (const [tag, j] of Object.entries(plan.parJour)) {
       for (const g of j.gesten) {
         if (!gestenIds.has(g.id)) fehler.push(`${tag} : geste inconnu ${g.id}`);
         if (!g.id.startsWith(tag + "|")) fehler.push(`${tag} : le geste ${g.id} n'est pas de ce jour`);
         for (const d of [...(g.deckt || []), ...(g.relit || [])]) {
           if (!d.startsWith("lien:")) fehler.push(`${g.id} : « ${d} » n'est pas au format lien:<id>`);
-          else if (!ids.has(d.slice(5))) fehler.push(`${g.id} : lien inconnu ${d}`);
+          else if (!connu(d.slice(5))) fehler.push(`${g.id} : lien inconnu ${d}`);
+          else if (rayes.has(d.slice(5))) gestesSurRaye.add(g.id);
         }
         for (const d of g.deckt || []) geoeffnet.add(d.slice(5));
       }
-      for (const id of j.liens) if (!ids.has(id)) fehler.push(`${tag} : lien inconnu ${id}`);
+      for (const id of j.liens) if (!connu(id)) fehler.push(`${tag} : lien inconnu ${id}`);
     }
+    if (surRaye.size) console.log(`⑧ la table posée nomme ${surRaye.size} lien(s) rayé(s) par décision signée, cité(s) par ${gestesSurRaye.size} geste(s) : ${[...surRaye].join(", ")}. À reprendre par les lots qui ont écrit ces gestes ; la table se refera à la prochaine course de la chaîne.`);
     // chaque lien du registre est ouvert par un geste, ou rendu dans sansGeste avec sa porte
     const offen = new Set(plan.sansGeste.flatMap((p) => p.liens));
     for (const l of erste.liens) if (!geoeffnet.has(l.id) && !offen.has(l.id)) fehler.push(`${l.id} : ni ouvert par un geste ni rendu dans sansGeste`);
+    // la table posée compte les liens du registre POSÉ, rayures comprises : on
+    // la mesure contre lui et non contre mon relevé d'ici
+    expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(registre.liens.length);
     for (const p of plan.sansGeste) if (!erste.portes[p.porte]) fehler.push(`sansGeste : porte inconnue ${p.porte}`);
     expect(fehler.slice(0, 20)).toEqual([]);
-    expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(erste.liens.length);
   });
 
   it("⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch", () => {

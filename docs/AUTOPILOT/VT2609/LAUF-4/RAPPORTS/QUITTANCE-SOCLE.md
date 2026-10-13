@@ -1344,3 +1344,50 @@ une régénération de jours à faire avec le générateur déjà corrigé (`kon
 ligne dans `buero.js` qui touche six essais (`konversion-8-14` ② et `woche3` ⑨), et deux
 décisions en attente (`gate-sweep` pour `antrag.auNachreichen`, le gardien ④ du Cockpit pour sa
 loi périmée).
+
+## 34. Compléments à la carte des instruments (§31)
+
+Trois ajouts, tous **lus et non joués** par moi, et marqués comme tels pour que la carte garde
+sa distinction.
+
+### Le thermomètre de `joubar.mjs` est une suite datée, pas une valeur
+
+| Valeur | Dénominateur | Tête | Source |
+| --- | --- | --- | --- |
+| 3 153 | 7 279 | `b0dacaaae` | cité par le commit `2363c56cb` (mesure F2 du 13.10 00:10) |
+| 3 360 | 7 279 | `02f4b52a9` | phrase de sortie de l'outil, relayée par la coordination |
+| 3 369 | **7 280** | train 15 | relayée par la coordination |
+
+Trois valeurs, trois têtes, aucune contradiction. **Le dénominateur bouge aussi** (7 279 → 7 280)
+parce que le Drehbuch grossit : c'est précisément le détail qui ferait croire à une erreur si les
+deux nombres n'étaient pas donnés ensemble. Un thermomètre se cite donc avec quatre éléments —
+instrument, numérateur, dénominateur, hash — et non avec un seul.
+
+### Le rejeu d'écrans, quatrième instrument
+
+Il compte des **écrans prouvés** : **22 sur 42**, avec **0 divergent** et **0 non vérifiable**.
+Ce n'est ni un compte de tests, ni un compte de gestes, ni une couverture d'éléments — un
+quatrième dénominateur, qu'il ne faut mélanger à aucun des trois autres. Sa trouvaille, relayée
+par la coordination, est que le préalable nommé n'était que la **première marche** : cinq
+panneaux demandent un pas de plus à l'intérieur de la case, et cette marche est au registre et
+non au navigateur. Je ne l'ai pas joué : chiffre lu.
+
+À retenir pour qui lira les chiffres d'écran dans les prochaines courses : **ils vont bouger
+beaucoup sans qu'il y ait régression**, parce que onze des écrans prouvés sont en
+`OUVERTE_A_L_ARRIVEE`, la forme que l'ancienne version comptait en échec.
+
+### La troisième forme du « nom qui ne dit pas »
+
+La nuit en a produit trois, et elles coûtent chacune du temps de diagnostic :
+
+1. **Un nom qui ne dit pas ce que la valeur est** — « 822 tests » pour un compte de *gestes*
+   `deckung` (§30).
+2. **Un titre qui ne dit pas ce que le banc lit** — le gardien ④ intitulé « App.jsx » qui lit
+   `src/legacy/App.jsx` (§32).
+3. **Un libellé qui envoie chercher au mauvais endroit** — `konversion-8-14` ② annonce « le
+   fichier du jour suit le schéma et les règles du lot » alors que l'écart mesuré est une **ancre
+   de ligne** (`buero.js:373` au lieu de `379`, §33). Celle-ci est la plus chère : elle a fait
+   chercher un défaut de schéma pendant trois têtes.
+
+Les trois se corrigent de la même façon : faire dire au nom, au titre ou au libellé **ce qui est
+réellement comparé**.

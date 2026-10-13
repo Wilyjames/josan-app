@@ -413,16 +413,45 @@ function argumente(argv) {
 //  l'écriture, l'empreinte du comparateur qui a jugé (son propre fichier, pour
 //  que deux juges différents sur la même tête se distinguent), et l'heure. Si
 //  git n'est pas là, le champ le DIT au lieu de mentir.
+//  CORRECTION DU 13.10, ET C'EST MON PROPRE CHAMP QUI ÉTAIT FAUTIF. K3 a LU
+//  cette provenance au lieu de la croire, et y a trouvé `sauber: false` : donc
+//  le commit seul ne reproduisait pas les vingt-huit fichiers. Le champ n'avait
+//  pas menti, mais il MESURAIT LA MAUVAISE CHOSE. Une chaîne de jours ÉCRIT ses
+//  preuves dans l'arbre de travail : au moment où le juge écrit son fichier,
+//  l'arbre porte forcément les preuves que la course vient de produire, donc
+//  `sauber` ne pouvait JAMAIS être vrai pendant une course, et un champ qui est
+//  toujours faux ne renseigne personne.
+//
+//  Ce qu'un relecteur veut savoir est : « puis-je reproduire ce fichier ? », et
+//  cela ne dépend pas des artefacts que la course écrit, mais des fichiers qui
+//  DÉTERMINENT le résultat : le juge, le banc, le code de l'app, le Drehbuch,
+//  l'oracle. La provenance distingue donc les deux, et NOMME ce qui n'était pas
+//  propre, parce qu'un booléen ne dit pas quoi aller committer.
+const ERZEUGT = /^docs\/AUTOPILOT\/VT2609\/LAUF-4\/(?:BEWEIS|SCHNAPPSCHUSS|VERGLEICH)-|^docs\/AUTOPILOT\/VT2609\/LAUF-4\/RAPPORTS\//;
+
 function herkunftStempel() {
-  const lauf = (c) => { try { return execFileSync("git", c, { cwd: RACINE, encoding: "utf8" }).trim() || null; } catch { return null; } };
-  const kopf = lauf(["rev-parse", "HEAD"]);
+  const lauf = (c) => { try { return execFileSync("git", c, { cwd: RACINE, encoding: "utf8" }); } catch { return null; } };
+  const kopf = (lauf(["rev-parse", "HEAD"]) || "").trim() || null;
+  const stand = lauf(["status", "--porcelain"]);
   let richter = null;
   try { richter = createHash("sha256").update(readFileSync(fileURLToPath(import.meta.url))).digest("hex").slice(0, 12); }
   catch { richter = null; }
+  // Les lignes de `git status --porcelain` : « XY chemin », le chemin après la
+  // troisième colonne (un renommage porte « ancien -> neuf », on garde le neuf).
+  const unrein = stand === null ? null : stand.split("\n").map((l) => l.slice(3).trim())
+    .filter(Boolean).map((x) => (x.includes(" -> ") ? x.split(" -> ")[1] : x)).map((x) => x.replace(/^"|"$/g, ""));
+  const quellenUnrein = unrein === null ? null : unrein.filter((f) => !ERZEUGT.test(f));
   return {
     kopf: kopf || "inconnu (git muet dans cet arbre)",
     kopfKurz: kopf ? kopf.slice(0, 9) : null,
-    sauber: lauf(["status", "--porcelain"]) === null ? null : !lauf(["status", "--porcelain"]),
+    // CE QUI COMPTE : les fichiers qui déterminent le résultat sont-ils tous
+    // committés ? Les preuves que la course écrit ne comptent pas, par
+    // construction elles ne peuvent pas l'être encore.
+    quellenSauber: quellenUnrein === null ? null : quellenUnrein.length === 0,
+    quellenUnrein: quellenUnrein === null ? null : quellenUnrein.slice(0, 20),
+    // Et l'arbre entier, pour qui veut la mesure brute : pendant une course
+    // elle est fausse, et c'est normal.
+    arbeitsbaumSauber: unrein === null ? null : unrein.length === 0,
     richter: richter ? `vergleich.mjs:${richter}` : "inconnu",
     geschrieben: new Date().toISOString(),
   };
