@@ -22,7 +22,7 @@ un instrument (ancre, clef, interpolation, appelant) ; c'est là que se comble l
 
 ## Les causes
 
-- (i) l'objet ne se vise qu'en interpolant une valeur du geste au milieu d'une ancre — K9 (wertAufloesen ne remplace qu'une chaîne entière, schritte.mjs:96-103)
+- (i) la valeur qui désignerait l'objet ne se CONSTRUIT pas : il faudrait extraire une sous-chaîne d'un id composite, calculer une date, compter des clics d'un pager — le DSL interpole, il ne transforme pas. ATTENTION, CETTE CAUSE A CHANGÉ DE SENS : elle disait « on ne peut pas interpoler au milieu d'une ancre », et cet obstacle est TOMBÉ le 12.10 avec K9 24b210fd1 — `${eingabe.x}` s'interpole aujourd'hui dans une ancre comme dans une valeur, vérifié en pratique par S2 le 13.10 (woerterbuchRepository.annehmen/ablehnen écrites sur ce seul changement). Toute note ci-dessous qui présente encore l'interpolation comme le blocage est DATÉE et à re-mesurer : c'est l'objet du lot R1
 - (ii) eingabe porte un id de remplacement ou ne porte pas la clef que l'écran montre (nom, libellé) — K4 (FAKTEN)
 - (iii) la porte a plusieurs chemins d'écran selon la variante — K4 (rezept.familie par variante) ou K9
 - (iv) l'objet n'a ni ancre ni id à l'écran — app
