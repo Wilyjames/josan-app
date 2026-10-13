@@ -1,0 +1,130 @@
+{
+ "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:695)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "akteur": 6,
+  "rolle": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: lohnauto",
+  "master: verlauf",
+  "lohn: glocke",
+  "qm: lohnauto",
+  "gf: lohnauto"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "id": "<id d'un cas écarté par fallVerwerfen>",
+   "grund": "LAUF 4, essai : cas écarté par erreur",
+   "akteur": "Sabine Krug",
+   "rolle": "lohn",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la reprise d'un cas écarté : verworfen repasse à false, le cas retient de nouveau le mois (lohnKlaerungRepository.verwerfenZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lohn|ohne-grund|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "rolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -139,6 +139,75 @@ const etatDatei = (p) => {
 // Les trois P5 de la coque portent sicht « * » : ils sont sur CHAQUE écran, donc
 // n'importe quel hôte fait l'affaire. On en nomme un, et on le dit.
 const HOTE_POUR_ETOILE = "plan";
+const ROUTE = arg("--route", "etat");
+const MID = arg("--mid", null);
+
+// ============================================================
+//  LA ROUTE DU HARNAIS, implémentée et non plus seulement nommée.
+//
+//  Mon refus nommait le harnais sans le faire, et c'est sa propre phrase qui
+//  renvoyait une fenêtre vers un autre instrument. Il est fait ici.
+//
+//  CE QUE LE HARNAIS EST, lu chez son producteur (`src/lib/dev-harnisch.js`,
+//  `harnischKonto`) et non supposé :
+//    · `?dev=dispo` fabrique un compte SANS session, `drole: "master"` et
+//      `droles: HARNISCH_PROFILE` (le Master puis `DROLE_ORDER`). Depuis la
+//      clause 301, le compte PORTE les quinze, donc une tuile choisie TIENT —
+//      avant, quatorze portes sur quinze rebondissaient sur Administrator, et
+//      une passe aurait mesuré le menu du Master en croyant mesurer un autre.
+//    · `?dev=ma&mid=<id>` fabrique un compte Mitarbeiter.
+//    · `if (!istEntwicklung) return null` : LE HARNAIS N'EXISTE QU'EN
+//      DÉVELOPPEMENT. Sur la copie figée du J0 — un build de production — il
+//      n'y a AUCUNE porte, et c'est voulu : le défaut n°155 était justement
+//      « un paramètre d'URL accorde un rôle », mesuré en production le 15.08.
+//      Les deux routes ne sont donc PAS interchangeables : états sur la copie
+//      figée, harnais sur un Vite de développement.
+//
+//  ET CE QU'IL CHANGE, qui doit voyager avec chaque ligne : le compte porte
+//  `__devDemo: true`, donc l'app passe en MODE DÉMO, et ses données viennent de
+//  `demoData.js` — « rien n'est lu/écrit vers Supabase » (App.jsx:1087). Une
+//  mesure au harnais ne mesure donc PAS le même monde. Pour la porte 3, qui
+//  demande si une ancre ouvre un panneau, la structure est la même et la mesure
+//  vaut ; mais tout ce qui dépend des DONNÉES est jugé contre la démo, et une
+//  mesure faite dans la démo peut inventer un défaut. C'est pour cela que
+//  chaque ligne porte sa route.
+//
+//  AUCUN JETON, AUCUN ÉTAT TRANSPORTÉ : le harnais n'en demande aucun, et
+//  `--etats` reste un dossier LOCAL à la machine qui mesure.
+// ============================================================
+const { DROLE_LABEL } = await import(pathToFileURL(join(W, "src/lib/roles.js")).href);
+
+/** L'arrivée par le harnais, avec le profil CHOISI et vérifié. */
+async function ankommenParHarnais(page, profil) {
+  if (profil === "ma" || /^p-vt2609/.test(profil) || MID) {
+    const mid = MID || "";
+    if (!mid) return { ok: false, grund: "la route du harnais pour un salarie demande --mid <id> : ?dev=ma&mid= sans id fabrique un compte sans fiche, et l app sort sur « Kein Mitarbeiter-Datensatz »" };
+    const r = await seite.ankommen(page, BASE, `/?dev=ma&mid=${encodeURIComponent(mid)}`, { timeoutMs: 90000 });
+    return r.ok ? { ok: true, route: `harnais ?dev=ma&mid=${mid} (mode demo : donnees de demoData.js, pas du staging)` } : r;
+  }
+  // Un profil de bureau : on arrive sur le choix, puis on NOMME la tuile.
+  const libelle = DROLE_LABEL[profil];
+  if (!libelle) return { ok: false, grund: `« ${profil} » n est pas un profil de la maison (DROLE_LABEL ne le connait pas)` };
+  await page.goto(`${BASE.replace(/\/+$/, "")}/?dev=dispo`, { waitUntil: "domcontentloaded", timeout: 90000 });
+  const tuiles = page.locator("button.pw-tile");
+  await tuiles.first().waitFor({ timeout: 30000 }).catch(() => {});
+  const n = await tuiles.count().catch(() => 0);
+  if (!n) return { ok: false, grund: "« Profil wählen » ne s est pas pose sous ?dev=dispo : soit le serveur n est pas un Vite de DEVELOPPEMENT (le harnais n existe qu en dev), soit l app a change de porte" };
+  // La tuile se vise par son LIBELLÉ, lu chez son producteur (roles.js) et non
+  // recopié ici : une seconde liste divergerait au quinzième profil.
+  const tuile = page.locator("button.pw-tile", { hasText: libelle }).first();
+  if (!(await tuile.count().catch(() => 0))) return { ok: false, grund: `aucune tuile « ${libelle} » parmi les ${n} offertes` };
+  await tuile.click({ timeout: 10000 }).catch(() => {});
+  const pose = await seite.ankommen(page, BASE, "/", { timeoutMs: 60000 });
+  if (!pose.ok) return pose;
+  // ON VÉRIFIE QUE LE PROFIL A TENU. La clause 301 raconte exactement ce qui
+  // arrive sinon : la tuile cliquée, et l app reste sur Administrator.
+  const vu = await page.evaluate(() => {
+    const e = document.querySelector("[data-drole]") || document.querySelector("[data-profil]");
+    return e ? (e.getAttribute("data-drole") || e.getAttribute("data-profil")) : null;
+  }).catch(() => null);
+  return { ok: true, route: `harnais ?dev=dispo + tuile « ${libelle} »${vu ? ` (profil vu a l ecran : ${vu})` : " (l ecran n expose pas son profil : la tenue du profil n est pas verifiee ici, elle se lit au menu)"} (mode demo : donnees de demoData.js, pas du staging)` };
+}
 
 const d = JSON.parse(readFileSync(FICHIER, "utf8"));
 let aVerifier = (d.schirme || []).filter((s) => s.ouverture && s.ouverture.hote);
@@ -296,13 +365,36 @@ try {
   }
   if (!nav) throw new Error("aucun navigateur ne se lance :\n  " + refus.join("\n  ") + "\n  (passe --navigateur <chemin> ; on ne telecharge rien)");
   console.log(`-- navigateur : ${prise}${refus.length ? ` (apres ${refus.length} refus : ${refus.join(" | ")})` : ""} --`);
-  const etat = etatDatei(PROFIL);
-  if (etat.fehlt) throw new Error("REFUS, et la cause est nommee : " + etat.fehlt);
-  const ctx = await nav.newContext({ storageState: etat.datei, viewport: { width: 1600, height: 1000 }, locale: "de-DE" });
+  // LA ROUTE DECIDE SI UN ETAT EST NECESSAIRE. Le harnais n en demande aucun :
+  // c est tout l interet, et c est pourquoi il n y a aucun jeton a transporter.
+  let etat = { datei: undefined };
+  if (ROUTE !== "harnais") {
+    etat = etatDatei(PROFIL);
+    if (etat.fehlt) throw new Error("REFUS, et la cause est nommee : " + etat.fehlt + "\n  (ou passe --route harnais, qui ne demande AUCUN etat : ?dev=dispo + la tuile du profil, ?dev=ma&mid=<id> pour un salarie — en Vite de DEVELOPPEMENT seulement, et en mode demo)");
+  }
+  const ctx = await nav.newContext({ ...(etat.datei ? { storageState: etat.datei } : {}), viewport: { width: 1600, height: 1000 }, locale: "de-DE" });
   // JAMAIS page.clock : il fausse Date pour supabase-js aussi, et la session
   // part en boucle de rafraichissement (vecu le 10.09).
   await ctx.addInitScript(uhrQuelle(versatzFuer(UHR + "T05:40")));
   await ctx.addInitScript(seite.TOAST_QUELLE);
+  // LA DENSITÉ DU WOCHENPLAN EST UN RÉGLAGE PAR APPAREIL, donc une mesure qui
+  // ne la pose pas dépend de ce qu'un navigateur traîne.
+  //
+  // Mesuré chez son lecteur : elle est lue à UN SEUL endroit
+  // (`App.jsx:6454`, depuis `josan:wochenplan:dichte`) et ne décide QUE d'une
+  // classe sur l'enveloppe (`:6694`, `wm wm-dichte-<v>`). Aucun rendu
+  // conditionnel n'en dépend : ce qu'elle cache, elle le cache en CSS
+  // (`styles.js:14905`, `display:none` sur `.wm-crew`, `.wm-mat`,
+  // `.wm-luecken>span`). Le DOM garde donc ses ancres à toute densité — une
+  // ancre ne peut pas DISPARAÎTRE à cause d'elle.
+  //
+  // MAIS CE QUI EST CACHÉ NE SE CLIQUE PAS : `display:none` laisse l'ancre au
+  // compte et la retire au clic. On pose donc la densité la plus riche, pour
+  // qu'un échec de clic ne puisse jamais venir d'un réglage d'appareil. Et
+  // c'est une écriture dans le NAVIGATEUR, pas dans la base.
+  await ctx.addInitScript(([c, v]) => {
+    try { globalThis.localStorage.setItem(c, v); } catch (e) { /* stockage refusé : la densité reste celle du navigateur */ }
+  }, ["josan:wochenplan:dichte", "detail"]);
   await ctx.route("**/*", async (route) => {
     const r = route.request();
     const sans = r.url().replace(/\?.*/, "");
@@ -313,8 +405,18 @@ try {
     return route.abort("blockedbyclient");
   });
   const page = await ctx.newPage();
-  const pose = await seite.ankommen(page, BASE, "/", { timeoutMs: 90000 });
+  const pose = ROUTE === "harnais"
+    ? await ankommenParHarnais(page, PROFIL)
+    : await seite.ankommen(page, BASE, "/", { timeoutMs: 90000 });
   if (!pose.ok) throw new Error("la maison ne se pose pas : " + pose.grund);
+  // LA ROUTE VOYAGE AVEC CHAQUE LIGNE, et non seulement avec les six du
+  // portail : ce n est pas une vue forcee contre un vrai portail, c est un
+  // MONDE contre un autre — le harnais passe l app en mode demo, et ses donnees
+  // viennent de demoData.js. Une ligne dont on ignore la route ne se juge pas.
+  const ROUTE_DITE = ROUTE === "harnais"
+    ? pose.route
+    : `etat de session local (${etat.datei}), donnees du monde servi par ${BASE}`;
+  console.log(`-- route de mesure : ${ROUTE_DITE} --\n`);
 
   for (const s of aVerifier) {
     // Un ecran qui ecrit AU MONTAGE ne s ouvre pas « pour voir ».
@@ -410,17 +512,76 @@ try {
         // FERME quand on touche le fond : cliquer là refermerait le panneau
         // qu'on veut ouvrir. Une ancre qui n'est pas un contrôle est le
         // panneau, pas le geste — sa seule présence vaut constat.
-        const quoi = await loc.first().evaluate((e) => ({
-          balise: e.tagName.toLowerCase(),
-          role: e.getAttribute("role") || null,
-          classes: e.className || "",
-          controle: !!e.closest("button,a,[role=button],summary,input,select,label") || ["button", "a", "summary", "input", "select"].includes(e.tagName.toLowerCase()),
-          voile: /\bmodal-bg\b/.test(e.className || ""),
-        })).catch(() => null);
+        // LA BALISE NE SUFFIT PAS À RECONNAÎTRE UN GESTE.
+        //
+        // « Ni bouton, ni lien, ni champ, donc constat » est un bon PREMIER
+        // TRI — il attrape les six ancres-panneaux, qui sont des `div` sans
+        // curseur. Mais trouvé en jouant, et non en lisant : la case du raster
+        // est `div.wm-card[data-anker="wochenplan.karte"]`, un `div` AVEC un
+        // curseur pointeur et un gestionnaire, et c'est ELLE qui ouvre le
+        // détail du Kasten. La refuser au clic fermait CINQ écrans pour rien.
+        //
+        // LE TEST QUI DÉCIDE est donc le GESTIONNAIRE ou le CURSEUR. React 18
+        // ne pose pas `onclick` sur le nœud — il délègue — mais il y laisse ses
+        // props sous une clef `__reactProps$…` : c'est là qu'un `onClick` se
+        // lit. La balise reste relevée, pour dire ce qu'on a vu.
+        const quoi = await loc.first().evaluate((e) => {
+          const st = getComputedStyle(e);
+          const propsKey = Object.keys(e).find((k) => k.startsWith("__reactProps$"));
+          const props = propsKey ? e[propsKey] : null;
+          const gestionnaire = !!(props && (props.onClick || props.onMouseDown || props.onKeyDown)) || typeof e.onclick === "function";
+          const curseur = st.cursor;
+          const balise = e.tagName.toLowerCase();
+          const parBalise = !!e.closest("button,a,[role=button],summary,input,select,label") || ["button", "a", "summary", "input", "select"].includes(balise);
+          return {
+            balise, role: e.getAttribute("role") || null, classes: e.className || "",
+            curseur, gestionnaire, tabindex: e.getAttribute("tabindex"),
+            par_balise: parBalise,
+            // La décision : un gestionnaire, un curseur de pointeur, ou une
+            // balise de contrôle. Les trois valent, et on dit laquelle a parlé.
+            controle: gestionnaire || curseur === "pointer" || parBalise,
+            pourquoi_controle: gestionnaire ? "un gestionnaire React (onClick/onMouseDown/onKeyDown)" : curseur === "pointer" ? "le curseur est « pointer »" : parBalise ? "sa balise est un controle" : "ni gestionnaire, ni curseur de pointeur, ni balise de controle",
+            voile: /\bmodal-bg\b/.test(e.className || ""),
+          };
+        }).catch(() => null);
+        // UNE ANCRE DE PORTE EST SOUVENT UN CONTENEUR, et le geste est un de ses
+        // ENFANTS : `assistent.reiter` est un `nav` dont les enfants sont
+        // `assistent.reiter-heute`, `-auftraege`, `-gespraech`. On descend donc,
+        // en préférant l'enfant dont le nom PROLONGE celui du conteneur — c'est
+        // ce lien de nom qui dit qu'il appartient à cette porte, et pas un
+        // voisin. On ne descend que si le conteneur n'est pas lui-même un
+        // geste, et jamais dans un voile (son fond refermerait).
+        if (quoi && !quoi.controle && !quoi.voile) {
+          const enfants = await loc.first().evaluate((e, pref) => {
+            const out = [];
+            for (const x of e.querySelectorAll("[data-anker]")) {
+              const nom = x.getAttribute("data-anker") || "";
+              if (!nom.startsWith(pref) || nom === pref) continue;
+              const st = getComputedStyle(x);
+              const pk = Object.keys(x).find((k) => k.startsWith("__reactProps$"));
+              const pr = pk ? x[pk] : null;
+              out.push({ anker: nom, geste: !!(pr && pr.onClick) || st.cursor === "pointer" || ["button", "a", "summary"].includes(x.tagName.toLowerCase()) });
+            }
+            return out;
+          }, a).catch(() => []);
+          const premier = enfants.find((x) => x.geste);
+          if (premier) {
+            const sous = page.locator(seite.ankerSelektor(premier.anker)).first();
+            const ok2 = await sous.click({ timeout: 4000 }).then(() => true).catch(() => false);
+            await page.waitForTimeout(1200);
+            pas.push({ anker: a, descendu_vers: premier.anker, fait: ok2, quoi,
+              enfants_qui_prolongent: enfants.map((x) => x.anker),
+              pourquoi: ok2
+                ? `l ancre de porte est un CONTENEUR (${quoi.pourquoi_controle}) : on a descendu vers « ${premier.anker} », son enfant dont le nom la prolonge et qui porte un geste`
+                : `conteneur, descendu vers « ${premier.anker} », mais le clic n a pas pris` });
+            continue;
+          }
+          if (enfants.length) pas.push({ anker: a, fait: false, quoi, enfants_qui_prolongent: enfants.map((x) => x.anker), pourquoi: `l ancre de porte est un CONTENEUR et ${enfants.length} enfant(s) prolongent son nom, mais AUCUN ne porte de geste : la chaine du registre omet peut-etre son PREALABLE, un geste qui n a pas d ancre (la famille des cases exige d ouvrir une case, et ce geste ne porte aucun data-anker)` });
+        }
         if (quoi && !quoi.controle) {
           pas.push({ anker: a, fait: false, quoi, pourquoi: quoi.voile
             ? `NON CLIQUEE a dessein : l ancre est portee par le FOND du modal (.modal-bg), dont le onClick FERME le panneau quand on touche le fond. Sa presence dit que le panneau est la ; la cliquer le refermerait.`
-            : `NON CLIQUEE a dessein : <${quoi.balise}> n est pas un controle (ni bouton, ni lien, ni champ). C est le panneau, pas le geste — sa presence vaut constat.` });
+            : `NON CLIQUEE a dessein : <${quoi.balise}> n a ${quoi.pourquoi_controle}. C est le panneau, pas le geste — sa presence vaut constat.` });
           continue;
         }
         const ok = await loc.first().click({ timeout: 4000 }).then(() => true).catch(() => false);
@@ -434,6 +595,9 @@ try {
             : voileApres.ouvert ? `COUVERTE : elle est bien dans le DOM, mais un voile modal est ouvert (${voileApres.quoi}) et il intercepte les clics. La cause est le voile, pas l ancre.`
             : "presente dans le DOM, mais le clic n a pas pris (ni voile ouvert : autre cause)" });
       }
+      // Le dernier pas REELLEMENT joue : c est lui que la regle juge.
+      const joues = pas.filter((x) => x.fait);
+      const dernierClique = joues.length ? (joues[joues.length - 1].descendu_vers || joues[joues.length - 1].anker) : null;
       const apres = await etatDeLHote(page);
       const apresSiennes = propres.length ? await siennes(page, propres) : [];
       const nouvelles = apresSiennes.filter((a) => !avantSiennes.includes(a));
@@ -442,13 +606,41 @@ try {
       const aGrandi = apres.ancres > avant.ancres + 1 || apres.elements > avant.elements + 3;
       const aLui = propres.length ? nouvelles.length > 0 : aGrandi;
 
-      // FORME 2 — LA NAVIGATION EST L'OUVERTURE. Une ancre `<vue>.tor` NAÎT avec
-      // la vue : quand l arrivee porte l ancre du panneau, le changement d adresse
-      // n est pas un echec, c est le geste d ouverture lui-meme. Ma version
-      // precedente classait cela « a NAVIGUE au lieu d ouvrir » et perdait trois
-      // preuves. Mais la condition se mesure : navigue SANS son ancre reste un
-      // echec, et il se nomme.
-      const forme = aLui ? (aNavigue ? "OUVERT_PAR_NAVIGATION" : "OUVERT_PAR_LE_PAS")
+      // FORME 2 — LA FORME COMPTE LE GESTE, JAMAIS SON EFFET.
+      //
+      // Décision de la coordination, et le cas qui l'a révélée est le mien :
+      // j'avais corrigé `datencenter-fiche` en « un PAS, non une navigation »,
+      // l'instrument de l'autre fenêtre l'avait classé OUVERT_PAR_NAVIGATION,
+      // et les DEUX lectures étaient vraies — le geste est un clic, et l'adresse
+      // change. Ce n'était l'erreur de personne : c'était une RÈGLE MANQUANTE.
+      //
+      // La règle : le geste est reproductible, l'adresse en découle. Donc un
+      // clic qui change l'adresse est OUVERT_PAR_LE_PAS, avec `adresse_changee`
+      // porté sur la ligne ; et OUVERT_PAR_NAVIGATION est RÉSERVÉ aux portes
+      // dont le GESTE EST un acte de navigation — entrée de menu, onglet,
+      // adresse tapée. Deux instruments honnêtes ne doivent plus rendre deux
+      // formes pour une même observation.
+      //
+      // « Le geste est un acte de navigation » se MESURE sur l'élément, pas sur
+      // son nom : une entrée de menu porte `data-view` ou vit dans la coque de
+      // navigation, un onglet porte `role="tab"`, un lien porte `href`.
+      const acteDeNavigation = dernierClique ? await page.evaluate((a) => {
+        const e = document.querySelector(`[data-anker="${a.replace(/"/g, '\\"')}"]`);
+        if (!e) return { oui: false, pourquoi: "l element n est plus la pour etre juge" };
+        if (e.hasAttribute("data-view") || e.closest("[data-view]")) return { oui: true, pourquoi: "c est une entree de menu (data-view)" };
+        if (e.getAttribute("role") === "tab" || e.closest("[role=tab]")) return { oui: true, pourquoi: "c est un onglet (role=tab)" };
+        if (e.closest("nav.side-nav")) return { oui: true, pourquoi: "il vit dans la coque de navigation (nav.side-nav)" };
+        const a2 = e.closest("a[href]");
+        if (a2 && !/^#?$/.test(a2.getAttribute("href") || "")) return { oui: true, pourquoi: "c est un lien (a[href])" };
+        return { oui: false, pourquoi: "ni entree de menu, ni onglet, ni lien : c est un geste ordinaire" };
+      }, dernierClique).catch(() => ({ oui: false, pourquoi: "non mesurable" })) : { oui: false, pourquoi: "aucun pas n a ete joue" };
+      // ET L'ARRIVÉE SUR L'HÔTE N'EST PAS LE GESTE JUGÉ. Les 42 lignes arrivent
+      // par adresse : compter cette arrivée comme « le geste » ferait de toute
+      // ligne une navigation et tuerait la distinction. Quand ses ancres sont
+      // là sans qu'aucun pas n'ait pris, la forme est OUVERTE_A_L_ARRIVEE —
+      // c'est ce que dit le protocole : panneau monté sans condition.
+      const forme = aLui
+        ? (!dernierClique ? "OUVERTE_A_L_ARRIVEE" : acteDeNavigation.oui ? "OUVERT_PAR_NAVIGATION" : "OUVERT_PAR_LE_PAS")
         : aNavigue ? "A_NAVIGUE_SANS_LUI" : "RIEN";
       const ouvert = aLui;
 
@@ -461,11 +653,14 @@ try {
         // prouve l ouverture. Une absence attendue n est pas un defaut.
         pas_encore_nees: propres.filter((a) => !avantSiennes.includes(a)),
         adresse: aNavigue ? `${avant.chemin} → ${apres.chemin}` : avant.chemin,
+        adresse_changee: aNavigue,
+        geste_juge: dernierClique,
+        acte_de_navigation: acteDeNavigation,
         voile: { avant_d_arriver: voileAvant, a_l_arrivee: voileALArrivee.ouvert ? voileALArrivee.quoi : null },
         critere: propres.length ? "une ancre PROPRE du panneau (nommee par le registre) apparait" : "AUCUNE ancre propre au registre : critere faible, le DOM grandit",
         forme,
-        verdict: forme === "OUVERT_PAR_NAVIGATION" ? `OUVERT par NAVIGATION : ${avant.chemin} → ${apres.chemin}, et l arrivee porte ${nouvelles.join(", ")}`
-          : forme === "OUVERT_PAR_LE_PAS" ? `OUVERT par le pas : ${nouvelles.join(", ") || "le DOM a grandi"}`
+        verdict: forme === "OUVERT_PAR_NAVIGATION" ? `OUVERT par NAVIGATION : le GESTE lui-meme est un acte de navigation (${acteDeNavigation.pourquoi})${aNavigue ? `, ${avant.chemin} → ${apres.chemin}` : ""}, et l arrivee porte ${nouvelles.join(", ")}`
+          : forme === "OUVERT_PAR_LE_PAS" ? `OUVERT par le pas : ${nouvelles.join(", ") || "le DOM a grandi"}${aNavigue ? ` — et l adresse a change (${avant.chemin} → ${apres.chemin}), ce qui est un EFFET du geste et non sa nature (${acteDeNavigation.pourquoi})` : ""}`
           : forme === "A_NAVIGUE_SANS_LUI" ? `a NAVIGUE (${avant.chemin} → ${apres.chemin}) mais l arrivee ne porte AUCUNE de ses ancres : ce n est pas lui`
           : "rien de lui n est apparu",
       });
@@ -487,6 +682,7 @@ try {
     // l ancre, le panneau monte a l arrivee), et le bilan les compte a part
     // pour qu on sache de quoi les 42 sont faits.
     s.ouverture.forme = gagne != null ? dernier.forme : null;
+    s.ouverture.route_de_mesure = ROUTE_DITE;
     const cle = gagne != null ? dernier.forme : journal.every((j) => j.echec) ? "hote_inaccessible" : (dernier.forme || "pas_ouvert");
     compte[cle] = (compte[cle] || 0) + 1;
     console.log(`  ${gagne != null ? "✔" : "✗"} ${s.id.padEnd(28)} ${gagne != null ? String(dernier.forme).padEnd(22) + " porte " + gagne + " : " + (dernier.nouvelles.length ? dernier.nouvelles : dernier.ancres_propres_avant).join(", ") : String(s.ouverture.cause_si_echec).slice(0, 84)}`);
@@ -505,6 +701,7 @@ try {
   d.porte_3 = {
     ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: new Date().toISOString().slice(0, 10), verifie_sur: BASE,
     profil_du_verificateur: PROFIL, semaine_du_verificateur: TAG, horloge_du_verificateur: UHR,
+    route_de_mesure: ROUTE_DITE, route: ROUTE,
     paquet_servi: paquet ? {
       serveur_lance_comment: SERVEUR,
       entree: paquet.entree, entree_servie: paquet.entree_servie, entree_attendue: ATTENDU_ENTREE,

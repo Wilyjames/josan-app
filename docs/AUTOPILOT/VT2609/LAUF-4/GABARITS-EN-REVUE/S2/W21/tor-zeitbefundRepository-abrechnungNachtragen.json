@@ -1,0 +1,18 @@
+{
+  "familie": "tor-zeitbefundRepository-abrechnungNachtragen",
+  "schirm": "lohnmonat",
+  "braucht": ["person", "ort", "minuten", "kategorie", "text", "grund"],
+  "toren": ["zeitbefundRepository.abrechnungNachtragen"],
+  "schritte": [
+    { "klick": "lm-volet-zeit", "nav": true },
+    { "warte": "ze-schirm" },
+    { "waehle": "ze-filter-person", "wert": "$eingabe.person.name" },
+    { "klick": "[data-anker=\"ze-kasten\"]:has(.ze-kasten-tag:has-text(\"${eingabe.ort.d}.\")) [data-anker=\"ze-abr-nachtrag\"]" },
+    { "fuelle": "ze-abr-eingabe-minuten", "wert": "$eingabe.minuten" },
+    { "waehle": "ze-abr-eingabe-kategorie", "wert": "$eingabe.kategorie" },
+    { "fuelle": "ze-abr-eingabe-text", "wert": "$eingabe.text" },
+    { "fuelle": "ze-abr-eingabe-nachtrag-grund", "wert": "$eingabe.grund" },
+    { "klick": "ze-abr-speichern" }
+  ],
+  "anmerkung": "REPRISE après le renvoi de CET (relecture du 13.10) : ze-abr-nachtrag est rendu sur CHAQUE Kasten du mois clos pour la personne filtrée (le filtre ze-filter-person ne borne pas le jour, src/modules/zeitbefund/logic/zeiterfassung.js:293 — filtern n'a que marken/baustelle/person/kanal) ; le clic tombait donc sur le PREMIER Kasten visible, pas forcément celui de eingabe.ort.d. Resserré par le jour du Kasten : src/modules/zeitbefund/components/Zeiterfassung.jsx:848-850, data-anker=\"ze-kasten\" contient <span className=\"ze-kasten-tag\">{berlinDatum(k.tag)}</span> — berlinDatum (src/lib/dates.js:222-223) rend \"26.11.2026\" (jour.mois.année) ; eingabe.ort.d vaut \"26.11\" (jour.mois sans année) donc ${eingabe.ort.d}. (avec le point) en est un préfixe exact, interpolé dans :has-text() (K9 24b210fd1). src/legacy/App.jsx:16354/:16600, view===\"lohnmonat\" (:5843). ze-filter-person (Zeiterfassung.jsx:787-790, value=nom). Une fois le bon Kasten-jour cliqué, le formulaire qui s'ouvre (offen===\"nachtrag\", seul formulaire ouvert à la fois) porte ze-abr-eingabe-minuten/-kategorie/-text/-nachtrag-grund et ze-abr-speichern sans besoin de re-scoper (:1424-1489). braucht += 'ort' (chemin ort.d cité par le pas). DOUTE restant, signalé par CET : si un jour portait DEUX Kästen pour la même personne, le premier visible primerait encore — non vérifié, accepté comme la meilleure précision atteignable sans lire les données du monde VT2609. Beleg (facultatif) toujours non rempli."
+}

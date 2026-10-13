@@ -131,10 +131,8 @@ code à la virgule : `plan.import-vorschau`, **`plan.schicht-detail`**,
 `kette.fenster`, `wochenplan.soll-bogen`, `wochenplan.schichten-bogen`,
 `wochenplan.duplizieren-bogen`. Chacune est portée par le `div.modal-bg`
 lui-même (le motif de `App.jsx:3185`), dont le `onClick` **ferme** quand on
-touche le fond : la cliquer refermerait le panneau qu'on veut ouvrir. Avant de
-cliquer, regarder **ce qu'est** l'ancre : ce qui n'est pas un contrôle (ni
-bouton, ni lien, ni champ) est le **panneau** et non le geste, et sa seule
-présence vaut constat.
+touche le fond : la cliquer refermerait le panneau qu'on veut ouvrir. Avant de cliquer, regarder **ce qu'est** l'ancre — mais **la balise ne suffit pas**
+(voir juste en dessous).
 
 **Et pour ces six, on ne cherche PAS à les refermer.** Aucune des six ne porte
 de croix `.m-x` ni ne répond à Échap, donc le clic sur le **fond** serait leur
@@ -488,3 +486,76 @@ forcée. Le §6 préfère la vraie session pour cette raison. Si la passe se fai
 harnais, chaque ligne des six écrans du portail doit porter **par quelle route** 
 elle a été mesurée. Une preuve obtenue au harnais reste une preuve ; elle ne dit
 simplement pas tout à fait la même chose, et le lecteur a le droit de le savoir.
+
+---
+
+## 14. Trois règles corrigées en JOUANT, et la route du harnais
+
+### La balise ne suffit pas à reconnaître un geste
+
+« Ni bouton, ni lien, ni champ, donc constat » est un bon **premier tri** — il
+attrape les six ancres-panneaux, qui sont des `div` sans curseur. Mais sondée
+dans le raster, la case est `div.wm-card[data-anker="wochenplan.karte"]` : un
+`div`, **avec** un curseur pointeur et un gestionnaire, et c'est **elle** qui
+ouvre le détail du Kasten. **La refuser au clic fermait cinq écrans pour rien.**
+
+**Le test qui décide est le GESTIONNAIRE ou le CURSEUR**, pas la balise. React
+18 ne pose pas `onclick` sur le nœud — il délègue — mais il y laisse ses props
+sous une clef `__reactProps$…`, et c'est là qu'un `onClick` se lit. Le
+vérificateur relève les trois (gestionnaire, curseur, balise) et **dit lequel a
+parlé**.
+
+### Une ancre de porte est souvent un conteneur
+
+`assistent.reiter` est un `nav` dont les enfants sont
+`assistent.reiter-heute`, `-auftraege`, `-gespraech`. **On descend donc vers
+l'enfant dont le nom PROLONGE celui du conteneur** — c'est ce lien de nom qui
+dit qu'il appartient à cette porte et pas à un voisin. Le vérificateur le fait,
+écrit `descendu_vers`, et le juge crible **les deux** ancres : sans cela, une
+descente vers un bouton d'exécution échapperait au crible (défaut trouvé en me
+posant la question, et c'est la deuxième fois que « mon outil ne connaît qu'une
+forme » me prend).
+
+### Et la chaîne du registre omet parfois son PRÉALABLE
+
+La famille des cases exige **d'ouvrir une case**, et ce geste ne porte **aucun**
+`data-anker`. Quand l'ancre de porte est un conteneur dont des enfants
+prolongent le nom mais qu'**aucun ne porte de geste**, le vérificateur le dit
+ainsi : la chaîne omet son préalable. C'est une ancre à poser, donc **une ligne
+pour K16**, pas un échec de la passe.
+
+### La route du harnais, implémentée — et ce qu'elle change
+
+`--route harnais` **ne demande aucun état** : c'est tout son intérêt, et c'est
+pourquoi il n'y a **aucun jeton à transporter**. Lu chez son producteur
+(`src/lib/dev-harnisch.js`, `harnischKonto`) :
+
+| | |
+|---|---|
+| `?dev=dispo` | compte **sans session**, `drole: "master"` et `droles` = les **quinze** (`HARNISCH_PROFILE`). Depuis la **clause 301** le compte porte les quinze, donc **une tuile choisie tient** — avant, quatorze portes sur quinze rebondissaient sur Administrator, et une passe aurait mesuré le menu du Master en croyant mesurer un autre profil |
+| `?dev=ma&mid=<id>` | compte Mitarbeiter ; **`--mid` est obligatoire**, sans id l'app sort sur « Kein Mitarbeiter-Datensatz » |
+| `if (!istEntwicklung) return null` | **le harnais n'existe qu'en développement** |
+
+**Les deux routes ne sont donc pas interchangeables** : états de session sur la
+copie figée (un build de **production**, où le harnais n'a aucune porte), harnais
+sur un **Vite de développement**. Et ce n'est pas un hasard : le défaut n°155
+était précisément « un paramètre d'URL accorde un rôle », mesuré **en production**
+le 15.08 — `?demo=dispo` ouvrait le cockpit complet en `master`, sans mot de
+passe. La garde qui ferme cette porte est la même qui rend le harnais
+inutilisable sur la copie figée.
+
+**Et voici l'écart, écrit comme je l'avais demandé — il est plus grand que
+« vue forcée contre vrai portail ».** Le compte du harnais porte
+`__devDemo: true`, donc l'app passe en **mode démo**, et ses données viennent de
+`demoData.js` : « rien n'est lu/écrit vers Supabase » (`App.jsx:1087`).
+**Une mesure au harnais ne mesure pas le même monde.**
+
+- Pour ce que la porte 3 demande — cette ancre ouvre-t-elle ce panneau —
+  la structure est la même et **la mesure vaut**.
+- Mais tout ce qui dépend des **données** est jugé contre la démo : les quatre
+  écrans du §4 de la préparation, et tout ce qui exige une semaine peuplée. Une
+  mesure faite dans la démo peut **inventer un défaut**.
+
+**Donc chaque ligne porte sa route** (`ouverture.route_de_mesure`), et pas
+seulement les six du portail : c'est un monde contre un autre, pas une nuance de
+profil. Une ligne dont on ignore la route ne se juge pas.

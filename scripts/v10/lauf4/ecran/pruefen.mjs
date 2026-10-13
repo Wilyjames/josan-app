@@ -34,13 +34,14 @@ import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, RACINE } from "../geste-schema.mjs";
 import { ordneTag, testTage, ohneJ0Fensterfehler } from "./tagesplan.mjs";
-import { schirmAdresse, schirmForm } from "./seite.mjs";
-import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc, nurTrockenSpielbar } from "./schritte.mjs";
+import { schirmAdresse, schirmForm, ZUSTAND_WOERTER } from "./seite.mjs";
+import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc, nurTrockenSpielbar, blindeSchritte, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { inventarLesen as invLesen, istP5, p5Tuer } from "./p5.mjs";
 import { kameraFolien } from "./kamera.mjs";
 import { pruefeBasis, basisNoetig } from "./verbot.mjs";
 import { kontoPruefen, kontoFuerLeser } from "./konten.mjs";
+import { blindName, BLINDE_ANKER } from "./befehle.mjs";
 
 export { inventarLesen } from "./p5.mjs";
 
@@ -136,6 +137,24 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
   if (schritte) for (const x of pruefeSchritte(schritte)) nenne(x);
   for (const s of schritte || []) if (s.geh) pruefeSchirm(s.geh, "pas « geh »");
 
+  // LA LOI POSITIVE DES COMMANDES SANS QUESTION (befehle.mjs). L'app déclare
+  // par `braucht` nul qu'une commande écrit au premier clic, sans champ ni
+  // confirmation : jouer une telle commande est un GESTE, pas un constat.
+  // Deux fautes, et aucune n'est devinée : la liste se calcule depuis la
+  // table de l'app, et un septième `braucht` nul y entrerait le jour de son
+  // commit.
+  for (const b of blindeSchritte(schritte || [])) {
+    if (b.nav) {
+      nenne(`pas ${b.i} : « ${b.art} ${b.anker} » est marqué nav, mais c'est une ${blindName(b.anker)} : `
+        + "elle écrit au premier clic, et le jeu à blanc joue les clics de navigation ; retirer nav");
+    }
+    if (g.tor === null || g.tor === undefined) {
+      nenne(`pas ${b.i} : « ${b.art} ${b.anker} » joue une ${blindName(b.anker)}, qui écrit au premier clic, `
+        + "et le geste ne nomme aucune porte (tor nul, il se dit lecture) : nommer la porte écrite, "
+        + "ou viser l'ancre dans lesen au lieu de la cliquer");
+    }
+  }
+
   const refus = refusErwartet;
   if (refus) {
     try {
@@ -155,6 +174,15 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
   for (const [i, l] of (g.lesen || []).entries()) {
     pruefeSchirm(l.schirm, `lecteur ${i} (${l.profil})`, l.profil);
     try { kontoFuerLeser(l, g); } catch (e) { nenne(`lecteur ${i} : ${e.message}`); }
+    // UNE ABSENCE ET UNE PRÉSENCE NE SE DEMANDENT PAS ENSEMBLE : `ohne` dit
+    // « rien de cela sous cette ancre », `wert` et `zustand` disent « ceci ».
+    // Les deux à la fois ne se joue pas, et le dire ici vaut mieux que de
+    // choisir à la place du lot qui a écrit le geste.
+    if (l && l.ohne !== undefined && (l.wert !== undefined || l.zustand !== undefined)) {
+      nenne(`lecteur ${i} : ohne et ${l.wert !== undefined ? "wert" : "zustand"} ensemble se contredisent `
+        + "(ohne dit « rien de cela sous cette ancre », l'autre dit « ceci ») : garder l'un des deux, "
+        + "et au besoin écrire deux lecteurs");
+    }
   }
 
   try { kameraFolien(g); } catch (e) { nenne(`caméra : ${e.message}`); }
@@ -180,6 +208,22 @@ export function pruefeTag(gesten, tag, opts = {}) {
   const fehler = ordnung.map((m) => ({ id: "(ordre du jour)", fehler: [m] }));
   const profile = new Set(), schirme = new Set(), kontrollen = new Set();
   let spielbar = 0, uebersprungen = 0, ohneAnkerPruefung = 0, nurTrocken = 0;
+  // Les commandes sans question, COMPTÉES même quand elles ne sont pas une
+  // faute : un geste qui en joue une écrit au premier clic, et un essai
+  // interdit qui en vise une écrit si l'app le laisse passer. Le compte dit
+  // combien de gestes du jour portent ce risque, au lieu de le laisser
+  // dormir dans sept recettes.
+  const blind = { spielt: 0, versucht: 0 };
+  // LES ÉTATS ÉCRITS EN PHRASE, comptés sans être refusés. Hors du
+  // vocabulaire déclaré (seite.mjs), l'état attendu doit être CONTENU dans le
+  // `status`, une classe, le libellé ou le `title` de l'élément : un mot y
+  // arrive, une phrase presque jamais. Ce que ce juge ne peut pas trancher
+  // sans écran, il le COMPTE au lieu de le déclarer vert ou rouge.
+  let zustandPhrasen = 0;
+  // Les lectures d'ABSENCE, et celles qui n'ont pas de témoin : une absence
+  // est vraie sur un écran vide, donc un vert sans témoin vaut moins qu'un
+  // vert avec. Le compte le dit au lieu de le laisser croire.
+  const ohne = { lecteurs: 0, ohneZeuge: 0 };
   for (const g of plan) {
     if (g.ecran && g.ecran.spielbar === false) { uebersprungen++; continue; }
     const f = pruefeGesteAmSchirm(g, opts);
@@ -192,9 +236,18 @@ export function pruefeTag(gesten, tag, opts = {}) {
     if (g.rezept && g.rezept.schirm) schirme.add(typeof g.rezept.schirm === "string" ? g.rezept.schirm : JSON.stringify(g.rezept.schirm));
     for (const l of g.lesen || []) schirme.add(typeof l.schirm === "string" ? l.schirm : JSON.stringify(l.schirm));
     for (const k of g.kontrollen || []) kontrollen.add(k);
+    for (const l of g.lesen || []) {
+      if (l.ohne !== undefined) { ohne.lecteurs++; if (l.ohne === true && !l.zeuge) ohne.ohneZeuge++; }
+      if (l.zustand === undefined || l.zustand === null) continue;
+      const z = String(l.zustand).trim().toLowerCase();
+      if (!ZUSTAND_WOERTER.includes(z) && /\s/.test(z)) zustandPhrasen++;
+    }
+    const bl = blindeLast(g, opts.katalog, rezeptFuerGeste);
+    if (bl.gespielt.length) blind.spielt++;
+    if (bl.versucht) blind.versucht++;
   }
   return {
-    tag, anzahl: plan.length, spielbar, uebersprungen, fehler, ohneAnkerPruefung, nurTrocken,
+    tag, anzahl: plan.length, spielbar, uebersprungen, fehler, ohneAnkerPruefung, nurTrocken, blindeBefehle: blind, zustandPhrasen, ohneLesungen: ohne,
     profile: [...profile].filter(Boolean).sort(), schirme: [...schirme].sort(), kontrollen: [...kontrollen].sort(),
   };
 }
@@ -209,6 +262,15 @@ export function pruefeFenster(dir = DREHBUCH_DIR, { tag = null, ...opts } = {}) 
     anzahl: tage.reduce((n, r) => n + r.anzahl, 0),
     spielbar: tage.reduce((n, r) => n + r.spielbar, 0),
     nurTrocken: tage.reduce((n, r) => n + r.nurTrocken, 0),
+    blindeBefehle: {
+      spielt: tage.reduce((n, r) => n + r.blindeBefehle.spielt, 0),
+      versucht: tage.reduce((n, r) => n + r.blindeBefehle.versucht, 0),
+    },
+    zustandPhrasen: tage.reduce((n, r) => n + r.zustandPhrasen, 0),
+    ohneLesungen: {
+      lecteurs: tage.reduce((n, r) => n + r.ohneLesungen.lecteurs, 0),
+      ohneZeuge: tage.reduce((n, r) => n + r.ohneLesungen.ohneZeuge, 0),
+    },
     fehler: tage.reduce((n, r) => n + r.fehler.length, 0),
   };
 }
@@ -230,6 +292,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   }
   const ohne = r.tage.reduce((n, t) => n + t.ohneAnkerPruefung, 0);
   if (ohne) console.log(`  ${ohne} geste(s) dont les ancres ne sont pas confrontées (sans --banc-anker, elles se mesurent à l'écran)`);
+  if (r.zustandPhrasen) console.log(`  ${r.zustandPhrasen} lecteur(s) dont le zustand est une PHRASE : hors du vocabulaire déclaré, `
+    + "l'état attendu doit être contenu dans le status, une classe, le libellé ou le title de l'élément ; cela se mesure à l'écran, pas ici");
+  if (r.ohneLesungen.lecteurs) console.log(`  ${r.ohneLesungen.lecteurs} lecture(s) d'absence, dont ${r.ohneLesungen.ohneZeuge} sans témoin nommé `
+    + "(une absence est vraie sur un écran vide : sans témoin, c'est l'arrivée à l'écran qui en tient lieu)");
+  const bl = r.blindeBefehle;
+  if (bl.spielt || bl.versucht) console.log(`  commandes sans question (${BLINDE_ANKER.join(", ")}) : ${bl.spielt} geste(s) en jouent une, `
+    + `${bl.versucht} essai(s) interdit(s) en visent une — un clic y écrit sans confirmation à annuler`);
   console.log(`LAUF 4 · écran · pruefen : ${r.anzahl} geste(s), ${r.spielbar} jouable(s) pour de bon, ${r.nurTrocken} de plus à blanc (recette à écrire), ${r.fehler} à reprendre, ${r.schema.length} faute(s) de schéma.`);
   process.exit(r.fehler || r.schema.length ? 1 : 0);
 }

@@ -53,7 +53,7 @@
   },
   "lnPostfachRepository.erwartungBestaetigen": {
     "etat": "ecrit",
-    "note": "braucht=[\"datum\",\"grund\"] (CET, K9 a964b4128 : grund réintégré, plus de régression de la variante refus ohne-g0). Le filtre von=bis=$eingabe.datum resserre à une égalité de date ; aucun filtre baustelle disponible sur l'écran ln non-embarqué — doute si deux Baustellen attendent à la même date exacte."
+    "note": "RESSERRÉ sur demande de CET (relecture du 13.10) : braucht=[\"datum\",\"baustelleKey\",\"grund\"] ; la ligne visée se cible maintenant par .lnp-erwartung:has-text(\"${eingabe.baustelleKey}\") en plus du filtre de date (LnPostfach.jsx:1014, e.baustelle||e.baustelleKey est bien rendu tel quel, pas un id de remplacement). Doute restant : collision improbable si deux Baustellen portaient le même nom à la même date."
   },
   "lnPostfachRepository.kwSchliessen": {
     "etat": "non",

@@ -139,6 +139,30 @@ une. Les briefs CITENT cette section, ils ne la recopient pas.
 Aucune de ces règles n'est un principe : toutes sont nées d'un faux vert ou
 d'un faux rouge qu'une fenêtre a payé.
 
+## À LIRE AVANT TOUT LE RESTE
+
+Cette nuit, chaque fois qu'un chiffre divergeait entre deux fenêtres, nous avons
+cherché laquelle des deux s'était trompée. SIX FOIS SUR DIX, LA RÉPONSE ÉTAIT
+« AUCUNE ». Un arbre non nommé, un périmètre non dit, une méthode non écrite,
+une définition absente : deux mesures justes et un désaccord réel.
+
+**ET UNE RÈGLE SUR LA FAÇON D'ÉCRIRE LES AUTRES**, qui est la seule de ce genre
+et qui a sa place ici : UNE RÈGLE SE SOUMET À CELUI QUI DEVRA LA SUIVRE AVANT
+D'ÊTRE GRAVÉE. Mesuré trois fois en une heure : le motif de la forme, le crible
+qui rate et la distinction du gardien ont tous les trois été corrigés par la
+fenêtre qui APPLIQUAIT la règle, jamais par celles qui l'avaient écrite. Ce n'est
+pas une remarque de politesse, c'est une mécanique : la fenêtre qui applique est
+la SEULE à mesurer le coût d'une règle, et le coût fait partie de la règle. Un
+dossier qui ne dit pas comment il a été corrigé invite le lecteur suivant à
+refaire le même ordre, écrire, graver, puis découvrir.
+
+Les quinze sections qui suivent se lisent donc comme une liste de CAUSES et non
+comme une liste de FAUTES. Chaque règle existe parce qu'il manquait quelque
+chose à un énoncé, presque jamais parce que quelqu'un avait mal mesuré. C'est la
+différence entre un dossier qui sert et un dossier qui accuse, et c'est aussi
+pourquoi les règles sont écrites avec ce qu'elles ont coûté plutôt qu'avec qui
+l'a payé.
+
 ## A. Prouver QUEL arbre répond : trois barres
 
 Le contrôle par marqueur de la section « Deux pièges » ci dessus reste JUSTE
@@ -203,9 +227,24 @@ n'est pas le paquet annoncé » avec sortie 1 ; et la barre ③ tient sur un dis
 la fouille transitive couvrant le piège du littéral hors de l'entrée, 187
 morceaux lus et graphe parcouru jusqu'au bout.
 
-QUATRE TROUS AU SOCLE cfb3b3788, TROIS FERMÉS SUR `claude/lauf4-m3-phase-d`
-(fichier de 422 lignes contre 302 au socle), UN OUVERT PARTOUT. Vérifié ligne
-par ligne sur cette branche : `if (!chemin) return;` l. 155 ferme le plantage ;
+LA GARDE EST AU SOCLE DEPUIS LE TRAIN 9, b0dacaaae : la branche de l'outil y a
+été fondue ENTIÈRE, fichier de 422 lignes contre 302 avant. Vérifié par moi à
+cette tête : la garde du chemin nul est là, le code de sortie compte les cas
+joués, `lusVraiment` est là en quatre endroits, et l'entrée concordante suffit.
+TROIS trous sur quatre sont donc fermés pour tout le monde, et non plus
+seulement sur une branche.
+
+LE QUATRIÈME RESTE OUVERT AU SOCLE : les deux chemins absolus `C:/Users/wilfr/`
+y sont encore, comptés à cette tête. L'autocontrôle ne peut donc toujours pas
+JOUER ses onze cas sur une autre machine. Mais son DANGER est éteint par le code
+de sortie : il échoue bruyamment au lieu de rendre le vert du succès. Un trou
+dont la conséquence est neutralisée n'est pas un trou fermé, et les deux ne se
+disent pas de la même façon. Ce qui reste à faire est de rendre ces deux chemins
+relatifs à la racine du dépôt.
+
+CE QUI AVAIT ÉTÉ FERMÉ ET OÙ, pour mémoire, parce que la dispute d'arbres
+qu'elle a provoquée est la meilleure illustration de la règle ci dessus :
+`if (!chemin) return;` l. 155 ferme le plantage ;
 `const lusVraiment = lus.filter((x) => x.octets > 0).length;` l. 226 ferme le
 faux zéro ; `const ok = identite.ok === true || (calc.utilisable &&
 vus.length > 0 && identite.ok !== false);` l. 259 ferme le faux rouge, une
@@ -350,7 +389,7 @@ peut écrire.
 
 ## F. Hygiène de mesure
 
-**LES TROIS VERDICTS D'UNE ANCRE, et le troisième est celui qu'on oublie.**
+**LES QUATRE VERDICTS D'UNE ANCRE, et les deux derniers sont ceux qu'on oublie.**
 ABSENTE : hors du DOM alors que la source la veut, et c'est un défaut.
 COUVERTE : dans le DOM, mais les clics interceptés par un voile. PAS ENCORE
 NÉE : la condition de montage n'est pas remplie, et ce n'est PAS un défaut,
@@ -360,6 +399,45 @@ confondre voile et absence mérite d'être dit : une lecture compte la PRÉSENCE
 dans le DOM et non la visibilité, donc un voile ne fait jamais lire « absente »
 une ancre présente, il n'empêche que les clics. Une séance meurt sur un clic
 bloqué, pas sur un compte nul.
+
+**PRÉSENTE MAIS MASQUÉE**, le quatrième état, et il ne se range ni sous ABSENTE
+ni sous COUVERTE. Vérifié par moi dans le code : la densité du Wochenplan
+(`uebersicht`, `normal`, `detail`, défaut `detail`) ne conditionne AUCUN rendu.
+Le mot vit à 23 LIGNES de `src/` hors TOUS les répertoires de bancs, soit 43
+OCCURRENCES puisque `styles.js` en porte plusieurs par ligne : App.jsx 6,
+`geraete-schluessel.js` 1, `sammler.js` 2, `styles.js` 14. Le chiffre est donné
+avec sa méthode parce qu'il en dépend entièrement : un premier relevé en avait
+compté 19, en n'excluant que `src/__tests__/` et en laissant passer deux fichiers
+de banc sous `src/lib/__tests__/`. Ni 19, ni 23, ni 43 ne sont faux, et aucun
+n'est vrai sans sa méthode. UN CHIFFRE SE DONNE AVEC SON COMPTE ET SON
+PÉRIMÈTRE, sinon deux mesures justes se disputent pour rien.
+
+Une seule de ces occurrences est en JSX, `App.jsx:6701`, et elle ne décide
+qu'une classe,
+`className={"wm wm-dichte-"+dichte}`. Ce qu'elle cache, elle le cache en CSS :
+`styles.js:14905` porte `display:none` sur `.wm-dichte-uebersicht .wm-crew`,
+`.wm-dichte-uebersicht .wm-mat`, `.wm-dichte-uebersicht .wm-luecken>span` et
+`.wm-dichte-normal .wm-mat`.
+
+Première conséquence, rassurante : une ancre ne peut JAMAIS quitter le DOM à
+cause de la densité, donc un relevé qui compte la présence ne peut pas produire
+une fausse ABSENTE venue d'un réglage, nulle part dans l'app. Le résidu est le
+quatrième état : ce qui est masqué est présent mais invisible, donc il se COMPTE
+et ne se CLIQUE pas. Une chaîne qui cliquerait dans `.wm-crew` échouerait sous
+`uebersicht`, et dans `.wm-mat` sous `uebersicht` comme sous `normal`, avec
+« présente dans le DOM mais le clic n'a pas pris », et la cause serait le
+RÉGLAGE et non l'ancre. Une ancre de la maison est dans ce cas :
+`wochenplan.besetzung`, qui vit dans `.wm-crew`.
+
+Pourquoi c'est un état et non une variante de COUVERTE : un voile intercepte les
+clics en étant un AUTRE élément au dessus, et on le referme ; ici il n'y a rien à
+refermer, c'est l'élément lui même qui est invisible par réglage, et le geste qui
+répare est de CHANGER LE RÉGLAGE. Les deux produisent « le clic n'a pas pris »
+et se réparent à deux endroits différents, donc ils ne peuvent pas porter le même
+nom. La parade est de POSER le réglage au lieu de le subir : l'écrire par
+`addInitScript` sur la clef du Wochenplan, comme on injecte l'horloge. Une mesure
+ne doit pas dépendre de ce qu'un navigateur traîne, et c'est une écriture dans le
+NAVIGATEUR, pas dans la base.
 
 Toute séance d'écran repart d'un ARBRE À JOUR, et sa note nomme le hash de
 l'arbre JOUÉ en plus du socle de référence. Le marqueur dit « arbre à jour »,
@@ -380,6 +458,22 @@ dans le semis et se note en commentaire de la recette, « mesuré : 1 geliefert
 ce jour » ; s'il y en a plusieurs, le sélecteur porte le discriminant dès
 l'écriture, montant ou chantier.
 
+UN ROUGE CONTESTÉ SE JUGE DANS UN ARBRE DE TRAVAIL SÉPARÉ, sans aucun fichier
+propre à celui qui juge. C'est la seule forme qui distingue « le socle est
+rouge » de « mon arbre est rouge », et les deux demandent deux réparations
+différentes, l'une chez le propriétaire du code, l'autre chez le propriétaire de
+la branche. Trois rouges du socle ont été établis ainsi, joués sur `cfb3b3788`
+dans un arbre neuf : ce ne sont donc ni des rouges d'interférence d'arbre ni des
+rouges de branche en cours, ils sont dans le socle servi à tout le monde.
+
+UN MOTIF DE NOM DE BRANCHE EST UNE LISTE DE CE QU'ON A PENSÉ. Une table de
+fusion qui ne balaie que `lauf4-*` ne voit pas une livraison posée sur une
+branche nommée autrement, et deux poses ont failli être perdues pour cela : un
+paquet de gabarits vivant sur `claude/active-cet-environment-…` et une branche
+de socle nommée `lot10-socle`. Une table de fusion balaie TOUTES les branches,
+même si c'est plus lent. Même famille que le relevé dont les filtres excluaient
+le SQL : un motif ne dit jamais ce qu'il a écarté.
+
 Un relevé se fait contre un SHA ÉPINGLÉ, nommé en tête du relevé. Le dépôt est
 partagé entre tous les worktrees : `origin/v2-socle` bouge dès qu'une autre
 fenêtre fetche, sans qu'on ait rien fait, et deux lignes d'une même table
@@ -387,13 +481,256 @@ peuvent alors parler de deux arbres. Pendant un chantier à trente fenêtres, un
 relevé « absent du socle » vieillit en minutes : refetcher et redater la tête
 AVANT d'alerter.
 
+**UN OUTIL QUI PREND L'ABSENCE DE SA FORME POUR L'ABSENCE DE LA CHOSE FABRIQUE
+DES FAUX NÉGATIFS.** Payée trois fois en une nuit, ce qui en fait une loi et non
+une remarque. Le comparateur ignorait `fuerEcran`, donc une valeur à relire à
+l'écran était jugée manquante ou divergente, le drapeau naissant et mourant chez
+deux fichiers du joueur. La table des registres ne lisait pas `data-testid`,
+alors qu'elle savait lire une ancre CONSTRUITE et même posée par une constante
+importée : ce n'était pas la paramétrisation qui bloquait, c'était l'ATTRIBUT.
+Et le juge des muets ne connaissait que la forme de dossier de son propre
+vérificateur, et a classé cinq preuves irréprochables en « forme inconnue ».
+Les trois ont fabriqué des faux négatifs qui se COMPTAIENT au thermomètre, et
+aucun ne se voyait à la lecture du code : chaque fois il a fallu que quelqu'un
+joue l'outil sur une chose qu'il savait bonne. La règle opératoire qui va avec :
+AVANT DE CROIRE UN ZÉRO, LUI DONNER À MANGER UN CAS QU'ON SAIT VRAI. Et son
+corollaire déjà mesuré ailleurs : un graphe vide est trivialement épuisé, donc
+« fouille allée au bout » ne prouve rien quand rien n'a été lu.
+
+**SA SŒUR : UN OUTIL QUI PREND L'ABSENCE DE LA DONNÉE POUR L'ABSENCE DE LA
+CHOSE.** Quatre faux évités d'un coup : sur `wochenplan-material`,
+`nav-favoriten`, `stammdaten-kombinationen` et `wochenplan-zelle-zusatz`, les
+ancres de preuve sont des morceaux du PANNEAU conditionnés aux DONNÉES. Sur un
+monde vide elles manquent, et les lire comme ABSENTE_DU_DOM serait un faux : ce
+n'est pas l'écran qui est cassé, c'est la base qui ne porte pas ce qu'il faut
+montrer, et c'est la famille des quatre cas « D » de la section I. Le geste de
+juge est le même pour les deux sœurs, et c'est lui qu'il faut retenir :
+DEMANDER CE QUI MANQUAIT AVANT DE DIRE CE QUI EST CASSÉ.
+
+Et un cas à citer parce qu'il se retient et qu'il interdit de généraliser :
+l'ancre de `wochenplan-zelle-zusatz` n'apparaît QUE SI le Zusatz est VIDE. Un
+monde vide l'AIDE au lieu de la cacher. Donc « ancre absente sur monde vide »
+n'est même pas une règle générale, et il faut regarder chaque ancre plutôt que
+de se donner une loi commode.
+
+**PAR QUELLE ROUTE LA MESURE A ÉTÉ FAITE S'ÉCRIT DANS LA LIGNE.** Pour les six
+écrans du portail mesurés au harnais, chaque ligne porte sa route. Une preuve au
+harnais reste une preuve, mais le portail d'un salarié qui existe avec ses
+données et une vue forcée par `?dev=ma&mid=` ne montrent pas tout à fait la même
+chose. L'écart s'ÉCRIT, il ne se comble pas, et surtout il ne se comble pas par
+un prêt de jetons.
+
 Avant d'appliquer un test de provenance, NOMMER le genre du paquet. Un test
 d'égalité d'octets a refusé un arbre frais parce que Vite transforme le JSX :
 5 339 747 octets servis contre 1 603 467 sur le disque, et cette taille n'est
 même pas stable d'une requête à l'autre. Test juste, porté hors de l'endroit où
 il vaut, exactement comme les quatre marqueurs sur un bundle.
 
-## G. Chiffres de cadrage
+## G. Deux mots qu'on confond, et qui sont interdits sans leur dénominateur
+
+Vocabulaire tranché par la coordination, et les deux chiffres ci dessous sont
+relevés PAR MOI au socle b0dacaaae, chacun dans le fichier qui le porte.
+
+**JOUÉ** : le banc a joué le geste. `F-DIRIGENT-PLAN.json` porte
+`"joues": 6553`.
+
+**JOUABLE** : jouable au banc ET à l'écran. `JOUBAR-TABELLE.json` porte
+« jouables 3111/7279 », soit 42,7 %.
+
+Les deux ne se contredisent pas, ils ne comptent pas la même chose, et c'est
+pourquoi « 90 % » d'un côté et « 42,7 % » de l'autre ne sont pas une
+contradiction mais un piège de lecture. Chaque relevé porte donc SON MOT et SON
+DÉNOMINATEUR dans sa phrase de sortie, et un pourcentage sans son mot est
+interdit de rapport.
+
+Une précision qui dit pourquoi la règle est nécessaire : les deux dénominateurs
+ne sont pas les mêmes, 7 279 pour le thermomètre et 7 278 pour le compte des
+joués. Un geste d'écart, parce que les deux fichiers ont été fabriqués à deux
+moments. Deux chiffres qui n'ont ni le même mot ni le même dénominateur ne se
+comparent pas, et se citer l'un à côté de l'autre sans les nommer fabriquerait
+une dispute que personne ne saurait défaire dans deux jours.
+
+## H. Constat d'atelier : une session pair ne vaut pas l'utilisateur
+
+Daté du 13.10 à 01 h 18, mesuré fenêtre par fenêtre. SIX fenêtres sur sept ont
+REFUSÉ une instruction venue d'une session pair et attendent que l'utilisateur
+confirme, dans chacune, que la tâche vient bien de lui. Personne d'autre ne peut
+lever cette attente : ni la coordination, ni une adjointe, ni la fenêtre qui a
+lancé l'instruction. Ce n'est pas un incident de cette campagne, c'est un mur
+qui retombera au même endroit au prochain déploiement de fenêtres en nombre :
+qui lance vingt sessions doit le savoir avant, pas après.
+
+ET LA SECONDE MOITIÉ DU CONSTAT, qui est celle qui compte pour l'honnêteté du
+dossier. Les lots des six sont repris un par un par une fenêtre qui travaillait
+déjà sur la campagne et avait accepté son travail AVANT le blocage : ce n'est
+donc pas un contournement de permission. Mais cette reprise ne RÉPOND PAS à la
+question que les six ont posée, elle la laisse sans réponse. D'où la forme
+exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de la
+SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
+« lots repris ailleurs ».
+
+**QUAND DEUX MESURES HONNÊTES DIVERGENT SUR LA MÊME OBSERVATION, CE N'EST PAS
+UNE ERREUR DE MESURE, C'EST UNE DÉFINITION QUI MANQUE.** Le cas qui l'a révélée :
+sur `datencenter-fiche`, un vérificateur avait corrigé la forme en « un PAS, non
+une navigation », et l'instrument officiel la classait `OUVERT_PAR_NAVIGATION`.
+Les DEUX lectures étaient vraies en même temps, le geste EST un clic et l'adresse
+CHANGE. Personne ne s'était trompé : la doctrine ne disait pas ce que la forme
+comptait. Avant de chercher lequel des deux a mal mesuré, chercher si la
+définition existe.
+
+**LA FORME COMPTE LE GESTE, JAMAIS SON EFFET**, et c'est la définition qui
+manquait. Le motif, et il faut le dire en entier parce que la première version
+était vraie sans dire POURQUOI : une forme qui compte l'EFFET dépend de
+l'implémentation du ROUTAGE, qu'un refactor peut changer sans que la porte bouge
+d'un pouce ; une forme qui compte le GESTE décrit ce que la personne FAIT, et
+elle ne bouge que si la porte bouge. La règle choisit donc l'INVARIANT contre le
+détail d'implémentation, et c'est pour cela qu'elle tient. Donc un
+clic qui change l'adresse est `OUVERT_PAR_LE_PAS`, avec un attribut
+`adresse_changee` porté sur la ligne pour que l'effet soit dit sans être compté ;
+et `OUVERT_PAR_NAVIGATION` est RÉSERVÉ aux portes dont le GESTE est lui même un
+acte de navigation, entrée de menu, onglet, adresse tapée.
+
+**UN CRIBLE QUI RATE DOIT RENDRE UNE LIGNE CORRIGIBLE, JAMAIS UNE VALEUR QU'ON
+CROIRA.** Mise en œuvre à citer : le crible d'onglets est EXPLICITE (`.blick.`,
+`.seg-`, `.reiter`, `ln-volet-`), et s'il rencontre un onglet nommé autrement, il
+rend un PAS avec l'attribut `adresse_changee`, donc une ligne lisible et
+corrigible, et jamais une forme inventée. C'est l'exact contraire des faux de
+cette nuit, qui tous AFFIRMAIENT quelque chose que la mesure n'autorisait pas. Un
+outil doit savoir de quoi son zéro est le zéro, et un crible doit savoir ce qu'il
+n'a pas su classer.
+
+**UNE RÈGLE NOUVELLE NE FORCE PAS TOUJOURS À REJOUER.** Distinguer ce qui change
+l'OBSERVATION de ce qui change sa CLASSIFICATION. La règle de forme ci dessus a
+été appliquée SANS remesurer, au motif que l'observation ne bouge pas et que
+seule l'ÉTIQUETTE change : une seule ligne reclassée sur trois dossiers,
+vérifiée dans la SOURCE geste par geste et non d'après les noms, et le juge
+officiel a accepté le dossier reclassé à l'identique, zéro divergent et zéro non
+vérifiable. Rejouer aurait coûté une séance pour rien.
+
+**TENIR UN BANC VERT ENTRE DEUX TRAINS, C'EST EN ÊTRE LE GARDIEN MÉCANIQUE ET
+NON LE PROPRIÉTAIRE.** La distinction manquait à la carte des bancs et elle
+explique un cas : `ecran-schirmnamen` a été recalibré DEUX fois par une fenêtre
+qui n'avait pas à le convertir. Recalibrer un compteur pour garder un banc vert
+est un geste mécanique ; CONVERTIR une assertion demande de connaître
+l'INTENTION de ce qu'elle garde, donc d'être le propriétaire. Une carte de bancs
+porte deux colonnes : qui le tient vert, et qui en connaît l'intention.
+
+**UN TRAIN PASSÉ AVANT LE DÉPART SE CORRIGE, UN TRAIN PASSÉ PENDANT LA COURSE SE
+DATE.** Le premier se répare en changeant de hash avant de lancer ; le second ne
+se rattrape pas, il s'écrit. Appliqué : une mesure lancée sur un hash donné a été
+vérifiée avant le départ, 41 commits d'écart trouvés, et la mesure refaite sur la
+tête du moment après contrôle que le train attendu y était contenu. Le hash a été
+corrigé sans demander, et c'était la bonne conduite.
+
+**UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
+`src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,
+pour 766 valeurs DISTINCTES, dont la chaîne vide qui compte pour une. Donc 765
+fonctions NOMMÉES plus 2 lignes sans identifiant, les deux étant sur
+`bericht-eingang`, ancres `be-r1` et `be-r2`. Le 766 qui circulait comptait la
+chaîne vide comme si c'était une fonction, et le mot « fonctions » ne disait pas
+que deux lignes n'en étaient pas. La parade n'est pas de corriger le nombre mais
+de changer la forme : un COUPLE, ici couvertes contre sans geste, à la place de
+tout compte de lignes. Un couple ne peut pas mentir sur ce qu'il compte, parce
+qu'il nomme les deux côtés.
+
+**ON NE DÉPÊCHE PAS UN ROUGE SANS SON HASH, ET ON NE L'ANNULE PAS SANS SA
+CAUSE.** La première moitié était déjà une règle, la seconde a été payée après :
+un rouge de `kontrollen` ① avait été ANNULÉ parce qu'il était vert à un train
+donné, et il est revenu avec une cause NEUVE, mesurée dans un arbre séparé. La
+cause : `2026-11-26.kontrolle.json`, qui est ENGENDRÉ, porte des chemins Windows
+à antislash là où son générateur rend des slashes. Un rouge annulé sur un vert
+d'un autre train n'est pas un rouge résolu, c'est un rouge non expliqué, et il
+revient. Même famille que le script qui réécrit un fichier et lui perd ses
+antislashs : dès qu'un fichier engendré traverse Windows, la séparation de
+chemins est un suspect.
+
+**ON NE TRAVAILLE PAS SUR UN HASH QU'ON N'A PAS VÉRIFIÉ SOI MÊME.** Un hash
+qu'on vous donne vieillit en minutes. Trois fois en une journée, et chaque fois
+ça a coûté quelque chose : un lot a rejoué sur une tête vieille de huit trains ;
+trois rouges ont été dépêchés depuis un train déjà mort ; et deux adjointes se
+sont crues mutuellement sur l'état d'une branche, l'une l'ayant mesuré sur le
+socle et l'autre sur la branche de l'outil, sans que l'énoncé porte son arbre.
+Une tête nommée dans un message est une HYPOTHÈSE datée : on la refetche et on
+la relit avant de s'en servir. Un cas qui le dit bien : on avait nommé
+`c34193b4b` comme tête d'une branche, la vraie était `b605ece15`, six commits
+plus loin.
+
+**LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.**
+Balayage de `src/__tests__/lauf4/`, méthode dite : lignes portant `toBe(`,
+`toEqual(` ou `toHaveLength(` suivi d'un nombre, dans les `*.test.js`, sur la
+tête 877cbd7c1. Le chiffre brut est de 276, et il ne faut PAS le traiter en bloc,
+parce qu'il mélange trois choses que les trois étages distinguent justement :
+QUATRE-VINGT-DIX assertions portent un nombre de dix ou plus, CINQUANTE-NEUF un
+nombre de deux à neuf, et CENT VINGT-SEPT un `0` ou un `1`. Ces cent vingt-sept
+sont presque toutes des LOIS, zéro faute ou exactement un résultat, et les trois
+étages les laissent où elles sont : les convertir serait du travail pur. La
+famille à traiter est donc de 149 et non de 276, et un compte brut aurait envoyé
+cent vingt-sept assertions dans une conversion dont elles n'ont pas besoin.
+
+Un relevé antérieur annonçait 85 sur 28 fichiers avec un seuil à deux chiffres,
+ce qui était un PLANCHER et le disait. L'ordre de préférence : ① partout
+où c'est possible, comparer un ENSEMBLE et non un compte, ce qui est plus strict
+ET ne périme jamais, puisqu'un ensemble ne change que quand la chose change ;
+② là où le nombre EST la chose mesurée, le lire dans un fichier de mesure posé
+dans le MÊME geste que les données ; ③ et ne garder un littéral que comme
+PLANCHER, jamais comme égalité, un plancher ne rougissant que si l'on RECULE.
+
+ET LA CONDUITE QUI VA AVEC, qui compte autant que la règle : NE PAS confier les
+vingt-huit fichiers à une seule fenêtre. Ce sont des bancs PARTAGÉS, et une
+fenêtre qui en réécrit vingt-huit entrera en collision avec tous les lots qui
+les touchent. Chaque banc se convertit par le lot qui le TIENT, un fichier à la
+fois, le compte des 85 servant de feuille de route.
+
+**UN LOT QUI AMÉLIORE UNE MESURE DOIT PRÉVENIR LE LOT QUI TIENT LE RELEVÉ.** Un
+rouge qui dit « relance l'instrument » n'est pas un défaut, c'est un BÉNÉFICE
+qui attend d'être inscrit, et seul celui qui tient l'instrument peut l'inscrire.
+Cas mesuré : les nouveaux gabarits d'une fenêtre rendent neuf gestes jouables,
+3 169 vers 3 178, et les fautifs tombent de 2 541 à 2 532 ; son banc rougit donc
+en disant que le tableau est en retard, alors que rien n'est cassé. Mais le
+tableau et son générateur appartiennent à une AUTRE fenêtre. Faute de le dire à
+celle là, le rouge reste et la fenêtre suivante qui le croise cherchera un
+défaut qui n'existe pas, exactement comme le « 777 sur 779 » qui a circulé une
+nuit entière avant qu'un recompte ne le tue. Avant de supposer un défaut devant
+un rouge d'instrument, RELANCER L'INSTRUMENT pour mesurer l'écart, puis prévenir
+son propriétaire avec les deux chiffres.
+
+**UN ORDRE DE PRÉSERVATION SE VÉRIFIE COMME UN DÉFAUT : EN OUVRANT L'OBJET.**
+« Étiquette X avant de supprimer Y » n'est pas une instruction, c'est une
+HYPOTHÈSE sur l'endroit où vit le contenu. Cas mesuré : l'ordre était
+d'étiqueter le socle de l'époque avant de supprimer une branche de préparation,
+et les cinq sorties signées qu'il fallait sauver n'étaient pas dans ce socle mais
+dans le commit de FUSION posé au dessus. L'étiquette demandée aurait préservé un
+arbre et perdu exactement ce qu'elle devait garder, et personne ne l'aurait su
+avant d'en avoir besoin, c'est à dire trop tard. Les quatre gestes, dans cet
+ordre : ouvrir l'objet et comparer les empreintes de ce qu'on veut garder ;
+étiqueter le commit qui les porte VRAIMENT ; contrôler que le contenu est
+joignable PAR l'étiquette ; revérifier APRÈS la suppression. C'est la seule
+façon de supprimer sans pari.
+
+ON NE CONTOURNE PAS UNE QUESTION, ON LA LAISSE OUVERTE EN LE DISANT. Une
+question qu'on cesse de pouvoir poser n'est pas une question résolue. C'est la
+jumelle de la loi de la section F sur les faux négatifs : les deux disent qu'un
+dossier doit porter ce qu'il ne sait pas.
+
+## I. La carte des instruments
+
+Tout relevé dit par quel INSTRUMENT il a été obtenu, et dans lequel des trois
+états : MESURÉ PAR MOI, LU SANS JOUER, PAS JOUÉ. Un « lu sans jouer » reste une
+lecture honnête, mais il ne se compte pas comme une mesure, et un « pas joué » ne
+se compte pas du tout.
+
+ET DEUX COLONNES QUI ONT DÉJÀ ÉVITÉ DEUX FAUX, à porter pour chaque instrument :
+① l'instrument ÉCRIT-il quand on le joue ; ② son code de sortie veut-il dire ce
+qu'on croit. Mesuré : DEUX instruments de mesure sur TROIS salissent l'arbre
+qu'ils mesurent, et AUCUN ne le dit dans sa documentation. Un instrument qui
+écrit en mesurant n'est pas disqualifié, mais il doit être joué dans un arbre
+séparé et le relevé doit le dire.
+
+Le thermomètre a quatre éléments et pas un de moins : l'instrument NOMMÉ, le
+DÉNOMINATEUR, le HASH, et un rejoueur INDÉPENDANT de celui qui tient l'outil,
+dans un arbre séparé, puisque l'outil écrit sa propre table.
+
+## J. Chiffres de cadrage
 
 Sur les 2 160 ancres du dépôt, **1 444 sont des CONSTATS et non des gestes** :
 deux sur trois se prouvent par leur seule présence, gratuitement. C'est la voie

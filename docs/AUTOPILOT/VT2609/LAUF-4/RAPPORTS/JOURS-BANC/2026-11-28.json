@@ -23,163 +23,163 @@
   },
   "gespielt": 727,
   "summe": {
-    "FEHLER": 22,
-    "PASS": 275,
-    "MONDE": 66,
-    "NICHT_SPIELBAR": 117,
-    "FAIL": 247
+    "FAIL": 278,
+    "PASS": 289,
+    "NICHT_SPIELBAR": 118,
+    "MONDE": 38,
+    "FEHLER": 4
   },
   "dauer": {
-    "aufbau_ms": 28,
-    "gesten_ms": 40531,
-    "gesamt_ms": 40559
+    "aufbau_ms": 44,
+    "gesten_ms": 97122,
+    "gesamt_ms": 97166
   },
   "klassen": {
-    "FEHLER": 22,
-    "MONDE": 66,
-    "NICHT_SPIELBAR": 117,
-    "FAIL": 247
+    "FAIL": 278,
+    "NICHT_SPIELBAR": 118,
+    "MONDE": 38,
+    "FEHLER": 4
   },
   "ecarts": [
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M01-B05-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Jonas Weber à VT2609-B05 Darmstadt le 2026-11-28 (06:00-17:38) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 358 → 359 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 358 → 359 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Emre Kaya à VT2609-B05 Darmstadt le 2026-11-28 (06:00-17:46) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 359 → 360 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 359 → 360 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:00) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 360 → 361 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 360 → 361 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M04-B01-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Oliver Grant à VT2609-B01 Frankfurt le 2026-11-28 (06:00-17:48) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 361 → 362 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 361 → 362 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Lukas Brandt à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:08) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 362 → 363 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 362 → 363 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M06-B02-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Andrei Popescu à VT2609-B02 Mannheim le 2026-11-28 (06:00-18:14) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 363 → 364 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 363 → 364 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|fg-problem-melden|B06#v3",
@@ -191,58 +191,58 @@
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M07-B06-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Kamil Nowak à VT2609-B06 Nürnberg le 2026-11-28 (06:00-17:52) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 364 → 365 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 364 → 365 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M08-B03-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-11-28 (06:00-17:40) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 365 → 366 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 365 → 366 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M09-B02-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Mehmet Yıldız à VT2609-B02 Mannheim le 2026-11-28 (06:00-18:00) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 366 → 367 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 366 → 367 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M11-B03-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-11-28 (06:00-17:57) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 367 → 368 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 367 → 368 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M12-B04-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Ioana Dumitru à VT2609-B04 Saarbrücken le 2026-11-28 (06:00-18:00) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 368 → 369 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 368 → 369 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M13-B04-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Piotr Zieliński à VT2609-B04 Saarbrücken le 2026-11-28 (06:00-18:00) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 369 → 370 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 369 → 370 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M14-B06-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Stefan Huber à VT2609-B06 Nürnberg le 2026-11-28 (06:00-17:38) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 370 → 371 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 370 → 371 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M15-B06-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Burak Şahin à VT2609-B06 Nürnberg le 2026-11-28 (06:00-18:00) au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 371 → 372 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 371 → 372 avis)"
     },
     {
       "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M01-B05-0600#v3",
@@ -459,49 +459,49 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « VT2609-B05 Darmstadt · Fahrer fehlt » (états vus : Bestätigt) ; 23 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen) ; 23 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)"
+      "zitat": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « VT2609-B05 Darmstadt · Fahrer fehlt » (états vus : Bestätigt) ; 22 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen) ; 22 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-11-28|mitarbeiter|glocke-lesen|nicht-durchgefuehrt-M01#stoerung",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Jonas Weber le 2026-11-28 au plan"
+      "zitat": "relecture en échec : ma:plan (valeur lue \"06:00-17:38\", attendue \"Schicht als NICHT durchgeführt erfasst\")"
     },
     {
       "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr2#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-28|gf|notation-lesen|M01#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 » (états vus : note, vorgeschlagen) ; 3 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 » (états vus : note, vorgeschlagen)"
+      "zitat": "0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 » ; 0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 »"
     },
     {
       "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr10#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr21#v3",
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
       "id": "2026-11-28|lohn|lohnmonat-lesen|M01-2811#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M01 28.11 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-11-28|einsatzleiter|feststellung-zuruecknehmen|B05-M01#stoerung",
@@ -515,49 +515,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; 0 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « Fahrer Jonas Weber »"
-    },
-    {
-      "id": "2026-11-28|material|ausgabe-qr|warn-M05#v3",
-      "tor": "materialRepository.bewegungBuchen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht"
-    },
-    {
-      "id": "2026-11-28|mitarbeiter|chat-gruppe|M03-B01#v3",
-      "tor": "chatRepository.senden",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:00) au plan"
+      "zitat": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; 14 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « Fahrer Jonas Weber » (états vus : bestätigt)"
     },
     {
       "id": "2026-11-28|mitarbeiter|glocke-weg|nicht-durchgefuehrt-M01#stoerung",
       "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Jonas Weber le 2026-11-28 au plan"
-    },
-    {
-      "id": "2026-11-28|material|ausgabe-qr|signal-M01#v3",
-      "tor": "materialRepository.bewegungBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht"
-    },
-    {
-      "id": "2026-11-28|material|ausgabe-qr|funk-M03#v3",
-      "tor": "materialRepository.bewegungBuchen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht"
-    },
-    {
-      "id": "2026-11-28|material|ausgabe-qr|funk-M09#v3",
-      "tor": "materialRepository.bewegungBuchen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht"
+      "zitat": "relecture en échec : ma:plan (statut lu « bestätigt », attendu « keine Meldung zur Schicht 28.11 »)"
     },
     {
       "id": "2026-11-28|mitarbeiter|chat-antwort|M03-B01#v3",
@@ -567,74 +532,53 @@
       "zitat": "aucune Schicht de Oliver Grant à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:00) au plan"
     },
     {
-      "id": "2026-11-28|material|ausgabe-qr|koffer-M11#v3",
-      "tor": "materialRepository.bewegungBuchen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht"
-    },
-    {
       "id": "2026-11-28|gf|notation-zurueck-lesen|M01#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "3 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber, aucune pénalité du 28.11 » (états vus : note, vorgeschlagen)"
+      "zitat": "0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber, aucune pénalité du 28.11 »"
     },
     {
       "id": "2026-11-28|mitarbeiter|chat-privat|M03-B01#v3",
       "tor": "chatRepository.senden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Camille Perrin le 2026-11-28 au plan"
-    },
-    {
-      "id": "2026-11-28|mitarbeiter|chat-bearbeiten|M03-B01#v3",
-      "tor": "chatRepository.nachrichtBearbeiten",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Camille Perrin le 2026-11-28 au plan"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-11-28|lohn|lohnmonat-zurueck-lesen|M01-2811#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
-      "klasse": null,
-      "zitat": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
-    },
-    {
-      "id": "2026-11-28|mitarbeiter|chat-loeschen|M03-B01#v3",
-      "tor": "chatRepository.nachrichtZuruecknehmen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Schicht de Camille Perrin le 2026-11-28 au plan"
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M01 28.11 »"
     },
     {
       "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr2#v3",
       "tor": "kraftstoffRepository.annehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « freigegeben » (états vus : angenommen, fehlt, beleg_erhalten, eingereicht)) ; ma-tab:heute (aucune Schicht de Camille Perrin le 2026-11-28 au plan)"
+      "zitat": "relecture en échec : fuel (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « freigegeben » (états vus : angenommen, fehlt)) ; ma-tab:heute (statut lu « offen », attendu « freigegeben »)"
     },
     {
       "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr10#v3",
       "tor": "kraftstoffRepository.annehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « freigegeben » (états vus : angenommen, fehlt, beleg_erhalten, eingereicht)) ; ma-tab:heute (aucune Schicht de Sarah Collins le 2026-11-28 au plan)"
+      "zitat": "relecture en échec : fuel (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « freigegeben » (états vus : angenommen, fehlt)) ; ma-tab:heute (statut lu « offen », attendu « freigegeben »)"
     },
     {
       "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr21#v3",
       "tor": "kraftstoffRepository.annehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « freigegeben » (états vus : angenommen, fehlt, eingereicht, beleg_erhalten)) ; ma-tab:heute (aucune Schicht de Stefan Huber le 2026-11-28 au plan)"
+      "zitat": "relecture en échec : fuel (2 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « freigegeben » (états vus : angenommen, fehlt)) ; ma-tab:heute (statut lu « offen », attendu « freigegeben »)"
     },
     {
       "id": "2026-11-28|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
       "tor": "chatRepository.nachrichtBearbeiten",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucune Schicht de Camille Perrin le 2026-11-28 au plan"
+      "zitat": "refus attendu pour « délai de 30 minutes dépassé : la modification est refusée et le dit », obtenu « fensterAbgelaufen »"
     },
     {
       "id": "2026-11-28|k10-verwaltung-refus-bestaetigung#deckung",
@@ -735,6 +679,13 @@
       "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 50 »"
     },
     {
+      "id": "2026-11-28|einsatzleiter|import-kw49|73-zeilen#v3",
+      "tor": "planungRepository.writeIndex",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le geste ne nomme pas la liste des semaines (attendu « tags »), et l'index du plan ne s'invente pas : datei, woche, zeilen, quelle"
+    },
+    {
       "id": "2026-11-28|k10-verwaltung-refus-lohn#deckung",
       "tor": "lohnKlaerungRepository.anlegen",
       "verdict": "MONDE",
@@ -789,13 +740,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bericht nicht gefunden"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|funktion|fav-r1#v3",
-      "tor": "merkliste.merkSchreiben",
-      "verdict": "FEHLER",
-      "klasse": null,
-      "zitat": "src/lib/navigation/merkliste.js n'exporte pas merkliste"
     },
     {
       "id": "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
@@ -856,9 +800,9 @@
     {
       "id": "2026-11-28|verwaltung|funktion|verwaltung-sperrregel#v3",
       "tor": "verwaltung.dokumentRegelSetzen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "src/modules/verwaltung/repository.js n'exporte pas verwaltung"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Sperrregel — die Planung kennt nur zwei"
     },
     {
       "id": "2026-11-28|lnb|funktion|lnp-r3#v3",
@@ -945,27 +889,6 @@
       "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M01-B05-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Jonas Weber à VT2609-B05 Darmstadt le 2026-11-28 (06:00-17:38) au plan"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M14-B06-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Stefan Huber à VT2609-B06 Nürnberg le 2026-11-28 (06:00-17:38) au plan"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M08-B03-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-11-28 (06:00-17:40) au plan"
-    },
-    {
       "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M11-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
       "verdict": "NICHT_SPIELBAR",
@@ -1012,35 +935,21 @@
       "tor": "bestaetigungRepository.bloeckeVerschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (485 ligne(s) au journal, aucune ne porte « bestaetigungen_verschoben » (états vus : zugriff_verweigert, anfrage_angenommen, anfrage_eingereicht, bestaetigt, funktionen_bestaetigt, funktionen_gesetzt)) ; glocke (67 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M02-B05-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Emre Kaya à VT2609-B05 Darmstadt le 2026-11-28 (06:00-17:46) au plan"
+      "zitat": "relecture en échec : verlauf (90 ligne(s) au journal, aucune ne porte « bestaetigungen_verschoben » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, anfrage_angenommen, nachricht_zurueckgenommen, nachricht_bearbeitet, nachricht_gesendet)) ; glocke (97 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
       "tor": "chatRepository.bloeckeVerschieben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (486 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : zugriff_verweigert, anfrage_angenommen, anfrage_eingereicht, bestaetigt, funktionen_bestaetigt, funktionen_gesetzt)) ; glocke (67 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M04-B01-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Oliver Grant à VT2609-B01 Frankfurt le 2026-11-28 (06:00-17:48) au plan"
+      "zitat": "relecture en échec : verlauf (92 ligne(s) au journal, aucune ne porte « faeden_verschoben » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, anfrage_angenommen, nachricht_zurueckgenommen, nachricht_bearbeitet, nachricht_gesendet)) ; glocke (97 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
       "tor": "dateienRepository.baustelleArchivieren",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (486 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, anfrage_angenommen, anfrage_eingereicht, bestaetigt, funktionen_bestaetigt, funktionen_gesetzt)) ; glocke (67 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (93 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, anfrage_angenommen, nachricht_zurueckgenommen, nachricht_bearbeitet, nachricht_gesendet)) ; glocke (97 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|statistiker|falscher-akteur|dateienRepository.baustelleArchivieren#kontrolle",
@@ -1062,13 +971,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Dokument-Wurzel geht nichts ins Register. · ohne_wurzel"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M07-B06-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Kamil Nowak à VT2609-B06 Nürnberg le 2026-11-28 (06:00-17:52) au plan"
     },
     {
       "id": "2026-11-28|gf|veraltet|dokumentregisterRepository.ablegen#kontrolle",
@@ -1117,14 +1019,7 @@
       "tor": "distanzRepository.adresseGeaendert",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (490 ligne(s) au journal, aucune ne porte « distanzen_veraltet » (états vus : zugriff_verweigert, anfrage_angenommen, anfrage_eingereicht, bestaetigt, funktionen_bestaetigt, funktionen_gesetzt)) ; glocke (67 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M11-B03-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-11-28 (06:00-17:57) au plan"
+      "zitat": "relecture en échec : verlauf (98 ligne(s) au journal, aucune ne porte « distanzen_veraltet » (états vus : zugriff_verweigert, durchfuehrung_durchgefuehrt, anfrage_angenommen, nachricht_zurueckgenommen, nachricht_bearbeitet, nachricht_gesendet)) ; glocke (97 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
@@ -1162,41 +1057,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Problem nicht gefunden."
     },
     {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:00) au plan"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M09-B02-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Mehmet Yıldız à VT2609-B02 Mannheim le 2026-11-28 (06:00-18:00) au plan"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M12-B04-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Ioana Dumitru à VT2609-B04 Saarbrücken le 2026-11-28 (06:00-18:00) au plan"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M13-B04-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Piotr Zieliński à VT2609-B04 Saarbrücken le 2026-11-28 (06:00-18:00) au plan"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M15-B06-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Burak Şahin à VT2609-B06 Nürnberg le 2026-11-28 (06:00-18:00) au plan"
-    },
-    {
       "id": "2026-11-28|gf|veraltet|fgProblemRepository.geklaert#kontrolle",
       "tor": "fgProblemRepository.geklaert",
       "verdict": "FAIL",
@@ -1208,7 +1068,7 @@
       "tor": "fuhrparkRepository.ereignisSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
@@ -1251,13 +1111,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bericht nicht gefunden"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M05-B01-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Lukas Brandt à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:08) au plan"
     },
     {
       "id": "2026-11-28|gf|veraltet|koordinationRepository.berichtArchivieren#kontrolle",
@@ -1306,28 +1159,21 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (2 au registre)"
+      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (0 au registre)"
     },
     {
       "id": "2026-11-28|lohn|falscher-akteur|koordinationRepository.todoStatus#kontrolle",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (2 au registre)"
+      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (0 au registre)"
     },
     {
       "id": "2026-11-28|einsatzleiter|veraltet|koordinationRepository.todoStatus#kontrolle",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (2 au registre)"
-    },
-    {
-      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M06-B02-0600#v3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Andrei Popescu à VT2609-B02 Mannheim le 2026-11-28 (06:00-18:14) au plan"
+      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (0 au registre)"
     },
     {
       "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.belegPruefen#kontrolle",
@@ -1372,11 +1218,18 @@
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
     },
     {
+      "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
+      "tor": "kraftstoffRepository.lohnabzugVorschlagen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine offene Differenz — nichts abzuziehen"
+    },
+    {
       "id": "2026-11-28|gf|veraltet|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Lohnabzug bereits vorgeschlagen)"
+      "zitat": "refus attendu pour « Lohnabzug bereits vorgeschlagen », obtenu « Keine offene Differenz — nichts abzuziehen »"
     },
     {
       "id": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
@@ -1474,7 +1327,7 @@
       "tor": "dokumentAblage.papierLnAnlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-6q7t3uf : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; file:dokr-7wncpd5 : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; state:dokumente[2].wurzel : \"dok-sbsebkn\" → \"dok-1ukshgm\")"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:dokr-tdlmect : {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" → absent ; file:dokr-zjoerwc : absent → {\"data\":\"data:application/pdf;base64,JVBERi0xLjQK\",\"name\":\"LN_B01_KW48_scan.pdf\" ; state:dokumente[2].rueckgabe.dateiId : \"dokr-tdlmect\" → \"dokr-zjoerwc\" ; state:dokumente[2].wurzel : \"dok-1ejcivv\" → \"dok-ll99mex\")"
     },
     {
       "id": "2026-11-28|lnb|ohne-g0|dokumentAblage.zuordnen#kontrolle",
@@ -1575,6 +1428,20 @@
       "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde))"
     },
     {
+      "id": "2026-11-28|mitarbeiter|passage|materialRepository.rueckgabeEinreichen#kontrolle",
+      "tor": "materialRepository.rueckgabeEinreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|veraltet|materialRepository.rueckgabeEinreichen#kontrolle",
+      "tor": "materialRepository.rueckgabeEinreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
+    },
+    {
       "id": "2026-11-28|mitarbeiter|ohne-g0|materialRepository.uebergabeBestaetigen#kontrolle",
       "tor": "materialRepository.uebergabeBestaetigen",
       "verdict": "FAIL",
@@ -1600,7 +1467,7 @@
       "tor": "notationRepository.bewertungHinzufuegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (37 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|einsatzleiter|ohne-g0|notationRepository.ereignisEntscheiden#kontrolle",
@@ -1628,7 +1495,7 @@
       "tor": "notationRepository.regelnSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (37 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|gf|ohne-g0|notationRepository.schuldEntscheiden#kontrolle",
@@ -1677,7 +1544,7 @@
       "tor": "notationRepository.stellungnahmeStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (37 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
@@ -1775,7 +1642,7 @@
       "tor": "dossierRepository.abgleichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (453 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : stellungnahme_status_geaendert, zugriff_verweigert, stellungnahme_erstellt, bewertungsregeln_geaendert, bewertung_hinzugefuegt, rueckgabe_eingereicht)) ; glocke (217 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (166 ligne(s) au journal, aucune ne porte « dossier_fakt_geaendert » (états vus : stellungnahme_status_geaendert, zugriff_verweigert, stellungnahme_erstellt, bewertungsregeln_geaendert, bewertung_hinzugefuegt, ln_prioritaet_gesetzt)) ; glocke (239 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
@@ -1848,11 +1715,25 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen. · version"
     },
     {
+      "id": "2026-11-28|mitarbeiter|tankbeleg-einreichen|nr4#v3",
+      "tor": "kraftstoffRepository.belegEinreichen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Anfrage « nr 4 » de Jonas Weber au monde (0 au Leitstand)"
+    },
+    {
       "id": "2026-11-28|master|veraltet|dossierRepository.loesungBestaetigen#kontrolle",
       "tor": "dossierRepository.loesungBestaetigen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen. · version)"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|tankbeleg-einreichen|nr6#v3",
+      "tor": "kraftstoffRepository.belegEinreichen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Anfrage « nr 6 » de Mehmet Yıldız au monde (0 au Leitstand)"
     },
     {
       "id": "2026-11-28|master|ohne-g0|dossierRepository.weitergeben#kontrolle",
@@ -1869,6 +1750,13 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen. · version"
     },
     {
+      "id": "2026-11-28|mitarbeiter|tankbeleg-einreichen|nr14#v3",
+      "tor": "kraftstoffRepository.belegEinreichen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Anfrage « nr 14 » de Piotr Zieliński au monde (0 au Leitstand)"
+    },
+    {
       "id": "2026-11-28|master|veraltet|dossierRepository.weitergeben#kontrolle",
       "tor": "dossierRepository.weitergeben",
       "verdict": "FAIL",
@@ -1876,11 +1764,18 @@
       "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Das Dossier wurde inzwischen geändert. Bitte die neue Fassung lesen. · version)"
     },
     {
+      "id": "2026-11-28|mitarbeiter|tankbeleg-einreichen|nr25#v3",
+      "tor": "kraftstoffRepository.belegEinreichen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Anfrage « nr 25 » de Lukas Brandt au monde (0 au Leitstand)"
+    },
+    {
       "id": "2026-11-28|master|passage|lohnkostenRepository.hinterlegen#kontrolle",
       "tor": "lohnkostenRepository.hinterlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (469 ligne(s) au journal, aucune ne porte « lohnkosten_hinterlegt » (états vus : tankbeleg_eingereicht, zugriff_verweigert, dossier_kette_geoeffnet, dossier_aufgeschoben, entscheidung_vertagt, dossier_angelegt)) ; glocke (222 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (178 ligne(s) au journal, aucune ne porte « lohnkosten_hinterlegt » (états vus : zugriff_verweigert, dossier_kette_geoeffnet, dossier_aufgeschoben, entscheidung_vertagt, dossier_angelegt, stellungnahme_status_geaendert)) ; glocke (240 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|gf|veraltet|lohnkostenRepository.hinterlegen#kontrolle",
@@ -2405,7 +2300,7 @@
       "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (493 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, katalog_preis, plan_kasten_freigegeben, plan_kasten_uebernommen, stellungnahme_status_geaendert)) ; glocke (9 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (202 ligne(s) au journal, aucune ne porte « fahrzeug_dokument_geloescht » (états vus : zugriff_verweigert, fahrzeug_ereignis_geloescht, katalog_preis, plan_kasten_freigegeben, plan_kasten_uebernommen, stellungnahme_status_geaendert)) ; glocke (8 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|fuhrpark|ohne-grund|fuhrparkRepository.protokollWiderrufen#kontrolle",
@@ -2664,7 +2559,7 @@
       "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (464 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (223 ligne(s) au journal, aucune ne porte « tankbeleg_zuordnung_verworfen » (états vus : ln_entkoppelt, zugriff_verweigert, ln_akzeptanz_zurueckgenommen, aufgabe_angelegt, ln_abgelehnt, aufgabe_geaendert)) ; glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
@@ -2748,7 +2643,7 @@
       "tor": "notationRepository.regelnZuruecksetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (38 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|gf|ohne-grund|notationRepository.stellungnahmeLoeschen#kontrolle",
@@ -2762,7 +2657,7 @@
       "tor": "notationRepository.stellungnahmeLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (472 ligne(s) au journal, aucune ne porte « stellungnahme_geloescht » (états vus : zugriff_verweigert, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen, ln_ausnahme_zurueckgenommen, ln_entkoppelt, ln_akzeptanz_zurueckgenommen)) ; glocke (38 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (231 ligne(s) au journal, aucune ne porte « stellungnahme_geloescht » (états vus : zugriff_verweigert, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen, ln_ausnahme_zurueckgenommen, ln_entkoppelt, ln_akzeptanz_zurueckgenommen)) ; glocke (42 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|projektmanager|ohne-grund|projekteRepository.varianteVerwerfen#kontrolle",
@@ -2846,14 +2741,14 @@
       "tor": "unterkunftRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (12 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
       "tor": "unterkunftRepository.mitarbeiterEntfernt",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (476 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : zugriff_verweigert, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen, ln_ausnahme_zurueckgenommen, ln_entkoppelt, ln_akzeptanz_zurueckgenommen)) ; glocke (13 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (235 ligne(s) au journal, aucune ne porte « belegung_beendet » (états vus : zugriff_verweigert, ln_kw_wieder_geoeffnet, ln_erwartung_zurueckgenommen, ln_ausnahme_zurueckgenommen, ln_entkoppelt, ln_akzeptanz_zurueckgenommen)) ; glocke (12 ligne(s) au cloche, aucune ne porte « unterkunft_belegung_beendet » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -2937,7 +2832,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (4 au registre)"
+      "zitat": "aucune Aufgabe « vt2609-aufg-einsatzleiter-01 » au monde (2 au registre)"
     },
     {
       "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle",
@@ -2945,6 +2840,13 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : transaktionId = {transaktionId}"
+    },
+    {
+      "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
+      "tor": "kraftstoffRepository.lohnabzugVorschlagen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Lohnabzug bereits vorgeschlagen », obtenu « Keine offene Differenz — nichts abzuziehen »"
     },
     {
       "id": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
@@ -3159,9 +3061,9 @@
     {
       "id": "2026-11-28|mitarbeiter|rueckweg|materialRepository.rueckgabeEinreichen#kontrolle",
       "tor": "materialRepository.rueckgabeEntscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (materialRepository.bewegungLoeschen ne remet pas l'état d'avant : state:material.audit : [{\"aktion\":\"ausgabe_gebucht\",\"artikelId\":\"<id>\",\"baustelle\":\"VT2609-B01 Frankfur → [{\"aktion\":\"ausgabe_gebucht\",\"artikelId\":\"<id>\",\"baustelle\":\"VT2609-B01 Frankfur ; state:material.rueckgaben[1].status : \"pruefung\" → \"abgelehnt\" ; state:material.rueckgaben[1].pruefNotiz : absent → \"LAUF 4, essai : demande retirée, la charge reste chez M03\")"
+      "zitat": "aucune Rückgabe au registre (0 en tout)"
     },
     {
       "id": "2026-11-28|mitarbeiter|rueckweg|materialRepository.uebergabeBestaetigen#kontrolle",
@@ -3238,11 +3140,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 247,
+    "A": 278,
     "B": 0,
     "C": 0,
-    "I": 22,
-    "M": 66,
-    "OFFEN": 481
+    "I": 4,
+    "M": 38,
+    "OFFEN": 496
   }
 }
