@@ -15,11 +15,11 @@
 | W30 | S2 | branche lauf4-cet-gabarits-s2 1f62eb8d | FAIT, relu : 0 gabarit, les 12 portes bloquées (causes vérifiées par CET) |
 | W31 | S2 | branche lauf4-cet-gabarits-s2 38339e935 ; 6 posés par CET au paquet 16 | FAIT, relu : 6 gabarits (famille auditMappe), 6 portes bloquées (dokumentregisterZeiger) |
 | W32 | S2 | branche lauf4-cet-gabarits-s2 2d788dfa ; 3 posés par CET au paquet 17 | FAIT, relu : 3 gabarits (bestaetigung), 9 portes bloquées dont bloeckeVerschieben par dessein |
-| Le durcissement de `bestaetigungRepository.wocheBestaetigen` (régler la semaine) | S2 | — | EN MAIN (fragilité connue, pas une faute : voir TABLEAU) |
-| W33 et suivants | — | — | NON ATTRIBUÉS : S2 est libre, la coordination tranche ; les six autres fenêtres attendent toujours Wilfrid |
+| Le durcissement de `bestaetigungRepository.wocheBestaetigen` (régler la semaine) | S2 | branche lauf4-cet-gabarits-s2 2b238758 ; posé par CET au paquet 18 | FAIT : la semaine est réglée sur ${eingabe.tag}, 0 geste changé |
+| W33, W34, W35 | S2 (décision de la coordination du 13.10 : « W33 et la suite », sur demande de CET) | — | EN MAIN |
+| W36, W37, W38, puis R1, R2, FAM | S2, dans cet ordre, à la suite de W33-W35 (même décision) | — | ATTRIBUÉS, pas commencés |
 | `lnPostfachRepository.erwartungZuruecknehmen` (hors lot) | — | — | NON ATTRIBUÉE : la SEULE porte de la fenêtre qui n’était dans aucun lot (relevé de CET, 13.10). Bloquée par son eingabe (cause ii), chemin d’écran prouvé par sa sœur : à placer dès que K4 lui donne datum et baustelleKey |
 | Les reprises de W27, W28, W29 | S2 | branche lauf4-cet-gabarits-s2 e9ad9df15, cd604c604 ; 2 posés par CET au paquet 15 | FAITES : senden et erinnern posés ; archivMitBelegen et entscheidungFesthalten retirés par S2 et actés au registre (causes ii et i) |
-| W33 à W38, R1, R2, FAM | — | — | NON ATTRIBUÉS ; les six autres fenêtres attendent toujours Wilfrid |
 
 ## État des SESSIONS
 
