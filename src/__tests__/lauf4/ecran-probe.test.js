@@ -59,8 +59,17 @@ describe("LAUF 4 · K9 · la répétition à sec de l'écran, sans navigateur", 
     const r = await probeTag("2026-12-14");
     expect(r.schema).toEqual([]);
     expect(r.anzahl).toBeGreaterThan(100);
-    expect(r.zaehler.ANKER_OK).toBe(r.anzahl);              // 12.10 au soir : 109 sur 109
-    expect(r.ursachen).toEqual([]);
+    // LA LOI N'EST PAS « TOUT EST VERT », C'EST « RIEN N'EST ROUGE » : un geste
+    // que le Drehbuch écarte avec son motif (`ecran.spielbar: false`) est un
+    // SKIP, et l'exiger vert ferait rougir ce banc parce qu'un autre lot a
+    // écarté un geste, ce qui n'est pas une régression de l'écran. Train 24 :
+    // 111 ANKER_OK et 1 SKIP (la cascade de l'Austritt, qui n'a pas de bouton
+    // propre) ; 109 sur 109 le 12.10 au soir.
+    expect(r.zaehler.ANKER_OK + (r.zaehler.SKIP || 0)).toBe(r.anzahl);
+    expect(Object.keys(r.zaehler).sort()).toEqual(["ANKER_OK", "SKIP"]);
+    for (const u of r.ursachen) expect(u.statut, u.id).toBe("SKIP");
+    for (const u of r.ursachen) expect(String(u.grund), u.id).not.toBe("");
+    expect(r.ursachen.filter((u) => u.statut !== "SKIP")).toEqual([]);
     expect(r.beweis).toBe(r.anzahl);                        // une ligne BEWEIS par geste
     expect(r.netz).toEqual({ abgewiesen: 0, durchgelassen: 0 });
     expect(BASIS).toBe("http://lauf4.staging.localhost:4609");
