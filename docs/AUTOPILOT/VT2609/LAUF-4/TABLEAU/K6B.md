@@ -1,5 +1,54 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — `entscheidungFesthalten` : je corrige ma propre mesure précédente, sans attendre qu'on me corrige deux fois
+
+Fusion à `12d8748e4` (train 43), vérifiée par `fetch` avant de fusionner —
+propre, aucun conflit sur mes fichiers.
+
+**La prémisse « la porte lit son propre état » est retirée pour cette
+porte** (lecture de M7, vérifiée par moi indépendamment) : `daten` EST
+l'entrée du geste, `entscheidungFesthalten` CRÉE la décision, il n'y a
+rien d'autre à lire. Je l'ai re-mesuré sans la prémisse, systématiquement,
+en relisant la fonction ENTIÈRE (`repository.js:1738-1850`, `fffb270f0`,
+vérifié par `git show`) : **chaque champ qu'elle écrit vient de
+`clean(daten.X)` ou `daten.X`** (von, bis, wahl, angebotName, kostenEuro,
+naechte, formel, notiz, signalStark, nachtSchicht, mobilitaet,
+grenzeProNacht, lien, kapazitaet, budgetEuro, tankBudget, prognose,
+schritt — vingt-trois champs, un par un). La SEULE autre lecture de
+l'existant (`vorhanden`, ligne 1746-1755) sert à refuser un doublon, jamais
+à substituer une valeur. **Zéro divergence interne. Befund écarté pour la
+porte elle-même**, avec sa mesure, comme demandé.
+
+**Et je corrige ma propre mesure précédente, pas seulement la prémisse de
+la coordination** : j'avais rapporté, un cran plus tôt, que l'écran réel
+(`UnterkunftEntscheidung.jsx:368`, `festhalten(d)`) construit `von`/`bis`
+depuis `d.tageInFolge` et jamais depuis `eingabe.daten` — ce FAIT reste
+vrai et cité (vérifié par `git show` à l'époque). Mais j'avais ensuite
+illustré un « scénario B » avec une dérive vers décembre que **je n'ai
+jamais mesurée sur le monde réel** — j'ai remonté la chaîne un cran de
+plus cette fois (`tageAusPlan(weeks)` → `faelleAusPlan`,
+`src/modules/unterkunft/pruefung.js:122-211` : `tageInFolge` prend le
+PLUS LONG bloc contigu de TOUS les jours jamais affectés, pas seulement
+ceux non encore décidés) sans jamais pouvoir lire le Wochenplan réel de
+Lukas Brandt sur VT2609-B07 Kaiserslautern au 03.12 — cette donnée n'est
+pas un fichier statique que je peux lire, elle résulte de 21 jours de
+gestes. **Je n'ai donc pas la preuve que cette dérive se produise ici, et
+je n'aurais pas dû présenter mon scénario B comme une mesure du monde
+réel : c'était une illustration du MÉCANISME (vrai), pas du CAS (non
+vérifié).** C'est exactement le travers que la coordination vient de
+nommer, et je le corrige moi-même plutôt que d'attendre une deuxième
+correction.
+
+**Verdict final, sans prémisse** : `entscheidungFesthalten` elle-même —
+**befund écarté**, vingt-trois champs vérifiés un par un. Le couplage
+`d.tageInFolge`/`eingabe.daten` à l'écran — **fait réel, conséquence non
+mesurée** : ni confirmé ni écarté, parce que la donnée qui trancherait
+(le plan vivant de cet homme sur ce chantier à cette date) n'est pas
+accessible à une lecture statique. Je ne le classe plus comme un défaut
+d'instrument confirmé ; je le classe comme une piste non mesurable par
+moi dans ce rôle, nommée pour qui pourrait la mesurer (rejeu réel ou accès
+à l'état du plan).
+
 ## 2026-10-13 (suite) — mesure par le COMPORTEMENT (pas le mot) : méthode calibrée sur `KontrolleVorbereiten`, puis cas confié par CET mesuré avec PREUVE D'ÉCRITURE
 
 Fusion à `24c579ff1` (train 36), vérifiée par `fetch` avant de fusionner —
