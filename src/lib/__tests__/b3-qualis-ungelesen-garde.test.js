@@ -112,6 +112,13 @@ const HOTE = "legacy/App.jsx";
 //  LES LIGNES D'HÔTE (le rapport les porte, la table les vérifie).
 //  `vorher` : la ligne ENTIÈRE, sans son indentation, unique dans le fichier.
 //  `nachher` : la ligne qui la remplace (peut tenir sur plusieurs lignes).
+//
+//  13.10.2026 (relevé n°101, annexe paire 10) — DEUX ANCRES ONT CHANGÉ DE
+//  TEXTE, ET RIEN D'AUTRE. Le compte des jours restants se fait désormais en
+//  jours de Berlin (`berlinTageDiff`) : en millisecondes, il perdait un jour à
+//  l'ouest de Greenwich. `zertpflege-anzeige` et `maprofil-anzeige` portent
+//  donc la nouvelle écriture des deux côtés ; la migration B3 qu'elles gardent
+//  — « pas lu » n'est pas « lu et vide » — n'a pas bougé d'un mot.
 // ------------------------------------------------------------
 export const HOTE_LIGNES = [
   { id: "import",
@@ -178,8 +185,8 @@ export const HOTE_LIGNES = [
     vorher: `setQualis([...(qualis||[]),{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}]);`,
     nachher: `setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));` },
   { id: "zertpflege-anzeige",
-    vorher: `{list.length?list.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;`,
-    nachher: `{list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;` },
+    vorher: `{list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;`,
+    nachher: `{list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;` },
   { id: "zertpflege-loeschen",
     vorher: `<button className="edp-del" onClick={()=>setQualis((qualis||[]).filter(x=>x.id!==q.id))}>{tt("×")}</button></div>);})`,
     nachher: `<button className="edp-del" onClick={()=>setQualis(qualisOhne(qualis,q.id))}>{tt("×")}</button></div>);})` },
@@ -193,8 +200,8 @@ export const HOTE_LIGNES = [
     vorher: `setQualis([...(qualis||[]),{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}]);`,
     nachher: `setQualis(qualisMit(qualis,{id:uid(),maId:me.id,name:n,ablauf:qd||"",fileId,fname}));` },
   { id: "maprofil-anzeige",
-    vorher: `{meineQ.length?meineQ.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;`,
-    nachher: `{meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;` },
+    vorher: `{meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;`,
+    nachher: `{meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;` },
   { id: "maprofil-loeschen",
     vorher: `setQualis((qualis||[]).filter(x=>x.id!==q.id));}}>{tt("×")}</button></div>);})`,
     nachher: `setQualis(qualisOhne(qualis,q.id));}}>{tt("×")}</button></div>);})` },
