@@ -7758,7 +7758,9 @@
      "stand": "gruen",
      "zeile": "src/modules/unterkunft/repository.js:56",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [

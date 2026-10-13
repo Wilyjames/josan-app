@@ -24747,7 +24747,9 @@
      "stand": "gruen",
      "zeile": "src/modules/zeitbefund/repository.js:152",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [

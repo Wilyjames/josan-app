@@ -409,12 +409,24 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
   // correspondre exactement »). Interpoler figerait la valeur d'essai
   // d'aujourd'hui (2026-11) dans l'attendu et rougirait un rejeu futur sur un
   // autre mois — mesuré en faute le 13.10, avant de toucher au générateur.
-  const motifVon = (o) => (o && o.motif ? { motif: o.motif, quelle: o.quelle || null } : null);
-  const refus = (o, wo) => {
-    if (o && o.motif) return { ergebnis: "refus", motif: o.motif, quelle: o.quelle || null };
-    bericht.refusOhneMotif.push(wo);
-    return { ergebnis: "refus", motif: "refus introuvable dans la source (voir le compte rendu K4)", quelle: null };
+  // 13.10.2026, M7 — MÊME FILET QUE `refus()`, PAS SEULEMENT POUR `erwartet`.
+  // Sans `wo`, `motifVon` rendait `null` sur un motif absent, et `...(null)`
+  // dans un objet ne lève rien : `pruefungen[].motif` reste ABSENT plutôt que
+  // vide — pas vu par `refus_motif_leer` (qui ne lit que `erwartet.motif`),
+  // et aucun juge n'en dépend aujourd'hui (mesuré : zéro appel à `motifPasst`
+  // sur ce champ dans le dépôt) — mais un attendu absent passerait tout aussi
+  // aveuglément qu'un attendu vide le jour où un juge le lira. Même règle que
+  // la clef de collision : jamais d'absence silencieuse, toujours un repli nommé.
+  const motifVon = (o, wo) => {
+    if (o && o.motif) return { motif: o.motif, quelle: o.quelle || null };
+    // dédoublonné : `erwartet` ET `pruefungen[]` lisent la même lacune de la
+    // source, et le compte rendu nomme le TROU (une porte), pas les deux
+    // points de lecture qui le trouvent chacun.
+    const nom = wo || "motifVon: motif absent dans la source";
+    if (!bericht.refusOhneMotif.includes(nom)) bericht.refusOhneMotif.push(nom);
+    return { motif: "refus introuvable dans la source (voir le compte rendu K4)", quelle: null };
   };
+  const refus = (o, wo) => ({ ergebnis: "refus", ...motifVon(o, wo) });
 
   // ---- le domaine, le mauvais acteur, le détenteur dont on retire le droit ----
   const bereichDer = (f) => (f.recht && f.recht.bereich && bereichVon(f.recht.bereich)) || null;
@@ -526,7 +538,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         tag: eigenTag, profil: a, k: ak, familie: "ohne-grund", t, tor: t.porte,
         eingabe: ohneGrund(f.eingabe), erwartet: refus(f.grund, `${t.porte}#MISSING REASON`),
         lesen: [objektLesen(f, a)],
-        pruefungen: [pruefung(t, "MISSING REASON", { ergebnis: "refus", ...motifVon(f.grund) })],
+        pruefungen: [pruefung(t, "MISSING REASON", { ergebnis: "refus", ...motifVon(f.grund, `${t.porte}#MISSING REASON`) })],
         text: `${NAMEN[a] || a} tente ${t.porte} sans motif : refus (${f.objekt})`,
         extra: { funktion: f.funktion },
       }), rang));
@@ -539,7 +551,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     const lesen = [objektLesen(f, a)];
     // Un contrôle vert s'essaie sur ce qu'il affirme ; ce que la lecture de la source en dit reste à côté (`gelesen`).
     if (K["DOUBLE CLICK"].stand === "gruen") {
-      im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", zaehlt: "une seule écriture", ...(f.doppel.ergebnis === "refus" ? { zweiterAufruf: { ergebnis: "refus", ...motifVon(f.doppel) } } : {}), gelesen: glatt(f.doppel.zaehlt) }));
+      im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", zaehlt: "une seule écriture", ...(f.doppel.ergebnis === "refus" ? { zweiterAufruf: { ergebnis: "refus", ...motifVon(f.doppel, `${t.porte}#DOUBLE CLICK`) } } : {}), gelesen: glatt(f.doppel.zaehlt) }));
       werte.push({ was: "écritures après deux appels en vol", wert: 1 });
     }
     if (K["IDEMPOTENCE"].stand === "gruen") {
@@ -665,7 +677,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         tag: eigenTag, profil: zweiter, k: zweiter === "mitarbeiter" ? ak : undefined, familie: "veraltet", t, tor: t.porte,
         eingabe: { ...mitAkteur(c.zweite, a, zweiter), _zweitesOnglet: { gelesenVor: pass.id } }, erwartet: erw,
         lesen: [objektLesen(f, a), objektLesen(f, zweiter)],
-        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: { ...KOLLISION, motif: kMotif, ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) }, endzustand: glatt(c.endzustand) })],
+        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c, `${t.porte}#STALE`) : {}), kollision: { ...KOLLISION, motif: kMotif, ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) }, endzustand: glatt(c.endzustand) })],
         nach: [pass.id],
         text: `${NAMEN[zweiter] || zweiter}, second onglet ouvert avant le passage, écrit ${t.porte} depuis sa lecture périmée : collision, reprise sur l'état frais`,
         extra: { funktion: f.funktion },
@@ -704,7 +716,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         eingabe: o.eingabe ? o.eingabe : (k === "MISSING REASON" ? ohneGrund(f.eingabe) : mitAkteur(f.eingabe, a, p2)),
         erwartet: erw,
         lesen: [objektLesen(f, p2)],
-        pruefungen: [pruefung(t, k, { ergebnis: erw.ergebnis, ...(o.ergebnis === "refus" ? motifVon(o) : {}), erwartung: glatt(o.essai), ...(o.tor ? { ueber: o.tor } : {}) })],
+        pruefungen: [pruefung(t, k, { ergebnis: erw.ergebnis, ...(o.ergebnis === "refus" ? motifVon(o, `${t.porte}#${k}`) : {}), erwartung: glatt(o.essai), ...(o.tor ? { ueber: o.tor } : {}) })],
         nach: ftag === basis && pass && PHASEN.indexOf(fph) >= PHASEN.indexOf(ph) ? [pass.id] : [],
         text: `${k} (${code}) de ${t.porte} : ${glatt(o.essai)}`,
         extra: { funktion: f.funktion },
@@ -716,7 +728,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       ablage(ctag, "C", geste({
         tag: ctag, profil: a, k: ak, familie: "monat-zu", t, tor: t.porte, eingabe: f.monat.eingabe,
         erwartet: refus(f.monat, `${t.porte}#CLOSED MONTH`), lesen: [objektLesen(f, a)],
-        pruefungen: [pruefung(t, "CLOSED MONTH", { ergebnis: "refus", ...motifVon(f.monat) })],
+        pruefungen: [pruefung(t, "CLOSED MONTH", { ergebnis: "refus", ...motifVon(f.monat, `${t.porte}#CLOSED MONTH`) })],
         nach: ctag === eigenTag && PHASEN.indexOf("C") >= PHASEN.indexOf(ph) ? [pass.id] : [],
         text: `${NAMEN[a] || a} écrit ${t.porte} daté de novembre après la clôture : refus`,
         extra: { funktion: f.funktion },

@@ -5533,7 +5533,9 @@
      "stand": "gruen",
      "zeile": "src/modules/durchfuehrung/repository.js:515",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -5681,7 +5683,9 @@
      "stand": "gruen",
      "zeile": "src/modules/fahrgemeinschaft/repository.js:1309",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -6354,7 +6358,9 @@
      "stand": "gruen",
      "zeile": "src/modules/fahrgemeinschaft/repository.js:661",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
@@ -9574,7 +9580,9 @@
      "stand": "gruen",
      "zeile": "src/modules/unterkunft/repository.js:56",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
-     "ergebnis": "refus"
+     "ergebnis": "refus",
+     "motif": "refus introuvable dans la source (voir le compte rendu K4)",
+     "quelle": null
     }
    ],
    "deckt": [
