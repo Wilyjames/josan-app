@@ -27,6 +27,9 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+// Le JOUR vient d une seule implementation : .slice(0,10) sur toISOString()
+// normalise au jour UTC et non au jour VECU — faux a 0 h et 1 h locales.
+import { horodatage } from "./paquet-servi.mjs";
 
 const W = resolve(fileURLToPath(import.meta.url), "../../../../..");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
@@ -119,7 +122,7 @@ for (const s of d.schirme || []) {
   const propres = (s.ouverture.ancres_du_panneau || []).map((a) => ({ anker: a, ...classer(a) }));
   const propresVives = propres.filter((x) => x.etat !== "MORTE").length;
   s.ouverture.ancres_relues = {
-    quand: new Date().toISOString().slice(0, 10),
+    quand: horodatage().releve_le,
     a_la_tete: "relu dans la source de CET arbre, pas dans le registre du 30.09",
     portes: releve,
     ancres_du_panneau: propres,
