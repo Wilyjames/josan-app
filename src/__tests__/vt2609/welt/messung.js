@@ -316,13 +316,27 @@ export async function jalonMessen(W, bis) {
     marge: s.marge, margeGenau: s.erloes ? E2((s.gewinn / s.erloes) * 100) : null, defizitaer: s.defizitaer, erloesFehlt: s.erloesFehlt };
 
   // La forme du monde ce jour-là, LUE dans les clefs que les portes ont écrites.
+  o.welt = await weltZaehlerMessen(W, bis);
+  return o;
+}
+
+/** 13.10.2026 · LAUF 4 — LES DIX-NEUF COMPTEURS DU MONDE, EN UNE SEULE DÉFINITION. Ils étaient
+ *  écrits dans `jalonMessen` et n'existaient donc qu'aux quatre jalons. La table quotidienne les
+ *  demande aussi ; les recopier aurait créé deux autorités sur les mêmes nombres, et c'est
+ *  exactement ce qui fait mentir un oracle le jour où l'une des deux bouge. Une définition, deux
+ *  appelants.
+ *
+ *  NOTE DE MÉTHODE : seuls les deux premiers compteurs filtrent par `bis`. Les dix-sept autres
+ *  comptent le dépôt ENTIER, et c'est juste parce que le monde reçu a été rejoué jusqu'à `bis` et
+ *  pas plus loin. Ils ne sont donc valables que sur un monde construit pour ce jour-là. */
+export async function weltZaehlerMessen(W, bis) {
   const fr = await sGet("state:fuelreq", {});
   const mat = await sGet("state:material", {});
   const bew = mat.bewegungen || [];
   const lohnabzuege = (fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt");
   const vorschuesse = (W.sonstige || []).filter((a) => a.typ === "vorschuss");
   const nachTyp = (typ) => (W.antraege || []).filter((a) => a.typ === typ).length;
-  o.welt = {
+  return {
     schichten: W.einsaetze.filter((e) => isoLokal(e.date) <= bis).length,
     schichtenDurchgefuehrt: W.einsaetze.filter((e) => isoLokal(e.date) <= bis && e.durchgefuehrt).length,
     abwesenheiten: { krank: nachTyp("krank"), urlaub: nachTyp("urlaub") },
@@ -339,7 +353,6 @@ export async function jalonMessen(W, bis) {
     rechnungen: (W.fin.rechnungen || []).length,
     rechnungenSumme: E2((W.fin.rechnungen || []).reduce((t, r) => t + (+r.betrag || 0), 0)),
   };
-  return o;
 }
 
 // ============================================================
@@ -497,6 +510,54 @@ function wochenBeginn(woche) {
  *  complète, pas porte par porte (il a déjà choisi de ne rien resserrer avant le test).
  *
  *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
+/** 13.10.2026 · LAUF 4 — LE JALON QUOTIDIEN COMPLET : les dix-neuf compteurs du monde, à chacun
+ *  des vingt et un jours (ordre de la coordination du 13.10, étage 1 étendu). L'oracle ne les
+ *  mesurait qu'à QUATRE dates, et l'étage précédent a prouvé sur deux compteurs qu'un total juste
+ *  au dernier jour peut être faux au milieu. Or chaque jour du Drehbuch lit un écran.
+ *
+ *  UN MONDE NEUF PAR JOUR, et c'est le seul moyen honnête. Dix-sept des dix-neuf compteurs lisent
+ *  le dépôt ENTIER : ils ne valent que sur un monde rejoué jusqu'à ce jour-là et pas plus loin.
+ *  Rejouer le calendrier par paliers sur un même monde aurait doublé les gestes non idempotents
+ *  (un mouvement de matériel, une facture) et le faux aurait été silencieux. Vingt et un mondes
+ *  coûtent une quarantaine de secondes, mesurées : c'est le prix d'une mesure qui ne mente pas.
+ *
+ *  Les compteurs eux-mêmes viennent de `weltZaehlerMessen`, la MÊME définition que les jalons
+ *  emploient : deux copies des mêmes nombres finiraient par diverger le jour où l'une bouge. */
+export async function tagesJalonMessen() {
+  const [a1, m1, j1] = DATENSATZ.periode.von.split("-").map(Number);
+  const tage = [];
+  for (let d = new Date(a1, m1 - 1, j1); isoLokal(d) <= DATENSATZ.periode.bis; d.setDate(d.getDate() + 1))
+    tage.push(isoLokal(d));
+  const out = { _: "Les dix-neuf compteurs du monde à CHACUN des vingt et un jours, chacun mesuré sur un monde neuf rejoué jusqu'à ce jour-là. Même définition que les jalons (weltZaehlerMessen). Ce que l'écran doit montrer le jour où le Drehbuch le lit, et non seulement en fin de fenêtre.",
+    von: DATENSATZ.periode.von, bis: DATENSATZ.periode.bis, tage: {} };
+  for (const iso of tage) out.tage[iso] = await weltZaehlerMessen(await mondeJusqua(iso), iso);
+
+  // L'invariant, le même que l'étage précédent : aucun compteur ne décroît d'un jour au suivant,
+  // et le dernier jour porte ce que le jalon du dernier jour porte. Un compteur qui décroîtrait
+  // dirait qu'un geste a été défait sans que le monde le sache, et c'est un rouge, pas un détail.
+  const plat = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
+    (v && typeof v === "object" && !Array.isArray(v)) ? plat(v, `${p}${k}.`) : [[`${p}${k}`, v]]);
+  const schluessel = plat(out.tage[tage[0]]).map(([k]) => k);
+  out.zaehler = schluessel;
+  out.ruecklaeufig = [];
+  for (let i = 1; i < tage.length; i++) {
+    const vor = Object.fromEntries(plat(out.tage[tage[i - 1]]));
+    const nach = Object.fromEntries(plat(out.tage[tage[i]]));
+    for (const k of schluessel)
+      if (Number(nach[k]) < Number(vor[k]))
+        out.ruecklaeufig.push({ zaehler: k, tag: tage[i], vorher: vor[k], nachher: nach[k] });
+  }
+  // Et le jour où chaque compteur bouge pour la première fois : c'est ce que la phase F cherche
+  // quand elle demande « à partir de quand l'écran doit-il montrer quelque chose ici ».
+  out.ersterTag = {};
+  for (const k of schluessel) {
+    const t = tage.find((iso) => Number(Object.fromEntries(plat(out.tage[iso]))[k]) > 0);
+    out.ersterTag[k] = t || null;
+  }
+  out.summe = Object.fromEntries(plat(out.tage[tage[tage.length - 1]]));
+  return out;
+}
+
 /** 13.10.2026 · LAUF 4 — LES COMPTEURS JOUR PAR JOUR DES SCHULUNGEN ET DES BÜROTAGE (étage 1 de
  *  l'ordre du 13.10). L'oracle portait leurs TOTAUX au dernier jour (19 et 34) et ne disait pas ce
  *  que l'écran doit montrer AU JOUR où chacun tombe. Un compteur juste en fin de fenêtre peut être

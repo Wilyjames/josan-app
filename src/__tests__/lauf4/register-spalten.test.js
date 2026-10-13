@@ -22,7 +22,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   beweisDateien, beweiseLaden, spaltenFuerTore, spaltenFuerFunktionen, verdictVon, letzteJeGeste,
-  kontrollZiele, ankerAusDeckt, kontrolleAusDeckt, gruenMitBeweis, KONTROLLEN, PASS, FAIL, OFFEN, OHNE,
+  kontrollZiele, ankerAusDeckt, kontrolleAusDeckt, gruenMitBeweis, istTorName, KONTROLLEN, PASS, FAIL, OFFEN, OHNE,
   LAUF4_DIR, BEWEIS_ORDNER, FOLGEN, gesteEmpreinte, beweiseLesen,
 } from "../../../scripts/v10/lauf4/register-spalten.mjs";
 
@@ -430,6 +430,32 @@ describe("LAUF 4 · register-spalten · ce que la relecture a trouvé", () => {
   it("R9 · un rouge sans statut garde un statut vide, que l'écran dit dans la langue du compte", () => {
     const r = fall({ "BEWEIS-BANC-2026-11-26.jsonl": jsonl({ id: G1, tag: "2026-11-26" }) });
     expect(torK(r, VOLL, "GOOD ACTOR", "banc")).toMatchObject({ stand: FAIL, beweis: { statut: "" } });
+  });
+
+  it("R12 · une PHRASE dans le champ `tor` n'est pas une porte inconnue : elle est nommée pour ce qu'elle est", () => {
+    // Mesuré le 13.10 sur les preuves du banc : trois lignes portent une phrase
+    // au lieu d'un nom. Les dire « porte inconnue » les rendait signables dans
+    // la liste d'exclusions, et une liste qui porte « logEreignis
+    // (src/lib/verlauf.js) » comme une porte n'est plus un acte.
+    expect(istTorName("verlaufRepository.richtigstellen")).toBe(true);
+    expect(istTorName("antrag.auNachreichen"), "la forme est bonne, la porte n'existe pas : c'est une autre faute").toBe(true);
+    for (const x of ["logEreignis (src/lib/verlauf.js)", "", null, "deux mots", "a.b c"])
+      expect(istTorName(x), String(x)).toBe(false);
+    // Et ce que la règle ne doit PAS refuser, sous peine de casser une signature
+    // juste : un trait d'union (une route de serveur) et un nom sans point (un
+    // étage d'écran déjà signé). Éprouvé ici, et sur la liste signée entière.
+    for (const x of ["admin-accounts.invite", "backupHerunterladen", "a.b"])
+      expect(istTorName(x), String(x)).toBe(true);
+
+    const index = new Map(TORE.map((t) => [t.porte, t]));
+    const phrase = kontrollZiele({ tor: "logEreignis (src/lib/verlauf.js)", kontrollen: [], deckt: [], verdikt: PASS }, index);
+    expect(phrase.verwaist.join()).toMatch(/ce n'est pas un nom de porte/);
+    expect(phrase.verwaist.join(), "jamais le mot qu'une signature couvre").not.toMatch(/porte inconnue/);
+    const inconnue = kontrollZiele({ tor: "antrag.auNachreichen", kontrollen: [], deckt: [], verdikt: PASS }, index);
+    expect(inconnue.verwaist.join()).toMatch(/porte inconnue « antrag.auNachreichen »/);
+    // et par `deckt` aussi, les deux portes d'entrée du lecteur
+    const parDeckt = kontrollZiele({ tor: null, deckt: ["kontrolle:logEreignis (src/lib/verlauf.js)|AUDIT"], verdikt: PASS }, index);
+    expect(parDeckt.verwaist.join()).toMatch(/ce n'est pas un nom de porte/);
   });
 
   it("R7 · une ligne sans tag prend le jour de son fichier", () => {

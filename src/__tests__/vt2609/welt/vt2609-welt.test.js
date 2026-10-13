@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -549,6 +549,18 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
   });
+
+  it("le jalon quotidien complet retombe sur les quatre jalons, et aucun compteur ne décroît", async () => {
+    // 13.10.2026 · LAUF 4 — ce cas rebâtit VINGT ET UN mondes (une quarantaine de secondes) : c'est
+    // le prix de la seule garde qui prouve que la construction du monde est reproductible. Les deux
+    // mesures passent par la même définition mais sur des mondes bâtis séparément ; si un seul
+    // nombre diffère, plus rien de cet oracle ne vaut.
+    const tj = await tagesJalonMessen();
+    expect(tj).toEqual(ORAKEL.tagesJalon);
+    expect(tj.ruecklaeufig, "aucun compteur ne décroît d'un jour au suivant").toEqual([]);
+    for (const j of Object.keys(ORAKEL.jalons).filter((k) => k !== "_"))
+      expect(tj.tage[j], `le jalon du ${j} se retrouve dans la table quotidienne`).toEqual(ORAKEL.jalons[j].welt);
+  }, 900000);
 
   it("les compteurs des Schulungen et des Bürotage disent juste CHAQUE jour, pas seulement au dernier", () => {
     // 13.10.2026 · LAUF 4 — lecture pure. Un total juste en fin de fenêtre peut être faux au milieu.

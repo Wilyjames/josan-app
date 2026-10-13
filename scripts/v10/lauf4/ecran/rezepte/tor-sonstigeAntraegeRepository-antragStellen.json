@@ -1,0 +1,13 @@
+{
+  "familie": "tor-sonstigeAntraegeRepository-antragStellen",
+  "schirm": "ma/antr",
+  "braucht": ["betrag", "grund"],
+  "toren": ["sonstigeAntraegeRepository.antragStellen"],
+  "schritte": [
+    { "klick": ".kf-entry.antr-vorschuss", "nav": true },
+    { "fuelle": ".antrag-einzeln.vorschuss .fp-form input.inp[inputmode=\"decimal\"]", "wert": "$eingabe.betrag" },
+    { "fuelle": ".antrag-einzeln.vorschuss .fp-form textarea.inp.ta", "wert": "$eingabe.grund" },
+    { "klick": "antrag-senden" }
+  ],
+  "anmerkung": "Chemin : app du Mitarbeiter, onglet Anträge (ma/antr : MaAntraege monté pour tab==='antr', src/legacy/App.jsx:19702) › 💶 Vorschuss › VORSCHUSS BEANTRAGEN › Betrag + Grund / Wunsch › Antrag senden. Ancres : (1) « .kf-entry.antr-vorschuss » = src/legacy/App.jsx:21162, onClick setBereich('vorschuss') seulement (aucune écriture, d'où nav) ; MaSonstigeAntraege monté avec ansicht=bereich, App.jsx:21140-21142. (2) « .antrag-einzeln.vorschuss .fp-form input.inp[inputmode=\"decimal\"] » = champ Betrag, src/modules/antraege/components/MaSonstigeAntraege.jsx:212-213, dans la section .sec.antrag-einzeln.vorschuss (l.399) qui n'est rendue que pour ansicht 'vorschuss'. (3) « .antrag-einzeln.vorschuss .fp-form textarea.inp.ta » = Grund / Wunsch, l.244-245 (facultatif pour un Vorschuss, Pflicht seulement pour un Tausch : l.241-244). (4) « antrag-senden » = data-testid du bouton Antrag senden, l.257-261, fermé tant que antragFehler (l.200) refuse ; onClick stellen() → sa.antragStellen({...rest, id: entwurfRef.current, dateiId, fname, mitarbeiterId: me.id, name: me.name, schichtRef}) l.176-178 : le clic qui appelle la porte, sans boîte frage. Pas d'objet à viser : la porte crée une demande neuve au nom du compte connecté. Recette de la maison : scripts/v10/schirm/proben/rz-ma-vorschuss.schirm.mjs:33-66 (.kf-entry.antr-vorschuss, .fp-form input[inputmode='decimal'], [data-testid=antrag-senden]) ; mêmes pas que le geste 2026-11-26|mitarbeiter|vorschuss-antrag|M01#v3 (rezept.schritte). RETENU K9 : braucht non vide ferait tomber le refus 2026-12-16|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-antragstellen#deckung (eingabe = basis seule, jouable aujourd'hui) en « exige des valeurs »."
+}

@@ -1,5 +1,116 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — lot 3 (1 défaut), priorité aux portes qui écrivent
+
+**Critère retenu pour « écrit »**, comme demandé : pas un nom de fonction,
+mais l'appel qui écrit réellement — `sSet(...)`, `supabase.from(...).insert/
+update/upsert/delete`, `.rpc(...)` avec effet d'écriture, ou une fonction de
+`repository.js` qui en appelle une. Un `darfSchreiben(...)` qui GARDE une
+écriture compte comme écriture (son échec silencieux a le même coût qu'une
+mauvaise écriture : un droit qui devrait s'ouvrir ne s'ouvre pas).
+
+**Priorité appliquée** : les 18 fichiers `be/*.mjs` encore non lus
+(einsatzleiter 1-5, fahrgemeinschaft-1, fuhrpark-1/4, gf-1/3, lohn-2/4,
+master-1/4, material-3, statistiker-2, teamleiter-1/3,
+`_master-gemeinsam.mjs`) — ce sont les sondes qui couvrent le plus de portes
+d'écriture par profil. 1 défaut trouvé, tous les autres hits sur « defaut »
+dans ce lot étaient soit « par défaut » (le mot français ordinaire, faux
+positif de mon filtre), soit un défaut d'instrument déjà qualifié comme tel.
+
+### 8. `darfSchreiben("entscheidung", drole)` sans la surcharge (be/statistiker-2.mjs)
+- **Nommé par la sonde** : « La maison sait que c'est un defaut et l'a déjà
+  nommé ailleurs »
+- **Sonde** : `scripts/v10/schirm/proben/be/statistiker-2.mjs:210-224` — le
+  Wirtschafts-Cockpit appelait `darfSchreiben("entscheidung", drole)` à DEUX
+  arguments, donc ne lisait jamais la surcharge posée dans Stammdaten ›
+  Schreibrechte (qui se lit au TROISIÈME argument) : cocher Statistiker sur
+  « Entscheidungen umsetzen » n'ouvrait jamais le bouton.
+- **Ancre src/** : `src/modules/statistik/components/WirtschaftCockpit.jsx:522`.
+- **Verdict : CORRIGÉ**, sur `cf4e1f9a9` du 2026-10-13. Preuve : l'appel
+  porte aujourd'hui les TROIS arguments — `darfSchreiben("entscheidung",
+  drole, schreibRechte)` — exactement la forme que la sonde donne comme
+  « réparée » pour ses voisines (`anschlaege`, `durchfuehrung`).
+- **Banc** : pas trouvé de banc qui exerce spécifiquement la surcharge
+  Schreibrechte sur ce bouton (recherché dans
+  `src/modules/statistik/__tests__/`, les candidats testent d'autres
+  aspects du Cockpit) — à vérifier plus avant si la coordination le juge
+  utile ; je ne l'affirme pas couvert faute de preuve positive.
+
+**Bilan cumulé : 8 défauts vérifiés** (material-1, lnb-2, verwaltung-1,
+kraftstoff-2, lohn-3, lnb-3 ×2, statistiker-2). Reste 163 fichiers hors
+`be/` dans le balayage large (150 moins rien de nouveau traité cette
+tranche-ci) pour la suite — priorité toujours aux écritures, donc `s##`/
+`k0##` ensuite (plus denses en défauts d'instrument/lecture d'après les
+tranches précédentes).
+
+## 2026-10-13 (suite) — le filtre précis (50 fichiers) est épuisé
+
+Les 29 fichiers restants de la liste corrigée (50 sur « defaut d'app »/
+« defaut de l'app » en contexte, casse corrigée) sont triés : AUCUN nouveau
+défaut. Chacun porte la phrase dans un sens négatif explicite (« pas un
+defaut de l'app », « rouge d'instrument », « defaut deja repare »).
+
+**Bilan du filtre précis, clos : 50/50 fichiers lus, 7 défauts trouvés et
+vérifiés** (material-1, lnb-2, verwaltung-1, kraftstoff-2, lohn-3, lnb-3 ×2).
+Base de toutes les vérifications de cette ligne : `cf4e1f9a9`.
+
+**Ce qui reste** : 181 fichiers du balayage large (le mot `defaut`/`DEFAUT`
+sans la phrase précise) — probablement d'autres formulations du même
+constat, à lire avec une autre méthode que le filtre de phrase. Je m'y
+remets au prochain lot.
+
+## 2026-10-13 (suite) — RENDU · la mesure bornée `inventarFeld` dans le Drehbuch
+
+Base épinglée : **`cf4e1f9a9`** (le hash cité, `1f287c523`, était 8 commits
+en retard — vérifié, je mesure sur la tête réelle).
+
+**OUI, il y a des gestes d'écran** qui citent `inventarFeld`, et ils visent
+la MAUVAISE ancre. Recherche par porte et par ancre (`grep -rn
+"inventarFeld" docs/.../drehbuch/`), 8 gestes trouvés dans 3 fichiers :
+
+| id | quelle | `ecran.spielbar` | ancre citée |
+|---|---|---|---|
+| `2026-12-02\|master\|cas-sitzung-a\|material#v3` | v3 | **false**, motif déjà exact | — |
+| `2026-12-02\|master\|cas-sitzung-b\|material#v3` | v3 | **false**, motif déjà exact | — |
+| `2026-11-30\|material\|passage\|...#kontrolle` | kontrolle | **true** | `material-artikel-modifier` |
+| `2026-11-30\|qm\|falscher-akteur\|...#kontrolle` | kontrolle | **true** | idem |
+| `2026-11-30\|gf\|veraltet\|...#kontrolle` | kontrolle | **true** | idem |
+| `2026-11-30\|material\|recht-entzogen\|...#kontrolle` | kontrolle | **true** | idem |
+| `2026-11-30\|material\|ohne-r2\|...#kontrolle` | kontrolle | **true** | idem |
+| `2026-12-04\|material\|ohne-m2\|...#kontrolle` | kontrolle | **true** | idem |
+
+Les 2 gestes `v3` (K6/K6A) avaient déjà trouvé exactement mon défaut et
+l'avaient correctement exclus de l'écran, mot pour mot. **Les 6 gestes
+`kontrolle` (générés par K4) sont faux** : `ecran.spielbar: true`, et
+l'ancre qu'ils citent, `material-artikel-modifier`, n'appartient PAS à
+`inventarFeld`.
+
+**La cause, trouvée chez l'écrivain du générateur** : `scripts/v10/lauf4/
+kontrollen.mjs:975`, l'entrée `materialRepository.inventarFeld` porte
+`"anker":"material-artikel-modifier","funktion":["BE|material|
+material-artikel-modifier"]`. Or le registre de couverture lui-même
+(`src/diagnose/seiten-abdeckung.json`, entrée `szenario":"BE|material|
+material-artikel-modifier"`) déclare cette même fonction sous
+`"tore":["materialRepository.inventarSpeichern"]` — et c'est confirmé dans
+`src/legacy/App.jsx:15206` (`invSpeichern`) et `:15546` (le bouton ✎) : le
+vrai écrivain du formulaire d'édition est `inventarSpeichern`, jamais
+`inventarFeld`. Le générateur K4 a donc attribué à `inventarFeld` l'ancre
+qui appartient réellement à `inventarSpeichern`.
+
+**Je ne requalifie rien.** La liste ci-dessus est la pièce qui manque ; les
+6 gestes `kontrolle` vont vers `materialRepository.inventarSpeichern` et sa
+recette, par la pose de la coordination.
+
+## 2026-10-13 (suite) — mise à jour : le défaut n°5 (corbeille Büro) est CORRIGÉ
+
+Sur `cf4e1f9a9` : les quatre sites (`eintragen`, `pruefen`, `monatPruefen`,
+`pruefungAufheben`) lisent désormais tous `_roh.alle()`, plus
+`_roh.liste()`. Banc témoin rejoué :
+`src/modules/lohn/__tests__/n-buero-papierkorb-efface-par-ecriture-suivante.test.js`
+— **6/6 vert**. Troisième point de mesure daté sur ce défaut
+(`439002bca` NON CORRIGÉ → `4c83a3bef` NON CORRIGÉ → `cf4e1f9a9` **CORRIGÉ**) :
+le correctif de M7 est bien arrivé sur le socle.
+
 ## 2026-10-13 (suite) — EN MAIN · lot 2 (2 défauts) + correction de méthode
 
 **Correction de méthode, à signaler moi-même avant qu'on me la signale** :

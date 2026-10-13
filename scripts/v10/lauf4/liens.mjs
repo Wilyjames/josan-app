@@ -36,6 +36,7 @@
 import fs, { readFileSync, readdirSync, statSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import path, { join, dirname, posix, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
 import { balayen, modulVon, wachenVon } from "../gardes/gate-sweep.mjs";
 import { nacktAlle } from "../gardes/g8-bildschirm-je-tuer.mjs";
 
@@ -6053,9 +6054,27 @@ async function main(argv) {
   // --plan : la table de jeu, depuis le registre déjà écrit (aucun balayage)
   if (argv.includes("--plan")) {
     const plan = planBerechnen(RACINE);
-    writeFileSync(join(RACINE, PLAN_REL), JSON.stringify(plan, null, 1) + "\n");
     const s = plan.summe;
+    const avant = existsSync(join(RACINE, PLAN_REL)) ? JSON.parse(readFileSync(join(RACINE, PLAN_REL), "utf8")) : null;
+    const ecart = avant ? planEcart(avant, plan) : null;
+    // --controle : on ne rend qu'un chiffre, on n'écrit rien. La chaîne tourne
+    // chez le poseur, une fois par train ; un lot contrôle sans régénérer.
+    if (argv.includes("--controle")) {
+      if (!avant) { console.log(`LAUF 4 · table de jeu : ${PLAN_REL} absent, rien à contrôler`); process.exitCode = 1; return; }
+      const cause = ecart.identique ? "aucune"
+        : !ecart.memeDrehbuch ? `l'arbre a bougé : le Drehbuch qu'elle a lu portait ${ecart.drehbuchEcrit && ecart.drehbuchEcrit.gestes} gestes, celui d'ici ${s.gestes}`
+        : ecart.releveInconnu ? "la table ne porte pas l'empreinte du relevé qui l'a faite : elle précède cette mesure, et la prochaine course de la chaîne la lui donnera"
+        : !ecart.memeReleve ? `le relevé s'est corrigé depuis : empreinte ${ecart.releveEcrit} dans la table, ${ecart.releveAujourdhui} ici`
+        : "même arbre et même relevé, et pourtant un écart : la table est périmée";
+      console.log(ecart.identique
+        ? `LAUF 4 · table de jeu : la table écrite est celle du code d'aujourd'hui (${s.gestes} gestes, ${s.liensOuverts} liens ouverts). Rien à relancer.`
+        : `LAUF 4 · table de jeu, écart avec le code d'ici. Cause : ${cause}. Gestes nommés qui n'existent plus : ${ecart.gestesDisparus} ; gestes d'ici qui lui manquent : ${ecart.gestesNouveaux}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. À relancer par le poseur, avec toute la chaîne : node scripts/v10/lauf4/liens.mjs && node scripts/v10/lauf4/liens.mjs --plan`);
+      process.exitCode = ecart.identique ? 0 : 1;
+      return;
+    }
+    writeFileSync(join(RACINE, PLAN_REL), JSON.stringify(plan, null, 1) + "\n");
     console.log(`LAUF 4 · table de jeu : ${s.liensOuverts} liens ouverts et ${s.liensFermes} fermés par ${s.gestesPorteurs} des ${s.gestes} gestes des ${s.joursEcrits} jours écrits sur ${s.joursAttendus} ; ${s.liensSansGeste} liens sans geste dans ${s.portesSansGeste} portes ; écrit ${PLAN_REL}`);
+    if (ecart && !ecart.identique) console.log(`   la table précédente était en retard : ${ecart.gestesDisparus} gestes qu'elle nommait n'existent plus, ${ecart.gestesNouveaux} gestes lui manquaient.`);
     process.exitCode = 0;
     return;
   }
@@ -6079,7 +6098,7 @@ async function main(argv) {
     const t = tablesKarte(erg, sk);
     writeFileSync(join(RACINE, TABLES_REL), JSON.stringify(t, null, 1) + "\n");
     const s = t.summe;
-    console.log(`LAUF 4 · portes et tables : ${s.portesEcriture} portes d'écriture, ${s.avecTable} touchent ${s.tables} tables (${s.parArt.tabelle} directes, ${s.parArt.rpc} par fonction serveur, ${s.parArt.mixte} les deux), ${s.parArt.kv} en KV seule, ${s.parArt.aucun} sans écriture relevée ; ${s.ambigues} ambiguës nommées ; écrit ${TABLES_REL}`);
+    console.log(`LAUF 4 · portes et tables : ${s.portesEcriture} portes d'écriture, ${s.avecTable} touchent ${s.tables} tables (${s.parArt.tabelle} directes, ${s.parArt.rpc} par fonction serveur, ${s.parArt.mixte} les deux), ${s.parArt.kv} en KV seule, ${s.parArt.ecrivainNonTrouve} dont l écrivain n a pas été trouvé ; ${s.ambigues} ambiguës nommées ; écrit ${TABLES_REL}`);
     return;
   }
   const r = await liensBerechnen(RACINE);
@@ -6497,16 +6516,41 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
   // (`module.verbe`) pour chaque acte qui persiste sans porte, et six
   // renommages depuis les noms que les gestes citaient. On les relie ici aux
   // noms cités, pour que le lot qui renomme son geste sache quoi écrire.
-  const signes = { umbenennungen: {}, parSchreiber: new Map() };
+  const signes = { umbenennungen: {}, parSchreiber: new Map(), parNom: new Map() };
   const sPfad = join(racine, SIGNES_REL);
   if (existsSync(sPfad)) {
     try {
       const t = JSON.parse(readFileSync(sPfad, "utf8"));
       const ns = (t && t.namen_signiert) || {};
       signes.umbenennungen = ns.umbenennungen || {};
-      for (const x of ns.namen || []) for (const m of String(x.schreiber || "").matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)) {
-        if (!signes.parSchreiber.has(m[1])) signes.parSchreiber.set(m[1], []);
-        if (!signes.parSchreiber.get(m[1]).includes(x.name)) signes.parSchreiber.get(m[1]).push(x.name);
+      for (const x of ns.namen || []) {
+        for (const m of String(x.schreiber || "").matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)) {
+          if (!signes.parSchreiber.has(m[1])) signes.parSchreiber.set(m[1], []);
+          if (!signes.parSchreiber.get(m[1]).includes(x.name)) signes.parSchreiber.get(m[1]).push(x.name);
+        }
+        // Un geste cite parfois le nom SIGNÉ lui-même (`rechte.schreibrechtSetzen`),
+        // qui n'est le nom d'aucun symbole du code : c'est un nom d'acte. Son
+        // écrivain, son fichier et sa clef sont dans la colonne `schreiber`
+        // (« App.mutiereAnwesen (src/legacy/App.jsx:2105, state:anwesen) »).
+        // On les sort ici pour résoudre le nom par son écrivain.
+        const s = String(x.schreiber || "");
+        const ecrivains = [...s.matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)].map((m) => m[1])
+          .filter((n) => !/^(src\/|supabase\/)/.test(n) && !/\.(js|jsx|mjs|sql|ts|tsx)$/.test(n));
+        const stelle = s.match(/\b((?:src|supabase)\/[\w./-]+):(\d+)/);
+        const fait = (s.match(/\b((?:state|app|plan|v2|kv):[\w:*-]+)/) || [])[1] || null;
+        signes.parNom.set(x.name, {
+          nom: x.name,
+          schreiber: x.schreiber === undefined ? null : x.schreiber,
+          ecrivains,
+          ...(stelle ? { datei: stelle[1], zeile: Number(stelle[2]) } : {}),
+          ...(fait ? { fait } : {}),
+        });
+      }
+      // un renommage signé vaut aussi comme nom d'acte : le geste peut citer l'un ou l'autre
+      for (const [ancien, neuf] of Object.entries(signes.umbenennungen)) {
+        if (/^refus/i.test(String(neuf))) continue;
+        const cible = signes.parNom.get(neuf);
+        if (cible && !signes.parNom.has(ancien)) signes.parNom.set(ancien, { ...cible, citeSous: ancien });
       }
     } catch { /* un registre illisible ne casse pas la table */ }
   }
@@ -6603,6 +6647,13 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     erzeugtAm: new Date().toISOString(),
     quellen: {
       registre: ZIEL_REL,
+      // L'empreinte du relevé qui a écrit cette table. Un fichier fabriqué est
+      // fonction de DEUX choses, l'arbre et le code qui le fabrique : sans
+      // cette empreinte, une table qui diffère du recalcul ne dit pas si
+      // l'arbre a bougé (elle est périmée) ou si le relevé s'est corrigé
+      // depuis (elle attend la prochaine course de la chaîne). Le banc ⑨
+      // s'appuie dessus pour rester rouge dans le premier cas.
+      releve: { fichier: "scripts/v10/lauf4/liens.mjs", empreinte: releveEmpreinte(racine) },
       drehbuch: { dossier: DREHBUCH_REL, fichiers: tage.length, jours: jours.length, gestes: gesten },
       regles: [
         "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -6633,31 +6684,52 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       // le nom cité est souvent un setter de l'écran legacy (`App.mutiereAnwesen`), qui
       // n'est pas une porte : on dit alors ce qu'il écrit HORS de toute porte, et si un
       // lien existe quand même sur ce fait, écrit ailleurs par une vraie porte
-      const name = String(k).split(".").pop();
-      // le setter d'un écran legacy est une fonction INTERNE au composant : l'unité relevée
-      // est le composant (`App`), pas le setter. On borne donc sa définition et on prend
-      // les écritures qui tombent dedans.
-      const innen = setzerBereich(racine, name);
-      const passt = (o) => o.einheit === name || o.einheit === k
-        || innen.some((b) => b.datei === o.datei && o.zeile >= b.von && o.zeile <= b.bis);
-      const horsPorte = (r.ecrituresHorsPortes || []).filter((e) => e.orte.some(passt));
-      // …et les clefs que le setter NOMME, l'écriture vivant souvent un étage plus bas
-      // (`setAntraege` appelle `spiegelSchreiben("state:antraege", v)`)
-      const genannt = genannteSchluessel(racine, innen).map((x) => "kv:" + x)
-        .filter((f) => (r.ecrituresHorsPortes || []).some((e) => e.fait === f) || parFait.has(f));
-      const fakten = [...new Set([...horsPorte.map((e) => e.fait), ...genannt])].sort(cmp);
-      // le nom désigne peut-être une fonction, un setter d'écran ou une fonction serveur :
-      // on résout alors ce qu'il appelle, ce qui donne les liens que le geste ouvre
-      const auf = fakten.length ? null : citeeAufloesen(racine, k);
-      const durchPorte = auf ? [...new Set(auf.porten.flatMap((x) => parPorte.get(x) || []))].sort(cmp) : [];
       const rpcTab = (r.quellen && r.quellen.rpcTabellen) || {};
-      const durchRpc = auf ? [...new Set([k, ...auf.rpc].flatMap((fn) => [
-        ...r.liens.filter((l) => l.ecrivain.ecriture.rpc === fn).map((l) => l.id),
-        ...((rpcTab[fn] && rpcTab[fn].schreibt) || []).flatMap((tb) => parFait.get("tabelle:" + tb) || []),
-      ]))].sort(cmp) : [];
-      const durchKey = auf ? [...new Set(auf.schluessel.map((x) => "kv:" + x).flatMap((f) => parFait.get(f) || []))].sort(cmp) : [];
-      const indirekt = [...new Set([...durchPorte, ...durchRpc, ...durchKey])].sort(cmp);
-      const liens = [...new Set(fakten.flatMap((f) => parFait.get(f) || []))].sort(cmp);
+      // La résolution d'UN nom, qu'il soit le nom cité ou l'écrivain que le
+      // registre des noms signés lui donne.
+      const loese = (nom) => {
+        const name = String(nom).split(".").pop();
+        // le setter d'un écran legacy est une fonction INTERNE au composant : l'unité relevée
+        // est le composant (`App`), pas le setter. On borne donc sa définition et on prend
+        // les écritures qui tombent dedans.
+        const innen = setzerBereich(racine, name);
+        const passt = (o) => o.einheit === name || o.einheit === nom
+          || innen.some((b) => b.datei === o.datei && o.zeile >= b.von && o.zeile <= b.bis);
+        const horsPorte = (r.ecrituresHorsPortes || []).filter((e) => e.orte.some(passt));
+        // …et les clefs que le setter NOMME, l'écriture vivant souvent un étage plus bas
+        // (`setAntraege` appelle `spiegelSchreiben("state:antraege", v)`)
+        const genannt = genannteSchluessel(racine, innen).map((x) => "kv:" + x)
+          .filter((f) => (r.ecrituresHorsPortes || []).some((e) => e.fait === f) || parFait.has(f));
+        const fakten = [...new Set([...horsPorte.map((e) => e.fait), ...genannt])].sort(cmp);
+        // le nom désigne peut-être une fonction, un setter d'écran ou une fonction serveur :
+        // on résout alors ce qu'il appelle, ce qui donne les liens que le geste ouvre
+        const auf = fakten.length ? null : citeeAufloesen(racine, nom);
+        const durchPorte = auf ? [...new Set(auf.porten.flatMap((x) => parPorte.get(x) || []))].sort(cmp) : [];
+        const durchRpc = auf ? [...new Set([nom, ...auf.rpc].flatMap((fn) => [
+          ...r.liens.filter((l) => l.ecrivain.ecriture.rpc === fn).map((l) => l.id),
+          ...((rpcTab[fn] && rpcTab[fn].schreibt) || []).flatMap((tb) => parFait.get("tabelle:" + tb) || []),
+        ]))].sort(cmp) : [];
+        const durchKey = auf ? [...new Set(auf.schluessel.map((x) => "kv:" + x).flatMap((f) => parFait.get(f) || []))].sort(cmp) : [];
+        const indirekt = [...new Set([...durchPorte, ...durchRpc, ...durchKey])].sort(cmp);
+        const liens = [...new Set(fakten.flatMap((f) => parFait.get(f) || []))].sort(cmp);
+        return { innen, passt, horsPorte, fakten, auf, indirekt, liens, vide: !fakten.length && !indirekt.length && !(auf && auf.bereiche.length) };
+      };
+      let { passt, horsPorte, fakten, auf, indirekt, liens, innen, vide } = loese(k);
+      // LE NOM CITÉ EST LUI-MÊME UN NOM SIGNÉ. `rechte.schreibrechtSetzen` n'est
+      // le nom d'aucun symbole du code : c'est un nom d'acte, signé par la
+      // coordination, et son écrivain est nommé dans le registre signé
+      // (`App.setStammdaten`). On résout alors par cet écrivain, et on le dit.
+      const acte = signes.parNom.get(k) || null;
+      let parEcrivainSigne = null;
+      if (vide && acte) {
+        for (const e of acte.ecrivains) {
+          const r2 = loese(e);
+          if (!r2.vide) { ({ passt, horsPorte, fakten, auf, indirekt, liens, innen } = r2); parEcrivainSigne = e; vide = false; break; }
+        }
+      }
+      // la clef que le registre signé donne à cet acte, quand il la donne
+      const faitSigne = acte && acte.fait ? (parFait.has("kv:" + acte.fait) ? "kv:" + acte.fait : parFait.has(acte.fait) ? acte.fait : null) : null;
+      const liensDuFaitSigne = faitSigne ? [...(parFait.get(faitSigne) || [])].sort(cmp) : [];
       // le nom signé qui remplace ce nom cité, quand la coordination en a posé un
       const umbenannt = signes.umbenennungen[k];
       const signiert = [...new Set([
@@ -6668,6 +6740,14 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       return [k, {
         gestes: v.sort().slice(0, 8), gestesCompte: v.length,
         ...(signiert.length ? { nomSigne: signiert } : {}),
+        ...(acte ? { acteSigne: {
+          ...(acte.citeSous ? { citeSousSonAncienNom: acte.nom } : {}),
+          schreiber: acte.schreiber,
+          ...(acte.datei ? { ecrivainEn: acte.datei + ":" + acte.zeile } : {}),
+          ...(acte.fait ? { faitSigne: acte.fait } : {}),
+        } } : {}),
+        ...(parEcrivainSigne ? { resoluParSonEcrivainSigne: parEcrivainSigne } : {}),
+        ...(liensDuFaitSigne.length ? { liensDuFaitSigne } : {}),
         ...(umbenannt && /^refus/i.test(String(umbenannt)) ? { nomRefuse: String(umbenannt) } : {}),
         ...(fakten.length ? { ecritHorsPorte: fakten, orte: [...new Set([...horsPorte.flatMap((e) => e.orte.filter(passt).map((o) => o.datei + ":" + o.zeile)), ...innen.map((b) => b.datei + ":" + b.von)])].sort().slice(0, 4) } : {}),
         ...(liens.length ? { liensDuMemeFait: liens } : {}),
@@ -6678,7 +6758,9 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         ...(auf && auf.sqlFunktion ? { fonctionSql: auf.sqlFunktion } : {}),
         ...(auf && auf.durch ? { parCeQuElleAppelle: auf.durch } : {}),
         ...(indirekt.length ? { liensParCeQuElleAppelle: indirekt } : {}),
-        motif: fakten.length
+        motif: parEcrivainSigne
+          ? "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (" + parEcrivainSigne + "), et les liens nommés sont ceux de ce que cet écrivain touche"
+          : fakten.length
           ? (liens.length
             ? "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, mais une vraie porte écrit le même fait ailleurs, d'où les liens nommés"
             : "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste")
@@ -6690,10 +6772,65 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
                 ? "le nom cité est une fonction SQL, définie en migration mais qu'aucun appel de src/ ne porte : le geste doit citer la porte qui en est le miroir, ou l'app ne joue pas ce chemin"
                 : auf && auf.serverFunktion
                 ? "le nom cité est une fonction serveur Deno (" + auf.serverFunktion + ") : elle agit hors du navigateur, aucun lien du registre ne la porte"
-                : "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste",
+                : acte
+                  ? "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte, et son écrivain n'est pas nommé par le registre signé (" + (acte.schreiber === null ? "colonne schreiber vide" : "écrivain « " + acte.schreiber + " » non résolu dans le code") + ") : le geste se joue, mais le relevé ne peut pas dire quel fait il écrit"
+                  : "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste",
       }];
     })),
     ancresIntrouvables: Object.fromEntries([...unbekannteAnker].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),
+  };
+}
+
+/** L'empreinte du relevé lui-même : les douze premiers signes du sha256 de
+ *  `scripts/v10/lauf4/liens.mjs`. Elle est écrite dans la table pour qu'on
+ *  sache, en la relisant, quelle version du relevé l'a faite. */
+export function releveEmpreinte(racine = RACINE) {
+  try {
+    return createHash("sha256").update(readFileSync(join(racine, "scripts", "v10", "lauf4", "liens.mjs"))).digest("hex").slice(0, 12);
+  } catch { return null; }
+}
+
+/** L'écart entre la table de jeu écrite et celle que le code d'aujourd'hui
+ *  donne. Deux usages : le contrôle `--plan --controle`, qui ne rend qu'un
+ *  chiffre et n'écrit rien, et le banc ⑨, qui exige l'identité quand c'est le
+ *  même Drehbuch et la seule cohérence sinon. Un fichier fabriqué est fonction
+ *  de l'arbre entier : il peut donc venir d'une autre course de la chaîne que
+ *  celle de la branche où on le lit, et la différence se mesure au lieu de se
+ *  deviner. */
+export function planEcart(ecrite, neuve) {
+  const sansZeit = (x) => JSON.stringify({ ...x, erzeugtAm: null });
+  const memeDrehbuch = JSON.stringify(ecrite.quellen && ecrite.quellen.drehbuch) === JSON.stringify(neuve.quellen && neuve.quellen.drehbuch);
+  const gestenVon = (p) => new Set(Object.values(p.parJour || {}).flatMap((j) => (j.gesten || []).map((g) => g.id)));
+  const a = gestenVon(ecrite), b = gestenVon(neuve);
+  const disparus = [...a].filter((x) => !b.has(x)).sort();
+  const nouveaux = [...b].filter((x) => !a.has(x)).sort();
+  // les chiffres qui bougent, nommés un par un : « en retard » sans dire en
+  // quoi ne guide aucune reprise
+  const champs = [];
+  for (const k of new Set([...Object.keys(ecrite.summe || {}), ...Object.keys(neuve.summe || {})])) {
+    const x = (ecrite.summe || {})[k], y = (neuve.summe || {})[k];
+    if (JSON.stringify(x) !== JSON.stringify(y)) champs.push(k + " " + JSON.stringify(x) + " vers " + JSON.stringify(y));
+  }
+  // l'empreinte du relevé qui a écrit la table, quand elle la porte : elle
+  // sépare « l'arbre a bougé » de « le relevé s'est corrigé depuis »
+  const empreinteEcrite = ((ecrite.quellen || {}).releve || {}).empreinte || null;
+  const empreinteAujourdhui = ((neuve.quellen || {}).releve || {}).empreinte || null;
+  return {
+    identique: sansZeit(ecrite) === sansZeit(neuve),
+    memeDrehbuch,
+    memeReleve: empreinteEcrite !== null && empreinteEcrite === empreinteAujourdhui,
+    releveInconnu: empreinteEcrite === null,
+    releveEcrit: empreinteEcrite,
+    releveAujourdhui: empreinteAujourdhui,
+    drehbuchEcrit: (ecrite.quellen || {}).drehbuch || null,
+    drehbuchAujourdhui: (neuve.quellen || {}).drehbuch || null,
+    gestesDisparus: disparus.length,
+    gestesNouveaux: nouveaux.length,
+    exemplesDisparus: disparus.slice(0, 5),
+    exemplesNouveaux: nouveaux.slice(0, 5),
+    champsDifferents: champs.sort(),
+    liensEcrits: (ecrite.summe || {}).liens ?? null,
+    liensAujourdhui: (neuve.summe || {}).liens ?? null,
   };
 }
 
@@ -6722,10 +6859,17 @@ export function tablesKarte(erg, server) {
   const ambigues = [];
   for (const t of erg.tore.filter((x) => x.schreibend)) {
     const fakten = erg.R.torFakten(t.porte);
-    const direkt = new Set(), parRpc = new Map(), trigger = new Set(), kv = new Set(), lokal = new Set(), rpcOhne = new Set(), offenOrte = new Set();
+    const direkt = new Set(), parRpc = new Map(), trigger = new Set(), kv = new Set(), lokal = new Set(), rpcOhne = new Set(), offenOrte = new Set(), belege = new Map();
     for (const f of fakten) {
       const [art, ...r] = f.fakt.split(":");
       const wert = r.join(":");
+      // LA PREUVE PAR LIGNE : le fichier et la ligne qui touchent vraiment, jamais une
+      // déduction du nom. Pour un rpc, l'appel ET la migration qui définit la fonction.
+      const beleg = f.stelle ? f.stelle.datei + ":" + f.stelle.zeile : null;
+      if (beleg) {
+        const cle = f.fakt;
+        if (!belege.has(cle)) belege.set(cle, { ecrit: beleg, ...(f.via && f.via.length ? { par: f.via.map((v) => (v.porte || v.funktion) + "@" + v.datei + ":" + v.zeile) } : {}) });
+      }
       if (art === "kv") { kv.add(wert); if (wert === "?" && f.stelle) offenOrte.add(f.stelle.datei + ":" + f.stelle.zeile); }
       else if (art === "lokal") lokal.add(wert);
       else if (art === "rpc") rpcOhne.add(wert);
@@ -6756,14 +6900,14 @@ export function tablesKarte(erg, server) {
     const offenMetier = [...offenOrte].filter((o) => !/^src\/(?:lib\/verlauf\.js|modules\/notifications\/)/.test(o)).sort();
     const tabellen = [...new Set([...direktM, ...[...parRpcM.values()].flatMap((s) => [...s])])].sort();
     const art = tabellen.length ? (direktM.length && parRpcM.size ? "mixte" : parRpcM.size ? "rpc" : "tabelle")
-      : (rpcOhne.size ? "rpc" : kvM.length ? "kv" : lokal.size ? "lokal" : (dienstTab.size || kvD.length) ? "service" : "aucun");
+      : (rpcOhne.size ? "rpc" : kvM.length ? "kv" : lokal.size ? "lokal" : (dienstTab.size || kvD.length) ? "service" : "ecrivainNonTrouve");
     const warum = [];
     if (tabellen.length > 1) warum.push("plusieurs tables");
     if (parRpcM.size > 1) warum.push("plusieurs fonctions serveur");
     for (const [fn, tb] of parRpcM) if (tb.size > 1) warum.push(`rpc composite : ${fn} écrit ${[...tb].sort().join(", ")}`);
     if (triggerM.length) warum.push(`table atteinte seulement par un trigger : ${triggerM.join(", ")}`);
     if (!tabellen.length && !rpcOhne.size && kvM.length) warum.push("écriture KV seule, aucune table ni fonction serveur de métier");
-    if (!tabellen.length && !rpcOhne.size && !kvM.length && !lokal.size) warum.push((dienstTab.size || kvD.length) ? "ne touche que la cloche ou le journal" : "aucune écriture relevée dans le corps de la porte ni dans ce qu'elle appelle");
+    if (!tabellen.length && !rpcOhne.size && !kvM.length && !lokal.size) warum.push((dienstTab.size || kvD.length) ? "ne touche que la cloche ou le journal" : "écrivain non trouvé : le relevé ne voit aucune écriture dans le corps de la porte ni dans ce qu'elle appelle, ce qui n'est PAS un zéro mesuré mais une absence de source");
     if (offenMetier.length) warum.push("une écriture dont le relevé ne résout pas la clef : " + offenMetier.join(", "));
     const e = {
       modul: t.modul, datei: t.datei, zeile: t.zeile, art,
@@ -6778,6 +6922,13 @@ export function tablesKarte(erg, server) {
       ...(offenMetier.length ? { kvNonResolu: offenMetier } : {}),
       ...(lokal.size ? { navigateur: [...lokal].sort() } : {}),
       ...(warum.length ? { ambigu: warum } : {}),
+      // la preuve, fait par fait : où l'écriture a lieu, par quel chemin, et pour un
+      // rpc la migration qui définit la fonction serveur
+      preuves: Object.fromEntries([...belege].sort((a, b) => cmp(a[0], b[0])).map(([fakt, b]) => {
+        const fn = [...parRpc.keys(), ...parRpcM.keys()].find((x) => (parRpc.get(x) || new Set()).has(fakt.replace(/^tabelle:/, "")));
+        const def = fn && (server.funktionen || []).find((x) => x.name === fn && !x.entfernt);
+        return [fakt, { ...b, ...(def ? { fonctionServeur: fn, definieEn: def.datei + ":" + def.zeile } : {}) }];
+      })),
     };
     portes[t.porte] = e;
     if (warum.length) ambigues.push({ porte: t.porte, art, ambigu: warum });
@@ -6797,12 +6948,14 @@ export function tablesKarte(erg, server) {
         "une table marquée parTrigger n'est atteinte que par un trigger de la table que le rpc écrit lui-même",
         "kv nomme les clefs MÉTIER du magasin versionné (sSet) ; kvDeService le journal et la cloche ; navigateur, celles de localStorage ; kvNonResolu donne le fichier et la ligne d'une écriture dont la clef n'est pas résolue, et seulement hors du journal et de la cloche, que 466 portes héritaient sans que cela dise rien d'elles",
         "la cloche et le journal (notifications, push_subscriptions, event_log, event_idempotenz) sont des tables de SERVICE : presque toute porte les touche, elles sont rendues à part et ne comptent pas dans art",
-        "art vaut tabelle, rpc, mixte, kv, lokal, service ou aucun, et juge le MÉTIER ; ambigu nomme le cas plutôt que de le lisser",
+        "art vaut tabelle, rpc, mixte, kv, lokal, service ou ecrivainNonTrouve, et juge le MÉTIER ; ambigu nomme le cas plutôt que de le lisser",
+        "ecrivainNonTrouve dit qu'aucune écriture n'a été VUE : c'est une absence de source, jamais un zéro mesuré",
+        "preuves donne, fait par fait, le fichier et la ligne de l'écriture, le chemin suivi (par) et, pour une fonction serveur, la migration qui la définit : rien n'est déduit d'un nom",
       ],
     },
     summe: {
       portesEcriture: liste.length,
-      parArt: Object.fromEntries(["tabelle", "rpc", "mixte", "kv", "lokal", "service", "aucun"].map((a) => [a, liste.filter((x) => x.art === a).length])),
+      parArt: Object.fromEntries(["tabelle", "rpc", "mixte", "kv", "lokal", "service", "ecrivainNonTrouve"].map((a) => [a, liste.filter((x) => x.art === a).length])),
       avecTable: liste.filter((x) => x.tablesDirectes || x.tablesParRpc).length,
       tables: Object.keys(parTable).length,
       ambigues: ambigues.length,
