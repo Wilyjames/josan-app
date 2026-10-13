@@ -1,0 +1,13 @@
+{
+  "familie": "tor-dokumentationRepository-archivMitBelegen",
+  "schirm": "dokumentation",
+  "braucht": [],
+  "toren": ["dokumentationRepository.archivMitBelegen"],
+  "schritte": [
+    { "klick": "label.dok-check:has-text(\"mit Belegen\") input" },
+    { "klick": "dokumentation.anzeigen" },
+    { "warte": "dokumentation.vorschau" },
+    { "klick": ".dok-ausgabe button:first-of-type" }
+  ],
+  "anmerkung": "src/modules/dokumentation/components/DokumentationBereich.jsx:137-158 (herunterladen) : si mitBelegen est cochée, appelle erstellen() (déjà au catalogue) PUIS dokumentationRepository.archivMitBelegen({dok:r.dok, anlagen:(r.buch&&r.buch.anlagen)||[], akteur, drole}) (:146) — anlagen vient de l'état du Buch déjà chargé, jamais saisi par l'écran (braucht vide). Case « mit Belegen (ZIP) » (:291-293, label.dok-check sans ancre propre, scopée par son texte) → cocher d'abord (déclenche zuruecksetzen() :102, qui vide vorschau) PUIS cliquer dokumentation.anzeigen (:334) pour régénérer la vorschau avec mitBelegen=true (wahl() :96 le lit), sinon le bouton de téléchargement reste gelé (.dok-ausgabe.zu tant que !freigegeben, :378-382). Bouton 📄 (.dok-ausgabe button:first-of-type, toujours le premier car le bouton « Für den Auftraggeber » n'existe que si kundenVariante, :383) : son texte devient « Mit Belegen herunterladen (ZIP) » quand mitBelegen=true (:382), au lieu de « Als PDF herunterladen » — c'est bien ce bouton qui appelle herunterladen() donc archivMitBelegen, pas un bouton distinct."
+}
