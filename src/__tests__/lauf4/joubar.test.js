@@ -21,7 +21,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { joubarBerechnen, ursacheVon, MESSTAGE, ZIEL_REL } from "../../../scripts/v10/lauf4/joubar.mjs";
+import { joubarBerechnen, ursacheVon, ligneEtat, MESSTAGE, ZIEL_REL } from "../../../scripts/v10/lauf4/joubar.mjs";
 import { QUELLEN, WINTERTAGE, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { fensterTage } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
 
@@ -103,5 +103,15 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
       expect(o.jours).toBe(erste.tage.filter((t) => t.ursachen[o.cause] > 0).length);
     }
     for (let i = 1; i < top.length; i++) expect(top[i - 1].fautifs).toBeGreaterThanOrEqual(top[i].fautifs);
+  });
+
+  it("⑦ la ligne d'état porte le mot « jouables » (jamais « joué », qui est K13), son dénominateur et le socle", () => {
+    expect(tabelle.sockel || tabelle.kopf, "aucune tête mesurée").toBeTruthy();
+    const hash = tabelle.sockel || tabelle.kopf;
+    expect(tabelle.ligneEtat).toBe(ligneEtat(tabelle.synthese, hash));
+    expect(tabelle.ligneEtat).toMatch(/^\d+ des \d+ gestes jouables, [\d,]+ %, socle \S+$/);
+    expect(tabelle.ligneEtat).toContain(`${tabelle.synthese.spielbar} des ${tabelle.synthese.gesamt} gestes jouables`);
+    expect(tabelle.ligneEtat).toContain(hash);
+    expect(tabelle.ligneEtat).not.toContain("joué,");
   });
 });

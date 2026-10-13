@@ -1,0 +1,251 @@
+{
+ "tor": "lohnRepository.freigabeZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:599)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "monat": 7,
+  "mitarbeiterId": 6,
+  "grund": 7,
+  "akteur": 6,
+  "drole": 6,
+  "_zweitesOnglet": 1,
+  "maId": 1
+ },
+ "schirmHints": [
+  "lohn: Lohn (automatisch) › Lohn-Monat",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "qm: Lohn (automatisch) › Lohn-Monat",
+  "gf: Lohn (automatisch) › Lohn-Monat",
+  "lohn: lohnmonat › Lohn-Monat (détail)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lohn|passage|lohnRepository.freigabeZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "monat": "2026-11",
+   "mitarbeiterId": "m01",
+   "grund": "LAUF 4, essai : Freigabe zurückgenommen, Stunden werden korrigiert",
+   "akteur": "Sabine Krug",
+   "drole": "lohn"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la reprise de la Freigabe d'un homme sur un mois : le verrou des heures et du taux tombe, la ligne passe à « zurückgenommen » (lohnRepository.freigabeZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lohn|ohne-grund|lohnRepository.freigabeZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-26|lohn|passage|lohnRepository.freigabeZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|lohnRepository.freigabeZuruecknehmen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|lohnRepository.freigabeZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "grund",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigabeZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigabeZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "grund",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "monat",
+    "grund"
+   ],
+   "rezeptAnker": [
+    ".btn-ghost.sm.no-print"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lohn|funktion|lohn-freigabe-zurueck#v3",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-freigabe-zurueck"
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "mitarbeiterId": "m01",
+    "grund": "VT2609 · Lohn-Monat › Freigabe zurücknehmen",
+    "akteur": "p-rolle-lohn",
+    "drole": "lohn"
+   }
+  },
+  {
+   "id": "2026-11-28|gf|funktion|chefin-lohn-freigabe-zurueck#v3",
+   "rezept": {
+    "familie": "be/gf-3.mjs",
+    "anker": [
+     "chefin-lohn-freigabe-zurueck"
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "mitarbeiterId": "m05",
+    "grund": "VT2609 · Lohn (automatisch) › Lohn-Freigabe zurücknehmen",
+    "akteur": "p-rolle-chefin",
+    "drole": "chefin"
+   }
+  },
+  {
+   "id": "2026-12-06|lohn|t8-8-freigabe-zuruecknehmen|M01#v3",
+   "rezept": {
+    "anker": [
+     "tr.lm-det",
+     "mitarbeiter-stunden",
+     "verlauf.liste"
+    ],
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": ".lohn-bar .seg2 button:nth-of-type(1)",
+      "nav": true
+     },
+     {
+      "klick": "td .btn-ghost.sm.no-print",
+      "nav": true
+     },
+     {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m01",
+    "monat": "2026-11",
+    "grund": "Büro-Eintrag vom 30.11 korrigieren"
+   }
+  },
+  {
+   "id": "2027-01-07|lohn|freigabe-nach-abschluss|2026-12#regression",
+   "rezept": {
+    "schirm": "lohnauto",
+    "ankerArt": "data-anker",
+    "schritte": [
+     {
+      "geh": "lohnauto"
+     },
+     {
+      "warte": "lohn-monat-ouvrir"
+     },
+     {
+      "klick": "lohn-freigabe-zurueck"
+     },
+     {
+      "fuelle": "lohn-freigabe-zurueck-grund",
+      "wert": "$eingabe.grund"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M01",
+    "monat": "2026-12",
+    "grund": "correction après coup"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Lohn (automatisch) › Lohn-Freigabe zurücknehmen",
+   "input": "« ↩ Freigabe zurücknehmen » → frage({titel:\"Lohn-Freigabe zurücknehmen\", text:name, …}) avec motif. lohnRepository.freigabeZuruecknehmen({monat, mita…",
+   "anker": "chefin-lohn-freigabe-zurueck",
+   "szenario": "BE|gf|chefin-lohn-freigabe-zurueck"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Lohn-Monat › Freigabe zurücknehmen",
+   "input": "Bouton ↩ Freigabe zurücknehmen sur la ligne libérée (LohnBereich.jsx:744-746). frage() avec un champ obligatoire « Grund (Pflicht) », multiligne (Loh…",
+   "anker": "lohn-freigabe-zurueck",
+   "szenario": "BE|lohn|lohn-freigabe-zurueck"
+  }
+ ]
+}

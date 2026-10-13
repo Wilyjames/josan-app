@@ -326,7 +326,30 @@ describe("⑪ l'écran — un seul menu, les paires en bas, court dans la carte"
   const STYLES = lire("src/styles.js");
   const AKTIONEN = lire("src/modules/verlauf/aktionen.js");
   it("le menu du Kasten porte la paire comme valeur et les paires réglées en optgroup ; plus de sous-menu", () => {
-    expect(APP).toContain('<select className="k2-in cell" value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>');
+    // 13.10.2026 · K16 — CETTE LIGNE EST RÉÉCRITE, ET VOICI POURQUOI.
+    //
+    //  Elle recopiait la balise ENTIÈRE du menu, attribut par attribut, dans
+    //  l'ordre. Le jour où ce menu a reçu sa prise (`data-anker="k2-funktion"`
+    //  et l'identité de sa cellule, posées pour les trente gestes du Drehbuch
+    //  qui ne pouvaient désigner aucune cellule), la recopie n'a plus rien
+    //  trouvé : un attribut de plus entre `className` et `value`, et la chaîne
+    //  entière tombe. Le banc rougissait pour un attribut ajouté, pas pour ce
+    //  qu'il garde.
+    //
+    //  IL S'ANCRE DONC AU COMPOSANT, par son ancre, et vérifie les DEUX props
+    //  qui font son sujet : la valeur montre la PAIRE (funktionAnzeige), et le
+    //  choix écrit le champ `funktion` de CETTE cellule. L'ordre et le nombre
+    //  des autres attributs ne le regardent pas.
+    const iSel = APP.indexOf('data-anker="k2-funktion"');
+    expect(iSel, "le menu de fonction du Kasten n'a plus son ancre").toBeGreaterThan(0);
+    //  La FIN de la balise ne se cherche pas par le premier « > » : la flèche
+    //  d'une fonction (`e=>`) en porte un. On lit donc une tranche depuis le
+    //  début de la balise, et on vérifie qu'aucun AUTRE menu n'y entre.
+    const debut = APP.lastIndexOf("<select", iSel);
+    const balise = APP.slice(debut, debut + 700);
+    expect(balise.indexOf("<select", 1), "la tranche lue couvre un second menu").toBe(-1);
+    expect(balise).toContain("value={funktionAnzeige(pd.funktion,pd.zweitfunktion)}");
+    expect(balise).toContain('onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}');
     expect(APP).toContain('<optgroup label={tt("Doppelfunktionen")}>');
     // ============================================================
     //  29.09.2026, MISSION B4 — CETTE LIGNE EST RÉÉCRITE, ET VOICI POURQUOI.

@@ -224,6 +224,14 @@ export async function gesteSpielen(geste, { tag } = {}) {
       // le Drehbuch déclare lui-même injouable ici. Le registre de couverture
       // y lira ce qui reste dû à l'écran, au lieu d'un rouge d'outil.
       if (e.imSchirm) return fertig("NICHT_SPIELBAR", e.message);
+      // UN NOM QUI NE PEUT NOMMER AUCUNE PORTE N'EST PAS NON PLUS UNE FAUTE DE
+      // MON OUTIL. « logEreignis (src/lib/verlauf.js) » (citation mal formée du
+      // générateur des contrôles, deux gestes des 29 et 30.11) donne la méthode
+      // « js) » : rien ne l'exportera jamais. Mon outil n'a pas échoué, il a
+      // reconnu que le GESTE ne nomme pas de porte, et FEHLER dirait le
+      // contraire. Le geste est injouable, avec son nom en motif, et c'est à
+      // son auteur de le corriger.
+      if (e.schlechterName) return fertig("NICHT_SPIELBAR", e.message);
       return fertig("FEHLER", e.message);
     }
     // La porte, dans le ctx : l'adaptateur par défaut y lit sa signature.

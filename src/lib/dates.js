@@ -204,6 +204,21 @@ export function berlinTag(x){const d=revDate(x);if(!d||isNaN(d))return "";
 export function berlinTagPlus(tag,n){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag||""));
   if(!m)return "";const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]+Number(n||0)));
   return isNaN(d)?"":d.toISOString().slice(0,10);}
+// 13.10.2026, LAUF 4 (annexe des treize paires du relevé n°101) — COMBIEN DE
+// JOURS SÉPARENT DEUX INSTANTS. La soustraction de millisecondes divisée par
+// 86 400 000 ne compte pas des jours : elle compte des tranches de 24 h. Deux
+// écarts s'y glissent. Le décalage du poste d'abord — un lundi relu en date
+// seule vaut minuit UTC, donc 01:00 ou 02:00 à Berlin, et `Math.floor`
+// RETRANCHE un jour entier au lieu de l'absorber : la colonne du Cockpit
+// désignait la veille DU PREMIER AU DERNIER JOUR de la semaine, pas seulement
+// le lundi (annexe, paire n°3). La nuit de bascule ensuite : elle dure 23 ou
+// 25 heures, et une tranche de 24 h ne tombe pas juste.
+// On compte donc des JOURS DE CALENDRIER à Berlin, par la même porte que le
+// reste. Deux jours illisibles rendent `null` — un écart inconnu n'est pas un
+// écart de zéro, et l'appelant doit le dire.
+export function berlinTageDiff(von,bis){const a=berlinTag(von),b=berlinTag(bis);
+  if(!a||!b)return null;
+  return Math.round((Date.parse(`${b}T00:00:00Z`)-Date.parse(`${a}T00:00:00Z`))/86400000);}
 export function berlinDatum(iso){const d=revDate(iso);
   return d?d.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}):"—";}
 export function berlinZeit(iso){const d=revDate(iso);

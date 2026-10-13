@@ -1,0 +1,128 @@
+{
+ "tor": "lohnRepository.konfigSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:627)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "patch": 6,
+  "akteur": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: Lohn (automatisch) › Konditionen › Automatischer Lohn",
+  "master: verlauf",
+  "lohn: glocke",
+  "qm: Lohn (automatisch) › Konditionen › Automatischer Lohn",
+  "gf: Lohn (automatisch) › Konditionen › Automatischer Lohn"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|lohn|passage|lohnRepository.konfigSetzen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "patch": {
+    "ausfallBezahltZuschlaege": true
+   },
+   "akteur": "Sabine Krug"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : les réglages du Lohn automatique (state:lohnkonfig) : Ausfall mit Zuschlägen, nur bestätigte Stunden, Rundung, Ziel-Wochenstunden (lohnRepository.konfigSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|lohn|passage|lohnRepository.konfigSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|lohnRepository.konfigSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "patch",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|lohnRepository.konfigSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|lohn|ohne-r2|lohnRepository.konfigSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konfigSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "patch",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-m2|lohnRepository.konfigSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|lohn|funktion|lohn-konfig-auto#v3",
+   "rezept": {
+    "familie": "be/lohn-2.mjs",
+    "anker": [
+     "lohn-konfig-auto"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "monat": "2026-11",
+    "mitarbeiter": "M10",
+    "baustelle": "VT2609-B02 Mannheim",
+    "text": "VT2609 · Konditionen › Automatischer Lohn — réglages (v2)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lohn",
+   "funktion": "Konditionen › Automatischer Lohn — réglages (v2)",
+   "input": "Section « AUTOMATISCHER LOHN — REGELN » (LohnBereich.jsx:1318+) : cases ausfallBezahltZuschlaege , nurBestaetigt , champ rundung , zielStundenWoche .…",
+   "anker": "lohn-konfig-auto",
+   "szenario": "BE|lohn|lohn-konfig-auto"
+  }
+ ]
+}

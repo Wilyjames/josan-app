@@ -10,7 +10,7 @@
 //  fait foi ; la semaine affichée se ré-ancre par TAG, jamais par index
 //  numérique (sinon l'écran sauterait quand l'historique arrive).
 // ============================================================
-import { today0, weekTagFor, revDate } from "./dates.js";
+import { today0, weekTagFor, revDate, berlinTag, berlinTagPlus } from "./dates.js";
 
 /** La FIN de semaine encodée dans le tag « 13.07-19.07.26 » → Date.
  *  yy < 70 → 20yy, sinon 19yy (personne ne planifie 1926). */
@@ -112,11 +112,17 @@ export function laufendeWocheFehlt(weeks, heute = today0(), idx = []) {
   if (!geladen.length) return null;            // monde vide : `leerStarten` a la main
   const m = montagVon(heute);
   if (!m) return null;
-  const t = m.getTime();
-  // Déjà chargée ? (même question que `weekIndexForDate`, mêmes bornes.)
+  // Déjà chargée ? (même question que `weekIndexForDate`, mêmes bornes — et,
+  // depuis le 13.10.2026, la même façon de compter : des JOURS DE BERLIN.
+  // Annexe n°101, paire 8 : en millisecondes, un lundi stocké en date seule
+  // n'était pas reconnu, et cette fonction voulait créer une SECONDE semaine
+  // pour le même vrai lundi. Le doublon ne sortait que parce que la
+  // comparaison de tag, plus bas, le rattrapait — une garde qui travaillait
+  // sans savoir pourquoi.)
+  const t = berlinTag(m);
   for (const w of geladen) {
-    const mo = revDate(w.monday);
-    if (mo && !isNaN(mo) && t >= mo.getTime() && t < mo.getTime() + 7 * 86400000) return null;
+    const mo = berlinTag(w.monday);
+    if (t && mo && t >= mo && t <= berlinTagPlus(mo, 6)) return null;
   }
   const tag = weekTagFor(m);
   if (!tag) return null;
@@ -175,12 +181,14 @@ export function wocheNeuVerankern(vorher, nachher, i, heute = today0()) {
     const j = neu.findIndex((w) => w.tag === tag);
     if (j >= 0) return j;
   }
-  const t = revDate(heute);
-  if (t && !isNaN(t)) {
-    const ms = t.getTime();
+  // Le repli, lui aussi en jours de Berlin (annexe n°101, paire 9) : la
+  // fenêtre décalée rendait la semaine d'AVANT quand la correspondance de tag
+  // n'avait rien trouvé.
+  const t = berlinTag(heute);
+  if (t) {
     const j = neu.findIndex((w) => {
-      const mo = revDate(w.monday);
-      return mo && !isNaN(mo) && ms >= mo.getTime() && ms < mo.getTime() + 7 * 86400000;
+      const mo = berlinTag(w.monday);
+      return !!mo && t >= mo && t <= berlinTagPlus(mo, 6);
     });
     if (j >= 0) return j;
   }

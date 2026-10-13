@@ -1,16 +1,16 @@
 {
   "titel": "PORTE 6 · les éléments que seuls des gestes morts couvrent — liste à signer par Wilfrid",
   "regel": "concept §12 décision 4 et §2 précision 3 : une exclusion n'existe que signée, ligne par ligne avec son motif ; l'autre chemin est de rendre un geste jouable à ces éléments",
-  "gemessen": "2026-10-12T18:59",
+  "gemessen": "2026-10-13T00:06",
   "quelle": "liesDrehbuch sur la tête courante ; mort = banc.spielbar ET ecran.spielbar faux",
   "summe": {
-    "gesten": 7236,
-    "gestenMorts": 371,
-    "elemente": 226,
+    "gesten": 7279,
+    "gestenMorts": 376,
+    "elemente": 222,
     "sorten": {
       "ansicht": 1,
-      "funktion": 190,
-      "klausel": 16,
+      "funktion": 187,
+      "klausel": 15,
       "kontrolle": 16,
       "schirm-p5": 1,
       "tor": 2
@@ -50,13 +50,6 @@
         "2026-11-29|einsatzleiter|funktion|einsatzleiter-fg-vorschlag-valider#v3"
       ],
       "motif": "porte fahrgemeinschaftenRepository.bestaetigen (src/modules/fahrgemeinschaft/repository.js:721) : champ (daten) sans correspondance connue dans le contexte (champ daten)"
-    },
-    {
-      "element": "funktion:BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer",
-      "gesten": [
-        "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-baustelle-supprimer#v3"
-      ],
-      "motif": "porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)"
     },
     {
       "element": "funktion:BE|einsatzleiter|einsatzleiter-plan-jour-desactiver",
@@ -899,13 +892,6 @@
       "motif": "porte koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1751) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoLoeschen agit sur un objet dej"
     },
     {
-      "element": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation",
-      "gesten": [
-        "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-organisation#v3"
-      ],
-      "motif": "porte koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoOrganisationAkz"
-    },
-    {
       "element": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation-zurueck",
       "gesten": [
         "2026-11-29|teamleiter|funktion|teamleiter-aufgabe-organisation-zurueck#v3"
@@ -1319,13 +1305,6 @@
       "motif": "porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
     },
     {
-      "element": "funktion:U|unterkunft-haeuser|uh-r4",
-      "gesten": [
-        "2026-11-26|unterkunft|funktion|uh-r4#v3"
-      ],
-      "motif": "porte unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253) : pas d'horaire dans le contexte (champ von)"
-    },
-    {
       "element": "funktion:U|unterkunft-haeuser|uh-r5",
       "gesten": [
         "2026-11-26|unterkunft|funktion|uh-r5#v3"
@@ -1380,13 +1359,6 @@
         "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
       ],
       "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:322",
-      "gesten": [
-        "2026-12-01|unterkunft|waechter-lesen|entscheidung#v3"
-      ],
-      "motif": "le Wächter tourne en arrière-plan du navigateur ; le banc appelle sa règle, pas sa minuterie"
     },
     {
       "element": "klausel:357",
@@ -1604,6 +1576,33 @@
         "2026-11-26|material|funktion|material-annahme-korrigieren#v3"
       ],
       "motif": "porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)"
+    }
+  ],
+  "sorties": [
+    {
+      "quand": "2026-10-13",
+      "elements": [
+        {
+          "element": "funktion:BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer",
+          "motif": "porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)",
+          "preuve_sortie": "couvert par un geste vivant : 2026-12-07|k10-einsatzleiter-nichtgetragen-einsatzleiter-plan-baustelle-supprimer#deckung"
+        },
+        {
+          "element": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation",
+          "motif": "porte koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746) : reference a un objet existant (id) non disponible depuis le contexte seul ; todoOrganisationAkz",
+          "preuve_sortie": "couvert par un geste vivant : 2026-12-03|k10-teamleiter-nichtgetragen-organisation#deckung"
+        },
+        {
+          "element": "funktion:U|unterkunft-haeuser|uh-r4",
+          "motif": "porte unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253) : pas d'horaire dans le contexte (champ von)",
+          "preuve_sortie": "couvert par un geste vivant : 2026-12-14|k10-unterkunft-nichtgetragen-uh-r4#deckung"
+        },
+        {
+          "element": "klausel:322",
+          "motif": "le Wächter tourne en arrière-plan du navigateur ; le banc appelle sa règle, pas sa minuterie",
+          "preuve_sortie": "couvert par un geste vivant : 2026-12-01|unterkunft|waechter-lesen|entscheidung#v3"
+        }
+      ]
     }
   ]
 }

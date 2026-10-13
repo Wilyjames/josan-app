@@ -1,0 +1,124 @@
+{
+ "tor": "dateienRepository.statusSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusSetzen (src/modules/dateien/repository.js:114)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "dateiId": 6,
+  "status": 6,
+  "bearbeiter": 6,
+  "drole": 6,
+  "notiz": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "verwaltung: Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz)",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "statistiker: Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz)",
+  "gf: Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz)",
+  "lnb: Datencenter › Dokument prüfen (Bearbeitungsstand & Notiz)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|verwaltung|passage|dateienRepository.statusSetzen#kontrolle",
+  "akteur": {
+   "profil": "verwaltung",
+   "konto": "p-rolle-verwaltung"
+  },
+  "eingabe": {
+   "dateiId": "foto:{fileId de la photo du 29.11}",
+   "status": "in_bearbeitung",
+   "bearbeiter": "Petra Sommer",
+   "drole": "verwaltung",
+   "notiz": "Beleg wird geprüft"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Petra Sommer : le statut de suivi d'un fichier (neu, in_bearbeitung, bearbeitet, archiviert) avec sa note, dans state:dateien_status (dateienRepository.statusSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|verwaltung|passage|dateienRepository.statusSetzen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dateiId",
+    "status",
+    "bearbeiter",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.statusSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dateiId",
+    "status",
+    "bearbeiter",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|dateienRepository.statusSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dateiId",
+    "status",
+    "bearbeiter",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|verwaltung|ohne-r2|dateienRepository.statusSetzen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dateiId",
+    "status",
+    "bearbeiter",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.statusSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dateiId",
+    "status",
+    "bearbeiter",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-12-04|verwaltung|ohne-m2|dateienRepository.statusSetzen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dateiId",
+    "status",
+    "bearbeiter",
+    "drole",
+    "notiz"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
