@@ -32,6 +32,7 @@ import { adresseBauen, maAdresseBauen, MA_ADRESS_TABS } from "../../../../src/li
 import { kopfAufloesen } from "./schirmnamen.mjs";
 import { RACINE } from "../geste-schema.mjs";
 import { istP5, p5Tuer } from "./p5.mjs";
+import { istBlinderAnker, blindGrund } from "./befehle.mjs";
 
 // ------------------------------------------------------------
 //  L'ANCRE ET SA RÉSOLUTION
@@ -305,6 +306,20 @@ export function wertPasst(el, wert) {
   return kandidaten.some((k) => norm(k) === norm(wert));
 }
 
+/**
+ * LE VOCABULAIRE DÉCLARÉ DES ÉTATS. En dehors de ces mots, `zustandPasst`
+ * retombe sur le dernier barreau : il faut que la valeur attendue soit
+ * CONTENUE dans le `status`, une classe, le libellé ou le `title` de
+ * l'élément. Un mot y arrive (« geprüft » est dans la pastille) ; une phrase
+ * presque jamais. Mesuré le 13.10 sur le Drehbuch : 2 667 `zustand` déclarés,
+ * aucun du vocabulaire, 1 524 d'un seul mot, 1 143 de plusieurs. Le compte est
+ * rendu par le juge (`zustandPhrasen`), la décision n'est pas de ce lot.
+ */
+export const ZUSTAND_WOERTER = Object.freeze([
+  "disabled", "deaktiviert", "enabled", "aktiv", "selected", "checked", "pressed", "expanded",
+  "unselected", "unchecked", "unpressed", "unexpanded", "sichtbar", "visible",
+]);
+
 /** L'état attendu (« bestätigt », « disabled », « selected »…) se lit dans les attributs, jamais dans un mot seul. */
 export function zustandPasst(el, zustand) {
   if (zustand === undefined) return true;
@@ -358,6 +373,11 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
     // du volet, et l'une d'elles peut être un bouton d'exécution. On ne paie
     // pas une ouverture avec un acte dans les données (garde de M3).
     if (istAktAnker(anker)) { versucht.push(`${anker} non cliqué : verbe qui agit`); continue; }
+    // ET UNE COMMANDE SANS QUESTION NON PLUS : le verbe ne la trahit pas
+    // (« pruefen » n'est pas dans les dix-huit), mais l'app déclare que son
+    // premier clic écrit, sans champ ni confirmation (befehle.mjs). La liste
+    // noire par COMPORTEMENT se calcule depuis la table de l'app.
+    if (istBlinderAnker(anker)) { versucht.push(`${anker} non cliqué : ${blindGrund(anker)}`); continue; }
     const k = await klicken(page, anker, { timeoutMs: Math.min(timeoutMs, 4000) });
     versucht.push(`${anker} ${k.ok ? "cliqué" : k.grund}`);
     if (!k.ok) continue;

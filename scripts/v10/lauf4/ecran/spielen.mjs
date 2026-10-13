@@ -45,7 +45,7 @@ import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
@@ -533,7 +533,26 @@ export class Spieler {
       statut, grund: aktionsFehler ? aktionsFehler.grund : "", ursache: aktionsFehler ? aktionsFehler.ursache : null,
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
+      ...this.blindErklaeren(g),
     });
+  }
+
+  /**
+   * CE QUE LE GESTE FAIT D'UNE COMMANDE SANS QUESTION, ÉCRIT AU BEWEIS. L'app
+   * déclare par `braucht` nul qu'un clic écrit tout de suite, sans champ ni
+   * « Bestätigen » (befehle.mjs), et rien à l'écran ne distingue ces
+   * commandes de leurs sœurs. Deux cas, et le second est le vrai sujet : un
+   * essai interdit qui vise une telle commande écrit POUR DE BON si l'app le
+   * laisse passer, et il n'y a pas de dialogue à annuler. Le BEWEIS le dit,
+   * pour que la ligne se relise sans rouvrir l'app.
+   */
+  blindErklaeren(g) {
+    const bl = blindeLast(g, this.katalog, rezeptFuerGeste);
+    if (!bl.gespielt.length && !bl.versucht) return {};
+    const sagen = [];
+    for (const b of bl.gespielt) sagen.push(`${b.anker} (« ${b.befehl.id} ») est joué : écriture au premier clic, sans confirmation`);
+    if (bl.versucht) sagen.push(`${bl.versucht.anker} (« ${bl.versucht.befehl.id} ») est VISÉ par un essai interdit : si l'app laisse passer, l'écriture part au premier clic, sans confirmation à annuler`);
+    return { blindeBefehle: { anker: [...bl.gespielt.map((b) => b.anker), ...(bl.versucht ? [bl.versucht.anker] : [])], erklaerung: sagen.join(" ; ") } };
   }
 
   /** Les écritures vues vers la base pendant le geste, tous contextes confondus (méthode et chemin seulement). */

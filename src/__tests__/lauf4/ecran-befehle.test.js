@@ -1,0 +1,222 @@
+// ============================================================
+//  LAUF 4 · K9 · LA LOI DES COMMANDES SANS QUESTION (Wortlaut 540, Wortlaut 541).
+//
+//  LA LISTE NOIRE PAR VERBE LAISSE PASSER `aufgabe-panel-pruefen`, et ce banc
+//  commence par le montrer : « pruefen » n'est pas dans les dix-huit verbes
+//  qui agissent, et ne devrait pas y être, parce que « prüfen » veut dire
+//  constater dans la moitié de la maison. Ce qui décide est donc le
+//  COMPORTEMENT, et c'est l'app qui le déclare : `braucht` nul veut dire
+//  « j'écris au premier clic, sans champ ni confirmation »
+//  (src/modules/todo/aufgabe.js:390-397, AufgabePanel.jsx:248-260).
+//
+//  CE BANC TIENT LES TROIS CHOSES QUI PEUVENT CASSER LA LOI :
+//    1. que la liste se CALCULE depuis la table de l'app (une septième
+//       commande à `braucht` nul y entrerait sans qu'on touche au code) ;
+//    2. que le MÉCANISME de l'écran soit encore celui qui a été mesuré (si
+//       l'app ouvrait désormais une confirmation, la loi serait à refaire,
+//       et c'est ici que ça rougit, pas devant Chrome) ;
+//    3. que les deux moitiés tiennent : rien n'est cliqué pour ouvrir ou
+//       pour prouver, et un geste qui joue vraiment une telle commande doit
+//       nommer sa porte.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  BLINDE_BEFEHLE, BLINDE_ANKER, TABELLEN, blinderBefehl, istBlinderAnker, blindName, blindGrund,
+  mechanismusMessen, tabellenMessen, MECHANISMUS_DATEI,
+} from "../../../scripts/v10/lauf4/ecran/befehle.mjs";
+import { blindeSchritte, blindeLast, schreibt } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
+import { voletOeffnen, istAktAnker, ZUSTAND_WOERTER } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { pruefeGesteAmSchirm, pruefeFenster } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
+import { katalogLesen, rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
+import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
+
+const seite = async (anker) => {
+  const browser = new FakeBrowser({ szenen: { "p-rolle-teamleiter": neueSzene({ anker }) } });
+  const ctx = await browser.newContext({ storageState: fakeState("p-rolle-teamleiter") });
+  return await ctx.newPage();
+};
+
+const geste = (extra = {}) => ({
+  id: "2026-12-10|teamleiter|x|B01", tag: "2026-12-10", uhr: "2026-12-10T09:00", quelle: "v3",
+  akteur: { profil: "teamleiter", konto: "p-rolle-teamleiter" }, tor: "koordinationRepository.todoStatus",
+  erwartet: { ergebnis: "ok" }, deckt: [], text: "t", lesen: [],
+  rezept: { schirm: "todosall", schritte: [{ klick: "aufgabe-panel-pruefen" }] }, ...extra,
+});
+
+describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
+  it("① le verbe ne suffit pas, et la liste se calcule depuis la table de l'app", () => {
+    // LE TROU, mesuré : `starten` est dans les dix-huit verbes, `pruefen` non.
+    expect(istAktAnker("aufgabe-panel-starten")).toBe(true);
+    expect(istAktAnker("aufgabe-panel-pruefen")).toBe(false);
+    // et pourtant les deux écrivent au premier clic, parce que l'app le dit
+    expect([...BLINDE_ANKER].sort()).toEqual(["aufgabe-panel-pruefen", "aufgabe-panel-starten"]);
+    expect(istBlinderAnker("aufgabe-panel-pruefen")).toBe(true);
+
+    // LES QUATRE SŒURS NE SONT PAS DANS LA LISTE : elles ouvrent un champ, et
+    // c'est « Bestätigen » qui écrit. Rien à l'écran ne les distingue.
+    for (const a of ["aufgabe-panel-zuweisen", "aufgabe-panel-blockieren", "aufgabe-panel-erledigen", "aufgabe-panel-zurueckgeben"]) {
+      expect(istBlinderAnker(a), a).toBe(false);
+    }
+    // CALCULÉE, PAS RECOPIÉE : la liste sort de la table que l'app exporte.
+    const tab = TABELLEN.find((t) => t.name === "BEFEHLE");
+    expect(tab.befehle.filter((b) => b.braucht === null).map((b) => b.anker).sort())
+      .toEqual([...BLINDE_ANKER].sort());
+    expect(BLINDE_BEFEHLE.map((b) => b.id).sort()).toEqual(["pruefen", "starten"]);
+    expect(BLINDE_BEFEHLE.every((b) => b.datei === "src/modules/todo/aufgabe.js")).toBe(true);
+  });
+
+  it("② la ressemblance ne décide de rien : une ancre voisine n'y tombe pas", () => {
+    expect(istBlinderAnker("aufgabe-panel-pruefen-form")).toBe(false);
+    expect(istBlinderAnker("verwaltung-dokument-pruefen")).toBe(false);
+    expect(istBlinderAnker("chefin-aufgabe-pruefen")).toBe(false);
+    expect(istBlinderAnker("")).toBe(false);
+    expect(istBlinderAnker(null)).toBe(false);
+    expect(blinderBefehl("aufgabe-panel-starten").status).toBe("in_arbeit");
+    // la forme sélecteur, telle qu'un pas l'écrit parfois
+    expect(istBlinderAnker('[data-anker="aufgabe-panel-pruefen"]')).toBe(true);
+    expect(blindName("aufgabe-panel-pruefen")).toMatch(/« pruefen », braucht nul, src\/modules\/todo\/aufgabe\.js:390-397/);
+    expect(blindGrund("aufgabe-panel-pruefen")).toMatch(/écrit au premier clic, sans champ ni confirmation à annuler/);
+    expect(blindGrund("aufgabe-panel-erledigen")).toBe(null);
+  });
+
+  it("③ le mécanisme est RELU dans l'app : si l'écran change, la loi est à remesurer", () => {
+    const m = mechanismusMessen();
+    expect(m.gilt).toBe(true);
+    expect(m.zeilen).toEqual({ offenbar: true, gesperrt: true, direkt: true });
+    expect(m.fehlt).toBe(null);
+    // les trois lignes, à la lettre, dans la source de l'app
+    const src = readFileSync(join(RACINE, MECHANISMUS_DATEI), "utf8");
+    expect(src).toContain("const offenbar = !!b.braucht;");
+    expect(src).toContain("const gesperrt = !offenbar && !!grund;");
+    expect(src).toContain('onBefehl(b, "");');
+    // et un écran qui aurait changé de mécanique le DIT, au lieu de laisser
+    // la loi s'appliquer à une app qui ne la porte plus
+    const faux = mechanismusMessen({ lesen: () => "const offenbar = !!b.braucht;" });
+    expect(faux.gilt).toBe(false);
+    expect(faux.fehlt).toMatch(/ne porte plus gesperrt, direkt : la loi des commandes sans question est à remesurer/);
+  });
+
+  it("④ l'app ne déclare qu'UNE table de cette forme, et le jour où il y en a deux, ce banc le dit", () => {
+    const t = tabellenMessen();
+    expect(t.dateien).toEqual(["src/modules/todo/aufgabe.js"]);
+    expect(t.treffer).toHaveLength(6);                       // les six commandes du panneau
+    expect(t.unbekannt).toEqual([]);                         // aucune table que ce module ignore
+  });
+
+  it("⑤ LA LOI NÉGATIVE : rien de tout cela ne se clique pour ouvrir un volet", async () => {
+    const page = await seite({ "aufgabe-panel-pruefen": [{ tag: "button" }] });
+    const r = await voletOeffnen(page, { anker: "jamais-la", voletAnker: "aufgabe-panel-pruefen" }, { timeoutMs: 300 });
+    expect(r.ok).toBe(false);
+    expect(r.grund).toMatch(/aufgabe-panel-pruefen non cliqué : commande sans question/);
+    expect(r.grund).toMatch(/elle écrit au premier clic/);
+    expect(page.journal.some((j) => j.tat === "click")).toBe(false);          // RIEN n'a été cliqué
+  });
+
+  it("⑥ un `nav` menteur ne fait pas écrire le jeu à blanc, et le juge le nomme", () => {
+    // `schreibt` décide ce que le jeu à blanc a le droit de jouer : un clic
+    // marqué `nav` passe pour une navigation. Sur une commande sans question,
+    // ce serait une écriture pendant une répétition qui ne doit rien toucher.
+    expect(schreibt({ klick: "aufgabe-panel-zeile", nav: true })).toBe(false);
+    expect(schreibt({ klick: "aufgabe-panel-pruefen", nav: true })).toBe(true);
+    expect(schreibt({ warte: "aufgabe-panel-pruefen" })).toBe(false);         // attendre n'est pas cliquer
+    // et le Drehbuch se fait corriger plutôt que rattraper en silence
+    const f = pruefeGesteAmSchirm(geste({ rezept: { schirm: "todosall", schritte: [{ klick: "aufgabe-panel-pruefen", nav: true }] } }), {});
+    expect(f.join(" | ")).toMatch(/est marqué nav.*commande sans question.*retirer nav/s);
+  });
+
+  it("⑦ LA LOI POSITIVE : jouer une telle commande sans nommer sa porte est refusé", () => {
+    // Avec sa porte : jouable. C'est le cas des sept gestes du Drehbuch.
+    expect(pruefeGesteAmSchirm(geste(), {})).toEqual([]);
+    // Sans porte, le geste se dit lecture et écrit : refus nommé.
+    const f = pruefeGesteAmSchirm(geste({ tor: null, lesen: [{ profil: "teamleiter", schirm: "todosall", anker: "aufgabe-panel-status" }] }), {});
+    expect(f.join(" | ")).toMatch(/joue une commande sans question.*ne nomme aucune porte \(tor nul/s);
+    expect(f.join(" | ")).toMatch(/nommer la porte écrite, ou viser l'ancre dans lesen au lieu de la cliquer/);
+    // LIRE une telle ancre reste libre : un lecteur ne clique pas.
+    expect(pruefeGesteAmSchirm(geste({
+      tor: null, rezept: { schirm: "todosall" },
+      lesen: [{ profil: "teamleiter", schirm: "todosall", anker: "aufgabe-panel-pruefen" }],
+    }), {}).filter((x) => /commande sans question/.test(x))).toEqual([]);
+  });
+
+  it("⑧ les deux comptes sont séparés, parce qu'ils ne se corrigent pas pareil", () => {
+    expect(blindeSchritte([{ geh: "todosall" }, { klick: "aufgabe-panel-zeile", nav: true }, { klick: "aufgabe-panel-pruefen" }]))
+      .toEqual([{ i: 2, art: "klick", anker: "aufgabe-panel-pruefen", nav: false, befehl: blinderBefehl("aufgabe-panel-pruefen") }]);
+    // un essai interdit qui VISE la commande : légitime, et déclaré
+    const v = blindeLast(geste({
+      erwartet: { ergebnis: "refus", motif: "Nur wer die Aufgabe gegeben hat, kann sie prüfen" },
+      rezept: { schirm: "todosall", anker: ["aufgabe-panel-pruefen"] },
+    }), null, rezeptFuerGeste);
+    expect(v.gespielt).toEqual([]);
+    expect(v.versucht.anker).toBe("aufgabe-panel-pruefen");
+    expect(v.versucht.befehl.id).toBe("pruefen");
+  });
+
+  it("⑨ MESURE SUR LE DREHBUCH DU 13.10 : sept gestes la jouent, aucun ne triche", () => {
+    const kat = katalogLesen();
+    const { gesten } = liesDrehbuch();
+    let spielt = 0, nav = 0, ohneTor = 0, versucht = 0;
+    for (const g of gesten) {
+      const bl = blindeLast(g, kat.rezepte, rezeptFuerGeste);
+      if (bl.gespielt.length) {
+        spielt++;
+        if (bl.gespielt.some((b) => b.nav)) nav++;
+        if (g.tor === null || g.tor === undefined) ohneTor++;
+      }
+      if (bl.versucht) versucht++;
+    }
+    expect(gesten.length).toBe(7279);
+    expect(spielt).toBe(7);                 // tous sur `aufgabe-panel-pruefen`
+    expect(versucht).toBe(2);               // les deux essais interdits de la porte todoStatus
+    // CE QUE LA LOI TROUVE AUJOURD'HUI : rien. Elle garde, elle ne corrige pas.
+    expect(nav).toBe(0);
+    expect(ohneTor).toBe(0);
+    // et le juge le compte au lieu de le taire
+    const r = pruefeFenster(undefined, { katalog: kat.rezepte });
+    expect(r.blindeBefehle).toEqual({ spielt: 7, versucht: 2 });
+  }, 120000);
+
+  it("⑩ ce qui ne se tranche pas sans écran est COMPTÉ : les états écrits en phrase", () => {
+    // Trouvé en mesurant la loi ci-dessus : les trois lecteurs de
+    // `aufgabe-panel-pruefen` attendent l'état « erledigt, zu prüfen », qui
+    // n'est ni du vocabulaire des états ni un mot que ce bouton porte (son
+    // libellé est « Prüfen », sa classe « btn-ghost », son `title` vide quand
+    // il n'est pas grisé). Hors du vocabulaire, `zustandPasst` exige que la
+    // valeur attendue soit CONTENUE dans le status, une classe, le libellé ou
+    // le `title` : un mot y arrive, une phrase presque jamais.
+    //
+    // CE LOT NE TRANCHE PAS : il ne peut pas savoir sans écran si la phrase
+    // se trouve quelque part, et réécrire 1 143 lecteurs n'est pas sa
+    // décision. Il COMPTE, et le compte est reproductible.
+    expect(ZUSTAND_WOERTER).toContain("disabled");
+    expect(ZUSTAND_WOERTER).toContain("unchecked");
+    expect(ZUSTAND_WOERTER).toHaveLength(14);
+
+    const phrase = (z) => z != null && !ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()) && /\s/.test(String(z).trim());
+    const { gesten } = liesDrehbuch();
+    const tous = gesten.flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter((z) => z !== undefined && z !== null);
+    expect(tous).toHaveLength(2667);
+    expect(tous.filter((z) => ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()))).toHaveLength(0);
+    expect(tous.filter(phrase)).toHaveLength(1143);
+
+    // le juge en compte 955 : les 188 autres sont sur des gestes déjà écartés
+    // avec leur motif (`ecran.spielbar === false`), aucun n'est hors fenêtre
+    const ecarte = gesten.filter((g) => g.ecran && g.ecran.spielbar === false)
+      .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
+    expect(ecarte).toHaveLength(188);
+    const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
+    expect(r.zustandPhrasen).toBe(955);
+    expect(1143 - 188).toBe(955);
+
+    // le cas qui a lancé la mesure, dans le Drehbuch, tel quel
+    const g = gesten.find((x) => x.id === "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3");
+    expect(g.lesen[0]).toMatchObject({ anker: "aufgabe-panel-pruefen", zustand: "erledigt, zu prüfen" });
+    // et le bouton que ce lecteur vise ne porte pas cette phrase : l'app
+    // n'écrit « erledigt » que dans la pastille, sous une AUTRE ancre
+    const src = readFileSync(join(RACINE, MECHANISMUS_DATEI), "utf8");
+    expect(src).toContain('data-anker="aufgabe-panel-status"');
+    expect(src).not.toContain("erledigt, zu prüfen");
+  }, 120000);
+});
