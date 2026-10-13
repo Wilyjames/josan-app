@@ -506,6 +506,34 @@ exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de 
 SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
 « lots repris ailleurs ».
 
+**ON NE TRAVAILLE PAS SUR UN HASH QU'ON N'A PAS VÉRIFIÉ SOI MÊME.** Un hash
+qu'on vous donne vieillit en minutes. Trois fois en une journée, et chaque fois
+ça a coûté quelque chose : un lot a rejoué sur une tête vieille de huit trains ;
+trois rouges ont été dépêchés depuis un train déjà mort ; et deux adjointes se
+sont crues mutuellement sur l'état d'une branche, l'une l'ayant mesuré sur le
+socle et l'autre sur la branche de l'outil, sans que l'énoncé porte son arbre.
+Une tête nommée dans un message est une HYPOTHÈSE datée : on la refetche et on
+la relit avant de s'en servir. Un cas qui le dit bien : on avait nommé
+`c34193b4b` comme tête d'une branche, la vraie était `b605ece15`, six commits
+plus loin.
+
+**LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.** Le
+balayage de src/__tests__/lauf4 en a mesuré QUATRE-VINGT-CINQ dans VINGT-HUIT
+fichiers, dont six dans le seul banc qui s'est disputé trois fois en une nuit
+(`ecran-schirmnamen`), six dans `kontrollen`, `bilan` et `banc-vergleich`, cinq
+dans `liens`, `befunde-01` et `banc-spielen`. L'ordre de préférence : ① partout
+où c'est possible, comparer un ENSEMBLE et non un compte, ce qui est plus strict
+ET ne périme jamais, puisqu'un ensemble ne change que quand la chose change ;
+② là où le nombre EST la chose mesurée, le lire dans un fichier de mesure posé
+dans le MÊME geste que les données ; ③ et ne garder un littéral que comme
+PLANCHER, jamais comme égalité, un plancher ne rougissant que si l'on RECULE.
+
+ET LA CONDUITE QUI VA AVEC, qui compte autant que la règle : NE PAS confier les
+vingt-huit fichiers à une seule fenêtre. Ce sont des bancs PARTAGÉS, et une
+fenêtre qui en réécrit vingt-huit entrera en collision avec tous les lots qui
+les touchent. Chaque banc se convertit par le lot qui le TIENT, un fichier à la
+fois, le compte des 85 servant de feuille de route.
+
 **UN LOT QUI AMÉLIORE UNE MESURE DOIT PRÉVENIR LE LOT QUI TIENT LE RELEVÉ.** Un
 rouge qui dit « relance l'instrument » n'est pas un défaut, c'est un BÉNÉFICE
 qui attend d'être inscrit, et seul celui qui tient l'instrument peut l'inscrire.
