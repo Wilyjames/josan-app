@@ -61,7 +61,7 @@ import { materialRepository } from "../../../../src/modules/material/repository.
 import { kraftstoffRepository } from "../../../../src/modules/kraftstoff/repository.js";
 import { fuhrparkRepository } from "../../../../src/modules/fuhrpark/repository.js";
 import { chatRepository } from "../../../../src/modules/chat/repository.js";
-import { schichtKonvId, direktKonvId } from "../../../../src/modules/chat/logic.js";
+import { schichtKonvId, direktKonvId, abteilungKonvId, CHAT_ABTEILUNGEN } from "../../../../src/modules/chat/logic.js";
 import { ABWESENHEIT_KEY, abwesenheitTor } from "../../../../src/modules/abwesenheit/repository.js";
 import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
@@ -825,6 +825,61 @@ export const AUFRUFER = {
       // rejoué retombe sur le même message, il n'en pose pas un second.
       sendeSchluessel: `banc:${ctx.geste.id}` }],
       objekt: { konvId: k.konvId } };
+  },
+  // ------------------------------------------------------------
+  //  LA RÉPONSE DU BUREAU : TROIS ARGUMENTS, PAS UN OBJET (13.10.2026)
+  // ------------------------------------------------------------
+  //  Troisième défaut de mes instruments cette nuit, mesuré par M7 et vérifié
+  //  ici, et l'app est innocente dans les trois cas.
+  //
+  //  `dispoSenden(konvId, msg, { drole, schreibRechte, nurLesen, empfaenger })`
+  //  (chat/repository.js:784) prend TROIS arguments et son troisième est
+  //  DÉSTRUCTURÉ. `parameterNamen` exige un nom simple pour chaque paramètre et
+  //  rend null dès qu'il en rencontre un qui ne l'est pas : la lecture de
+  //  signature déclinait donc, et le dernier repli passait UN SEUL OBJET
+  //  FUSIONNÉ. C'était écrit comme limite connue dans ce fichier même, et
+  //  personne n'avait vu ce qu'elle coûtait ici.
+  //
+  //  CE QUE ÇA FABRIQUAIT : `konvId` devenait l'objet entier, donc ni
+  //  `istFaktFaden` ni `istAbteilungFaden` ne le reconnaissaient (ce sont des
+  //  tests de PRÉFIXE sur une chaîne), et `drole` restait `undefined`. La porte
+  //  tombait sur son dernier verrou, la matrice du plan, et rendait
+  //  `keinRecht` — un refus qui ne parlait ni de la Lohn ni de l'Abteilung. La
+  //  porte est saine aux deux étages : `darfAbteilungChat("lohn","lohn")` rend
+  //  vrai, et appelée avec ses trois arguments elle ne rend pas `keinRecht`.
+  //  La règle écrite sous l'ordre de Wilfrid du 12.09.2026 tient.
+  //
+  //  MA PREUVE LE DISAIT DÉJÀ, sans qu'on ait à deviner : `aufruf.modus:
+  //  "objet"` est la signature de ce repli. Sur le seul 26.11 mes preuves
+  //  portent 449 `modus: "objet"` contre 279 `adaptateur` et 9 `signature`.
+  //  Et ce 449 n'est PAS un compte de faux verdicts : c'est l'EXPOSITION. Le
+  //  défaut demande DEUX conditions, le mode objet ET une porte qui a besoin
+  //  d'arguments positionnels, et beaucoup de portes acceptent un objet fusionné
+  //  sans dommage. Le vrai compte est le croisement des deux, et je ne
+  //  l'annonce pas avant de l'avoir.
+  "chatRepository.dispoSenden": async (eingabe, ctx) => {
+    const faden = String(eingabe.faden || eingabe.konversation || "");
+    // UN FIL SE DÉCRIT EN PROSE, ET L'HOMME EST L'UN DE SES MORCEAUX. Mesuré
+    // sur les gestes réels : « Abteilung Lohnbuchhaltung, fil de Jonas Weber
+    // (M01) » porte son code, mais « Tobias Reim · Einsatzleitung » ne porte
+    // qu'un nom collé à un libellé d'Abteilung, et `personVon` sur la phrase
+    // ENTIÈRE ne rend rien (« Tobias Reim » seul rend m10). On essaie donc la
+    // phrase, puis chacun de ses morceaux, et c'est mon propre témoin qui m'a
+    // appris à le faire : il attendait Tobias Reim et obtenait « aucun homme ».
+    const stuecke = faden.split(/[·,;|—–]|\bfil de\b|\bfür\b/i).map((x) => x.trim()).filter(Boolean);
+    const ma = personVon(faden) || stuecke.map(personVon).find(Boolean) || personVon(eingabe.empfaenger) || null;
+    if (!ma) return { unspielbar: `Chat du bureau : le fil « ${faden} » ne nomme aucun homme connu` };
+    // L'Abteilung : celle que le fil nomme par son libellé ou son id, sinon
+    // celle du rôle qui écrit — c'est son propre courrier qu'il relève.
+    const parLabel = CHAT_ABTEILUNGEN.find((a) => new RegExp(a.label, "i").test(faden) || new RegExp(`\\b${a.id}\\b`, "i").test(faden));
+    const parRolle = CHAT_ABTEILUNGEN.find((a) => (a.rollen || []).includes(ctx.akteur.drole));
+    const abt = parLabel || parRolle;
+    if (!abt) return { unspielbar: `Chat du bureau : ni le fil « ${faden} » ni le rôle « ${ctx.akteur.drole} » ne nomment une Abteilung` };
+    const konvId = abteilungKonvId(abt.id, ma.name);
+    return { args: [konvId, { text: eingabe.text, vonName: ctx.akteur.name, vonRolle: ctx.akteur.drole,
+      dateiName: eingabe.datei || null, sendeSchluessel: `banc:${ctx.geste.id}` },
+    { drole: ctx.akteur.drole, schreibRechte: null, empfaenger: ma.id }],
+    objekt: { konvId, abteilung: abt.id, person: ma.name } };
   },
   "chatRepository.nachrichtBearbeiten": async (eingabe, ctx) => {
     const m = await meineNachricht(eingabe.nachricht, ctx);

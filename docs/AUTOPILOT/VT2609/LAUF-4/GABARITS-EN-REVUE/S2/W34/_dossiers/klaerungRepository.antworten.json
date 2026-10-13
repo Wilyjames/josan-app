@@ -1,0 +1,193 @@
+{
+ "tor": "klaerungRepository.antworten",
+ "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.antworten (src/modules/ln/klaerung.js:106)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "antwort": 6,
+  "akteur": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: durchfuehrung",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: durchfuehrung",
+  "gf: durchfuehrung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "{id de la Klärung posée par klaerungRepository.fragen}",
+   "antwort": "Der vierte Mann war ein Springer der Einsatzleitung, der Nachweis stimmt.",
+   "akteur": "Marek Wolf",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la réponse de l'Einsatzleitung à une Klärung (antwort, antwortVon, statut beantwortet) dans state:lnklaerung ; signature antworten(id, antwort, akteur) (klaerungRepository.antworten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|passage|klaerungRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|klaerungRepository.antworten#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|klaerungRepository.antworten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|klaerungRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-r2|klaerungRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|klaerungRepository.antworten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "antwort",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-durch-klaerung-ln#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-3.mjs",
+    "anker": [
+     "einsatzleiter-durch-klaerung-ln"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Durchführung › Klärungen des LN-Managements — répondre"
+   }
+  },
+  {
+   "id": "2026-12-04|lnb|ln-klaerung-antworten|KW49#v3",
+   "rezept": {
+    "schirm": "ln › Klärung",
+    "schritte": [
+     {
+      "geh": "ln"
+     },
+     {
+      "klick": ".btn-mini"
+     }
+    ]
+   },
+   "eingabe": {
+    "abschnitt": 2,
+    "kw": "KW 49",
+    "antwort": "Stunden laut Durchführung bestätigt"
+   }
+  },
+  {
+   "id": "2026-12-11|einsatzleiter|klaerung-antworten|B03-2026-12-09#woche3",
+   "rezept": {
+    "familie": "klaerung-antworten",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-durch-klaerung-ln"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-klaerung-ln de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-durch-klaerung-ln"
+    ]
+   },
+   "eingabe": {
+    "antwort": "Ja: Pause wie im Plan, 11 h netto je Person (M08 200 ARB, M11 250 BAE) am 09.12. Niemand sonst vor Ort."
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Durchführung › Klärungen des LN-Managements — répondre",
+   "input": "Section « KLÄRUNGEN DES LN-MANAGEMENTS » en tête de l'écran Durchführung — une carte par question ouverte ( DurchfuehrungBoard.jsx:374-402 ). « 💬 Ant…",
+   "anker": "einsatzleiter-durch-klaerung-ln",
+   "szenario": "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln"
+  },
+  {
+   "profil": "lnb",
+   "funktion": "Klärung › Lire la réponse et clore par une décision",
+   "input": "Réponse reçue : cloche dispo:lnb , typ ln_klaerung , ziel {view:\"ln\", weekTag,bi,tag} (klaerung.js:108-111) — CETTE fois, la cloche mène bien vers l'…",
+   "anker": "lnb-klaerung-reponse-cloture",
+   "szenario": "BE|lnb|lnb-klaerung-reponse-cloture"
+  }
+ ]
+}

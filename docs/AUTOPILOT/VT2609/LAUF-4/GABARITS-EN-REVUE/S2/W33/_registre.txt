@@ -1,0 +1,35 @@
+{
+  "rechnungRepository.ablehnen": { "etat": "ecrit" },
+  "rechnungRepository.vorschlagWiederherstellen": { "etat": "ecrit" },
+  "rechnungRepository.zeitraumZuordnen": { "etat": "ecrit" },
+  "unterkunftVertragRepository.anlegen": { "etat": "ecrit" },
+  "unterkunftZuordnungRepository.anlegen": { "etat": "ecrit" },
+  "durchfuehrungRepository.setzen": {
+    "etat": "ecrit",
+    "note": "Couverture partielle assumée (limite du format catalogue, pas une mesure manquante) : la porte sert TROIS actions d'écran distinctes selon le status visé (nicht_durchgefuehrt / durchgefuehrt / offen), chacune son propre bouton à ancre réelle (df.nicht-durchgefuehrt / df.durchgefuehrt / df.zuruecknehmen) ; rezepte.mjs:123 refuse tout geste résolu par la porte dès que deux gabarits portent le même tor — un seul fichier est donc possible. Celui-ci couvre nicht_durchgefuehrt (4 des 7 gestes #kontrolle sans recette). Les 3 autres (durchgefuehrt/offen) n'ont pas de faux vert : leur grundId est toujours \"\" (vide, présent), le bouton Speichern reste desactivé par construction (disabled={!grundId}), donc rien ne s'écrit — écart bruyant pour les deux attendus « ok », coïncidence correcte (rien écrit = refus) pour l'unique attendu « refus » (mois clos). Voir anmerkung du gabarit pour le détail ligne à ligne."
+  },
+  "unterkunftVertragRepository.beenden": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe.id = « <id du contrat de vt2609-uk-03> » — valeur de remplacement (règle 4). vt2609-uk-03 nomme l'Unterkunft, pas le contrat lui-même ; aucun champ de l'eingabe ne porte le partenaire/dates/montant du contrat visé pour le retrouver sans deviner (à la différence d'auditMappeRepository, W31, dont l'id cité ÉTAIT le vrai id du Mappe)."
+  },
+  "unterkunftVertragRepository.wiederOeffnen": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe.id = « <id du contrat de vt2609-uk-03 clos par beenden> » — valeur de remplacement, même obstacle que beenden."
+  },
+  "unterkunftVertragRepository.aendern": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe.id = « <id du contrat de vt2609-uk-03> » — valeur de remplacement, même obstacle que beenden."
+  },
+  "unterkunftZuordnungRepository.beenden": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe.id = « <id de la Zuordnung B07 de vt2609-uk-01> » — valeur de remplacement, même famille que unterkunftVertragRepository.beenden."
+  },
+  "unterkunftZuordnungRepository.wiederOeffnen": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe.id = « <id de la Zuordnung B07 de vt2609-uk-01 close par beenden> » — valeur de remplacement."
+  },
+  "unterkunftZuordnungRepository.aendern": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe.id = « <id de la Zuordnung B02 de vt2609-uk-01> » — valeur de remplacement."
+  }
+}

@@ -1,0 +1,187 @@
+{
+ "tor": "fgProblemRepository.melden",
+ "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1447)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "fgId": 5,
+  "typ": 6,
+  "text": 6,
+  "akteur": 5,
+  "basis": 5,
+  "_zweitesOnglet": 1,
+  "fahrgemeinschaft": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:profil",
+  "master: verlauf",
+  "fahrgemeinschaft: glocke",
+  "einsatzleiter: glocke",
+  "statistiker: ma:profil",
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "einsatzleiter: postfach",
+  "fahrgemeinschaft: ma:profil"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m15"
+  },
+  "eingabe": {
+   "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
+   "typ": "sonstiges",
+   "text": "Burak Şahin (VT2609-B06 Nürnberg 2026-11-26): Treffpunkt introuvable, je serai en retard",
+   "akteur": "Burak Şahin",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:fahrgemeinschaft_probleme"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : un cas ouvert (offen) dans la liste Probleme, rattaché à une Fahrgemeinschaft, avec son type et sa description (fgProblemRepository.melden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|passage|fgProblemRepository.melden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fgId",
+    "typ",
+    "text",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|fgProblemRepository.melden#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fgId",
+    "typ",
+    "text",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|fgProblemRepository.melden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fgId",
+    "typ",
+    "text",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|fahrgemeinschaft|fg-problem-erfassen|B06-M15#v3",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fahrgemeinschaft",
+    "typ",
+    "text"
+   ],
+   "rezeptAnker": [
+    "fg.reiter-probleme"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgProblemRepository.melden#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fgId",
+    "typ",
+    "text",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|k10-mitarbeiter-refus-profil-fgproblemrepository-melden#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "fg-problem-melden-vorschlaege"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|fgProblemRepository.melden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fgId",
+    "typ",
+    "text",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|mitarbeiter|fg-problem-melden|B06-M15#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-4.mjs",
+    "anker": [
+     "mitarbeiter-fahrgemeinschaft"
+    ]
+   },
+   "eingabe": {
+    "fahrgemeinschaft": "VT2609-B06 Nürnberg 2026-11-29 · Fahrer M14 (N-VT 2606)",
+    "typ": "sonstiges",
+    "text": "Burak Şahin (VT2609-B06 Nürnberg 2026-11-29): Ich bin um 06:00 nicht am Sammelplatz VT2609 Nürnberg, ich komme zehn Minuten später."
+   }
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|funktion|fg-problem-melden-vorschlaege#v3",
+   "rezept": {
+    "familie": "be/fahrgemeinschaft-1.mjs",
+    "anker": [
+     "fg-problem-melden-vorschlaege"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "mitarbeiter": "M10",
+    "baustelle": "VT2609-B02 Mannheim",
+    "anr": "A9001002",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Vorschläge › ⚠ Problem melden"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "fahrgemeinschaft",
+   "funktion": "Vorschläge › ⚠ Problem melden",
+   "input": "Boîte frage() — titre « Was ist das Problem? (Pflicht) » ( FgVorschlaege.jsx:467 ). Deux écritures : fgProblemRepository.melden({fgId, typ:\"sonstiges…",
+   "anker": "fg-problem-melden-vorschlaege",
+   "szenario": "BE|fahrgemeinschaft|fg-problem-melden-vorschlaege"
+  }
+ ]
+}
