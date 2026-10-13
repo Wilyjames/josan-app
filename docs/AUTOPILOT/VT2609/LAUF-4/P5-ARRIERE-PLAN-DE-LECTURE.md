@@ -365,7 +365,7 @@ peut écrire.
 
 ## F. Hygiène de mesure
 
-**LES TROIS VERDICTS D'UNE ANCRE, et le troisième est celui qu'on oublie.**
+**LES QUATRE VERDICTS D'UNE ANCRE, et les deux derniers sont ceux qu'on oublie.**
 ABSENTE : hors du DOM alors que la source la veut, et c'est un défaut.
 COUVERTE : dans le DOM, mais les clics interceptés par un voile. PAS ENCORE
 NÉE : la condition de montage n'est pas remplie, et ce n'est PAS un défaut,
@@ -375,6 +375,36 @@ confondre voile et absence mérite d'être dit : une lecture compte la PRÉSENCE
 dans le DOM et non la visibilité, donc un voile ne fait jamais lire « absente »
 une ancre présente, il n'empêche que les clics. Une séance meurt sur un clic
 bloqué, pas sur un compte nul.
+
+**PRÉSENTE MAIS MASQUÉE**, le quatrième état, et il ne se range ni sous ABSENTE
+ni sous COUVERTE. Vérifié par moi dans le code : la densité du Wochenplan
+(`uebersicht`, `normal`, `detail`, défaut `detail`) ne conditionne AUCUN rendu.
+Sur dix-neuf occurrences dans `src/` hors bancs, une seule est en JSX,
+`App.jsx:6701`, et elle ne décide qu'une classe,
+`className={"wm wm-dichte-"+dichte}`. Ce qu'elle cache, elle le cache en CSS :
+`styles.js:14905` porte `display:none` sur `.wm-dichte-uebersicht .wm-crew`,
+`.wm-dichte-uebersicht .wm-mat`, `.wm-dichte-uebersicht .wm-luecken>span` et
+`.wm-dichte-normal .wm-mat`.
+
+Première conséquence, rassurante : une ancre ne peut JAMAIS quitter le DOM à
+cause de la densité, donc un relevé qui compte la présence ne peut pas produire
+une fausse ABSENTE venue d'un réglage, nulle part dans l'app. Le résidu est le
+quatrième état : ce qui est masqué est présent mais invisible, donc il se COMPTE
+et ne se CLIQUE pas. Une chaîne qui cliquerait dans `.wm-crew` échouerait sous
+`uebersicht`, et dans `.wm-mat` sous `uebersicht` comme sous `normal`, avec
+« présente dans le DOM mais le clic n'a pas pris », et la cause serait le
+RÉGLAGE et non l'ancre. Une ancre de la maison est dans ce cas :
+`wochenplan.besetzung`, qui vit dans `.wm-crew`.
+
+Pourquoi c'est un état et non une variante de COUVERTE : un voile intercepte les
+clics en étant un AUTRE élément au dessus, et on le referme ; ici il n'y a rien à
+refermer, c'est l'élément lui même qui est invisible par réglage, et le geste qui
+répare est de CHANGER LE RÉGLAGE. Les deux produisent « le clic n'a pas pris »
+et se réparent à deux endroits différents, donc ils ne peuvent pas porter le même
+nom. La parade est de POSER le réglage au lieu de le subir : l'écrire par
+`addInitScript` sur la clef du Wochenplan, comme on injecte l'horloge. Une mesure
+ne doit pas dépendre de ce qu'un navigateur traîne, et c'est une écriture dans le
+NAVIGATEUR, pas dans la base.
 
 Toute séance d'écran repart d'un ARBRE À JOUR, et sa note nomme le hash de
 l'arbre JOUÉ en plus du socle de référence. Le marqueur dit « arbre à jour »,
