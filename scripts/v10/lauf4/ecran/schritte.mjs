@@ -30,11 +30,25 @@ export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuel
 const artVon = (s) => SCHRITT_ARTEN.find((a) => s && Object.prototype.hasOwnProperty.call(s, a)) || null;
 export { artVon as schrittArt };
 
-/** Les pas d'un geste, ou null s'il n'en porte pas. */
+/** Un pas est un objet dont UNE clef nomme sa sorte (`{ klick: "…" }`). */
+const istSchritt = (x) => !!x && typeof x === "object" && !Array.isArray(x) && !!artVon(x);
+
+/** Les pas d'un geste, ou null s'il n'en porte pas.
+ *
+ *  12.10.2026, K7 — `eingabe` EST LA SAISIE DE LA PORTE, et une porte a le
+ *  droit d'avoir un champ qui s'appelle `schritte`. Mesure : la fiche de
+ *  `kettenRepository.freigeben` passe `schritte: ["bestaetigung_anfordern"]`
+ *  — les étapes d'une chaîne, un mot du métier. Le juge y lisait les pas
+ *  d'écran du geste et reprochait « pas 0 : sorte inconnue (0,1,2,…) », une
+ *  phrase qui n'apprend rien et que le lot ne peut pas corriger sans fausser
+ *  la saisie de la porte. `eingabe.schritte` ne vaut donc des pas que si
+ *  CHAQUE entrée est un pas ; sinon c'est une valeur du métier, et le geste
+ *  est simplement sans pas. `rezept.schritte` passe toujours en premier. */
 export function schritteVon(g) {
-  const r = (g && g.rezept && Array.isArray(g.rezept.schritte) && g.rezept.schritte)
-    || (g && g.eingabe && Array.isArray(g.eingabe.schritte) && g.eingabe.schritte) || null;
-  return r && r.length ? r : null;
+  const eigen = g && g.rezept && Array.isArray(g.rezept.schritte) && g.rezept.schritte.length ? g.rezept.schritte : null;
+  if (eigen) return eigen;
+  const aus = g && g.eingabe && Array.isArray(g.eingabe.schritte) ? g.eingabe.schritte : null;
+  return aus && aus.length && aus.every(istSchritt) ? aus : null;
 }
 
 /**

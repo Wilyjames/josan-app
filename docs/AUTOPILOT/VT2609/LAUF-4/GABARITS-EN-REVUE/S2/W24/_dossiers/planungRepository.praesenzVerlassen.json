@@ -1,0 +1,97 @@
+{
+ "tor": "planungRepository.praesenzVerlassen",
+ "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:967)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "tag": 5,
+  "_zweitesOnglet": 1,
+  "basis": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Wochenplan › changement de semaine ou sortie de l'écran (la pastille part)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Wochenplan › changement de semaine ou sortie de l'écran (la pastille part)",
+  "gf: Wochenplan › changement de semaine ou sortie de l'écran (la pastille part)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|planungRepository.praesenzVerlassen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la pastille de présence de cette session retirée de la semaine (plan:praesenz:<tag>), sans attendre le TTL ; la ligne plan_kasten_freigegeben est écrite (planungRepository.praesenzVerlassen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|planungRepository.praesenzVerlassen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|planungRepository.praesenzVerlassen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|planungRepository.praesenzVerlassen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.praesenzVerlassen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|planungRepository.praesenzVerlassen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-lohn-refus-plan-planungrepository-praesenzverlassen#deckung",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan-praesenz"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

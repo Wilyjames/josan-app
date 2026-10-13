@@ -1,0 +1,44 @@
+{
+  "familie": "tor-fuhrparkRepository-kfzKostenSpeichern",
+  "schirm": "fzkosten",
+  "braucht": [
+    "art",
+    "fahrzeugId",
+    "bezeichnung",
+    "betrag",
+    "datum"
+  ],
+  "toren": [
+    "fuhrparkRepository.kfzKostenSpeichern"
+  ],
+  "schritte": [
+    {
+      "klick": "button.btn-ghost:has-text(\"＋ Kfz-Kosten\")",
+      "nav": true
+    },
+    {
+      "waehle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Kostenart\") .jw-knopf",
+      "wert": "$eingabe.art"
+    },
+    {
+      "waehle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Fahrzeug\") .jw-knopf",
+      "wert": "$eingabe.fahrzeugId"
+    },
+    {
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Bezeichnung\") input",
+      "wert": "$eingabe.bezeichnung"
+    },
+    {
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Betrag (€)\") input",
+      "wert": "$eingabe.betrag"
+    },
+    {
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Datum\") input[type=\"date\"]",
+      "wert": "$eingabe.datum"
+    },
+    {
+      "klick": ".kf-item.blau:has(.fp-form) button.fp-einst-btn"
+    }
+  ],
+  "anmerkung": "BROUILLON RETENU (règle 5 bis : le refus #deckung 2026-12-06 kraftstoff {basis} et le refus 2026-12-06|fuhrpark|korrektur-kfz-november|F-VT2601#v3 {kennzeichen,art,betrag,datum}, jouables aujourd'hui, tomberaient en « exige des valeurs »). Kfz-Kosten (vue fzkosten, KfzKostenTab, FuhrparkBereich.jsx:2123) › ＋ Kfz-Kosten. Ancres : bouton « ＋ Kfz-Kosten » src/modules/fuhrpark/components/FuhrparkBereich.jsx:1948-1949 (ouvre le formulaire) ; formulaire .kf-item.blau > .fp-form l.1962-1963 ; JosanWahl Kostenart l.1964-1967 (value = art) ; JosanWahl Fahrzeug l.1968-1972 (value = f.id, data-wert : src/modules/gemeinsam/JosanWahl.jsx:216-217) ; Bezeichnung input l.1973-1974 ; Betrag (€) input number l.1975-1976 ; Datum DatumFeld input[type=date] l.1977-1978 ; Speichern = button.fp-einst-btn l.1981 → fp.kfzKostenSpeichern l.1914 (fpRoh l.2078). Recette de la maison : scripts/v10/schirm/proben/rz-fp-kfzkosten.schirm.mjs:68-110 (« ＋ Kfz-Kosten » de la section, waehlen Kostenart/Fahrzeug, champs par étiquette exacte, Speichern DANS la boîte). Doute : l'id de eingabe (vt2609-kk-lauf4-*) n'est pas posable à l'écran."
+}
