@@ -205,9 +205,9 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     // avec leur motif (`ecran.spielbar === false`), aucun n'est hors fenêtre
     const ecarte = gesten.filter((g) => g.ecran && g.ecran.spielbar === false)
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
-    expect(ecarte).toHaveLength(188);
+    expect(ecarte).toHaveLength(209); // 13.10 train 11, au recompte
     const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
-    expect(r.zustandPhrasen).toBe(955);
+    expect(r.zustandPhrasen).toBe(934); // 13.10 train 11 : K9 resout 21 phrases de plus en etats structures
     expect(1143 - 188).toBe(955);
 
     // le cas qui a lancé la mesure, dans le Drehbuch, tel quel
