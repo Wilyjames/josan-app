@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-13T04:00:26.163Z",
+ "erzeugtAm": "2026-10-13T04:10:36.589Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7280
+   "gestes": 7281
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 1670,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7280,
-  "gestesPorteurs": 5379,
+  "gestes": 7281,
+  "gestesPorteurs": 5380,
   "liensOuverts": 1670,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13587,
+  "lectures": 13590,
   "ancresIntrouvables": 778
  },
  "parJour": {
@@ -63209,6 +63209,24 @@
      ]
     },
     {
+     "id": "2026-12-14|verwaltung|austritt-kaskade|U310-B#woche3",
+     "tor": "verwaltungRepository.mitarbeiterEntfernt",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:eventlog",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaften",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:material",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:unterkunft",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-14|verwaltung|unterweisung|M16#woche3",
      "tor": "verwaltungRepository.schulungSpeichern",
      "akteur": "verwaltung",
@@ -63309,6 +63327,16 @@
     "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung",
     "verwaltungRepository.einsatzFreigabeEntscheiden>tabelle:notifications",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:eventlog",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaften",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:material",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:notifv2",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:unterkunft",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung",
+    "verwaltungRepository.mitarbeiterEntfernt>tabelle:notifications",
     "verwaltungRepository.schulungSpeichern>kv:state:eventlog",
     "verwaltungRepository.schulungSpeichern>kv:state:notifv2",
     "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
