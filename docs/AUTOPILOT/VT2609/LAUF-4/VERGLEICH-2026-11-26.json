@@ -3370,18 +3370,17 @@
       "id": "2026-11-26|k10-lohn-refus-quartal-planungrepository-writeindex#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : le geste ne nomme pas la liste des semaines (attendu « tags »), et l'index du plan ne s'invente pas : basis",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "le geste ne nomme pas la liste des semaines (attendu « tags »), et l'index du plan ne s'invente pas : basis"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-26|k10-teamleiter-msgs#deckung",
@@ -6087,11 +6086,11 @@
       "id": "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (425 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, bericht_erstellt, buero_monat_geschlossen, demo_global_aus, demo_global_an, lohnklaerung_angelegt)) ; glocke (99 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (424 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, bericht_erstellt, buero_monat_geschlossen, demo_global_aus, demo_global_an, lohnklaerung_angelegt)) ; glocke (99 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (425 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, bericht_erstellt, buero_monat_geschlossen, demo_global_aus, demo_global_an, lohnklaerung_angelegt)) ; glocke (99 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (424 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, bericht_erstellt, buero_monat_geschlossen, demo_global_aus, demo_global_an, lohnklaerung_angelegt)) ; glocke (99 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6646,11 +6645,11 @@
       "id": "2026-11-26|einsatzleiter|passage|rueckRepository.abwesenheitAbgleichen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (435 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (434 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (435 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (434 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -6758,11 +6757,11 @@
       "id": "2026-11-26|mitarbeiter|passage|chatRepository.alsGelesen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (444 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (443 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (444 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
+        "motif": "relecture en échec : verlauf (443 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -7224,11 +7223,11 @@
       "id": "2026-11-26|einsatzleiter|passage|planungRepository.planKonfliktWahlSetzen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (444 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (443 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (444 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (443 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {

@@ -456,6 +456,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "mon_hypothese_12_10": {
@@ -629,6 +639,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "mon_hypothese_12_10": {
@@ -887,6 +907,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "mon_hypothese_12_10": {
@@ -1031,6 +1061,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "mon_hypothese_12_10": {
@@ -1171,6 +1211,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "mon_hypothese_12_10": {
@@ -1257,6 +1307,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "1 des 1 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "mon_hypothese_12_10": {
@@ -1387,6 +1447,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "mon_hypothese_12_10": {
@@ -3266,19 +3336,17 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "datencenter",
-    "anker": "datencenter.blick.dokumente",
+    "anker": "datencenter.suche.volltext",
     "anker_alle": [
-     "datencenter.blick.dokumente"
+     "datencenter.suche.volltext"
     ],
     "chemin": "DATEN > Datencenter > « Dokumente »",
     "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
     "komponente": "src/modules/datencenter/components/DatencenterView.jsx",
     "ancres_du_panneau": [
-     "datencenter.blicke",
-     "datencenter.suche.volltext",
      "datencenter.suche.stand",
-     "datencenter.suche.text-lesen",
-     "datencenter.suche.gruende"
+     "datencenter.suche.gruende",
+     "datencenter.suche.text-lesen"
     ],
     "portes": [
      {
@@ -3377,6 +3445,15 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "correction_de_registre": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "la chaine du registre (datencenter.blick.dokumente) est un ONGLET de selection de regard : il change de vue, il n ouvre pas la recherche. La chaine juste est : arriver sur datencenter, cliquer datencenter.suche.volltext (DatencenterView.jsx:466, un pur bascule setVolltext((v)=>!v), qui n ecrit rien), et datencenter.suche.stand apparait (:484, derriere {volltext && …}).",
+     "et_les_ancres_de_preuve": "datencenter.blicke est le role=tablist qui PORTE les onglets (:400), donc presente des l arrivee, et datencenter.suche.volltext est le bouton lui-meme : les deux rendraient un OUVERTE_A_L_ARRIVEE creux. Les ancres qui NAISSENT du geste sont suche.stand, suche.gruende, suche.text-lesen.",
+     "note": "le juge l avait signale A_LIRE comme hors registre : le registre etait en retard sur une correction deja mesuree, et c est le registre qu il faut rattraper, pas la mesure."
     }
    },
    "mon_hypothese_12_10": {
@@ -5216,6 +5293,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "mon_hypothese_12_10": {
@@ -5539,6 +5626,15 @@
      "forme": "OUVERT_PAR_LE_PAS",
      "ancre_trouvee": "assistent.befehl",
      "pas": "une phrase tapee (« Prüfe den Monat ») puis assistent.fragen ; 0 avant, 1 apres ; l'ordre sort COMPLET et assistent.befehl.ja nait actif — ne JAMAIS le cliquer, la voie sure pour rejouer est un ordre volontairement incomplet (verfuegbarkeit-fragen, auftragKatalog.js:141-143)"
+    },
+    "correction_de_registre": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "la porte de cet ecran est une PHRASE, pas la chaine « assistent.faden » que le registre donne — assistent.faden est un CONTENEUR",
+     "pourquoi_c_est_instructif": "l ecran EST prouve (train 4, dossier beweis, forme OUVERT_PAR_LE_PAS, ancre assistent.befehl) mais il n est PAS prouve par la chaine du registre. La conclusion n est donc pas « l ecran ne s ouvre pas », c est « la chaine ne decrit pas sa porte ». Un echec de chaine et un ecran casse ne sont pas la meme chose, et les confondre condamnerait un ecran qui marche.",
+     "a_porter_au_registre": "la porte d assistent-befehl se dit en mots : une phrase posee dans la conversation de l assistent fait naitre la carte d ordre. Tant que le registre donne un conteneur, sa chaine restera injouable."
     }
    },
    "mon_hypothese_12_10": {
@@ -5726,6 +5822,16 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "prealable": {
+     "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+     "decide_par": "coordination, fonte au train 14",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "geste": "ouvrir une case du raster : div.wm-card[data-anker=\"wochenplan.karte\"]",
+     "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
+     "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
+     "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     }
    },
    "INATTEIGNABLE": {
@@ -5824,6 +5930,23 @@
      "ma-dokument",
      "ma-abweichung"
     ]
+   }
+  },
+  "regle_de_forme": {
+   "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
+   "decide_par": "coordination, fonte au train 14",
+   "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+   "le": "2026-10-13",
+   "regle": "LA FORME COMPTE LE GESTE, JAMAIS SON EFFET. Un clic qui change l adresse est OUVERT_PAR_LE_PAS, avec `adresse_changee` porte a cote. OUVERT_PAR_NAVIGATION est RESERVE aux portes dont le GESTE EST un acte de navigation : entree de menu, onglet, adresse tapee.",
+   "motif": "le geste est reproductible, l adresse en decoule.",
+   "le_cas_qui_l_a_revelee": "datencenter-fiche. M3 l avait corrige en « un PAS, non une navigation » ; l instrument de la fenetre cloud l avait classe OUVERT_PAR_NAVIGATION. LES DEUX LECTURES ETAIENT VRAIES — le geste est un clic, et l adresse change. Ce n etait l erreur de personne : c etait une REGLE MANQUANTE.",
+   "comment_elle_se_mesure": "sur l element et non sur son nom : data-view (entree de menu), role=tab (onglet), a[href] (lien), ou la coque nav.side-nav. Pose dans p5-verifier-ouverture.mjs.",
+   "les_cinq_du_train_4_relus_sous_la_regle": {
+    "datencenter-zu-klaeren": "OUVERT_PAR_NAVIGATION TIENT : son geste est un BlickTab, qui rend <button role=\"tab\"> (DatencenterView.jsx:64-68). Un onglet est un acte de navigation.",
+    "datencenter-fiche": "OUVERT_PAR_LE_PAS : le geste est un clic ordinaire, et le changement d adresse est son EFFET.",
+    "nk-register": "A TRANCHER, et je donne ma recommandation : abweignungen.tor est {view===\"abweichungen\" && <div data-anker=\"abweichungen.tor\">} (App.jsx:5976) — ce n est PAS un geste, c est le voile de la vue, et il NAIT avec elle. Donc si la seule chose jouee est l arrivee sur l hote, la forme juste est OUVERTE_A_L_ARRIVEE et non OUVERT_PAR_NAVIGATION : les 42 lignes arrivent par adresse, et compter cette arrivee comme « le geste » ferait de TOUTE ligne une navigation, ce qui tuerait la distinction. Ma recommandation : l arrivee sur l hote n est jamais le geste juge.",
+    "datencenter-nachweis-paket": "OUVERTE_A_L_ARRIVEE, inchange.",
+    "assistent-befehl": "OUVERT_PAR_LE_PAS, inchange — mais voir la correction ① : il est prouve par une PHRASE, pas par la chaine du registre."
    }
   }
  }

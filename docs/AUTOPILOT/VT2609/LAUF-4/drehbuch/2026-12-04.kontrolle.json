@@ -2546,7 +2546,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dateien",
@@ -6571,7 +6571,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dateien",
@@ -6671,7 +6671,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet_melden",
@@ -6885,7 +6885,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet_melden",
@@ -6938,7 +6938,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "zeitbefund",
@@ -8190,7 +8190,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "zeitbefund",
@@ -18728,7 +18728,7 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-artikel-modifier",
+     "anker": "material",
      "ort": "Material › Bestand & Radar (édition rapide d'un champ)"
     }
    ],
@@ -18759,14 +18759,8 @@
    "text": "CLOSED MONTH (M2) de materialRepository.inventarFeld : M2 : la fiche ne porte pas de date et ne nourrit aucun document payé ; le 04.12, novembre étant clos, poser le Mindestbestand passe encore",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
-     "material-artikel-modifier"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) » ; ancre non trouvée dans le code : « material-artikel-modifier » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ]
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) »"
+   }
   },
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.inventarSpeichern#kontrolle",

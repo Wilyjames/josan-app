@@ -1,0 +1,200 @@
+{
+ "tor": "notificationsRepository.sende",
+ "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1477)",
+ "gestenSansRecette": 10,
+ "eingabeKeysFrequence": {
+  "n": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "mitarbeiter": 1,
+  "now": 1,
+  "dok": 1,
+  "akteur": 2,
+  "drole": 1,
+  "notiz": 1,
+  "monat": 1,
+  "mitarbeiterId": 1,
+  "name": 2,
+  "bereich": 1,
+  "datei": 1,
+  "fahrzeugId": 1,
+  "betragVorschlag": 1,
+  "maId": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: aucun écran : la porte est appelée par le Wochenplan (Einsatzleitung) quand une Schicht est posée ; le Mitarbeiter lit la cloche dans la Glocke de l'en-tête",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "mitarbeiter: aucun écran : la porte est appelée par le Wochenplan (Einsatzleitung) quand une Schicht est posée ; le Mitarbeiter lit la cloche dans la Glocke de l'en-tête",
+  "gf: aucun écran : la porte est appelée par le Wochenplan (Einsatzleitung) quand une Schicht est posée ; le Mitarbeiter lit la cloche dans la Glocke de l'en-tête",
+  "verwaltung: Chargement de la Verwaltung (aucun bouton : effet au montage de VerwaltungBereich et au démarrage de l'app)",
+  "verwaltung: datencenter",
+  "lohn: lohnauto",
+  "mitarbeiter: ma:antr"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "n": {
+    "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
+    "an": "ma:m03",
+    "typ": "schicht_zuweisung",
+    "prioritaet": "wichtig",
+    "titel": "Neue Schicht zugewiesen",
+    "text": "VT2609-B01 Frankfurt, bitte bestätigen.",
+    "ziel": {
+     "tab": "plan",
+     "weekTag": "23.11-29.11.26",
+     "block": 2,
+     "tag": 3
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une cloche dans state:notifv2 (id déterministe) pour le Mitarbeiter visé, avec sa ligne de Verlauf notification_gesendet ; une réémission à l'identique n'écrit rien (notificationsRepository.sende), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.sende#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "n"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.sende#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "n",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|notificationsRepository.sende#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "n",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|verwaltung|ohne-s3|verwaltungRepository.dokumentAblaufMelden#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "mitarbeiter",
+    "now"
+   ]
+  },
+  {
+   "id": "2026-11-29|verwaltung|ohne-s3|datencenterRepository.unterlageAnfordern#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dok",
+    "akteur",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-30|lohn|ohne-s3|lohnRepository.nachweisErzeugt#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "bereich",
+    "datei",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.sende#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "n",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|mitarbeiter|ohne-s3|kraftstoffRepository.tuevAbweisen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fahrzeugId",
+    "name",
+    "betragVorschlag",
+    "maId"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.sende#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "n"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-mitarbeiter-refus-profil-notificationsrepository-sende#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "master-backup-herunterladen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-27|master|funktion|master-backup-herunterladen#v3",
+   "rezept": {
+    "familie": "be/master-2.mjs",
+    "anker": [
+     "master-backup-herunterladen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-27",
+    "mitarbeiter": "M03",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Diagnose › DATENSICHERUNG › Backup herunterladen"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "master",
+   "funktion": "Diagnose › DATENSICHERUNG › Backup herunterladen",
+   "input": "Bouton « ⬇ Backup herunterladen » — le libellé passe à « ⏳ Backup wird erstellt … » pendant la collecte (le geste peut prendre plusieurs secondes, S1…",
+   "anker": "master-backup-herunterladen",
+   "szenario": "BE|master|master-backup-herunterladen"
+  }
+ ]
+}
