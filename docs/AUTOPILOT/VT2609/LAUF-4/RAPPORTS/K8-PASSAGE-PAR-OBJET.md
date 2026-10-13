@@ -230,8 +230,26 @@ des `adaptateur`.
 La preuve est donc aveugle exactement là où la question se pose. Pour écrire
 ce rapport, j'ai dû relire les signatures dans le code d'aujourd'hui, et je ne
 peux PAS dire, pour une ligne donnée, ce qui est réellement parti ce jour là.
-C'est la correction la moins chère de tout ce relevé : poser `objekt` dans la
-branche « objet » ne change aucun verdict et rend le reste vérifiable.
+
+**Je ne suis pas le premier à buter dessus, et par l'autre bout.**
+`spieler.mjs:188-190` le consigne déjà : « JE N'AI PAS PU MESURER L'`eingabe`,
+parce que la ligne de preuve ne la portait pas : elle garde `aufruf.objekt`, un
+résumé que l'adaptateur choisit, pas l'entrée du geste. » Deux lots arrivent
+donc au même trou depuis deux questions différentes.
+
+**Et le remède n'est PAS de poser l'objet entier**, contrairement à ce que
+j'allais écrire. Deux raisons, et la seconde est la plus forte. `objekt` est,
+par conception, un RÉSUMÉ que l'adaptateur choisit (même note), et un test le
+lit déjà comme tel (`banc-spielen.test.js:153`, `pose.aufruf.objekt.neueWoche`) ;
+y verser la charge entière changerait le sens du champ. Surtout, les
+`BEWEIS-BANC-*.jsonl` sont des artefacts POSÉS AU DÉPÔT, et l'objet fusionné
+porte des noms de personnes : l'y écrire mettrait des données de personnel dans
+un fichier versionné, ce que la maison refuse ailleurs.
+
+Ce qu'il faut poser, c'est la FORME et non les valeurs : les NOMS DE CHAMPS de
+l'objet passé et le nombre d'arguments réellement envoyés. C'est strictement ce
+dont mon audit avait besoin, cela ne porte aucune donnée, et cela aurait rendu
+tout ce rapport mesurable sans relire une seule signature.
 
 ## V. Ce que je NE dis pas
 

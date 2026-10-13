@@ -7,10 +7,10 @@ dont `tor` vaut cette porte (`rezeptFuerGeste`, `../rezepte.mjs`). Ce fichier n'
 pour écrire un gabarit qui ne clique pas à côté. « Fautes » = « aucune recette » + « essai interdit sans
 ancre » sur la fenêtre, au juge, à la mesure du relevé.
 
-Portes relevées : 508 ; gabarit écrit : 79 ; non jouables par dessein : 19 ; sans gabarit, à combler : 410.
+Portes relevées : 516 ; gabarit écrit : 84 ; non jouables par dessein : 20 ; sans gabarit, à combler : 412.
 
 **L'UNITÉ DE CE FICHIER EST LA PORTE, ET ELLE NE SE COMPARE PAS AU COMPTEUR DU TABLEAU.** Ici, des PORTES :
-508 relevées sur les 516 de la fenêtre (`portes-fenetre.json`), dont 410 restent à combler. Le compteur
+516 relevées sur les 516 de la fenêtre (`portes-fenetre.json`), dont 412 restent à combler. Le compteur
 des « 288 à couvrir » de `TABLEAU/CET.md` compte des GESTES : ceux que le juge dit jouables à blanc seulement,
 recette à écrire (`nurTrocken`, `pruefen.mjs`), sur les 7 281 gestes de la fenêtre. Une porte porte plusieurs
 gestes, et tout geste n'est pas de ce compte-là (un refus n'y entre jamais) : un seul gabarit décompte donc
@@ -22,7 +22,7 @@ un instrument (ancre, clef, interpolation, appelant) ; c'est là que se comble l
 
 ## Les causes
 
-- (i) l'objet ne se vise qu'en interpolant une valeur du geste au milieu d'une ancre — K9 (wertAufloesen ne remplace qu'une chaîne entière, schritte.mjs:96-103)
+- (i) la valeur qui désignerait l'objet ne se CONSTRUIT pas : il faudrait extraire une sous-chaîne d'un id composite, calculer une date, compter des clics d'un pager — le DSL interpole, il ne transforme pas. ATTENTION, CETTE CAUSE A CHANGÉ DE SENS : elle disait « on ne peut pas interpoler au milieu d'une ancre », et cet obstacle est TOMBÉ le 12.10 avec K9 24b210fd1 — `${eingabe.x}` s'interpole aujourd'hui dans une ancre comme dans une valeur, vérifié en pratique par S2 le 13.10 (woerterbuchRepository.annehmen/ablehnen écrites sur ce seul changement). Toute note ci-dessous qui présente encore l'interpolation comme le blocage est DATÉE et à re-mesurer : c'est l'objet du lot R1
 - (ii) eingabe porte un id de remplacement ou ne porte pas la clef que l'écran montre (nom, libellé) — K4 (FAKTEN)
 - (iii) la porte a plusieurs chemins d'écran selon la variante — K4 (rezept.familie par variante) ou K9
 - (iv) l'objet n'a ni ancre ni id à l'écran — app
@@ -34,7 +34,7 @@ un instrument (ancre, clef, interpolation, appelant) ; c'est là que se comble l
 | (i) | 156 | 44 | 1014 |
 | (ii) | 181 | 72 | 1109 |
 | (iii) | 82 | 14 | 544 |
-| (iv) | 160 | 38 | 1044 |
+| (iv) | 162 | 40 | 1054 |
 | (v) | 48 | 40 | 267 |
 | (vi) | 63 | 14 | 368 |
 
@@ -362,6 +362,7 @@ marquant la valeur à interpoler.
 | `chatRepository.lesungZuruecknehmen` | 5 | iv | src/modules/chat/hooks.js:68 (alsUngelesen), bouton sans ancre dans MaChatSchichten.jsx ("↩ gelesen", classe linkbtn générique). Même obstacle que chatRepository.alsGelesen (lot W21) : eingabe (konvId, michId) ne donne aucun nom de Baustelle pour choisir LE fil à ouvrir avant de cliquer. |  |
 | `chatRepository.senden` | 5 | iii | Au moins deux chemins incompatibles pour les variantes ok : (a) profil mitarbeiter, eingabe={konvId,msg:{...,baustelle},optionen} → MaChatSchichten.jsx (compose .chat-ta/.sendbtn, fil choisi par .chat-schicht-karte:has-text("${eingabe.msg.baustelle}")) ; (b) profil lohn, eingabe={faden,konvId,text} ou {faden,text} SANS objet msg ni champ baustelle (ex. 2026-12-10\|lohn\|chat-antwort\|M06#woche3) — une forme et un écran que je n'ai pas identifiés avec certitude (ni DispoChatFaeden.jsx, qui appelle dispoSenden et non senden, ni DispoPosteingang.jsx). Un gabarit fixé sur (a) cliquerait au mauvais endroit pour (b). | `pour la famille (a) seule : {"klick":"..." (ouvrir ma/chat, carte .chat-schicht-karte:has-text(\"${eingabe.msg.baustelle}\"))},{"fuelle":".chat-ta","wert":"$eingabe.msg.text"},{"klick":".sendbtn"}.` |
 | `dateienRepository.fotoHinzufuegen` | 5 | iv | BaustellenPostfach.jsx:381. eingabe.baustelleKey est la clef composite opaque « <week.tag>\|<bi> » ; eingabe.foto.fileId suppose un fichier déjà téléversé (aucun pas d'upload dans schritte.mjs, SCHRITT_ARTEN) — double obstacle. |  |
+| `distanzRepository.adresseGeaendert` | 5 | iv | Appelants réels trouvés (App.jsx:8622-8631/18210-18225, champ d'adresse d'un Kasten, GeduldigesFeld ankerName="kasten-adresse") : alt/neu sont bien les adresses avant/après, lisibles. MAIS eingabe={alt,neu,akteur,basis} ne porte AUCUN champ identifiant QUEL Kasten/Baustelle/semaine ouvrir pour atteindre ce champ précis (pas de tag, bi, ni titel) — rien pour savoir où cliquer avant de taper la nouvelle adresse. |  |
 | `dokumentAblage.anManagerZurueck` | 5 | i | Le document ne se vise que par son id posé en attribut : bouton « Öffnen » de la Sakra-Mappe [data-anker="sakra-mappe-dokument-oeffnen"][data-dokument=d.id] (src/components/SakraMappe.jsx:428-433 ; aussi la liste « Zur Unterschrift », li[data-anker="sakra-mappe-zu-dokument"][data-dokument] l.169-170 > button sakra-mappe-zu-oeffnen l.198-203), ouvert par onDokument=setMaDokId (src/legacy/App.jsx:19643-19650, MaDokument l.19678-19681) ; la Mappe du jour peut porter plusieurs documents, aucun premier visible garanti. eingabe.id est réel (dok-vt2609-ln-b01-kw48) ; eingabe.gabarit est un texte de remplacement mais l'écran ne le lit pas (il calcule le sien). Doute : la variante refus einsatzleiter (ohne-v1) nomme le même chemin « Mitarbeiter › Heute › Dokument », alors que l'Einsatzleiter rend aussi le document par le Datencenter (src/modules/phasec/PhaseCSchirme.jsx:644-648, 818). | `schirm ma/heute ; klick [data-anker="sakra-mappe-dokument-oeffnen"][data-dokument="${eingabe.id}"] (nav) ; warte dokument.zurueck-an-manager ; klick dokument.zurueck-an-manager (src/modules/dateien/components/DokumentAnsicht.jsx:990-996, data-testid dka-zurueck-manager ; MaDokument.jsx:337-357 → dokumentAblage.anManagerZurueck) — braucht [id]` |
 | `dokumentAblage.entwurfAnlegen` | 5 | v | seules les graines de démo l appellent (dokumente.demodata.js:69,122 ; kontrolle.demodata.js:40) ; le bouton LNW appelle nachfuehren (LnwTab.jsx:321-325) |  |
 | `dokumentAblage.exportieren` | 5 | v | Pour un Leistungsnachweis, la Dokument-Ansicht reçoit onHerunterladen, donc dokument.pdf montre « PDF herunterladen » et appelle herunterladenGeste, pas exportieren (PhaseCSchirme.jsx:796-805, DokumentAnsicht.jsx:963-968) ; seul le Kontrollbogen (KontrolleVorbereiten.jsx:474-481, onExport=exportGeste PhaseCSchirme.jsx:949) offre « PDF erzeugen », sur un autre document que eingabe.id. |  |
@@ -371,6 +372,7 @@ marquant la valeur à interpoler.
 | `dokumentAblage.papierLnAnlegen` | 5 | vi | La porte part au changement d'un input type=file (ln-postfach.papier-datei, LnPostfach.jsx:869-877) : aucun pas du DSL ne dépose un fichier ; empfangAm est l'heure du clic (:373) et la zuordnung n'est posée que dans le Postfach d'un chantier (:376). Et braucht [herkunft…] ferait tomber 2026-12-10\|k10-material-refus-postfach-dokumentablage-papierlnanlegen#deckung (jouable, eingabe = basis seul) : régression. | `schirm ln ; klick ln-volet-postfach nav (LnManagementView.jsx:1140) ; klick ln-postfach.papier-anlegen nav (LnPostfach.jsx:848-855) ; fuelle ln-postfach.papier-herkunft $eingabe.herkunft (:865) ; (dépôt de ${eingabe.datei} sur ln-postfach.papier-datei, :869-871)` |
 | `dokumentAblage.speichern` | 5 | v | aucun appelant écran ; « Entwurf speichern » passe par nachfuehren (PhaseCSchirme.jsx:332) |  |
 | `dokumentationRepository.archivMitBelegen` | 5 | ii (gabarit écarté) | gabarit de S2 retiré après mon renvoi, et à bon droit : la période de l'écran (art « tag » par défaut) doit être réglée sur celle du geste, mais l'art de la période (« woche » pour les gestes de ce dossier, titre « Woche KW49 2026 ») n'est en clef nulle part dans eingabe — seulement dans le titre du document. Rien à interpoler sans deviner |  |
+| `dokumentkatalogRepository.katalogBeobachten` | 5 | iv | Alias vérifié (katalogRepository.js) : appelant réel trouvé (nachweisPaketVorbereiten.js:120, utilisé par DatencenterNachweisPaket.jsx et AkteAnsicht.jsx — bouton « Nachweis-Paket vorbereiten »). Mais ce chemin exige d'abord de choisir un Kasten (JosanWahl réelle) ET un Zeitraum (von/bis) avant que le katalog ne se calcule — eingabe={katalog,von,jetzt,basis} ne porte ni Kasten ni zeitraum pour savoir lesquels sélectionner. |  |
 | `dokumentregisterRepository.ablegen` | 5 | v | Alias vérifié (registerRepository.js, même piège qu'en W31) : AUCUN appelant nulle part dans src/ (grep complet sur dokumentregisterRepository.* ET registerRepository.* hors sa propre définition) — confirme le schirmHint « porte sans bouton ». |  |
 | `dokumentregisterRepository.ablegenViele` | 5 | v | Alias vérifié : SEUL appelant = registerSaat.js:188, un pipeline de semis automatique (registerSaat, relancé par registerNachfuehrung), aucun composant .jsx dans la chaîne — confirme « semis automatique ». |  |
 | `dokumentregisterZeigerRepository.vorschlagBestaetigen` | 5 | i | eingabe.id = « dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach » — un id composite RÉEL (pas de remplacement), mais fusionné en une seule chaîne (wurzel>ziel>rolle) sans primitive de split côté DSL. src/modules/datencenter/components/DatencenterSituationen.jsx:51-56,112-125 (bouton "Bestätigen", data-anker="datencenter.vorschlag.bestaetigen", répété par ligne .dc-zeile, key=v.zeiger.id — jamais un attribut DOM) : la ligne affiche v.eintrag.name OU, à défaut, v.zeiger.wurzel SEUL (sans le ziel ni la rolle) — pas assez pour reconstruire ou viser l'id complet sans le découper. |  |
@@ -479,6 +481,7 @@ Les gabarits retenus pour la séance finale sont gardés hors du catalogue, dans
 | `fuhrparkRepository.mitarbeiterEntfernt` | 3 | jamais en fenêtre : Austritt irréversible (consigne de la coordination, « À ne pas toucher » du brief) | PORTE DESTRUCTRICE. Seul appelant : la cascade de l'Austritt verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:1077-1096, appel l.1094), lancée par le × des Stammdaten (src/legacy/App.jsx:19046 → del l.18238 → l.18376, grund « Austritt » figé) : le clic archive Dokumente, Nachweise, Freigaben, Anträge, ferme TOUTES les périodes et rend les véhicules, libère le lit, vide les cases du plan — bien plus que la porte ; la variante ok 2026-12-07\|fuhrpark\|ohne-v1 est jouée par le profil fuhrpark, qui n'a pas la vue stamm (APP-STRUKTUR-LAUF-4.json : gf, master, teamleiter, verwaltung) ; eingabe ne porte que mitarbeiterId m15, que la recherche ne trouve pas (src/lib/maSuche.js:28-34 : nom, e-mail, start, tel) et la ligne ne porte que data-ma = nom (App.jsx:18986). |
 | `global.globalDemoAktivieren` | 4 | séance finale : re-tag de K4 du 07.01 (classe des destructeurs) — et le plus destructeur de tous | RETENUE PAR CET, et c'est la plus grave de la colonne : globalDemoAktivieren appelle demoWeltFotografieren (demo/global.js:100, 128), qui commence par demoRaumLeeren() (:143, défini :496-520) — laquelle met à NULL toutes les clefs « demo: » : conversations, fichiers, photos, Stammdaten, index du plan et CHAQUE semaine du plan — puis recopie le monde réel par-dessus. Or la fenêtre entière de LAUF 4 se mesure dans le monde de démo : jouer ce geste effacerait l'état dont TOUS les autres gestes dépendent, au milieu du jeu. Gabarit de S2 relu et juste, versé dans RETENUS/ |
 | `global.globalDemoDeaktivieren` | 5 | séance finale : re-tag de K4 du 07.01 (classe des destructeurs) | RETENUE PAR CET pour un motif qui n'est pas la destruction mais le PÉRIMÈTRE, et il est pire. Le geste n'efface rien (demo/global.js:244-253 : il pose le drapeau à false, journalise et invalide les requêtes), mais il fait SORTIR toute l'app du monde de démo : chaque geste joué après lui viserait les données RÉELLES. C'est l'écriture hors périmètre la plus large possible, et elle contredit l'interdit absolu de la campagne (rien vers la production, aucun compte du parc). Un gabarit qui éteint la démo au milieu d'une journée de jeu est à retenir même s'il est techniquement juste — et celui de S2 l'est. Versé dans RETENUS/ |
+| `logEreignis (src/lib/verlauf.js)` | 2 | hors mesure : aucun geste de la fenêtre ne la nomme comme porte | Relevé de S2, vérifié : aucun geste du Drehbuch ne porte logEreignis comme tor. Elle figurait au huitième item de la liste W38 de LOTS.md mais n'a rien à couvrir — ni gabarit à écrire, ni faute à gagner. Sort du compte du travail restant |
 | `materialRepository.bewegungenLeeren` | 6 | séance finale : re-tag de K4 du 07.01 (classe des destructeurs) | action destructrice : gabarit relu et prêt, retenu ; posé quand K4 aura re-tagué ses essais d écran en séance finale du 07.01 (décision de la coordination du 13.10) — vide tout le Journal du matériel (MaterialVerfolgung.jsx:491-495, 1201-1202) |
 | `materialRepository.mitarbeiterEntfernt` | 2 | jamais en fenêtre : Austritt irréversible (consigne de la coordination, « À ne pas toucher » du brief) | Le seul chemin écran est l'Austritt complet (Stammdaten « × », src/legacy/App.jsx:19046 → del l.18238-18376, wort LÖSCHEN, puis verwaltungRepository.mitarbeiterEntfernt qui appelle la branche matériel, src/modules/verwaltung/repository.js:1146-1147) : il retire l'homme des Stammdaten et du plan, bien plus que la porte ; la ligne n'a ni ancre ni id et le nom est dans un <input> (non lisible par :has-text). |
 | `notationRepository.regelnZuruecksetzen` | 6 | séance finale : re-tag de K4 du 07.01 (classe des destructeurs) | remet les règles de notation de toute la maison au standard (StellungnahmeBereich.jsx:278-299) : gabarit relu et prêt, retenu avec les portes destructrices en attente de la décision de la coordination |
@@ -518,6 +521,7 @@ Les gabarits retenus pour la séance finale sont gardés hors du catalogue, dans
 - `faelleRepository.antworten` (5 fautes)
 - `fahrgemeinschaftRepository.anlegen` (5 fautes)
 - `fahrgemeinschaftenRepository.aktualitaetPruefen` (5 fautes)
+- `fgRegelnRepository.setzen` (6 fautes)
 - `fgVorschlagRepository.speichern` (5 fautes)
 - `fuhrparkRepository.einstellungenSpeichern` (6 fautes)
 - `fuhrparkRepository.ereignisSpeichern` (5 fautes)
@@ -536,6 +540,7 @@ Les gabarits retenus pour la séance finale sont gardés hors du catalogue, dans
 - `lohnKlaerungRepository.anlegen` (6 fautes)
 - `lohnRepository.konditionenSetzen` (6 fautes)
 - `lohnRepository.nachweisErzeugt` (5 fautes)
+- `lohnkostenRepository.hinterlegen` (6 fautes)
 - `materialRepository.inventarSpeichern` (5 fautes)
 - `nichtkonformitaetenRepository.erklaerungAnfordern` (5 fautes)
 - `nichtkonformitaetenRepository.erklaerungZurueckziehen` (6 fautes)
@@ -554,9 +559,12 @@ Les gabarits retenus pour la séance finale sont gardés hors du catalogue, dans
 - `rueckRepository.erinnern` (5 fautes)
 - `sonstigeAntraegeRepository.antragStellen` (6 fautes)
 - `unterkunft.problemMelden` (6 fautes)
+- `unterkunftEntscheidungRegelnRepository.parameterSetzen` (6 fautes)
 - `unterkunftEntscheidungRepository.kandidatHinzufuegen` (6 fautes)
+- `unterkunftRegelnRepository.setzen` (6 fautes)
 - `unterkunftVertragRepository.anlegen` (5 fautes)
 - `unterkunftZuordnungRepository.anlegen` (5 fautes)
+- `verlaufRepository.richtigstellen` (4 fautes)
 - `verwaltungRepository.dokumentTypSpeichern` (5 fautes)
 - `verwaltungRepository.funktionenSetzen` (6 fautes)
 - `verwaltungRepository.kostenSpeichern` (5 fautes)

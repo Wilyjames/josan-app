@@ -1,0 +1,13 @@
+{
+  "familie": "tor-verlaufRepository-richtigstellen",
+  "schirm": "verlauf",
+  "braucht": ["original", "grund", "richtig"],
+  "toren": ["verlaufRepository.richtigstellen"],
+  "schritte": [
+    { "klick": ".vlf-e:has-text(\"${eingabe.original.akteur}\"):has-text(\"${eingabe.original.nachher}\") button:has-text(\"richtigstellen\")" },
+    { "fuelle": "input[placeholder=\"Was war falsch? (Pflicht)\"]", "wert": "$eingabe.grund" },
+    { "fuelle": "input[placeholder=\"Was ist richtig?\"]", "wert": "$eingabe.richtig" },
+    { "klick": "button:has-text(\"Korrektur eintragen\")" }
+  ],
+  "anmerkung": "VerlaufView.jsx:586-643 : chaque entrée est une .vlf-e affichant QUI (akteur en clair) et AVANT→APRÈS (nachher en clair, via personText, non traduit) — eingabe.original ne cite PAS son propre id comme un champ exploitable (règle 4, placeholder « {id de la ligne…} »), mais akteur+nachher suffisent à cibler la bonne entrée sans le résoudre : le click passe l'OBJET e entier (original:e, ligne 325-326), jamais l'id tapé. Bouton « Diese Eintragung richtigstellen » (:641-643) ouvre deux <input> SANS <label>, ciblés par leur placeholder réel. korrigieren(e) → verlaufRepository.richtigstellen({original:e, grund, richtig}). DOUTE ASSUMÉ (même famille que erwartungBestaetigen, W21) : si deux entrées partageaient le même acteur ET la même valeur nachher à des instants différents, la première rencontrée primerait — non vérifié formellement sur la fenêtre complète. Catalogue vérifié sans doublon."
+}
