@@ -66,15 +66,28 @@ export const wacheMotif = (drole, label) =>
  *  13.10.2026, K7 — UN GABARIT RECOPIE N'EST PAS UNE PHRASE. Ce motif portait
  *  « Kollision: {key} », le gabarit de la source copié tel quel. La source
  *  écrit `new Error("Kollision: " + k)` où `k` est LA CLEF du magasin
- *  (src/supabase.js:289) : l'accolade n'est donc jamais interpolée, et un
+ *  (src/supabase.js:314 au socle, :289 sur cet arbre, 25 lignes de moins) : l'accolade n'est pas interpolée, et un
  *  attendu qui la porte ne peut être satisfait quoi que fasse la porte.
- *  Mesure du garde de jugeabilité : 472 des 646 lignes à accolade de ce lot
- *  sont celle-ci. La clef se lit maintenant dans la source, porte par porte
- *  (basis-tabelle.mjs), et quand elle ne se lit pas on NE MET PAS d'attendu :
- *  on dit la lacune. */
-export const KOLLISION_QUELLE = "src/supabase.js:289";
-export const KOLLISION_REPRISE = "src/lib/storage.js:1505"; // mitWiederholung : la mutation entière est rejouée sur l'état relu
-export const kollisionMotif = (clef) => (clef ? `Kollision: ${clef}` : null);
+ *  DEUX BANCS, DEUX SEMANTIQUES, et il faut le dire. Sur CET arbre,
+ *  `motifPasst` (scripts/v10/lauf4/banc/ergebnis.mjs:96) ne fait qu'un
+ *  `includes` : « Kollision: {key} » n'est donc satisfait par aucun refus réel,
+ *  et l'attendu est bel et bien impossible. Au socle, le même `motifPasst`
+ *  (ergebnis.mjs:135-147) transforme depuis le 12.10 toute accolade en JOKER
+ *  `[\s\S]*?` : le gabarit y est satisfiable ET discriminant, puisqu'il refuse
+ *  « Zugriff verweigert ». Les deux mesures sont justes, chacune sur sa tête, et
+ *  c'est le banc du socle qui jugera. Nommer la clef mesurée n'est donc pas une
+ *  réparation : c'est un RESSERREMENT, du joker au strict, qui prouve en plus
+ *  que la porte écrit la bonne clef.
+ *  ET LE GABARIT RESTE QUAND LA CLEF NE SE LIT PAS : un joker discriminant vaut
+ *  mieux qu'un attendu absent, parce que `motifPasst` rend vrai pour un attendu
+ *  vide (`if (!erwartet) return true`, ligne 97 ici, 136 au socle) et accepterait
+ *  alors n'importe quel refus. Mesuré sur l'arbre régénéré : la famille
+ *  `veraltet` compte 493 gestes, dont 4 portent un motif de refus ; aucun n'a
+ *  jamais reçu un motif nul, mais la garde ferme le chemin pour de bon. */
+export const KOLLISION_QUELLE = "src/supabase.js:314";
+export const KOLLISION_REPRISE = "src/lib/storage.js:1515"; // mitWiederholung : la mutation entière est rejouée sur l'état relu
+export const KOLLISION_GABARIT = "Kollision: {key}";
+export const kollisionMotif = (clef) => (clef ? `Kollision: ${clef}` : KOLLISION_GABARIT);
 export const KOLLISION = Object.freeze({
   quelle: KOLLISION_QUELLE, reprise: KOLLISION_REPRISE,
 });
@@ -589,16 +602,15 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const c = istGabarit(f.cas && f.cas.motif) ? { ...f.cas, motif: kMotif } : f.cas;
       const erw = c.ergebnis === "refus" ? refus(c, `${t.porte}#STALE`) : { ergebnis: "ok" };
       erw.werte = [
-        kMotif
-          ? { was: "collision du magasin", wert: kMotif, quelle: KOLLISION.quelle, clefQuelle: kb.basis.quelle }
-          : { was: "collision du magasin", wert: "la phrase nomme la clef du magasin que la porte écrit ; cette clef ne se lit pas sans ambiguïté dans la source", quelle: KOLLISION.quelle, lacune: kb.grund },
+        { was: "collision du magasin", wert: kMotif, quelle: KOLLISION.quelle,
+          ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) },
         { was: "état final", wert: glatt(c.endzustand) },
       ];
       ablage(eigenTag, ph, geste({
         tag: eigenTag, profil: zweiter, k: zweiter === "mitarbeiter" ? ak : undefined, familie: "veraltet", t, tor: t.porte,
         eingabe: { ...mitAkteur(c.zweite, a, zweiter), _zweitesOnglet: { gelesenVor: pass.id } }, erwartet: erw,
         lesen: [objektLesen(f, a), objektLesen(f, zweiter)],
-        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: { ...KOLLISION, ...(kMotif ? { motif: kMotif, clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) }, endzustand: glatt(c.endzustand) })],
+        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: { ...KOLLISION, motif: kMotif, ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) }, endzustand: glatt(c.endzustand) })],
         nach: [pass.id],
         text: `${NAMEN[zweiter] || zweiter}, second onglet ouvert avant le passage, écrit ${t.porte} depuis sa lecture périmée : collision, reprise sur l'état frais`,
         extra: { funktion: f.funktion },
