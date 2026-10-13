@@ -448,10 +448,18 @@ demande d'actualisation se refuse.
 Une ancre de recette se vérifie contre les ancres du code et jamais contre le
 vocabulaire de la fiche de couverture ni contre le `ankerVorschlag` du geste.
 **MAIS LE CODE PORTE LES ANCRES SOUS DEUX FORMES, et un relevé qui n'en voit
-qu'une fabrique des fausses accusations.** Mesuré sur 3f2d84297, hors bancs :
-**2 040** ancres littérales `data-anker="X"` ou `data-testid="X"`, et **2 067**
-ancres passées en PROP, `anker="X"`, à un composant qui la rend ensuite en
-`data-anker` chez lui. Un `<NamensWahl anker="k2-gemeldet">` met donc bien cette
+qu'une fabrique des fausses accusations.** Mesuré sur 3f2d84297 dans `src/` :
+**1 960** ancres littérales `data-anker="X"` distinctes, et **131** ancres
+passées en PROP, `anker="X"`, à un composant qui la rend ensuite en `data-anker`
+chez lui.
+
+UN PREMIER RELEVÉ AVAIT ANNONCÉ 2 067 PROP-ANCRES, ET C'ÉTAIT FAUX, pour une
+raison qui mérite d'être écrite parce qu'elle se reproduira : le motif
+`anker="…"` matche aussi l'INTÉRIEUR de `data-anker="…"`, et le filtre
+`grep -v data-anker` s'appliquait à une SORTIE qui avait déjà perdu son préfixe
+`data-`. Il ne filtrait donc rien. Le compte juste exige que le motif refuse le
+préfixe, `(^|[^-a-z])anker="…"`. UN FILTRE QUI S'APPLIQUE APRÈS L'EXTRACTION NE
+VOIT PLUS CE QUI PERMETTAIT DE FILTRER. Un `<NamensWahl anker="k2-gemeldet">` met donc bien cette
 ancre dans le DOM, et un grep sur la seule forme littérale ne la trouve pas.
 Conséquence mesurée sur mon propre relevé : SIX des 216 ancres que j'avais
 signalées existent en réalité sous la forme prop, toutes dans la famille des
@@ -648,6 +656,21 @@ par son NOM, un numéro se périme à chaque train, et il y en a eu dix-neuf en 
 nuit. Quand une citation porte un numéro devenu faux, le réflexe n'est pas de le
 rafraîchir mais de le supprimer et de citer l'ancre seule. Ce qui doit garder un
 numéro le garde AVEC son hash.
+
+**UN DÉNOMINATEUR QUI DIT SA MARGE VAUT MIEUX QU'UN DÉNOMINATEUR RETENU.** Cas
+mesuré : la publication d'un dénominateur était conditionnée à DEUX mesures, et
+une seule a été rendue. Le réflexe serait de retenir le chiffre jusqu'à la
+seconde ; la meilleure conduite est de le publier AVEC sa marge écrite en toutes
+lettres, « jusqu'à 14 liens peuvent y rentrer si un appelant à nom calculé leur
+est trouvé ; non radiés ». Un chiffre retenu laisse chacun travailler sur son
+estimation privée ; un chiffre qui dit sa marge est utilisable tout de suite et
+ne mentira pas quand la marge se refermera.
+
+ET LA MOITIÉ DE LA RÈGLE QU'ON OUBLIE : UNE CONDITION QUI PORTE DEUX MESURES
+N'EST PAS SATISFAITE PAR UNE. Celui qui a posé la condition est le seul à savoir
+qu'elle en portait deux, et celui qui rend la première croit de bonne foi avoir
+fini. Donc une condition s'énonce avec le COMPTE de ce qu'elle exige, et celui
+qui l'a posée vérifie le compte avant d'acter.
 
 **UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
 `src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,
