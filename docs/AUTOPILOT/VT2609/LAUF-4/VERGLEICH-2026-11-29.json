@@ -20,11 +20,11 @@
     "A": 219,
     "B": 0,
     "C": 0,
-    "I": 24,
+    "I": 23,
     "M": 62,
-    "OFFEN": 513
+    "OFFEN": 514
   },
-  "offen": 305,
+  "offen": 304,
   "ohneGeste": [],
   "gesten": [
     {
@@ -8378,18 +8378,19 @@
     },
     {
       "id": "2026-11-29|mitarbeiter|ohne-s3|durchfuehrungRepository.sakraMeldung#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : Invalid regular expression: /export\\s+(?:async\\s+)?(?:function|const)\\s+js)\\b/: Unmatched ')'",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « logEreignis (src/lib/verlauf.js) » n'est pas un nom de porte : un nom de porte est fait d'identifiants (<repository>.<méthode>), et celui-ci porte autre chose",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "Invalid regular expression: /export\\s+(?:async\\s+)?(?:function|const)\\s+js)\\b/: Unmatched ')'"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« logEreignis (src/lib/verlauf.js) » n'est pas un nom de porte : un nom de porte est fait d'identifiants (<repository>.<méthode>), et celui-ci porte autre chose"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-29|einsatzleiter|ohne-g0|fahrgemeinschaftenRepository.fahrerAusgefallen#kontrolle",
