@@ -286,7 +286,7 @@
      },
      {
       "was": "état final",
-      "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1505) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+      "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:289) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1505) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
      }
     ]
    },
@@ -320,7 +320,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515"
      },
-     "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1505) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+     "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:289) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1505) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
     }
    ],
    "deckt": [
@@ -2938,7 +2938,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    }
   },
   {
@@ -3012,7 +3012,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -3101,7 +3101,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -3116,7 +3116,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokumentation",
@@ -3693,7 +3693,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokumentation",
@@ -3751,7 +3751,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet",
@@ -4531,7 +4531,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet",
@@ -4591,7 +4591,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "qm_freigabe",
@@ -4702,7 +4702,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
@@ -4779,7 +4779,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
@@ -4794,7 +4794,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "qm_freigabe",
@@ -5546,7 +5546,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -5618,7 +5618,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    }
   },
   {
@@ -5864,7 +5864,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    }
   },
   {
@@ -6031,7 +6031,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
@@ -6109,7 +6109,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -6198,7 +6198,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"

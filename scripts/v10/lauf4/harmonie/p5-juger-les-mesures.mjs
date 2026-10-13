@@ -89,9 +89,21 @@ export function juger(donnees, registreBrut) {
     for (const essai of o.preuve || []) {
       for (const pas of essai.pas || []) {
         if (!pas.fait || pas.hors_mesure) continue;
-        if (EXECUTION.test(pas.anker)) dit("DIVERGENT", s.id, "VERBE_EXECUTION_CLIQUE", `« ${pas.anker} » a ete CLIQUEE : son nom est celui d un bouton d execution`, "verifier au Verlauf ce qui est parti ; une porte s ouvre, elle n execute pas");
-        if (ANCRES_PANNEAUX.has(pas.anker)) dit("DIVERGENT", s.id, "ANCRE_PANNEAU_CLIQUEE", `« ${pas.anker} » a ete CLIQUEE : c est le FOND du modal, son onClick REFERME`, "la preuve a pu etre refermee par le geste meme : constater la presence, ne pas cliquer");
+        // CE QUI A ETE CLIQUE N EST PAS TOUJOURS L ANCRE DE LA PORTE : quand le
+        // verificateur DESCEND d un conteneur vers l enfant qui porte le geste,
+        // c est `descendu_vers` qui a recu le clic. Mon crible ne lisait que
+        // `anker`, donc une descente vers un bouton d execution lui echappait —
+        // le meme defaut que mon juge qui ne connaissait qu un format de
+        // dossier, pris sur moi une seconde fois. On crible LES DEUX.
+        const cliquees = [pas.descendu_vers || pas.anker, pas.anker].filter((x, i, l) => x && l.indexOf(x) === i);
+        for (const c of cliquees) {
+          if (EXECUTION.test(c)) dit("DIVERGENT", s.id, "VERBE_EXECUTION_CLIQUE", `« ${c} » a ete CLIQUEE${pas.descendu_vers === c ? " (par descente depuis " + pas.anker + ")" : ""} : son nom est celui d un bouton d execution`, "verifier au Verlauf ce qui est parti ; une porte s ouvre, elle n execute pas");
+          if (ANCRES_PANNEAUX.has(c)) dit("DIVERGENT", s.id, "ANCRE_PANNEAU_CLIQUEE", `« ${c} » a ete CLIQUEE : c est le FOND du modal, son onClick REFERME`, "la preuve a pu etre refermee par le geste meme : constater la presence, ne pas cliquer");
+        }
+        // L ancre de PORTE, elle, se compare au registre — l enfant vers lequel
+        // on descend n y est pas, par construction, et ce n est pas une faute.
         if (portesDuRegistre.size && !portesDuRegistre.has(pas.anker)) dit("A_LIRE", s.id, "ANCRE_HORS_REGISTRE", `« ${pas.anker} » n est pas une ancre de porte du registre`, "d ou vient-elle ? une ancre devinee a deja coute 19 hotes faux sur 42");
+        if (pas.descendu_vers) dit("INFO", s.id, "DESCENTE_DANS_UN_CONTENEUR", `l ancre de porte « ${pas.anker} » est un conteneur ; le geste a ete pris sur « ${pas.descendu_vers} », son enfant dont le nom la prolonge`, "rien a corriger, mais la chaine du registre gagnerait a nommer l enfant plutot que le conteneur");
       }
     }
 
@@ -140,8 +152,18 @@ export function juger(donnees, registreBrut) {
       }
     }
 
-    if (o.forme === "OUVERT_PAR_NAVIGATION" && !/→/.test(String(gagnant.adresse || ""))) {
-      dit("DIVERGENT", s.id, "NAVIGATION_SANS_TRAJET", "forme OUVERT_PAR_NAVIGATION mais l adresse n a pas change", "la navigation EST l ouverture seulement si l adresse change ET que l arrivee porte l ancre");
+    // LA FORME COMPTE LE GESTE, JAMAIS SON EFFET (regle de la coordination,
+    // fonte au train 14). Un changement d adresse n est donc PLUS ce qui fait
+    // une navigation : c est la nature du GESTE. Le juge ne reclame donc plus
+    // un trajet, il reclame que le geste SOIT un acte de navigation — entree
+    // de menu, onglet, adresse tapee — et il le lit dans acte_de_navigation.
+    if (forme === "OUVERT_PAR_NAVIGATION" && gagnant.acte_de_navigation && gagnant.acte_de_navigation.oui === false) {
+      dit("DIVERGENT", s.id, "NAVIGATION_SANS_ACTE",
+        "forme OUVERT_PAR_NAVIGATION, mais le geste juge (" + gagnant.geste_juge + ") n est pas un acte de navigation : " + gagnant.acte_de_navigation.pourquoi,
+        "un clic qui change l adresse est OUVERT_PAR_LE_PAS avec adresse_changee a cote : l adresse est un EFFET, pas la nature du geste");
+    }
+    if (forme === "OUVERT_PAR_LE_PAS" && gagnant.adresse_changee) {
+      dit("INFO", s.id, "PAS_AVEC_ADRESSE_CHANGEE", "le pas a change l adresse, et la forme reste OUVERT_PAR_LE_PAS", "rien a corriger : c est la regle. L effet est porte a cote, dans adresse_changee.");
     }
     if (o.forme === "OUVERTE_A_L_ARRIVEE" && (gagnant.pas || []).length) {
       dit("A_LIRE", s.id, "ARRIVEE_AVEC_DES_PAS", "forme OUVERTE_A_L_ARRIVEE mais des pas ont ete joues", "si le panneau etait la a l arrivee, aucun pas n avait a etre joue — un clic de trop peut l avoir referme");
@@ -185,11 +207,18 @@ function controle() {
     { nom: "une preuve qui n est PAS au registre", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["un-mot-de-l-id"], pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "PREUVE_HORS_REGISTRE"), attendu: "PREUVE_HORS_REGISTRE" },
     { nom: "un bouton d EXECUTION clique", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "assistent.befehl.ja", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "VERBE_EXECUTION_CLIQUE"), attendu: "VERBE_EXECUTION_CLIQUE" },
     { nom: "une ancre-PANNEAU cliquee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "plan.import-vorschau", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "ANCRE_PANNEAU_CLIQUEE"), attendu: "ANCRE_PANNEAU_CLIQUEE" },
-    { nom: "une navigation SANS trajet", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_NAVIGATION", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_NAVIGATION", nouvelles: ["bon.panneau"], adresse: "/plan", pas: [] }] })] }, veut: (r) => r.constats.some((c) => c.code === "NAVIGATION_SANS_TRAJET"), attendu: "NAVIGATION_SANS_TRAJET" },
+    // LA FORME COMPTE LE GESTE : une « navigation » dont le geste n est pas un
+    // acte de navigation est une forme fausse, meme si l adresse a change.
+    { nom: "une NAVIGATION dont le geste n en est pas un", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_NAVIGATION", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_NAVIGATION", nouvelles: ["bon.panneau"], geste_juge: "bon.tor", acte_de_navigation: { oui: false, pourquoi: "ni entree de menu, ni onglet, ni lien" }, adresse_changee: true, pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "NAVIGATION_SANS_ACTE"), attendu: "NAVIGATION_SANS_ACTE : le geste decide, pas l adresse" },
+    // Et l inverse doit se TAIRE : un pas qui change l adresse est la regle.
+    { nom: "un PAS qui change l adresse (la regle meme)", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], geste_juge: "bon.tor", acte_de_navigation: { oui: false, pourquoi: "geste ordinaire" }, adresse_changee: true, pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => !r.constats.some((c) => c.gravite === "DIVERGENT"), attendu: "AUCUN divergent : l adresse est un effet, pas la forme" },
     { nom: "l ecran qui ECRIT AU MONTAGE, joue sans motif", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("kontrolle-vorbereiten", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", preuve: [] })] }, veut: (r) => r.constats.some((c) => c.code === "ECRIT_AU_MONTAGE_JOUE"), attendu: "ECRIT_AU_MONTAGE_JOUE" },
     { nom: "bilanz prouve sans ses ancres propres", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bilanz-listen", { mesuree_a_l_ecran: true, forme: "OUVERTE_A_L_ARRIVEE", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERTE_A_L_ARRIVEE", ancres_propres_avant: ["bilanz.tor"], nouvelles: [], pas: [] }] })] }, veut: (r) => r.constats.some((c) => c.code === "BILANZ_SANS_SES_ANCRES"), attendu: "BILANZ_SANS_SES_ANCRES (le registre a raison : c est le PROFIL qu il faut regarder)" },
     { nom: "une passe SANS provenance", d: { porte_3: {}, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "PROVENANCE_ABSENTE" && c.gravite === "NON_VERIFIABLE"), attendu: "PROVENANCE_ABSENTE, et NON_VERIFIABLE et non DIVERGENT" },
     { nom: "une passe qui ne nomme pas son hash JOUE", d: { porte_3: { paquet_servi: { ...provenanceOk, hash_joue: null } }, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "HASH_JOUE_ABSENT"), attendu: "HASH_JOUE_ABSENT" },
+    // LA DESCENTE NE DOIT PAS ECHAPPER AU CRIBLE : le clic a porte sur
+    // `descendu_vers`, pas sur `anker`.
+    { nom: "une DESCENTE vers un bouton d execution", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", descendu_vers: "bon.tor-senden", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "VERBE_EXECUTION_CLIQUE"), attendu: "VERBE_EXECUTION_CLIQUE malgre la descente" },
     { nom: "un echec SANS cause nommee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false })] }, veut: (r) => r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "ECHEC_SANS_CAUSE" },
   ];
   console.log(`### AUTOCONTROLE DU JUGE · ${cas.length} cas fabriques\n`);

@@ -268,9 +268,13 @@ const ALLE = Object.values(DATEIEN).flatMap((d) => (d && d.gesten) || []);
 const PROSA = prosaGesten();
 
 describe("LAUF 4 · K6 · la source en prose des jours 8 à 14", () => {
-  it("① le Drehbuch v3 porte 87, 49, 52, 57, 48, 46 et 59 gestes en prose, 398 en tout", () => {
-    for (const tag of TAGE) expect([...PROSA.values()].filter((p) => p.tag === tag).length, tag).toBe(PROSA_ZAHL[tag]);
-    expect(PROSA.size).toBe(398);
+  it("① le Drehbuch v3 porte au moins 87, 49, 52, 57, 48, 46 et 59 gestes en prose, 398 en tout", () => {
+    // Plancher, jamais égalité (décision de la coordination du 13.10) : un
+    // littéral qui rougirait si DREHBUCH-14-TAGE.json gagnait une phrase
+    // serait un artefact en retard pour rien — seul un RECUL (une phrase
+    // perdue) doit rougir ici.
+    for (const tag of TAGE) expect([...PROSA.values()].filter((p) => p.tag === tag).length, tag).toBeGreaterThanOrEqual(PROSA_ZAHL[tag]);
+    expect(PROSA.size).toBeGreaterThanOrEqual(398);
   });
 });
 

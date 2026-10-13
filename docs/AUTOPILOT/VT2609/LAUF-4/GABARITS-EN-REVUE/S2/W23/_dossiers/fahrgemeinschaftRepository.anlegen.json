@@ -1,0 +1,296 @@
+{
+ "tor": "fahrgemeinschaftRepository.anlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.anlegen (src/modules/fahrgemeinschaft/repository.js:116)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "datum": 5,
+  "baustelle": 5,
+  "abfahrtOrt": 5,
+  "abfahrtZeit": 5,
+  "zielOrt": 4,
+  "fahrerId": 5,
+  "fahrerName": 5,
+  "fahrzeugId": 5,
+  "privatAuto": 5,
+  "plaetze": 5,
+  "mehrfahrzeugGrund": 5,
+  "fahrzeuge": 5,
+  "fuehrerscheine": 5,
+  "rolle": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "master: verlauf",
+  "fahrgemeinschaft: glocke",
+  "qm: fahrgemeinschaft",
+  "gf: fahrgemeinschaft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle",
+  "akteur": {
+   "profil": "fahrgemeinschaft",
+   "konto": "p-rolle-fahrgemeinschaft"
+  },
+  "eingabe": {
+   "datum": "2026-11-29",
+   "baustelle": "VT2609-B05 Darmstadt",
+   "abfahrtOrt": "Rheinstr. 5, 64293 Darmstadt",
+   "abfahrtZeit": "06:00",
+   "zielOrt": "Am Hauptbahnhof 20, 64293 Darmstadt",
+   "fahrerId": "m01",
+   "fahrerName": "Jonas Weber",
+   "fahrzeugId": "vt2609-fz-05",
+   "privatAuto": false,
+   "plaetze": 8,
+   "mehrfahrzeugGrund": "",
+   "fahrzeuge": "{liste du Fuhrpark VT2609}",
+   "fuehrerscheine": "{table des permis du Fuhrpark}",
+   "rolle": "fahrgemeinschaft",
+   "akteur": "Nils Broder",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:fahrgemeinschaft"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Nils Broder : une Fahrt manuelle neuve (conducteur, véhicule, places, passagers vides) dans state:fahrgemeinschaft (fahrgemeinschaftRepository.anlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.anlegen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "abfahrtOrt",
+    "abfahrtZeit",
+    "zielOrt",
+    "fahrerId",
+    "fahrerName",
+    "fahrzeugId",
+    "privatAuto",
+    "plaetze",
+    "mehrfahrzeugGrund",
+    "fahrzeuge",
+    "fuehrerscheine",
+    "rolle",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.anlegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "abfahrtOrt",
+    "abfahrtZeit",
+    "zielOrt",
+    "fahrerId",
+    "fahrerName",
+    "fahrzeugId",
+    "privatAuto",
+    "plaetze",
+    "mehrfahrzeugGrund",
+    "fahrzeuge",
+    "fuehrerscheine",
+    "rolle",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.anlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "abfahrtOrt",
+    "abfahrtZeit",
+    "fahrerId",
+    "fahrerName",
+    "fahrzeugId",
+    "privatAuto",
+    "plaetze",
+    "mehrfahrzeugGrund",
+    "fahrzeuge",
+    "fuehrerscheine",
+    "rolle",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.anlegen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "abfahrtOrt",
+    "abfahrtZeit",
+    "zielOrt",
+    "fahrerId",
+    "fahrerName",
+    "fahrzeugId",
+    "privatAuto",
+    "plaetze",
+    "mehrfahrzeugGrund",
+    "fahrzeuge",
+    "fuehrerscheine",
+    "rolle",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.anlegen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "abfahrtOrt",
+    "abfahrtZeit",
+    "zielOrt",
+    "fahrerId",
+    "fahrerName",
+    "fahrzeugId",
+    "privatAuto",
+    "plaetze",
+    "mehrfahrzeugGrund",
+    "fahrzeuge",
+    "fuehrerscheine",
+    "rolle",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|fahrgemeinschaft|funktion|fg-fahrt-anlegen#v3",
+   "rezept": {
+    "familie": "be/fahrgemeinschaft-1.mjs",
+    "anker": [
+     "fg-fahrt-anlegen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Fahrten › + Fahrt anlegen (manuelle)"
+   }
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|fahrt-anlegen-refus|B04-0512#stoerung",
+   "rezept": {
+    "familie": "fahrt-anlegen-refus",
+    "anker": [
+     "fg.reiter-fahrten"
+    ]
+   },
+   "eingabe": {
+    "baustelle": "VT2609-B04 Saarbrücken",
+    "datum": "2026-12-05",
+    "uhrzeit": "06:00",
+    "fahrer": "M13 (SB-VT 2604)",
+    "mitfahrer": "M12"
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+   "rezept": {
+    "familie": "fg-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2027-01-04",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
+    "abfahrtZeit": "05:00",
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
+    "mehrfahrzeugGrund": "",
+    "rolle": "fahrgemeinschaft",
+    "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
+   }
+  },
+  {
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-05#woche3",
+   "rezept": {
+    "familie": "fahrt-anlegen",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-fahrt-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-fahrt-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "fg-fahrt-anlegen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2027-01-05",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
+    "abfahrtZeit": "05:00",
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
+    "mehrfahrzeugGrund": "",
+    "rolle": "fahrgemeinschaft",
+    "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "fahrgemeinschaft",
+   "funktion": "Fahrten › + Fahrt anlegen (manuelle)",
+   "input": "Écran Fahrten, formulaire (baustelle, abfahrtOrt/Zeit, zielOrt, fahrer, fahrzeug, plätze, mehrfahrzeugGrund). Porte fahrgemeinschaftRepository.anlege…",
+   "anker": "fg-fahrt-anlegen",
+   "szenario": "BE|fahrgemeinschaft|fg-fahrt-anlegen"
+  }
+ ]
+}

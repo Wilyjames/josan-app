@@ -5249,7 +5249,7 @@
     "anker": [
      "sakra-mappe-dokument-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\components\\SakraMappe.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geoeffnet : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe) »"
+    "quelle": "ancre relevée dans le code : src/components/SakraMappe.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geoeffnet : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe) »"
    },
    "funktion": [
     "U|sakra-mappe|sm-r4",
@@ -5338,7 +5338,7 @@
     "anker": [
      "sakra-mappe-dokument-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\components\\SakraMappe.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geoeffnet : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe) »"
+    "quelle": "ancre relevée dans le code : src/components/SakraMappe.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geoeffnet : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe) »"
    },
    "funktion": [
     "U|sakra-mappe|sm-r4",
@@ -5413,7 +5413,7 @@
     "anker": [
      "sakra-mappe-dokument-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\components\\SakraMappe.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geoeffnet : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe) »"
+    "quelle": "ancre relevée dans le code : src/components/SakraMappe.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geoeffnet : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe) »"
    },
    "funktion": [
     "U|sakra-mappe|sm-r4",
@@ -5493,7 +5493,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -5642,7 +5642,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -5736,7 +5736,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -5842,7 +5842,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -6314,7 +6314,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\dateien\\components\\DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -6404,7 +6404,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\dateien\\components\\DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -6508,7 +6508,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\dateien\\components\\DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -6677,7 +6677,7 @@
     "anker": [
      "mlv-neu-buchen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\material\\components\\MaterialLageVerbrauch.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchBuchen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialLageVerbrauch.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchBuchen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch »"
    }
   },
   {
@@ -6761,7 +6761,7 @@
     "anker": [
      "mlv-neu-buchen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\material\\components\\MaterialLageVerbrauch.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchBuchen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialLageVerbrauch.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchBuchen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch »"
    },
    "nach": [
     "2026-11-27|material|passage|materialRepository.verbrauchBuchen#kontrolle"
@@ -6860,7 +6860,7 @@
     "anker": [
      "mlv-neu-buchen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\material\\components\\MaterialLageVerbrauch.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchBuchen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch »"
+    "quelle": "ancre relevée dans le code : src/modules/material/components/MaterialLageVerbrauch.jsx:379 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.verbrauchBuchen : ansicht « material », chemin « Material › Material-Lage mit Verbrauch »"
    },
    "nach": [
     "2026-11-27|material|passage|materialRepository.verbrauchBuchen#kontrolle"
@@ -8130,7 +8130,7 @@
     "anker": [
      "woerterbuch-annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
    }
   },
   {
@@ -8204,7 +8204,7 @@
     "anker": [
      "woerterbuch-annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.annehmen#kontrolle"
@@ -8293,7 +8293,7 @@
     "anker": [
      "woerterbuch-annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.annehmen#kontrolle"
@@ -9740,7 +9740,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\unterkunft\\components\\UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -9817,7 +9817,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\unterkunft\\components\\UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -9909,7 +9909,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\unterkunft\\components\\UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -11437,7 +11437,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\verwaltung\\components\\VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -11523,7 +11523,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\verwaltung\\components\\VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -11624,7 +11624,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\verwaltung\\components\\VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -12127,7 +12127,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:857 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:857 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -12230,7 +12230,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:857 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:857 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
@@ -12336,7 +12336,7 @@
     "anker": [
      "ze-nach-plan"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:857 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:857 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlan : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
@@ -12605,7 +12605,7 @@
     "anker": [
      "sakra-mappe-dokument-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\components\\SakraMappe.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geoeffnet : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe) »"
+    "quelle": "ancre relevée dans le code : src/components/SakraMappe.jsx:430 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.geoeffnet : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument (ouverture depuis la Mappe) »"
    },
    "funktion": [
     "U|sakra-mappe|sm-r4",
@@ -12847,7 +12847,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\dateien\\components\\DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",
@@ -12933,7 +12933,7 @@
     "anker": [
      "woerterbuch-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
    }
   },
   {
@@ -13009,7 +13009,7 @@
     "anker": [
      "woerterbuch-annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.annehmen#kontrolle"
@@ -13099,7 +13099,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "entscheidung",
@@ -13309,7 +13309,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "entscheidung",
@@ -13363,7 +13363,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ziele",
@@ -13575,7 +13575,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ziele",
@@ -16768,7 +16768,7 @@
     "anker": [
      "woerterbuch-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
    }
   },
   {
@@ -17022,7 +17022,7 @@
     "anker": [
      "woerterbuch-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
    },
    "nach": [
     "2026-11-27|master|ohne-grund|woerterbuchRepository.ablehnen#kontrolle"
@@ -17100,7 +17100,7 @@
     "anker": [
      "woerterbuch-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.ablehnen#kontrolle"
@@ -17194,7 +17194,7 @@
     "anker": [
      "woerterbuch-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:73 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.ablehnen : ansicht « assistent », chemin « Assistent › Wörterbuch › Ablehnen (motif) »"
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.ablehnen#kontrolle"
@@ -19135,7 +19135,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.kastenNachPlanZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-27|einsatzleiter|passage|zeitbefundRepository.kastenNachPlan#kontrolle"
@@ -19215,7 +19215,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -19301,7 +19301,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle"
@@ -19402,7 +19402,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle"
@@ -19480,7 +19480,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -19557,7 +19557,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle"
@@ -19657,7 +19657,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizierungZuruecknehmen#kontrolle"
@@ -21366,7 +21366,7 @@
     "anker": [
      "woerterbuch-annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/WoerterbuchSchirm.jsx:63 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche woerterbuchRepository.annehmen : ansicht « assistent », chemin « Assistent › Wörterbuch › Annehmen »"
    },
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.annehmen#kontrolle"
@@ -21697,7 +21697,7 @@
     "anker": [
      "unterkunft.uebersicht.nachfassen.geste"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\unterkunft\\components\\UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
    },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
@@ -21907,7 +21907,7 @@
     "anker": [
      "verwaltung-urlaubskonto-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\verwaltung\\components\\VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
@@ -22660,7 +22660,7 @@
     "anker": [
      "lnw.schirm"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnwTab.jsx:387 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.nachfuehren : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Vorbereitung anlegen »"
    },
    "funktion": [
     "U|baustellen-checkliste|baustellen-checkliste-r7",
@@ -22793,7 +22793,7 @@
     "anker": [
      "dokument.unterschrift-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\dateien\\components\\DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/DokumentAnsicht.jsx:1513 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.unterschreiben : ansicht « ma », chemin « Mitarbeiter › Heute › Dokument › Unterschrift speichern »"
    },
    "funktion": [
     "U|ma-dokument|mad-r1",

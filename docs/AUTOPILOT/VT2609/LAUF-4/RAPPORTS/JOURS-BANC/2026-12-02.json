@@ -24,93 +24,91 @@
   },
   "gespielt": 194,
   "summe": {
-    "FEHLER": 6,
-    "PASS": 62,
-    "MONDE": 38,
-    "FAIL": 65,
-    "NICHT_SPIELBAR": 23
+    "FAIL": 83,
+    "PASS": 66,
+    "NICHT_SPIELBAR": 23,
+    "MONDE": 22
   },
   "dauer": {
-    "aufbau_ms": 52,
-    "gesten_ms": 20800,
-    "gesamt_ms": 20852
+    "aufbau_ms": 76,
+    "gesten_ms": 41225,
+    "gesamt_ms": 41301
   },
   "klassen": {
-    "FEHLER": 6,
-    "MONDE": 38,
-    "FAIL": 65,
-    "NICHT_SPIELBAR": 23
+    "FAIL": 83,
+    "NICHT_SPIELBAR": 23,
+    "MONDE": 22
   },
   "ecarts": [
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M07-B07-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M10-B03-0600#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 676 → 677 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 676 → 677 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 678 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 678 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 679 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 679 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M07-B07-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 679 → 680 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 679 → 680 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M10-B03-0600#v3",
       "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 680 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 680 → 681 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M02#v3",
@@ -215,14 +213,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "86 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 15 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)"
+      "zitat": "162 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 17 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
       "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-02|mitarbeiter|material-nicht-erhalten-wiederholt|B07-signal-M04#stoerung",
@@ -236,7 +234,7 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
@@ -257,63 +255,35 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : ungelesen, gelesen)"
+      "zitat": "17 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "86 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)"
+      "zitat": "162 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "10 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe, verlust, schaden, rueckgabe)"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|chat-gruppe|M03-B01#v3",
-      "tor": "chatRepository.senden",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|chat-antwort|M03-B01#v3",
-      "tor": "chatRepository.senden",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "11 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe)"
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-privat|M03-B01#v3",
       "tor": "chatRepository.senden",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|chat-bearbeiten|M03-B01#v3",
-      "tor": "chatRepository.nachrichtBearbeiten",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|chat-loeschen|M03-B01#v3",
-      "tor": "chatRepository.nachrichtZuruecknehmen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M01#v3",
       "tor": "verwaltungRepository.schulungSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (aucune Schicht de Jonas Weber le 2026-12-02 au plan)"
     },
     {
       "id": "2026-12-02|kraftstoff|anfrage-ablehnen|nr28#v3",
@@ -327,56 +297,56 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M06#v3",
       "tor": "verwaltungRepository.schulungSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (aucune Schicht de Andrei Popescu le 2026-12-02 au plan)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M11#v3",
       "tor": "verwaltungRepository.schulungSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (aucune Schicht de Sarah Collins le 2026-12-02 au plan)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M13#v3",
       "tor": "verwaltungRepository.schulungSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (aucune Schicht de Piotr Zieliński le 2026-12-02 au plan)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M14#v3",
       "tor": "verwaltungRepository.schulungSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (aucune Schicht de Stefan Huber le 2026-12-02 au plan)"
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M15#v3",
       "tor": "verwaltungRepository.schulungSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (aucune Schicht de Burak Şahin le 2026-12-02 au plan)"
     },
     {
       "id": "2026-12-02|verwaltung|dokument-regel-lesen|M06#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+      "zitat": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : offen) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
       "tor": "chatRepository.nachrichtBearbeiten",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "refus attendu pour « délai de 30 minutes dépassé : la modification est refusée et le dit », obtenu « fensterAbgelaufen »"
     },
     {
       "id": "2026-12-02|qm|nk-bewerten|M08#v3",
@@ -402,9 +372,9 @@
     {
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M02#v3",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "aucune demande de Emre Kaya au registre des absences (12 en tout)"
     },
     {
       "id": "2026-12-02|qm|nk-schliessen-zu-frueh|M08#v3",
@@ -418,21 +388,21 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
     },
     {
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M09#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
     },
     {
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M12#v3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+      "zitat": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
     },
     {
       "id": "2026-12-02|qm|nk-massnahme|M08#v3",
@@ -486,9 +456,9 @@
     {
       "id": "2026-12-02|einsatzleiter|zelle-dokument-refus|M06#v3",
       "tor": "planungRepository.writeWeekZusammengefuehrt",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'eingabe ne se construit pas : index.includes is not a function"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-02|einsatzleiter|bett-konflikt|U03#v3",
@@ -593,7 +563,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Jonas Weber le 2026-12-02 au plan"
     },
     {
       "id": "2026-12-02|k10-material-refus-assistent-planungrepository-writeweekzusammengefue#deckung",
@@ -607,35 +577,35 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Andrei Popescu le 2026-12-02 au plan"
     },
     {
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M11#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Sarah Collins le 2026-12-02 au plan"
     },
     {
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M13#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Piotr Zieliński le 2026-12-02 au plan"
     },
     {
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M14#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Stefan Huber le 2026-12-02 au plan"
     },
     {
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M15#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Burak Şahin le 2026-12-02 au plan"
     },
     {
       "id": "2026-12-02|k10-statistiker-refus-lohn#deckung",
@@ -649,7 +619,7 @@
       "tor": "bueroRepository.monatPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff, vorschuss-genehmigt))"
+      "zitat": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
@@ -754,35 +724,35 @@
       "tor": "kettenRepository.vorbereiten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (86 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (164 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
       "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M04-B07-0600#v3",
       "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M05-B01-0600#v3",
       "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M07-B07-0600#v3",
       "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle",
@@ -892,9 +862,9 @@
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M10-B03-0600#v3",
       "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
+      "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
       "id": "2026-12-02|gf|veraltet|kettenRepository.abbrechen#kontrolle",
@@ -999,11 +969,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 65,
+    "A": 83,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 38,
-    "OFFEN": 97
+    "I": 0,
+    "M": 22,
+    "OFFEN": 101
   }
 }

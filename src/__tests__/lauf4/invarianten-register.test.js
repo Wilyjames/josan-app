@@ -35,10 +35,15 @@ const zeilen = (datei) => {
 const zeilenZahl = (datei) => zeilen(datei).length;
 
 describe("LAUF 4 · le registre des invariants", () => {
-  it("se lit, et porte vingt invariants nommés une seule fois", () => {
+  // PLAN_TAG (13.10) : « vingt » était un compte figé, redondant avec le
+  // test « le registre et le moteur se recouvrent exactement » plus bas
+  // (ligne ~116), qui compare le registre à l'ENSEMBLE des prüfungen du
+  // moteur sans aucun littéral — s'il y a jamais 21 invariants, c'est LUI
+  // qui le prouve, pas un chiffre qu'il faudrait recaler ici en double.
+  it("se lit, et porte ses invariants nommés une seule fois chacun", () => {
     expect(existsSync(REGISTER_PFAD)).toBe(true);
     expect(Array.isArray(REG.invarianten)).toBe(true);
-    expect(REG.invarianten.length).toBe(20);
+    expect(REG.invarianten.length).toBeGreaterThan(0);
     const ids = REG.invarianten.map((i) => i.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^[A-Z0-9]+(-[A-Z0-9]+)*$/);

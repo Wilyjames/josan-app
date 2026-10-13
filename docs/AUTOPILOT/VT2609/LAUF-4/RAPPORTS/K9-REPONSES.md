@@ -419,3 +419,25 @@ En comptant le § 11, je suis tombé sur la vraie cause, et elle est chez moi.
 Le juge refuse aussi `ohne` posé avec `wert` ou `zustand` sur le même lecteur : dire « rien de cela » et « ceci » à la fois ne se joue pas, et le refus propose d'écrire deux lecteurs.
 
 **Personne ne s'en sert encore, et le compte du juge est donc à zéro.** Les 362 sont écrits en `zustand` dans des fichiers qui ne sont pas de mon lot. La clef est là, benchée, documentée ; la réécriture est la vôtre, ou donnez-moi le feu vert écrit et je la fais. Pour les 275 identiques, il faudra en plus dire **ce qui identifie « ce geste »** dans la cloche : la phrase ne le dit pas, et je ne le devinerai pas.
+
+## 13. Les mêmes mesures, sur le train 10
+
+Les paragraphes 10 à 12 ont été mesurés sur le train 7. Le train 10 (`5f81b9dcb`, 103 commits, 34 familles au catalogue) est intégré sans conflit, et voici les mêmes relevés dessus. Les deux sont datés : un chiffre sans son train ne veut rien dire.
+
+| Ce qui est mesuré | Train 7 | Train 10 |
+|---|---|---|
+| Juge, 28 jours, gestes | 7 279 | 7 279 |
+| dont jouables pour de bon | 2 751 | **3 169** |
+| dont jouables à blanc seulement | 0 | **274** |
+| à reprendre | 3 121 | **2 541** |
+| fautes de schéma | 0 | 0 |
+| Noms d'écran, jugés par `schirmAdresse` | 15 135, 732 refusés | **18 137, 204 refusés** |
+| Commandes sans question jouées / visées | 7 / 2 | 7 / 2 |
+| États écrits en phrase, comptés par le juge | 955 | **934** |
+| dont des absences | 362 | **345** |
+| dont « aucun avis de ce geste » | 275 | **259** |
+| Phrases littéralement dans la source de l'app | 106 | 106 |
+
+Rien de ce que les paragraphes 10 à 12 affirment ne change : la loi des commandes sans question trouve toujours sept gestes conformes et deux essais interdits, et les absences restent plus d'une phrase sur trois, dont plus des trois quarts la même sur la cloche.
+
+**Une leçon de méthode, et elle est à moi.** Mes bancs recopiaient ces nombres, donc ils sont devenus faux au train 10 sans que rien n'ait cassé : 188 gestes écartés au train 7, 209 au train 10, et deux épreuves au rouge pour cette seule raison. Ils tiennent maintenant l'**identité** (le compte du juge vaut celui du Drehbuch moins les gestes écartés avec motif, et le juge est recompté indépendamment du juge), les **proportions**, et le **fait** indépendant du train (aucun `zustand` n'emploie le vocabulaire des états). Les nombres du jour vivent dans ce document et dans le tableau, datés, et non dans une assertion.

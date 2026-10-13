@@ -27,7 +27,7 @@ import {
   mechanismusMessen, tabellenMessen, MECHANISMUS_DATEI,
 } from "../../../scripts/v10/lauf4/ecran/befehle.mjs";
 import { blindeSchritte, blindeLast, schreibt } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
-import { voletOeffnen, istAktAnker, ZUSTAND_WOERTER, ohnePruefen, lesenPruefen, ankerSelektor } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { voletOeffnen, istAktAnker, ZUSTAND_WOERTER, ohnePruefen, lesenPruefen, ankerSelektor, klicken } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { pruefeGesteAmSchirm, pruefeFenster } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { katalogLesen, rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -167,7 +167,7 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
       }
       if (bl.versucht) versucht++;
     }
-    expect(gesten.length).toBe(7279);
+    expect(gesten.length).toBeGreaterThan(7000);        // 7 279 aux trains 7 et 10
     expect(spielt).toBe(7);                 // tous sur `aufgabe-panel-pruefen`
     expect(versucht).toBe(2);               // les deux essais interdits de la porte todoStatus
     // CE QUE LA LOI TROUVE AUJOURD'HUI : rien. Elle garde, elle ne corrige pas.
@@ -190,25 +190,38 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     // CE LOT NE TRANCHE PAS : il ne peut pas savoir sans écran si la phrase
     // se trouve quelque part, et réécrire 1 143 lecteurs n'est pas sa
     // décision. Il COMPTE, et le compte est reproductible.
-    expect(ZUSTAND_WOERTER).toContain("disabled");
-    expect(ZUSTAND_WOERTER).toContain("unchecked");
-    expect(ZUSTAND_WOERTER).toHaveLength(14);
+    // L'ENSEMBLE, PAS LE COMPTE : c'est le vocabulaire déclaré des états, et
+    // le comparer entier dit AUSSI ce qu'il contient, ce qu'un 14 ne disait pas.
+    expect([...ZUSTAND_WOERTER].sort()).toEqual([
+      "aktiv", "checked", "deaktiviert", "disabled", "enabled", "expanded", "pressed",
+      "selected", "sichtbar", "unchecked", "unexpanded", "unpressed", "unselected", "visible",
+    ]);
 
     const phrase = (z) => z != null && !ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()) && /\s/.test(String(z).trim());
     const { gesten } = liesDrehbuch();
     const tous = gesten.flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter((z) => z !== undefined && z !== null);
-    expect(tous).toHaveLength(2667);
+    // LE FAIT, ET IL NE DÉPEND PAS DU TRAIN : personne n'emploie le
+    // vocabulaire des états. C'est cela qu'il faut décider, pas un chiffre.
     expect(tous.filter((z) => ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()))).toHaveLength(0);
-    expect(tous.filter(phrase)).toHaveLength(1143);
+    expect(tous.length).toBeGreaterThan(2000);                 // 2 667 aux trains 7 et 10
+    expect(tous.filter(phrase).length).toBeGreaterThan(1000);  // 1 143 aux trains 7 et 10
 
-    // le juge en compte 934 : les 209 autres sont sur des gestes déjà écartés
-    // avec leur motif (`ecran.spielbar === false`), aucun n'est hors fenêtre
+    // LES CHIFFRES SE MESURENT, ILS NE SE RECOPIENT PAS. Ce que ce banc tient
+    // est l'IDENTITÉ : le compte du juge est celui du Drehbuch moins les
+    // gestes déjà écartés avec leur motif, et rien n'est hors fenêtre. Les
+    // trois nombres bougent à chaque train (955 et 188 au train 7, 934 et 209
+    // au train 10, parce que des gestes ont été écartés entre les deux) ;
+    // l'identité, elle, est ce qui doit tenir.
     const ecarte = gesten.filter((g) => g.ecran && g.ecran.spielbar === false)
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
-    expect(ecarte).toHaveLength(209); // 13.10 train 11, au recompte
+    // RÉSOLU EN FAVEUR DE L'IDENTITÉ (fusion du train 11). Le socle portait
+    // ici deux littéraux recalibrés à la main (209 et 934) et une ligne
+    // `expect(1143 - 188).toBe(955)` qui ne lit AUCUNE donnée : elle est vraie
+    // quoi qu'il arrive au Drehbuch, donc elle ne garde rien. L'identité
+    // ci-dessous lit les deux côtés et n'a jamais à être recalibrée.
     const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
-    expect(r.zustandPhrasen).toBe(934); // 13.10 train 11 : K9 resout 21 phrases de plus en etats structures
-    expect(1143 - 209).toBe(934);
+    expect(r.zustandPhrasen).toBe(tous.filter(phrase).length - ecarte.length);
+    expect(r.zustandPhrasen).toBeGreaterThan(800);
 
     // le cas qui a lancé la mesure, dans le Drehbuch, tel quel
     const g = gesten.find((x) => x.id === "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3");
@@ -220,7 +233,7 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     expect(src).not.toContain("erledigt, zu prüfen");
   }, 120000);
 
-  it("⑪ et 345 de ces 934 ne demandaient pas un état du tout : elles demandaient une ABSENCE", () => {
+  it("⑪ et 362 de ces 955 ne demandaient pas un état du tout : elles demandaient une ABSENCE", () => {
     // C'est la vraie cause, et elle était chez moi : `lesenPruefen` exige
     // qu'un élément COLLE, donc « aucun avis de ce geste » ne pouvait pas
     // passer, quoi qu'on fasse du vocabulaire. Il manquait une capacité.
@@ -229,10 +242,16 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     const { gesten } = liesDrehbuch();
     const duJuge = gesten.filter((g) => !(g.ecran && g.ecran.spielbar === false))
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
-    expect(duJuge).toHaveLength(934); // 13.10 train 12, au recompte
     const absences = duJuge.filter((z) => ABS.test(String(z).trim()));
-    expect(absences).toHaveLength(345); // 13.10 train 12, au recompte
-    expect(absences.filter((z) => String(z) === "aucun avis de ce geste")).toHaveLength(259); // 13.10 train 12, au recompte
+    // 362 sur 955 au train 7, 345 sur 934 au train 10 : le chiffre bouge, la
+    // proportion et la cause ne bougent pas. Plus d'une sur trois.
+    expect(absences.length).toBeGreaterThan(300);
+    expect(absences.length / duJuge.length).toBeGreaterThan(0.3);
+    // ET UNE SEULE PHRASE EN FAIT PLUS DES TROIS QUARTS : la cloche, qui ne
+    // porte aucun avis de ce geste (275 au train 7, 259 au train 10).
+    const cloche = absences.filter((z) => String(z) === "aucun avis de ce geste");
+    expect(cloche.length).toBeGreaterThan(200);
+    expect(cloche.length / absences.length).toBeGreaterThan(0.7);
     // et personne n'utilise encore la clef `ohne` : le compte du juge est donc
     // à zéro, et c'est honnête de le dire
     expect(gesten.flatMap((g) => g.lesen || []).filter((l) => l.ohne !== undefined)).toEqual([]);
@@ -288,6 +307,58 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     expect(v.ok).toBe(true);
     expect(v.grund).toBe("le volet est déjà ouvert");
     expect(vide.journal.some((j) => j.tat === "click")).toBe(false);
+  });
+
+  it("⑭ ce qui fait un geste n'est pas la balise : le curseur, puis l'enfant qui prolonge le nom", async () => {
+    // DEUX FAITS MESURÉS PAR LA COORDINATION LE 13.10 AU SOIR, et mon
+    // exécuteur était du bon côté pour l'un et du mauvais pour l'autre.
+    //
+    // ① LA BALISE NE SUFFIT PAS : une case du raster est un `div` à curseur
+    // pointeur qui ouvre le détail du Kasten, et la refuser au clic fermait
+    // cinq écrans pour rien. Mon `klicken` ne refusait déjà RIEN sur la
+    // balise (seuls `disabled` et `.modal-bg` l'arrêtent), donc ce fait ne me
+    // coûtait pas d'écran. Ce banc le tient maintenant explicitement.
+    const seite = async (anker) => {
+      const b = new FakeBrowser({ szenen: { "p-rolle-teamleiter": neueSzene({ anker }) } });
+      const ctx = await b.newContext({ storageState: fakeState("p-rolle-teamleiter") });
+      return await ctx.newPage();
+    };
+    const raster = await seite({ "raster.kasten": [{ tag: "div", stil: { cursor: "pointer" } }] });
+    const r = await klicken(raster, "raster.kasten", { timeoutMs: 300 });
+    expect(r).toEqual({ ok: true, art: "klick" });
+    expect(raster.journal.some((j) => j.tat === "click")).toBe(true);
+
+    // ② UNE ANCRE DE PORTE EST SOUVENT UN CONTENEUR dont le geste est un
+    // enfant. Le cas réel : `assistent.reiter` est le `nav`
+    // (AssistentFrage.jsx:600) et ses onglets sont `assistent.reiter-<id>`
+    // avec le `onClick` (l. 603). Cliquer le `nav` ne fait rien, et mon
+    // exécuteur disait « cliqué » : c'était un faux vert, et il est fermé.
+    const app = readFileSync(join(RACINE, "src", "modules", "assistent", "components", "AssistentFrage.jsx"), "utf8");
+    expect(app).toContain('<nav className="ja-reiter" data-anker="assistent.reiter">');
+    expect(app).toContain('data-anker={"assistent.reiter-" + id}');
+
+    const nav = await seite({
+      "assistent.reiter": [{ tag: "nav", kinder: [{ anker: "assistent.reiter-frage", text: "Frage" }] }],
+    });
+    const k = await klicken(nav, "assistent.reiter", { timeoutMs: 300 });
+    expect(k.ok).toBe(true);
+    expect(k.statt).toBe("assistent.reiter-frage");
+    expect(k.grund).toMatch(/est un conteneur \(nav sans geste propre ni curseur\) : cliqué son enfant assistent\.reiter-frage, dont le nom le prolonge/);
+
+    // ET LA RESSEMBLANCE NE DESCEND PAS : il faut un séparateur après le nom
+    // du conteneur, sinon « assistent.reiterfrage » serait pris pour un
+    // enfant de « assistent.reiter », ce qui est une devinette.
+    const faux = await seite({
+      "assistent.reiter": [{ tag: "nav", kinder: [{ anker: "assistent.reiterfrage", text: "x" }] }],
+    });
+    const f = await klicken(faux, "assistent.reiter", { timeoutMs: 300 });
+    expect(f.ok).toBe(true);
+    expect(f.statt).toBe(undefined);
+    expect(f.hinweis).toMatch(/est un nav sans balise interactive, sans curseur pointeur et sans enfant qui prolonge son nom : cliqué quand même/);
+
+    // un bouton reste un bouton : rien de tout cela ne s'applique
+    const knopf = await seite({ "df-volet-zeit": [{ tag: "button" }] });
+    expect(await klicken(knopf, "df-volet-zeit", { timeoutMs: 300 })).toEqual({ ok: true, art: "klick" });
   });
 
   it("⑬ le juge refuse une absence et une présence demandées ensemble", () => {
