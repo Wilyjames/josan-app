@@ -698,6 +698,26 @@ antérieurs, pas sur la tête. La formule à retenir : LE GÉNÉRATEUR EST À JO
 SORTIE NON. Un rouge d'artefact n'est pas un rouge de code, et les deux se lisent
 pareil.
 
+**CELUI QUI AGIT LIT LA TÊTE ; CELUI QUI DÉPÊCHE NOMME CE QU'IL VEUT, JAMAIS OÙ
+ÇA SE TROUVE.** C'est la règle qui remplace « relire plus souvent », après qu'un
+quatrième hash périmé a montré que même la granularité du MESSAGE est trop
+grossière : une tête lue à l'instant peut bouger avant que le destinataire ne
+lise. Donc un hash ne se donne plus comme un FAIT mais comme une INDICATION À
+VÉRIFIER, et la vérification appartient à celui qui agit. Les fenêtres qui le
+faisaient déjà avaient raison contre les dépêches qu'elles recevaient.
+
+**UNE PRÉCONDITION N'EST PAS UNE CAUSE, ET UNE LISTE À QUATRE ENTRÉES SE CÂBLE À
+QUATRE.** Cas mesuré sur la conception de ce dossier même : un garde de
+jugeabilité avait été spécifié avec QUATRE causes, dont « le banc n'a pas rejoué,
+la preuve porte une tête antérieure ». Prise pour une cause, elle est vraie de
+352 lignes sur 424, et le garde en aurait déclaré 352 non jugeables là où il n'y
+en a que 212 — les 129 autres n'ayant bougé que sur l'ATTENDU gardent une preuve
+valable. La tête antérieure est le DÉCLENCHEUR du test, pas son verdict. Les
+causes réelles sont donc TROIS : l'entrée a bougé, la sortie n'est pas
+régénérée, l'attendu porte une accolade non interpolée. Une entrée de liste qui
+n'est pas une cause se câble quand même, parce qu'une liste à quatre entrées se
+câble à quatre.
+
 **UN HASH SE RELIT ENTRE DEUX MESSAGES DU MÊME TOUR, PAS SEULEMENT AVANT CHAQUE
 DÉPÊCHE.** Quatrième hash périmé d'une même nuit, et son autrice le requalifie
 elle même de faute de méthode et non d'accident : elle lisait `origin` avant
