@@ -3084,7 +3084,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "délai de 30 minutes dépassé : la modification est refusée et le dit"
+    "motif": "fensterAbgelaufen"
    },
    "lesen": [
     {
