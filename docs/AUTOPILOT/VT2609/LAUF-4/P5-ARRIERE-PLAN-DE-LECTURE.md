@@ -506,6 +506,19 @@ exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de 
 SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
 « lots repris ailleurs ».
 
+**UN LOT QUI AMÉLIORE UNE MESURE DOIT PRÉVENIR LE LOT QUI TIENT LE RELEVÉ.** Un
+rouge qui dit « relance l'instrument » n'est pas un défaut, c'est un BÉNÉFICE
+qui attend d'être inscrit, et seul celui qui tient l'instrument peut l'inscrire.
+Cas mesuré : les nouveaux gabarits d'une fenêtre rendent neuf gestes jouables,
+3 169 vers 3 178, et les fautifs tombent de 2 541 à 2 532 ; son banc rougit donc
+en disant que le tableau est en retard, alors que rien n'est cassé. Mais le
+tableau et son générateur appartiennent à une AUTRE fenêtre. Faute de le dire à
+celle là, le rouge reste et la fenêtre suivante qui le croise cherchera un
+défaut qui n'existe pas, exactement comme le « 777 sur 779 » qui a circulé une
+nuit entière avant qu'un recompte ne le tue. Avant de supposer un défaut devant
+un rouge d'instrument, RELANCER L'INSTRUMENT pour mesurer l'écart, puis prévenir
+son propriétaire avec les deux chiffres.
+
 **UN ORDRE DE PRÉSERVATION SE VÉRIFIE COMME UN DÉFAUT : EN OUVRANT L'OBJET.**
 « Étiquette X avant de supprimer Y » n'est pas une instruction, c'est une
 HYPOTHÈSE sur l'endroit où vit le contenu. Cas mesuré : l'ordre était
