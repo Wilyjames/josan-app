@@ -20,6 +20,15 @@ Trois têtes distinctes entrent dans ces chiffres, et aucune affirmation ne vaut
 | le classement | `d543c5783` | `src/__tests__/vt2609/welt/_859-klassieren.mjs` |
 | la contre-épreuve | `d543c5783` | `src/__tests__/vt2609/welt/_46-gegenprobe.mjs` |
 
+LES CHIFFRES VALENT AUSSI À LA TÊTE SUIVANTE DU SOCLE, et c'est mesuré, pas espéré. Le socle a
+avancé de `981c50234` à `5d009d0d8` (train 38) pendant la rédaction de ce rapport. Le registre y est
+IDENTIQUE À L'OCTET, sha256
+`2a4cfe60b6740cdc68c2c5b777958d8a20516c4960ab741370cd7cdbb1fc88d5` aux deux têtes, mêmes colonnes
+(`banc` pass 2 098, fail 859, blockiert 2 825, nichtGespielt 1 610) et même `erzeugtAm`
+`2026-10-13T05:26:44.329Z`. Tout ce que ce rapport affirme du registre tient donc tel quel à
+`5d009d0d8`. Il cessera de tenir au premier rejeu du balayage, et il faudra alors recompter plutôt
+que recopier.
+
 Le nombre n'est pas une propriété du tas, c'est une propriété du couple tas plus tête : à ma tête de
 travail le même fichier disait `fail 3 827` sans aucun `blockiert`, à la tête du socle il dit
 `fail 859` et `blockiert 2 825`. Les chiffres ci dessous sont ceux de `981c50234`, et d'aucune autre
