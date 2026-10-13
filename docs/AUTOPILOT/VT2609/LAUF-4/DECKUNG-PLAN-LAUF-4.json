@@ -3,11 +3,11 @@
  "version": 4,
  "ok": false,
  "resume": [
-  "Le plan est ouvert : 3236 trou(s).",
-  "Gestes lus : 7279 (deckung 822, kontrolle 3172, regression 10, stoerung 177, v3 2675, woche3 423) ; jouables au banc seulement 1018, à l'écran seulement 127, d'aucun côté 369.",
+  "Le plan est ouvert : 3241 trou(s).",
+  "Gestes lus : 7280 (deckung 822, kontrolle 3173, regression 10, stoerung 177, v3 2675, woche3 423) ; jouables au banc seulement 1019, à l'écran seulement 128, d'aucun côté 369.",
   "funktion : 767 à couvrir, 497 au banc et à l'écran, 569 au banc, 497 à l'écran, 83 trou(s), 187 exclu(s) signé(s).",
   "tor-schreiben : 513 à couvrir, 496 au banc et à l'écran, 513 au banc, 496 à l'écran, 17 trou(s).",
-  "kontrolle : 5643 à couvrir, 4868 au banc et à l'écran, 5177 au banc, 4895 à l'écran, 759 trou(s), 16 exclu(s) signé(s).",
+  "kontrolle : 5643 à couvrir, 4863 au banc et à l'écran, 5177 au banc, 4890 à l'écran, 764 trou(s), 16 exclu(s) signé(s).",
   "tor-lesen : 159 à couvrir, 15 au banc et à l'écran, 16 au banc, 15 à l'écran, 142 trou(s), 2 exclu(s) signé(s).",
   "modul : 31 à couvrir, 2 au banc et à l'écran, 3 au banc, 2 à l'écran, 29 trou(s).",
   "ansicht : 76 à couvrir, 75 au banc et à l'écran, 75 au banc, 76 à l'écran, 1 trou(s).",
@@ -22,7 +22,7 @@
   "profil-refus : 386 à couvrir, 383 au banc et à l'écran, 386 au banc, 383 à l'écran, 3 trou(s).",
   "konto : 15 à couvrir, 15 au banc et à l'écran, 15 au banc, 15 à l'écran, 0 trou(s).",
   "tag-stoerung : 28 à couvrir, 21 au banc et à l'écran, 21 au banc, 21 à l'écran, 7 trou(s).",
-  "tag-profil : 336 à couvrir, 247 au banc et à l'écran, 247 au banc, 250 à l'écran, 89 trou(s).",
+  "tag-profil : 336 à couvrir, 247 au banc et à l'écran, 247 au banc, 251 à l'écran, 89 trou(s).",
   "Tenues à part, sans geste : 90 clause(s) de procédure, 2 clause(s) remplacée(s).",
   "Exclusions : 221 signée(s), 1 sans effet (non signée ou inconnue).",
   "Anciens noms suivis vers l'inventaire d'aujourd'hui : 11.",
@@ -35,7 +35,7 @@
   "liens": {"herkunft":"fichier docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json","liens":1670,"ohneId":0},
   "profile": {"herkunft":"fichier docs/AUTOPILOT/VT2609/LAUF-4/PROFILE-LAUF-4.json","paare":452,"aufgaben":322,"verweigert":386},
   "ketten": {"konzepte":["docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md","docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md"],"drehbuchV3":"docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json","anzahl":17},
-  "drehbuch": {"dossier":"docs/AUTOPILOT/VT2609/LAUF-4/drehbuch","gesten":7279,"fehler":0},
+  "drehbuch": {"dossier":"docs/AUTOPILOT/VT2609/LAUF-4/drehbuch","gesten":7280,"fehler":0},
   "ausschluesse": {"datei":"docs/AUTOPILOT/VT2609/LAUF-4/PORTE-6-AUSSCHLUSS-LISTE.json","elemente":222,"signeAm":"2026-10-12"}
  },
  "regeln": [
@@ -49,7 +49,7 @@
  "familien": {
   "funktion": {"gesamt":767,"ausgeschlossen":187,"banc":569,"ecran":497,"beide":497,"trous":83},
   "tor-schreiben": {"gesamt":513,"ausgeschlossen":0,"banc":513,"ecran":496,"beide":496,"trous":17},
-  "kontrolle": {"gesamt":5643,"ausgeschlossen":16,"banc":5177,"ecran":4895,"beide":4868,"trous":759},
+  "kontrolle": {"gesamt":5643,"ausgeschlossen":16,"banc":5177,"ecran":4890,"beide":4863,"trous":764},
   "tor-lesen": {"gesamt":159,"ausgeschlossen":2,"banc":16,"ecran":15,"beide":15,"trous":142},
   "modul": {"gesamt":31,"ausgeschlossen":0,"banc":3,"ecran":2,"beide":2,"trous":29},
   "ansicht": {"gesamt":76,"ausgeschlossen":0,"banc":75,"ecran":76,"beide":75,"trous":1},
@@ -64,12 +64,12 @@
   "profil-refus": {"gesamt":386,"ausgeschlossen":0,"banc":386,"ecran":383,"beide":383,"trous":3},
   "konto": {"gesamt":15,"ausgeschlossen":0,"banc":15,"ecran":15,"beide":15,"trous":0},
   "tag-stoerung": {"gesamt":28,"ausgeschlossen":0,"banc":21,"ecran":21,"beide":21,"trous":7},
-  "tag-profil": {"gesamt":336,"ausgeschlossen":0,"banc":247,"ecran":250,"beide":247,"trous":89}
+  "tag-profil": {"gesamt":336,"ausgeschlossen":0,"banc":247,"ecran":251,"beide":247,"trous":89}
  },
  "fehlendeQuellen": [],
  "gesten": {
-  "gesamt": 7279,
-  "parQuelle": {"deckung":822,"kontrolle":3172,"regression":10,"stoerung":177,"v3":2675,"woche3":423},
+  "gesamt": 7280,
+  "parQuelle": {"deckung":822,"kontrolle":3173,"regression":10,"stoerung":177,"v3":2675,"woche3":423},
   "nurBanc": [
    {
     "id": "2026-11-26|einsatzleiter|aufgabe-organisation|vorschlag#v3",
@@ -926,6 +926,10 @@
    {
     "id": "2026-11-28|einsatzleiter|import-kw49|73-zeilen#v3",
     "motif": "planungRepository.writeIndex (src/data/repositories/planung.js:1033) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
+   },
+   {
+    "id": "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle"
    },
    {
     "id": "2026-11-28|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
@@ -2775,6 +2779,7 @@
     "id": "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3",
     "motif": "le banc joue le chemin KV en memoire (planung.js : en mode DEMO toujours « kv ») : il rend le refus, et c'est justement l'ecart que ce geste mesure. Le cote serveur se joue a l'ecran, par la requete du contexte du profil"
    },
+   {"id":"2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle","motif":"déjà joué au banc le 2026-11-28 (monde jetable) ; voir 2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"},
    {"id":"2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle","motif":"déjà joué au banc le 2026-11-26 (monde jetable) ; voir 2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle"},
    {"id":"2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle","motif":"déjà joué au banc le 2026-11-28 (monde jetable) ; voir 2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle"},
    {"id":"2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle","motif":"déjà joué au banc le 2026-11-27 (monde jetable) ; voir 2026-11-27|master|passage|backup.adminProtokolleLoeschen#kontrolle"},
@@ -5824,7 +5829,7 @@
   {"schirm":"Stammdaten","lesungen":21},
   {"schirm":"Unterkunft","lesungen":14},
   {"schirm":"Verwaltung (montage de l'écran, migration sans bouton)","lesungen":7},
-  {"schirm":"Wochenplan","lesungen":7},
+  {"schirm":"Wochenplan","lesungen":8},
   {"schirm":"Zeiterfassung","lesungen":6},
   {"schirm":"anmeldung","lesungen":1},
   {"schirm":"aucun bouton : effet automatique à l'ouverture du Wochenplan (Einsatzleitung)","lesungen":6},
@@ -5844,7 +5849,7 @@
   {"schirm":"aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)","lesungen":14},
   {"schirm":"aucun écran propre : cascade du statut « Storniert » de la Einsatztabelle (Status de la Schicht)","lesungen":6},
   {"schirm":"cloche","lesungen":1},
-  {"schirm":"glocke","lesungen":813},
+  {"schirm":"glocke","lesungen":814},
   {"schirm":"ma-antr","lesungen":3},
   {"schirm":"ma-heute","lesungen":3},
   {"schirm":"ma-plan","lesungen":3},
@@ -5933,7 +5938,7 @@
    "profile": {"einsatzleiter":106,"fahrgemeinschaft":20,"fuhrpark":27,"gf":129,"kraftstoff":54,"lnb":69,"lohn":13,"master":79,"material":11,"mitarbeiter":133,"projektmanager":25,"qm":49,"statistiker":27,"teamleiter":18,"unterkunft":38,"verwaltung":18},
    "ohneProfil": [],
    "stoerungOrte": {"banc":7,"ecran":7},
-   "trous": 109
+   "trous": 114
   },
   "2026-11-29": {
    "werktag": false,
@@ -6224,12 +6229,11 @@
   },
   "2027-01-07": {
    "werktag": true,
-   "gesten": 13,
-   "quellen": {"kontrolle":12,"regression":1},
-   "profile": {"gf":2,"lohn":1,"master":4,"verwaltung":6},
+   "gesten": 14,
+   "quellen": {"kontrolle":13,"regression":1},
+   "profile": {"einsatzleiter":1,"gf":2,"lohn":1,"master":4,"verwaltung":6},
    "ohneProfil": [
     "teamleiter",
-    "einsatzleiter",
     "material",
     "fuhrpark",
     "kraftstoff",
@@ -7714,9 +7718,9 @@
   ]
  },
  "trous": {
-  "gesamt": 3236,
+  "gesamt": 3241,
   "ohneTag": 2495,
-  "ohneProfil": 2953,
+  "ohneProfil": 2958,
   "parJour": {
    "2026-11-26": [
     "aufgabe:kraftstoff|kraftstoff:tag:entscheidung-korrigieren",
@@ -8075,6 +8079,11 @@
     "kontrolle:aktenRepository.setzen|MISSING REASON",
     "kontrolle:aktenRepository.setzen|NOTIFICATION",
     "kontrolle:chatRepository.bloeckeVerschieben|WRONG ACTOR",
+    "kontrolle:dateienRepository.baustelleArchivieren|AUDIT",
+    "kontrolle:dateienRepository.baustelleArchivieren|DOUBLE CLICK",
+    "kontrolle:dateienRepository.baustelleArchivieren|IDEMPOTENCE",
+    "kontrolle:dateienRepository.baustelleArchivieren|NOTIFICATION",
+    "kontrolle:dateienRepository.baustelleArchivieren|RÜCKWEG",
     "kontrolle:dokumentregisterRepository.ablegenViele|AUDIT",
     "kontrolle:dokumentregisterRepository.ablegenViele|DOUBLE CLICK",
     "kontrolle:dokumentregisterRepository.ablegenViele|GOOD ACTOR",
@@ -10016,6 +10025,11 @@
     {"key":"kontrolle:chatRepository.reaktivieren|STALE VERSION/CAS","fehlt":["banc","ecran"],"stand":"gruen"},
     {"key":"kontrolle:chatRepository.reaktivieren|WRONG ACTOR","fehlt":["banc"],"tage":["2026-12-05"],"stand":"gruen"},
     {"key":"kontrolle:chatRepository.senden|STALE VERSION/CAS","fehlt":["banc","ecran"],"stand":"gruen"},
+    {"key":"kontrolle:dateienRepository.baustelleArchivieren|AUDIT","fehlt":["ecran"],"tage":["2026-11-28"],"stand":"gruen"},
+    {"key":"kontrolle:dateienRepository.baustelleArchivieren|DOUBLE CLICK","fehlt":["ecran"],"tage":["2026-11-28"],"stand":"gruen"},
+    {"key":"kontrolle:dateienRepository.baustelleArchivieren|IDEMPOTENCE","fehlt":["ecran"],"tage":["2026-11-28"],"stand":"gruen"},
+    {"key":"kontrolle:dateienRepository.baustelleArchivieren|NOTIFICATION","fehlt":["ecran"],"tage":["2026-11-28"],"stand":"ohne","grund":"N0"},
+    {"key":"kontrolle:dateienRepository.baustelleArchivieren|RÜCKWEG","fehlt":["ecran"],"tage":["2026-11-28"],"stand":"ohne","grund":"R4"},
     {"key":"kontrolle:dateienRepository.baustelleArchivieren|STALE VERSION/CAS","fehlt":["banc","ecran"],"stand":"gruen"},
     {"key":"kontrolle:dateienRepository.fotoHinzufuegen|STALE VERSION/CAS","fehlt":["banc","ecran"],"stand":"gruen"},
     {"key":"kontrolle:dateienRepository.fotoLoeschen|STALE VERSION/CAS","fehlt":["banc","ecran"],"stand":"gruen"},
@@ -12574,7 +12588,7 @@
     {"key":"tag-profil:2027-01-06|teamleiter","fehlt":["banc","ecran"],"profile":["teamleiter"],"tage":["2027-01-06"]},
     {"key":"tag-profil:2027-01-06|unterkunft","fehlt":["banc","ecran"],"profile":["unterkunft"],"tage":["2027-01-06"]},
     {"key":"tag-profil:2027-01-06|verwaltung","fehlt":["banc","ecran"],"profile":["verwaltung"],"tage":["2027-01-06"]},
-    {"key":"tag-profil:2027-01-07|einsatzleiter","fehlt":["banc","ecran"],"profile":["einsatzleiter"],"tage":["2027-01-07"]},
+    {"key":"tag-profil:2027-01-07|einsatzleiter","fehlt":["banc"],"profile":["einsatzleiter"],"tage":["2027-01-07"]},
     {"key":"tag-profil:2027-01-07|fahrgemeinschaft","fehlt":["banc","ecran"],"profile":["fahrgemeinschaft"],"tage":["2027-01-07"]},
     {"key":"tag-profil:2027-01-07|fuhrpark","fehlt":["banc","ecran"],"profile":["fuhrpark"],"tage":["2027-01-07"]},
     {"key":"tag-profil:2027-01-07|gf","fehlt":["banc"],"profile":["gf"],"tage":["2027-01-07"]},
@@ -27669,7 +27683,6 @@
     "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
     "2026-11-28|einsatzleiter|passage|bestaetigungRepository.bloeckeVerschieben#kontrolle",
     "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
-    "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
     "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
     "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle",
     "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
@@ -28041,6 +28054,7 @@
     "2026-12-16|mitarbeiter|tutorial|M16#woche3",
     "2026-12-16|teamleiter|verlauf-lesen|recht-kosten#stoerung",
     "2026-12-16|unterkunft|nachfass|U01-M16#woche3",
+    "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle",
     "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
     "2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle",
     "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
@@ -51874,9 +51888,9 @@
   },
   "kontrolle:chatRepository.senden|RÜCKWEG": {"banc":["2026-11-26|mitarbeiter|ohne-r2|chatRepository.senden#kontrolle"],"ecran":["2026-11-26|mitarbeiter|ohne-r2|chatRepository.senden#kontrolle"]},
   "kontrolle:chatRepository.senden|WRONG ACTOR": {"banc":["2026-12-01|k10-mitarbeiter-refus-chat-chatrepository-senden#deckung"],"ecran":["2026-11-26|mitarbeiter|falscher-akteur|chatRepository.senden#kontrolle","2026-12-01|k10-mitarbeiter-refus-chat-chatrepository-senden#deckung"]},
-  "kontrolle:dateienRepository.baustelleArchivieren|AUDIT": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"]},
+  "kontrolle:dateienRepository.baustelleArchivieren|AUDIT": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":[]},
   "kontrolle:dateienRepository.baustelleArchivieren|CLOSED MONTH": {"banc":["2026-12-04|einsatzleiter|ohne-m2|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":["2026-12-04|einsatzleiter|ohne-m2|dateienRepository.baustelleArchivieren#kontrolle"]},
-  "kontrolle:dateienRepository.baustelleArchivieren|DOUBLE CLICK": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"]},
+  "kontrolle:dateienRepository.baustelleArchivieren|DOUBLE CLICK": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":[]},
   "kontrolle:dateienRepository.baustelleArchivieren|GOOD ACTOR": {
    "banc": [
     "2026-11-28|einsatzleiter|ohne-g0|dateienRepository.baustelleArchivieren#kontrolle",
@@ -51886,16 +51900,16 @@
    ],
    "ecran": [
     "2026-11-28|einsatzleiter|ohne-g0|dateienRepository.baustelleArchivieren#kontrolle",
-    "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
     "2026-11-28|gf|veraltet|dateienRepository.baustelleArchivieren#kontrolle",
-    "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.baustelleArchivieren#kontrolle"
+    "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.baustelleArchivieren#kontrolle",
+    "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle"
    ]
   },
-  "kontrolle:dateienRepository.baustelleArchivieren|IDEMPOTENCE": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"]},
+  "kontrolle:dateienRepository.baustelleArchivieren|IDEMPOTENCE": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":[]},
   "kontrolle:dateienRepository.baustelleArchivieren|LIVE RIGHT REMOVED": {"banc":["2026-12-04|lnb|recht-entzogen|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":["2026-12-04|lnb|recht-entzogen|dateienRepository.baustelleArchivieren#kontrolle"]},
   "kontrolle:dateienRepository.baustelleArchivieren|MISSING REASON": {"banc":["2026-11-28|einsatzleiter|ohne-g0|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":["2026-11-28|einsatzleiter|ohne-g0|dateienRepository.baustelleArchivieren#kontrolle"]},
-  "kontrolle:dateienRepository.baustelleArchivieren|NOTIFICATION": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"]},
-  "kontrolle:dateienRepository.baustelleArchivieren|RÜCKWEG": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"]},
+  "kontrolle:dateienRepository.baustelleArchivieren|NOTIFICATION": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":[]},
+  "kontrolle:dateienRepository.baustelleArchivieren|RÜCKWEG": {"banc":["2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle"],"ecran":[]},
   "kontrolle:dateienRepository.baustelleArchivieren|WRONG ACTOR": {
    "banc": [
     "2026-11-28|statistiker|falscher-akteur|dateienRepository.baustelleArchivieren#kontrolle",
@@ -87668,7 +87682,6 @@
     "2026-11-27|verwaltung|passage|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
     "2026-11-28|einsatzleiter|passage|bestaetigungRepository.bloeckeVerschieben#kontrolle",
     "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
-    "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
     "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
     "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle",
     "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
@@ -87980,6 +87993,7 @@
     "2026-12-16|master|verlauf|tag#woche3",
     "2026-12-16|mitarbeiter|tutorial|M16#woche3",
     "2026-12-16|unterkunft|nachfass|U01-M16#woche3",
+    "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle",
     "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
     "2027-01-07|master|passage-ecran-final|backup.backupWiederherstellen#kontrolle",
     "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
@@ -111503,6 +111517,7 @@
     "2027-01-06|lohn|freigabe-dezember|M01#regression"
    ]
   },
+  "tag-profil:2027-01-07|einsatzleiter": {"banc":[],"ecran":["2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle"]},
   "tag-profil:2027-01-07|gf": {"banc":[],"ecran":["2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle","2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle"]},
   "tag-profil:2027-01-07|lohn": {"banc":["2027-01-07|lohn|freigabe-nach-abschluss|2026-12#regression"],"ecran":["2027-01-07|lohn|freigabe-nach-abschluss|2026-12#regression"]},
   "tag-profil:2027-01-07|master": {
@@ -113794,7 +113809,6 @@
    ],
    "ecran": [
     "2026-11-28|einsatzleiter|ohne-g0|dateienRepository.baustelleArchivieren#kontrolle",
-    "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
     "2026-11-28|gf|veraltet|dateienRepository.baustelleArchivieren#kontrolle",
     "2026-11-28|statistiker|falscher-akteur|dateienRepository.baustelleArchivieren#kontrolle",
     "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.baustelleArchivieren#kontrolle",
@@ -113803,7 +113817,8 @@
     "2026-12-05|k10-qm-refus-dateien#deckung",
     "2026-12-09|k10-fahrgemeinschaft-refus-dateien#deckung",
     "2026-12-10|k10-projektmanager-refus-dateien#deckung",
-    "2026-12-14|k10-unterkunft-refus-dateien#deckung"
+    "2026-12-14|k10-unterkunft-refus-dateien#deckung",
+    "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle"
    ]
   },
   "tor:dateienRepository.fotoHinzufuegen": {
