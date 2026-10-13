@@ -706,6 +706,33 @@ lise. Donc un hash ne se donne plus comme un FAIT mais comme une INDICATION À
 VÉRIFIER, et la vérification appartient à celui qui agit. Les fenêtres qui le
 faisaient déjà avaient raison contre les dépêches qu'elles recevaient.
 
+**DEUX MESURES INDÉPENDANTES DU MÊME SYMPTÔME NE VALENT PAS UNE LECTURE DE
+L'INSTRUMENT.** La loi la plus profonde de ce dossier, et elle a été payée au
+prix le plus cher : une fausse cause câblée dans un outil et annoncée à sept
+fenêtres. Deux fenêtres avaient compté, par deux chemins vraiment indépendants,
+les 59 attendus portant une accolade non interpolée : un drapeau `trouDePatron`
+d'un côté, une expression régulière de l'autre, et les chiffres tombaient à la
+ligne, 59 dont 57 `kontrolle` et 2 `deckung`, `{monat}` 27, `{was}` 23, `{m}` 21,
+`{Rolle}` 4. Cinq confirmations indépendantes du même fait. ET AUCUNE DES DEUX
+N'AVAIT LU LA RÈGLE QUI JUGE CES ACCOLADES. `motifPasst`
+(`scripts/v10/lauf4/banc/ergebnis.mjs:143-146`) en fait un JOKER depuis le
+12.10.2026, avec son propre commentaire qui dit pourquoi : « exiger les accolades
+mot pour mot faisait rougir un geste qui citait JUSTE ». Le montage SUFFIT, et
+l'interpolation n'est jamais nécessaire. Un lot qui aurait suivi la fausse cause
+aurait interpolé un attendu QUI PASSAIT DÉJÀ, le figeant sur un mois, et la
+régression n'aurait rougi qu'au MOIS SUIVANT. Un accord parfait entre deux
+mesures ne dit rien de la cause si ni l'une ni l'autre n'interroge le juge.
+
+**ET LA MÊME DISCIPLINE A TENU VINGT MINUTES PLUS TARD, ce qui montre qu'une loi
+payée se tient.** En lisant enfin `motifPasst`, son autrice y a vu
+`if (!erwartet) return true;` : un attendu VIDE passe tout. Mesuré, 3 843 gestes
+sur 5 822, soit 66 %, ont un attendu vide. Elle a failli l'envoyer comme un
+défaut. Puis elle a LU LA STRUCTURE avant de parler : les 3 843 ont TOUS
+`erwartet.ergebnis === "ok"`, et les 1 979 à motif plein ont tous `"refus"`.
+Séparation parfaite, zéro croisement. Un geste qui attend un SUCCÈS n'a pas de
+motif de refus à comparer, et le vrai rend donc raison. C'était du BRUIT, et
+l'avoir lu plutôt que signalé a coûté deux commandes.
+
 **UNE PRÉCONDITION N'EST PAS UNE CAUSE, ET UNE LISTE À QUATRE ENTRÉES SE CÂBLE À
 QUATRE.** Cas mesuré sur la conception de ce dossier même : un garde de
 jugeabilité avait été spécifié avec QUATRE causes, dont « le banc n'a pas rejoué,
