@@ -203,9 +203,24 @@ n'est pas le paquet annoncé » avec sortie 1 ; et la barre ③ tient sur un dis
 la fouille transitive couvrant le piège du littéral hors de l'entrée, 187
 morceaux lus et graphe parcouru jusqu'au bout.
 
-QUATRE TROUS AU SOCLE cfb3b3788, TROIS FERMÉS SUR `claude/lauf4-m3-phase-d`
-(fichier de 422 lignes contre 302 au socle), UN OUVERT PARTOUT. Vérifié ligne
-par ligne sur cette branche : `if (!chemin) return;` l. 155 ferme le plantage ;
+LA GARDE EST AU SOCLE DEPUIS LE TRAIN 9, b0dacaaae : la branche de l'outil y a
+été fondue ENTIÈRE, fichier de 422 lignes contre 302 avant. Vérifié par moi à
+cette tête : la garde du chemin nul est là, le code de sortie compte les cas
+joués, `lusVraiment` est là en quatre endroits, et l'entrée concordante suffit.
+TROIS trous sur quatre sont donc fermés pour tout le monde, et non plus
+seulement sur une branche.
+
+LE QUATRIÈME RESTE OUVERT AU SOCLE : les deux chemins absolus `C:/Users/wilfr/`
+y sont encore, comptés à cette tête. L'autocontrôle ne peut donc toujours pas
+JOUER ses onze cas sur une autre machine. Mais son DANGER est éteint par le code
+de sortie : il échoue bruyamment au lieu de rendre le vert du succès. Un trou
+dont la conséquence est neutralisée n'est pas un trou fermé, et les deux ne se
+disent pas de la même façon. Ce qui reste à faire est de rendre ces deux chemins
+relatifs à la racine du dépôt.
+
+CE QUI AVAIT ÉTÉ FERMÉ ET OÙ, pour mémoire, parce que la dispute d'arbres
+qu'elle a provoquée est la meilleure illustration de la règle ci dessus :
+`if (!chemin) return;` l. 155 ferme le plantage ;
 `const lusVraiment = lus.filter((x) => x.octets > 0).length;` l. 226 ferme le
 faux zéro ; `const ok = identite.ok === true || (calc.utilisable &&
 vus.length > 0 && identite.ok !== false);` l. 259 ferme le faux rouge, une
@@ -393,7 +408,31 @@ d'égalité d'octets a refusé un arbre frais parce que Vite transforme le JSX :
 même pas stable d'une requête à l'autre. Test juste, porté hors de l'endroit où
 il vaut, exactement comme les quatre marqueurs sur un bundle.
 
-## G. Chiffres de cadrage
+## G. Deux mots qu'on confond, et qui sont interdits sans leur dénominateur
+
+Vocabulaire tranché par la coordination, et les deux chiffres ci dessous sont
+relevés PAR MOI au socle b0dacaaae, chacun dans le fichier qui le porte.
+
+**JOUÉ** : le banc a joué le geste. `F-DIRIGENT-PLAN.json` porte
+`"joues": 6553`.
+
+**JOUABLE** : jouable au banc ET à l'écran. `JOUBAR-TABELLE.json` porte
+« jouables 3111/7279 », soit 42,7 %.
+
+Les deux ne se contredisent pas, ils ne comptent pas la même chose, et c'est
+pourquoi « 90 % » d'un côté et « 42,7 % » de l'autre ne sont pas une
+contradiction mais un piège de lecture. Chaque relevé porte donc SON MOT et SON
+DÉNOMINATEUR dans sa phrase de sortie, et un pourcentage sans son mot est
+interdit de rapport.
+
+Une précision qui dit pourquoi la règle est nécessaire : les deux dénominateurs
+ne sont pas les mêmes, 7 279 pour le thermomètre et 7 278 pour le compte des
+joués. Un geste d'écart, parce que les deux fichiers ont été fabriqués à deux
+moments. Deux chiffres qui n'ont ni le même mot ni le même dénominateur ne se
+comparent pas, et se citer l'un à côté de l'autre sans les nommer fabriquerait
+une dispute que personne ne saurait défaire dans deux jours.
+
+## H. Chiffres de cadrage
 
 Sur les 2 160 ancres du dépôt, **1 444 sont des CONSTATS et non des gestes** :
 deux sur trois se prouvent par leur seule présence, gratuitement. C'est la voie
