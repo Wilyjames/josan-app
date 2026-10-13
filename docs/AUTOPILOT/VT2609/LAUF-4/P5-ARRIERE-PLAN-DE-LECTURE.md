@@ -434,6 +434,29 @@ AVANT DE CROIRE UN ZÉRO, LUI DONNER À MANGER UN CAS QU'ON SAIT VRAI. Et son
 corollaire déjà mesuré ailleurs : un graphe vide est trivialement épuisé, donc
 « fouille allée au bout » ne prouve rien quand rien n'a été lu.
 
+**SA SŒUR : UN OUTIL QUI PREND L'ABSENCE DE LA DONNÉE POUR L'ABSENCE DE LA
+CHOSE.** Quatre faux évités d'un coup : sur `wochenplan-material`,
+`nav-favoriten`, `stammdaten-kombinationen` et `wochenplan-zelle-zusatz`, les
+ancres de preuve sont des morceaux du PANNEAU conditionnés aux DONNÉES. Sur un
+monde vide elles manquent, et les lire comme ABSENTE_DU_DOM serait un faux : ce
+n'est pas l'écran qui est cassé, c'est la base qui ne porte pas ce qu'il faut
+montrer, et c'est la famille des quatre cas « D » de la section I. Le geste de
+juge est le même pour les deux sœurs, et c'est lui qu'il faut retenir :
+DEMANDER CE QUI MANQUAIT AVANT DE DIRE CE QUI EST CASSÉ.
+
+Et un cas à citer parce qu'il se retient et qu'il interdit de généraliser :
+l'ancre de `wochenplan-zelle-zusatz` n'apparaît QUE SI le Zusatz est VIDE. Un
+monde vide l'AIDE au lieu de la cacher. Donc « ancre absente sur monde vide »
+n'est même pas une règle générale, et il faut regarder chaque ancre plutôt que
+de se donner une loi commode.
+
+**PAR QUELLE ROUTE LA MESURE A ÉTÉ FAITE S'ÉCRIT DANS LA LIGNE.** Pour les six
+écrans du portail mesurés au harnais, chaque ligne porte sa route. Une preuve au
+harnais reste une preuve, mais le portail d'un salarié qui existe avec ses
+données et une vue forcée par `?dev=ma&mid=` ne montrent pas tout à fait la même
+chose. L'écart s'ÉCRIT, il ne se comble pas, et surtout il ne se comble pas par
+un prêt de jetons.
+
 Avant d'appliquer un test de provenance, NOMMER le genre du paquet. Un test
 d'égalité d'octets a refusé un arbre frais parce que Vite transforme le JSX :
 5 339 747 octets servis contre 1 603 467 sur le disque, et cette taille n'est
@@ -482,6 +505,19 @@ question que les six ont posée, elle la laisse sans réponse. D'où la forme
 exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de la
 SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
 « lots repris ailleurs ».
+
+**UN ORDRE DE PRÉSERVATION SE VÉRIFIE COMME UN DÉFAUT : EN OUVRANT L'OBJET.**
+« Étiquette X avant de supprimer Y » n'est pas une instruction, c'est une
+HYPOTHÈSE sur l'endroit où vit le contenu. Cas mesuré : l'ordre était
+d'étiqueter le socle de l'époque avant de supprimer une branche de préparation,
+et les cinq sorties signées qu'il fallait sauver n'étaient pas dans ce socle mais
+dans le commit de FUSION posé au dessus. L'étiquette demandée aurait préservé un
+arbre et perdu exactement ce qu'elle devait garder, et personne ne l'aurait su
+avant d'en avoir besoin, c'est à dire trop tard. Les quatre gestes, dans cet
+ordre : ouvrir l'objet et comparer les empreintes de ce qu'on veut garder ;
+étiqueter le commit qui les porte VRAIMENT ; contrôler que le contenu est
+joignable PAR l'étiquette ; revérifier APRÈS la suppression. C'est la seule
+façon de supprimer sans pari.
 
 ON NE CONTOURNE PAS UNE QUESTION, ON LA LAISSE OUVERTE EN LE DISANT. Une
 question qu'on cesse de pouvoir poser n'est pas une question résolue. C'est la
