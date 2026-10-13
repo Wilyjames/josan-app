@@ -1,38 +1,60 @@
 // ============================================================
-//  12.10.2026 — LE PLAN DE LA SEMAINE EN IMAGE, POUR WHATSAPP.
+//  13.10.2026 — LE PLAN DE LA SEMAINE EN UNE SEULE PHOTO, POUR WHATSAPP.
 //
 //  Wilfrid, dans l'ordre : « qu'ils reçoivent plutôt une image avec tout, là
-//  ils ont rapidement l'info » ; « tu peux faire ça en calendrier » (l'agenda,
-//  un jour par ligne) ; « l'agenda ne doit pas montrer les jours vides » ;
-//  puis, le soir : « la photo doit être encore plus premium et le titre c'est
-//  plutôt Josan-Cockpit ; la photo doit être personnalisée au Mitarbeiter ;
-//  pas trop serrée, spacieuse, premium », et « les noms de la Team doivent
-//  avoir également leur fonction ; toutes les infos autour de la Schicht ».
+//  ils ont rapidement l'info » ; « tu peux faire ça en calendrier » ;
+//  « l'agenda ne doit pas montrer les jours vides » ; « la photo doit être
+//  encore plus premium, le titre c'est Josan-Cockpit, personnalisée au
+//  Mitarbeiter, pas trop serrée, spacieuse » ; puis, l'urgence du 13.10 :
+//  « les jours du Mitarbeiter doivent SUFFIRE SUR UNE PHOTO, la photo doit
+//  être très agréable, les Schichten peuvent être alignées sur l'HORIZONTALE,
+//  le récapitulatif de Schicht se fait sur l'horizontal, et la photo ne doit
+//  pas être de mauvaise qualité ».
+//
+//  CE QUI CHANGE CE JOUR-LÀ, ET POURQUOI. La semaine partait en PAGES : une
+//  carte haute par Schicht, et cinq images pour six Schichten. Deux prix :
+//  l'homme devait feuilleter pour savoir sa semaine, et la Disposition devait
+//  coller cinq fois. Le récapitulatif d'une Schicht tient maintenant sur une
+//  BANDE HORIZONTALE — la date à gauche, l'heure et le chantier en grand, puis
+//  tout le reste en ligne, séparé par des points médians. Six bandes tiennent
+//  sur une feuille ; la semaine entière part donc en UNE photo, et un seul
+//  geste l'envoie.
+//
+//  COMMENT ELLE TIENT TOUJOURS, SANS JAMAIS DEVENIR ILLISIBLE. La feuille se
+//  calcule à plusieurs DENSITÉS (`DICHTEN`, de la plus aérée à la plus serrée)
+//  et garde la première qui respecte la proportion d'une photo que WhatsApp
+//  ouvre pleine largeur. Une semaine de deux Schichten reste donc aérée ; une
+//  semaine chargée se resserre au lieu de déborder. La densité ne descend
+//  jamais sous un plancher : en dessous, l'image serait une mauvaise photo, et
+//  Wilfrid a dit qu'elle ne devait pas l'être. La largeur de rendu est haute
+//  (1480 px) pour que le texte reste net quand on l'agrandit du pouce.
 //
 //  CE QUE L'IMAGE PORTE : ce que porte le texte, lu du MÊME modèle
-//  (`planModell`, planNachricht.js), jour TRAVAILLÉ par jour : une carte par
-//  Schicht, sa date, son horaire, son chantier, la fonction de l'homme, puis
-//  des rubriques aérées (Kunde, Ort, Kontakt, Team, Fahrzeug, Material,
-//  Sicherheit, Hinweise). L'en-tête l'appelle par son prénom.
-//
-//  CE QU'ELLE NE PORTE PAS : un lien (une image ne se clique pas).
+//  (`planModell`, planNachricht.js), jour TRAVAILLÉ par jour, rubriques
+//  comprises (`kartenRubriken`). CE QU'ELLE NE PORTE PAS : un lien — une
+//  image ne se clique pas.
 //
 //  DEUX TEMPS : `planBildLayout` calcule tout (pur, mesurable sans
-//  navigateur) ; `zeichnePlanBilder` peint une toile par page. Aucun service
-//  extérieur : le plan ne quitte pas l'appareil avant que la Disposition
-//  l'envoie. Les mots sont ceux du dictionnaire (aucune clé neuve) ou ceux du
-//  texte WhatsApp (allemands, comme lui).
+//  navigateur) ; `zeichnePlanBild` peint. Aucun service extérieur : le plan ne
+//  quitte pas l'appareil avant que la Disposition l'envoie. Les mots sont ceux
+//  du dictionnaire (aucune clé neuve) ou ceux du texte WhatsApp.
 // ============================================================
 import { DAYS_S, MONATE } from "./dates.js";
 import { PLAN_BITTE, teamText, kontaktText, einweisungText } from "./planNachricht.js";
 
-export const BILD_BREITE = 1080;
-const RAND = 56;
-const PAD = 44;
-const KARTEN_ABSTAND = 34;
+export const BILD_BREITE = 1480;
+/** La proportion qu'une photo ne doit pas dépasser pour s'ouvrir pleine
+ *  largeur sur un téléphone : au-delà, WhatsApp l'ajuste à la HAUTEUR de
+ *  l'écran et l'image se réduit à une bande (mesuré le 12.10). */
+export const MAX_VERHAELTNIS = 1.5;
+/** De la plus aérée à la plus serrée. La feuille garde la première qui tient ;
+ *  la dernière est le plancher : on ne descend pas plus bas, une photo doit
+ *  rester lisible. */
+export const DICHTEN = [1, 0.92, 0.84, 0.76, 0.68, 0.62];
+
 const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif, 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji'";
-const F = (px, gewicht = 400) => `${gewicht} ${px}px ${FONT}`;
-const zeilenHoehe = (px) => Math.round(px * 1.38);
+const F = (px, gewicht = 400) => `${gewicht} ${Math.round(px)}px ${FONT}`;
+const zeilenHoehe = (px) => Math.round(px * 1.34);
 
 export const FARBEN = {
   grund: "#EEF1F5", karte: "#FFFFFF", kopfA: "#101B33", kopfB: "#1E3A5F",
@@ -75,8 +97,7 @@ const materialText = (mm) => `${mm.name}${mm.menge ? ` ×${mm.menge}` : ""}${mm.
 /** Les rubriques d'UNE Schicht, dans l'ordre du texte, sans rubrique vide.
  *  Chaque rubrique : { titel, zeilen: [{ text, art }] } ; `art` = "zeile",
  *  "hinweis" (surligné) ou "kritisch" (bandeau rouge). `wer` : le prénom de
- *  l'homme, pour les lignes qui parlent de lui (il conduit, il est Sakra) dans
- *  des mots que le dictionnaire traduit. */
+ *  l'homme, pour les lignes qui parlent de lui (il conduit, il est Sakra). */
 export function kartenRubriken(e, T, wer = "Du") {
   if (e.ausfall) return [{ titel: "", zeilen: [
     { art: "ausfall", text: `🚫 ${T("Fällt aus")} — ${T(e.ausfall)}` },
@@ -131,7 +152,7 @@ const zustandVon = (e) => {
   if (s === "bestaetigt") return "gruen";
   return "neutral";
 };
-/** La pastille d'état, en haut à droite : ce que l'homme doit faire, ou ce
+/** La pastille d'état, au bout de la bande : ce que l'homme doit faire, ou ce
  *  qu'il a répondu. Rien quand on ne le sait pas. */
 const markeVon = (e, T) => {
   const s = antwortVon(e);
@@ -148,167 +169,138 @@ export const initialen = (name) => {
   return (w.length > 1 ? w[0][0] + w[w.length - 1][0] : (w[0] || "?").slice(0, 2)).toUpperCase();
 };
 
-// ------------------------------------------------------------
-//  12.10.2026 (soir) — L'IMAGE PREND LA LARGEUR DU TÉLÉPHONE.
-//  Wilfrid : « la photo ne prend pas la largeur du téléphone ». Une seule
-//  image de 1080 × 6800 s'ouvre dans WhatsApp ajustée à la HAUTEUR de
-//  l'écran : une bande d'un tiers de sa largeur, illisible sans zoom. Le
-//  plan se découpe donc en PAGES au format d'un téléphone (au plus
-//  1080 × 2160, soit 1 : 2), qui s'ouvrent pleine largeur et se
-//  feuillettent. Une carte ne se coupe jamais entre deux pages ; chaque page
-//  porte l'en-tête à son nom et son numéro (« 2/3 »), la dernière la demande.
-// ------------------------------------------------------------
-export const SEITE_MAX_HOEHE = 2160;
-const KOPF_GROSS = 330;
-const KOPF_KLEIN = 150;
-const SEITEN_FUSS_H = 92;
+/** Le récapitulatif d'une Schicht MIS À PLAT, dans l'ordre des rubriques :
+ *  ce qui se lit d'un trait sur l'horizontale (`lauf`), et, à part, ce qui doit
+ *  sauter aux yeux (`marken` : critique, consigne, annulation). */
+export function bandStuecke(e, T, wer = "Du") {
+  const lauf = [];
+  const marken = [];
+  for (const r of kartenRubriken(e, T, wer))
+    for (const z of r.zeilen) {
+      if (z.art === "kritisch" || z.art === "hinweis" || z.art === "ausfall") marken.push({ text: z.text, art: z.art });
+      else lauf.push(z.text);
+    }
+  return { lauf, marken };
+}
 
-/** Calcule les pages sans les peindre. `messe(text, font)` rend une largeur
- *  en pixels. Rend { breite, seiten: [{ hoehe, ops }], karten, fuss } :
- *  `ops` est la liste des gestes de peinture d'une page, `karten` une entrée
- *  par Schicht { tag, zustand, marke, seite, y, hoehe, texte }.
- *  `opts.monatsName(i)` nomme le mois (0 à 11) dans la langue de l'homme ;
- *  par défaut, l'abrégé allemand. `opts.maxHoehe` borne une page. */
-export function planBildLayout(P, T, messe, breite = BILD_BREITE, opts = {}) {
-  const monatsName = opts.monatsName || ((i) => MONATE[i] || "");
-  const maxHoehe = opts.maxHoehe || SEITE_MAX_HOEHE;
+/** Calcule la feuille à UNE densité donnée. Même forme que `planBildLayout`. */
+function feuille(P, T, messe, breite, d, monatsName) {
+  const RAND = Math.round(46 * d);
+  const PAD = Math.round(34 * d);
+  const ABSTAND = Math.round(20 * d);
+  const ops = [];
+  const karten = [];
   const innen = breite - 2 * RAND;
   const vorname = String(P.name || "").trim().split(/\s+/)[0] || P.name;
-  // ---- une carte par Schicht, chacune dans son propre repère
-  const textX = RAND + PAD;
-  const textBreite = innen - 2 * PAD;
-  const bloecke = [];
+  // ---- l'en-tête, à son nom
+  const kopfH = Math.round(236 * d);
+  ops.push({ art: "kopf", y: 0, h: kopfH });
+  ops.push({ art: "text", x: RAND, y: Math.round(36 * d), px: 20 * d, w: 800, farbe: "gold", zeilen: ["JOSAN-COCKPIT"], sperren: 4 * d });
+  ops.push({ art: "text", x: RAND, y: Math.round(80 * d), px: 46 * d, w: 800, farbe: "weiss", zeilen: [`${T("Hallo")} ${vorname},`] });
+  ops.push({ art: "text", x: RAND, y: Math.round(144 * d), px: 23 * d, w: 500, farbe: "weissLeise",
+    zeilen: [`${T("Einsatzplan")} · ${T("KW")} ${P.kw} · ${P.woche}`] });
+  const chips = [`${P.anzahl} ${T("Einsätze")}`, `${P.stunden} h netto`];
+  if (P.ausfaelle) chips.push(`${P.ausfaelle}× ${T("Ausfall")}`);
+  let cx = RAND;
+  for (const c of chips) {
+    const w = messe(c, F(20 * d, 700)) + Math.round(36 * d);
+    ops.push({ art: "pille", x: cx, y: Math.round(184 * d), w, h: Math.round(40 * d), grund: "goldHell", farbe: "kopfA", text: c, px: 20 * d, gewicht: 700 });
+    cx += w + Math.round(12 * d);
+  }
+  const r0 = Math.round(50 * d);
+  ops.push({ art: "avatar", cx: breite - RAND - r0, cy: Math.round(112 * d), r: r0, text: initialen(P.name) });
+  let y = kopfH + Math.round(30 * d);
+  // ---- une BANDE HORIZONTALE par Schicht
+  const datumB = Math.round(132 * d);        // la colonne de gauche : la date
   for (const t of P.tage) for (const e of t.einsaetze) {
     const zustand = zustandVon(e);
     const marke = markeVon(e, T);
-    const karte = [];
+    const band = [];
+    const bx = RAND + PAD;                   // le bord gauche du texte
+    const kx = bx + datumB;                  // le début du récapitulatif
+    const kB = innen - 2 * PAD - datumB;     // sa largeur
     let h = PAD;
-    // la date : le jour en court, le numéro en grand
+    // la date, en colonne, lue d'un coup d'œil
     const [tagNr, monat] = String(t.datum || "").split(".");
-    karte.push({ art: "text", x: textX, y: h, px: 22, w: 800, farbe: "gold", zeilen: [T(DAYS_S[t.tag]).toUpperCase()], sperren: 2 });
-    karte.push({ art: "text", x: textX, y: h + 30, px: 52, w: 800, farbe: "text", zeilen: [tagNr || ""] });
+    band.push({ art: "text", x: bx, y: h + Math.round(2 * d), px: 20 * d, w: 800, farbe: "gold", zeilen: [T(DAYS_S[t.tag]).toUpperCase()], sperren: 2 * d });
+    band.push({ art: "text", x: bx, y: h + Math.round(28 * d), px: 46 * d, w: 800, farbe: e.ausfall ? "ausfall" : "text", zeilen: [tagNr || ""] });
     const monatText = monat ? String(monatsName(Number(monat) - 1) || monat).replace(/\.$/, "").toUpperCase() : "";
-    karte.push({ art: "text", x: textX + 2, y: h + 100, px: 20, w: 700, farbe: "leise", zeilen: [monatText], sperren: 2 });
-    const kx = textX + 140;
-    const kBreite = textBreite - 140;
+    band.push({ art: "text", x: bx + Math.round(2 * d), y: h + Math.round(88 * d), px: 18 * d, w: 700, farbe: "leise", zeilen: [monatText], sperren: 2 * d });
+    // la première ligne du récapitulatif : l'heure, le chantier, l'état
     let kh = h;
+    let mw = 0;
     if (marke) {
-      const mw = messe(marke.text, F(20, 800)) + 36;
-      karte.push({ art: "pille", x: RAND + innen - PAD - mw, y: h - 4, w: mw, h: 44, grund: marke.grund, farbe: marke.farbe, text: marke.text, px: 20, gewicht: 800 });
-      kh += 56;
+      mw = messe(marke.text, F(18 * d, 800)) + Math.round(32 * d);
+      band.push({ art: "pille", x: RAND + innen - PAD - mw, y: kh, w: mw, h: Math.round(38 * d), grund: marke.grund, farbe: marke.farbe, text: marke.text, px: 18 * d, gewicht: 800 });
     }
-    if (e.nr) { karte.push({ art: "text", x: kx, y: kh, px: 20, w: 700, farbe: "leise", zeilen: [`${T("Schicht")} ${e.nr}`] }); kh += zeilenHoehe(20); }
-    if (!e.ausfall) {
-      karte.push({ art: "text", x: kx, y: kh, px: 40, w: 800, farbe: "text", zeilen: [`🕒 ${e.uhrzeit || "bitte prüfen"}`] });
-      kh += zeilenHoehe(40) + 2;
-    }
-    const bZeilen = umbrechen(`🏗 ${e.baustelle}`, kBreite, (s) => messe(s, F(32, 700)));
-    karte.push({ art: "text", x: kx, y: kh, px: 32, w: 700, farbe: e.ausfall ? "ausfall" : "text", zeilen: bZeilen });
-    kh += bZeilen.length * zeilenHoehe(32) + 8;
+    const kopfTeile = [];
+    if (!e.ausfall) kopfTeile.push(`🕒 ${e.uhrzeit || "bitte prüfen"}`);
+    kopfTeile.push(`🏗 ${e.baustelle}`);
+    if (e.nr) kopfTeile.push(`#${e.nr}`);
+    const kopfZeilen = umbrechen(kopfTeile.join("   "), kB - (mw ? mw + Math.round(16 * d) : 0), (s) => messe(s, F(32 * d, 700)));
+    band.push({ art: "text", x: kx, y: kh, px: 32 * d, w: 700, farbe: e.ausfall ? "ausfall" : "text", zeilen: kopfZeilen });
+    kh += kopfZeilen.length * zeilenHoehe(32 * d) + Math.round(8 * d);
+    // la fonction, en pastille : ce qu'il est sur ce chantier
     if (!e.ausfall && e.funktion) {
       const f = `${T("Funktion")}: ${e.funktion}${e.zweitfunktion ? ` / ${e.zweitfunktion}` : ""}`;
-      const fw = messe(f, F(22, 700)) + 36;
-      karte.push({ art: "pille", x: kx, y: kh + 4, w: fw, h: 44, grund: "goldHell", farbe: "kopfA", text: f, px: 22, gewicht: 700 });
-      kh += 60;
+      const fw = messe(f, F(19 * d, 700)) + Math.round(30 * d);
+      band.push({ art: "pille", x: kx, y: kh, w: fw, h: Math.round(36 * d), grund: "goldHell", farbe: "kopfA", text: f, px: 19 * d, gewicht: 700 });
+      kh += Math.round(48 * d);
     }
-    h = Math.max(kh, h + 140) + 18;
-    // les rubriques, aérées
-    for (const r of kartenRubriken(e, T, vorname)) {
-      karte.push({ art: "linie", x: textX, y: h, w: textBreite });
-      h += 26;
-      if (r.titel) {
-        karte.push({ art: "text", x: textX, y: h, px: 19, w: 800, farbe: "leise", zeilen: [r.titel.toUpperCase()], sperren: 2 });
-        h += zeilenHoehe(19) + 8;
-      }
-      for (const z of r.zeilen) {
-        const px = z.art === "ausfall" ? 28 : 25;
-        const gewicht = z.art === "kritisch" || z.art === "ausfall" ? 800 : z.art === "hinweis" ? 600 : 400;
-        const farbe = z.art === "kritisch" ? "kritischText" : z.art === "hinweis" ? "hinweisText" : z.art === "ausfall" ? "ausfall" : "text";
-        const grund = z.art === "kritisch" ? "kritischGrund" : z.art === "hinweis" ? "hinweisGrund" : null;
-        // la suite d'une ligne coupée s'aligne sous le texte, pas sous l'icône
-        const kopf = /^[^\p{L}\p{N}]\S*\s/u.exec(z.text);
-        const einzug = kopf ? Math.round(messe(kopf[0], F(px, gewicht))) : 0;
-        const zeilen = umbrechen(z.text, textBreite - (grund ? 36 : 0) - einzug, (s) => messe(s, F(px, gewicht)));
-        const zh = zeilen.length * zeilenHoehe(px);
-        if (grund) karte.push({ art: "flaeche", x: textX - 2, y: h - 8, w: textBreite + 4, h: zh + 16, grund });
-        karte.push({ art: "text", x: textX + (grund ? 16 : 0), y: h, px, w: gewicht, farbe, zeilen, einzug });
-        h += zh + (grund ? 18 : 10);
-      }
-      h += 6;
+    // LE RÉCAPITULATIF SUR L'HORIZONTALE : tout en ligne, séparé par « · »
+    const { lauf, marken } = bandStuecke(e, T, vorname);
+    if (lauf.length) {
+      const px = 21 * d;
+      const zeilen = umbrechen(lauf.join("   ·   "), kB, (s) => messe(s, F(px, 400)));
+      band.push({ art: "text", x: kx, y: kh, px, w: 400, farbe: "text", zeilen });
+      kh += zeilen.length * zeilenHoehe(px) + Math.round(6 * d);
     }
-    h += PAD - 10;
-    bloecke.push({ tag: t.tag, zustand, marke, h, ops: karte,
-      texte: karte.filter((o) => o.art === "text" || o.art === "pille").map((o) => (o.zeilen ? o.zeilen.join(" ") : o.text)) });
+    // ce qui doit sauter aux yeux garde sa bande de couleur
+    for (const m of marken) {
+      const px = 21 * d;
+      const gewicht = m.art === "zeile" ? 400 : 800;
+      const farbe = m.art === "kritisch" ? "kritischText" : m.art === "hinweis" ? "hinweisText" : "ausfall";
+      const grund = m.art === "kritisch" ? "kritischGrund" : m.art === "hinweis" ? "hinweisGrund" : "ausfallGrund";
+      const zeilen = umbrechen(m.text, kB - Math.round(28 * d), (s) => messe(s, F(px, gewicht)));
+      const zh = zeilen.length * zeilenHoehe(px);
+      band.push({ art: "flaeche", x: kx - Math.round(4 * d), y: kh - Math.round(6 * d), w: kB + Math.round(8 * d), h: zh + Math.round(12 * d), grund });
+      band.push({ art: "text", x: kx + Math.round(10 * d), y: kh, px, w: gewicht, farbe, zeilen });
+      kh += zh + Math.round(16 * d);
+    }
+    h = Math.max(kh, h + Math.round(118 * d)) + PAD - Math.round(8 * d);
+    ops.push({ art: "karte", x: RAND, y, w: innen, h, streifen: STREIFEN[zustand] || "linie", d });
+    for (const o of band) ops.push({ ...o, y: y + o.y });
+    karten.push({ tag: t.tag, zustand, marke, y, hoehe: h,
+      texte: band.filter((o) => o.art === "text" || o.art === "pille").map((o) => (o.zeilen ? o.zeilen.join(" ") : o.text)) });
+    y += h + ABSTAND;
   }
-  // ---- le pied de la dernière page : la demande, puis la signature
-  const bitte = umbrechen(T(PLAN_BITTE), innen, (s) => messe(s, F(30, 800)));
-  const fussH = 40 + bitte.length * zeilenHoehe(30) + 8 + zeilenHoehe(20);
-  // ---- la mise en pages : une carte entière, ou la page suivante
-  const seiten = [];
-  const karten = [];
-  let seite = null;
-  let y = 0;
-  const neueSeite = () => {
-    seite = { kopfH: seiten.length ? KOPF_KLEIN : KOPF_GROSS, ops: [], ende: 0 };
-    seiten.push(seite);
-    y = seite.kopfH + 40;
-  };
-  neueSeite();
-  bloecke.forEach((b, i) => {
-    const letzte = i === bloecke.length - 1;
-    const braucht = b.h + (letzte ? KARTEN_ABSTAND + fussH : 0) + SEITEN_FUSS_H;
-    if (y > seite.kopfH + 40 && y + braucht > maxHoehe) neueSeite();
-    seite.ops.push({ art: "karte", x: RAND, y, w: innen, h: b.h, streifen: STREIFEN[b.zustand] || "linie" });
-    for (const o of b.ops) seite.ops.push({ ...o, y: y + o.y });
-    karten.push({ tag: b.tag, zustand: b.zustand, marke: b.marke, seite: seiten.length - 1, y, hoehe: b.h, texte: b.texte });
-    seite.ende = y + b.h;
-    y += b.h + KARTEN_ABSTAND;
-  });
-  let fy = bloecke.length ? seite.ende + KARTEN_ABSTAND + 10 : y;
-  seite.ops.push({ art: "linie", x: RAND + innen / 2 - 60, y: fy, w: 120, farbe: "gold" });
-  fy += 30;
-  seite.ops.push({ art: "text", x: RAND, y: fy, px: 30, w: 800, farbe: "text", zeilen: bitte, mitte: breite / 2 });
-  fy += bitte.length * zeilenHoehe(30) + 8;
-  seite.ops.push({ art: "text", x: RAND, y: fy, px: 20, w: 600, farbe: "leise", zeilen: ["Josan-Cockpit · Disposition"], mitte: breite / 2 });
-  seite.ende = fy + zeilenHoehe(20);
-  // ---- l'en-tête de chaque page, à son nom, et son numéro
-  const anzahl = seiten.length;
-  const chips = [`${P.anzahl} ${T("Einsätze")}`, `${P.stunden} h netto`];
-  if (P.ausfaelle) chips.push(`${P.ausfaelle}× ${T("Ausfall")}`);
-  const kopfOps = (nr) => {
-    const k = [];
-    if (nr === 0) {
-      k.push({ art: "kopf", y: 0, h: KOPF_GROSS });
-      k.push({ art: "text", x: RAND, y: 48, px: 22, w: 800, farbe: "gold", zeilen: ["JOSAN-COCKPIT"], sperren: 4 });
-      k.push({ art: "text", x: RAND, y: 104, px: 54, w: 800, farbe: "weiss", zeilen: [`${T("Hallo")} ${vorname},`] });
-      k.push({ art: "text", x: RAND, y: 182, px: 26, w: 500, farbe: "weissLeise",
-        zeilen: [`${T("Einsatzplan")} · ${T("KW")} ${P.kw} · ${P.woche}`] });
-      let cx = RAND;
-      for (const c of chips) {
-        const w = messe(c, F(22, 700)) + 40;
-        k.push({ art: "pille", x: cx, y: 238, w, h: 46, grund: "goldHell", farbe: "kopfA", text: c, px: 22, gewicht: 700 });
-        cx += w + 14;
-      }
-      k.push({ art: "avatar", cx: breite - RAND - 62, cy: 150, r: 62, text: initialen(P.name) });
-    } else {
-      k.push({ art: "kopf", y: 0, h: KOPF_KLEIN });
-      k.push({ art: "text", x: RAND, y: 34, px: 20, w: 800, farbe: "gold", zeilen: ["JOSAN-COCKPIT"], sperren: 4 });
-      k.push({ art: "text", x: RAND, y: 70, px: 34, w: 800, farbe: "weiss",
-        zeilen: [`${vorname} · ${T("KW")} ${P.kw}`] });
-      k.push({ art: "avatar", cx: breite - RAND - 42, cy: 72, r: 42, text: initialen(P.name) });
-    }
-    return k;
-  };
-  const fertig = seiten.map((s, nr) => {
-    const ops = [...kopfOps(nr), ...s.ops];
-    let hoehe = s.ende;
-    if (anzahl > 1) {
-      ops.push({ art: "text", x: RAND, y: hoehe + 34, px: 22, w: 700, farbe: "leise", zeilen: [`${nr + 1} / ${anzahl}`], mitte: breite / 2, sperren: 2 });
-      hoehe += SEITEN_FUSS_H;
-    } else hoehe += RAND;
-    return { hoehe: Math.ceil(hoehe), ops };
-  });
-  return { breite, seiten: fertig, karten, fuss: bitte.join(" ") };
+  // ---- le pied : la demande, puis la signature
+  y += Math.round(14 * d);
+  ops.push({ art: "linie", x: RAND + innen / 2 - Math.round(54 * d), y, w: Math.round(108 * d), farbe: "gold" });
+  y += Math.round(26 * d);
+  const bitte = umbrechen(T(PLAN_BITTE), innen, (s) => messe(s, F(27 * d, 800)));
+  ops.push({ art: "text", x: RAND, y, px: 27 * d, w: 800, farbe: "text", zeilen: bitte, mitte: breite / 2 });
+  y += bitte.length * zeilenHoehe(27 * d) + Math.round(6 * d);
+  ops.push({ art: "text", x: RAND, y, px: 18 * d, w: 600, farbe: "leise", zeilen: ["Josan-Cockpit · Disposition"], mitte: breite / 2 });
+  y += zeilenHoehe(18 * d) + RAND;
+  return { breite, hoehe: Math.ceil(y), ops, karten, fuss: bitte.join(" "), dichte: d };
+}
+
+/** Calcule l'image entière sans la peindre. `messe(text, font)` rend une
+ *  largeur en pixels. Rend { breite, hoehe, ops, karten, fuss, dichte } :
+ *  `ops` est la liste des gestes de peinture, `karten` une entrée par Schicht
+ *  { tag, zustand, marke, y, hoehe, texte }.
+ *  `opts.monatsName(i)` nomme le mois (0 à 11) dans la langue de l'homme ;
+ *  `opts.maxVerhaeltnis` borne la proportion de la photo. */
+export function planBildLayout(P, T, messe, breite = BILD_BREITE, opts = {}) {
+  const monatsName = opts.monatsName || ((i) => MONATE[i] || "");
+  const max = opts.maxVerhaeltnis || MAX_VERHAELTNIS;
+  let letzte = null;
+  for (const d of DICHTEN) {
+    letzte = feuille(P, T, messe, breite, d, monatsName);
+    if (letzte.hoehe <= breite * max) return letzte;
+  }
+  return letzte;   // le plancher : plus serré serait une mauvaise photo
 }
 
 const rund = (ctx, x, y, w, h, r) => {
@@ -320,59 +312,57 @@ const rund = (ctx, x, y, w, h, r) => {
   ctx.closePath();
 };
 
-/** Peint les pages du plan, une toile par page, et les rend. */
-export function zeichnePlanBilder(P, T, doc = globalThis.document, opts = {}) {
-  const mess = doc.createElement("canvas").getContext("2d");
-  const messe = (s, font) => { mess.font = font; return mess.measureText(s).width; };
-  const L = planBildLayout(P, T, messe, BILD_BREITE, opts);
-  return L.seiten.map((S) => {
-    const canvas = doc.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-    canvas.width = L.breite; canvas.height = S.hoehe;
-    ctx.textBaseline = "top";
-    ctx.fillStyle = FARBEN.grund; ctx.fillRect(0, 0, L.breite, S.hoehe);
-    const farbe = (f) => FARBEN[f] || f;
-    const sperren = (px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = `${px || 0}px`; };
-    for (const o of S.ops) {
-      if (o.art === "kopf") {
-        const g = ctx.createLinearGradient(0, 0, L.breite, o.h);
-        g.addColorStop(0, FARBEN.kopfA); g.addColorStop(1, FARBEN.kopfB);
-        ctx.fillStyle = g; ctx.fillRect(0, o.y, L.breite, o.h);
-        ctx.fillStyle = FARBEN.gold; ctx.fillRect(0, o.y + o.h - 6, L.breite, 6);
-      } else if (o.art === "karte") {
-        ctx.save(); ctx.shadowColor = FARBEN.schatten; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
-        ctx.fillStyle = FARBEN.karte; rund(ctx, o.x, o.y, o.w, o.h, 28); ctx.fill(); ctx.restore();
-        ctx.save(); rund(ctx, o.x, o.y, o.w, o.h, 28); ctx.clip();
-        ctx.fillStyle = farbe(o.streifen); ctx.fillRect(o.x, o.y, 10, o.h); ctx.restore();
-      } else if (o.art === "linie") {
-        ctx.fillStyle = farbe(o.farbe || "linie"); ctx.fillRect(o.x, o.y, o.w, 2);
-      } else if (o.art === "flaeche") {
-        ctx.fillStyle = farbe(o.grund); rund(ctx, o.x, o.y, o.w, o.h, 14); ctx.fill();
-      } else if (o.art === "pille") {
-        ctx.fillStyle = farbe(o.grund); rund(ctx, o.x, o.y, o.w, o.h, o.h / 2); ctx.fill();
-        ctx.font = F(o.px, o.gewicht); ctx.fillStyle = farbe(o.farbe);
-        ctx.fillText(o.text, o.x + 18, o.y + (o.h - o.px) / 2 - 1);
-      } else if (o.art === "avatar") {
-        ctx.fillStyle = FARBEN.gold; ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = FARBEN.kopfA; ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r - 5, 0, Math.PI * 2); ctx.fill();
-        const px = Math.round(o.r * 0.74);
-        ctx.font = F(px, 800); ctx.fillStyle = FARBEN.gold;
-        const w = ctx.measureText(o.text).width; ctx.fillText(o.text, o.cx - w / 2, o.cy - Math.round(px * 0.56));
-      } else if (o.art === "text") {
-        ctx.font = F(o.px, o.w); ctx.fillStyle = farbe(o.farbe); sperren(o.sperren);
-        o.zeilen.forEach((z, i) => {
-          const x = o.mitte ? o.mitte - ctx.measureText(z).width / 2 : o.x + (i && o.einzug ? o.einzug : 0);
-          ctx.fillText(z, x, o.y + i * zeilenHoehe(o.px));
-        });
-        sperren(0);
-      }
+/** Peint le plan sur un canvas neuf et le rend. */
+export function zeichnePlanBild(P, T, doc = globalThis.document, opts = {}) {
+  const canvas = doc.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  const messe = (s, font) => { ctx.font = font; return ctx.measureText(s).width; };
+  const L = planBildLayout(P, T, messe, opts.breite || BILD_BREITE, opts);
+  canvas.width = L.breite; canvas.height = L.hoehe;
+  ctx.textBaseline = "top";
+  ctx.fillStyle = FARBEN.grund; ctx.fillRect(0, 0, L.breite, L.hoehe);
+  const farbe = (f) => FARBEN[f] || f;
+  const sperren = (px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = `${px || 0}px`; };
+  for (const o of L.ops) {
+    if (o.art === "kopf") {
+      const g = ctx.createLinearGradient(0, 0, L.breite, o.h);
+      g.addColorStop(0, FARBEN.kopfA); g.addColorStop(1, FARBEN.kopfB);
+      ctx.fillStyle = g; ctx.fillRect(0, o.y, L.breite, o.h);
+      ctx.fillStyle = FARBEN.gold; ctx.fillRect(0, o.y + o.h - 5, L.breite, 5);
+    } else if (o.art === "karte") {
+      const r = Math.round(22 * (o.d || 1));
+      ctx.save(); ctx.shadowColor = FARBEN.schatten; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+      ctx.fillStyle = FARBEN.karte; rund(ctx, o.x, o.y, o.w, o.h, r); ctx.fill(); ctx.restore();
+      ctx.save(); rund(ctx, o.x, o.y, o.w, o.h, r); ctx.clip();
+      ctx.fillStyle = farbe(o.streifen); ctx.fillRect(o.x, o.y, Math.round(9 * (o.d || 1)), o.h); ctx.restore();
+    } else if (o.art === "linie") {
+      ctx.fillStyle = farbe(o.farbe || "linie"); ctx.fillRect(o.x, o.y, o.w, 2);
+    } else if (o.art === "flaeche") {
+      ctx.fillStyle = farbe(o.grund); rund(ctx, o.x, o.y, o.w, o.h, 12); ctx.fill();
+    } else if (o.art === "pille") {
+      ctx.fillStyle = farbe(o.grund); rund(ctx, o.x, o.y, o.w, o.h, o.h / 2); ctx.fill();
+      ctx.font = F(o.px, o.gewicht); ctx.fillStyle = farbe(o.farbe);
+      ctx.fillText(o.text, o.x + Math.round(o.h * 0.4), o.y + (o.h - o.px) / 2 - 1);
+    } else if (o.art === "avatar") {
+      ctx.fillStyle = FARBEN.gold; ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = FARBEN.kopfA; ctx.beginPath(); ctx.arc(o.cx, o.cy, o.r - Math.max(3, o.r * 0.08), 0, Math.PI * 2); ctx.fill();
+      const px = Math.round(o.r * 0.74);
+      ctx.font = F(px, 800); ctx.fillStyle = FARBEN.gold;
+      const w = ctx.measureText(o.text).width; ctx.fillText(o.text, o.cx - w / 2, o.cy - Math.round(px * 0.56));
+    } else if (o.art === "text") {
+      ctx.font = F(o.px, o.w); ctx.fillStyle = farbe(o.farbe); sperren(o.sperren);
+      o.zeilen.forEach((z, i) => {
+        const x = o.mitte ? o.mitte - ctx.measureText(z).width / 2 : o.x;
+        ctx.fillText(z, x, o.y + i * zeilenHoehe(o.px));
+      });
+      sperren(0);
     }
-    return canvas;
-  });
+  }
+  return canvas;
 }
 
-/** Les PNG du plan, une par page, prêtes à partager. */
-export function planBildBlobs(P, T, doc = globalThis.document, opts = {}) {
-  return Promise.all(zeichnePlanBilder(P, T, doc, opts).map((canvas) => new Promise((ok, fehler) =>
-    canvas.toBlob((b) => (b ? ok(b) : fehler(new Error("Bild konnte nicht erzeugt werden"))), "image/png"))));
+/** LE PNG DU PLAN : une seule photo, prête à partir d'un geste. */
+export function planBildBlob(P, T, doc = globalThis.document, opts = {}) {
+  const canvas = zeichnePlanBild(P, T, doc, opts);
+  return new Promise((ok, fehler) => canvas.toBlob((b) => (b ? ok(b) : fehler(new Error("Bild konnte nicht erzeugt werden"))), "image/png"));
 }

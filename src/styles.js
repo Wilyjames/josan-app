@@ -575,7 +575,6 @@ td.r,th.r{white-space:nowrap}
 .wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
 .wax-kopiert{margin:10px 20px 0;font-weight:var(--fw-stark)}
 .wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
-.wax-bilder{display:flex;flex-direction:column;gap:12px}
 button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
 .wax-time{display:block;text-align:right;font-size:var(--fs-xxs);color:#4a9c6b;font-weight:800;margin-top:3px}
