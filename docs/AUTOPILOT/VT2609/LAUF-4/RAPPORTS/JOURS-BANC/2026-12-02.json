@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-02",
-  "kopf": "72fb3858a",
+  "kopf": "1b082ede4",
   "gemessenAm": "2026-12-02T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-01.json",
   "banc": {
@@ -10,32 +10,28 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 76,
-    "ausgeschlossen": 80,
-    "fehlerhaft": 50,
+    "spielbar": 88,
+    "ausgeschlossen": 87,
+    "fehlerhaft": 31,
     "ursachen": {
-      "pas de sorte inconnue": 4,
-      "essai interdit sans ancre": 27,
-      "basis fautif": 11,
-      "WRONG ACTOR sans basis": 11,
-      "aucune recette": 21,
-      "autre": 10
+      "aucune recette": 18,
+      "essai interdit sans ancre": 13
     }
   },
   "gespielt": 194,
   "summe": {
-    "FAIL": 83,
-    "PASS": 66,
+    "FAIL": 79,
+    "PASS": 70,
     "NICHT_SPIELBAR": 23,
     "MONDE": 22
   },
   "dauer": {
-    "aufbau_ms": 76,
-    "gesten_ms": 41225,
-    "gesamt_ms": 41301
+    "aufbau_ms": 73,
+    "gesten_ms": 45199,
+    "gesamt_ms": 45273
   },
   "klassen": {
-    "FAIL": 83,
+    "FAIL": 79,
     "NICHT_SPIELBAR": 23,
     "MONDE": 22
   },
@@ -80,35 +76,35 @@
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 676 → 677 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 676 → 677 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 678 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 678 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 678 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 678 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 679 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 679 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 679 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 679 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 679 → 680 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 679 → 680 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M07-B07-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 679 → 680 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 679 → 680 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 680 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 680 → 681 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M10-B03-0600#v3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 680 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 680 → 681 avis)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 681 → 682 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 681 → 682 avis)"
     },
     {
       "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M02#v3",
@@ -340,13 +336,6 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : offen) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
-    },
-    {
-      "id": "2026-12-02|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
-      "tor": "chatRepository.nachrichtBearbeiten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "refus attendu pour « délai de 30 minutes dépassé : la modification est refusée et le dit », obtenu « fensterAbgelaufen »"
     },
     {
       "id": "2026-12-02|qm|nk-bewerten|M08#v3",
@@ -619,7 +608,7 @@
       "tor": "bueroRepository.monatPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : vorschuss-genehmigt))"
+      "zitat": "relecture en échec : lohnauto (aucune ligne Büro de undefined en 2026-11)"
     },
     {
       "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
@@ -776,13 +765,6 @@
       "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
-      "id": "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.erfassen#kontrolle",
-      "tor": "nichtkonformitaetenRepository.erfassen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst. · schon_erfasst)"
-    },
-    {
       "id": "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
       "tor": "nichtkonformitaetenRepository.sofortmassnahme",
       "verdict": "FAIL",
@@ -867,25 +849,11 @@
       "zitat": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
     },
     {
-      "id": "2026-12-02|gf|veraltet|kettenRepository.abbrechen#kontrolle",
-      "tor": "kettenRepository.abbrechen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Diese Kette ist schon abgebrochen. · schon_abgebrochen)"
-    },
-    {
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle",
       "tor": "kettenRepository.schrittZurueckziehen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen"
-    },
-    {
-      "id": "2026-12-02|gf|veraltet|kettenRepository.schrittZurueckziehen#kontrolle",
-      "tor": "kettenRepository.schrittZurueckziehen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Dieser Schritt ist nicht fehlgeschlagen: es gibt nichts zu wiederholen. · nichts_zu_wiederholen)"
     },
     {
       "id": "2026-12-02|einsatzleiter|ohne-grund|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -969,11 +937,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 83,
+    "A": 79,
     "B": 0,
     "C": 0,
     "I": 0,
     "M": 22,
-    "OFFEN": 101
+    "OFFEN": 105
   }
 }
