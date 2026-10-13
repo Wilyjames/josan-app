@@ -1,5 +1,52 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 — lot 4 (1 cas, verdict CORRIGÉ rendu contre le libellé de la sonde elle-même), reprise du balayage write-gates
+
+Reprise du balayage général après le 9e cas, tranche `be/*.mjs` suivante
+(fuhrpark-2, fuhrpark-3, gf-2, gf-4 lus ; fuhrpark-2 et gf-2 dépassent la
+taille de lecture et seront repris par tranche). Sur `aaad0cc5a`.
+
+### 9. `versicherungLoeschen` trace des champs que `versicherungSpeichern` n'écrit jamais (be/fuhrpark-3.mjs)
+- **Nommé par la sonde** (section « DEFAUTS DE L APPLICATION VUS EN CHEMIN
+  (non corriges ici, voir le rapport) », `fuhrpark-3.mjs:96-102`) :
+  « `repository.js#versicherungLoeschen` (l.859-862) trace `alt.gesellschaft`,
+  `alt.nummer`, `alt.gueltigBis` — trois champs que `versicherungSpeichern`
+  (l.690-693) n'écrit JAMAIS (elle écrit `versicherungsnummer`, `von`, `bis`).
+  La ligne du Verlauf d'un contrat supprimé est donc vide de tout ce qui
+  l'identifierait. »
+- **Ancre src/ réelle** (les numéros de ligne de la sonde sont décalés,
+  mesuré sur le fichier réel) : `src/modules/fuhrpark/repository.js:734-763`
+  (`versicherungSpeichern`) et `:911-936` (`versicherungLoeschen`).
+- **Verdict : CORRIGÉ** — et déjà corrigé AVANT même que la sonde écrive sa
+  note. Preuve : `repository.js:928` trace
+  `alt.versicherungsnummer || alt.gesellschaft || alt.nummer || "—"` (replis
+  sur les anciens noms de champ, pour les enregistrements importés qui les
+  portent encore) et `:933` `alt.bis || alt.gueltigBis`. Comme
+  `versicherungSpeichern` exige `versicherungsnummer` (Pflicht, ligne 744 :
+  `if (!clean(v.versicherungsnummer)) throw new Error(...)`), tout
+  enregistrement créé par la porte actuelle porte TOUJOURS ce champ : la
+  ligne du Verlauf n'est donc jamais vide pour un contrat moderne — le
+  scénario que la sonde redoute ne se produit qu'avec un enregistrement
+  d'avant le renommage, et c'est précisément pour celui-là que le repli
+  existe. Daté : le repli (`git log -S"alt.gesellschaft || alt.nummer"`) est
+  entré par `40347221d` du **2026-09-03**, donc avant même la note de la
+  sonde (`git log -S` sur son texte donne `40508e75f` du **2026-09-17**) —
+  la sonde décrit un défaut qui n'existait déjà plus au moment où elle l'a
+  écrit, très probablement faute d'avoir relu `versicherungLoeschen` en plus
+  de `versicherungSpeichern`.
+- **Banc** : un banc existe (`agenten-nachspiel-fuhrpark-stille-schreibungen-rest.test.js:102-111`)
+  et joue RÉELLEMENT les deux écritures en séquence (`versicherungSpeichern`
+  puis `versicherungLoeschen` sur le même id) — donc satisfait mon critère
+  « deux écritures en vol ». Mais il ne vérifie que la FORME de la ligne
+  (domaine, horodatage, acteur non vide, via `ligneGeprueft`), jamais son
+  CONTENU : contrairement au banc voisin du même fichier pour
+  `kfzKostenLoeschen` (lignes 96-99, qui vérifie explicitement que le
+  montant `333.5` apparaît dans la ligne), aucune assertion ici ne vérifie
+  que `versicherungsnummer` figure dans la ligne de `versicherungLoeschen`.
+  Le banc couvre donc la FORME mais pas le FOND de ce que la sonde
+  reprochait — à noter si la coordination veut fermer ce trou de bench
+  plutôt que seulement le défaut (qui, lui, est fermé).
+
 ## 2026-10-13 (suite) — 9e cas (hors-sweep, priorité) : `KontrolleVorbereiten` écrit au montage — verdict **ATTENDU**
 
 **Question posée par la coordination** : pas « est-ce corrigé » mais « est-ce
