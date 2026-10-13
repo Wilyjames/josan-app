@@ -1179,8 +1179,8 @@ Gestes qui AVOUENT la fiche dans leur propre `rezept.quelle` : 208.
 ## CORRECTION du 13.10 : mon balayage ne voyait qu'UNE des deux formes d'ancre
 
 Le code porte les ancres sous DEUX formes, et le balayage ci-dessus n'en voyait
-qu'une. Mesuré sur la tête 3f2d84297, hors bancs : **2 040** ancres littérales
-`data-anker="X"`, et **2 067** ancres passées en PROP `anker="X"` à un composant,
+qu'une. Mesuré sur la tête 3f2d84297, hors bancs : **1 960** ancres littérales
+`data-anker="X"`, et **131** ancres passées en PROP `anker="X"` à un composant,
 qui la rend ensuite en `data-anker` chez lui. Un `<NamensWahl anker="k2-gemeldet">`
 met donc bien cette ancre dans le DOM, et mon grep ne la trouvait pas.
 
@@ -1198,3 +1198,15 @@ seule fait « corriger » des ancres qui fonctionnent, ce qui est pire que de ne
 rien corriger.
 
 C'est la loi des faux négatifs par absence de forme, appliquée à ce rapport même.
+
+### Correction du chiffre des prop-ancres
+
+Un premier relevé avait annoncé **2 067** prop-ancres : c'était FAUX. Le motif
+`anker="…"` matche aussi l'intérieur de `data-anker="…"`, et le filtre
+`grep -v data-anker` portait sur une SORTIE qui avait déjà perdu son préfixe,
+donc il ne filtrait rien. Compte juste, motif refusant le préfixe : **131**
+prop-ancres distinctes contre **1 960** littérales, sur 3f2d84297 dans `src/`.
+
+**Un filtre qui s'applique après l'extraction ne voit plus ce qui permettait de**
+**filtrer.** La conclusion de fond ne change pas : les six ancres signalées à tort
+existent bien en forme prop, et la famille B reste à 78.
