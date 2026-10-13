@@ -171,7 +171,32 @@ export function sitzungOertlichSchliessen() {
   return sitzungMagazinLeeren(magazin, sitzungsSchluessel(welt.url));
 }
 
-window.storage = {
+// ------------------------------------------------------------
+//  12.10.2026, LAUF 4 (relevé VT2609 n°99) — CE MODULE NE PREND PAS LA PLACE
+//  D'UN MAGASIN DÉJÀ POSÉ.
+//
+//  L'adaptateur s'installait sur `window.storage` au CHARGEMENT du module,
+//  sans jamais regarder s'il y avait déjà quelqu'un. Or ce module se charge
+//  aussi pour des raisons qui n'ont rien à voir avec le magasin : il suffit
+//  que `ladeKonfig()` (data/backendFlag.js) lise le drapeau de migration
+//  `read_from` pour que `await import("./supabase.js")` parte — et, au retour,
+//  le magasin de l'appelant avait disparu, remplacé en silence.
+//
+//  MESURÉ : le cas S94 « 10:01 la plaque est pleine » mettait 21,4 s au lieu
+//  de quelques centaines de millisecondes. La doublure du banc remplacée,
+//  trois lectures partaient vers le vrai Supabase, échouaient faute d'accès et
+//  réessayaient trois fois (1 s, 2 s, 4 s = 7 s par clé) avant de retomber sur
+//  MEM. Au second passage, plus rien : l'import en cache ne rejoue pas son
+//  effet de bord — un défaut qui ne se montre qu'une fois est un défaut qui
+//  vit longtemps.
+//
+//  LA GARDE : l'objet est NOMMÉ, et il ne s'installe que si la place est
+//  libre. Celui qui a posé son magasin le garde ; l'`import` ne change plus
+//  la nature du magasin sous les pieds de son appelant. Ses propres lectures
+//  passent par le nom, et non plus par `window.storage`, pour qu'il reste
+//  cohérent avec lui-même même quand il n'est pas celui qui est exposé.
+// ------------------------------------------------------------
+const SUPABASE_SPEICHER = {
   /** Le compte connecté MAINTENANT (id de session), ou null. Lu par la file
    *  hors ligne de `storage.js` pour signer chaque saisie. Synchrone : une
    *  écriture ne peut pas attendre un aller-retour d'authentification. */
@@ -243,11 +268,11 @@ window.storage = {
       .from("app_state").select("key,value")
       .like("key", praefix + "%")
       .order("key", { ascending: true })
-      .limit(window.storage.PRAEFIX_MAX);
+      .limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
     if (error) throw mitStatus(error, status);
     const roh = Array.isArray(data) ? data : [];
     const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));
-    return { zeilen, abgeschnitten: roh.length >= window.storage.PRAEFIX_MAX };
+    return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX };
   },
 
   /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version
@@ -446,6 +471,15 @@ window.storage = {
     return Array.isArray(data) ? data : [];
   },
 };
+
+/** L'adaptateur de CE module, pour qui le veut nommément (un banc qui mesure
+ *  le vrai aller-retour, un appelant qui compare les deux magasins). */
+export const supabaseSpeicher = SUPABASE_SPEICHER;
+// La garde du n°99 : la place est prise, on n'y touche pas.
+if (!window.storage) window.storage = SUPABASE_SPEICHER;
+else if (window.storage !== SUPABASE_SPEICHER) {
+  console.warn("[supabase] window.storage était déjà posé — l'adaptateur Supabase ne le remplace pas (relevé n°99).");
+}
 
 console.log("✅ Supabase — Mode Team + Temps réel aktiv");
 
