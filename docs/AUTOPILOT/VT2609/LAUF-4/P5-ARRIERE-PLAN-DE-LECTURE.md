@@ -418,6 +418,22 @@ peuvent alors parler de deux arbres. Pendant un chantier à trente fenêtres, un
 relevé « absent du socle » vieillit en minutes : refetcher et redater la tête
 AVANT d'alerter.
 
+**UN OUTIL QUI PREND L'ABSENCE DE SA FORME POUR L'ABSENCE DE LA CHOSE FABRIQUE
+DES FAUX NÉGATIFS.** Payée trois fois en une nuit, ce qui en fait une loi et non
+une remarque. Le comparateur ignorait `fuerEcran`, donc une valeur à relire à
+l'écran était jugée manquante ou divergente, le drapeau naissant et mourant chez
+deux fichiers du joueur. La table des registres ne lisait pas `data-testid`,
+alors qu'elle savait lire une ancre CONSTRUITE et même posée par une constante
+importée : ce n'était pas la paramétrisation qui bloquait, c'était l'ATTRIBUT.
+Et le juge des muets ne connaissait que la forme de dossier de son propre
+vérificateur, et a classé cinq preuves irréprochables en « forme inconnue ».
+Les trois ont fabriqué des faux négatifs qui se COMPTAIENT au thermomètre, et
+aucun ne se voyait à la lecture du code : chaque fois il a fallu que quelqu'un
+joue l'outil sur une chose qu'il savait bonne. La règle opératoire qui va avec :
+AVANT DE CROIRE UN ZÉRO, LUI DONNER À MANGER UN CAS QU'ON SAIT VRAI. Et son
+corollaire déjà mesuré ailleurs : un graphe vide est trivialement épuisé, donc
+« fouille allée au bout » ne prouve rien quand rien n'a été lu.
+
 Avant d'appliquer un test de provenance, NOMMER le genre du paquet. Un test
 d'égalité d'octets a refusé un arbre frais parce que Vite transforme le JSX :
 5 339 747 octets servis contre 1 603 467 sur le disque, et cette taille n'est
@@ -448,7 +464,31 @@ moments. Deux chiffres qui n'ont ni le même mot ni le même dénominateur ne se
 comparent pas, et se citer l'un à côté de l'autre sans les nommer fabriquerait
 une dispute que personne ne saurait défaire dans deux jours.
 
-## H. Chiffres de cadrage
+## H. Constat d'atelier : une session pair ne vaut pas l'utilisateur
+
+Daté du 13.10 à 01 h 18, mesuré fenêtre par fenêtre. SIX fenêtres sur sept ont
+REFUSÉ une instruction venue d'une session pair et attendent que l'utilisateur
+confirme, dans chacune, que la tâche vient bien de lui. Personne d'autre ne peut
+lever cette attente : ni la coordination, ni une adjointe, ni la fenêtre qui a
+lancé l'instruction. Ce n'est pas un incident de cette campagne, c'est un mur
+qui retombera au même endroit au prochain déploiement de fenêtres en nombre :
+qui lance vingt sessions doit le savoir avant, pas après.
+
+ET LA SECONDE MOITIÉ DU CONSTAT, qui est celle qui compte pour l'honnêteté du
+dossier. Les lots des six sont repris un par un par une fenêtre qui travaillait
+déjà sur la campagne et avait accepté son travail AVANT le blocage : ce n'est
+donc pas un contournement de permission. Mais cette reprise ne RÉPOND PAS à la
+question que les six ont posée, elle la laisse sans réponse. D'où la forme
+exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de la
+SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
+« lots repris ailleurs ».
+
+ON NE CONTOURNE PAS UNE QUESTION, ON LA LAISSE OUVERTE EN LE DISANT. Une
+question qu'on cesse de pouvoir poser n'est pas une question résolue. C'est la
+jumelle de la loi de la section F sur les faux négatifs : les deux disent qu'un
+dossier doit porter ce qu'il ne sait pas.
+
+## I. Chiffres de cadrage
 
 Sur les 2 160 ancres du dépôt, **1 444 sont des CONSTATS et non des gestes** :
 deux sur trois se prouvent par leur seule présence, gratuitement. C'est la voie
