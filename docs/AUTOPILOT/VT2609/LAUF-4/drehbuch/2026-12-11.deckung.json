@@ -13,6 +13,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/heute/verweigert",
    "tor": "dokumentAblage.unterschreiben",
+   "torOrt": "src/lib/dokument/ablage.js:1824",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -370,6 +371,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "notationRepository.stellungnahmeAntworten",
+   "torOrt": "src/modules/notation/repository.js:1008",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -777,6 +779,7 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/datencenter/verweigert",
    "tor": "datencenterRepository.dokumentSetzen",
+   "torOrt": "src/modules/datencenter/repository.js:135",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -790,7 +793,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Retirer/restaurer/renommer une pièce (couche document) (boutons ✎ et 🗑, src/modules/datencenter/components/DatencenterView.jsx:655-657) : le façade datencenterRepository est enveloppé par torWache(\"dateien\") (src/modules/datencenter/repository.js:364-368), donc Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). entfernen/wiederherstellen/bearbeitenSpeichern n'ont pas de catch (src/modules/datencenter/components/DatencenterView.jsx:236-247, 345-350) : le refus ne produit aucun message. tore.json classe cette porte « lecture sans garde », ce que src/modules/datencenter/repository.js:364 dément. Lu, non exécuté."
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
    },
    "deckt": [
     "ansicht:datencenter",
@@ -1379,6 +1382,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/projekte",
    "tor": "aktenRepository.setzen",
+   "torOrt": "src/modules/projekte/repository.js:116",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -1392,7 +1396,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+    "motif": "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle)"
    },
    "lesen": [
     {
