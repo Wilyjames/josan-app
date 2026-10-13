@@ -22,7 +22,7 @@
     "C": 0,
     "I": 22,
     "M": 54,
-    "OFFEN": 35
+    "OFFEN": 36
   },
   "offen": 97,
   "ohneGeste": [],
@@ -62,11 +62,11 @@
       "id": "2026-12-16|master|lage|briefing#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 504 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 72 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 509 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 77 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "504 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 72 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
+        "motif": "509 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 77 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -186,11 +186,11 @@
       "id": "2026-12-16|kraftstoff|leitstand|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 1 Beleg à prüfen » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » ; 120 ligne(s) au données de base, aucune ne porte « aucune retenue carburant proposée pour M10 » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 1 Beleg à prüfen » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « aucune retenue carburant proposée pour M10 » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 1 Beleg à prüfen » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » ; 120 ligne(s) au données de base, aucune ne porte « aucune retenue carburant proposée pour M10 » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 1 Beleg à prüfen » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « aucune retenue carburant proposée pour M10 » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -369,11 +369,11 @@
       "id": "2026-12-16|statistiker|kostenzuordnung-oeffnen|leasing-B03#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (états vus : abgelehnt)",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (états vus : abgelehnt)"
+        "motif": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -409,10 +409,10 @@
       "id": "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechtUmschalten » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechtUmschalten » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "« stammdaten.rechtUmschalten » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+        "motif": "« stammdaten.rechtUmschalten » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -586,11 +586,11 @@
       "id": "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 456 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)",
+      "motif": "le monde ne porte pas l'objet du geste : 470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "456 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
+        "motif": "470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
       },
       "ecran": null,
       "orakel": {
@@ -689,10 +689,10 @@
       "id": "2026-12-16|master|schreibrecht-standard|kosten#stoerung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechteStandard » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechteStandard » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "« stammdaten.rechteStandard » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+        "motif": "« stammdaten.rechteStandard » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -720,11 +720,11 @@
       "id": "2026-12-16|projektmanager|soll-ist|B08-KW01-2027#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (états vus : offen)"
+        "motif": "1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des projets, aucune ne porte « conditions de l'acceptation lisibles » (états vus : offen) ; 1 ligne(s) au registre des projets, aucune ne porte « 14 500 € » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -819,11 +819,11 @@
       "id": "2026-12-16|teamleiter|verlauf-lesen|recht-kosten#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 456 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)",
+      "motif": "le monde ne porte pas l'objet du geste : 470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "456 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
+        "motif": "470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
       },
       "ecran": null,
       "orakel": {
@@ -2174,14 +2174,31 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-16|k10-qm-nichtgetragen-qm-ue-r4#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-16|mitarbeiter|vorschuss-lesen|M09#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt) ; la semaine 14.12-20.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt) ; la semaine 14.12-20.12.26 n'existe pas au plan"
+        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan"
       },
       "ecran": null,
       "orakel": {
@@ -2232,11 +2249,11 @@
       "id": "2026-12-16|mitarbeiter|lohnabrechnung-lesen|M03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »",
+      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "10 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
+        "motif": "10 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
       },
       "ecran": null,
       "orakel": {
@@ -2449,11 +2466,11 @@
       "id": "2026-12-16|master|diagnose-austritt|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 487 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 451 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 487 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
+        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 451 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
       },
       "ecran": null,
       "orakel": {
@@ -2810,11 +2827,11 @@
       "id": "2026-12-16|master|verlauf|tag#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 490 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 490 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 490 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)",
+      "motif": "le monde ne porte pas l'objet du geste : 454 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "490 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 490 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 490 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)"
+        "motif": "454 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)"
       },
       "ecran": null,
       "orakel": {
@@ -3149,11 +3166,11 @@
       "id": "2026-12-16|verwaltung|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 16 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "15 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "16 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3211,11 +3228,11 @@
       "id": "2026-12-16|gf|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 74 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 79 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "74 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "79 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3304,11 +3321,11 @@
       "id": "2026-12-16|kraftstoff|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 64 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 63 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "64 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "63 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3366,11 +3383,11 @@
       "id": "2026-12-16|fahrgemeinschaft|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 53 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 55 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "53 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "55 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3552,11 +3569,11 @@
       "id": "2026-12-16|master|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 508 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 513 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "508 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "513 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3644,11 +3661,11 @@
       "id": "2026-12-16|mitarbeiter|abend|M10#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (états vus : genehmigt, beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (états vus : genehmigt, beantragt) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
+        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
       },
       "ecran": null,
       "orakel": {

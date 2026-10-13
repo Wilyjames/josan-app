@@ -79,6 +79,14 @@ const litterauxDe = (racine) => {
 export function marqueursCalcules(reference = AUTRE_ARBRE) {
   const mien = litterauxDe(W);
   const propres = [...mien].filter((x) => !x.endsWith(":")).sort();
+  // AUCUNE RÉFÉRENCE NOMMÉE n'est un cas à part, et son refus doit dire où en
+  // trouver une : l'histoire du dépôt en contient un, et c'est le bon.
+  if (!reference) {
+    return {
+      marqueurs: [], reference: null, utilisable: false,
+      pourquoi: `aucun arbre de reference nomme (--reference). Sans lui il n y a rien a soustraire, donc rien a chercher : les ${propres.length} litteraux d ici passeraient tous, et le test « passerait » par absence de reference. ON N A PAS BESOIN QU ON NOUS EN PRETE UN : « git worktree add <dossier> 4fb68befc » materialise le checkout principal du piege, qui porte 9 litteraux josan: contre 14 a la tete — cinq marqueurs discriminants, et c est le bon arbre puisque c est celui dont on veut prouver qu on ne le mesure pas.`,
+    };
+  }
   if (!existsSync(join(reference, "src"))) {
     return {
       marqueurs: [], reference, utilisable: false,
@@ -244,7 +252,13 @@ export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_
     : vus.length === 0 && !zeroFiable ? `ZERO NON FIABLE : aucun marqueur vu, mais la fouille n est pas allee au bout — c est un INCONNU, pas une absence. ${etendue} Releve un plafond plus haut, ou nomme un litteral porte par l entree.`
     : vus.length === 0 ? `AUCUN marqueur dans ce que le serveur sert, fouille allee au bout : le paquet est bati d une source qui ne les a pas (l arbre de reference, ou plus ancien). UNE MESURE FAITE ICI NE PROUVE RIEN DE CET ARBRE. ${etendue}`
     : vus.length === M.length ? `TOUS les marqueurs : le paquet servi est bati d une source aussi recente que celle d ici. ${etendue}`
-    : `${vus.length}/${M.length} marqueurs : bati d une source de CET arbre, plus ancienne que sa tete (manque ${manquants.join(", ")}). ${etendue}`;
+    // UN VERDICT N'AFFIRME PAS PLUS QUE LA MESURE. Quand la fouille est COUPEE,
+    // les marqueurs manquants n ont pas ete cherches partout : dire « plus
+    // ancienne que sa tete » affirmerait une absence qu on n a pas mesuree.
+    // C est la meme famille que le zero d un graphe vide : la fouille coupee
+    // doit porter son verdict, pas se faire oublier dedans.
+    : !fouille.complete ? `${vus.length}/${M.length} marqueurs VUS, et c est deja un sol de CET arbre. Les ${manquants.length} autres n ont PAS ETE ATTEINTS, la fouille etant coupee : on ne peut pas en conclure qu ils sont absents, donc rien ne dit si ce paquet est plus ancien que la tete. ${etendue}`
+    : `${vus.length}/${M.length} marqueurs, fouille allee au bout : bati d une source de CET arbre, plus ancienne que sa tete (manque vraiment ${manquants.join(", ")}). ${etendue}`;
   // UNE ENTRÉE CONCORDANTE SUFFIT, et à défaut on retombe sur les marqueurs.
   //
   // FAUX ROUGE MESURÉ PAR LA FENÊTRE DES LECTURES, dans le cas EXACT pour lequel
@@ -381,6 +395,12 @@ async function selbsttest() {
     // nomme un module qui n existe pas, zero octet lu, donc le zero n est pas
     // fiable meme si le graphe est trivialement epuise.
     { nom: "un index.html qui ne mene a RIEN de lisible", racine: poser("vide", { "index.html": page(["/assets/index-ABSENT.js"]) }), opts: { marqueurs: M }, veut: (r) => !r.ok && r.zero_fiable === false && r.fouille.morceaux_vraiment_lus === 0, attendu: "REFUS, et le zero NON FIABLE : rien n a ete lu" },
+    // UN VERDICT N AFFIRME PAS PLUS QUE LA MESURE : fouille coupee avec un
+    // marqueur vu et un autre hors d atteinte, le verdict ne doit PAS dire
+    // « plus ancienne que sa tete ».
+    { nom: "fouille COUPEE avec un marqueur vu : le verdict se retient", racine: PROFONDEUR, opts: { marqueurs: [MARQUEUR, PROFOND], maxFichiers: 1 }, veut: (r) => !/plus ancienne que sa tete/.test(r.verdict) && /PAS ETE ATTEINTS|NON FIABLE/.test(r.verdict), attendu: "le verdict dit « pas atteints », jamais « plus ancienne »" },
+    // Aucune reference NOMMEE : refus, et il dit ou en trouver une sans pret.
+    { nom: "aucune reference nommee (--reference absent)", racine: BON, opts: { reference: null }, veut: (r) => !r.ok && r.marqueurs_utilisables === false && /git worktree add/.test(String(r.marqueurs_pourquoi)), attendu: "REFUS, et il nomme git worktree add 4fb68befc" },
   ];
 
   console.log(`### AUTOCONTROLE · ${cas.length} cas, sur des paquets FABRIQUES ICI (il tient sur n importe quelle machine)\n`);

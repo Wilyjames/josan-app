@@ -17,14 +17,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 72,
+    "A": 67,
     "B": 0,
     "C": 0,
     "I": 14,
     "M": 45,
-    "OFFEN": 88
+    "OFFEN": 95
   },
-  "offen": 131,
+  "offen": 126,
   "ohneGeste": [],
   "gesten": [
     {
@@ -307,11 +307,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M02#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 777 → 778 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 777 → 778 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 777 → 778 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 777 → 778 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -331,11 +331,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 778 → 779 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 778 → 779 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 778 → 779 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 778 → 779 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -355,11 +355,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 779 → 780 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 779 → 780 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 787 → 788 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 787 → 788 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 779 → 780 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 779 → 780 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 787 → 788 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 787 → 788 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -379,11 +379,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 780 → 781 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 780 → 781 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 780 → 781 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 780 → 781 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -403,11 +403,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 781 → 782 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 781 → 782 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 789 → 790 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 789 → 790 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 781 → 782 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 781 → 782 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 789 → 790 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 789 → 790 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -427,11 +427,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 782 → 783 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 782 → 783 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 790 → 791 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 790 → 791 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 782 → 783 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 782 → 783 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 790 → 791 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 790 → 791 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -858,11 +858,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 783 → 784 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 783 → 784 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 791 → 792 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 791 → 792 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 783 → 784 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 783 → 784 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 791 → 792 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 791 → 792 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -882,11 +882,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M07#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 784 → 785 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 784 → 785 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 792 → 793 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 792 → 793 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 784 → 785 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 784 → 785 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 792 → 793 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 792 → 793 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -906,11 +906,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 793 → 794 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 793 → 794 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 785 → 786 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 793 → 794 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 793 → 794 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -930,11 +930,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M10#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 794 → 795 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 794 → 795 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 786 → 787 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 794 → 795 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 794 → 795 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -1898,6 +1898,23 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-08|k10-einsatzleiter-nichtgetragen-iv-r2#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-08|einsatzleiter|durchfuehrung|M01#v3",
       "klasse": "M",
       "stand": "M",
@@ -2143,11 +2160,11 @@
       "id": "2026-12-08|lohn|buero-pruefen|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto › Büro (2 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto › Büro (7 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff, vorschuss-genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : lohnauto › Büro (2 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff))"
+        "motif": "relecture en échec : lohnauto › Büro (7 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff, vorschuss-genehmigt))"
       },
       "ecran": null,
       "orakel": {
@@ -2228,11 +2245,11 @@
       "id": "2026-12-08|mitarbeiter|check-in|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 796 → 797 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 796 → 797 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 788 → 789 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 796 → 797 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 796 → 797 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
       },
       "ecran": null,
       "orakel": {
@@ -2273,6 +2290,23 @@
     },
     {
       "id": "2026-12-08|k10-material-tache-material-woche-verbrauch-bestaetigen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-08|k10-statistiker-nichtgetragen-experience#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -3487,19 +3521,19 @@
     },
     {
       "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreSchliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht. · ohne_grund)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht. · ohne_grund)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-08|mitarbeiter|feierabend|M02#v3",
@@ -3643,13 +3677,12 @@
     },
     {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Lehre gibt es nicht. · unbekannte_lehre)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>"
       },
       "ecran": null,
       "orakel": {
@@ -3670,34 +3703,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreSchliessen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreSchliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Diese Lehre ist schon geschlossen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Diese Lehre ist schon geschlossen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>"
       },
       "ecran": null,
       "orakel": {
@@ -3718,7 +3750,8 @@
             "soll": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreSchreiben#kontrolle",
@@ -3892,11 +3925,11 @@
       "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -3924,11 +3957,11 @@
       "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -4507,19 +4540,20 @@
     },
     {
       "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Lehre gibt es nicht. · unbekannte_lehre)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreSchreiben#kontrolle",
@@ -4557,19 +4591,20 @@
     },
     {
       "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreWiederoeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Lehre gibt es nicht. · unbekannte_lehre)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-08|teamleiter|ohne-m2|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
@@ -4607,11 +4642,11 @@
       "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Lehre gibt es nicht. · unbekannte_lehre)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen. · nicht_geschlossen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen. · nicht_geschlossen"
       },
       "ecran": null,
       "orakel": {
@@ -4655,11 +4690,11 @@
       "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreWiederoeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen. · nicht_geschlossen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen. », obtenu « Diese Lehre gibt es nicht. · unbekannte_lehre »"
+        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen. · nicht_geschlossen)"
       },
       "ecran": null,
       "orakel": {
@@ -4794,11 +4829,11 @@
       "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Lehre gibt es nicht. · unbekannte_lehre)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : RÜCKWEG (lehrenRepository.lehreWiederoeffnen ne remet pas l'état d'avant : state:lehren[1].ereignisse : [{\"am\":\"<zeit>\",\"art\":\"geschlossen\",\"grund\":\"LAUF 4, essai : durch eine neuere L → [{\"am\":\"<zeit>\",\"art\":\"geschlossen\",\"grund\":\"LAUF 4, essai : durch eine neuere L)",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : RÜCKWEG (lehrenRepository.lehreWiederoeffnen ne remet pas l'état d'avant : state:lehren[1].ereignisse : [{\"am\":\"<zeit>\",\"art\":\"geschlossen\",\"grund\":\"LAUF 4, essai : durch eine neuere L → [{\"am\":\"<zeit>\",\"art\":\"geschlossen\",\"grund\":\"LAUF 4, essai : durch eine neuere L)"
       },
       "ecran": null,
       "orakel": {
@@ -4810,11 +4845,11 @@
       "id": "2026-12-08|teamleiter|rueckweg|lehrenRepository.lehreSchreiben#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Lehre gibt es nicht. · unbekannte_lehre)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Lehre ist schon geschlossen. · schon_geschlossen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre gibt es nicht. · unbekannte_lehre"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Lehre ist schon geschlossen. · schon_geschlossen"
       },
       "ecran": null,
       "orakel": {

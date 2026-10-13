@@ -289,7 +289,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux personnes sont retirées de leurs trajets : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
     }
@@ -430,7 +430,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux personnes sont retirées de leurs Fahrten : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
     }
