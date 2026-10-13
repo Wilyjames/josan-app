@@ -13,7 +13,12 @@
 //  il rougit ici et non le 26.11.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { beweisZeile, werteVonGelesen, ergebnisVon, herkunftBlock, ausfuehrerHash, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
+import { beweisZeile, werteVonGelesen, ergebnisVon, herkunftBlock, ausfuehrerHash, pruefeBeweisZeile, aufrufVon } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
 import { vergleicheGeste } from "../../../scripts/v10/lauf4/vergleich.mjs";
 import { liesDrehbuch } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
@@ -129,6 +134,56 @@ describe("LAUF 4 · K9 · la preuve d'écran, lue par le comparateur du socle", 
     const v = vergleicheGeste(g, bancRefus, zeile, null, null);
     expect(v.klasse).toBe("C");
     expect(v.motif).toMatch(/refusé au banc, accepté à l'écran par la base : le serveur laisse passer/);
+  });
+
+  it("⑦ COMMENT la porte a été atteinte, écrit dans la preuve, et pourquoi l'écran n'a pas le défaut de l'adaptateur", () => {
+    // LE DÉFAUT DU BANC, prouvé le 13.10 : une porte sans entrée dédiée dans
+    // `AUFRUFER` et dont un paramètre est déstructuré reçoit UN SEUL OBJET
+    // FUSIONNÉ, donc `konvId` devient l'objet entier, les tests de PRÉFIXE ne
+    // le reconnaissent pas, et la porte tombe sur son dernier verrou. Le refus
+    // n'a alors rien à voir avec le droit. Il a été reconnu SANS DEVINER grâce
+    // à `aufruf.modus` de la preuve du banc.
+    //
+    // L'ÉCRAN N'A PAS CE DÉFAUT, et pas par prudence : il ne construit AUCUN
+    // argument de porte. Il clique, il remplit, il lit, et c'est l'app qui
+    // appelle sa porte avec ce qu'elle a dans ses champs. Ce banc le tient en
+    // relisant la source : rien de `banc/`, et de `src/` seulement des
+    // déclarations pures.
+    const fichiers = readdirSync(ECRAN).filter((n) => n.endsWith(".mjs"));
+    expect(fichiers.length).toBeGreaterThan(15);
+    const ausSrc = new Set();
+    for (const f of fichiers) {
+      const code = readFileSync(join(ECRAN, f), "utf8");
+      expect(code, f).not.toMatch(/from\s+"[^"]*\/banc\//);
+      expect(code, f).not.toMatch(/\baufrufer\b/);
+      for (const m of code.matchAll(/from\s+"((?:\.\.\/)+src\/[^"]+)"/g)) ausSrc.add(m[1].replace(/^(\.\.\/)+/, ""));
+    }
+    expect([...ausSrc].sort()).toEqual([
+      "src/lib/navigation/adresse.js", "src/lib/umgebung.js", "src/modules/todo/aufgabe.js",
+    ]);
+
+    // ET LA RÈGLE VAUT QUAND MÊME : ce qui a agi sur le verdict est lisible
+    // dans le verdict. La preuve dit par quel CHEMIN la porte a été atteinte.
+    expect(aufrufVon({ tor: null }, { statut: "PASS" })).toEqual({ modus: "lecture", quelle: null });
+    expect(aufrufVon({ tor: "x.y" }, { statut: "PASS", gespielt: true, quelle: "katalog:rz-ma-schicht" }))
+      .toEqual({ modus: "interface", quelle: "katalog:rz-ma-schicht" });
+    expect(aufrufVon({ tor: "x.y", eingabe: { basis: { art: "rest" } } },
+      { statut: "PASS", anker: "a.b", verbot: { basis: { verweigert: true, art: "rls-42501" } } }))
+      .toEqual({ modus: "basis-rest", quelle: null, anker: "a.b", basisArt: "rls-42501" });
+    expect(aufrufVon({ tor: "x.y", eingabe: { basis: { art: "rpc" } } },
+      { statut: "PASS", verbot: { basis: { verweigert: true, art: "rpc-P0001" } } }).modus).toBe("basis-rpc");
+    // à blanc l'essai n'est pas envoyé : le chemin n'est donc pas « basis »
+    expect(aufrufVon({ tor: "x.y", eingabe: { basis: { art: "rest" } } },
+      { statut: "ANKER_OK", verbot: { basis: { art: "trocken" } } }).modus).toBe("aucun");
+    // et un geste écarté ne prétend pas avoir atteint quoi que ce soit
+    expect(aufrufVon({ tor: "x.y" }, { statut: "SKIP" }).modus).toBe("aucun");
+
+    // la ligne entière le porte
+    const { gesten } = liesDrehbuch();
+    const g = gesten.find((x) => x.id === GESTE_REEL);
+    const zeile = beweisZeile(g, { statut: "PASS", spieler: "p-vt2609-m01", gespielt: true, quelle: "geste", gelesen: [] });
+    expect(zeile.aufruf).toEqual({ modus: "interface", quelle: "geste" });
+    expect(pruefeBeweisZeile(zeile)).toEqual([]);
   });
 
   it("⑥ d'où vient la preuve : la tête, la propreté, l'exécuteur, le paquet SERVI, et le silence de git se dit", () => {
