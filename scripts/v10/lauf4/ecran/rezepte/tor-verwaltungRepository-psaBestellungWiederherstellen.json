@@ -1,0 +1,13 @@
+{
+  "familie": "tor-verwaltungRepository-psaBestellungWiederherstellen",
+  "schirm": "psakleidung",
+  "braucht": ["id", "grund"],
+  "toren": ["verwaltungRepository.psaBestellungWiederherstellen"],
+  "schritte": [
+    { "klick": "details.vw-korb:has-text(\"entfernte Bestellungen\") > summary", "nav": true },
+    { "klick": "[data-testid=\"psa-bestellung-zurueck-${eingabe.id}\"]" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2752-2761 (écran psakleidung) : <details> Papierkorb repliée, <summary>🗑 Papierkorb — entfernte Bestellungen</summary> → RueckwegKnopf testId=\"psa-bestellung-zurueck-\"+b.id. Catalogue vérifié sans doublon."
+}
