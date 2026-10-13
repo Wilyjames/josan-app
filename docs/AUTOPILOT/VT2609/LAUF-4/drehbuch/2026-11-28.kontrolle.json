@@ -35526,6 +35526,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "",
     "basis": {
@@ -35601,6 +35603,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen",
     "basis": {
@@ -35801,6 +35805,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Qualitätsmanagement",
     "grund": "Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen",
     "basis": {
@@ -35881,6 +35887,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Bettina Rau",
     "grund": "second onglet, même retrait",
     "_zweitesOnglet": {

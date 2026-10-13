@@ -47,7 +47,14 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("① les fichiers de jour sont exactement ce que le générateur rend", () => {
     expect(ERZ.bericht.fehlendeFakten).toEqual([]);
-    expect(Object.keys(FAKTEN).sort()).toEqual(SCHREIB.map((t) => t.porte).sort());
+    // FAKTEN ⊇ SCHREIB, pas une égalité : depuis le 13.10 (demande coordination,
+    // priorité ②), la table porte aussi des portes hors du registre signé
+    // (gate-sweep schreibend:false, ou absentes du registre), pour que la passe
+    // de droits d'autres lots ne dise plus « porte absente de FAKTEN ». Ce
+    // générateur n'en engendre aucun geste (fehlendeFakten suffit déjà à garantir
+    // qu'aucune porte SCHREIBEND ne manque).
+    const schreibPortes = new Set(SCHREIB.map((t) => t.porte));
+    for (const p of schreibPortes) expect(p in FAKTEN, p).toBe(true);
     const soll = Object.keys(ERZ.tage).map((t) => `${t}.${QUELLE}.json`).sort();
     expect(DATEIEN).toEqual(soll);
     for (const [tag, gesten] of Object.entries(ERZ.tage))

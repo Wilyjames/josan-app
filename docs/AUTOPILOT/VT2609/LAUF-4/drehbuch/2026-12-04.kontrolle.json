@@ -6171,6 +6171,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+    "datum": "2026-11-26",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen",
     "basis": {
@@ -28069,6 +28071,8 @@
    "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
+    "datum": "2026-12-03",
+    "baustelleKey": "VT2609-B01 Frankfurt",
     "von": "Carla Ihde",
     "grund": "Die Nachtschicht hat nicht stattgefunden"
    },
