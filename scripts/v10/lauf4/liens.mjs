@@ -5988,6 +5988,40 @@ export async function liensBerechnen(racine = RACINE) {
   const matriceMetier = matriceVon(erg.liens.filter((l) => l.art === "metier"));
   const fl = Object.values(fonctions);
   const offen = erg.sites.filter((x) => !x.werte.length);
+  // LES LIENS QU'AUCUN ÉCRAN NE LIT (demande de la coordination du 13.10,
+  // pièce « c »). Un lien s'ouvre quand un geste pousse la porte qui écrit ; il
+  // ne se ferme que lorsqu'un écran montre la valeur à l'autre bout. Ceux dont
+  // aucun lecteur n'est nommé par un écran ne se fermeront jamais à l'écran :
+  // tant qu'ils restent dans la liste des joueurs, une fenêtre dépense son
+  // temps sur des impossibles sans savoir que c'était impossible. On les rend
+  // donc nommés, avec leur lecteur, l'unité qui lit, le nombre d'appelants, et
+  // l'hypothèse que la mesure soutient. Je ne tranche pas la radiation, qui est
+  // du registre : je dis seulement ce que la mesure soutient.
+  const liensSansEcran = erg.liens.filter((l) => !l.lecteurs.some((r) => r.ecran)).map((l) => {
+    const lecteurs = l.lecteurs.map((r) => {
+      const u = karte.einheitAn ? karte.einheitAn(r.datei, r.zeile) : null;
+      const nom = (u && (u.name || u.einheit)) || null;
+      const appelants = nom && karte.referenzenAuf ? (karte.referenzenAuf(r.datei, nom) || []) : [];
+      const parEcran = appelants.filter((x) => /\.jsx$/.test(String(x.datei || x.von || "")));
+      return { modul: r.modul, datei: r.datei, zeile: r.zeile, unite: nom || "<module>", appelants: appelants.length, appelantsEcran: parEcran.length, chemin: r.weg };
+    });
+    const aucunAppelant = lecteurs.every((x) => !x.appelants);
+    const parEcran = lecteurs.some((x) => x.appelantsEcran);
+    const auChargement = lecteurs.every((x) => x.unite === "<module>");
+    const motif = aucunAppelant
+      ? "aucune unité du code n'appelle le lecteur"
+      : parEcran
+        ? "un composant appelle le lecteur, mais la remontée ne nomme pas l'écran"
+        : auChargement
+          ? "la lecture a lieu au chargement du module, hors de toute unité appelable"
+          : "le lecteur est appelé, mais par aucun composant : collecteur, chaîne ou outil";
+    const hypothese = aucunAppelant
+      ? "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+      : parEcran
+        ? "jouable : l'écran existe et c'est mon relevé qui ne le nomme pas encore ; rien à rayer"
+        : "à jouer autrement : la lecture a lieu hors écran, et sa preuve est la sortie du collecteur ou de la chaîne, pas une ancre";
+    return { id: l.id, fait: l.fait, art: l.art, porte: l.ecrivain.porte, lecteurs, motif, hypothese };
+  });
   const summe = {
     portesEcriture: Object.keys(erg.portes).length,
     portesAvecLien: Object.values(erg.portes).filter((p) => p.liens.length).length,
@@ -6005,6 +6039,9 @@ export async function liensBerechnen(racine = RACINE) {
     sites: erg.sites.length,
     sitesNonResolus: offen.length,
     ecrituresHorsPortes: ecrituresHorsPortes.length,
+    liensSansEcran: liensSansEcran.length,
+    liensSansEcranParHypothese: Object.fromEntries([...new Set(liensSansEcran.map((x) => x.hypothese.split(" :")[0]))].sort()
+      .map((h) => [h, liensSansEcran.filter((x) => x.hypothese.startsWith(h)).length])),
   };
   const ergebnis = {
     erzeugtAm: new Date().toISOString(),
@@ -6046,6 +6083,7 @@ export async function liensBerechnen(racine = RACINE) {
     fonctions: Object.fromEntries(Object.keys(fonctions).sort().map((k) => [k, fonctions[k]])),
     rayes: dok.rayes,
     horsDesLiens: dok.ohneLien,
+    liensSansEcran,
     ecrituresHorsPortes,
     sitesNonResolus: offen.map((x) => ({ art: x.art, modus: x.modus, datei: x.datei, zeile: x.zeile, ausdruck: x.ausdruck })),
   };

@@ -104,6 +104,18 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
 
   it("② chaque lien cite une écriture et des lectures dont les lignes existent et portent le geste", () => {
     expect(pruefeLiens(erste).slice(0, 20)).toEqual([]);
+    // AUCUN LIEN SANS ÉCRAN NE RESTE MUET (pièce « c » du 13.10) : il est nommé
+    // dans `liensSansEcran`, avec son lecteur, l'unité qui lit, le nombre
+    // d'appelants, le motif et l'hypothèse que la mesure soutient. Sans cela,
+    // une fenêtre qui joue les liens dépense son temps sur des impossibles
+    // sans savoir que c'était impossible.
+    const sansEcran = new Set((erste.liensSansEcran || []).map((x) => x.id));
+    const muets = erste.liens.filter((l) => !l.lecteurs.some((r) => r.ecran) && !sansEcran.has(l.id)).map((l) => l.id);
+    expect(muets.slice(0, 10), "des liens qu'aucun écran ne lit ne sont pas rendus dans liensSansEcran").toEqual([]);
+    const sansMotif = (erste.liensSansEcran || []).filter((x) => !x.motif || !x.hypothese || !x.lecteurs.length).map((x) => x.id);
+    expect(sansMotif.slice(0, 10), "un lien sans écran doit porter son lecteur, son motif et son hypothèse").toEqual([]);
+    expect(erste.summe.liensSansEcran).toBe((erste.liensSansEcran || []).length);
+    console.log(`② liens qu'aucun écran ne lit : ${erste.summe.liensSansEcran} sur ${erste.liens.length}, par hypothèse ${Object.entries(erste.summe.liensSansEcranParHypothese || {}).map(([h, n]) => `${h} ${n}`).join(" ; ")}.`);
   });
 
   it("③ chacune des fonctions de la Seitenabdeckung a sa ligne, et un motif quand elle est vide", () => {
