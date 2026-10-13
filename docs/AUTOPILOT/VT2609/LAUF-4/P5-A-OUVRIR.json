@@ -14,7 +14,7 @@
    "hote_devine": "cockpit",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
-    "hote": "kalender",
+    "hote": "lohnmonat",
     "anker": "buero-erfassungsart",
     "anker_alle": [
      "buero-erfassungsart",
@@ -35,8 +35,8 @@
     ],
     "portes": [
      {
-      "sicht": "kalender",
-      "weg": "LOHN > Buero > volet « Monatskalender »",
+      "sicht": "lohnmonat",
+      "weg": "VERWALTUNG > Lohn-Monat",
       "anker": [
        "buero-erfassungsart",
        "buero-erfassung-tag",
@@ -155,6 +155,14 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "correction_de_registre": {
+     "d_ou": "releve des voies sures de la fenetre des trois passes",
+     "decide_par": "coordination, fonte au train 15",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "l hote du registre etait « kalender » : il est FAUX. La route juste est VERWALTUNG > Lohn-Monat, donc la vue « lohnmonat ».",
+     "verifie_chez_le_producteur": "ansichtenVon (src/lib/roles.js), execute : « kalender » n est dans les vues d AUCUN profil, pas meme le master qui en a 68. Un hote que personne n a au menu ne pouvait etre atteint par aucune passe — la correction se confirme par un second chemin. « lohnmonat » est bien au menu du master."
     }
    },
    "mon_hypothese_12_10": {
@@ -3064,7 +3072,7 @@
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
     "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
-    "profil_conseille": "einsatzleiter",
+    "profil_conseille": "master",
     "profils_du_registre": [
      "lnb",
      "einsatzleiter",
@@ -3163,6 +3171,15 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "profil_pourquoi": {
+     "d_ou": "releve des voies sures de la fenetre des trois passes",
+     "decide_par": "coordination, fonte au train 15",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "de": "einsatzleiter",
+     "vers": "master",
+     "motif": "« ln / dateien » n est PAS au menu de einsatzleiter (35 vues, mesurees par ansichtenVon)"
     }
    },
    "mon_hypothese_12_10": {
@@ -4524,7 +4541,7 @@
      ],
      "decide_par": "coordination, decision de protocole du 13.10"
     },
-    "profil_conseille": "einsatzleiter",
+    "profil_conseille": "master",
     "profils_du_registre": [
      "lnb",
      "unterkunft",
@@ -4614,6 +4631,15 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "profil_pourquoi": {
+     "d_ou": "releve des voies sures de la fenetre des trois passes",
+     "decide_par": "coordination, fonte au train 15",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "de": "einsatzleiter",
+     "vers": "master",
+     "motif": "decision de la coordination : « erfahrung-karte SE MESURE SOUS MASTER ». La regle « LN seul » reste une regle de CONTENU — la preuve vit a la preparation LN — et elle porte desormais son exception de PROFIL."
     }
    },
    "mon_hypothese_12_10": {
@@ -5135,6 +5161,15 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "profil_pourquoi": {
+     "d_ou": "releve des voies sures de la fenetre des trois passes",
+     "decide_par": "coordination, fonte au train 15",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "de": "master",
+     "vers": "master",
+     "motif": "garde : BILANZ_PROFILE, src/modules/smart/bilanzRepository.js:29 — bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole), App.jsx:4552"
     }
    },
    "mon_hypothese_12_10": {
@@ -5875,7 +5910,7 @@
   },
   "passes_a_faire": {
    "master": {
-    "nombre": 16,
+    "nombre": 18,
     "ecrans": [
      "buero-kalender",
      "lnw-vorbereitung",
@@ -5884,19 +5919,21 @@
      "bericht-leser",
      "unterkunft-haeuser",
      "lnw-bearbeiten",
+     "ln-postfach",
      "datencenter-nachweis-paket",
      "datencenter-blicke-suche",
      "datencenter-zu-klaeren",
      "datencenter-dossiers",
      "datencenter-fiche",
      "pflichten-deckung",
+     "erfahrung-karte",
      "qm-uebersicht",
      "audit-mappe",
      "bilanz-listen"
     ]
    },
    "einsatzleiter": {
-    "nombre": 20,
+    "nombre": 18,
     "ecrans": [
      "dokument-ansicht",
      "baustellen-checkliste",
@@ -5911,9 +5948,7 @@
      "nav-tasten",
      "unterkunft-entscheidung",
      "unterkunft-uebersicht",
-     "ln-postfach",
      "nk-register",
-     "erfahrung-karte",
      "josan-tiroir",
      "assistent-heute",
      "assistent-befehl",
@@ -5948,6 +5983,19 @@
     "datencenter-nachweis-paket": "OUVERTE_A_L_ARRIVEE, inchange.",
     "assistent-befehl": "OUVERT_PAR_LE_PAS, inchange — mais voir la correction ① : il est prouve par une PHRASE, pas par la chaine du registre."
    }
+  },
+  "profils_verifies": {
+   "d_ou": "releve des voies sures de la fenetre des trois passes",
+   "decide_par": "coordination, fonte au train 15",
+   "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+   "le": "2026-10-13",
+   "methode": "on ne corrige que l INATTEIGNABLE : pour chaque ecran, le profil deja assigne garde sa place si son MENU porte un de ses hotes (ansichtenVon, execute). Sinon on cherche parmi les profils permis par la contrainte du PANNEAU quand il y en a une.",
+   "pourquoi_pas_le_champ_profile_du_registre": "il liste einsatzleiter pour ln-postfach et erfahrung-karte, alors que einsatzleiter n a PAS « ln » dans ses 35 vues. Une assignation faite sur cette liste enverrait une passe mesurer un ecran qu elle ne peut pas atteindre, et le verdict dirait « hote hors menu » la ou c est le choix du profil qui est faux.",
+   "pourquoi_pas_le_profil_le_plus_etroit": "essaye, et abandonne : il donnait SIX passes au lieu de trois — une passe coute un navigateur — et il faisait passer bilanz-listen sous einsatzleiter, qui n est pas dans BILANZ_PROFILE. Une elegance qui casse une contrainte deja mesuree n en est pas une.",
+   "deplacements": [
+    "ln-postfach : einsatzleiter → master (« ln / dateien » n est PAS au menu de einsatzleiter (35 vues, mesurees par ansichtenVon))",
+    "erfahrung-karte : einsatzleiter → master (decision de la coordination : « erfahrung-karte SE MESURE SOUS MASTER ». La regle « LN seu)"
+   ]
   }
  }
 }

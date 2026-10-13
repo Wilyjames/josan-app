@@ -4499,7 +4499,7 @@
       "prosa": "Bürotag M03 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
       "text": "Le Lohn contrôle le Bürotag de M03 : les 4 heures font foi",
       "tor": "bueroRepository.pruefen",
-      "torOrt": "src/modules/lohn/buero.js:373",
+      "torOrt": "src/modules/lohn/buero.js:379",
       "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
       "eingabe": {
         "maId": "m03",

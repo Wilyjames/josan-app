@@ -103,8 +103,18 @@
 //
 //  Usage :
 //    node scripts/v10/lauf4/deckung-plan.mjs              écrit le plan ; sort 1 tant qu'un trou existe
-//    node scripts/v10/lauf4/deckung-plan.mjs --rapport    écrit le plan ; sort toujours 0
+//    node scripts/v10/lauf4/deckung-plan.mjs --rapport    écrit AUSSI le plan ; sort toujours 0
+//    node scripts/v10/lauf4/deckung-plan.mjs --pruefen    N'ÉCRIT RIEN ; sort 1 si le fichier posé n'est plus à jour
 //    node scripts/v10/lauf4/deckung-plan.mjs --drehbuch <dossier>   lit les gestes d'un autre dossier
+//  DEUX DÉFAUTS MESURÉS PAR QUITTANCE (BEFUNDE, 13.10), CORRIGÉS ICI :
+//   1. --rapport n'a JAMAIS été le mode qui écrit ; l'exécution nue écrivait déjà
+//      DECKUNG-PLAN-LAUF-4.json (seul le code de sortie changeait). --pruefen est le
+//      VRAI mode lecture seule qui manquait : il calcule, compare au fichier déjà posé,
+//      et n'écrit jamais rien (même convention que app-struktur-4.mjs --pruefen).
+//   2. Le code de sortie 1 (bare ou --pruefen) N'EST PAS UN ÉCHEC DE L'OUTIL : c'est la
+//      porte de sortie de la phase B (§8) qui reste fermée, une MESURE sur le plan, pas
+//      un crash. Elle se lit dans le message imprimé à chaque sortie non nulle, jamais
+//      au seul code de sortie.
 //  La sortie 1 est la porte de sortie de la phase B (§8) : elle tombe aussi
 //  quand une source manque (ou que les chaînes T1 à T17 ne sont pas toutes
 //  lues), quand un fichier du Drehbuch viole le schéma ou fait lever son
@@ -816,10 +826,23 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const i = process.argv.indexOf("--drehbuch");
   const drehbuchDir = i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : DREHBUCH_DIR;
   const plan = planAusDateien({ drehbuchDir });
-  writeFileSync(ZIEL, planText(plan));
+  const texte = planText(plan);
+  // --pruefen : LECTURE SEULE, vraie celle-là — rien n'est écrit, jamais (panne mesurée par
+  // Quittance le 13.10 : --rapport n'a jamais été un mode lecture, il n'y avait aucun mode
+  // qui n'écrive pas).
+  if (process.argv.includes("--pruefen")) {
+    const surDisque = existsSync(ZIEL) ? readFileSync(ZIEL, "utf8") : "";
+    const aJour = surDisque === texte;
+    console.log(aJour ? "DECKUNG-PLAN-LAUF-4.json est à jour." : "DECKUNG-PLAN-LAUF-4.json n'est plus à jour : relancer sans --pruefen.");
+    process.exit(aJour ? 0 : 1);
+  }
+  writeFileSync(ZIEL, texte);
   console.log("LAUF 4 · plan de couverture, version 4 → docs/AUTOPILOT/VT2609/LAUF-4/DECKUNG-PLAN-LAUF-4.json");
   for (const z of plan.resume) console.log("  " + z);
   const code = ausgangsCode(plan, { rapport: process.argv.includes("--rapport") });
-  if (code) console.log("  Sortie 1 : la porte de sortie de la phase B reste fermée (--rapport pour sortir 0).");
+  // Ce code n'est PAS un échec de l'outil (mesure Quittance, 13.10) : c'est la porte de
+  // sortie de la phase B qui reste fermée, un CONSTAT sur le plan. Dit en toutes lettres
+  // ici, jamais au seul code de sortie.
+  if (code) console.log("  Sortie 1 : CONSTAT, pas un échec de l'outil — la porte de sortie de la phase B reste fermée (--rapport pour sortir 0 malgré tout).");
   process.exit(code);
 }

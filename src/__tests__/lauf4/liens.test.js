@@ -11,8 +11,10 @@
 //    ① le relevé est déterministe : deux courses, le même résultat ;
 //    ② chaque lien cite des lignes qui existent, et la ligne citée porte
 //       bien l'écriture ou la lecture qu'on lui prête ;
-//    ③ chacune des fonctions de la Seitenabdeckung (765 le 12.10, 766 au
-//       train 8 : le compte se lit dans la source) a sa ligne dans
+//    ③ chacune des fonctions de la Seitenabdeckung a sa ligne dans
+//       `fonctions`, et le COUPLE « couvertes par un geste » et « sans geste »
+//       est rendu plutôt qu'un compte de lignes, parce que le champ `szenario`
+//       nomme les gestes qui couvrent la ligne et non une clef :
 //       `fonctions`, même vide, et alors avec son motif ;
 //    ④ aucune porte d'écriture de src/diagnose/gate-sweep.json n'est oubliée.
 //  Il relit aussi le registre écrit : un registre en retard sur le code se
@@ -29,7 +31,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, drehbuchLesen, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL = join(RACINE, ZIEL_REL);
@@ -113,7 +115,19 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // `szenario` ne nomme aucune fonction : elle est écartée ici comme dans
     // le relevé, et rendue dans `quellen.seitenAbdeckung.lignesSansId`.
     const szenarien = new Set(abdeckung.zeilen.map((z) => z.szenario).filter(Boolean));
-    expect(szenarien.size).toBeGreaterThanOrEqual(765);
+    // LE COUPLE, ET NON UN COMPTE (demande de la coordination du 13.10). Le
+    // champ `szenario` nomme les gestes qui couvrent la ligne, et il est vide
+    // quand aucun geste ne cite l'ancre : un compte de lignes dit donc autre
+    // chose à chaque train sans que personne n'ait rien cassé, alors que le
+    // couple garde son sens, une déclaration d'écran déplaçant un nombre
+    // d'une colonne à l'autre. Ce que le banc exige est la cohérence du
+    // couple, et non un chiffre figé.
+    const couple = abdeckungCouple(RACINE);
+    expect(couple.couvertesParUnGeste + couple.sansGeste).toBe(couple.lignes);
+    expect(couple.couvertesParUnGeste).toBe(szenarien.size);
+    for (const [src, c] of Object.entries(couple.parSource)) {
+      expect(c.couvertes + c.sansGeste, `${src} : le couple ne somme pas aux lignes de cette source`).toBe(c.lignes);
+    }
     const ids = new Set(erste.liens.map((l) => l.id));
     const fehler = [];
     for (const z of abdeckung.zeilen) {
@@ -126,6 +140,7 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     }
     expect(new Set(Object.keys(erste.fonctions))).toEqual(szenarien);
     expect(fehler.slice(0, 20)).toEqual([]);
+    console.log(`③ Seitenabdeckung, le couple : ${couple.couvertesParUnGeste} lignes couvertes par au moins un geste, ${couple.sansGeste} sans geste, sur ${couple.lignes} ; par source ${Object.entries(couple.parSource).map(([q, c]) => `${q} ${c.couvertes}/${c.sansGeste}`).join(" ; ")} ; ${couple.aGestesJoints} lignes dont le champ nomme plusieurs gestes joints, comptées à part puisqu'elles se lisent mal quand on prend ce champ pour une clef.`);
   });
 
   it("④ aucune porte d'écriture du Gate Sweep n'est oubliée", () => {

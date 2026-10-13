@@ -528,14 +528,44 @@ export function panneauInDerSeite(sel) {
   };
 }
 
-export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000 } = {}) {
+export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000, tiefe = 0 } = {}) {
   const el = await sichtbaresElement(page, anker, timeoutMs);
   if (!el) return { ok: false, art: "absent", grund: `ancre ${anker} absente ou invisible` };
-  const z = await el.evaluate((e) => ({
-    aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "",
-    hintergrund: e.classList.contains("modal-bg"),
-    tag: e.tagName.toLowerCase(),
-  }));
+  const z = await el.evaluate((e) => {
+    const nom = (x) => x.getAttribute("data-anker") || x.getAttribute("data-testid") || x.id || "";
+    const mien = nom(e);
+    // CE QUI FAIT UN GESTE N'EST PAS LA BALISE (mesure de la coordination, le
+    // 13.10 au soir) : une case du raster est un `div` à curseur pointeur qui
+    // ouvre le détail du Kasten, et la refuser au clic fermait cinq écrans
+    // pour rien. Le test fiable est le GESTIONNAIRE ou le CURSEUR.
+    const interaktiv = ["button", "a", "input", "select", "textarea", "label", "summary"].includes(e.tagName.toLowerCase())
+      || e.getAttribute("role") === "button" || e.hasAttribute("tabindex") || typeof e.onclick === "function";
+    let zeiger = false;
+    try { zeiger = String((getComputedStyle(e) || {}).cursor || "") === "pointer"; } catch { zeiger = false; }
+    // ET UNE ANCRE DE PORTE EST SOUVENT UN CONTENEUR dont le geste est un
+    // enfant : `assistent.reiter` est le `nav` (AssistentFrage.jsx:600), et
+    // ses onglets sont `assistent.reiter-<id>` avec le `onClick`
+    // (AssistentFrage.jsx:603). Cliquer le `nav` ne fait rien, et l'exécuteur
+    // dirait « cliqué ». On descend donc vers l'enfant dont le nom PROLONGE
+    // celui du conteneur, et seulement celui-là : une RESSEMBLANCE ne compte
+    // pas, il faut un séparateur après le nom du conteneur.
+    let kind = "";
+    if (mien) {
+      for (const k of e.querySelectorAll("[data-anker],[data-testid],[id]")) {
+        const x = nom(k);
+        if (!x || x === mien || x.indexOf(mien) !== 0) continue;
+        if (!/^[.\-_/]/.test(x.slice(mien.length))) continue;
+        const r = k.getBoundingClientRect ? k.getBoundingClientRect() : { width: 1, height: 1 };
+        if (!(r.width > 0 && r.height > 0)) continue;
+        if (!kind || x.length < kind.length) kind = x;
+      }
+    }
+    return {
+      aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "",
+      hintergrund: e.classList.contains("modal-bg"),
+      tag: e.tagName.toLowerCase(), interaktiv, zeiger, kind,
+    };
+  });
   if (z.aus) return { ok: false, art: "deaktiviert", grund: z.titel || "action désactivée" };
   // UNE ANCRE QUI EST LE PANNEAU N'EST PAS LE GESTE : le fond d'un modal
   // referme en se faisant cliquer (`plan.import-vorschau` EST le
@@ -543,8 +573,21 @@ export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000 }
   if (z.hintergrund) {
     return { ok: false, art: "panneau", grund: `l'ancre ${anker} EST le panneau (${z.tag}.modal-bg, qui se referme en se faisant cliquer) : sa présence vaut constat, on ne la clique pas` };
   }
+  // LE CONTENEUR SANS GESTE PROPRE : on descend d'UN cran, et on dit lequel.
+  // Un seul cran : au delà, ce ne serait plus une descente, ce serait une
+  // recherche, et une recherche devine.
+  if (!z.interaktiv && !z.zeiger && z.kind && tiefe < 1) {
+    const k = await klicken(page, z.kind, { doppelt, timeoutMs, tiefe: tiefe + 1 });
+    if (!k.ok) return { ...k, grund: `${anker} est un conteneur (${z.tag}) et son enfant ${z.kind} ne se clique pas : ${k.grund}` };
+    return { ...k, statt: z.kind, grund: `${anker} est un conteneur (${z.tag} sans geste propre ni curseur) : cliqué son enfant ${z.kind}, dont le nom le prolonge` };
+  }
   if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
-  return { ok: true, art: doppelt ? "doppelklick" : "klick" };
+  const art = doppelt ? "doppelklick" : "klick";
+  // Ni balise interactive, ni curseur, ni enfant : on clique quand même,
+  // parce que React attache ses gestionnaires hors du DOM et qu'un refus
+  // fermerait des écrans pour rien. Mais le BEWEIS le DIT.
+  if (!z.interaktiv && !z.zeiger) return { ok: true, art, hinweis: `${anker} est un ${z.tag} sans balise interactive, sans curseur pointeur et sans enfant qui prolonge son nom : cliqué quand même` };
+  return { ok: true, art };
 }
 
 /**
