@@ -1,0 +1,14 @@
+{
+  "familie": "rz-verwaltung-dokumenttypen-montage",
+  "schirm": "dokumente",
+  "braucht": [],
+  "toren": [
+    "verwaltungRepository.standardTypenSicherstellen",
+    "verwaltungRepository.dokumentTypenDublettenZusammenfuehren"
+  ],
+  "schritte": [
+    { "geh": "dokumente" },
+    { "warte": "verwaltung.uebersicht" }
+  ],
+  "anmerkung": "src/modules/verwaltung/components/VerwaltungBereich.jsx:193-198 (useEffect([]), appelé au montage, aucun bouton) : standardTypenSicherstellen() PUIS dokumentTypenDublettenZusammenfuehren() en chaîne. Même composant, même montage que rz-verwaltung-personalakte-trennen (ligne 148) ; App.jsx:6027 rend VerwaltungBereich pour la vue « dokumente » ; « verwaltung.uebersicht » (VerwaltungBereich.jsx:465) confirme l'écran monté. Aucun clic : les deux portes n'en ont pas."
+}
