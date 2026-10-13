@@ -619,9 +619,18 @@ plus de 600 lignes, dont une de 5 129 lignes portant 54 ancres. Dans une unité 
 cette taille, 54 ancres ne prouvent rien d'un lien en particulier, et la borne
 par unité y vaut la borne par vue, c'est à dire rien.
 
-Celui qui l'a mesurée ne l'a donc PAS posée au registre comme une preuve d'aval :
-il a rendu la mesure, la distinction d'échelle, et la liste des 23 unités où elle
-ne vaut pas. C'est l'échec annoncé d'avance, et ce qu'il enseigne est précis : la
+ET LA TROISIÈME VOIE EST LA BONNE, celle que ni le mesureur ni moi n'avions vue :
+UNE RÈGLE HORS DOMAINE NE SE POSE PAS ET NE SE REFUSE PAS, ELLE SE POSE AVEC SON
+DOMAINE. Le mesureur avait refusé de poser, ce qui était le bon réflexe ; la
+coordination l'a posée AVEC ses bornes, utilisable pour les 533 liens à preuve
+nette, les 1 071 hors domaine NOMMÉS hors domaine, et la liste des 23 unités
+géantes jointe. Les deux erreurs possibles sont chiffrées, et c'est ce qui rend
+la décision démontrable : posée sans son domaine, elle aurait fabriqué 1 071
+fausses preuves ; refusée en bloc, elle aurait perdu 533 preuves vraies. Le choix
+n'était donc pas entre poser et refuser.
+
+Celui qui l'a mesurée n'avait PAS posé au registre de lui même : il a rendu la
+mesure, la distinction d'échelle, et la liste des 23 unités où elle ne vaut pas. C'est l'échec annoncé d'avance, et ce qu'il enseigne est précis : la
 lecture statique s'arrête à la TAILLE de l'unité, et le reste se mesurera en
 jouant. UNE RÈGLE QU'ON REND AVEC SON DOMAINE DE VALIDITÉ EST UTILISABLE ; LA
 MÊME RÈGLE POSÉE SANS LUI AURAIT FABRIQUÉ MILLE SOIXANTE-ONZE FAUSSES PREUVES.
