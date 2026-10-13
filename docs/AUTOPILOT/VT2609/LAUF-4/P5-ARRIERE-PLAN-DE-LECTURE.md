@@ -492,6 +492,20 @@ de socle nommée `lot10-socle`. Une table de fusion balaie TOUTES les branches,
 même si c'est plus lent. Même famille que le relevé dont les filtres excluaient
 le SQL : un motif ne dit jamais ce qu'il a écarté.
 
+**ET LA SYMÉTRIQUE, QUI COÛTE PLUS CHER QUE LA PREMIÈRE PARCE QU'ELLE FAIT DÉFAIRE
+DU TRAVAIL JUSTE : QUAND UNE FENÊTRE VOUS DIT « TA CORRECTION N'EST PAS POSÉE »,
+REDATER AVANT DE CORRIGER QUOI QUE CE SOIT.** Une fenêtre voisine l'a subie TROIS
+FOIS le 13.10 : trois fois sa correction était posée et c'était le relevé de
+l'accusateur qui était vieux. Et la même fenêtre avait elle-même annoncé « pas
+encore fondu » sur un `origin/v2-socle` vieux de plusieurs trains, ses deux
+commits étant déjà au socle : `origin/v2-socle` est une référence LOCALE qui ne
+bouge qu'au `fetch`, quand le dépôt bouge dès qu'une des trente fenêtres pousse.
+D'où la forme obligatoire des deux côtés : **refetcher, et CITER LE HASH MESURÉ
+DANS L'ANNONCE**. Sans le hash, l'annonce n'est pas vérifiable et le destinataire
+ne peut pas voir qu'elle est périmée. La version active de cette règle, payée le
+même jour dans l'autre sens : annoncer à un lot que sa prémisse était fausse avec
+une mesure prise CHEZ SOI, voir « une règle d'instrument appartient à une tête ».
+
 Un relevé se fait contre un SHA ÉPINGLÉ, nommé en tête du relevé. Le dépôt est
 partagé entre tous les worktrees : `origin/v2-socle` bouge dès qu'une autre
 fenêtre fetche, sans qu'on ait rien fait, et deux lignes d'une même table
@@ -1250,6 +1264,31 @@ ON NE CONTOURNE PAS UNE QUESTION, ON LA LAISSE OUVERTE EN LE DISANT. Une
 question qu'on cesse de pouvoir poser n'est pas une question résolue. C'est la
 jumelle de la loi de la section F sur les faux négatifs : les deux disent qu'un
 dossier doit porter ce qu'il ne sait pas.
+
+**UNE MESURE QUI TOMBE DANS UN SLOT PRÉPARÉ CONCLUT ; UNE MESURE QU'ON INTERPRÈTE
+APRÈS COUP SE DISCUTE.** Pratique d'une fenêtre voisine, reprise ici parce
+qu'elle est la parade la moins chère à toutes les lois de cette section. Avant de
+lancer une mesure dont le résultat doit TRANCHER, on écrit les DEUX hypothèses
+et **ce que la mesure devrait montrer dans chacune**. Sa forme, sur cinq cas où
+le code ne départageait pas : « au moins une ancre propre à l'arrivée nue → la
+chaîne est juste, l'écran s'ouvre, l'échec vient d'ailleurs ; aucune → il manque
+un pas, à chercher dans le code », avec l'hôte, le profil et les ancres à relever
+nommés d'avance. Un relevé écrit APRÈS la mesure se plie à ce qu'on espérait ; un
+relevé écrit AVANT force le chiffre à dire oui ou non. C'est aussi ce qui rend un
+« je ne sais pas » publiable : le slot vide se voit.
+
+**ET LE MÊME RÉFLEXE DANS UN BANC : UN BANC DE CONTRAT IMPORTE LE JUGE AU LIEU DE
+RECOPIER SA RÈGLE.** Conséquence directe de la loi des deux têtes. Un banc qui
+écrit « le gabarit passe » en dur devient faux dès qu'une branche change de
+sémantique ; un banc qui calcule
+`const GABARIT_EST_JOKER = motifPasst("Kollision: {key}", "Kollision: state:material")`
+à l'exécution, puis affirme ce qui est vrai des DEUX côtés, LIT la maison au lieu
+de la présumer. Sa variante pour une règle qui voyage en patch : importer le
+module en bloc, garder un drapeau « la règle est-elle présente ici », et se
+déclarer SAUTÉ là où elle ne l'est pas, au lieu de rougir chez son livreur ou de
+se taire chez son destinataire. Deux fenêtres ont écrit ce banc le même jour, au
+préambule identique à l'octet, l'une défensive et l'autre directe : la directe
+gagne une fois la règle posée, et le garde défensif n'a plus d'objet.
 
 ## I. La carte des instruments
 
