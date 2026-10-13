@@ -1,36 +1,32 @@
 {
   "tag": "2026-12-10",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-10T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-09.json",
   "banc": {
-    "gesamt": 115,
-    "spielbar": 115,
+    "gesamt": 117,
+    "spielbar": 117,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 99,
+    "spielbar": 115,
     "ausgeschlossen": 2,
-    "fehlerhaft": 14,
-    "ursachen": {
-      "essai interdit sans ancre": 14,
-      "basis fautif": 14,
-      "WRONG ACTOR sans basis": 14
-    }
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
-  "gespielt": 115,
+  "gespielt": 117,
   "summe": {
     "MONDE": 22,
-    "PASS": 44,
+    "PASS": 46,
     "FAIL": 41,
     "FEHLER": 5,
     "NICHT_SPIELBAR": 3
   },
   "dauer": {
-    "aufbau_ms": 370,
-    "gesten_ms": 78969,
-    "gesamt_ms": 79339
+    "aufbau_ms": 470,
+    "gesten_ms": 88267,
+    "gesamt_ms": 88737
   },
   "klassen": {
     "MONDE": 22,
@@ -198,21 +194,21 @@
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h »)"
+      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h »)"
+      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h »)"
+      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|projekt-anlegen|B08#woche3",
@@ -247,14 +243,14 @@
       "tor": "sonstigeAntraegeRepository.antragStellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : genehmigt, beantragt))"
+      "zitat": "relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : genehmigt, beantragt))"
     },
     {
       "id": "2026-12-10|mitarbeiter|vorschuss-zweiter|M09#woche3",
       "tor": "sonstigeAntraegeRepository.antragStellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « un Antrag de 250,00 € » (états vus : genehmigt, beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : genehmigt, beantragt))"
+      "zitat": "relecture en échec : ma:antr (statut lu « beantragt », attendu « un Antrag de 250,00 € ») ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : genehmigt, beantragt))"
     },
     {
       "id": "2026-12-10|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschzurueck#deckung",
@@ -296,7 +292,7 @@
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (496 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -338,7 +334,7 @@
       "tor": "stammdaten.neuerMitarbeiterMitSpur",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« stammdaten.neuerMitarbeiterMitSpur » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "« stammdaten.neuerMitarbeiterMitSpur » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
@@ -548,6 +544,6 @@
     "C": 0,
     "I": 5,
     "M": 22,
-    "OFFEN": 47
+    "OFFEN": 49
   }
 }

@@ -1,44 +1,44 @@
 {
   "tag": "2026-12-07",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-06.json",
   "banc": {
-    "gesamt": 234,
-    "spielbar": 219,
+    "gesamt": 236,
+    "spielbar": 221,
     "ausgeschlossen": 15,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 109,
+    "spielbar": 125,
     "ausgeschlossen": 6,
-    "fehlerhaft": 119,
+    "fehlerhaft": 105,
     "ursachen": {
-      "essai interdit sans ancre": 100,
-      "basis fautif": 20,
-      "WRONG ACTOR sans basis": 20,
+      "essai interdit sans ancre": 86,
       "aucune recette": 19,
+      "basis fautif": 6,
+      "WRONG ACTOR sans basis": 6,
       "autre": 13
     }
   },
-  "gespielt": 219,
+  "gespielt": 221,
   "summe": {
-    "PASS": 69,
-    "FEHLER": 5,
+    "PASS": 71,
+    "FEHLER": 4,
     "MONDE": 26,
-    "FAIL": 111,
-    "NICHT_SPIELBAR": 8
+    "FAIL": 97,
+    "NICHT_SPIELBAR": 23
   },
   "dauer": {
-    "aufbau_ms": 371,
-    "gesten_ms": 166276,
-    "gesamt_ms": 166647
+    "aufbau_ms": 412,
+    "gesten_ms": 187681,
+    "gesamt_ms": 188093
   },
   "klassen": {
-    "FEHLER": 5,
+    "FEHLER": 4,
     "MONDE": 26,
-    "FAIL": 111,
-    "NICHT_SPIELBAR": 8
+    "FAIL": 97,
+    "NICHT_SPIELBAR": 23
   },
   "ecarts": [
     {
@@ -81,7 +81,7 @@
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 774 → 775 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 774 → 775 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 781 → 782 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 781 → 782 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-07|k10-projektmanager-refus-bestaetigung#deckung",
@@ -214,7 +214,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » (états vus : abgelehnt) ; 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel » (états vus : abgelehnt)"
+      "zitat": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » (aucun montant sur ces lignes) ; 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel » (états vus : abgelehnt)"
     },
     {
       "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung|reifenwechsel#stoerung",
@@ -222,13 +222,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
-    },
-    {
-      "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
-      "tor": "fuhrparkRepository.kfzKostenSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : fzkosten (24 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges))"
     },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
@@ -298,14 +291,14 @@
       "tor": "bueroRepository.pruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto › Büro (2 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff))"
+      "zitat": "relecture en échec : lohnauto › Büro (7 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff, vorschuss-genehmigt))"
     },
     {
       "id": "2026-12-07|mitarbeiter|check-in|M03#v3",
       "tor": "sonstigeAntraegeRepository.checkinBuchen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 776 → 777 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 776 → 777 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 783 → 784 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 783 → 784 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
     },
     {
       "id": "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
@@ -361,7 +354,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "468 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+      "zitat": "478 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|statistiker|fuhrpark-quelle-lesen|B05#stoerung",
@@ -387,23 +380,30 @@
     {
       "id": "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « „Nicht wieder“ braucht einen Grund. », obtenu « Entscheidung nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
     },
     {
       "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Entscheidung nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
+    },
+    {
+      "id": "2026-12-07|qm|falscher-akteur|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+      "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
     },
     {
       "id": "2026-12-07|gf|veraltet|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Entscheidung nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
     },
     {
       "id": "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -471,16 +471,16 @@
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Kandidat nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du candidat posé par kandidatHinzufuegen>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
@@ -492,16 +492,16 @@
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt gewaehlt>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRegelnRepository.setzen#kontrolle",
@@ -583,16 +583,16 @@
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungLoeschen#kontrolle",
       "tor": "unterkunftRepository.zahlungLoeschen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : zahlungId = <id de la Zahlung de 350 € posée par zahlungErfassen>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.aendern#kontrolle",
       "tor": "unterkunftVertragRepository.aendern",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.anlegen#kontrolle",
@@ -604,16 +604,16 @@
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle",
       "tor": "unterkunftVertragRepository.beenden",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
       "tor": "unterkunftVertragRepository.wiederOeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -653,9 +653,9 @@
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planErzeugen#kontrolle",
       "tor": "unterkunftZahlungRepository.planErzeugen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.aendern#kontrolle",
@@ -730,9 +730,9 @@
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle",
       "tor": "verwaltung.dokumentRegelSetzen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "src/modules/verwaltung/repository.js n'exporte pas verwaltung"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Unbekannte Sperrregel — die Planung kennt nur zwei »"
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentAnfordern#kontrolle",
@@ -746,7 +746,7 @@
       "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte »"
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentLoeschen#kontrolle",
@@ -760,7 +760,7 @@
       "tor": "verwaltungRepository.dokumentPruefen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »"
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentSpeichern#kontrolle",
@@ -809,7 +809,7 @@
       "tor": "verwaltungRepository.dokumentWiederherstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument ist nicht entfernt — nichts wiederherzustellen »"
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.funktionenSetzen#kontrolle",
@@ -844,7 +844,7 @@
       "tor": "verwaltungRepository.medizinischOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »"
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument ist nicht medizinisch — normaler Zugriff »"
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -1017,9 +1017,9 @@
     {
       "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Entscheidung nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une Entscheidung au schritt beendet dont le von tombe en novembre>"
     },
     {
       "id": "2026-12-07|verwaltung|ohne-m2|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -1087,9 +1087,9 @@
     {
       "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Entscheidung nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
     }
   ],
   "injouables": {
@@ -1124,11 +1124,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 111,
+    "A": 97,
     "B": 0,
     "C": 0,
-    "I": 5,
+    "I": 4,
     "M": 26,
-    "OFFEN": 92
+    "OFFEN": 109
   }
 }

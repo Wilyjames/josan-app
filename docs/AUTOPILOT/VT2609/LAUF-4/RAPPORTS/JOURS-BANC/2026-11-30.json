@@ -23,22 +23,22 @@
   },
   "gespielt": 662,
   "summe": {
-    "FEHLER": 64,
-    "PASS": 211,
+    "FEHLER": 16,
+    "PASS": 191,
     "MONDE": 63,
-    "FAIL": 300,
-    "NICHT_SPIELBAR": 24
+    "NICHT_SPIELBAR": 141,
+    "FAIL": 251
   },
   "dauer": {
-    "aufbau_ms": 55,
-    "gesten_ms": 68230,
-    "gesamt_ms": 68285
+    "aufbau_ms": 47,
+    "gesten_ms": 67640,
+    "gesamt_ms": 67687
   },
   "klassen": {
-    "FEHLER": 64,
+    "FEHLER": 16,
     "MONDE": 63,
-    "FAIL": 300,
-    "NICHT_SPIELBAR": 24
+    "NICHT_SPIELBAR": 141,
+    "FAIL": 251
   },
   "ecarts": [
     {
@@ -177,9 +177,9 @@
     {
       "id": "2026-11-30|mitarbeiter|fg-problem-melden|B04#v3",
       "tor": "dispoNachricht.senden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden"
+      "zitat": "« dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|schicht-bestaetigen|M08-B03-0600#v3",
@@ -233,184 +233,184 @@
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M07-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M09-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M10-B02-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M11-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M12-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M13-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M14-B06-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M01-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M02-B05-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M04-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M05-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M07-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M09-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M10-B02-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M11-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M12-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M13-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-vorort|M14-B06-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|kraftstoff-anfrage|nr3#v3",
@@ -536,7 +536,7 @@
       "tor": "antrag.auNachreichen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« antrag.auNachreichen » est définie dans un composant de l'app (src/modules/abwesenheit/components/AbwesenheitenView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "« antrag.auNachreichen » est nommée dans un composant de l'app (src/modules/abwesenheit/components/AbwesenheitenView.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|fuhrpark|kfz-kosten|KL-VT2607-kfz_steuer#v3",
@@ -592,7 +592,7 @@
       "tor": "anschlaegeRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg)"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · ) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · )"
     },
     {
       "id": "2026-11-30|gf|abwesenheit-entscheiden|krank-M06#v3",
@@ -637,13 +637,6 @@
       "zitat": "la semaine 30.11-06.12.26 n'existe pas au plan"
     },
     {
-      "id": "2026-11-30|gf|vorschuss-entscheiden|M12#v3",
-      "tor": "sonstigeAntraegeRepository.antragBearbeiten",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (montants vus : 50,00 €))"
-    },
-    {
       "id": "2026-11-30|kraftstoff|belege-erinnern|3-tage#v3",
       "tor": "kraftstoffRepository.erinnern",
       "verdict": "FAIL",
@@ -662,7 +655,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "9 ligne(s) au cloche, aucune ne porte « Führerschein eines eingeplanten Fahrers ist nicht gültig » (états vus : ungelesen, gelesen) ; 81 ligne(s) au cloche, aucune ne porte « Vorschau » (états vus : ungelesen, gelesen)"
+      "zitat": "9 ligne(s) au cloche, aucune ne porte « Führerschein eines eingeplanten Fahrers ist nicht gültig » (états vus : ungelesen, gelesen) ; 80 ligne(s) au cloche, aucune ne porte « Vorschau » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-11-30|gf|entscheidungen-lesen|M13-fuehrerschein#stoerung",
@@ -814,9 +807,9 @@
     {
       "id": "2026-11-30|material|funktion|material-message-equipe-jour#v3",
       "tor": "dispoNachricht.senden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden"
+      "zitat": "« dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|teamleiter|funktion|teamleiter-verlauf-richtigstellen#v3",
@@ -835,9 +828,9 @@
     {
       "id": "2026-11-30|lohn|funktion|lohn-stundenloehne#v3",
       "tor": "lohnKonfiguration.satzSetzen",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.satzSetzen"
+      "zitat": "« lohnKonfiguration.satzSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|material|funktion|material-artikel-anlegen#v3",
@@ -856,9 +849,9 @@
     {
       "id": "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3",
       "tor": "lohnKonfiguration.zuschlagSetzen",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.zuschlagSetzen"
+      "zitat": "« lohnKonfiguration.zuschlagSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|material|funktion|material-artikel-modifier#v3",
@@ -884,16 +877,16 @@
     {
       "id": "2026-11-30|lohn|funktion|lohn-pausenregeln#v3",
       "tor": "lohnKonfiguration.pauseSetzen",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.pauseSetzen"
+      "zitat": "« lohnKonfiguration.pauseSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|lohn|funktion|lohn-absenzen-lohn#v3",
       "tor": "lohnKonfiguration.absenzRegelSetzen",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.absenzRegelSetzen"
+      "zitat": "« lohnKonfiguration.absenzRegelSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/LohnBereich.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|einsatzleiter|funktion|kontrolle-vorbereiten-r4#v3",
@@ -919,9 +912,9 @@
     {
       "id": "2026-11-30|lohn|funktion|lohn-nachweis-azk#v3",
       "tor": "lohnKonfiguration.nachweisSatzSetzen",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/lohnKonfiguration.js, src/modules/lohnKonfiguration/repository.js, src/data/repositories/lohnKonfiguration.js, src/data/lohnKonfiguration.js, src/lib/lohnKonfiguration/index.js) : lohnKonfiguration.nachweisSatzSetzen"
+      "zitat": "« lohnKonfiguration.nachweisSatzSetzen » est nommée dans un composant de l'app (src/modules/lohn/components/NachweisTab.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|k10-qm-refus-lohn#deckung",
@@ -947,16 +940,16 @@
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M08-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|statistiker|bilanz-ohne-kompass|smart#v3",
@@ -989,23 +982,23 @@
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M07-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M09-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M12-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M07-B07-0600#v3",
@@ -1017,37 +1010,37 @@
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M01-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M05-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M11-B03-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M13-B04-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|einsatzleiter|passage|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
@@ -1089,7 +1082,7 @@
       "tor": "dokumentkatalogRepository.katalogBeobachten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (492 ligne(s) au journal, aucune ne porte « dokumentkatalog_beobachtet » (états vus : zugriff_verweigert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt, fahrt_angelegt, lohnabzug_vorgeschlagen)) ; glocke (283 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « dokumentkatalog_beobachtet » (états vus : zugriff_verweigert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt, fahrt_angelegt, lohnabzug_vorgeschlagen)) ; glocke (282 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-30|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.aendern#kontrolle",
@@ -1171,23 +1164,30 @@
     {
       "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}"
     },
     {
       "id": "2026-11-30|statistiker|falscher-akteur|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « kraftstoff »)"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId}"
+    },
+    {
+      "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegDirektAnlegen#kontrolle",
+      "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : dateiId = {dateiId2}"
     },
     {
       "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
       "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : glocke (40 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M01-B01-0600#v3",
@@ -1229,7 +1229,7 @@
       "tor": "lohnRepository.konfigSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (456 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : verbrauch_schwelle_gespeichert, zugriff_verweigert, tankbeleg_direkt_angelegt, verbrauch_einstellungen_gespeichert, nachweis_erzeugt, fuehrerschein_gesetzt)) ; glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (478 ligne(s) au journal, aucune ne porte « lohn_konfig_geaendert » (états vus : verbrauch_schwelle_gespeichert, zugriff_verweigert, verbrauch_einstellungen_gespeichert, nachweis_erzeugt, tankbeleg_direkt_angelegt, fuehrerschein_gesetzt)) ; glocke (25 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-30|lohn|passage|lohnRepository.nachweisErzeugt#kontrolle",
@@ -1248,9 +1248,9 @@
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M10-B02-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle",
@@ -1360,30 +1360,44 @@
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle",
       "tor": "befundRepository.aufgabeVerknuepfen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeVerknuepfen#kontrolle",
+      "tor": "befundRepository.aufgabeVerknuepfen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeVerknuepfen#kontrolle",
       "tor": "befundRepository.aufgabeVerknuepfen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundAbschliessen#kontrolle",
       "tor": "befundRepository.befundAbschliessen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Abschluss eines Befundes braucht einen Grund — er bleibt im Verlauf.)"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.befundAbschliessen#kontrolle",
       "tor": "befundRepository.befundAbschliessen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundAbschliessen#kontrolle",
+      "tor": "befundRepository.befundAbschliessen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|einsatzleiter|durchfuehrung-feststellen|M10-B02-0600#v3",
@@ -1395,9 +1409,9 @@
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.befundAbschliessen#kontrolle",
       "tor": "befundRepository.befundAbschliessen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle",
@@ -1486,23 +1500,30 @@
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M04-B07-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.aendern#kontrolle",
       "tor": "unterkunftVertragRepository.aendern",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
+    },
+    {
+      "id": "2026-11-30|statistiker|falscher-akteur|unterkunftVertragRepository.aendern#kontrolle",
+      "tor": "unterkunftVertragRepository.aendern",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.aendern#kontrolle",
       "tor": "unterkunftVertragRepository.aendern",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle",
@@ -1521,23 +1542,30 @@
     {
       "id": "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.beenden#kontrolle",
       "tor": "unterkunftVertragRepository.beenden",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle",
       "tor": "unterkunftVertragRepository.beenden",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.beenden#kontrolle",
+      "tor": "unterkunftVertragRepository.beenden",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.beenden#kontrolle",
       "tor": "unterkunftVertragRepository.beenden",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -1598,16 +1626,23 @@
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planErzeugen#kontrolle",
       "tor": "unterkunftZahlungRepository.planErzeugen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.planErzeugen#kontrolle",
+      "tor": "unterkunftZahlungRepository.planErzeugen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.planErzeugen#kontrolle",
       "tor": "unterkunftZahlungRepository.planErzeugen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-11-30|gf|passage|verwaltungRepository.urlaubVerbuchen#kontrolle",
@@ -1654,9 +1689,9 @@
     {
       "id": "2026-11-30|mitarbeiter|anwesenheit-feierabend|M14-B06-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/anwesenheit.js, src/modules/anwesenheit/repository.js, src/data/repositories/anwesenheit.js, src/data/anwesenheit.js, src/lib/anwesenheit/index.js) : anwesenheit.fahrtStatusMelden"
+      "zitat": "« anwesenheit.fahrtStatusMelden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|einsatzleiter|recht-entzogen|sonstigeAntraegeRepository.antragStellen#kontrolle",
@@ -2123,23 +2158,23 @@
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeTrennen#kontrolle",
       "tor": "befundRepository.aufgabeTrennen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeVerknuepfen#kontrolle",
       "tor": "befundRepository.aufgabeVerknuepfen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAbschliessen#kontrolle",
       "tor": "befundRepository.befundAbschliessen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAnlegen#kontrolle",
@@ -2151,16 +2186,16 @@
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundWiedereroeffnen#kontrolle",
       "tor": "befundRepository.befundWiedereroeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundZuruecknehmen#kontrolle",
       "tor": "befundRepository.befundZuruecknehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben », obtenu « Befund nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|recht-entzogen|lohnkostenRepository.hinterlegen#kontrolle",
@@ -2438,23 +2473,23 @@
     {
       "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
       "tor": "kraftstoffRepository.lohnabzugAblehnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
     },
     {
       "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugBestaetigen#kontrolle",
       "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
     },
     {
       "id": "2026-11-30|lohn|recht-entzogen|kraftstoffRepository.lohnabzugStornieren#kontrolle",
       "tor": "kraftstoffRepository.lohnabzugStornieren",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben », obtenu « Lohnabzug nicht gefunden »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
     },
     {
       "id": "2026-11-30|master|rechte-rueckgabe|lohn_abzuege|lohn#kontrolle",
@@ -2788,37 +2823,72 @@
     {
       "id": "2026-11-30|lohn|ohne-g5|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
       "tor": "kraftstoffRepository.lohnabzugAblehnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohnabzug nicht gefunden"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
+      "tor": "kraftstoffRepository.lohnabzugAblehnen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
     },
     {
       "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
       "tor": "kraftstoffRepository.lohnabzugAblehnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Lohnabzug bereits bearbeitet », obtenu « Lohnabzug nicht gefunden »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
+    },
+    {
+      "id": "2026-11-30|lohn|ohne-grund|kraftstoffRepository.lohnabzugStornieren#kontrolle",
+      "tor": "kraftstoffRepository.lohnabzugStornieren",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.lohnabzugStornieren#kontrolle",
+      "tor": "kraftstoffRepository.lohnabzugStornieren",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
     },
     {
       "id": "2026-11-30|gf|veraltet|kraftstoffRepository.lohnabzugStornieren#kontrolle",
       "tor": "kraftstoffRepository.lohnabzugStornieren",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Nur ein bestätigter Lohnabzug wird storniert (Status {status}) », obtenu « Lohnabzug nicht gefunden »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {lohnabzugId}"
+    },
+    {
+      "id": "2026-11-30|kraftstoff|ohne-grund|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
+      "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
     },
     {
       "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "relecture en échec : glocke (41 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
     },
     {
       "id": "2026-11-30|statistiker|falscher-akteur|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « kraftstoff »)"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+    },
+    {
+      "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
+      "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
     },
     {
       "id": "2026-11-30|qm|falscher-akteur|lnManagementRepository.dateiLoeschen#kontrolle",
@@ -2832,7 +2902,7 @@
       "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 499 → 500 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 499 → 500 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 502 → 503 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 502 → 503 avis ; state:fuhrpark.fahrzeugAnfragen : [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell → [{\"fahrzeugId\":null,\"grund\":\"LAUF 4, essai : Ersatzfahrzeug für Montag, Baustell)"
     },
     {
       "id": "2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle",
@@ -2860,56 +2930,91 @@
       "tor": "materialRepository.inventarLoeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (453 ligne(s) au journal, aucune ne porte « artikel_geloescht » (états vus : zugriff_verweigert, fahrzeug_anfrage_gestellt, datei_geloescht, tankbeleg_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt)) ; glocke (15 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (467 ligne(s) au journal, aucune ne porte « artikel_geloescht » (états vus : zugriff_verweigert, fahrzeug_anfrage_gestellt, datei_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt, vorschlag_entschieden)) ; glocke (15 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+    },
+    {
+      "id": "2026-11-30|statistiker|ohne-grund|befundRepository.aufgabeTrennen#kontrolle",
+      "tor": "befundRepository.aufgabeTrennen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeTrennen#kontrolle",
       "tor": "befundRepository.aufgabeTrennen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeTrennen#kontrolle",
+      "tor": "befundRepository.aufgabeTrennen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeTrennen#kontrolle",
       "tor": "befundRepository.aufgabeTrennen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
     },
     {
       "id": "2026-11-30|statistiker|ohne-g0|befundRepository.befundWiedereroeffnen#kontrolle",
       "tor": "befundRepository.befundWiedereroeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Wiedereröffnen eines Befundes braucht einen Grund — er bleibt im Verlauf.)"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.befundWiedereroeffnen#kontrolle",
       "tor": "befundRepository.befundWiedereroeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundWiedereroeffnen#kontrolle",
+      "tor": "befundRepository.befundWiedereroeffnen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.befundWiedereroeffnen#kontrolle",
       "tor": "befundRepository.befundWiedereroeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
+    },
+    {
+      "id": "2026-11-30|statistiker|ohne-grund|befundRepository.befundZuruecknehmen#kontrolle",
+      "tor": "befundRepository.befundZuruecknehmen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|passage|befundRepository.befundZuruecknehmen#kontrolle",
       "tor": "befundRepository.befundZuruecknehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundZuruecknehmen#kontrolle",
+      "tor": "befundRepository.befundZuruecknehmen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|gf|veraltet|befundRepository.befundZuruecknehmen#kontrolle",
       "tor": "befundRepository.befundZuruecknehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id d'un second Befund de la même Baustelle}"
     },
     {
       "id": "2026-11-30|gf|veraltet|statistikRepository.zuordnungenZuruecksetzen#kontrolle",
@@ -2919,53 +3024,74 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Schreibrechte für Kosten: gf"
     },
     {
+      "id": "2026-11-30|unterkunft|ohne-grund|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+      "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
+    },
+    {
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-psa#v3",
       "tor": "psa.melden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/psa.js, src/modules/psa/repository.js, src/data/repositories/psa.js, src/data/psa.js, src/lib/psa/index.js, src/lib/psa.js) : psa.melden"
+      "zitat": "« psa.melden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Entscheidung nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+      "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
     },
     {
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-notfall#v3",
       "tor": "dispoNachricht.senden",
-      "verdict": "FEHLER",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/dispoNachricht.js, src/modules/dispoNachricht/repository.js, src/data/repositories/dispoNachricht.js, src/data/dispoNachricht.js, src/lib/dispoNachricht/index.js) : dispoNachricht.senden"
+      "zitat": "« dispoNachricht.senden » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
       "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Diese Entscheidung wurde bereits zurückgenommen. », obtenu « Entscheidung nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.wiederOeffnen#kontrolle",
       "tor": "unterkunftVertragRepository.wiederOeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete. », obtenu « Vertrag nicht gefunden. »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
     },
     {
       "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.wiederOeffnen#kontrolle",
       "tor": "unterkunftVertragRepository.wiederOeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.wiederOeffnen#kontrolle",
+      "tor": "unterkunftVertragRepository.wiederOeffnen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
     },
     {
       "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.wiederOeffnen#kontrolle",
       "tor": "unterkunftVertragRepository.wiederOeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.korrigieren#kontrolle",
@@ -3000,7 +3126,7 @@
       "tor": "unterkunftZahlungRepository.loeschen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (462 ligne(s) au journal, aucune ne porte « zahlung_geloescht » (états vus : zugriff_verweigert, kosten_zuordnungen_zurueckgesetzt, fahrzeug_anfrage_gestellt, datei_geloescht, tankbeleg_geloescht, zuordnung_periode_geloescht)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (471 ligne(s) au journal, aucune ne porte « zahlung_geloescht » (états vus : zugriff_verweigert, kosten_zuordnungen_zurueckgesetzt, fahrzeug_anfrage_gestellt, datei_geloescht, zuordnung_periode_geloescht, eintrag_richtiggestellt)) ; glocke (13 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-30|teamleiter|ohne-g0|verlaufRepository.richtigstellen#kontrolle",
@@ -3040,23 +3166,30 @@
     {
       "id": "2026-11-30|kraftstoff|ohne-g0|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (G0 affirmé, mais le geste sans motif est refusé : Grund ist Pflicht)"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
     },
     {
       "id": "2026-11-30|kraftstoff|passage|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Tankbeleg nicht gefunden"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+    },
+    {
+      "id": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
+      "tor": "kraftstoffRepository.tankbelegWiederherstellen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
     },
     {
       "id": "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "refus attendu pour « Dieser Tankbeleg liegt nicht im Papierkorb », obtenu « Tankbeleg nicht gefunden »"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
     },
     {
       "id": "2026-11-30|material|ohne-grund|materialRepository.stornoAufheben#kontrolle",
@@ -3110,16 +3243,16 @@
     {
       "id": "2026-11-30|statistiker|ohne-r2|befundRepository.aufgabeVerknuepfen#kontrolle",
       "tor": "befundRepository.aufgabeTrennen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|ohne-r2|befundRepository.befundAbschliessen#kontrolle",
       "tor": "befundRepository.befundWiedereroeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Befund nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = {id du Befund posé par befundAnlegen}"
     },
     {
       "id": "2026-11-30|statistiker|ohne-r2|statistikRepository.zuordnungSetzen#kontrolle",
@@ -3131,23 +3264,23 @@
     {
       "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.aendern#kontrolle",
       "tor": "unterkunftVertragRepository.aendern",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.anlegen#kontrolle",
       "tor": "unterkunftVertragRepository.beenden",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat posé>"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.beenden#kontrolle",
       "tor": "unterkunftVertragRepository.wiederOeffnen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Vertrag nicht gefunden."
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat Beendet>"
     },
     {
       "id": "2026-11-30|unterkunft|ohne-r2|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -3166,9 +3299,16 @@
     {
       "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegDirektLoeschen#kontrolle",
       "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (kraftstoffRepository.tankbelegDirektLoeschen ne remet pas l'état d'avant : state:fuelreq.belege : [{\"baustellen\":[],\"belegBetrag\":250,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11 → [{\"baustellen\":[],\"belegBetrag\":250,\"betragGesendet\":300,\"dateiId\":\"banc-2026-11)"
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
+    },
+    {
+      "id": "2026-11-30|kraftstoff|ohne-r0|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
+      "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : belegId = {belegId}"
     },
     {
       "id": "2026-11-30|material|rueckweg|materialRepository.rueckgabeEntscheiden#kontrolle",
@@ -3231,11 +3371,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 300,
+    "A": 251,
     "B": 0,
     "C": 0,
-    "I": 64,
+    "I": 16,
     "M": 63,
-    "OFFEN": 301
+    "OFFEN": 398
   }
 }

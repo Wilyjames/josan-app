@@ -17,14 +17,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 131,
+    "A": 154,
     "B": 0,
     "C": 0,
-    "I": 46,
+    "I": 21,
     "M": 57,
-    "OFFEN": 307
+    "OFFEN": 309
   },
-  "offen": 234,
+  "offen": 232,
   "ohneGeste": [],
   "gesten": [
     {
@@ -2067,12 +2067,13 @@
     },
     {
       "id": "2026-11-27|verwaltung|telefon-setzen|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/lohnsaetze.js n'exporte pas lohnsaetze",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Cannot destructure property 'schreiben' of 'undefined' as it is undefined.)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/lohnsaetze.js n'exporte pas lohnsaetze"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'schreiben' of 'undefined' as it is undefined."
       },
       "ecran": null,
       "orakel": {
@@ -2124,12 +2125,13 @@
     },
     {
       "id": "2026-11-27|lohn|steuerklasse-veraltet|M13#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/lohnsaetze.js n'exporte pas lohnsaetze",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. », obtenu « Cannot destructure property 'schreiben' of 'undefined' as it is undefined. »",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/lohnsaetze.js n'exporte pas lohnsaetze"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version. », obtenu « Cannot destructure property 'schreiben' of 'undefined' as it is undefined. »"
       },
       "ecran": null,
       "orakel": {
@@ -3502,12 +3504,13 @@
     },
     {
       "id": "2026-11-27|master|funktion|master-backup-mois-reouvert#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Josan-Backup-Datei.)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Josan-Backup-Datei."
       },
       "ecran": null,
       "orakel": {
@@ -3599,12 +3602,13 @@
     },
     {
       "id": "2026-11-27|master|funktion|master-dashboards-zuruecksetzen#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -3653,12 +3657,13 @@
     },
     {
       "id": "2026-11-27|master|funktion|master-baustellen-waisen#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/baustelleCascade.js n'exporte pas baustelleCascade",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » ((weeks || []).flatMap is not a function)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/baustelleCascade.js n'exporte pas baustelleCascade"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : (weeks || []).flatMap is not a function"
       },
       "ecran": null,
       "orakel": {
@@ -3694,12 +3699,13 @@
     },
     {
       "id": "2026-11-27|master|funktion|master-protokolle-leeren#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -3780,12 +3786,13 @@
     },
     {
       "id": "2026-11-27|master|funktion|master-sperrregel#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/modules/verwaltung/repository.js n'exporte pas verwaltung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannte Sperrregel — die Planung kennt nur zwei)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/modules/verwaltung/repository.js n'exporte pas verwaltung"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Sperrregel — die Planung kennt nur zwei"
       },
       "ecran": null,
       "orakel": {
@@ -5745,27 +5752,30 @@
     },
     {
       "id": "2026-11-27|master|ohne-grund|backup.adminProtokolleLoeschen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-27|master|passage|backup.adminProtokolleLoeschen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » ((index || []) is not iterable)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : (index || []) is not iterable"
       },
       "ecran": null,
       "orakel": {
@@ -5790,12 +5800,13 @@
     },
     {
       "id": "2026-11-27|master|veraltet|backup.adminProtokolleLoeschen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -5836,12 +5847,13 @@
     },
     {
       "id": "2026-11-27|master|passage|backup.backupWiederherstellen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Josan-Backup-Datei.)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Josan-Backup-Datei."
       },
       "ecran": null,
       "orakel": {
@@ -5866,12 +5878,13 @@
     },
     {
       "id": "2026-11-27|master|veraltet|backup.backupWiederherstellen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Josan-Backup-Datei.)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Josan-Backup-Datei."
       },
       "ecran": null,
       "orakel": {
@@ -5896,27 +5909,30 @@
     },
     {
       "id": "2026-11-27|master|ohne-grund|backup.dashboardsZuruecksetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-27|master|passage|backup.dashboardsZuruecksetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » ((index || []) is not iterable)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : (index || []) is not iterable"
       },
       "ecran": null,
       "orakel": {
@@ -5941,12 +5957,13 @@
     },
     {
       "id": "2026-11-27|master|veraltet|backup.dashboardsZuruecksetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -5971,12 +5988,13 @@
     },
     {
       "id": "2026-11-27|master|passage|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/baustelleCascade.js n'exporte pas baustelleCascade",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » ((weeks || []).flatMap is not a function)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/baustelleCascade.js n'exporte pas baustelleCascade"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : (weeks || []).flatMap is not a function"
       },
       "ecran": null,
       "orakel": {
@@ -6001,12 +6019,13 @@
     },
     {
       "id": "2026-11-27|einsatzleiter|falscher-akteur|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/baustelleCascade.js n'exporte pas baustelleCascade",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Nur die Administration darf Baustellendaten vollständig löschen. », obtenu « (weeks || []).flatMap is not a function »",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/baustelleCascade.js n'exporte pas baustelleCascade"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Nur die Administration darf Baustellendaten vollständig löschen. », obtenu « (weeks || []).flatMap is not a function »"
       },
       "ecran": null,
       "orakel": {
@@ -6016,12 +6035,13 @@
     },
     {
       "id": "2026-11-27|master|veraltet|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/baustelleCascade.js n'exporte pas baustelleCascade",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » ((weeks || []).flatMap is not a function)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/baustelleCascade.js n'exporte pas baustelleCascade"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : (weeks || []).flatMap is not a function"
       },
       "ecran": null,
       "orakel": {
@@ -7994,12 +8014,13 @@
     },
     {
       "id": "2026-11-27|master|passage|verwaltung.dokumentRegelSetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/modules/verwaltung/repository.js n'exporte pas verwaltung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannte Sperrregel — die Planung kennt nur zwei)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/modules/verwaltung/repository.js n'exporte pas verwaltung"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Sperrregel — die Planung kennt nur zwei"
       },
       "ecran": null,
       "orakel": {
@@ -8049,12 +8070,13 @@
     },
     {
       "id": "2026-11-27|einsatzleiter|falscher-akteur|verwaltung.dokumentRegelSetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/modules/verwaltung/repository.js n'exporte pas verwaltung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel », obtenu « Unbekannte Sperrregel — die Planung kennt nur zwei »",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/modules/verwaltung/repository.js n'exporte pas verwaltung"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel », obtenu « Unbekannte Sperrregel — die Planung kennt nur zwei »"
       },
       "ecran": null,
       "orakel": {
@@ -8089,12 +8111,13 @@
     },
     {
       "id": "2026-11-27|master|ohne-s3|verwaltung.dokumentRegelSetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/modules/verwaltung/repository.js n'exporte pas verwaltung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannte Sperrregel — die Planung kennt nur zwei)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/modules/verwaltung/repository.js n'exporte pas verwaltung"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Sperrregel — die Planung kennt nur zwei"
       },
       "ecran": null,
       "orakel": {
@@ -8544,12 +8567,13 @@
     },
     {
       "id": "2026-11-27|master|ohne-v1|backup.adminProtokolleLoeschen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » ((index || []) is not iterable)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : (index || []) is not iterable"
       },
       "ecran": null,
       "orakel": {
@@ -8559,12 +8583,13 @@
     },
     {
       "id": "2026-11-27|master|ohne-v1|backup.backupWiederherstellen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Josan-Backup-Datei.)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Keine Josan-Backup-Datei."
       },
       "ecran": null,
       "orakel": {
@@ -8574,12 +8599,13 @@
     },
     {
       "id": "2026-11-27|master|ohne-v1|backup.dashboardsZuruecksetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/lib/backup.js n'exporte pas backup",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » ((index || []) is not iterable)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/lib/backup.js n'exporte pas backup"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : (index || []) is not iterable"
       },
       "ecran": null,
       "orakel": {
@@ -9003,11 +9029,11 @@
       "id": "2026-11-27|master|passage|distanzRepository.entfernenWo#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (475 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ziel_angelegt, ziel_geloescht, zeitbefund_nach_plan, urlaubvorlage_hochgeladen, kosten_erfasst)) ; glocke (183 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (479 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ziel_angelegt, ziel_geloescht, zeitbefund_nach_plan, urlaubvorlage_hochgeladen, kosten_erfasst)) ; glocke (183 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (475 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ziel_angelegt, ziel_geloescht, zeitbefund_nach_plan, urlaubvorlage_hochgeladen, kosten_erfasst)) ; glocke (183 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : verlauf (479 ligne(s) au journal, aucune ne porte « distanzen_entfernt » (états vus : zugriff_verweigert, ziel_angelegt, ziel_geloescht, zeitbefund_nach_plan, urlaubvorlage_hochgeladen, kosten_erfasst)) ; glocke (183 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -9945,11 +9971,11 @@
       "id": "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (485 ligne(s) au journal, aucune ne porte « funktionen_zurueckgenommen » (états vus : zugriff_verweigert, woerterbuch_abgelehnt, datei_geloescht, ziel_geloescht, ziel_angelegt, zeitbefund_nach_plan))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « funktionen_zurueckgenommen » (états vus : zugriff_verweigert, woerterbuch_abgelehnt, datei_geloescht, ziel_geloescht, ziel_angelegt, zeitbefund_nach_plan))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : verlauf (485 ligne(s) au journal, aucune ne porte « funktionen_zurueckgenommen » (états vus : zugriff_verweigert, woerterbuch_abgelehnt, datei_geloescht, ziel_geloescht, ziel_angelegt, zeitbefund_nach_plan))"
+        "motif": "relecture en échec : verlauf (489 ligne(s) au journal, aucune ne porte « funktionen_zurueckgenommen » (états vus : zugriff_verweigert, woerterbuch_abgelehnt, datei_geloescht, ziel_geloescht, ziel_angelegt, zeitbefund_nach_plan))"
       },
       "ecran": null,
       "orakel": {
@@ -11316,12 +11342,13 @@
     },
     {
       "id": "2026-11-27|master|ohne-r2|verwaltung.dokumentRegelSetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/modules/verwaltung/repository.js n'exporte pas verwaltung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannte Sperrregel — die Planung kennt nur zwei)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/modules/verwaltung/repository.js n'exporte pas verwaltung"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Sperrregel — die Planung kennt nur zwei"
       },
       "ecran": null,
       "orakel": {
