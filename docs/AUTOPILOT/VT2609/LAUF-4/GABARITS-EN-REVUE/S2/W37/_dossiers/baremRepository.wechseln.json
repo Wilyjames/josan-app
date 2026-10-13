@@ -1,0 +1,140 @@
+{
+ "tor": "baremRepository.wechseln",
+ "herkunft": "src/diagnose/gate-sweep.json#baremRepository.wechseln (src/modules/einsatzsteuerung/repository.js:75)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "nach": 6,
+  "wer": 6,
+  "abIso": 6,
+  "clientRequestId": 6,
+  "akteur": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|baremRepository.wechseln#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "nach": {
+    "strategie": "freiwillige",
+    "gewichte": null
+   },
+   "wer": "einsatzleiter",
+   "abIso": "2026-11-26",
+   "clientRequestId": "bar-vt2609-el-0001",
+   "akteur": "einsatzleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:bareme"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : un changement de barème du Planungsassistent, empilé dans l'historique state:bareme (stratégie, poids, auteur, date d'effet, baremId) ; le passé ne s'écrase pas (baremRepository.wechseln), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|baremRepository.wechseln#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "nach",
+    "wer",
+    "abIso",
+    "clientRequestId",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|baremRepository.wechseln#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "nach",
+    "wer",
+    "abIso",
+    "clientRequestId",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|baremRepository.wechseln#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "nach",
+    "wer",
+    "abIso",
+    "clientRequestId",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|baremRepository.wechseln#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "nach",
+    "wer",
+    "abIso",
+    "clientRequestId",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|baremRepository.wechseln#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "nach",
+    "wer",
+    "abIso",
+    "clientRequestId",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|baremRepository.wechseln#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "nach",
+    "wer",
+    "abIso",
+    "clientRequestId",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

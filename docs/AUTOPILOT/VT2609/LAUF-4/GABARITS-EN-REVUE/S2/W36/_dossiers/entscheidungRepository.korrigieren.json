@@ -1,0 +1,241 @@
+{
+ "tor": "entscheidungRepository.korrigieren",
+ "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.korrigieren (src/modules/statistik/entscheidungen.js:150)",
+ "gestenSansRecette": 13,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "felder": 6,
+  "grund": 6,
+  "akteur": 6,
+  "basis": 11,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: rentab",
+  "master: verlauf",
+  "statistiker: glocke",
+  "projektmanager: rentab",
+  "gf: rentab",
+  "unterkunft: lage",
+  "lnb: lage",
+  "verwaltung: lage",
+  "qm: entscheidungen",
+  "fahrgemeinschaft: lage",
+  "projektmanager: lage",
+  "einsatzleiter: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "id": "{id de la proposition posée par vorschlagen}",
+   "felder": {
+    "massnahme": "Tankbelege je Fahrt prüfen (Tippfehler korrigiert)"
+   },
+   "grund": "Tippfehler in der Maßnahme",
+   "akteur": "Jonas Reuter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:statistik_entscheidungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : le texte d'une proposition encore Vorgeschlagen corrigé (problème, mesure, responsable, échéance), un pas de plus au verlauf de la carte (entscheidungRepository.korrigieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.korrigieren#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "felder",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|ohne-g0|entscheidungRepository.korrigieren#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "felder",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|passage|entscheidungRepository.korrigieren#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "felder",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|falscher-akteur|entscheidungRepository.korrigieren#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "felder",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|entscheidungRepository.korrigieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "felder",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-27|k10-unterkunft-refus-entscheidung-vorschlag#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "statistiker-entscheidung-korrigieren"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-lnb-refus-entscheidung-vorschlag#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "statistiker-entscheidung-korrigieren"
+   ]
+  },
+  {
+   "id": "2026-12-04|k10-verwaltung-refus-entscheidung-vorschlag#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "statistiker-entscheidung-korrigieren"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|ohne-m2|entscheidungRepository.korrigieren#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "felder",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-qm-refus-entscheidung-vorschlag#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "statistiker-entscheidung-korrigieren"
+   ]
+  },
+  {
+   "id": "2026-12-12|k10-fahrgemeinschaft-refus-entscheidung-vorschlag#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "statistiker-entscheidung-korrigieren"
+   ]
+  },
+  {
+   "id": "2026-12-13|k10-projektmanager-refus-entscheidung-vorschlag#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "statistiker-entscheidung-korrigieren"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-einsatzleiter-refus-entscheidung-vorschlag#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "statistiker-entscheidung-korrigieren"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|statistiker|funktion|statistiker-entscheidung-korrigieren#v3",
+   "rezept": {
+    "familie": "be/statistiker-2.mjs",
+    "anker": [
+     "statistiker-entscheidung-korrigieren"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M01",
+    "monat": "2026-11",
+    "text": "VT2609 · Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait tranché)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait tranché)",
+   "input": "Bouton → formulaire Problem/Maßnahme/Verantwortlich/Frist pré-rempli. Question frage() « Grund der Korrektur? (Pflicht) ». Porte entscheidungReposito…",
+   "anker": "statistiker-entscheidung-korrigieren",
+   "szenario": "BE|statistiker|statistiker-entscheidung-korrigieren"
+  }
+ ]
+}

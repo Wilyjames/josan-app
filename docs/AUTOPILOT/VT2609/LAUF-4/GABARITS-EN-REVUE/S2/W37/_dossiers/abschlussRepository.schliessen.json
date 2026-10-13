@@ -1,0 +1,239 @@
+{
+ "tor": "abschlussRepository.schliessen",
+ "herkunft": "src/diagnose/gate-sweep.json#abschlussRepository.schliessen (src/modules/abschluss/repository.js:197)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "monat": 5,
+  "akteur": 5,
+  "rolle": 5,
+  "erzwungen": 5,
+  "schnappschuss": 4,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: lohnmonat",
+  "master: verlauf",
+  "gf: glocke",
+  "lohn: glocke",
+  "statistiker: lohnmonat",
+  "gf: lohnmonat"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "monat": "2026-11",
+   "akteur": "Sabine Krug",
+   "rolle": "lohn",
+   "erzwungen": false,
+   "schnappschuss": {
+    "monat": "2026-11",
+    "offenBeimSchliessen": 0,
+    "lohn": {
+     "mitarbeiter": 15
+    }
+   },
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:monatsabschluss"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : le Monatsabschluss de novembre : le mois passe à « geschlossen » avec sa photo (schnappschuss) dans state:monatsabschluss (abschlussRepository.schliessen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-03|lohn|passage|abschlussRepository.schliessen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "rolle",
+    "erzwungen",
+    "schnappschuss",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-abschluss-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|falscher-akteur|abschlussRepository.schliessen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "rolle",
+    "erzwungen",
+    "schnappschuss",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-abschluss-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-03|gf|veraltet|abschlussRepository.schliessen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "rolle",
+    "erzwungen",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "lohn-abschluss-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|abschlussRepository.schliessen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "rolle",
+    "erzwungen",
+    "schnappschuss",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-abschluss-schliessen"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-m0|abschlussRepository.schliessen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "rolle",
+    "erzwungen",
+    "schnappschuss",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-abschluss-schliessen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|lohn|funktion|lohn-abschluss-schliessen#v3",
+   "rezept": {
+    "familie": "be/lohn-4.mjs",
+    "anker": [
+     "lohn-abschluss-schliessen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Monatsabschluss › fermer le mois (photo)"
+   }
+  },
+  {
+   "id": "2026-11-29|lohn|funktion|lohn-abschluss-erzwungen#v3",
+   "rezept": {
+    "familie": "be/lohn-4.mjs",
+    "anker": [
+     "lohn-abschluss-erzwungen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen)"
+   }
+  },
+  {
+   "id": "2026-11-30|gf|funktion|chefin-monat-schliessen#v3",
+   "rezept": {
+    "familie": "be/gf-3.mjs",
+    "anker": [
+     "chefin-monat-schliessen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "monat": "2026-11",
+    "mitarbeiter": "M10",
+    "baustelle": "VT2609-B02 Mannheim",
+    "text": "VT2609 · Monat & Statistik › Monat endgültig schließen"
+   }
+  },
+  {
+   "id": "2026-12-03|lohn|t8-3-lohnmonat-schliessen|2026-11#v3",
+   "rezept": {
+    "familie": "rz-lohn-monatsabschluss",
+    "schirm": "monat",
+    "schritte": [
+     {
+      "geh": "monat"
+     },
+     {
+      "klick": ".kf-beleg-row .btn-prim"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Monat & Statistik › Monat endgültig schließen",
+   "input": "Écran Monat & Statistik ( monat ), mode « Monat » → composant MonatsAbschluss → « Monat X endgültig schließen? ». Deux boutons : fermeture normale, o…",
+   "anker": "chefin-monat-schliessen",
+   "szenario": "BE|gf|chefin-monat-schliessen"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Monatsabschluss › fermer le mois (photo)",
+   "input": "Panneau MONATSABSCHLUSS en pied du Lohn-Monat (MonatsAbschluss.jsx:187+) : chaque point ouvert est cliquable et mène à l'écran où il se traite (Bestä…",
+   "anker": "lohn-abschluss-schliessen",
+   "szenario": "BE|lohn|lohn-abschluss-schliessen · H2|lohn|lohn-abschluss-schliessen"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen)",
+   "input": "Bouton « 🔒 Trotzdem schließen » (MonatsAbschluss.jsx:244-246), même question frage() mais avec le compte de points restés ouverts nommé dans le détai…",
+   "anker": "lohn-abschluss-erzwungen",
+   "szenario": "BE|lohn|lohn-abschluss-erzwungen"
+  }
+ ]
+}
