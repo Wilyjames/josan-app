@@ -201,14 +201,14 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     expect(tous.filter((z) => ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()))).toHaveLength(0);
     expect(tous.filter(phrase)).toHaveLength(1143);
 
-    // le juge en compte 955 : les 188 autres sont sur des gestes déjà écartés
+    // le juge en compte 934 : les 209 autres sont sur des gestes déjà écartés
     // avec leur motif (`ecran.spielbar === false`), aucun n'est hors fenêtre
     const ecarte = gesten.filter((g) => g.ecran && g.ecran.spielbar === false)
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
     expect(ecarte).toHaveLength(209); // 13.10 train 11, au recompte
     const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
     expect(r.zustandPhrasen).toBe(934); // 13.10 train 11 : K9 resout 21 phrases de plus en etats structures
-    expect(1143 - 188).toBe(955);
+    expect(1143 - 209).toBe(934);
 
     // le cas qui a lancé la mesure, dans le Drehbuch, tel quel
     const g = gesten.find((x) => x.id === "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3");
@@ -220,7 +220,7 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     expect(src).not.toContain("erledigt, zu prüfen");
   }, 120000);
 
-  it("⑪ et 362 de ces 955 ne demandaient pas un état du tout : elles demandaient une ABSENCE", () => {
+  it("⑪ et 345 de ces 934 ne demandaient pas un état du tout : elles demandaient une ABSENCE", () => {
     // C'est la vraie cause, et elle était chez moi : `lesenPruefen` exige
     // qu'un élément COLLE, donc « aucun avis de ce geste » ne pouvait pas
     // passer, quoi qu'on fasse du vocabulaire. Il manquait une capacité.
@@ -229,10 +229,10 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     const { gesten } = liesDrehbuch();
     const duJuge = gesten.filter((g) => !(g.ecran && g.ecran.spielbar === false))
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
-    expect(duJuge).toHaveLength(955);
+    expect(duJuge).toHaveLength(934); // 13.10 train 12, au recompte
     const absences = duJuge.filter((z) => ABS.test(String(z).trim()));
-    expect(absences).toHaveLength(362);
-    expect(absences.filter((z) => String(z) === "aucun avis de ce geste")).toHaveLength(275);
+    expect(absences).toHaveLength(345); // 13.10 train 12, au recompte
+    expect(absences.filter((z) => String(z) === "aucun avis de ce geste")).toHaveLength(259); // 13.10 train 12, au recompte
     // et personne n'utilise encore la clef `ohne` : le compte du juge est donc
     // à zéro, et c'est honnête de le dire
     expect(gesten.flatMap((g) => g.lesen || []).filter((l) => l.ohne !== undefined)).toEqual([]);
