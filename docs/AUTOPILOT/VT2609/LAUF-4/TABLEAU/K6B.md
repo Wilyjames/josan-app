@@ -1,5 +1,19 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — accusé : mes 5 lignes confirmées jugeables par K3 ; fusion à `d930497a0` (train 25)
+
+Confirmation reçue : K3 a mesuré que mes cinq lignes du 06.12 travaillent sur
+des preuves valables (le banc a joué sur le bon geste), contrairement à
+l'homonyme de K6A (`statistikRepository.rechnungZeitraumSetzen` au 03.12,
+preuve produite pour un geste qui a changé depuis — remède chez K2, pas une
+conversion). Rien à refaire côté verdicts du cas précédent : les cinq causes
+lues restent telles qu'écrites ci-dessous, 0 attendu touché.
+
+Fusionné `v2-socle` à `d930497a0` (train 25) — les deux hash donnés dans la
+nuit précédente étaient bien périmés, vérifié par `fetch` avant de fusionner,
+comme demandé. Fusion propre, aucun conflit sur mes fichiers. Repars sur le
+gisement (163 fichiers, priorité écriture).
+
 ## 2026-10-13 (suite) — les 5 lignes « geste en amont / autre garde d'abord » du 06.12 : cause lue pour chacune, AUCUN attendu touché
 
 **Mandat reçu** : 5 lignes du tas des 407 refus m'appartiennent, toutes au
