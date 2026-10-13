@@ -103,9 +103,9 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     expect(pruefeLiens(erste).slice(0, 20)).toEqual([]);
   });
 
-  it("③ chacune des 765 fonctions de la Seitenabdeckung a sa ligne, et un motif quand elle est vide", () => {
+  it("③ chacune des 767 fonctions de la Seitenabdeckung a sa ligne, et un motif quand elle est vide", () => {
     const abdeckung = lies("src/diagnose/seiten-abdeckung.json");
-    expect(abdeckung.zeilen.length).toBe(765);
+    expect(abdeckung.zeilen.length).toBe(767); // 13.10 train 8 : +2, les déclarantes apprennent des écrans
     const ids = new Set(erste.liens.map((l) => l.id));
     const fehler = [];
     for (const z of abdeckung.zeilen) {
@@ -115,7 +115,7 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
       if ((!f.amont.length || !f.aval.length) && !f.motif) fehler.push(`${z.szenario} : vide sans motif`);
       for (const id of [...f.amont, ...f.aval]) if (!ids.has(id)) fehler.push(`${z.szenario} : lien inconnu ${id}`);
     }
-    expect(Object.keys(erste.fonctions).length).toBe(765);
+    expect(Object.keys(erste.fonctions).length).toBe(766); // 13.10 train 8, au recompte
     expect(fehler.slice(0, 20)).toEqual([]);
   });
 
@@ -231,7 +231,7 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui", () => {
     expect(registre, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/liens.mjs`).not.toBeNull();
     expect(Object.keys(registre.portes).length).toBe(513);   // 12.10 soir : 513, avec dokumentAnfordern (n483)
-    expect(Object.keys(registre.fonctions).length).toBe(765);
+    expect(Object.keys(registre.fonctions).length).toBe(766); // 13.10 train 8, au recompte
     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
   });
 });
