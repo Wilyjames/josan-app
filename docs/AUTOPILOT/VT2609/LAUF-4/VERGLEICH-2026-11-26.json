@@ -1,13 +1,15 @@
 {
   "herkunft": {
-    "kopf": "cb9901ea5b2167928e579641f6ec4d9df0e8a36c",
-    "kopfKurz": "cb9901ea5",
-    "sauber": false,
-    "richter": "vergleich.mjs:cf13efe17645",
-    "geschrieben": "2026-11-26T22:59:00.000Z"
+    "kopf": "41a9a40bc021d1b75c0cbb5e8b261921a8f3349f",
+    "kopfKurz": "41a9a40bc",
+    "quellenSauber": true,
+    "quellenUnrein": [],
+    "arbeitsbaumSauber": false,
+    "richter": "vergleich.mjs:cc4a17b523ed",
+    "geschrieben": "2026-10-13T05:03:17.652Z"
   },
   "tag": "2026-11-26",
-  "erzeugt": "2026-11-26T22:59:00.000Z",
+  "erzeugt": "2026-10-13T05:03:17.608Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-11-26.jsonl",
