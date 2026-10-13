@@ -16,7 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { planModell, planNachricht, planBildBegleittext, PLAN_BITTE, teamText } from "../planNachricht.js";
-import { planBildLayout, kartenRubriken, initialen, umbrechen, BILD_BREITE, SEITE_MAX_HOEHE } from "../planBild.js";
+import { planBildLayout, kartenRubriken, bandStuecke, initialen, umbrechen, BILD_BREITE, MAX_VERHAELTNIS } from "../planBild.js";
 import { emptyBlock, weekEinsaetze } from "../woche.js";
 
 const MO = 0, DI = 1;
@@ -55,24 +55,24 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     const L = planBildLayout(P, T, messe);
     expect(L.karten.map((k) => k.tag)).toEqual([MO, DI]);
     const [k0, k1] = L.karten;
-    expect(k0.seite < k1.seite || (k0.seite === k1.seite && k1.y > k0.y + k0.hoehe)).toBe(true);
+    expect(k1.y, "les bandes se suivent sur une seule feuille").toBeGreaterThan(k0.y + k0.hoehe);
     for (const k of L.karten) {
       expect(k.texte.some((t) => /P-BAU-BILD/.test(t))).toBe(true);
       expect(k.texte.some((t) => /frei/i.test(t))).toBe(false);
     }
     expect(L.breite).toBe(BILD_BREITE);
-    expect(L.seiten[k1.seite].hoehe).toBeGreaterThan(k1.y + k1.hoehe);
+    expect(L.hoehe).toBeGreaterThan(k1.y + k1.hoehe);
   });
 
   // Wilfrid, 12.10 au soir : « le titre c'est plutôt Josan-Cockpit ; la photo
   // doit être personnalisée au Mitarbeiter ».
   it("l'en-tête porte Josan-Cockpit et appelle l'homme par son prénom, avec ses initiales", () => {
     const L = planBildLayout(P, T, messe);
-    const texte = L.seiten.flatMap((S) => S.ops).filter((o) => o.art === "text").flatMap((o) => o.zeilen);
+    const texte = L.ops.filter((o) => o.art === "text").flatMap((o) => o.zeilen);
     expect(texte).toContain("JOSAN-COCKPIT");
     expect(texte).toContain("Hallo Ali,");
     expect(texte.join("\n")).not.toMatch(/BAHNBETRIEB/i);
-    expect(L.seiten[0].ops.find((o) => o.art === "avatar").text).toBe("AA");
+    expect(L.ops.find((o) => o.art === "avatar").text).toBe("AA");
     expect(initialen("Sam")).toBe("SA");
     // sa fonction à lui, sur chaque carte
     for (const k of L.karten) expect(k.texte).toContain("Funktion: 100 SI");
@@ -181,17 +181,21 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(felder).not.toContain("Funktion:");
   });
 
-  // « pas trop serrée, spacieuse » : la carte respire, et rien ne déborde.
-  it("aucun texte ne sort de l'image, et une carte a de la place", () => {
+  // « pas trop serrée, spacieuse » : la bande respire, et rien ne déborde.
+  it("aucun texte ne sort de l'image, et une bande a de la place", () => {
     const L = planBildLayout(P, T, messe);
-    for (const o of L.seiten.flatMap((S) => S.ops).filter((x) => x.art === "text" && !x.mitte))
+    for (const o of L.ops.filter((x) => x.art === "text" && !x.mitte))
       o.zeilen.forEach((z, i) => expect(o.x + (i && o.einzug ? o.einzug : 0) + messe(z), z).toBeLessThanOrEqual(BILD_BREITE));
-    expect(Math.min(...L.karten.map((k) => k.hoehe))).toBeGreaterThan(400);
+    // une bande horizontale est bien plus basse qu'une carte en colonne — c'est
+    // ce qui fait tenir la semaine sur une photo — mais elle garde son air.
+    expect(Math.min(...L.karten.map((k) => k.hoehe))).toBeGreaterThan(240);
+    expect(L.hoehe / L.breite).toBeLessThanOrEqual(MAX_VERHAELTNIS);
   });
 
-  // Wilfrid, 12.10 au soir : « la photo ne prend pas la largeur du téléphone ».
-  // Une image de 1080 × 6800 s'ouvre ajustée à la hauteur de l'écran.
-  it("une semaine longue se découpe en pages au format du téléphone, sans couper une carte", () => {
+  // Wilfrid, 13.10.2026, en urgence : « les jours du Mitarbeiter doivent
+  // suffire sur UNE photo », « les Schichten peuvent être alignées sur
+  // l'horizontale », « la photo ne doit pas être de mauvaise qualité ».
+  it("une semaine ENTIÈRE tient sur UNE photo, à une proportion que le téléphone ouvre pleine largeur", () => {
     const wl = woche();
     const b = wl.blocks[0];
     for (let d = 0; d < 7; d++) {
@@ -200,26 +204,45 @@ describe("le plan en image dit tout ce que dit le texte", () => {
       b.pers.forEach((p) => { p.perDay[d] = { ...p.perDay[MO] }; });
     }
     const L = planBildLayout(planModell("Ali Arbeiter", wl, weekEinsaetze(wl), 0, {}, SD), T, messe);
-    expect(L.karten).toHaveLength(7);
-    expect(L.seiten.length).toBeGreaterThan(1);
-    for (const S of L.seiten) expect(S.hoehe).toBeLessThanOrEqual(SEITE_MAX_HOEHE);
-    expect(SEITE_MAX_HOEHE / BILD_BREITE).toBeLessThanOrEqual(2);
-    for (const k of L.karten) expect(k.y + k.hoehe).toBeLessThan(L.seiten[k.seite].hoehe);
+    expect(L.karten, "sept Schichten, sept bandes").toHaveLength(7);
     expect(L.karten.map((k) => k.tag)).toEqual([0, 1, 2, 3, 4, 5, 6]);
-    // chaque page à son nom et numérotée ; la demande, à la dernière seulement
-    const texteVon = (S) => S.ops.filter((o) => o.art === "text").flatMap((o) => o.zeilen);
-    L.seiten.forEach((S, i) => {
-      const t = texteVon(S);
-      expect(t).toContain("JOSAN-COCKPIT");
-      expect(t).toContain(`${i + 1} / ${L.seiten.length}`);
-      expect(S.ops.some((o) => o.art === "avatar" && o.text === "AA")).toBe(true);
-      expect(t.includes(PLAN_BITTE), `page ${i + 1}`).toBe(i === L.seiten.length - 1);
-    });
-    expect(texteVon(L.seiten[1]).join("\n")).toContain("Ali · KW");
-    // ce qui tient sur une page reste une page, sans numéro
-    const kurz = planBildLayout(P, T, messe, BILD_BREITE, { maxHoehe: 10000 });
-    expect(kurz.seiten).toHaveLength(1);
-    expect(texteVon(kurz.seiten[0])).not.toContain("1 / 1");
+    expect(L.hoehe / L.breite, "la proportion d'une photo, pas d'une bande").toBeLessThanOrEqual(MAX_VERHAELTNIS);
+    // une seule feuille : un seul en-tête, une seule demande, aucun numéro de page
+    const texte = L.ops.filter((o) => o.art === "text").flatMap((o) => o.zeilen);
+    expect(texte.filter((t) => t === "JOSAN-COCKPIT")).toHaveLength(1);
+    expect(texte.filter((t) => t === PLAN_BITTE)).toHaveLength(1);
+    expect(texte.join("\n")).not.toMatch(/\d+ \/ \d+/);
+    expect(L.ops.filter((o) => o.art === "avatar")).toHaveLength(1);
+    // la qualité : large pour rester net au pouce, et jamais sous le plancher
+    expect(L.breite).toBeGreaterThanOrEqual(1200);
+    expect(L.dichte).toBeGreaterThanOrEqual(0.62);
+  });
+
+  it("une semaine courte reste AÉRÉE — la densité ne se resserre que si elle doit", () => {
+    const kurz = planBildLayout(P, T, messe);
+    expect(kurz.dichte, "deux Schichten : aucune raison de serrer").toBe(1);
+    expect(kurz.hoehe / kurz.breite).toBeLessThanOrEqual(MAX_VERHAELTNIS);
+  });
+
+  // « le récapitulatif de Schicht se fait sur l'horizontal »
+  it("le récapitulatif d'une Schicht court sur l'horizontale, et n'oublie rien du texte", () => {
+    const e = P.tage[0].einsaetze[0];
+    const { lauf, marken } = bandStuecke(e, T, "Ali");
+    // tout ce que les rubriques disent se retrouve, soit en ligne, soit marqué
+    const tout = [...lauf, ...marken.map((m) => m.text)].join("\n");
+    for (const s of ["DB Netz · A-Nr. A-270", "Bahnhofstr. 1, 50667 Köln", "Parkplatz Nord",
+      "Herr Bauleiter", "Sam Sakra (150 SA · +49222)", "Warnkegel ×3 (LKW 7)",
+      "Warnweste Pflicht", "KRITISCHER EINSATZ"]) expect(tout, s).toContain(s);
+    // ce qui doit sauter aux yeux ne se noie PAS dans la ligne
+    expect(marken.map((m) => m.art)).toContain("kritisch");
+    expect(lauf.join("\n")).not.toContain("KRITISCHER EINSATZ");
+    expect(lauf.join("\n")).not.toContain("Warnweste Pflicht");
+    // et une Schicht annulée ne dit que son annulation
+    const wa = woche("Ausfallschicht bezahlt");
+    const Pa = planModell("Ali Arbeiter", wa, weekEinsaetze(wa), 0, {}, SD);
+    const sa = bandStuecke(Pa.tage[0].einsaetze[0], T, "Ali");
+    expect(sa.marken.some((m) => m.art === "ausfall")).toBe(true);
+    expect([...sa.lauf, ...sa.marken.map((m) => m.text)].join("\n")).toContain("Bitte nicht anreisen.");
   });
 
   it("une ligne trop longue se coupe sans dépasser la carte", () => {
@@ -234,21 +257,24 @@ describe("le plan en image dit tout ce que dit le texte", () => {
 describe("l'écran WhatsApp : le bon chat, puis Strg+V", () => {
   const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
   const stueck = (deb, fin) => { const i = APP.indexOf(deb); return i < 0 ? "" : APP.slice(i, APP.indexOf(fin, i) + fin.length); };
-  const bild = stueck("const bildSenden=async()=>{", "Bild kopieren.\")));};");
+  const bild = stueck("const bildSenden=async()=>{", "senden.\"));};");
   const text = stueck("const textSenden=async(ev)=>{", "senden.\"));};");
   it("le chat s'ouvre sur le BON numéro et SANS texte (au PC, le texte d'accompagnement était « lunaire »)", () => {
     expect(APP).toMatch(/const chatOeffnen=\(\)=>window\.open\(waLink\(curTel,""\),"_blank","noopener"\)/);
   });
-  it("l'image : TOUTES les pages partagées d'un geste au téléphone ; au PC, une page par clic, le chat ouvert à la première", () => {
+  // Wilfrid, 13.10.2026 : « c'est important qu'on puisse envoyer la photo en
+  // 1 clic ». UNE photo, donc UN geste : plus de page à enchaîner.
+  it("l'image part d'UN SEUL clic : partagée au téléphone, copiée et le chat ouvert au PC", () => {
     expect(bild).not.toBe("");
-    expect(APP).toMatch(/planBildBlobs\(curModell,T,document,\{monatsName\}\)/);
-    expect(bild).toMatch(/if\(amTelefon\(\)&&navigator\.canShare&&navigator\.canShare\(\{files:dateien\}\)\)/);
-    expect(bild).toMatch(/navigator\.share\(\{files:dateien,text:curBegleit\}\)/);
-    expect(bild).toMatch(/navigator\.clipboard\.write\(\[new window\.ClipboardItem\(\{"image\/png":bild\.blobs\[n\]\}\)\]\)/);
-    expect(bild).toMatch(/if\(!kopiert\)\{dateien\.forEach\(ladeBild\);chatOeffnen\(\);/);
-    expect(bild).toMatch(/if\(n===0\)chatOeffnen\(\);/);
-    expect(bild).toMatch(/setKopierStand\(letzte\?null:\{fuer:bildFuer,n:n\+1\}\);\s*if\(letzte\)gesendet\(\);/);
-    expect(APP).toMatch(/naechsteSeite>0\?`\$\{tt\("Nächstes Bild kopieren"\)\} \(\$\{naechsteSeite\+1\}\/\$\{seitenZahl\}\)`/);
+    expect(APP).toMatch(/planBildBlob\(curModell,T,document,\{monatsName\}\)/);
+    expect(bild).toMatch(/if\(amTelefon\(\)&&navigator\.canShare&&navigator\.canShare\(\{files:\[datei\]\}\)\)/);
+    expect(bild).toMatch(/navigator\.share\(\{files:\[datei\],text:curBegleit\}\)/);
+    expect(bild).toMatch(/navigator\.clipboard\.write\(\[new window\.ClipboardItem\(\{"image\/png":bild\.blob\}\)\]\)/);
+    expect(bild).toMatch(/if\(!kopiert\)ladeBild\(datei\);\s*chatOeffnen\(\);\s*gesendet\(\);/);
+    // plus aucune suite à enchaîner : le bouton ne compte plus de pages
+    expect(APP).not.toContain("naechsteSeite");
+    expect(APP).not.toContain("kopierStand");
+    expect(APP).toMatch(/🖼 <span>\{bildBereit\?tt\("Als Bild senden"\):tt\("Wird geladen …"\)\}<\/span>/);
   });
   it("le texte formaté : copié au PC (émoticônes et gras intacts au collage), puis le chat ; au téléphone, le lien", () => {
     expect(text).not.toBe("");
