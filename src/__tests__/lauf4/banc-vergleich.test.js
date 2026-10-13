@@ -1201,3 +1201,74 @@ describe("LAUF 4 · comparateur · les dossiers P3 de l'écran", () => {
     expect(z.schirmBeleg.ankerFait).toBe(false);
   });
 });
+
+// ------------------------------------------------------------
+//  LA TYPOGRAPHIE SE NORMALISE, LE CODE DE REFUS NON (13.10.2026)
+// ------------------------------------------------------------
+//  Décision de la coordination, mesurée par K3 : neuf lignes sur 424 sont
+//  rouges pour UN CARACTÈRE, un trait d'union de clavier contre un cadratin
+//  dans « Grund ist Pflicht — … ». La frontière est de K3 : un juge qui
+//  normalise un LIBELLÉ n'a pas à normaliser `fensterAbgelaufen`, parce que la
+//  typographie n'est pas un fait de l'app et que le code de refus l'est.
+//
+//  Ces témoins tiennent les DEUX côtés, et le second est le plus important :
+//  une normalisation qui avale une vraie différence est pire que neuf rouges
+//  de ponctuation.
+describe("LAUF 4 · banc · la typographie d'un libellé et la sévérité d'un code", () => {
+  it("① le cadratin, l'espace insécable et les guillemets ne font plus un rouge", async () => {
+    const { motifPasst, typografieNorm } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Le cas mesuré par K3, dans les deux sens.
+    expect(motifPasst("Grund ist Pflicht - warum wird das zurückgenommen?",
+      "Grund ist Pflicht — warum wird das zurückgenommen?")).toBe(true);
+    expect(motifPasst("Büro-Monat 2026-11 ist bereits geschlossen.",
+      "Büro‑Monat 2026‑2011 ist bereits geschlossen.")).toBe(false);
+    // L'espace insécable et l'espace fine valent une espace.
+    expect(motifPasst("Monat 2026-11 ist abgeschlossen",
+      "Monat 2026-11 ist abgeschlossen")).toBe(true);
+    // Les guillemets de toute famille valent le guillemet droit.
+    expect(motifPasst('Rolle „lohn" darf nicht schreiben',
+      "Rolle «lohn» darf nicht schreiben")).toBe(true);
+    // Et une référence de source collée au message ne compte pas dans le message.
+    expect(motifPasst("Ein Zeiger braucht ein Ziel",
+      "Ein Zeiger braucht ein Ziel (src/modules/ln/repository.js:412)")).toBe(true);
+    expect(typografieNorm("A — B C (planung.js:845)")).toBe("a - b c");
+  });
+
+  it("② un CODE de refus reste jugé AU CARACTÈRE", async () => {
+    const { motifPasst } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Le libellé passe à la normalisation, le code doit se retrouver tel quel.
+    expect(motifPasst("Dieses Dokument gibt es nicht · unbekanntes_dokument",
+      "Dieses Dokument gibt es nicht — · unbekanntes_dokument")).toBe(true);
+    // Un code voisin d'une lettre n'est PAS le même code.
+    expect(motifPasst("Dieses Dokument gibt es nicht · unbekanntes_dokument",
+      "Dieses Dokument gibt es nicht · unbekanntes_dokumente")).toBe(false);
+    // Un code en chameau non plus : la casse y est un fait.
+    expect(motifPasst("Fenster zu · fensterAbgelaufen", "Fenster zu · fensterabgelaufen")).toBe(false);
+    expect(motifPasst("Fenster zu · fensterAbgelaufen", "Fenster zu — · fensterAbgelaufen")).toBe(true);
+  });
+
+  it("③ la normalisation n'avale PAS une vraie différence de message", async () => {
+    const { motifPasst } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Deux phrases différentes restent différentes : rien dans la normalisation
+    // ne touche aux MOTS, seulement aux tirets, espaces, guillemets et sources.
+    expect(motifPasst("Grund ist Pflicht", "Titel ist Pflicht")).toBe(false);
+    expect(motifPasst("Monat ist abgeschlossen", "Monat ist offen")).toBe(false);
+    // Une négation ne se perd pas.
+    expect(motifPasst("darf nicht schreiben", "darf schreiben")).toBe(false);
+    // Un nombre ne se perd pas : « 2026-11 » et « 2026-12 » ne sont pas la même chose.
+    expect(motifPasst("Monat 2026-11 ist zu", "Monat 2026-12 ist zu")).toBe(false);
+  });
+
+  it("④ ce qui a agi sur le verdict est NOMMÉ, et seulement quand il a agi", async () => {
+    const { motifVergleich } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // La règle d'avant suffit : rien n'a été normalisé, le verdict se tait.
+    expect(motifVergleich("Grund ist Pflicht", "Grund ist Pflicht — warum?"))
+      .toEqual({ passt: true, normalisiert: [] });
+    // La typographie a agi : elle est nommée.
+    const v = motifVergleich("Grund ist Pflicht - warum?", "Grund ist Pflicht — warum?");
+    expect(v.passt).toBe(true);
+    expect(v.normalisiert).toEqual(["Grund ist Pflicht - warum?"]);
+    // Un rouge ne nomme rien : il n'y a pas eu de rapprochement.
+    expect(motifVergleich("Titel ist Pflicht", "Grund ist Pflicht").normalisiert).toEqual([]);
+  });
+});

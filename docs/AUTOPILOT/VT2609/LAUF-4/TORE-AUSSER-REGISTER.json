@@ -552,6 +552,15 @@
     "K11 · SCHIRM-DECKUNG-TORE.jsonl l.181 (classe tor-ohne-schirm) ; appels réels : src/modules/demo/global.js:137 (globalDemoAktivieren) et :571 (werksReset)"
    ],
    "grund": "Porte de cascade (vidage de l'espace démo, src/modules/demo/global.js:465) : ses deux SEULS appelants sont globalDemoAktivieren (déjà balayée, gate-sweep.json) et werksReset (déjà écrantée, classe K11 « ecran-construit », DiagnoseView.jsx:992). Aucun déclencheur utilisateur indépendant n'existe (vérifié : src/ entier grepé, deux sites d'appel réels, les deux internes au même fichier). Classe neuve (ni etage-ecran, ni domaene-fehlt ne décrit une cascade déjà droit-vérifiée) : type W0 du Gate Sweep. Proposé par M7 le 12.10.2026 (RAPPORTS/VERIF-TORE-AUSSER.md), signé par Wilfrid le même jour : exclusion, pas un écran."
+  },
+  {
+   "tor": "antrag.auNachreichen",
+   "klasse": "etage-ecran",
+   "genannt_von": [
+    "BEWEIS-BANC-2026-11-30.jsonl:78 (2026-11-30|mitarbeiter|au-nachreichen|M10#v3)"
+   ],
+   "grund": "Le geste nomme un acte que l'app tient dans un composant et non dans le magasin : la preuve du banc le dit elle-même, NICHT_SPIELBAR, « nommée dans un composant de l'app (src/modules/abwesenheit/components/AbwesenheitenView.jsx), pas dans le magasin : ce geste se joue à l'écran ». Au code, auNachreichenFehler est une garde de validation, pas une porte d'écriture ; le registre porte koordinationRepository.berichtAnlageNachreichen, qui est un autre acte. Porte de domaine à créer, ou geste à rejouer à l'écran.",
+   "gezeichnet": "mesure de K12, 2026-10-13, sur la ligne de preuve citée ; un git revert suffit si la coordination préfère que son auteur tranche"
   }
  ],
  "unterschrift_wilfrid": "Wilfrid, 12.10.2026, autorisation donnée dans le chat de coordination, au mot : « 5- tu as mon autorisation pour la signature » (et « 5- je confirme » pour les deux kaskade-ohne-schirm). Porte sur les 42 exclusions du stand (10 etage-ecran+domaene regroupés selon stand, 2 kaskade-ohne-schirm) et la section namen_signiert (38 noms, règle des trois cas, umbenennungen). Porte de sortie de la phase B, concept du 11.10 §13. Signature consignée par la coordination."

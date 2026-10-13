@@ -470,7 +470,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
-   "torOrt": "src/modules/verlauf/repository.js:140",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",

@@ -154,7 +154,14 @@ export function szenenVonTag(plan, { katalog = null } = {}) {
 }
 
 /** Un jour, joué à blanc sur la doublure. Rend les comptes et les causes. */
-export async function probeTag(tag, { drehbuch = DREHBUCH_DIR, katalog = null, log = () => {} } = {}) {
+/**
+ * `zeilenSenke` reçoit chaque ligne de preuve telle qu'elle serait écrite.
+ * Posé le 13.10 pour que la colonne écran du comparateur puisse être ÉPROUVÉE
+ * sur un jour entier sans qu'une ligne à blanc entre dans un BEWEIS : une
+ * preuve à blanc n'est pas une preuve, et le comparateur sait lire un autre
+ * fichier (`--ecran`).
+ */
+export async function probeTag(tag, { drehbuch = DREHBUCH_DIR, katalog = null, log = () => {}, zeilenSenke = null } = {}) {
   const { plan, fehler } = tagesplan(tag, drehbuch);
   if (fehler.length) return { tag, anzahl: plan.length, schema: fehler.slice(0, 20), zaehler: {}, ursachen: [], netz: null };
   const { szenen, unlesbar } = szenenVonTag(plan, { katalog });
@@ -168,7 +175,7 @@ export async function probeTag(tag, { drehbuch = DREHBUCH_DIR, katalog = null, l
   try {
     const r = await tagSpielen({
       tag, spieler, drehbuch, log: () => {}, beweisDir: dir,
-      schreiben: (_d, z) => zeilen.push(z),
+      schreiben: (_d, z) => { zeilen.push(z); if (zeilenSenke) zeilenSenke(z); },
       netzSchreiben: () => dir,
     });
     // LES BLOCKED ET LES SKIP, PAR CAUSE : un SKIP n'est pas un vert muet, il

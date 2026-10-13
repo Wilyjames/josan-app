@@ -23,9 +23,20 @@
 //    ② SORTIE_PERIMEE     : l'artefact lu est plus ancien que son générateur.
 //                           NON JUGEABLE. Remède : régénérer. « Le générateur
 //                           est à jour, sa sortie non. »
-//    ③ ATTENDU_ACCOLADE   : l'attendu porte une accolade NON interpolée.
-//                           JUGEABLE, mais un montage juste ne suffira pas :
-//                           la ligne demande les DEUX correctifs.
+//    ③ ATTENDU_GABARIT    : l'attendu porte un gabarit `{…}`. JUGEABLE, et
+//                           AUCUN correctif d'attendu n'est requis : `motifPasst`
+//                           (banc/ergebnis.mjs:143-146) en fait un JOKER depuis
+//                           le 12.10.2026, et le reste de la phrase est pris au
+//                           mot. C'est une INFORMATION, pas un avertissement.
+//
+//  CETTE TROISIÈME CAUSE A D'ABORD ÉTÉ ÉCRITE À L'ENVERS, et la faute mérite
+//  d'être lue ici : elle disait « un montage juste ne suffira pas, la ligne
+//  demande les deux correctifs ». Deux mesures indépendantes avaient compté les
+//  59 attendus à accolade et étaient tombées d'accord à la ligne — mais aucune
+//  des deux n'avait LU la règle qui les juge. Un lot qui aurait suivi cette
+//  version aurait interpolé un attendu QUI PASSAIT DÉJÀ, le figeant sur un mois,
+//  et la régression n'aurait rougi qu'au mois suivant. Deux mesures
+//  indépendantes du même symptôme ne valent pas une lecture de l'instrument.
 //
 //  Usage :
 //    node scripts/v10/lauf4/jugeable.mjs --ligne <id> --preuve <sha> [--tete <sha>]
@@ -112,8 +123,8 @@ function juger(id, avant, apres) {
   }
 
   const acc = accoladeNue(g1.erwartet);
-  if (acc) return { jugeable: true, cause: "ATTENDU_ACCOLADE",
-    dit: `l'entrée du banc n'a pas bougé, donc la ligne est JUGEABLE ; mais son attendu porte une accolade non interpolée (${acc.join(", ")}), donc un montage juste ne suffira pas : elle demande les DEUX correctifs.` };
+  if (acc) return { jugeable: true, cause: "ATTENDU_GABARIT",
+    dit: `l'entrée du banc n'a pas bougé, donc la ligne est JUGEABLE. Son attendu porte un gabarit (${acc.join(", ")}), traité en JOKER par motifPasst depuis le 12.10.2026 (scripts/v10/lauf4/banc/ergebnis.mjs:143-146) : le reste de la phrase est pris au mot, et le trou ne dispense de rien d'autre. AUCUN correctif d'attendu n'est requis — interpoler un attendu qui passait déjà le figerait sur un mois, et la régression ne rougirait qu'au mois suivant.` };
 
   return { jugeable: true, cause: null,
     dit: `ce que le BANC joue n'a pas changé depuis la preuve : la ligne est jugeable, et si son attendu a bougé c'est la lecture du juge qui change, pas la preuve.` };

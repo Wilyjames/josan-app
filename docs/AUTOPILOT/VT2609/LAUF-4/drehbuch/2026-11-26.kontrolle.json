@@ -5536,7 +5536,7 @@
      "grund": "S3",
      "bedeutung": "Das Tor schreibt nicht selbst: es lässt schreiben (Journal, Glocke, anderes Repository). Die Version führt das Tor, das wirklich schreibt",
      "ergebnis": "ok",
-     "erwartung": "S3 : le dépôt ne compare rien (il garde la version lue, ausstandErwartungMerken) ; la collision est portée par l'écriture qui suit, planungRepository.writeWeek jusqu'à sSet, qui lève « Kollision: plan:week:<tag> » (supabase.js:289)",
+     "erwartung": "S3 : le dépôt ne compare rien (il garde la version lue, ausstandErwartungMerken) ; la collision est portée par l'écriture qui suit, planungRepository.writeWeek jusqu'à sSet, qui lève « Kollision: plan:week:<tag> » (supabase.js:314)",
      "ueber": "planungRepository.writeWeek"
     }
    ],
@@ -5550,7 +5550,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "STALE VERSION/CAS (S3) de planungRepository.vormerkenWeek : S3 : le dépôt ne compare rien (il garde la version lue, ausstandErwartungMerken) ; la collision est portée par l'écriture qui suit, planungRepository.writeWeek jusqu'à sSet, qui lève « Kollision: plan:week:<tag> » (supabase.js:289)",
+   "text": "STALE VERSION/CAS (S3) de planungRepository.vormerkenWeek : S3 : le dépôt ne compare rien (il garde la version lue, ausstandErwartungMerken) ; la collision est portée par l'écriture qui suit, planungRepository.writeWeek jusqu'à sSet, qui lève « Kollision: plan:week:<tag> » (supabase.js:314)",
    "rezept": {
     "schirm": "plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche planungRepository.vormerkenWeek : ansicht « plan », chemin « Wochenplan › fermeture ou rechargement de la page (dernier souffle de la sauvegarde) »"
@@ -33015,7 +33015,7 @@
      },
      {
       "was": "état final",
-      "wert": "les deux onglets visent la même case state:anwesen ; après la collision Supabase (Kollision, supabase.js:289) et la reprise par sSeriell sur l'état frais (storage.js:1505), seule la DERNIÈRE Meldung rejouée reste (ici « anwesend », sans motif conservé), chaque Meldung est tracée au Verlauf, mais l'état courant ne porte que la dernière"
+      "wert": "les deux onglets visent la même case state:anwesen ; après la collision Supabase (Kollision, supabase.js:314) et la reprise par sSeriell sur l'état frais (storage.js:1515), seule la DERNIÈRE Meldung rejouée reste (ici « anwesend », sans motif conservé), chaque Meldung est tracée au Verlauf, mais l'état courant ne porte que la dernière"
      }
     ]
    },
@@ -33049,7 +33049,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1515"
      },
-     "endzustand": "les deux onglets visent la même case state:anwesen ; après la collision Supabase (Kollision, supabase.js:289) et la reprise par sSeriell sur l'état frais (storage.js:1505), seule la DERNIÈRE Meldung rejouée reste (ici « anwesend », sans motif conservé), chaque Meldung est tracée au Verlauf, mais l'état courant ne porte que la dernière"
+     "endzustand": "les deux onglets visent la même case state:anwesen ; après la collision Supabase (Kollision, supabase.js:314) et la reprise par sSeriell sur l'état frais (storage.js:1515), seule la DERNIÈRE Meldung rejouée reste (ici « anwesend », sans motif conservé), chaque Meldung est tracée au Verlauf, mais l'état courant ne porte que la dernière"
     }
    ],
    "deckt": [

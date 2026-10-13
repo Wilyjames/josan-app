@@ -21,12 +21,12 @@
 
 export const SPALTEN = Object.freeze(["code", "banc", "ecran"]);
 export const SPALTEN_FUNKTION = Object.freeze(["banc", "ecran"]);
-export const SYMBOL = Object.freeze({ gruen: "🟢", rot: "🔴", ohne: "⚪", offen: "◌" });
+export const SYMBOL = Object.freeze({ gruen: "🟢", rot: "🔴", ohne: "⚪", offen: "◌", blockiert: "⊘" });
 export const FOLGEN_REIHE = Object.freeze(["rueckweg", "monatLock", "notification", "verlauf"]);
 
 /** Les états qu'un filtre peut demander, selon la colonne. */
 export function staendeFuer(spalte) {
-  return spalte === "code" ? ["gruen", "rot", "ohne"] : ["gruen", "rot", "offen"];
+  return spalte === "code" ? ["gruen", "rot", "ohne"] : ["gruen", "rot", "blockiert", "offen"];
 }
 
 /** Une cellule de la lecture du code. Le RÜCKWEG cite sa porte jumelle et n'a pas de ligne. */
@@ -41,7 +41,17 @@ export function codeZustand(c, k) {
   return { z: "offen", unbekannt: true };
 }
 
-/** Une cellule jouée (banc ou écran). */
+/**
+ * Une cellule jouée (banc ou écran).
+ *
+ * 13.10.2026 (Wortlaut 541, audit M6 étendu aux portes) — BLOCKED, le
+ * quatrième état : la question n'a jamais été posée à l'app (geste non
+ * jouable au banc, monde non semé, ou banc qui a levé). Ce n'est pas une
+ * réponse fausse de l'app, donc jamais un rouge ; ce n'est pas non plus un
+ * « pas encore joué », donc jamais confondu avec lui. Un bloqué SANS son
+ * motif se montre ROUGE : sans motif, rien ne distingue un blocage d'un
+ * silence, et l'écran ne peint pas un trou.
+ */
 export function gespieltZustand(c) {
   if (!c || typeof c !== "object" || c.stand === "nicht gespielt") return { z: "offen" };
   if (c.stand === "PASS") {
@@ -50,6 +60,10 @@ export function gespieltZustand(c) {
     return belegt ? { z: "gruen" } : { z: "rot", ohneBeleg: true };
   }
   if (c.stand === "FAIL") return { z: "rot" };
+  if (c.stand === "BLOCKED") {
+    const b = c.beweis || {};
+    return b.grund ? { z: "blockiert", grund: b.grund } : { z: "rot", ohneBeleg: true };
+  }
   return { z: "offen", unbekannt: true };
 }
 
@@ -69,7 +83,12 @@ export function torZustand(tor, spalte, kontrollen) {
     if (zs.includes("gruen")) return "gruen";
     return "ohne";
   }
-  return zs.every((z) => z === "gruen") ? "gruen" : "offen";
+  if (zs.every((z) => z === "gruen")) return "gruen";
+  // Une porte dont il ne reste que des bloqués n'est pas « pas encore jouée » :
+  // on a essayé, et le monde a refusé. Un seul contrôle encore à jouer suffit
+  // en revanche à la rendre ouverte : le travail n'est pas fini.
+  if (zs.includes("offen")) return "offen";
+  return zs.includes("blockiert") ? "blockiert" : "offen";
 }
 
 /** L'état d'une fonction dans la colonne banc ou écran. */
@@ -90,6 +109,10 @@ export function folgeZustand(zeile, folge, spalte) {
     return belegt ? { z: "gruen" } : { z: "rot", ohneBeleg: true };
   }
   if (c.stand === "FAIL") return { z: "rot" };
+  if (c.stand === "BLOCKED") {
+    const b = c.beweis || {};
+    return b.grund ? { z: "blockiert", grund: b.grund } : { z: "rot", ohneBeleg: true };
+  }
   return { z: "offen", unbekannt: true };
 }
 
@@ -117,13 +140,13 @@ export function funktionenFiltern(zeilen, { profil = "", ergebnis = "", spalte =
 
 /** Les compteurs d'une colonne, comptés avec la règle de l'écran (un vert sans preuve est rouge). */
 export function zaehleTore(tore, kontrollen, spalte) {
-  const s = { gruen: 0, rot: 0, offen: 0, ohne: 0 };
+  const s = { gruen: 0, rot: 0, offen: 0, ohne: 0, blockiert: 0 };
   for (const t of tore) for (const k of kontrollen) s[zellZustand((t.kontrollen || {})[k], spalte, k).z]++;
   return s;
 }
 
 export function zaehleFunktionen(zeilen, spalte) {
-  const s = { gruen: 0, rot: 0, offen: 0 };
+  const s = { gruen: 0, rot: 0, offen: 0, blockiert: 0 };
   for (const z of zeilen) s[funktionZustand(z, spalte).z]++;
   return s;
 }
