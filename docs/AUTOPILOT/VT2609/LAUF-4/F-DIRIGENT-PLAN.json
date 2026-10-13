@@ -2,7 +2,7 @@
   "art": "F-DIRIGENT-PLAN",
   "quoi": "LAUF 4, lot F1 : le plan de conduite de la phase F en données — l'ordre des jours, les comptes, les pauses, le budget, les portes et les gardes. Le texte qui fait loi est F-DIRIGENT.md, même dossier ; chaque règle y cite sa source. Ce fichier appartient au lot F1 seul.",
   "ecrit_le": "2026-10-12",
-  "socle": "tete mesuree 84acb413c (train 16) — cette branche porte exactement le socle (fast-forward)",
+  "socle": "tete mesuree 6bf40715e (train 23) — cette branche porte exactement le socle (fast-forward). 77f29813f (train 22) verifiee par fetch : reelle, mais deja depassee.",
   "ordre": "Wilfrid, 12.10.2026 : « le maximum d'agents, très vite »",
   "concept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §8 (phase F) et §8 bis",
   "modele_execution": {
@@ -1586,7 +1586,7 @@
     ],
     "top_depart": "le jeu d ecran s ouvre le jour ou le banc est vert sur les 28 jours de cette tete et ou le juge ne refuse plus un geste ; le reste se fait en parallele, sauf la decision de M16 qui a une echeance interne au test"
   },
-  "hash_mesure": "84acb413c",
+  "hash_mesure": "6bf40715e",
   "vergleich_perimes": {
     "mandat": "mesure demandee par la coordination ; la regeneration des comparateurs ne m appartient pas et je ne l ai pas lancee",
     "sur_54ddb85c2": {
@@ -1708,7 +1708,7 @@
   },
   "verification_porte_6": {
     "mandat": "controle independant apres l application par K11 ; je n ai pas reprus son compte, j ai compte moi-meme ; je ne touche ni la liste ni sa signature",
-    "hash": "84acb413c",
+    "hash": "6bf40715e",
     "liste_signee": {
       "elements": 207,
       "sorten": {
@@ -1774,6 +1774,79 @@
       }
     ],
     "se_referme_quand": "angewendet compte 207 et cite exactement les 207 de la liste du moment",
-    "condition_d_hier_tenue": "la liste porte summe.gesten 7 279 : elle a bien ete re-mesuree apres les gestes neufs"
+    "condition_d_hier_tenue": "la liste porte summe.gesten 7 279 : elle a bien ete re-mesuree apres les gestes neufs",
+    "pas_1_recit_tranche": {
+      "question": "le registre a-t-il maigri pendant que le plan appliquait un etat anterieur, ou le plan a-t-il gagne des lignes que le registre n a jamais eues ?",
+      "reponse": "LE PREMIER, mesure et non deduit : la liste que l arbre portait au commit d application de K11 (018d88d47, 13.10 00:57) comptait 222 elements (gemessen 00:06) et LES 14 Y ETAIENT TOUS. La liste a ensuite maigri a 207 (gemessen 00:49, commitee a 02:50 par ec2b7feb2).",
+      "le_plan_n_a_rien_invente": true,
+      "histoire_du_registre": "226 (12.10 21:02 et 21:19, gemessen 18:59) -> 227 puis 226 (13.10 00:17 et 00:21) -> 222 (02:09, gemessen 00:06) -> 207 (02:50, gemessen 00:49)",
+      "article_de_k3_verifie": "les deux artefacts ont ete produits a 43 minutes d ecart (sources du plan 23:44, liste mesuree 00:49) et commites a 1 h 53 d ecart (00:57 et 02:50) : c est toute l explication des quatorze"
+    },
+    "pas_1_les_quatorze": {
+      "cote_commun": "toutes manquent du cote de la LISTE SIGNEE : appliquees par le plan, plus portees par le registre",
+      "toutes_dans_la_liste_lue_par_k11": "14 sur 14",
+      "raison_commune_de_sortie": "journal sorties du 13.10 : « couvert par un geste vivant », avec le geste cite",
+      "lignes": [
+        {
+          "ids": [
+            "klausel:294",
+            "klausel:305",
+            "klausel:363",
+            "klausel:364",
+            "klausel:476"
+          ],
+          "motif": "mise en page sous 430 px (pastilles, respiration, libelles) : seul l ecran la juge",
+          "geste": "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:357",
+            "klausel:360",
+            "klausel:361"
+          ],
+          "motif": "mise en page au telephone (375 px) : seul l ecran la juge",
+          "geste": "2026-11-29|master|tutorial-telefon|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:373"
+          ],
+          "motif": "la page d accueil du Tutorial est une feuille du navigateur",
+          "geste": "2026-11-29|master|tutorial-start|alle-profile#v3"
+        },
+        {
+          "ids": [
+            "klausel:407",
+            "klausel:417",
+            "schirm-p5:navigation"
+          ],
+          "motif": "le rechargement de la page et l adresse sont des gestes du navigateur",
+          "geste": "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
+        },
+        {
+          "ids": [
+            "klausel:494"
+          ],
+          "motif": "mise en page sous 430 px (barre du bas) : seul l ecran la juge",
+          "geste": "2026-11-29|mitarbeiter|mobbar|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:507"
+          ],
+          "motif": "le defilement du doigt et l overscroll sont des gestes du navigateur sur telephone",
+          "geste": "2026-11-27|mitarbeiter|telefon-scroll|M04#v3"
+        }
+      ],
+      "preuves_de_sortie_verifiees": "les six gestes cites existent tous dans le Drehbuch de cette tete et sont tous VIVANTS (jouables a l ecran, non jouables au banc — juste pour des clauses de mise en page et de navigateur)",
+      "arithmetique": "15 elements sortis entre 222 et 207 ; le plan en applique 14 ; le quinzieme, ansicht:navigation, etait deja refuse par K11 et figure dans nichtAngewendet avec le motif « element inconnu ». Rien n est inexplique."
+    },
+    "consequence_realisee": {
+      "exclusions_fantomes": "OUI, 14 : des elements ecartes par une liste qui ne les ecarte plus, et chacun est sorti PARCE QU UN GESTE VIVANT LE COUVRE — le plan compte donc comme exclus 14 elements qui ont un geste jouable",
+      "jeux_interdits": "AUCUN, mesure : zero signe non applique, donc rien que la liste courante interdise n est compte comme couvert",
+      "effet_sur_le_chiffre": "le chiffre de couverture est faux de 14 sans qu une seule ligne soit rouge"
+    },
+    "pas_3_mon_recomptage": "viendra apres celui de K11 et ne lira pas son compte : angewendet doit porter 207 entrees, citer exactement les 207 de la liste du moment, les quatorze doivent en etre absentes, et la liste et le plan doivent avoir ete produits par la meme tete",
+    "ou_j_ai_cherche": "les deux fichiers sur cette tete, les sept versions du registre dans l historique git, la version exacte portee par l arbre au commit d application de K11, le journal sorties, et le Drehbuch pour les six gestes couvrants. Pas dans les branches non fusionnees : si une version du registre y vit, elle n entre pas dans ce compte."
   }
 }

@@ -7,10 +7,10 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-13T04:49:40.388Z",
- "kopf": "fa63828a2cd8c3611a49541de57e11a65d6e83f6",
- "sockel": "6bf40715e94db7e5db4f5656815038ad4c91439e",
- "ligneEtat": "3382 des 7281 gestes jouables, 46,4 %, socle 6bf40715e94db7e5db4f5656815038ad4c91439e",
+ "gemessenAm": "2026-10-13T05:59:41.987Z",
+ "kopf": "68d8efb65465b64870f462c4196dcc11d8256487",
+ "sockel": "ab3ce97d65aa8748f3b34670b818e25c3677c2ef",
+ "ligneEtat": "3382 des 7281 gestes jouables, 46,4 %, socle ab3ce97d65aa8748f3b34670b818e25c3677c2ef",
  "synthese": {
   "text": "jouables 3382/7281 (46,4 %), à blanc 266 de plus (recette à écrire), écartés 1389, fautifs 2510, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7281,

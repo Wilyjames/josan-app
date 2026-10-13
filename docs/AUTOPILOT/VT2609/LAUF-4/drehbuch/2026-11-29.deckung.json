@@ -468,6 +468,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -1125,6 +1126,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -1138,7 +1140,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+    "motif": "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen."
    },
    "lesen": [
     {

@@ -370,6 +370,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",

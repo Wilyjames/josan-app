@@ -2864,7 +2864,8 @@
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
     "ankerQuelle": "inventaire BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
-   }
+   },
+   "offen": "constat de classe I deja signe le 12.10 : la porte « lohnsaetze.stammdatenSchreiben » N EXISTE PAS au code, l ecran ecrit par un setter brut, et le registre docs/AUTOPILOT/VT2609/LAUF-4/TORE-AUSSER-REGISTER.json (tore, klasse « domaene-fehlt ») nomme ce fichier comme l un de ses deux seuls appelants. La fonction de bibliotheque src/lib/lohnsaetze.js:460 prend (sd, { schreiben, drole }) et son champ « schreiben » est une FONCTION que l ecran injecte : un geste ne peut pas la porter, et le banc rend donc une exception JavaScript (« Cannot destructure property 'schreiben' of 'undefined' ») et non un refus. Cette ligne ne se tranche ni par l attendu, ni par la passe de droits : completer la table FAKTEN avec cette porte serait inventer une porte. Elle se ferme quand la maison cree la porte de domaine, apres le test. Aucun etat de paie n est en cause. TROIS INSTRUMENTS, TROIS ABSENCES, UNE SEULE PORTE (mesure du 13.10) : cette porte est absente du registre du Gate Sweep (672 portes, elle n y est pas), absente de la table FAKTEN, et la passe de droits de K4 la rend « porte absente de FAKTEN ». Et pourtant l app a REPONDU, et mal : les 28 BEWEIS-BANC portent exactement TROIS lignes non PASS sur cette porte, et ce sont les trois gestes de ce lot. Un nom recupere vaut moins que trois FAIL retrouves : la coordination l a escaladee pour qu elle soit inscrite plutot que rattrapee."
   },
   {
    "id": "2026-12-14|projektmanager|rentabilitaet|B03#woche3",

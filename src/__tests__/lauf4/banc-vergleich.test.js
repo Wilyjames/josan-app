@@ -765,7 +765,9 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const ecran = new Map([[gid(1), ecranOk(1)]]);
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
     expect(v.summe).toEqual({ PASS: 1, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 2 });
-    expect(v.offen).toBe(0);
+    // `offen` se DÉDUIT de la somme déjà comparée ci-dessus : le littéral était
+    // en double, et deux littéraux pour une seule vérité en périment deux.
+    expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.ohneGeste).toEqual([]);
     const vide = vergleicheTag({ tag: TAG, gesten: [], banc: new Map(), ecran: new Map(), orakel: null });
     expect(vide.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
@@ -861,14 +863,14 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
     ].join("\n"));
     const r = liesJsonl(datei);
     expect(r.fehlt).toBe(false);
-    expect(r.fehler).toHaveLength(1);
-    expect(r.fehler[0]).toContain(`${datei}:3`);
+    // La liste des fautes, membre par membre : elle dit LAQUELLE, et un rouge
+    // nomme la faute en trop au lieu de dire « 1 attendu, 2 obtenu ».
+    expect(r.fehler).toEqual([expect.stringContaining(`${datei}:3`)]);
     expect(r.fehler[0]).toMatch(/JSON illisible/);
     expect([...r.zeilen.keys()]).toEqual(["a", "b"]);
     // Une ligne JSON valide mais sans id est une faute aussi.
     const sansId = liesJsonl(jsonlDatei("ohne-id.jsonl", `${JSON.stringify({ statut: "PASS" })}\n${JSON.stringify({ id: "c" })}\n`));
-    expect(sansId.fehler).toHaveLength(1);
-    expect(sansId.fehler[0]).toMatch(/:1 : ligne sans id/);
+    expect(sansId.fehler).toEqual([expect.stringMatching(/:1 : ligne sans id/)]);
     // La ligne qui SURVIT est nommée : c'est « c », celle qui portait un id.
     expect([...sansId.zeilen.keys()]).toEqual(["c"]);
     // Témoin contraire : un fichier sain n'a aucune faute (fins de ligne Windows comprises).
@@ -884,7 +886,7 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
       JSON.stringify({ id: "a", statut: "PASS", grund: "" }),
     ].join("\n") + "\n");
     const r = liesJsonl(datei);
-    expect(r.zeilen.size).toBe(2);
+    expect([...r.zeilen.keys()]).toEqual(["a", "b"]);
     expect(r.zeilen.get("a")).toMatchObject({ statut: "PASS", grund: "" });
     expect(r.zeilen.get("b").statut).toBe("PASS");
     // L'ordre de lecture est celui de la première apparition de l'id.
@@ -941,7 +943,7 @@ describe("LAUF 4 · comparateur · la ligne de commande", () => {
     const v = lies(s.vergleich);
     expect(v.tag).toBe(TAG);
     expect(v.summe).toEqual({ PASS: 3, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
-    expect(v.offen).toBe(0);
+    expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.gesten.map((z) => z.stand)).toEqual(["PASS", "PASS", "PASS"]);
     expect(v.gesten.map((z) => z.id)).toEqual([ID, ID_R, ID_L]);
     expect(v.ohneGeste).toEqual([]);
@@ -960,7 +962,7 @@ describe("LAUF 4 · comparateur · la ligne de commande", () => {
     expect(r.stdout).toContain(`  A  ${ID} : `);
     const v = lies(s.vergleich);
     expect(v.summe).toEqual({ PASS: 2, A: 1, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
-    expect(v.offen).toBe(1);
+    expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.gesten.find((z) => z.id === ID)).toMatchObject({ klasse: "A", stand: "A" });
   });
 
@@ -975,7 +977,14 @@ describe("LAUF 4 · comparateur · la ligne de commande", () => {
       const s = szenario(`klasse-${klasse}`, { ecranZeilen });
       const r = lauf(s.argv);
       expect(r.status, `${klasse} : ${r.stderr}`).toBe(1);
-      expect(lies(s.vergleich).summe[klasse], klasse).toBe(1);
+      // L'ENSEMBLE des classes qui portent quelque chose, et non le compte
+      // d'une seule : un rouge dit alors QUELLE classe a bougé. Le scénario
+      // porte trois gestes, celui de la classe visée et deux verts.
+      const sm = lies(s.vergleich).summe;
+      expect(Object.entries(sm).filter(([, n]) => n > 0).map(([k]) => k).sort(), klasse)
+        .toEqual([...new Set([klasse, "PASS"])].sort());
+      expect(Object.values(sm).reduce((a, b) => a + b, 0), klasse)
+        .toBe(lies(s.vergleich).gesten.length);
     }
     // Témoin contraire : sans la ligne d'écran du premier geste, un OFFEN : rien n'est en faute, sortie 0, mais pas de PASS.
     const offen = szenario("offen", { ecranZeilen: [ecranRefus(), ecranLesen()] });
@@ -1098,15 +1107,20 @@ describe("LAUF 4 · comparateur · les fichiers de preuve absents", () => {
     expect(v.quellen.banc).toMatch(/BEWEIS-BANC-2026-11-26\.jsonl$/);
     expect(v.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 3 });
     expect(v.gesten.every((z) => z.fehlt === "ecran")).toBe(true);
-    // Témoin contraire : avec le fichier d'écran, PASS.
-    expect(vergleichLaufen(s.optionen).v.summe.PASS).toBe(3);
+    // Témoin contraire : avec le fichier d'écran, les MÊMES gestes passent au
+    // vert, et on dit lesquels : un compte « 3 » ne dirait pas si c'est bien
+    // ceux-là.
+    const avec = vergleichLaufen(s.optionen).v;
+    expect(avec.gesten.filter((z) => z.stand === "PASS").map((z) => z.id))
+      .toEqual(v.gesten.map((z) => z.id));
   });
 
   it("② sans fichier de banc, chaque geste reste OFFEN côté banc, même si l'écran est PASS", () => {
     const s = szenario("sans-banc");
     const { v } = vergleichLaufen({ ...s.optionen, banc: join(s.wurzel, "pas-de-banc.jsonl") });
     expect(v.quellen.banc).toBeNull();
-    expect(v.summe.OFFEN).toBe(3);
+    expect(v.gesten.filter((z) => z.stand === OFFEN).map((z) => z.id))
+      .toEqual(v.gesten.map((z) => z.id));
     expect(v.summe.PASS).toBe(0);
     expect(v.gesten.every((z) => z.fehlt === "banc")).toBe(true);
   });
@@ -1143,7 +1157,7 @@ describe("LAUF 4 · comparateur · les dossiers P3 de l'écran", () => {
     expect([...prouve.ancres]).toEqual(["essai.ancre-jouee"]);
     expect(t.get("essai-ecran-non-prouve").ouvert).toBe(false);
     // Un dossier absent ne fait pas tomber le comparateur.
-    expect(dossiersP3Lesen(join(DOSSIERS, "nulle-part")).size).toBe(0);
+    expect([...dossiersP3Lesen(join(DOSSIERS, "nulle-part")).keys()]).toEqual([]);
   });
 
   it("② un écran prouvé ouvert rend l'OFFEN instructif, et n'accorde AUCUN vert", async () => {
@@ -1185,5 +1199,76 @@ describe("LAUF 4 · comparateur · les dossiers P3 de l'écran", () => {
     expect(z.motif).toMatch(/prouvé ouvert/);
     expect(z.motif).not.toMatch(/son ancre/);
     expect(z.schirmBeleg.ankerFait).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  LA TYPOGRAPHIE SE NORMALISE, LE CODE DE REFUS NON (13.10.2026)
+// ------------------------------------------------------------
+//  Décision de la coordination, mesurée par K3 : neuf lignes sur 424 sont
+//  rouges pour UN CARACTÈRE, un trait d'union de clavier contre un cadratin
+//  dans « Grund ist Pflicht — … ». La frontière est de K3 : un juge qui
+//  normalise un LIBELLÉ n'a pas à normaliser `fensterAbgelaufen`, parce que la
+//  typographie n'est pas un fait de l'app et que le code de refus l'est.
+//
+//  Ces témoins tiennent les DEUX côtés, et le second est le plus important :
+//  une normalisation qui avale une vraie différence est pire que neuf rouges
+//  de ponctuation.
+describe("LAUF 4 · banc · la typographie d'un libellé et la sévérité d'un code", () => {
+  it("① le cadratin, l'espace insécable et les guillemets ne font plus un rouge", async () => {
+    const { motifPasst, typografieNorm } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Le cas mesuré par K3, dans les deux sens.
+    expect(motifPasst("Grund ist Pflicht - warum wird das zurückgenommen?",
+      "Grund ist Pflicht — warum wird das zurückgenommen?")).toBe(true);
+    expect(motifPasst("Büro-Monat 2026-11 ist bereits geschlossen.",
+      "Büro‑Monat 2026‑2011 ist bereits geschlossen.")).toBe(false);
+    // L'espace insécable et l'espace fine valent une espace.
+    expect(motifPasst("Monat 2026-11 ist abgeschlossen",
+      "Monat 2026-11 ist abgeschlossen")).toBe(true);
+    // Les guillemets de toute famille valent le guillemet droit.
+    expect(motifPasst('Rolle „lohn" darf nicht schreiben',
+      "Rolle «lohn» darf nicht schreiben")).toBe(true);
+    // Et une référence de source collée au message ne compte pas dans le message.
+    expect(motifPasst("Ein Zeiger braucht ein Ziel",
+      "Ein Zeiger braucht ein Ziel (src/modules/ln/repository.js:412)")).toBe(true);
+    expect(typografieNorm("A — B C (planung.js:845)")).toBe("a - b c");
+  });
+
+  it("② un CODE de refus reste jugé AU CARACTÈRE", async () => {
+    const { motifPasst } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Le libellé passe à la normalisation, le code doit se retrouver tel quel.
+    expect(motifPasst("Dieses Dokument gibt es nicht · unbekanntes_dokument",
+      "Dieses Dokument gibt es nicht — · unbekanntes_dokument")).toBe(true);
+    // Un code voisin d'une lettre n'est PAS le même code.
+    expect(motifPasst("Dieses Dokument gibt es nicht · unbekanntes_dokument",
+      "Dieses Dokument gibt es nicht · unbekanntes_dokumente")).toBe(false);
+    // Un code en chameau non plus : la casse y est un fait.
+    expect(motifPasst("Fenster zu · fensterAbgelaufen", "Fenster zu · fensterabgelaufen")).toBe(false);
+    expect(motifPasst("Fenster zu · fensterAbgelaufen", "Fenster zu — · fensterAbgelaufen")).toBe(true);
+  });
+
+  it("③ la normalisation n'avale PAS une vraie différence de message", async () => {
+    const { motifPasst } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Deux phrases différentes restent différentes : rien dans la normalisation
+    // ne touche aux MOTS, seulement aux tirets, espaces, guillemets et sources.
+    expect(motifPasst("Grund ist Pflicht", "Titel ist Pflicht")).toBe(false);
+    expect(motifPasst("Monat ist abgeschlossen", "Monat ist offen")).toBe(false);
+    // Une négation ne se perd pas.
+    expect(motifPasst("darf nicht schreiben", "darf schreiben")).toBe(false);
+    // Un nombre ne se perd pas : « 2026-11 » et « 2026-12 » ne sont pas la même chose.
+    expect(motifPasst("Monat 2026-11 ist zu", "Monat 2026-12 ist zu")).toBe(false);
+  });
+
+  it("④ ce qui a agi sur le verdict est NOMMÉ, et seulement quand il a agi", async () => {
+    const { motifVergleich } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // La règle d'avant suffit : rien n'a été normalisé, le verdict se tait.
+    expect(motifVergleich("Grund ist Pflicht", "Grund ist Pflicht — warum?"))
+      .toEqual({ passt: true, normalisiert: [] });
+    // La typographie a agi : elle est nommée.
+    const v = motifVergleich("Grund ist Pflicht - warum?", "Grund ist Pflicht — warum?");
+    expect(v.passt).toBe(true);
+    expect(v.normalisiert).toEqual(["Grund ist Pflicht - warum?"]);
+    // Un rouge ne nomme rien : il n'y a pas eu de rapprochement.
+    expect(motifVergleich("Titel ist Pflicht", "Grund ist Pflicht").normalisiert).toEqual([]);
   });
 });

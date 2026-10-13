@@ -116,6 +116,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/plan/verweigert",
    "tor": "zeitbefundRepository.melden",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",

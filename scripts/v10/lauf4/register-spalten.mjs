@@ -114,7 +114,8 @@ export const SEITEN = Object.freeze(["banc", "ecran"]);
 export const PASS = "PASS";
 export const FAIL = "FAIL";
 export const OFFEN = "nicht gespielt";
-export const STAENDE = Object.freeze([PASS, FAIL, OFFEN]);
+// BLOCKED est déclaré plus bas, avec la mesure qui l'a fait poser.
+export const STAENDE = Object.freeze([PASS, FAIL, "BLOCKED", OFFEN]);
 /** Une suite d'une fonction qui ne fait que lire : rien ne lui est demandé. */
 export const OHNE = "ohne Objekt";
 export const FOLGE_STAENDE = Object.freeze([PASS, FAIL, OFFEN, OHNE]);
@@ -152,12 +153,48 @@ export function verdictVon(roh) {
 }
 
 /**
+ * 13.10.2026 (Wortlaut 541, audit M6 étendu aux portes) — UN REFUS DU MONDE
+ * N'EST PAS UN ROUGE DE L'APP.
+ *
+ * `verdictVon` range tout ce qui n'est pas PASS dans FAIL. Mesuré ce jour sur
+ * le rejeu de K2 : des 13 343 cibles de contrôle que les preuves posent,
+ * 6 115 (45,8 %) portent un verdict qui n'est PAS une réponse de l'app —
+ * 4 065 NICHT_SPIELBAR (le geste ne se joue pas au banc), 1 826 MONDE (la
+ * prémisse n'était pas semée) et 224 FEHLER (c'est le banc qui a levé, pas
+ * l'app qui a répondu). Les peindre en rouge accusait l'app de ce que le
+ * monde n'avait pas semé, et noyait les vrais rouges dans quatre mille faux.
+ *
+ * C'est exactement la règle que l'audit M6 a fait poser le 12.10 pour la
+ * Seitenabdeckung, et qui manquait à la colonne des portes : BLOCKED est un
+ * QUATRIÈME état, avec le motif que la recette a écrit et qu'on ne réécrit
+ * pas, hors du compte du jouable (clauses 497 et 500). Un BLOCKED SANS MOTIF
+ * reste rouge : sans motif, rien ne distingue un blocage d'un silence.
+ */
+export const BLOCKED = "BLOCKED";
+const BLOCK_MUSTER = /^(nicht[_ ]spielbar|unspielbar|monde|welt|fehler|blocked|blockiert|gesperrt)$/i;
+
+/** PASS, FAIL, BLOCKED, ou null quand le geste n'a pas été joué du tout. */
+export function standVon(roh, grund) {
+  const v = verdictVon(roh);
+  if (v !== FAIL) return v;
+  if (!BLOCK_MUSTER.test(String(roh == null ? "" : roh).trim())) return FAIL;
+  return grund ? BLOCKED : FAIL;
+}
+
+/**
  * L'empreinte d'un geste : ce qu'il prouve (porte, contrôles, éléments
  * couverts), en huit chiffres hexadécimaux. Un joueur qui l'écrit dans sa
  * ligne (`empreinte`) garde sa preuve attachée au geste TEL QU'IL A ÉTÉ
  * JOUÉ : si le Drehbuch change ensuite, la ligne est nommée, jamais reportée
  * en vert sur un geste qu'elle n'a pas joué.
  */
+/** L'empreinte d'un texte, en huit chiffres hexadécimaux (même technique). */
+export function textEmpreinte(text) {
+  let h = 0x811c9dc5;
+  for (const ch of Buffer.from(String(text || ""), "utf8")) { h ^= ch; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
+
 export function gesteEmpreinte(g) {
   const kn = g && g.kontrollen;
   const kontrollen = Array.isArray(kn) ? [...kn].map(String).sort() : (kn && typeof kn === "object" ? Object.keys(kn).sort() : []);
@@ -219,6 +256,7 @@ export function beweiseLesen(dir, seite, fenster = FENSTER) {
         zeile: i + 1,
         roh: roh === undefined || roh === null ? "" : String(roh),
         verdikt: verdictVon(roh),
+        stand: standVon(roh, kurz(o.grund || o.motif || "")),
         grund: kurz(o.grund || o.motif || ""),
         tor: o.tor === undefined ? undefined : o.tor,
         kontrollen: o.kontrollen === undefined ? undefined : o.kontrollen,
@@ -331,13 +369,20 @@ export const istTorName = (x) => NAME_FORM.test(String(x || "").trim());
 function verdiktFuer(z, k) {
   if (Array.isArray(z.kontrollen)) {
     const e = z.kontrollen.find((x) => x && typeof x === "object" && String(x.kontrolle) === k);
-    if (e && "verdict" in e) return { v: verdictVon(e.verdict), roh: e.verdict === undefined || e.verdict === null ? "" : String(e.verdict) };
+    if (e && "verdict" in e) {
+      const roh = e.verdict === undefined || e.verdict === null ? "" : String(e.verdict);
+      // Le motif du CONTRÔLE d'abord : c'est lui qui dit pourquoi celui-là
+      // s'est bloqué, quand la ligne entière en a un autre.
+      const grund = kurz(e.motif || e.grund || z.grund || "");
+      return { v: standVon(roh, grund), roh, grund };
+    }
   }
   if (z.kontrollen && !Array.isArray(z.kontrollen) && typeof z.kontrollen === "object" && k in z.kontrollen) {
     const roh = z.kontrollen[k];
-    return { v: verdictVon(roh), roh: roh === undefined || roh === null ? "" : String(roh) };
+    const rs = roh === undefined || roh === null ? "" : String(roh);
+    return { v: standVon(rs, z.grund), roh: rs, grund: z.grund };
   }
-  return { v: z.verdikt, roh: z.roh };
+  return { v: z.stand, roh: z.roh, grund: z.grund };
 }
 
 const kontrollNamen = (kn) => (Array.isArray(kn)
@@ -352,26 +397,32 @@ export function kontrollZiele(z, toreIndex) {
   const ziele = [];
   const verwaist = [];
   const ohneTor = [];
+  // 13.10.2026 (Wortlaut 541) — la MEME faute, dite deux fois : en phrase
+  // pour l'homme qui lit le banc, et en objet pour le registre, qui doit la
+  // COMPTER et la MONTRER. Voir le bloc `ausserRegister` plus bas.
+  const fremd = [];
   const gesehen = new Set();
-  const setze = (porte, k, { v, roh }) => {
+  const setze = (porte, k, { v, roh, grund }) => {
     const key = porte + "\u0000" + k;
     if (gesehen.has(key)) return;
     gesehen.add(key);
     if (v === null) return; // geste déclaré non joué : rien ne se colore
-    ziele.push({ porte, kontrolle: k, verdikt: v, roh });
+    ziele.push({ porte, kontrolle: k, verdikt: v, roh, grund });
   };
   const namen = kontrollNamen(z.kontrollen);
   for (const k of namen) if (!KONTROLLEN.includes(k)) verwaist.push(`contrôle inconnu « ${k} »`);
   if (z.veraltet) {
     verwaist.push(`le geste a changé depuis qu'il a été joué (empreinte ${z.empreinte})`);
-    return { ziele, verwaist, ohneTor };
+    return { ziele, verwaist, ohneTor, fremd };
   }
-  const lesePorte = (porte) => {
+  const lesePorte = (porte, woher = "tor") => {
     const t = toreIndex.get(porte);
     if (!t) {
-      verwaist.push(istTorName(porte)
+      const istName = istTorName(porte);
+      verwaist.push(istName
         ? `porte inconnue « ${porte} »`
         : `ce n'est pas un nom de porte : « ${porte} » (un nom s'écrit « repository.methode »)`);
+      fremd.push({ name: String(porte), istName, woher });
       return;
     }
     if (!t.schreibend) for (const k of KONTROLLEN) setze(porte, k, verdiktFuer(z, k));
@@ -384,7 +435,11 @@ export function kontrollZiele(z, toreIndex) {
     // Une lecture qui nomme des contrôles les prouve pour la porte d'écriture
     // du geste dont elle dépend ; sans elle, ils ne se posent nulle part.
     const nachSchreibend = (z.nachTore || []).filter((p) => {
-      if (!toreIndex.has(p)) { verwaist.push(`porte inconnue « ${p} » (nach)`); return false; }
+      if (!toreIndex.has(p)) {
+        verwaist.push(`porte inconnue « ${p} » (nach)`);
+        fremd.push({ name: String(p), istName: istTorName(p), woher: "nach" });
+        return false;
+      }
       return toreIndex.get(p).schreibend;
     });
     if (!nachSchreibend.length) ohneTor.push(`contrôles ${namen.join(", ")} nommés sans porte`);
@@ -394,9 +449,11 @@ export function kontrollZiele(z, toreIndex) {
     const kd = kontrolleAusDeckt(d);
     if (kd) {
       if (!toreIndex.has(kd.porte)) {
-        verwaist.push(istTorName(kd.porte)
+        const istName = istTorName(kd.porte);
+        verwaist.push(istName
           ? `porte inconnue « ${kd.porte} » (${d})`
           : `ce n'est pas un nom de porte : « ${kd.porte} » (${d})`);
+        fremd.push({ name: String(kd.porte), istName, woher: "deckt" });
         continue;
       }
       if (!KONTROLLEN.includes(kd.kontrolle)) { verwaist.push(`contrôle inconnu « ${kd.kontrolle} » (${d})`); continue; }
@@ -404,9 +461,9 @@ export function kontrollZiele(z, toreIndex) {
       continue;
     }
     const tp = torAusDeckt(d);
-    if (tp && tp !== z.tor) lesePorte(tp);
+    if (tp && tp !== z.tor) lesePorte(tp, "deckt");
   }
-  return { ziele, verwaist, ohneTor };
+  return { ziele, verwaist, ohneTor, fremd };
 }
 
 /** Les ancres de fonction d'une ligne : `deckt` « funktion:… » et `be`. */
@@ -432,19 +489,33 @@ export function toreVon(z) {
 
 const beweisVon = (z) => ({ geste: z.id, datei: z.datei, zeile: z.zeile });
 
-/** Une cellule à partir des preuves qui la touchent ({ verdikt, z }). */
+/**
+ * Une cellule à partir des preuves qui la touchent ({ verdikt, z }).
+ *
+ * QUATRE ÉTATS, dans cet ordre (audit M6, étendu aux portes le 13.10) :
+ * un vrai FAIL ne se cache JAMAIS derrière un bloqué ; un PASS l'emporte sur
+ * un bloqué ; un BLOCKED porte le motif que la recette a écrit ; et sans
+ * preuve du tout, la cellule reste « nicht gespielt ».
+ */
 export function zelle(treffer) {
   if (!treffer.length) return { stand: OFFEN };
   const sortiert = [...treffer].sort((a, b) => (spaeter(a.z, b.z) ? -1 : spaeter(b.z, a.z) ? 1 : 0));
-  const rot = sortiert.find((t) => t.verdikt !== PASS);
-  if (rot) {
-    return {
-      stand: FAIL,
-      beweis: { ...beweisVon(rot.z), statut: (rot.roh !== undefined ? rot.roh : rot.z.roh) || "", ...(rot.z.grund ? { grund: rot.z.grund } : {}) },
-      n: treffer.length,
-    };
-  }
-  return { stand: PASS, beweis: beweisVon(sortiert[0].z), n: treffer.length };
+  const beleg = (t, stand) => ({
+    stand,
+    beweis: {
+      ...beweisVon(t.z),
+      statut: (t.roh !== undefined ? t.roh : t.z.roh) || "",
+      ...((t.grund || t.z.grund) ? { grund: t.grund || t.z.grund } : {}),
+    },
+    n: treffer.length,
+  });
+  const rot = sortiert.find((t) => t.verdikt === FAIL);
+  if (rot) return beleg(rot, FAIL);
+  const gruen = sortiert.find((t) => t.verdikt === PASS);
+  if (gruen) return { stand: PASS, beweis: beweisVon(gruen.z), n: treffer.length };
+  const blockiert = sortiert.find((t) => t.verdikt === BLOCKED);
+  if (blockiert) return beleg(blockiert, BLOCKED);
+  return { stand: OFFEN };
 }
 
 /** Une cellule PASS porte-t-elle sa preuve entière ? (Un vert sans preuve est un rouge.) */
@@ -483,14 +554,21 @@ export function torZellen(tore, seite) {
   const treffer = new Map();
   const verwaist = [];
   const ohneTor = [];
+  const ausserRegister = [];
   for (const z of seite.letzte) {
     const r = kontrollZiele(z, index);
     for (const v of r.verwaist) verwaist.push(`${z.datei}:${z.zeile} [${z.id}] ${v}`);
     for (const v of r.ohneTor) ohneTor.push(`${z.datei}:${z.zeile} [${z.id}] ${v}`);
+    for (const x of r.fremd) ausserRegister.push({
+      datei: z.datei, zeile: z.zeile, id: z.id,
+      name: x.name, istName: x.istName, woher: x.woher,
+      stand: z.stand === null ? OFFEN : z.stand,
+      roh: z.roh, grund: z.grund,
+    });
     for (const ziel of r.ziele) {
       const key = ziel.porte + "\u0000" + ziel.kontrolle;
       if (!treffer.has(key)) treffer.set(key, []);
-      treffer.get(key).push({ verdikt: ziel.verdikt, roh: ziel.roh, z });
+      treffer.get(key).push({ verdikt: ziel.verdikt, roh: ziel.roh, grund: ziel.grund, z });
     }
   }
   const zellen = new Map();
@@ -499,11 +577,55 @@ export function torZellen(tore, seite) {
     for (const k of KONTROLLEN) o[k] = zelle(treffer.get(t.porte + "\u0000" + k) || []);
     zellen.set(t.porte, o);
   }
-  return { zellen, verwaist, ohneTor };
+  return { zellen, verwaist, ohneTor, ausserRegister };
 }
 
-const leererZaehler = () => ({ pass: 0, fail: 0, nichtGespielt: 0 });
-const zaehle = (s, c) => { if (c.stand === PASS) s.pass++; else if (c.stand === FAIL) s.fail++; else s.nichtGespielt++; };
+/**
+ * 13.10.2026 (Wortlaut 541) — CE QUI EST HORS REGISTRE SE COMPTE ET SE NOMME.
+ *
+ * Mesuré ce jour sur le rejeu de K2 : 418 lignes de preuve sur 6 773 nomment
+ * une porte que le registre n'a pas. 404 d'entre elles sont NICHT_SPIELBAR et
+ * ne perdent rien, mais QUATORZE portent un vrai verdict (4 PASS, 6 FAIL,
+ * 4 FEHLER). Les dix noms étant signés dans TORE-AUSSER-REGISTER.json, le banc
+ * les excusait toutes : quatre verts et six rouges réellement joués ne se
+ * voyaient donc NULLE PART, ni au registre ni à l'écran. La signature rendait
+ * le nom légitime et laissait tomber la mesure.
+ *
+ * Ce résumé est la place de cette mesure : le registre la porte, l'écran la
+ * montre, et le banc exige qu'elle soit complète. Un trou se montre comme un
+ * trou, jamais comme un zéro.
+ */
+export function ausserRegisterSumme(liste) {
+  const namen = new Map();
+  for (const x of liste) {
+    if (!namen.has(x.name)) namen.set(x.name, { name: x.name, istName: x.istName, zeilen: 0, mitVerdikt: 0, blockiert: 0, staende: {} });
+    const n = namen.get(x.name);
+    n.zeilen++;
+    if (x.stand === PASS || x.stand === FAIL) n.mitVerdikt++;
+    if (x.stand === BLOCKED) n.blockiert++;
+    const roh = x.roh || x.stand;
+    n.staende[roh] = (n.staende[roh] || 0) + 1;
+  }
+  return {
+    zeilen: liste.length,
+    // « Avec verdict » veut dire une RÉPONSE DE L'APP : un bloqué n'en est
+    // pas une, et un non joué encore moins. C'est cette mesure qui dit si
+    // une porte hors registre a laissé tomber un vert ou un rouge.
+    mitVerdikt: liste.filter((x) => x.stand === PASS || x.stand === FAIL).length,
+    blockiert: liste.filter((x) => x.stand === BLOCKED).length,
+    nichtGespielt: liste.filter((x) => x.stand === OFFEN).length,
+    keinName: liste.filter((x) => !x.istName).length,
+    namen: [...namen.values()].sort((a, b) => b.zeilen - a.zeilen || a.name.localeCompare(b.name)),
+  };
+}
+
+const leererZaehler = () => ({ pass: 0, fail: 0, blockiert: 0, nichtGespielt: 0 });
+const zaehle = (s, c) => {
+  if (c.stand === PASS) s.pass++;
+  else if (c.stand === FAIL) s.fail++;
+  else if (c.stand === BLOCKED) s.blockiert++;
+  else s.nichtGespielt++;
+};
 
 /**
  * Le Gate Sweep à trois colonnes. La colonne CODE, ce sont les champs
@@ -534,6 +656,8 @@ export function spaltenFuerTore(tore, beweise) {
     quellen,
     verwaist: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].verwaist])),
     ohneTor: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].ohneTor])),
+    ausserRegister: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].ausserRegister])),
+    summeAusserRegister: Object.fromEntries(SEITEN.map((s) => [s, ausserRegisterSumme(proSeite[s].ausserRegister)])),
     zellen: Object.fromEntries(SEITEN.map((s) => [s, proSeite[s].zellen])),
   };
 }
@@ -627,6 +751,41 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
 }
 
 /** Ce que le registre dit de ses colonnes, en clair, pour l'écran et le lecteur du fichier. */
+/**
+ * 13.10.2026 — D'OÙ VIENT CE QU'ON LIT, ET SUR QUOI IL A ÉTÉ PRODUIT.
+ *
+ * La chaîne a deux liens et les deux se datent : relire sur la tête du moment
+ * ne suffit pas, il faut savoir que ce qu'on relit a été PRODUIT par elle, et
+ * que son producteur ne relisait pas plus vieux encore. Deux fenêtres ont payé
+ * cette leçon cette nuit (un fichier de jour régénéré du mauvais côté, un
+ * artefact rendu « au socle » d'alors). Les deux registres portent donc ce
+ * bloc : le lecteur, SON EMPREINTE, la fenêtre lue, et ce qui a été lu.
+ *
+ * L'empreinte est celle de la SOURCE du lecteur : si le lecteur change de
+ * règle (le quatrième état, par exemple), un registre produit par l'ancien se
+ * reconnaît sans rien deviner.
+ */
+export function herkunftVon(beweise, { dir = LAUF4_DIR } = {}) {
+  let quelle = "";
+  try { quelle = readFileSync(fileURLToPath(import.meta.url), "utf8"); } catch { quelle = ""; }
+  const gelesen = {};
+  for (const s of SEITEN) {
+    const seite = beweise[s] || { dateien: [], alle: [], letzte: [] };
+    let bytes = 0;
+    for (const d of seite.dateien || []) {
+      try { bytes += statSync(join(dir, d)).size; } catch { /* un fichier disparu se lit comme zéro, et le compte des fichiers le dit */ }
+    }
+    gelesen[s] = { dateien: (seite.dateien || []).length, zeilen: (seite.alle || []).length, bytes };
+  }
+  return {
+    leser: "scripts/v10/lauf4/register-spalten.mjs",
+    leserEmpreinte: textEmpreinte(quelle),
+    regeln: "quatre états (PASS, FAIL, BLOCKED, nicht gespielt) depuis le 13.10.2026",
+    fenster: { von: FENSTER.von, bis: FENSTER.bis },
+    gelesen,
+  };
+}
+
 export const SPALTEN_GATE = Object.freeze({
   wortlaut: "541",
   code: "Lecture du code d'aujourd'hui (le balayage textuel) : les champs stand, zeile, beleg et grund de chaque contrôle, inchangés.",
@@ -634,7 +793,8 @@ export const SPALTEN_GATE = Object.freeze({
   ecran: "Le joueur de l'écran du LAUF 4 (Playwright, staging) : " + BEWEIS_ORDNER + "/BEWEIS-<jour>.jsonl, jamais les tours de septembre ni du bloc BE.",
   staende: STAENDE,
   fenster: { von: FENSTER.von, bis: FENSTER.bis },
-  regel: "PASS : au moins un passage a joué le contrôle et la dernière ligne de chacun (geste, recette, joueur) dit PASS ; FAIL : une dernière ligne dit autre chose ; nicht gespielt : aucun passage. Chaque PASS cite son geste, son fichier et sa ligne.",
+  regel: "PASS : au moins un passage a joué le contrôle et la dernière ligne de chacun (geste, recette, joueur) dit PASS ; FAIL : une dernière ligne dit que l'app a mal répondu ; BLOCKED : la question n'a jamais été posée à l'app (geste non jouable au banc, monde non semé, ou banc qui a levé), avec le motif que la recette a écrit ; nicht gespielt : aucun passage. Un vrai FAIL ne se cache pas derrière un bloqué, un PASS l'emporte sur un bloqué, et un BLOCKED sans motif reste rouge. Chaque PASS cite son geste, son fichier et sa ligne.",
+  ausserRegister: "Les lignes de preuve qui nomment une porte absente du registre : comptées et NOMMÉES ici, par nom, avec ce qu'elles portaient. Celles qui portaient une réponse de l'app (PASS ou FAIL) sont une mesure qui ne se pose nulle part : la signature de TORE-AUSSER-REGISTER.json excuse le NOM, jamais la perte de la mesure.",
 });
 
 export const SPALTEN_SEITEN = Object.freeze({
@@ -663,7 +823,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   console.log(`LAUF 4 · register-spalten · dossier ${dir}`);
   for (const s of SEITEN) {
     console.log(`  ${s} : ${b[s].dateien.length} fichier(s), ${b[s].alle.length} ligne(s), ${b[s].letzte.length} geste(s), ${b[s].unlesbar.length} illisible(s)`);
-    console.log(`    contrôles : ${g.summe[s].pass} PASS, ${g.summe[s].fail} FAIL, ${g.summe[s].nichtGespielt} nicht gespielt`);
+    console.log(`    contrôles : ${g.summe[s].pass} PASS, ${g.summe[s].fail} FAIL, ${g.summe[s].blockiert} BLOCKED, ${g.summe[s].nichtGespielt} nicht gespielt`);
+    const ar = g.summeAusserRegister[s];
+    console.log(`    hors registre : ${ar.zeilen} ligne(s) sur ${ar.namen.length} nom(s), dont ${ar.mitVerdikt} réponse(s) de l'app perdue(s), ${ar.blockiert} bloquée(s), ${ar.keinName} valeur(s) qui n'est pas un nom`);
+    for (const n of ar.namen.filter((x) => x.mitVerdikt > 0)) console.log(`      perdu : ${n.name} (${n.mitVerdikt})`);
     console.log(`    fonctions : ${f.summe[s].pass} PASS, ${f.summe[s].fail} FAIL, ${f.summe[s].nichtGespielt} nicht gespielt`);
     for (const v of [...g.verwaist[s], ...f.verwaist[s]].slice(0, 20)) console.log(`    verwaist : ${v}`);
     for (const v of g.ohneTor[s].slice(0, 10)) console.log(`    sans porte : ${v}`);

@@ -678,6 +678,296 @@ PAR CE QUE TOUT LE MONDE PEUT RÉSOUDRE, pas par le raccourci de celui qui écri
 Même famille que le nom qui ne dit pas ce que la valeur est : le mot existait, il
 ne désignait pas ce qu'on croyait.
 
+**LE JUGE SE DATE, LA PREUVE SE DATE, ET IL FAUT SAVOIR LEQUEL DES DEUX A BOUGÉ.**
+Trois crans d'un même article, chacun payé par une mesure.
+① LE JUGE SE DATE : vingt-quatre fichiers identiques à l'octet près avaient été
+rendus par un comparateur antérieur de 89 lignes, et rien ne le disait. Le remède
+est un bloc `herkunft` portant `richter: vergleich.mjs:<sha>`, avec sa formule :
+QUAND GIT EST MUET, LE CHAMP LE DIT AU LIEU DE MENTIR.
+② LA PREUVE SE DATE AUSSI : des comparaisons rendues par le juge d'un train
+relisaient des preuves de banc jouées huit trains plus tôt. Deux dates, pas une.
+③ ET IL FAUT SAVOIR SI LE CHANGEMENT TOUCHE CE QUE LE PRODUCTEUR JOUE OU CE QUE
+LE JUGE LIT. Mesuré : le banc joue `tor`, `akteur`, `eingabe` ; le juge lit
+`erwartet`, `kontrollen`, `lesen`. Sur 424 lignes, 352 ont un geste qui a changé,
+mais seules 212 ne sont PAS jugeables : les 129 dont seul l'ATTENDU a bougé
+gardent une preuve valable. Sans ce cran, l'annonce aurait été de 352 et aurait
+fait attendre 140 lignes qui ne le demandaient pas.
+④ LE QUATRIÈME CAS COMPLÈTE LE TABLEAU : un banc qui ne lit pas le CODE mais un
+ARTEFACT. Des rouges portaient sur des artefacts produits par deux commits
+antérieurs, pas sur la tête. La formule à retenir : LE GÉNÉRATEUR EST À JOUR, SA
+SORTIE NON. Un rouge d'artefact n'est pas un rouge de code, et les deux se lisent
+pareil.
+
+**CELUI QUI AGIT LIT LA TÊTE ; CELUI QUI DÉPÊCHE NOMME CE QU'IL VEUT, JAMAIS OÙ
+ÇA SE TROUVE.** C'est la règle qui remplace « relire plus souvent », après qu'un
+quatrième hash périmé a montré que même la granularité du MESSAGE est trop
+grossière : une tête lue à l'instant peut bouger avant que le destinataire ne
+lise. Donc un hash ne se donne plus comme un FAIT mais comme une INDICATION À
+VÉRIFIER, et la vérification appartient à celui qui agit. Les fenêtres qui le
+faisaient déjà avaient raison contre les dépêches qu'elles recevaient.
+
+**DEUX MESURES INDÉPENDANTES DU MÊME SYMPTÔME NE VALENT PAS UNE LECTURE DE
+L'INSTRUMENT.** La loi la plus profonde de ce dossier, et elle a été payée au
+prix le plus cher : une fausse cause câblée dans un outil et annoncée à sept
+fenêtres. Deux fenêtres avaient compté, par deux chemins vraiment indépendants,
+les 59 attendus portant une accolade non interpolée : un drapeau `trouDePatron`
+d'un côté, une expression régulière de l'autre, et les chiffres tombaient à la
+ligne, 59 dont 57 `kontrolle` et 2 `deckung`, `{monat}` 27, `{was}` 23, `{m}` 21,
+`{Rolle}` 4. Cinq confirmations indépendantes du même fait. ET AUCUNE DES DEUX
+N'AVAIT LU LA RÈGLE QUI JUGE CES ACCOLADES. `motifPasst`
+(`scripts/v10/lauf4/banc/ergebnis.mjs:143-146`) en fait un JOKER depuis le
+12.10.2026, avec son propre commentaire qui dit pourquoi : « exiger les accolades
+mot pour mot faisait rougir un geste qui citait JUSTE ». Le montage SUFFIT, et
+l'interpolation n'est jamais nécessaire. Un lot qui aurait suivi la fausse cause
+aurait interpolé un attendu QUI PASSAIT DÉJÀ, le figeant sur un mois, et la
+régression n'aurait rougi qu'au MOIS SUIVANT. Un accord parfait entre deux
+mesures ne dit rien de la cause si ni l'une ni l'autre n'interroge le juge.
+
+**ET LA MÊME DISCIPLINE A TENU VINGT MINUTES PLUS TARD, ce qui montre qu'une loi
+payée se tient.** En lisant enfin `motifPasst`, son autrice y a vu
+`if (!erwartet) return true;` : un attendu VIDE passe tout. Mesuré, 3 843 gestes
+sur 5 822, soit 66 %, ont un attendu vide. Elle a failli l'envoyer comme un
+défaut. Puis elle a LU LA STRUCTURE avant de parler : les 3 843 ont TOUS
+`erwartet.ergebnis === "ok"`, et les 1 979 à motif plein ont tous `"refus"`.
+Séparation parfaite, zéro croisement. Un geste qui attend un SUCCÈS n'a pas de
+motif de refus à comparer, et le vrai rend donc raison. C'était du BRUIT, et
+l'avoir lu plutôt que signalé a coûté deux commandes.
+
+**ET VOICI LA LOI QUE CETTE AFFAIRE A VRAIMENT ÉCRITE, UNE FOIS LA DERNIÈRE
+MESURE FAITE : UNE RÈGLE D'INSTRUMENT APPARTIENT À UNE TÊTE, EXACTEMENT COMME UN
+NUMÉRO DE LIGNE.** Deux fenêtres ont joué LE MÊME COUPLE sur LE MÊME
+comparateur et ont obtenu des réponses OPPOSÉES, toutes deux justes. Au socle,
+`motifPasst("Kollision: {key}", "Kollision: state:material")` rend **true**, et
+`motifPasst("Kollision: {key}", "Zugriff verweigert")` rend **false** :
+satisfiable ET discriminant. Sur la branche du lot, le même `motifPasst`
+(`ergebnis.mjs:96`) ne fait qu'un `includes` sans joker, et le même couple rend
+**false** : l'attendu y est bel et bien impossible. Les deux chiffres sont ici
+parce qu'ils ont été JOUÉS, l'un sur le socle, l'autre sur le fichier de la
+branche extrait à part. La chaîne jugée, elle, est la même des deux côtés :
+`kontrollen.mjs:397` met `f.cas.motif` dans `erwartet.motif`, et
+`spieler.mjs:282` juge ce champ par `motifPasst`.
+
+CE QUI S'EN DÉDUIT, ET QUI VAUT POUR TOUT LE CHANTIER : **un verdict sur un
+attendu nomme la tête DU JUGE, pas seulement celle des données.** Un lot qui lit
+le comparateur DU SOCLE pour juger SES attendus se trompe dans un sens ; un lot
+qui lit le sien et croit parler du test se trompe dans l'autre. Les deux
+réponses sont nécessaires : celle de son arbre, qui dit ce que SON banc rougit
+aujourd'hui, et celle du socle, qui dit ce que la POSE jugera. La question
+d'office devant un chiffre confirmé deux fois n'est donc pas seulement « et qui
+juge ce champ », mais « et qui juge ce champ, À QUELLE TÊTE ».
+
+ET L'ERREUR QUE J'AI FAITE EN CHEMIN, qui est l'autre moitié de la leçon. Ma
+troisième cause de garde disait à tort qu'un montage ne suffirait pas ; corrigée,
+mais une heure trop tard : un lot l'avait lancée et avait bâti son commit
+dessus, « 474 attendus impossibles réparées ». Je lui ai alors annoncé que sa
+prémisse était FAUSSE, en citant ma mesure au socle. **Elle était vraie chez
+lui**, et c'est lui qui me l'a montré, en nommant la ligne de son propre
+`ergebnis.mjs` ; je l'ai vérifiée en extrayant son fichier et en le JOUANT, au
+lieu de le croire ou de le contredire. Corriger quelqu'un avec une mesure juste
+PRISE AILLEURS QUE CHEZ LUI, c'est refaire au second degré l'erreur qu'on vient
+de corriger au premier.
+
+ET LE SECOND CHEMIN N'ÉTAIT PAS IMPOSSIBLE NON PLUS, ce qui est le plus contre
+intuitif de l'affaire. La même phrase vivait aussi dans `erwartet.werte`, où le
+comparateur est `wertGleich` (`vergleich.mjs:80-86`), une égalité normalisée SANS
+joker : `wertGleich("Kollision: {key}", "Kollision: state:material")` rend bien
+**false**. Mais l'entrée ne nomme AUCUN écran, et `spieler.mjs:140-153` cherche
+alors un lecteur du geste qui attende la même valeur ; aucun ne la porte, donc
+`l` est nul et la sortie est `{ ok: true, fuerEcran: true }`, « valeur à relire à
+l'écran », que `vergleich.mjs:255` classe sans faute. **Le comparateur strict
+n'est jamais atteint.** Deux chemins, deux juges différents, et il fallait suivre
+CHACUN jusqu'à son juge pour voir que ni l'un ni l'autre ne rougissait. Compter
+les accolades n'y menait pas.
+
+**UN ATTENDU ABSENT PASSE TOUT : RETIRER UN ATTENDU N'EST JAMAIS UNE
+RÉPARATION.** C'est le dommage que la fausse cause pouvait produire, et il est
+de l'espèce que personne ne voit rougir. Le correctif du lot interpole la clef
+mesurée quand elle se lit, et quand elle ne se lisait pas il **ne mettait rien**,
+au motif qu'un attendu impossible serait pire qu'un attendu absent. Or
+`ergebnis.mjs:136` dit `if (!erwartet) return true` : un motif nul accepte
+n'importe quel refus, y compris un « Zugriff verweigert » qui n'a rien à voir.
+Ces gestes passeraient de DISCRIMINANT à AVEUGLE, là où le gabarit refusait
+encore un faux motif. La taille POSSIBLE se prenait dans le compte du lot lui
+même : 996 occurrences tombées à 0, dont 752 reprennent la clef, donc **244 sans
+aucune phrase** — une taille possible, pas un défaut, et le relevé l'a dit ainsi
+parce que la part de ces 244 vivant sur le chemin du motif n'avait pas été
+mesurée.
+
+ET LE TROU ÉTAIT VIDE, mesuré par le lot qui avait le compte sous la main : la
+famille `veraltet` porte 493 gestes, dont 4 ont un motif de refus, et aucun
+n'avait reçu un motif nul. **Le signalement restait juste et la garde a changé
+quand même** : `kollisionMotif` rend désormais `KOLLISION_GABARIT` au lieu de
+`null`, et le chemin est fermé pour de bon. C'est la bonne façon de solder ce
+genre d'alerte, et elle tient en trois gestes : dire ce qu'on a mesuré ET ce
+qu'on n'a pas mesuré ; laisser le compte à celui qui l'a sous la main ; poser la
+garde MÊME quand le compte est zéro, parce qu'une porte fermée vaut mieux qu'une
+porte qui n'a simplement pas encore servi. Le remède, quand la valeur ne se lit
+pas, est de **garder le gabarit**.
+
+**ET UNE RÈGLE DE RÉSOLUTION, née du même fichier le même jour : QUAND LA CAUSE
+D'UN CONFLIT EST UN NUMÉRO DE LIGNE, C'EST LA SOURCE QUI TRANCHE, PAS UNE DES
+DEUX BRANCHES.** Le même `kontrollen.mjs` entrait en conflit sur une seule
+cellule : le socle citait `src/supabase.js:314` et `src/lib/storage.js:1515`, la
+branche citait 289 et 1505. Les deux avaient raison CHEZ ELLES, l'arbre de la
+branche portant vingt cinq lignes de moins dans `src/supabase.js`. Prendre un
+côté perdait soit le recalage, soit le travail. La résolution juste se lit dans
+la source du socle, `git grep "Kollision" -- src/supabase.js`, et donne 314 :
+la STRUCTURE vient de la branche, les NUMÉROS de la source. Vérifiée sans
+toucher à aucune branche, sur l'arbre que rend `git merge-tree --write-tree` :
+zéro marqueur, `node --check` passe, et le diff contre le côté de la branche fait
+exactement trois lignes.
+
+**ET QUAND UN FICHIER A UN PROPRIÉTAIRE UNIQUE, LE TRAVAIL D'UN AUTRE Y ENTRE PAR
+UN PATCH, PAS PAR UNE FONTE** — régime décidé par la coordination le 13.10 pour
+`kontrollen.mjs`, après le piège ci dessus, et le fichier est dès lors résolu
+`--ours` au train, donc la version ENTIÈRE du socle. Une branche qui garde ses
+édits sur un tel fichier reste en conflit à chaque train sans jamais rien
+changer au socle. **Un patch se vérifie en l'APPLIQUANT sur une copie de la
+version visée**, `cp cible.mjs essai.mjs ; patch -p0 essai.mjs < p.patch ; diff
+essai.mjs attendu.mjs`, et c'est le `diff` final qui prouve. `git apply --check`
+ne sert PAS à cela : il contrôle le patch contre L'ARBRE DE TRAVAIL, et refuse
+un patch juste construit contre le fichier d'un autre commit — refus qui ne dit
+rien du patch. Mesuré le jour même : patch refusé par `git apply`, appliqué par
+`patch -p0`, résultat identique octet pour octet à la version attendue.
+
+**UN CONFLIT SE JUGE PAR LA SÉMANTIQUE, PAS PAR SES MARQUEURS, ET « PLUS DE
+MARQUEURS » N'EST PAS UNE VÉRIFICATION.** Le même fichier, le lendemain du même
+train, a donné la version dangereuse de la leçon. Git marquait TROIS hunks, et
+les résoudre tous les trois du bon côté laissait le fichier CASSÉ : la fusion
+avait avalé, **sans aucun marqueur**, les cinq lignes où la branche déclare
+`kb`, `kClef`, `kMotif` et `istGabarit`, parce que le socle avait restauré un
+`const c = f.cas;` au même endroit et que git a pris ce bloc comme non
+conflictuel — alors que les hunks marqués, eux, UTILISENT ces variables.
+Mesuré : **huit identifiants non définis**, `kMotif` deux fois, `kClef` deux
+fois, `kb` quatre fois, et zéro après restauration. Et dans le même mouvement,
+le bloc `KOLLISION` reprenait hors conflit le `motif: "Kollision: {key}"` inline
+du socle : le gabarit que la branche avait retiré revenait par la petite porte.
+
+**ET `node --check` PASSE SUR LES DEUX VERSIONS**, parce qu'il vérifie la
+SYNTAXE et ne voit pas une portée. La faute n'aurait rougi qu'à l'exécution du
+générateur, sur une seule famille de gestes, donc APRÈS la pose. La
+vérification minimale d'une résolution tient donc en trois gestes et pas un de
+moins : plus de marqueurs ; `node --check` ; **et un lint `no-undef`**. Avec la
+précaution habituelle, qui a servi dès le premier essai : le premier lint a rendu
+« 0 erreur » parce qu'eslint IGNORAIT le fichier, hors de sa base, et le vrai
+chiffre n'est apparu qu'après avoir fait MORDRE un témoin connu faux. Un outil de
+vérification se prouve sur un cas qu'il doit refuser avant de servir de preuve.
+
+ET SON COROLLAIRE, APPRIS EN SE TROMPANT DANS LE MÊME GESTE : **UNE RÉSOLUTION DE
+CONFLIT NE S'ÉLARGIT PAS SANS LE DIRE.** Le premier essai recalait les numéros par
+un remplacement global, et balayait au passage une citation en prose de la table
+FAKTEN qui n'était pas dans le conflit. Refait à la pince. Le balayage avait
+d'ailleurs révélé un vrai défaut, CINQ citations périmées que le socle portait
+dans ses `endzustand`, trois `supabase.js:289` et deux `storage.js:1505` à côté
+de treize `:314` et quatre `:1515` à jour : un recalage partiel. Il a été signalé
+à qui l'avait fait, et NON corrigé dans la résolution. Réparer en passant ce
+qu'on trouve en résolvant, c'est prendre une décision qui n'est pas la sienne, et
+cacher le défaut à celui qui doit l'apprendre. **Et c'est la preuve que la règle
+paie :** la main qui avait commencé le recalage l'a fini le même jour, les cinq
+citations sont à jour au socle `ea938a4f4`, et le banc ⑦ est vert. Corrigées en
+passant, elles auraient été posées sans que personne n'apprenne que son recalage
+était incomplet.
+
+**UNE PRÉCONDITION N'EST PAS UNE CAUSE, ET UNE LISTE À QUATRE ENTRÉES SE CÂBLE À
+QUATRE.** Cas mesuré sur la conception de ce dossier même : un garde de
+jugeabilité avait été spécifié avec QUATRE causes, dont « le banc n'a pas rejoué,
+la preuve porte une tête antérieure ». Prise pour une cause, elle est vraie de
+352 lignes sur 424, et le garde en aurait déclaré 352 non jugeables là où il n'y
+en a que 212 — les 129 autres n'ayant bougé que sur l'ATTENDU gardent une preuve
+valable. La tête antérieure est le DÉCLENCHEUR du test, pas son verdict. Les
+causes réelles sont donc TROIS : l'entrée a bougé, la sortie n'est pas
+régénérée, l'attendu porte une accolade non interpolée. Une entrée de liste qui
+n'est pas une cause se câble quand même, parce qu'une liste à quatre entrées se
+câble à quatre.
+
+**UN HASH SE RELIT ENTRE DEUX MESSAGES DU MÊME TOUR, PAS SEULEMENT AVANT CHAQUE
+DÉPÊCHE.** Quatrième hash périmé d'une même nuit, et son autrice le requalifie
+elle même de faute de méthode et non d'accident : elle lisait `origin` avant
+chaque dépêche, mais pas entre deux MESSAGES du même tour, et une tête donnée à
+six fenêtres était périmée de 32 commits. La granularité de la relecture est le
+MESSAGE, pas le tour.
+
+**LE FICHIER ET LE SUFFIXE NE COÏNCIDENT QUE LÀ OÙ UN FICHIER A UN PROPRIÉTAIRE.**
+Précision qui sauve le routage : router par le dernier écrivain du FICHIER donne
+le bon propriétaire pour les corpus à un fichier par jour et un propriétaire par
+fichier, et le MAUVAIS pour les corpus ENGENDRÉS, où le dernier écrivain est le
+générateur et non le propriétaire du jour. Le suffixe de l'identifiant, lui, vaut
+dans les deux cas.
+
+**QUAND UN INSTRUMENT S'EST TROMPÉ TROIS FOIS SUR LE MÊME CHAMP, SON QUATRIÈME
+SILENCE EST UN SILENCE D'INSTRUMENT.** La plus utile des règles de ce dossier, et
+elle a été tenue par celui qui aurait eu le plus à gagner à l'ignorer. Trois
+sondes fausses sur un même champ de destinataire : la première le cherchait dans
+le corps de la porte, où il n'est pas ; la deuxième au premier maillon de la
+délégation, qui n'est pas celui qui nomme la cloche ; la troisième ne connaissait
+que la forme longue `an:` et manquait la forme ABRÉGÉE `sende({ an, typ, … })`,
+de loin la plus fréquente, où `an` est une variable posée plus haut. Restaient
+208 liens où le champ n'est pas trouvé. Conclure « l'app n'écrit pas de
+destinataire » aurait été la QUATRIÈME erreur de la même famille, et la plus
+coûteuse, puisqu'elle aurait accusé l'app d'un défaut qui était celui de
+l'instrument. Le reste est donc nommé LIMITE D'INSTRUMENT, avec la suite à faire
+(suivre `an` quand c'est un paramètre de fonction).
+
+**UNE BORNE QUI RÉTRÉCIT SANS RÉSOUDRE EST UN PROGRÈS, À CONDITION DE DIRE CE
+QU'ELLE ÉCARTE.** Même cas : un rôle calculé, `` an: `dispo:${rolle}` ``, ne dit
+pas QUEL rôle, mais il dit que la cloche part à la Disposition et non au
+Mitarbeiter. Garder toute la Disposition reste une borne haute, et pourtant elle
+écarte les écrans du Mitarbeiter, ce que « aucun destinataire » ne faisait pas.
+Résultat mesuré : destinataire relevé 250 vers 336 sur 544, sans destinataire 294
+vers 208, borne haute de ces derniers 1 949 vers 1 368 lecteurs.
+
+**UNE RADIATION CRÉE DEUX SILENCES POSSIBLES, ET IL FAUT UNE GARDE POUR CHACUN.**
+Premier : la radiation doit porter sa DÉCISION, son MOTIF et sa PREUVE, et
+l'identifiant rayé doit avoir QUITTÉ la liste — sinon rouge. Second, plus
+discret : la table POSÉE, qui précède la rayure, nomme encore le lien rayé. Ce
+n'est pas un lien inconnu, c'est un CONSTAT pour les lots qui ont écrit ces
+gestes, donc le banc le compte à part et l'IMPRIME au lieu de rougir. Un silence
+qui vient d'une décision prise doit se lire comme une décision, pas comme un
+trou.
+
+**UN CHAMP QUI DIT « OÙ » DOIT DIRE OÙ LA DÉCISION SE PREND.** Vérifié au socle :
+un rapport donnait une garde à `src/modules/chat/repository.js:782`, et cette
+ligne est un COMMENTAIRE. La décision vit à `src/modules/chat/logic.js:867`,
+`return { ok: false, grund: "fensterAbgelaufen" };`. La fenêtre qui avait lu
+`logic.js` avait donc raison CONTRE le rapport. Un `torOrt` peut nommer
+l'APPELANT au lieu de la GARDE, et la différence n'est pas cosmétique : qui
+corrige à l'adresse du rapport corrige un fichier où il n'y a rien à corriger.
+Avant de suivre un champ d'adresse, lire la ligne qu'il désigne.
+
+**LE PROPRIÉTAIRE D'UNE LIGNE SE LIT DANS LE SUFFIXE DE SON ID, PAS DANS SON
+JOUR.** Mesuré sur 407 lignes de refus : le suffixe après le `#` donne
+`#kontrolle` 332, `#deckung` 35, `#v3` 22, `#stoerung` 10, `#woche3` 7,
+`#regression` 1. Quatre chemins indépendants le confirment. Le coût de l'autre
+lecture est chiffré : cinq fenêtres de conversion tenues pour 266 lignes en
+possèdent 29. Un jour est partagé par toutes les sources ; un suffixe nomme la
+source, donc le producteur, donc le propriétaire.
+
+**IL Y A DES CAS QUI DEMANDENT LES DEUX CORRECTIFS, ET QUI N'EN FAIT QU'UN CROIRA
+SON CORRECTIF FAUX.** Le couple : on n'éteint pas un rouge en réécrivant
+l'ATTENDU, le geste doit porter son objet et ses champs ; MAIS sur 59 lignes dont
+l'attendu porte une accolade NON INTERPOLÉE (`{monat}` 27, `{was}` 23, `{m}` 21,
+`{Rolle}` 4), un montage juste NE SUFFIT PAS, et 43 de ces 59 sont dans la
+famille « entrée ». Celui qui ne fait que le montage verra la ligne RESTER ROUGE
+et en conclura que son correctif était faux, alors qu'il était juste et
+incomplet. LA DIFFÉRENCE NE SE DEVINE PAS, ELLE SE LIT : ouvrir l'attendu et
+regarder s'il porte une accolade non interpolée.
+
+**UNE LOI JUSTE PEUT DÉBORDER DE SON DOMAINE, ET C'EST LA MÊME FAUTE QUE DE LA
+REFUSER.** Cas rattrapé en minutes avant toute action : l'interdiction de
+toucher l'attendu d'une ligne, qui est juste, avait été étendue à quatre fenêtres
+dont les lignes de paie sont dans un autre cas — pour celles là l'état manquant
+est un DESSEIN du monde et non un champ oublié, donc l'attendu n'est pas à
+corriger du tout. Le pendant exact de la règle du domaine : une règle se pose
+avec ses bornes, et une règle JUSTE appliquée hors des siennes fabrique autant de
+faux qu'une règle fausse.
+
+**NÉCESSAIRE N'EST PAS SUFFISANT, ET LE DIRE ÉVITE DE CHERCHER DEUX FOIS.** Cas :
+un PASS resté à zéro était attribué à une plomberie absente ; la plomberie a été
+branchée et le PASS est TOUJOURS à zéro, la vraie cause étant qu'aucune preuve
+d'écran n'existe PAR GESTE. La plomberie était nécessaire et pas suffisante.
+Quand on lève une cause et que le symptôme reste, la cause levée était une
+condition, pas LA cause.
+
 **UN NUMÉRO DE LIGNE S'ENLÈVE PLUTÔT QUE DE SE CORRIGER.** Une ancre se retrouve
 par son NOM, un numéro se périme à chaque train, et il y en a eu dix-neuf en une
 nuit. Quand une citation porte un numéro devenu faux, le réflexe n'est pas de le

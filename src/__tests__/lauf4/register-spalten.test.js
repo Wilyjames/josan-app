@@ -24,6 +24,7 @@ import {
   beweisDateien, beweiseLaden, spaltenFuerTore, spaltenFuerFunktionen, verdictVon, letzteJeGeste,
   kontrollZiele, ankerAusDeckt, kontrolleAusDeckt, gruenMitBeweis, istTorName, KONTROLLEN, PASS, FAIL, OFFEN, OHNE,
   LAUF4_DIR, BEWEIS_ORDNER, FOLGEN, gesteEmpreinte, beweiseLesen,
+  standVon, zelle, ausserRegisterSumme, BLOCKED,
 } from "../../../scripts/v10/lauf4/register-spalten.mjs";
 
 const VOLL = "demoRepository.voll";
@@ -180,7 +181,10 @@ describe("LAUF 4 · register-spalten · le Gate Sweep à trois colonnes", () => 
         expect(t.kontrollen[k].banc).toEqual({ stand: OFFEN });
         expect(t.kontrollen[k].ecran).toEqual({ stand: OFFEN });
       }
-      expect(g.summe.banc).toEqual({ pass: 0, fail: 0, nichtGespielt: TORE.length * KONTROLLEN.length });
+      // Les QUATRE états comptent, et leur somme est la surface entière : un
+      // bloqué rangé parmi les non joués ferait croire la campagne en retard,
+      // et rangé parmi les rouges accuserait l'app (13.10, audit M6).
+      expect(g.summe.banc).toEqual({ pass: 0, fail: 0, blockiert: 0, nichtGespielt: TORE.length * KONTROLLEN.length });
     } finally { rmSync(leer, { recursive: true, force: true }); }
   });
 
@@ -276,7 +280,7 @@ describe("LAUF 4 · register-spalten · la Seitenabdeckung à deux colonnes de p
     const liste = f.zeilen.find((z) => z.anker === "lohn-demo-liste");
     expect(liste.banc.stand).toBe(PASS);
     expect(liste.ecran).toMatchObject({ stand: FAIL, beweis: { geste: G2, statut: "FAIL" } });
-    expect(f.summe.banc).toEqual({ pass: 2, fail: 0, nichtGespielt: 1 });
+    expect(f.summe.banc).toEqual({ pass: 2, fail: 0, blockiert: 0, nichtGespielt: 1 });
     expect(f.summe.beideGruen).toBe(1);
   });
 
@@ -466,5 +470,85 @@ describe("LAUF 4 · register-spalten · ce que la relecture a trouvé", () => {
       expect(unlesbar).toEqual([]);
       expect(zeilen[0].tag).toBe("2026-11-26");
     } finally { rmSync(d, { recursive: true, force: true }); }
+  });
+});
+
+
+// ============================================================
+//  ⑯ LE QUATRIÈME ÉTAT, ET CE QUI TOMBE HORS DU REGISTRE (13.10.2026).
+//
+//  Deux mesures de ce jour, sur le rejeu de K2 (6 773 lignes de preuve), ont
+//  fait poser les règles que ce bloc éprouve sur des exemples écrits ici :
+//    · des 13 343 cibles de contrôle que les preuves posent, 6 115 (45,8 %)
+//      ne sont PAS une réponse de l'app — 4 065 NICHT_SPIELBAR, 1 826 MONDE
+//      et 224 FEHLER (c'est le banc qui a levé). Les compter en rouge
+//      accusait l'app de ce que le monde n'avait pas semé : 3 938 rouges
+//      annoncés pour 901 mesurés ;
+//    · 419 lignes nomment une porte absente du registre. Onze d'entre elles
+//      portaient une RÉPONSE de l'app (4 PASS, 7 FAIL) sur huit portes que le
+//      registre n'a pas : la signature de TORE-AUSSER-REGISTER.json excusait
+//      le nom et laissait tomber la mesure.
+// ============================================================
+describe("LAUF 4 · register-spalten · le quatrième état et le hors registre", () => {
+  it("⑯ un refus du monde n'est pas un rouge de l'app, et un bloqué sans motif reste rouge", () => {
+    expect(standVon("PASS", "")).toBe(PASS);
+    expect(standVon("nicht gespielt", "")).toBe(null);
+    // Les trois verdicts mesurés chez K2 qui ne sont pas une réponse de l'app.
+    expect(standVon("NICHT_SPIELBAR", "le geste se joue à l'écran")).toBe(BLOCKED);
+    expect(standVon("MONDE", "la semaine 07.12-13.12.26 n'existe pas au plan")).toBe(BLOCKED);
+    expect(standVon("FEHLER", "le lecteur « rentab » a levé")).toBe(BLOCKED);
+    // Sans motif, rien ne distingue un blocage d'un silence : il reste rouge.
+    expect(standVon("NICHT_SPIELBAR", "")).toBe(FAIL);
+    expect(standVon("MONDE", null)).toBe(FAIL);
+    // Un vrai rouge de l'app, et un verdict que personne ne connaît : rouges.
+    expect(standVon("FAIL", "mauvaise réponse")).toBe(FAIL);
+    expect(standVon("ÉTRANGE", "avec un motif")).toBe(FAIL);
+  });
+
+  it("⑯ une cellule : un vrai FAIL ne se cache pas derrière un bloqué, un PASS l'emporte sur lui", () => {
+    const l = (verdikt, roh, grund, zeile) => ({ verdikt, roh, grund, z: { id: "g", datei: "BEWEIS-BANC-2026-11-26.jsonl", zeile, zeit: "2026-11-26T08:0" + zeile, grund } });
+    expect(zelle([]).stand).toBe(OFFEN);
+    expect(zelle([l(BLOCKED, "MONDE", "rien de semé", 1)]).stand).toBe(BLOCKED);
+    expect(zelle([l(BLOCKED, "MONDE", "rien de semé", 1)]).beweis.grund).toBe("rien de semé");
+    // Un PASS l'emporte sur un bloqué, même joué AVANT lui.
+    expect(zelle([l(PASS, "PASS", "", 1), l(BLOCKED, "MONDE", "rien de semé", 2)]).stand).toBe(PASS);
+    // Un vrai rouge l'emporte sur tout : il ne se cache jamais.
+    expect(zelle([l(PASS, "PASS", "", 1), l(BLOCKED, "MONDE", "x", 2), l(FAIL, "FAIL", "mauvais", 3)]).stand).toBe(FAIL);
+    expect(zelle([l(FAIL, "FAIL", "mauvais", 1), l(BLOCKED, "MONDE", "x", 2)]).beweis.grund).toBe("mauvais");
+  });
+
+  it("⑯ une porte hors registre est comptée et NOMMÉE, et sa réponse perdue se voit", () => {
+    const sous = mkdtempSync(join(tmpdir(), "lauf4-hors-"));
+    try {
+      // Trois lignes : une porte inconnue qui a VRAIMENT répondu PASS, la même
+      // porte bloquée, et une valeur qui n'est pas un nom de porte.
+      writeFileSync(join(sous, "BEWEIS-BANC-2026-11-26.jsonl"), jsonl(
+        { id: "x1", tag: "2026-11-26", tor: "fremd.tor", statut: "PASS", kontrollen: ["GOOD ACTOR"], zeit: "2026-11-26T08:00" },
+        { id: "x2", tag: "2026-11-26", tor: "fremd.tor", statut: "NICHT_SPIELBAR", grund: "se joue à l'écran", kontrollen: ["AUDIT"], zeit: "2026-11-26T09:00" },
+        { id: "x3", tag: "2026-11-26", tor: "logEreignis (src/lib/verlauf.js)", statut: "NICHT_SPIELBAR", grund: "ce n'est pas un nom de porte", kontrollen: ["AUDIT"], zeit: "2026-11-26T10:00" },
+      ), "utf8");
+      const b = beweiseLaden({ dir: sous, gesten: [] });
+      const g = spaltenFuerTore(TORE, b);
+      const liste = g.ausserRegister.banc;
+      expect(liste.length).toBe(3);
+      // Chaque ligne cite sa porte, son fichier, sa ligne et d'où le nom vient.
+      expect(liste[0]).toMatchObject({ name: "fremd.tor", istName: true, woher: "tor", stand: PASS, datei: "BEWEIS-BANC-2026-11-26.jsonl", zeile: 1 });
+      expect(liste[1]).toMatchObject({ name: "fremd.tor", stand: BLOCKED, zeile: 2 });
+      expect(liste[2]).toMatchObject({ istName: false, stand: BLOCKED, zeile: 3 });
+      // Rien de tout cela ne colore une cellule : aucune de ces portes n'existe.
+      expect(g.summe.banc).toEqual({ pass: 0, fail: 0, blockiert: 0, nichtGespielt: TORE.length * KONTROLLEN.length });
+      // Le résumé dit la perte : une réponse de l'app, et deux bloquées.
+      const summe = g.summeAusserRegister.banc;
+      expect(summe).toMatchObject({ zeilen: 3, mitVerdikt: 1, blockiert: 2, nichtGespielt: 0, keinName: 1 });
+      expect(summe.namen.map((n) => n.name)).toEqual(["fremd.tor", "logEreignis (src/lib/verlauf.js)"]);
+      expect(summe.namen[0]).toMatchObject({ zeilen: 2, mitVerdikt: 1, blockiert: 1 });
+      expect(summe.namen[0].staende).toEqual({ PASS: 1, NICHT_SPIELBAR: 1 });
+      // Et les phrases du banc disent la même chose, ligne pour ligne.
+      expect(g.verwaist.banc.filter((v) => /porte inconnue|ce n'est pas un nom de porte/.test(v)).length).toBe(3);
+      // Le même résumé, calculé à la main sur la même liste.
+      expect(ausserRegisterSumme(liste)).toEqual(summe);
+    } finally {
+      rmSync(sous, { recursive: true, force: true });
+    }
   });
 });

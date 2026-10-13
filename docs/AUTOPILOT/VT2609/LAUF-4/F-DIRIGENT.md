@@ -342,37 +342,52 @@ Ce qui reste est un écart **à un seul sens**, et ce ne sont pas des survivance
 
 **Re-mesuré sur `84acb413c` (train 16) : 7 280 gestes, 7 267 entrées, toujours zéro en trop, et les jamais comparés tombent de 42 à 13** — les treize sont tous du 07.01, source `kontrolle`, tous `passage-ecran-final|<porte>` (`backup.*`, `baustelleCascade.*`, les six `*.mitarbeiterEntfernt`, `dateienRepository.baustelleArchivieren`, `materialRepository.bewegungenLeeren`, `notationRepository.regelnZuruecksetzen`) : les 31 gestes de couverture de K10 ont été comparés entre-temps. **Donc rien à supprimer, et personne à reprendre : la prochaine course du banc les ramasse.** Ce qui se perdrait, en revanche, c'est de relire les classes d'un comparateur sans vérifier d'abord que son nombre d'entrées égale le nombre de gestes du jour — c'est la seule garde, et elle tient en une ligne de code.
 
-## 8. La vérification de la porte 6 : les 226 sont devenus 207, et le plan en applique 221
+## 8. La vérification de la porte 6 : les quatorze lignes nommées, et le récit tranché par la mesure
 
-Vérification demandée après l'application par K11, **contrôle indépendant** : j'ai compté moi-même, élément par élément, sans reprendre le compte de K11. **Hash de vérification : `84acb413c`** (train 16, que cette branche porte exactement — fusion en fast-forward). Je ne touche ni la liste ni sa signature.
+**Hash de vérification : `6bf40715e` (train 23)**, que cette branche porte exactement. La tête `77f29813f` (train 22) qu'on m'avait donnée existe bien — vérifiée par fetch, pas crue sur parole — mais elle était déjà dépassée quand j'ai mesuré. **L'écart est toujours ouvert sur cette tête** : liste signée **207**, plan **221** appliqués, **0** signé non appliqué, **14** appliqués qui ne sont plus signés.
 
-### 8.1 Ce que j'ai compté
+### 8.1 Lequel des deux récits est vrai : mesuré, pas déduit
 
-| Ce qui est compté | Mesure |
+Les deux récits donnaient 14 et demandaient des remèdes opposés. La mesure qui tranche est celle de la **provenance**, et elle est sans ambiguïté :
+
+| Ce qui a été lu | Mesure |
 |---|---|
-| La liste signée (`PORTE-6-AUSSCHLUSS-LISTE.json`) | **207 éléments** — et non 226 : `funktion` 187, `kontrolle` 16, `klausel` 2, `tor` 2 ; mesurée sur 7 279 gestes, 369 morts |
-| Ce que le plan applique (`ausschluesse.angewendet`) | **221 entrées**, aucune en double |
-| Entrées signées **non** appliquées | **0** — chaque élément de la liste courante est bien appliqué |
-| Entrées appliquées **non** signées | **14** : treize `klausel:` (294, 305, 357, 360, 361, 363, 364, 373, 407, 417, 476, 494, 507) et `schirm-p5:navigation` |
-| `nichtAngewendet` | 1 : `ansicht:navigation`, motif « le presse-papiers est un geste du navigateur », grund « élément inconnu » |
+| La liste **au moment exact où K11 a appliqué** (`git show 018d88d47:…`, commit du 13.10 à 00:57) | **222 éléments, `gemessen: 2026-10-13T00:06`** — et **les 14 y sont tous les quatorze** |
+| La liste aujourd'hui | **207 éléments, `gemessen: 2026-10-13T00:49`**, commitée à 02:50 (`ec2b7feb2`, « porte 6 régressée 222 → 207 ») |
+| Les sources internes du plan | `abdeckungErzeugt: 2026-10-12T23:44`, plan commité à 00:57 |
 
-### 8.2 D'où viennent les 14, et de quel côté penche l'écart
+**Donc : le registre a maigri par la vie, et le plan applique l'état qu'il avait sous les yeux quand il a tourné. Il n'a gagné aucune ligne que le registre n'ait jamais eue.** L'histoire complète du registre, version par version : 226 (12.10 21:02 et 21:19, `gemessen` 18:59) → 227 puis 226 (13.10 00:17 et 00:21) → **222** (02:09, `gemessen` 00:06) → **207** (02:50, `gemessen` 00:49).
 
-**La liste a légitimement maigri, et c'est documenté.** Elle est passée de **226 → 222 → 207** en deux lots (`7bb780d16` à 02:09 après le train 8, `ec2b7feb2` à 02:50 après le train 13, tous deux nommés « porte 6 régressée »). **Les 19 départs sont tous inscrits dans son journal `sorties`**, chacun avec sa preuve de sortie — c'est exactement la condition que Wilfrid a attachée à sa délégation : une ligne sort sans nouvelle signature dès qu'un lot rend un geste jouable qui la couvre. Rien à reprocher à la liste ; **en revanche le nombre « 226 » que la coordination cite encore est périmé de 19.**
+L'article payé par K3 cette nuit s'applique mot pour mot : **les deux artefacts ont été produits à 43 minutes d'écart et commités à 1 h 53 d'écart**, et c'est là toute l'explication des quatorze. Il n'y a pas à chercher plus loin, et je ne l'ai pas fait.
 
-**Les 14 appliqués non signés sont 14 des 19 qui sont sortis.** Ils étaient bien dans les 226 signés du 12.10 (vérifié en relisant la version du commit `0a8d30c99`), et ils ont quitté la liste depuis. L'écart penche donc d'un seul côté, et sa nature est précise : **le plan a appliqué la liste de l'ère 226, pas la liste courante à 207.** Ce n'est pas une invention d'exclusions, c'est une entrée périmée — le même défaut que celui du §7, une mesure faite sur un état qui a bougé.
+### 8.2 Les quatorze lignes, une par une
 
-**Pourquoi ce n'est pas un détail comptable.** Un élément n'est sorti de la liste que parce qu'un lot lui a donné un geste jouable. L'exclure quand même **cache un élément couvert derrière une exclusion** : le plan le compte comme écarté alors qu'il a, ou va avoir, sa preuve. C'est l'inverse de ce à quoi sert un registre d'exclusions. Et il y a un second effet, de forme mais lourd : chaque entrée appliquée porte `signiert: { von: "Wilfrid", am: "2026-10-12" }`, **y compris les 14** — le tampon survit donc au registre qui le fondait. Un tampon devrait être lu dans la liste au moment de l'application, jamais recopié.
+Toutes manquent **du même côté : celui de la liste signée** — appliquées par le plan, plus portées par le registre. Toutes étaient dans la liste que K11 a lue. Et toutes sont sorties pour **la même raison, nommée dans le journal `sorties` du 13.10 : « couvert par un geste vivant »**, avec le geste cité.
 
-**Ce que l'application a tout de même gagné**, et il faut le dire : les trous de fonction tombent de **372 à 83** (767 fonctions, 187 exclues, 497 prouvées des deux côtés), et les trous totaux de 3 398 à **3 236**. La porte 6 n'est plus « à moitié » par paresse : elle est à une re-application près.
-
-### 8.3 Ce qui répare, et par qui
-
-| L'écart | Qui le répare | Comment |
+| Ligne | Son motif d'exclusion | Le geste vivant qui l'a fait sortir |
 |---|---|---|
-| 14 appliqués non signés | **K11** | relancer l'application contre la liste **courante** (207), pas contre l'instantané des 226 ; les 14 doivent alors tomber de `angewendet` |
-| Le tampon recopié | **K11** | lire `signiert` dans la liste au moment de l'application |
-| Le nombre « 226 » qui circule | **la coordination** | la liste dit 207, et son journal dit pourquoi |
-| La liste elle-même | **personne d'autre que Wilfrid** | elle est signée par lui ; ni K11, ni la coordination, ni moi ne la modifions |
+| `klausel:294`, `klausel:305`, `klausel:363`, `klausel:364`, `klausel:476` | mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge | `2026-11-29|mitarbeiter|menue-tiroir|375px#v3` |
+| `klausel:357`, `klausel:360`, `klausel:361` | mise en page au téléphone (375 px) : seul l'écran la juge | `2026-11-29|master|tutorial-telefon|375px#v3` |
+| `klausel:373` | la page d'accueil du Tutorial est une feuille du navigateur | `2026-11-29|master|tutorial-start|alle-profile#v3` |
+| `klausel:407`, `klausel:417`, `schirm-p5:navigation` | le rechargement de la page et l'adresse sont des gestes du navigateur | `2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3` |
+| `klausel:494` | mise en page sous 430 px (barre du bas) : seul l'écran la juge | `2026-11-29|mitarbeiter|mobbar|375px#v3` |
+| `klausel:507` | le défilement du doigt et l'overscroll sont des gestes du navigateur sur téléphone | `2026-11-27|mitarbeiter|telefon-scroll|M04#v3` |
 
-Ma vérification se referme dès que `angewendet` compte 207 et cite exactement les 207 de la liste du moment. La condition que j'avais posée hier (re-mesurer la liste sur le Drehbuch courant avant de l'appliquer) **a été tenue** : la liste porte `summe.gesten: 7 279`, donc elle a bien été re-mesurée après les gestes neufs.
+**Je n'ai pas cru ces preuves de sortie : je les ai vérifiées.** Les six gestes cités existent tous dans le Drehbuch de cette tête et sont tous **vivants** — jouables à l'écran, non jouables au banc, ce qui est exactement juste pour des clauses de mise en page et de navigateur, dont leur propre motif dit que « seul l'écran les juge ».
+
+**Et l'arithmétique se referme sans reste** : quinze éléments sont sortis entre 222 et 207 ; le plan en applique quatorze ; le quinzième, `ansicht:navigation`, **K11 l'avait déjà refusé** et il figure dans `nichtAngewendet` avec le motif « élément inconnu ». Rien n'est inexpliqué.
+
+### 8.3 Ce que cela fait au chiffre de couverture, et ce qui répare
+
+Des deux conséquences possibles, **une seule est réalisée, et c'est mesuré** : ce sont des **exclusions fantômes** — quatorze éléments écartés par une liste qui ne les écarte plus. Il n'y a **aucun jeu interdit** : zéro signé non appliqué, donc rien que la liste courante interdise n'est compté comme couvert. Mais les fantômes sont pires que neutres ici : chacun est sorti **parce qu'un geste vivant le couvre**, donc le plan compte comme « exclus » quatorze éléments qui ont un geste jouable. Le chiffre de couverture est faux de quatorze, sans qu'une seule ligne soit rouge.
+
+| Le remède | Qui | Ce qu'il fait |
+|---|---|---|
+| Ré-appliquer depuis le registre courant, à une tête nommée | **K11** (pas moi) | les 14 tombent de `angewendet`, qui doit alors compter **207** |
+| Lire `signiert` dans la liste au moment de l'application | **K11** | aujourd'hui le tampon `{ von: "Wilfrid", am: "2026-10-12" }` est recopié sur les 14, donc il survit au registre qui le fondait |
+| Le nombre « 226 » qui circule encore | **la coordination** | le registre dit 207, et son journal dit pourquoi |
+| La liste elle-même | **Wilfrid seul** | ni K11, ni la coordination, ni moi |
+
+**Mon recomptage (pas ③) viendra après celui de K11 et ne lira pas son compte** : je vérifierai que `angewendet` porte 207 entrées, qu'elles citent exactement les 207 de la liste du moment, que les quatorze ci-dessus en sont absentes, et que la liste et le plan ont été produits par la même tête.
+
+**Où j'ai cherché**, pour qu'une absence ne passe pas pour une preuve : les deux fichiers sur cette tête, les sept versions du registre dans l'historique git, la version exacte que portait l'arbre au commit d'application de K11, le journal `sorties` du registre, et le Drehbuch pour les six gestes couvrants. Je n'ai pas cherché dans les branches non fusionnées : si une version du registre y vit, elle n'entre pas dans ce compte.

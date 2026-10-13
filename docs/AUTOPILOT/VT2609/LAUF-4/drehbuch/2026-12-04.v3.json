@@ -4244,14 +4244,14 @@
       "torOrt": "src/modules/lohn/repository.js:599",
       "knopf": "src/modules/lohn/components/LohnBereich.jsx:1189 « ↩ Freigabe zurücknehmen »",
       "eingabe": {
-        "maId": "m01",
+        "mitarbeiterId": "m01",
         "monat": "2026-11",
         "grund": "Klärung korrigiert, neu berechnen"
       },
       "erwartet": {
         "ergebnis": "refus",
-        "motif": "Der Monat 2026-11 ist geschlossen. Monat wieder öffnen",
-        "motifOrt": "src/modules/lohn/repository.js:441"
+        "motif": "Dieser Lohn ist nicht freigegeben",
+        "motifOrt": "src/modules/lohn/repository.js:606"
       },
       "lesen": [
         {
@@ -4260,7 +4260,7 @@
           "anker": "tr.lm-det",
           "ankerArt": "css",
           "ankerOrt": "src/modules/lohn/components/LohnBereich.jsx:281",
-          "zustand": "freigegeben"
+          "zustand": "nicht freigegeben"
         },
         {
           "profil": "master",

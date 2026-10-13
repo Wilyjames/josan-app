@@ -358,7 +358,11 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       : "autre";
     const parCause = {};
     for (const z of fehler) parCause[cause(z.motif)] = (parCause[cause(z.motif)] || 0) + 1;
-    expect(parCause.autre || 0).toBe(0);
+    // L'ENSEMBLE des causes rencontrées, et non le compte de la fourre-tout :
+    // quand un motif neuf apparaît, le rouge le NOMME au lieu de dire « 0
+    // attendu, 3 obtenu », et c'est tout ce qu'on veut savoir ici.
+    const inconnues = fehler.filter((z) => cause(z.motif) === "autre").map((z) => `${z.id} · ${z.motif}`);
+    expect(inconnues).toEqual([]);
     const schirmTore = (parVerdict.NICHT_SPIELBAR || []).filter((z) => /se joue à l'écran/.test(z.motif)).length;
     console.log(`[LAUF 4 · banc · Drehbuch réel 26.11] ${R.zeilen.length} gestes en ${R.dauer.gesten_ms} ms · `
       + `gestes d'écran ${schirmTore} · `
@@ -471,5 +475,52 @@ describe("LAUF 4 · banc · un nom de porte qui n'en est pas", () => {
     const t = await torAufloesen("sonstigeAntraegeRepository.antragStellen");
     expect(t.datei).toMatch(/antraege\/repository\.js$/);
     expect(typeof t.fn).toBe("function");
+  });
+});
+
+// ------------------------------------------------------------
+//  UNE PREUVE QUI SAIT DIRE SI ELLE EST PÉRIMÉE (13.10.2026)
+// ------------------------------------------------------------
+//  Cinq fenêtres attendaient une question que personne ne pouvait trancher en
+//  LISANT les preuves : « combien de mes lignes de banc sont périmées par
+//  rapport au Drehbuch d'aujourd'hui ? » J'ai pu mesurer la porte, l'acteur et
+//  l'heure, parce que la ligne les portait ; je n'ai PAS pu mesurer l'`eingabe`,
+//  qui est exactement ce que le remède de K4 change. La ligne porte donc
+//  maintenant l'empreinte de ce qui a été JOUÉ, champ par champ, pour qu'on
+//  voie LEQUEL a bougé et non seulement que quelque chose a bougé.
+describe("LAUF 4 · banc · l'empreinte de ce qui a été joué", () => {
+  const geste = () => ({
+    id: "g1", tag: "2026-11-26", uhr: "2026-11-26T08:00", tor: "essaiRepository.schreiben",
+    akteur: { profil: "lohn", konto: "p-rolle-lohn" }, eingabe: { maId: "m01", grund: "essai" },
+  });
+
+  it("① chaque champ joué a son empreinte, et l'ordre des clefs n'en change pas", async () => {
+    const { gesteAbdruck } = await import("../../../scripts/v10/lauf4/banc/spieler.mjs");
+    const a = gesteAbdruck(geste());
+    expect(a.tor).toBe("essaiRepository.schreiben");
+    expect(a.uhr).toBe("2026-11-26T08:00");
+    expect(a.eingabe).toMatch(/^[0-9a-f]{12}$/);
+    expect(a.akteur).toMatch(/^[0-9a-f]{12}$/);
+    // Les mêmes champs dans un autre ORDRE donnent la même empreinte : sinon
+    // un remaniement cosmétique du Drehbuch ferait croire à un changement.
+    const autre = { ...geste(), eingabe: { grund: "essai", maId: "m01" } };
+    expect(gesteAbdruck(autre).eingabe).toBe(a.eingabe);
+  });
+
+  it("② un changement d'eingabe SE VOIT, et lui seul", async () => {
+    const { gesteAbdruck } = await import("../../../scripts/v10/lauf4/banc/spieler.mjs");
+    const a = gesteAbdruck(geste());
+    const b = gesteAbdruck({ ...geste(), eingabe: { maId: "m02", grund: "essai" } });
+    expect(b.eingabe).not.toBe(a.eingabe);
+    // Et les trois autres champs n'ont pas bougé : le relecteur sait OÙ regarder.
+    expect(b.tor).toBe(a.tor);
+    expect(b.akteur).toBe(a.akteur);
+    expect(b.uhr).toBe(a.uhr);
+  });
+
+  it("③ un geste sans eingabe le DIT, au lieu de hacher du vide", async () => {
+    const { gesteAbdruck } = await import("../../../scripts/v10/lauf4/banc/spieler.mjs");
+    const g = geste(); delete g.eingabe;
+    expect(gesteAbdruck(g).eingabe).toBeNull();
   });
 });

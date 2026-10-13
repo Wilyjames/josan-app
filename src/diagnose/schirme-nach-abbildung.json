@@ -943,11 +943,18 @@
      "anker": [
       "datencenter.blick.dokumente"
      ]
+    },
+    {
+     "weg": "DATEN > Datencenter > « Hausbegriffe und Text »",
+     "sicht": "datencenter",
+     "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
+     "anker": [
+      "datencenter.suche.volltext"
+     ]
     }
    ],
    "anker": [
     "datencenter.blicke",
-    "datencenter.suche.volltext",
     "datencenter.suche.stand",
     "datencenter.suche.text-lesen",
     "datencenter.suche.gruende"
@@ -4094,6 +4101,7 @@
      "sicht": "plan",
      "wirt": "src/legacy/App.jsx",
      "anker": [
+      "wochenplan.karte",
       "plan.schicht-detail",
       "wochenplan.zelle.zusatz.detail"
      ]
@@ -5530,6 +5538,7 @@
      "sicht": "plan",
      "wirt": "src/legacy/App.jsx",
      "anker": [
+      "wochenplan.karte",
       "wochenplan.material"
      ]
     }
@@ -5894,6 +5903,7 @@
   "schale-schirm-titel",
   "menue-oeffnen",
   "ma-tabbar",
+  "wochenplan.karte",
   "erfahrung.wirt"
  ]
 }
