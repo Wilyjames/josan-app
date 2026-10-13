@@ -598,7 +598,11 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       const kb = basisFuer(t.porte, { datei: t.datei });
       const kClef = kb.basis ? String(kb.basis.filter[Object.keys(kb.basis.filter)[0]]).replace(/^eq\./, "") : null;
       const kMotif = kollisionMotif(kClef);
-      const istGabarit = (m) => /^Kollision:\s*\{key\}$/.test(String(m || ""));
+      // Toute accolade, pas seulement « {key} » : mesuré le 13.10 par le banc
+      // kontrollen-motif.test.js ⑤, une fiche écrit « Kollision: {clé} » en
+      // français et échappait à la substitution. Le gabarit gardé est
+      // ramené à UNE forme, KOLLISION_GABARIT, pour qu'un seul motif se juge.
+      const istGabarit = (m) => /^Kollision:\s*\{[^}]*\}$/.test(String(m || ""));
       const c = istGabarit(f.cas && f.cas.motif) ? { ...f.cas, motif: kMotif } : f.cas;
       const erw = c.ergebnis === "refus" ? refus(c, `${t.porte}#STALE`) : { ergebnis: "ok" };
       erw.werte = [
