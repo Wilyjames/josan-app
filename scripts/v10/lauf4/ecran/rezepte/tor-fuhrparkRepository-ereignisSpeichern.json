@@ -1,0 +1,44 @@
+{
+  "familie": "tor-fuhrparkRepository-ereignisSpeichern",
+  "schirm": "fzereignis",
+  "braucht": [
+    "fahrzeugId",
+    "typ",
+    "datum",
+    "kosten",
+    "beschreibung"
+  ],
+  "toren": [
+    "fuhrparkRepository.ereignisSpeichern"
+  ],
+  "schritte": [
+    {
+      "klick": "button.btn-ghost:has-text(\"＋ Ereignis\")",
+      "nav": true
+    },
+    {
+      "waehle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Fahrzeug\") .jw-knopf",
+      "wert": "$eingabe.fahrzeugId"
+    },
+    {
+      "waehle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Ereignistyp\") .jw-knopf",
+      "wert": "$eingabe.typ"
+    },
+    {
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Datum\") input[type=\"date\"]",
+      "wert": "$eingabe.datum"
+    },
+    {
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Kosten (€)\") input",
+      "wert": "$eingabe.kosten"
+    },
+    {
+      "fuelle": ".kf-item.blau:has(.fp-form) label.lbl:has-text(\"Beschreibung\") textarea",
+      "wert": "$eingabe.beschreibung"
+    },
+    {
+      "klick": ".kf-item.blau:has(.fp-form) button.fp-einst-btn"
+    }
+  ],
+  "anmerkung": "BROUILLON RETENU (règle 5 bis : le refus #deckung 2026-12-01 kraftstoff à eingabe {basis} tomberait en « exige des valeurs »). Ereignisse (vue fzereignis, EreignisseTab, FuhrparkBereich.jsx:2120) › ＋ Ereignis. Ancres : bouton « ＋ Ereignis » src/modules/fuhrpark/components/FuhrparkBereich.jsx:1641-1642 (ouvre le formulaire, n'écrit rien) ; formulaire .kf-item.blau > .fp-form l.1657-1658 ; JosanWahl Fahrzeug l.1659-1662 (option value = f.id, rendue data-wert : src/modules/gemeinsam/JosanWahl.jsx:216-217) ; JosanWahl Ereignistyp l.1663-1666 (value = typ) ; Datum = DatumFeld, input[type=date] l.1667-1668 (src/components/DatumFeld.jsx:80-86) ; Kosten (€) input number l.1669-1670 ; Beschreibung textarea l.1671-1672 ; Speichern = button.fp-einst-btn du formulaire l.1676 → fp.ereignisSpeichern l.1555 (fpRoh l.2076). Recette de la maison : scripts/v10/schirm/proben/rz-fp-ereignis.schirm.mjs:66-100 (« ＋ Ereignis » de la section, waehlen par étiquette, champs par étiquette exacte). Doute : l'id de eingabe (vt2609-erg-lauf4-*) n'est pas posable à l'écran : l'Ereignis créé reçoit un id neuf."
+}
