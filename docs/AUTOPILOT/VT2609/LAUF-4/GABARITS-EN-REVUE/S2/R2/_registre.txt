@@ -1,0 +1,41 @@
+{
+  "zeitbefundRepository.korrigieren": { "etat": "ecrit" },
+  "lnManagementRepository.neuZuordnen": { "etat": "ecrit" },
+  "lnManagementRepository.ablehnen": { "etat": "ecrit" },
+  "lnManagementRepository.entkoppeln": { "etat": "ecrit" },
+  "lnManagementRepository.alsErhalten": { "etat": "ecrit" },
+  "lnManagementRepository.boxAkzeptieren": { "etat": "ecrit" },
+  "lnManagementRepository.boxNeuZuordnen": { "etat": "ecrit" },
+  "lnManagementRepository.dateiWiederherstellen": { "etat": "ecrit" },
+  "sonstigeAntraegeRepository.genehmigungZuruecknehmen": { "etat": "ecrit" },
+  "sonstigeAntraegeRepository.tauschUmsetzen": { "etat": "ecrit" },
+  "statistikRepository.rechnungZeitraumZuruecksetzen": { "etat": "ecrit" },
+  "dokumentAblage.korrigieren": {
+    "etat": "non", "cause": "i",
+    "note": "eingabe.aenderungen est un TABLEAU de longueur variable ({art,feld,wert}[], 1 à plusieurs entrées selon le geste), chaque entrée visant un champ DIFFÉRENT via input[data-anker=\"lnw-bearbeiten.feld\"][data-feld=\"<feld>\"]. Vérifié dans schritte.mjs : rezept.schritte est une liste FIXE, posée une fois pour toute la famille ; aucune construction « pour chaque élément d'un tableau, un pas » n'existe (grep négatif sur Array.isArray/fuerJede/wiederhole dans schritte.mjs/spielen.mjs/rezepte.mjs). Une recette à N pas fixes ne couvre que les gestes à exactement N aenderungen, et aucun champ de eingabe ne borne N par avance pour choisir laquelle poser. Même famille structurelle que notationRepository.regelnSpeichern (R1) et datencenterRepository.einstellungenSpeichern (W36) : pas une ancre manquante, une forme que le DSL ne sait pas rejouer."
+  },
+  "lnManagementRepository.tankbelegZuordnungFreigeben": {
+    "etat": "non", "cause": "iv",
+    "note": "LnManagementView.jsx:1657-1690 (section TANKBELEGE PRO BAUSTELLENKASTEN, seg=tankbelege) : eingabe={belegId,akteur,basis} ne porte RIEN de ce que la ligne .drow affiche (b.maName, b.belegBetrag, b.note/b.fahrt) — belegId lui-même n'apparaît nulle part à l'écran. Aucun texte ni ancre ne permet de retrouver la bonne ligne parmi plusieurs Tankbelege du même Baustellenkasten."
+  },
+  "notationRepository.schuldEntscheiden": {
+    "etat": "non", "cause": "iv",
+    "note": "StellungnahmeBereich.jsx : la carte Stellungnahme (div.kf-item.rot, key=s.id) n'a pas d'ancre DOM, seul le betreff (absent de eingabe) la nomme ; la ligne SchuldZeile d'un homme (:312-324) n'affiche que son NOM (name) — eingabe ne porte que mitarbeiterId (\"m01\", un id, pas un nom) et aucune ancre/id sur la ligne elle-même. Ni la carte ni la ligne ne sont atteignables depuis eingabe."
+  },
+  "notationRepository.bewertungLoeschen": {
+    "etat": "non", "cause": "iv",
+    "note": "StellungnahmeBereich.jsx:436-487 (NotenPosten) : div.noten-posten-z (key=e.id) sans data-id, scopée en pratique par le NOM du Mitarbeiter porté par la carte parente (absent de eingabe) et par e.quelle/e.delta/e.notiz (absents de eingabe, qui ne porte qu'un bewertungId composite \"bw-vt2609-m05-ln-verspaetung-2026-11-28\" non décomposable par le DSL, et quelleLabel() est une fonction, pas une donnée). Même famille que schuldEntscheiden."
+  },
+  "notationRepository.stellungnahmeLoeschen": {
+    "etat": "non", "cause": "iv",
+    "note": "Carte sans ancre (div.kf-item.rot, key=s.id), seul le betreff visible la nomme — absent de eingabe (qui ne porte que id=\"st-vt2609-b05-2026-11-28\", un composite baustelle+date non reformable en betreff par le DSL) ; plusieurs Stellungnahmen peuvent être ouvertes le même jour (b05/b02), la première n'est pas garantie. Suppression irréversible — pas de retenue possible sans anchor."
+  },
+  "sonstigeAntraegeRepository.antragWiederherstellen": {
+    "etat": "non", "cause": "iv",
+    "note": "SonstigeAntraegeBereich.jsx:316-348 (PapierkorbKarte, PAS AntragKarte) : div.kf-item.grau SANS data-anker (contrairement à AntragKarte voisine, corrigée pour genehmigungZuruecknehmen/tauschUmsetzen) — scopée en pratique par maName(mitarbeiterId) et le libellé TRADUIT du typ, ni l'un ni l'autre présents dans eingabe={id,grund,akteur,rolle,basis} (id est un slug composite \"vt2609-av-m01-vorschuss\", ni une ancre ni un nom affiché)."
+  },
+  "sonstigeAntraegeRepository.checkinBuchen": {
+    "etat": "non", "cause": "iv",
+    "note": "MaSonstigeAntraege.jsx:26-69 (CheckinBlock) : div.kf-item (key=s.ref) sans data-ref, scopée en pratique par s.baustelle (présent dans eingabe, ✓) MAIS plusieurs Schichten de la semaine peuvent partager la même Baustelle à des jours différents (le même Mitarbeiter y travaillant plusieurs jours) — eingabe ne porte que startIso (datetime ISO complet, pas le jour de semaine affiché DAYS[s.tag]) et zuweisungRef (composite non décomposable). Cliquer par Baustelle seule risquerait de pointer le MAUVAIS jour — refus d'un faux vert plutôt qu'une recette ambiguë (même discipline que durchfuehrungRepository.sakraMeldung/kontrolleRepository.setzen)."
+  }
+}

@@ -1,0 +1,202 @@
+{
+ "tor": "lnManagementRepository.boxNeuZuordnen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxNeuZuordnen (src/modules/ln/managementRepository.js:695)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "vonBoxKey": 6,
+  "zielBoxKey": 6,
+  "rec": 6,
+  "akteur": 6,
+  "vonBaustelle": 6,
+  "zielBaustelle": 6,
+  "monat": 6,
+  "zielMonat": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lnb|passage|lnManagementRepository.boxNeuZuordnen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "vonBoxKey": "23.11-29.11.26|2|box",
+   "zielBoxKey": "23.11-29.11.26|3|box",
+   "rec": {
+    "typ": "manuell",
+    "bestaetigt": true,
+    "von": "2026-11-26",
+    "bis": "2026-11-29",
+    "vonD": 3,
+    "bisD": 6,
+    "tage": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "akteur": "Carla Ihde",
+    "baustelle": "VT2609-B03 Karlsruhe"
+   },
+   "akteur": "Carla Ihde",
+   "vonBaustelle": "VT2609-B03 Karlsruhe",
+   "zielBaustelle": "VT2609-B04 Saarbrücken",
+   "monat": "2026-11",
+   "zielMonat": "2026-11",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ln"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le rec de box confirmé qui passe d'une Baustellenbox à une autre (vonBoxKey supprimé, zielBoxKey posé en typ manuell, bestaetigt true) (lnManagementRepository.boxNeuZuordnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lnb|passage|lnManagementRepository.boxNeuZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonBoxKey",
+    "zielBoxKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lnManagementRepository.boxNeuZuordnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonBoxKey",
+    "zielBoxKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lnManagementRepository.boxNeuZuordnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonBoxKey",
+    "zielBoxKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|ohne-r2|lnManagementRepository.boxNeuZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonBoxKey",
+    "zielBoxKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.boxNeuZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonBoxKey",
+    "zielBoxKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.boxNeuZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonBoxKey",
+    "zielBoxKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|lnb|funktion|lnb-box-neu-zuordnen#v3",
+   "rezept": {
+    "familie": "be/lnb-2.mjs",
+    "anker": [
+     "lnb-box-neu-zuordnen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box",
+   "input": "Écran → sélection de la box cible. Porte boxNeuZuordnen({vonBoxKey, zielBoxKey, rec, akteur, vonBaustelle, zielBaustelle, monat, zielMonat}) (managem…",
+   "anker": "lnb-box-neu-zuordnen",
+   "szenario": "BE|lnb|lnb-box-neu-zuordnen"
+  }
+ ]
+}

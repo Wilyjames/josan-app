@@ -1,0 +1,192 @@
+{
+ "tor": "notationRepository.schuldEntscheiden",
+ "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1019)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "mitarbeiterId": 6,
+  "entscheidung": 6,
+  "begruendung": 6,
+  "entschiedenVon": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: notation",
+  "gf: verlauf",
+  "mitarbeiter: glocke",
+  "statistiker: notation",
+  "teamleiter: notation",
+  "einsatzleiter: notation"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|gf|passage|notationRepository.schuldEntscheiden#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "id": "st-vt2609-b05-2026-11-28",
+   "mitarbeiterId": "m01",
+   "entscheidung": "verschuldet",
+   "begruendung": "Warnweste lag im Fahrzeug, Verstoß eingeräumt",
+   "entschiedenVon": "chefin",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:notation"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : la Schuldfrage d'un Mitarbeiter nommé dans une Stellungnahme (verschuldet pose un malus -5, kein_verschulden et offen n'en posent pas) (notationRepository.schuldEntscheiden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|gf|ohne-g0|notationRepository.schuldEntscheiden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "mitarbeiterId",
+    "entscheidung",
+    "begruendung",
+    "entschiedenVon"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|passage|notationRepository.schuldEntscheiden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "mitarbeiterId",
+    "entscheidung",
+    "begruendung",
+    "entschiedenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|notationRepository.schuldEntscheiden#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "mitarbeiterId",
+    "entscheidung",
+    "begruendung",
+    "entschiedenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|teamleiter|veraltet|notationRepository.schuldEntscheiden#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "mitarbeiterId",
+    "entscheidung",
+    "begruendung",
+    "entschiedenVon",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|notationRepository.schuldEntscheiden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "mitarbeiterId",
+    "entscheidung",
+    "begruendung",
+    "entschiedenVon",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-m2|notationRepository.schuldEntscheiden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "mitarbeiterId",
+    "entscheidung",
+    "begruendung",
+    "entschiedenVon",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|gf|funktion|chefin-schuldfrage#v3",
+   "rezept": {
+    "familie": "be/gf-2.mjs",
+    "anker": [
+     "chefin-schuldfrage"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Notation & Stellungnahme › Schuldfrage entscheiden"
+   }
+  },
+  {
+   "id": "2026-12-06|gf|t11-5-schuldfrage|M13#v3",
+   "rezept": {
+    "anker": [
+     "chefin-schuldfrage"
+    ],
+    "schirm": "notation",
+    "schritte": [
+     {
+      "klick": ".st-schuld-akt .btn-ghost.sm",
+      "nav": true
+     },
+     {
+      "fuelle": ".st-schuld-akt .inp.sm.w-kurz",
+      "wert": "$eingabe.grund"
+     },
+     {
+      "klick": ".st-schuld-akt .btn-ghost.sm:nth-of-type(2)"
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m13",
+    "entscheidung": "keine Schuld",
+    "grund": "Ausfall irrtümlich, Durchführung korrigiert"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Notation & Stellungnahme › Schuldfrage entscheiden",
+   "input": "Écran Notation & Stellungnahme → « ⚖ Schuldfrage entscheiden » sur une affaire ouverte. Choix : offen / verschuldet / kein_verschulden ( SCHULD_STATU…",
+   "anker": "chefin-schuldfrage",
+   "szenario": "BE|gf|chefin-schuldfrage"
+  }
+ ]
+}
