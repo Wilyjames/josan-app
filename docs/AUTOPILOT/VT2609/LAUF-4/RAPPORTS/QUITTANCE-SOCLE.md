@@ -1492,3 +1492,55 @@ Le socle était à **`a36b4b89a`** quand j'ai fini, soit **61 commits** après l
 verdict vaut pour `cb9901ea5` et pour rien d'autre. Je ne relance pas : un verdict daté sur une
 tête nommée vaut mieux qu'un verdict couru deux fois — et je viens de payer pour apprendre ce que
 coûte une seconde course.
+
+## 37. Le « rouge d'attente » n'en est pas un, et `ecran-probe` est éteint structurellement
+
+Vérifications faites sur la tête du moment, `2863314ce` (train 33, « K7 générateur garde, M7
+invariant du motif, doctrine, Quittance »), avant d'inscrire une étiquette qu'on m'avait
+demandé de porter dans mes décomptes.
+
+### `kontrollen-motif.test.js` : vert, avec trois essais **sautés** et aucun rouge
+
+On m'annonçait un rouge à étiqueter « ROUGE D'ATTENTE », l'import du banc échouant faute de
+`kollisionMotif` et `KOLLISION_GABARIT`. Mesuré :
+
+- Les deux noms sont bien **absents** de `scripts/` (`git grep` : 0 fichier pour chacun) ;
+  `erzeugeKontrollen` y est. La cause de fond est donc réelle.
+- Mais le banc **ne rougit pas** : joué seul, il rend **2 essais verts, 3 sautés, EXIT 0**.
+- Parce que sa ligne 25 fait un import de **namespace** (`import * as GEN from …`), qui
+  n'échoue pas quand un export manque, et que sa ligne 38 **sonde** l'existence —
+  `const REGEL_DA = typeof GEN.kollisionMotif === "function" && typeof GEN.KOLLISION_GABARIT === "string"` —
+  pour **sauter** les essais concernés : `it.skipIf(!REGEL_DA)(…)`.
+
+**Il n'y a donc rien à étiqueter comme rouge** : dans mes décomptes, ces trois essais se comptent
+dans les **sautés**, pas dans les rouges. Et la forme employée ici est la bonne manière de porter
+une attente : **une sonde `typeof` plus un `skipIf`, plutôt qu'un import nommé qui casse la
+collecte**. Un banc en attente qui rougit bloque la lecture de toute la suite ; un banc en attente
+qui saute déclare son attente sans polluer le verdict. À recommander partout où un banc précède
+son implémentation.
+
+La loi que cette affaire a écrite reste vraie et vaut d'être gardée : **le rayon d'un revert n'est
+pas le fichier qu'il touche** — remettre `kontrollen.mjs` à un état antérieur a retiré des exports
+dont dépendait un banc que le revert ne visait pas.
+
+### `ecran-probe` ③ : éteint, et par la conversion
+
+Le rouge de ma §36 (`expected 111 to be 112`) est **vert** sur cette tête : 5 essais, 0 rouge. Et
+la fermeture est **structurelle**, pas une régénération : le banc ne compare plus un littéral mais
+une **composition** —
+
+```
+expect(r.zaehler.ANKER_OK + (r.zaehler.SKIP || 0)).toBe(r.anzahl)
+```
+
+— avec le commentaire qui dit ce que le total contient (111 `ANKER_OK` et 1 `SKIP`, la cascade de
+l'Austritt qui n'a pas de bouton). C'est exactement le remède recommandé en §33 : comparer des
+ensembles ou des compositions, jamais un nombre figé. Le littéral 112 ne disait pas **laquelle**
+des 112 manquait ; la somme le dit.
+
+### Ce que ces deux vérifications confirment
+
+Un état annoncé se vérifie avant d'être inscrit. Ici, les deux consignes reçues étaient fondées
+**au moment où elles ont été écrites** et dépassées quand je les ai mesurées — c'est la cinquième
+fois cette nuit. Ni l'une ni l'autre n'était fausse : elles étaient datées, et personne ne les
+avait rejouées depuis.
