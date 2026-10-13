@@ -1,0 +1,36 @@
+S2 · W30 · fini
+
+Aucun gabarit écrit dans ce lot — les 12 portes sont toutes bloquées, chacune vérifiée et citée
+ligne-à-ligne dans _registre.txt (pas de "trou à combler" forcé pour gonfler un compte). Aucune
+porte destructrice/irréversible de masse rencontrée — pas de sous-dossier destructeur/.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W30) :
+jouables 3183 -> 3183 ; devenus jouables 0 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+
+12 portes non écrites, avec cause (détail et citations ligne-à-ligne dans _registre.txt) :
+
+unterkunftZahlungRepository (6) — toutes bloquées par le MÊME format d'id composite
+« uz:<id du contrat de X>:<mois> », où la partie contrat est une valeur de remplacement (règle 4)
+ET le mois est fusionné dans le même id sans primitive de split côté DSL :
+- klaerung, korrigieren, loeschen — (ii).
+- erfassen — (ii), AVEC UN SIGNALEMENT DE DANGER : sa variante "monat-zu" teste un paiement fait en
+  décembre pour une échéance de novembre déjà close (bezahltAm et le mois de l'id divergent EXPRÈS).
+  Un gabarit qui viserait la ligne par le mois de bezahltAm plutôt que par celui de l'id obtiendrait
+  "ok" au lieu du refus "mois clos" attendu — même famille de faux vert que
+  unterkunftEntscheidungRepository.entscheidungFesthalten (W29, retiré le 13.10). N'ayant trouvé aucun
+  champ fiable, aucun gabarit n'est écrit.
+- planen — (v), aucun appelant UI (seule planErzeugen, la génération automatique, est câblée à un
+  bouton).
+- planErzeugen — (ii), vertragId de remplacement ; même si résolu, bisMonat est un littéral
+  monthKey(new Date()) côté écran, jamais un champ.
+
+befundRepository (6) :
+- befundAnlegen — (i) formulaire de création trouvé et praticable (titel/besitzerRolle/frist/
+  nachweis/belege/betrag), mais vorherWert/monat viennent de la période COURANTE de l'écran
+  Wirtschaft (PeriodSwitch, flèches ‹/› pas-à-pas SEULEMENT, aucun saut direct) — même famille de
+  blocage que lohnRepository.freigeben (W27).
+- aufgabeTrennen, befundWiedereroeffnen, befundZuruecknehmen — (v) recherche exhaustive : aucun
+  appelant UI pour ces trois portes (Wirtschaft.jsx n'appelle que befundAnlegen, aufgabeVerknuepfen
+  et befundAbschliessen).
+- aufgabeVerknuepfen, befundAbschliessen — (ii) id de remplacement entre { } ; les deux ONT un bouton
+  réel, mais aucun champ lisible pour viser le bon Befund.

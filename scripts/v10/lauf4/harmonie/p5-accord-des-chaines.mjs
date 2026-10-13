@@ -24,6 +24,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+// Le JOUR vient d une seule implementation : .slice(0,10) sur toISOString()
+// normalise au jour UTC et non au jour VECU — faux a 0 h et 1 h locales.
+import { horodatage } from "./paquet-servi.mjs";
 
 const W = resolve(fileURLToPath(import.meta.url), "../../../../..");
 const F = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
@@ -43,7 +46,7 @@ console.log(`### ACCORD DES DEUX ENDROITS · ${(d.schirme || []).length} ecrans`
 if (!constats.length) console.log("  les deux endroits s accordent partout.");
 for (const c of constats) console.log(`  ⚠ ${c.id.padEnd(28)} ${c.quoi}`);
 if (ECRIRE) {
-  d.porte_3.accord_des_deux_endroits = { ...(d.porte_3.accord_des_deux_endroits || {}), verifie_le: new Date().toISOString().slice(0, 10), desaccords_restants: constats.map((c) => `${c.id} : ${c.quoi}`) };
+  d.porte_3.accord_des_deux_endroits = { ...(d.porte_3.accord_des_deux_endroits || {}), verifie_le: horodatage().releve_le, desaccords_restants: constats.map((c) => `${c.id} : ${c.quoi}`) };
   writeFileSync(F, JSON.stringify(d, null, 1) + "\n", "utf8");
   console.log("\nP5-A-OUVRIR.json : le relevé de l accord est écrit");
 }

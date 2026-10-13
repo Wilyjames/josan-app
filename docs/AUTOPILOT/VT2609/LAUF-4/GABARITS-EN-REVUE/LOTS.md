@@ -9,8 +9,17 @@
 | W24, W25, W26 | S2 (claude-sonnet-5) | branche lauf4-cet-gabarits-s2 1f82f9f1 / 97566d5a ; posés par CET c5a22c16e, f316c34cc, 3b837d66d | FAITS, relus, posés |
 | W21, W22, W23 | S2 (réattribués le 13.10 à 02:15 par la coordination) | branche lauf4-cet-gabarits-s2 a5ad9fe9 / 3bdece24 / 347e0ab1 ; 4 posés par CET au paquet 10 | FAITS, relus ; 4 posés, 3 renvoyés |
 | Les 3 renvoyés de W21 à W23 : `zeitbefundRepository.abrechnungNachtragen`, `fahrgemeinschaftRepository.anlegen`, `lohnKlaerungRepository.anlegen` | S2 | branche lauf4-cet-gabarits-s2 29f7631e9 ; posés par CET au paquet 11 | FAITS, relus, posés |
-| W27, W28, W29 | S2 (suivants de la file, décision de la coordination) | — | EN MAIN |
-| W30 à W38, R1, R2, FAM | — | — | NON COMMENCÉS (attribués à S4 à S7, voir l'état des sessions) |
+| W27 | S2 | branche lauf4-cet-gabarits-s2 8bf12e501 ; 3 posés par CET au paquet 12 | FAIT, relu ; 3 posés, 2 renvoyés (senden, archivMitBelegen), 1 écarté (monatArchivieren) |
+| W28 | S2 | branche lauf4-cet-gabarits-s2 06143ccc ; 1 posé par CET au paquet 13 | FAIT, relu ; 1 posé (kettenRepository.vorbereiten), 1 renvoyé (rueckRepository.erinnern) |
+| W29 | S2 | branche lauf4-cet-gabarits-s2 ed3c06689 ; 2 posés par CET au paquet 14 | FAIT, relu ; 2 posés, 1 renvoyé (entscheidungFesthalten) |
+| W30 | S2 | branche lauf4-cet-gabarits-s2 1f62eb8d | FAIT, relu : 0 gabarit, les 12 portes bloquées (causes vérifiées par CET) |
+| W31 | S2 | branche lauf4-cet-gabarits-s2 38339e935 ; 6 posés par CET au paquet 16 | FAIT, relu : 6 gabarits (famille auditMappe), 6 portes bloquées (dokumentregisterZeiger) |
+| W32 | S2 | branche lauf4-cet-gabarits-s2 2d788dfa ; 3 posés par CET au paquet 17 | FAIT, relu : 3 gabarits (bestaetigung), 9 portes bloquées dont bloeckeVerschieben par dessein |
+| Le durcissement de `bestaetigungRepository.wocheBestaetigen` (régler la semaine) | S2 | branche lauf4-cet-gabarits-s2 2b238758 ; posé par CET au paquet 18 | FAIT : la semaine est réglée sur ${eingabe.tag}, 0 geste changé |
+| W33, W34, W35 | S2 (décision de la coordination du 13.10 : « W33 et la suite », sur demande de CET) | — | EN MAIN |
+| W36, W37, W38, puis R1, R2, FAM | S2, dans cet ordre, à la suite de W33-W35 (même décision) | — | ATTRIBUÉS, pas commencés |
+| `lnPostfachRepository.erwartungZuruecknehmen` (hors lot) | — | — | NON ATTRIBUÉE : la SEULE porte de la fenêtre qui n’était dans aucun lot (relevé de CET, 13.10). Bloquée par son eingabe (cause ii), chemin d’écran prouvé par sa sœur : à placer dès que K4 lui donne datum et baustelleKey |
+| Les reprises de W27, W28, W29 | S2 | branche lauf4-cet-gabarits-s2 e9ad9df15, cd604c604 ; 2 posés par CET au paquet 15 | FAITES : senden et erinnern posés ; archivMitBelegen et entscheidungFesthalten retirés par S2 et actés au registre (causes ii et i) |
 
 ## État des SESSIONS
 

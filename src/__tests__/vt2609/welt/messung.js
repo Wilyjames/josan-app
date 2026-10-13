@@ -1223,9 +1223,19 @@ export async function winterGesteMessen(W) {
     isoWoche31: isoWeek(new Date(2026, 11, 31)), erwartet: "la semaine du 28.12.2026 est la 53 : 2026 a cinquante-trois semaines ISO, et la 53 court jusqu'au 03.01.2027." };
 
   // 04.01 · la Verwaltung reprend l'Urlaub de l'année ; le Lohn lit l'AZK du Vormonat.
-  const vorher = ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[m01.id] || null;
+  // 13.10.2026 · UNE VALEUR DE MON ORACLE DÉPENDAIT DU FUSEAU DU COUREUR, et le banc l'a attrapée.
+  // `zugeordnetAm` est écrit par l'app en `new Date().toISOString()` sous l'horloge pilotée : le
+  // même instant rend « 2026-12-15T23:00:00.000Z » sous CET et « 2026-12-16T00:00:00.000Z » sous
+  // UTC, et l'oracle portait le premier. Ce n'était pas une faute de l'app : c'était une faute de
+  // MON relevé, qui figeait un instant UTC là où le fait qui compte est le JOUR de l'attribution.
+  // Re-dériver aurait réécrit la valeur du jour et laissé le piège en place pour le prochain
+  // fuseau. On NORMALISE donc, avec le `isoLokal` de ce fichier, et le jour reste vérifiable.
+  const urlaubOhneInstant = (rec) => (rec && typeof rec === "object"
+    ? { ...rec, zugeordnetAm: rec.zugeordnetAm ? isoLokal(new Date(rec.zugeordnetAm)) : rec.zugeordnetAm }
+    : rec);
+  const vorher = urlaubOhneInstant(((await verwaltungRepository.uebersicht()).urlaubKonto || {})[m01.id] || null);
   const ueb = await alsAkteur(AKTEURE.verwaltung, () => verwaltungRepository.urlaubJahrUebernehmen(m01.id, 2027, AKTEURE.verwaltung.name));
-  const nachher = ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[m01.id] || null;
+  const nachher = urlaubOhneInstant(((await verwaltungRepository.uebersicht()).urlaubKonto || {})[m01.id] || null);
   const reihe = nachweisReihe({ name: ma01.name, sd: W.sd, einsaetze: W.einsaetze, maId: m01.id, monate: MONATE,
     ist: W.ist, merk: W.merk, kategorienVon: (monat) => kats(monat) });
   const azkDez = (reihe.find((x) => x.bereich === "baustelle" && x.kopf && x.kopf.monat === dez) || {}).azk || null;

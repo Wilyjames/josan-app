@@ -1,0 +1,228 @@
+{
+ "tor": "anschlaegeRepository.aendern",
+ "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:144)",
+ "gestenSansRecette": 11,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "titel": 5,
+  "grund": 7,
+  "von": 7,
+  "vonRolle": 7,
+  "gueltigBis": 5,
+  "basis": 7,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "projektmanager: msgs",
+  "master: verlauf",
+  "projektmanager: glocke",
+  "statistiker: msgs",
+  "gf: msgs",
+  "statistiker: lage",
+  "qm: lage",
+  "fahrgemeinschaft: lage",
+  "lnb: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
+  "akteur": {
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager"
+  },
+  "eingabe": {
+   "id": "<id de l'Aushang rendu par erstellen>",
+   "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
+   "gueltigBis": "2026-12-04",
+   "grund": "LAUF 4, essai : Uhrzeit korrigiert",
+   "von": "Ruben Alt",
+   "vonRolle": "projektmanager",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:anschlaege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Ruben Alt : un Aushang déjà publié (titre, texte, cible, validité, pièce jointe) ; les signatures restent, le fond modifié les rend caduques (anschlaegeRepository.aendern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|projektmanager|ohne-g0|anschlaegeRepository.aendern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "titel",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.aendern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "titel",
+    "gueltigBis",
+    "grund",
+    "von",
+    "vonRolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.aendern#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "titel",
+    "gueltigBis",
+    "grund",
+    "von",
+    "vonRolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|anschlaegeRepository.aendern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gueltigBis",
+    "grund",
+    "von",
+    "vonRolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.aendern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "titel",
+    "gueltigBis",
+    "grund",
+    "von",
+    "vonRolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|ohne-r2|anschlaegeRepository.aendern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "titel",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-statistiker-refus-anschlaege#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "pm-aushang-suivi"
+   ]
+  },
+  {
+   "id": "2026-12-01|k10-qm-refus-anschlaege#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "pm-aushang-suivi"
+   ]
+  },
+  {
+   "id": "2026-12-04|k10-fahrgemeinschaft-refus-anschlaege#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "pm-aushang-suivi"
+   ]
+  },
+  {
+   "id": "2026-12-04|projektmanager|ohne-m2|anschlaegeRepository.aendern#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gueltigBis",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-lnb-refus-anschlaege#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "pm-aushang-suivi"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|projektmanager|funktion|pm-aushang-suivi#v3",
+   "rezept": {
+    "familie": "be/projektmanager-2.mjs",
+    "anker": [
+     "pm-aushang-suivi"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "projektmanager",
+   "funktion": "Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern",
+   "input": "Ändern (motif Pflicht) : anschlaegeRepository.aendern(...) (repository.js:143-214) — les signatures RESTENT (elles datent un fait vrai), mais si le F…",
+   "anker": "pm-aushang-suivi",
+   "szenario": "BE|projektmanager|pm-aushang-suivi"
+  }
+ ]
+}

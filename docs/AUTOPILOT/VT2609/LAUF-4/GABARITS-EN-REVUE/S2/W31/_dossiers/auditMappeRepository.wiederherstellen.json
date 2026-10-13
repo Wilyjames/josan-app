@@ -1,0 +1,107 @@
+{
+ "tor": "auditMappeRepository.wiederherstellen",
+ "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "qm: auditmappe",
+  "qm: verlauf",
+  "qm: glocke",
+  "statistiker: auditmappe",
+  "gf: auditmappe"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle",
+  "akteur": {
+   "profil": "qm",
+   "konto": "p-rolle-qm"
+  },
+  "eingabe": {
+   "id": "AM-20261209-0001",
+   "basis": 5
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Qualitätsmanagement : une Audit-Mappe retirée, rétablie (zurueckgezogen remis à null) ; le motif du retrait reste au Verlauf (auditMappeRepository.wiederherstellen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "auditmappe.wiederherstellen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.wiederherstellen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "auditmappe.wiederherstellen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "auditmappe.wiederherstellen"
+   ]
+  },
+  {
+   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.wiederherstellen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "auditmappe.wiederherstellen"
+   ]
+  },
+  {
+   "id": "2026-12-09|gf|veraltet|auditMappeRepository.wiederherstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "auditmappe.wiederherstellen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

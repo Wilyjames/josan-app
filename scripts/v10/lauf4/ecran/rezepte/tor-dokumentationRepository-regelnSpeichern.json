@@ -1,0 +1,12 @@
+{
+  "familie": "tor-dokumentationRepository-regelnSpeichern",
+  "schirm": "dokumentation",
+  "braucht": ["schwellen"],
+  "toren": ["dokumentationRepository.regelnSpeichern"],
+  "schritte": [
+    { "klick": ".dok-regeln summary", "nav": true },
+    { "fuelle": ".dok-regeln label:has-text(\"Leistungsnachweis fehlt nach\") input", "wert": "${eingabe.schwellen.lnTage}" },
+    { "klick": ".dok-regeln button:has-text(\"Schwellen speichern\")" }
+  ],
+  "anmerkung": "src/modules/dokumentation/components/DokumentationBereich.jsx:313-327 : <details className=\"dok-regeln\" open={regelnOffen}> (fermé par défaut, :80) — clic sur summary (natif, pas d'ancre) pour l'ouvrir. src/modules/dokumentation/regeln.js:21 : SCHWELLEN[0] = {id:\"lnTage\", label:\"Leistungsnachweis fehlt nach (Tage)\"} — input number scopé par le label exact (il y a dix seuils possibles, tous avec le même <input className=\"inp\">, aucune ancre propre). Bouton :326 (.btn-prim, \"Schwellen speichern\") → regelnSpeichern() (:219-227) → dokumentationRepository.regelnSpeichern({schwellen:regeln.roh, drole, akteur}). Les 3 variantes ok du dossier (passage/ohne-m2/ohne-r2, toutes du 06.12) ne portent que la clef lnTage dans leur schwellen — DOUTE : si une variante future portait une AUTRE clef (les neuf autres seuils de regeln.js:22-30), ce gabarit ne la remplirait pas (un seul champ visé, pas de boucle générique sur les clefs de eingabe.schwellen). ${eingabe.schwellen.lnTage} plutôt que $eingabe.schwellen.lnTage (note de CET, 13.10) : pruefeSchritte (schritte.mjs:96-107) ne vérifie la présence d'un chemin cité que sous la forme ${} ; la forme $eingabe.x entière échappe à ce contrôle (et braucht:['schwellen'] ne couvre que la clef de tête, pas .lnTage) — une variante future sans lnTage serait comptée jouable puis lèverait au jeu sans l'interpolation."
+}

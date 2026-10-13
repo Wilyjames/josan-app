@@ -1,0 +1,165 @@
+{
+ "tor": "auditMappeRepository.umfangSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "basis": 6,
+  "baustellen": 6,
+  "auswahl": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "qm: auditmappe",
+  "qm: verlauf",
+  "qm: glocke",
+  "statistiker: auditmappe",
+  "gf: auditmappe"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
+  "akteur": {
+   "profil": "qm",
+   "konto": "p-rolle-qm"
+  },
+  "eingabe": {
+   "id": "AM-20261209-0001",
+   "basis": 1,
+   "baustellen": [
+    {
+     "aNummer": "A9001001",
+     "name": "VT2609-B01 Frankfurt",
+     "kunde": "DB InfraGO · RB Mitte",
+     "von": "2026-11-26",
+     "bis": "2026-12-09"
+    },
+    {
+     "aNummer": "A9001002",
+     "name": "VT2609-B02 Mannheim",
+     "kunde": "DB InfraGO · RB Südwest",
+     "von": "2026-11-26",
+     "bis": "2026-12-09"
+    },
+    {
+     "aNummer": "A9001003",
+     "name": "VT2609-B03 Karlsruhe",
+     "kunde": "AVG Karlsruhe",
+     "von": "2026-11-26",
+     "bis": "2026-12-09"
+    }
+   ],
+   "auswahl": {
+    "zeitraum": {
+     "von": "2026-11-26",
+     "bis": "2026-12-09"
+    },
+    "kunde": "",
+    "stichprobe": 2,
+    "graine": "vt2609-audit-1209"
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Qualitätsmanagement : le périmètre d'une Mappe : le tirage des chantiers (échantillon rejouable par sa graine) et la demande (période, client, taille) ; l'écran lit les chantiers du monde et les passe (auditMappeRepository.umfangSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "baustellen",
+    "auswahl"
+   ],
+   "rezeptAnker": [
+    "auditmappe.ziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.umfangSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "baustellen",
+    "auswahl"
+   ],
+   "rezeptAnker": [
+    "auditmappe.ziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "baustellen",
+    "auswahl",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "auditmappe.ziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "baustellen",
+    "auswahl"
+   ],
+   "rezeptAnker": [
+    "auditmappe.ziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "baustellen",
+    "auswahl"
+   ],
+   "rezeptAnker": [
+    "auditmappe.ziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.umfangSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "baustellen",
+    "auswahl"
+   ],
+   "rezeptAnker": [
+    "auditmappe.ziehen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

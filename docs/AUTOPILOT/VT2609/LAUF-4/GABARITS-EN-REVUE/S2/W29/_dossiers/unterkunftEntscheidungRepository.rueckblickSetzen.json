@@ -1,0 +1,170 @@
+{
+ "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:1687)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "wieder": 7,
+  "notiz": 7,
+  "istUnterkunftEuro": 7,
+  "akteur": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
+   "wieder": true,
+   "notiz": "Pension gut, Preis wie Angebot",
+   "istUnterkunftEuro": 540,
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_entscheidungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : le retour de fin de séjour sur une décision de logement (wieder oui ou non, remarque, coût réel) (unterkunftEntscheidungRepository.rueckblickSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wieder",
+    "notiz",
+    "istUnterkunftEuro",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.rueckblick.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wieder",
+    "notiz",
+    "istUnterkunftEuro",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.rueckblick.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-07|qm|falscher-akteur|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wieder",
+    "notiz",
+    "istUnterkunftEuro",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.rueckblick.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-07|gf|veraltet|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wieder",
+    "notiz",
+    "istUnterkunftEuro",
+    "akteur",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.rueckblick.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wieder",
+    "notiz",
+    "istUnterkunftEuro",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.rueckblick.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wieder",
+    "notiz",
+    "istUnterkunftEuro",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.rueckblick.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wieder",
+    "notiz",
+    "istUnterkunftEuro",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.rueckblick.speichern"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

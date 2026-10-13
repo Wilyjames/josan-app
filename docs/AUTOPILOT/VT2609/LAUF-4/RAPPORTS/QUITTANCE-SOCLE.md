@@ -1391,3 +1391,283 @@ La nuit en a produit trois, et elles coûtent chacune du temps de diagnostic :
 
 Les trois se corrigent de la même façon : faire dire au nom, au titre ou au libellé **ce qui est
 réellement comparé**.
+
+## 35. Une course jetée, et pourquoi : deux lois que je n'avais pas tirées de mon propre constat
+
+Avant la quittance 16, la faute qui l'a précédée, écrite ici parce qu'un relevé qui ne porte que
+les réussites de son auteur n'est pas un relevé.
+
+J'ai cru une course perdue — à l'instant où j'ai regardé, `HEAD` paraissait ailleurs et mon
+fichier de log était vide — et j'ai relancé. **Les deux courses ont tourné en parallèle sur le
+même arbre.** La première s'est terminée après la seconde, et la durée l'a trahie : **1 753,97 s
+au lieu des ~790 s habituelles**, le doublement exact de deux suites qui se disputent la machine.
+
+J'ai jeté ce verdict au lieu de le nuancer, et la course unique qui a suivi prouve que c'était
+juste :
+
+| | Double course (jetée) | Course unique (`q17`) |
+| --- | --- | --- |
+| Durée | 1 753,97 s | **913,22 s** |
+| « Failed Suites » | **3** (`v10.be-schluss`, `v10.be-semoire`, `wortlaut-263`) | **0** |
+| Essais rouges | 4 | **2** |
+
+**La concurrence a donc fabriqué trois suites en échec et deux essais rouges.** Un verdict
+nuancé aurait fait circuler ces cinq faux, et personne n'aurait su quelle moitié croire.
+
+### Les deux lois
+
+1. **Un instrument non neutre interdit la concurrence**, pas seulement l'arbre sale au départ.
+   J'avais écrit en §31 que `vitest` réécrit six instantanés versionnés et que c'est la raison
+   profonde de la règle de l'arbre propre — sans en tirer qu'on ne lance jamais deux fois le même
+   instrument sur le même arbre. Mon contrôle « arbre à 0 modif avant le départ » ne protège de
+   rien si une seconde course démarre après lui. Le contrôle qui manquait est **« aucun coureur
+   ne tourne »**, vérifié sur les processus.
+2. **Un log vide ne prouve pas une course morte.** Le reporter `dot` n'écrit rien pendant les
+   phases de setup : j'ai vu 20 secondes sans une ligne alors que le coureur était vivant. Un
+   coureur se constate sur ses **processus**, jamais sur son log.
+
+Et une troisième, qui est la raison pour laquelle cette page existe : **un chiffre qui a l'air
+d'un progrès est le plus dangereux, parce que personne ne le conteste.** La double course rendait
+3 fichiers / 4 essais rouges contre 6 / 11 au train 15 : elle avait l'air d'une bonne nouvelle.
+C'est ce qui m'a fait regarder la durée.
+
+## 36. Quittance 16 — tête `cb9901ea5` (train 24), course unique
+
+Hash nommé au signal (`77f29813f`) périmé de 32 commits : tête réelle vérifiée par fetch,
+`cb9901ea5` (train 24, 06:51:17), `rev-list --count` → 0 au départ, train 22 contenu.
+`EXIT_CI=0`, `EXIT_BUILD=0` lus sur la commande. Arbre à 0 modif. **Aucun autre coureur**
+(vérifié sur les processus). Départ 07:31:27, 913,22 s.
+
+| Mesure | Train 15 (`c0029a2b4`) | Train 24 (`cb9901ea5`) |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 6 | **2** |
+| Essais rouges | 11 | **2** |
+| Essais verts | 31 607 | **31 630** (9 sautés, 31 641) |
+| `src/__tests__/lauf4` | 908 essais, 10 rouges | **917 essais (84 fichiers), 1 rouge** |
+
+**De onze essais rouges à deux.** Pente du périmètre : 634, 728, 853, 890, 908, 917.
+
+### Neuf fermetures en 186 commits
+
+`ecran-p5` ①, `kontrollen` ①, les cinq `konversion-8-14` ②, `woche3` ⑨ et les deux essais du
+gardien ④ du Cockpit sont éteints. La nature, mesurée sur les commits de la plage :
+
+- Les jours **ont été régénérés**, et par un geste qui a l'air structurel : `3f893c824`,
+  « torOrt posé sur chaque geste ». Si le `torOrt` est désormais produit par le générateur et non
+  recopié, la famille « ancre de ligne » sort pour de bon — c'est le traitement que je
+  recommandais, appliqué à la source plutôt qu'au banc.
+- Les bancs **ont aussi bougé** (merges K4 et K7, et `cc6fcbd05` « cinq fermées, et deux causes
+  communes que le décompte par porte cachait »), et `woche3` compte maintenant 18 comparaisons
+  d'ensembles. Je ne peux pas attribuer chaque fermeture à l'un ou à l'autre sans ouvrir chaque
+  banc : **les deux moitiés ont été faites dans la même plage**, ce qui est précisément ce que la
+  règle du geste unique demandait.
+
+### Les deux rouges
+
+**`gate-sweep` — sixième tête, inchangé au caractère près.** Les trois mêmes entrées, aux mêmes
+lignes : `BEWEIS-BANC-2026-11-29.jsonl:316` et `2026-11-30.jsonl:606` pour les citations mal
+formées `logEreignis (src/lib/verlauf.js)`, et `2026-11-30.jsonl:78` pour la porte inconnue
+`antrag.auNachreichen`. Six têtes sans bouger : ce n'est plus une dette, c'est un invariant du
+socle tant que la validation de forme n'entre pas dans le générateur et que le registre ne tranche
+pas sur `auNachreichen`.
+
+**`lauf4/ecran-probe.test.js` ③ — nouveau, et c'est un littéral.** « un jour entier se traverse,
+la garde réseau est posée, et rien ne sort » : `expected 111 to be 112`. Le banc existait au
+train 15 avec **5 essais et 0 rouge** (rapport JSON), il est donc entré dans les 186 commits.
+Reproduit **seul sur arbre propre** : 1 rouge sur 5. Un écart d'une unité sur un compte attendu
+— la famille des compteurs, celle que le train 9 avait fermée une première fois.
+
+### L'article des deux liens, appliqué à cette suite
+
+Plusieurs de mes bancs ne lisent pas le code : ils relisent des artefacts, et ces artefacts ont
+un **producteur daté**. Sur cette tête, `gate-sweep` relit les `BEWEIS-BANC-*.jsonl`, et mon
+verdict porte donc sur ces preuves, non sur le code d'aujourd'hui. C'est pourquoi il faut lire
+« `gate-sweep` rouge » comme « les preuves produites à telle date ne passent pas la loi
+d'aujourd'hui », et non comme « l'app est cassée ».
+
+### Ce que cette quittance ne couvre pas
+
+Le socle était à **`a36b4b89a`** quand j'ai fini, soit **61 commits** après la tête mesurée. Ce
+verdict vaut pour `cb9901ea5` et pour rien d'autre. Je ne relance pas : un verdict daté sur une
+tête nommée vaut mieux qu'un verdict couru deux fois — et je viens de payer pour apprendre ce que
+coûte une seconde course.
+
+## 37. Le « rouge d'attente » n'en est pas un, et `ecran-probe` est éteint structurellement
+
+Vérifications faites sur la tête du moment, `2863314ce` (train 33, « K7 générateur garde, M7
+invariant du motif, doctrine, Quittance »), avant d'inscrire une étiquette qu'on m'avait
+demandé de porter dans mes décomptes.
+
+### `kontrollen-motif.test.js` : vert, avec trois essais **sautés** et aucun rouge
+
+On m'annonçait un rouge à étiqueter « ROUGE D'ATTENTE », l'import du banc échouant faute de
+`kollisionMotif` et `KOLLISION_GABARIT`. Mesuré :
+
+- Les deux noms sont bien **absents** de `scripts/` (`git grep` : 0 fichier pour chacun) ;
+  `erzeugeKontrollen` y est. La cause de fond est donc réelle.
+- Mais le banc **ne rougit pas** : joué seul, il rend **2 essais verts, 3 sautés, EXIT 0**.
+- Parce que sa ligne 25 fait un import de **namespace** (`import * as GEN from …`), qui
+  n'échoue pas quand un export manque, et que sa ligne 38 **sonde** l'existence —
+  `const REGEL_DA = typeof GEN.kollisionMotif === "function" && typeof GEN.KOLLISION_GABARIT === "string"` —
+  pour **sauter** les essais concernés : `it.skipIf(!REGEL_DA)(…)`.
+
+**Il n'y a donc rien à étiqueter comme rouge** : dans mes décomptes, ces trois essais se comptent
+dans les **sautés**, pas dans les rouges. Et la forme employée ici est la bonne manière de porter
+une attente : **une sonde `typeof` plus un `skipIf`, plutôt qu'un import nommé qui casse la
+collecte**. Un banc en attente qui rougit bloque la lecture de toute la suite ; un banc en attente
+qui saute déclare son attente sans polluer le verdict. À recommander partout où un banc précède
+son implémentation.
+
+La loi que cette affaire a écrite reste vraie et vaut d'être gardée : **le rayon d'un revert n'est
+pas le fichier qu'il touche** — remettre `kontrollen.mjs` à un état antérieur a retiré des exports
+dont dépendait un banc que le revert ne visait pas.
+
+### `ecran-probe` ③ : éteint, et par la conversion
+
+Le rouge de ma §36 (`expected 111 to be 112`) est **vert** sur cette tête : 5 essais, 0 rouge. Et
+la fermeture est **structurelle**, pas une régénération : le banc ne compare plus un littéral mais
+une **composition** —
+
+```
+expect(r.zaehler.ANKER_OK + (r.zaehler.SKIP || 0)).toBe(r.anzahl)
+```
+
+— avec le commentaire qui dit ce que le total contient (111 `ANKER_OK` et 1 `SKIP`, la cascade de
+l'Austritt qui n'a pas de bouton). C'est exactement le remède recommandé en §33 : comparer des
+ensembles ou des compositions, jamais un nombre figé. Le littéral 112 ne disait pas **laquelle**
+des 112 manquait ; la somme le dit.
+
+### Ce que ces deux vérifications confirment
+
+Un état annoncé se vérifie avant d'être inscrit. Ici, les deux consignes reçues étaient fondées
+**au moment où elles ont été écrites** et dépassées quand je les ai mesurées — c'est la cinquième
+fois cette nuit. Ni l'une ni l'autre n'était fausse : elles étaient datées, et personne ne les
+avait rejouées depuis.
+
+## 38. Quittance 17 — tête `d3e1828ec` (train 35) : **EXIT 0, le socle est vert**
+
+Les trois lois appliquées dans l'ordre avant le départ : **aucun coureur** (liste des processus
+`node .bin/vitest` vide, puis 0 juste avant le lancement) ; **tête par fetch** et non par le hash
+reçu — `981c50234` avait 26 commits derrière lui ; `EXIT_CI=0` et `EXIT_BUILD=0` lus sur la
+commande ; arbre à **0 modif**. Course unique, départ 08:24:30, 935,76 s.
+
+| Mesure | Train 24 (`cb9901ea5`) | Train 35 (`d3e1828ec`) |
+| --- | --- | --- |
+| EXIT | 1 | **0** |
+| Fichiers | 2 rouges, 2253 verts, 3 sautés | **0 rouge, 2259 verts, 3 sautés** (2262) |
+| Essais | 2 rouges, 31 630 verts, 9 sautés | **0 rouge, 31 667 verts, 12 sautés** (31 679) |
+| `src/__tests__/lauf4` | 917 essais, 1 rouge | **954 essais (88 fichiers), 0 rouge, 4 sautés** |
+
+**Aucun fichier rouge, aucun essai rouge.** C'est la deuxième fois que le socle rend EXIT 0 — la
+première était la §15 sur `77c7f4acf` — et cette fois après trente-cinq trains. Pente du
+périmètre : 634, 728, 853, 890, 908, 917, **954**.
+
+### Les deux rouges de la §36 sont fermés, et `gate-sweep` avec eux
+
+`gate-sweep` était rouge **sur six têtes consécutives** et je l'avais appelé un invariant du
+socle. Il est vert ici : la validation de forme et le crible du registre sont arrivés. Et
+`ecran-probe` ③ est fermé par conversion (§37).
+
+### Les trois bancs neufs ont **réellement joué** — aucun vert vide
+
+L'avertissement reçu était juste et méritait une vérification nominative : un banc dont tous les
+essais sautent se lit comme un vert dans un décompte de **fichiers** et comme rien du tout dans
+un décompte d'**essais**. Mesuré, essai par essai :
+
+| Banc neuf | Essais | Verts | Rouges | Sautés |
+| --- | --- | --- | --- | --- |
+| `lauf4/invariant-refus-motif-plein.test.js` (M7) | 3 | **3** | 0 | **0** |
+| `lauf4/imports-pass.test.js` (garde d'imports, M7) | 5 | **5** | 0 | **0** |
+| `lauf4/kontrollen-motif.test.js` (K7) | 5 | 2 | 0 | **3** |
+
+Les deux gardes de M7 ont donc joué pleinement. Le troisième saute trois essais en attente des
+exports `kollisionMotif` et `KOLLISION_GABARIT`, par la forme propre décrite en §37 — et ces
+trois sautés expliquent exactement l'écart du total de la suite, passé de 9 à **12 sautés**.
+
+### Ce que ce vert ne dit pas
+
+- Il porte sur **`d3e1828ec`** et sur rien d'autre. À la fin de la course, le socle avait déjà
+  avancé : le socle était à `24c579ff1`, soit **29 commits** après la tête mesurée. Je ne relance pas.
+  Relevé une dernière fois au moment d'annoncer cette quittance : le socle est à `f9a194715`, soit
+  **47 commits** après la tête mesurée. La distance grandit, et c'est un fait, pas un verdict : un
+  EXIT 0 sur `d3e1828ec` reste vrai pour `d3e1828ec` et ne quittance pas `f9a194715`. Ce qui a bougé
+  depuis n'a pas été joué ici — je ne le déclare ni vert ni rouge.
+- Les **12 essais sautés** ne sont pas des essais verts : trois attendent K4, les neuf autres
+  étaient déjà sautés aux quittances précédentes.
+- Et le vert d'un banc ne garantit pas que le banc **mesure** quelque chose. Les deux gardes
+  neuves ont joué, c'est mesuré ; mais quatre outils ont rendu cette nuit un vert qui ne prouvait
+  rien, dont l'un en ignorant son propre fichier. Un vert se lit avec le nombre d'essais qui ont
+  tourné, jamais seul — c'est la raison pour laquelle je compte fichiers **et** essais depuis la
+  §27.
+
+## 39. Le hash servi a changé en production : mesuré sans relancer, et il ne touche rien
+
+L'adjointe 2 m'a prévenue d'un déploiement et a posé une condition, pas une affirmation :
+**« si une partie de ta suite mesure contre la production, le hash servi a changé :
+`index-DCb53e2L` → `index-Cgvdd2QC` »**. Un « si » est une question mesurable, et celle-là se
+mesure sans une seule seconde de suite — par lecture, pas par course. Voici la mesure.
+
+### La mesure, en trois recherches
+
+| Question | Mesure | Résultat |
+| --- | --- | --- |
+| Le hash servi est-il figé quelque part ? | `grep -rn "DCb53e2L\|Cgvdd2QC"` sur tout le dépôt hors `.git` | **0 occurrence** |
+| Combien de noms de paquet hachés dans le code source ? | `grep -rn "index-[A-Za-z0-9_-]{8}"` sur `src` + `scripts` | **155 occurrences** |
+| Lesquelles sont des affirmations, lesquelles des souvenirs ? | tri commentaire / code, occurrence par occurrence | **126 en commentaire, 29 en code** |
+
+Et les 29 occurrences en code, lues une par une, sont **toutes des hashs inventés ou locaux** :
+`CkM0vqUb`, `ZZZZZZZZ`, `Ck7wLFGv`, `D5j_lkT-`, `B5qs7fIN`, `AltAlt01` / `NeuNeu02`,
+`Neu7aBcD` / `CHFQuPkj`, `DhlQMt9P`, `Bc8aVToH`, `index-DOUBLURE`. Aucune n'est le hash servi.
+
+**Donc : le changement de hash en production ne peut rougir aucun banc de ma suite.** Ce n'est pas
+une prévision, c'est une absence mesurée — on ne casse pas une valeur qui n'est inscrite nulle part.
+
+### Pourquoi ma suite ne mesure pas « contre la production »
+
+Mieux que « elle ne la touche pas » : à trois endroits au moins, elle mesure **qu'on ne la touche
+jamais**. L'hôte de production y est présent comme un interdit à vérifier, pas comme une cible :
+
+- `agenten-11-09-rezept-pruefungsschein-funktion.test.js:560` —
+  `expect(REZEPT, "jamais la production").not.toContain("josan-cockpit.de")`
+- `lauf4/ecran-kopie.test.js:56` — `expect(hostErlaubt("josan-cockpit.de")).toBe(false)`
+- `lauf4/ecran-verbot.test.js:27` — `basisAnfrage(…, "https://josan-cockpit.de", …)` doit **jeter**
+
+Une suite dont l'hôte de production n'apparaît que du côté des refus est une suite qu'un
+déploiement ne déplace pas. C'est la raison de fond du résultat ci-dessus, pas une chance.
+
+### La loi : un hash en commentaire est une provenance, un hash dans une assertion est une dette
+
+Les 126 occurrences en commentaire datent des faits — « MESURÉ EN PRODUCTION le 20.08
+(chunk `index-B2n9kXbV.js`) ». Elles ne peuvent pas rougir : elles disent **où et quand** une mesure
+a été prise, ce qui est exactement la consigne des affirmations datées appliquée au code source.
+
+Les hashs en code, eux, seraient une dette **s'ils étaient le hash réel** : il faudrait les
+réécrire à chaque déploiement, et entre deux réécritures le banc mesurerait le passé en prétendant
+mesurer le présent. Le dépôt a évité ça sans que personne l'écrive comme règle, et le meilleur
+exemple est `v10.be-tl-ln-anfordern.test.js` : il mesure précisément l'écart « le paquet exécuté
+par la page diffère du paquet construit » — le mécanisme le plus dépendant des hashs qui soit — et
+il le mesure avec `AltAlt01` et `NeuNeu02`, deux noms qui n'existeront jamais en production.
+**Un banc qui éprouve un mécanisme de hash avec des hashs inventés survit à tous les déploiements ;
+le même banc figé sur le hash servi se paie à chaque déploiement.** À écrire comme règle.
+
+### Ce que je n'ai pas mesuré, et qui n'est donc pas de moi
+
+Le déploiement lui-même — commit `9c1ac9405`, les deux mondes sur `index-Cgvdd2QC.js`, banc témoin
+6/6 vert, vérification post-déploiement à 06:42:52Z au-delà du délai du service worker — est la
+mesure de **l'adjointe 2**, rapportée ici, pas rejouée par moi. Je l'inscris sous son nom. Ce que je
+quittance de cette affaire est une seule chose, et elle est entièrement de mon côté : **le hash
+servi n'est inscrit nulle part dans la suite.**
+
+### Le prochain point de mesure est nommé, pour la première fois
+
+Dix-sept quittances ont été déclenchées par un signal : une tête annoncée, un rouge à imputer, un
+doute. La dix-huitième a une **condition**, posée par l'adjointe 2 et que je signe : **quand K4 aura
+rendu son générateur et sa sortie, et quand K2 aura rejoué le banc.** Sa raison est une mesure, pas
+un confort : le socle prend un train toutes les dix minutes, j'ai relevé 29 commits d'écart à la fin
+de ma course et 47 vingt minutes plus tard, et une course coûte 935,76 s — **une quittance par train
+serait périmée avant d'être écrite.** Mesurer sur demande à un point stable vaut mieux que mesurer
+souvent ; et le dire d'avance vaut mieux que l'expliquer après.
+
+En attendant ce point, je ne relance pas, et les trois sautés de `kontrollen-motif` restent la
+mesure de ce qui manque : le banc attend K4 sans rougir, et personne ne l'a supprimé ni neutralisé.

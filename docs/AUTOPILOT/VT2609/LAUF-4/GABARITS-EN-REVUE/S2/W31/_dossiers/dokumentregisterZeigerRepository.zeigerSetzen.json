@@ -1,0 +1,144 @@
+{
+ "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:348)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "eingabe": 5,
+  "von": 5,
+  "jetzt": 5,
+  "grund": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: datencenter",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "master: glocke",
+  "statistiker: datencenter",
+  "gf: datencenter",
+  "lnb: datencenter"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "eingabe": {
+    "wurzel": "dr:q:re:RE-VT2609-9001",
+    "ziel": {
+     "art": "kasten",
+     "id": "VT2609-B01"
+    },
+    "rolle": "weistNach",
+    "herkunft": "vorschlag"
+   },
+   "von": "Wilfrid Nya",
+   "jetzt": "2026-12-04T08:55:00.000Z",
+   "grund": "",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentregister_zeiger"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : pose un rattachement (Zeiger) d'une fiche vers un objet ; une proposition de l'app (herkunft « vorschlag ») n'est pas confirmée et fait sonner la question (dokumentregisterZeigerRepository.zeigerSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "eingabe",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlaege.suchen"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "eingabe",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlaege.suchen"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "eingabe",
+    "von",
+    "jetzt",
+    "grund",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlaege.suchen"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "eingabe",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlaege.suchen"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "eingabe",
+    "von",
+    "jetzt",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.vorschlaege.suchen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

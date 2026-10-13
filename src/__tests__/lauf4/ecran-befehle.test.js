@@ -20,8 +20,9 @@
 //       nommer sa porte.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   BLINDE_BEFEHLE, BLINDE_ANKER, TABELLEN, blinderBefehl, istBlinderAnker, blindName, blindGrund,
   mechanismusMessen, tabellenMessen, MECHANISMUS_DATEI,
@@ -32,6 +33,9 @@ import { pruefeGesteAmSchirm, pruefeFenster } from "../../../scripts/v10/lauf4/e
 import { katalogLesen, rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
+
+const BANCS = dirname(fileURLToPath(import.meta.url));
+
 
 const seite = async (anker) => {
   const browser = new FakeBrowser({ szenen: { "p-rolle-teamleiter": neueSzene({ anker }) } });
@@ -367,6 +371,93 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     // un bouton reste un bouton : rien de tout cela ne s'applique
     const knopf = await seite({ "df-volet-zeit": [{ tag: "button" }] });
     expect(await klicken(knopf, "df-volet-zeit", { timeoutMs: 300 })).toEqual({ ok: true, art: "klick" });
+  });
+
+  it("⑮ LA GARDE DE LA FAMILLE : aucun de mes bancs ne chiffre un corpus en littéral", () => {
+    // LOI ÉTABLIE PAR MON PROPRE ROUGE, le 13.10. La famille des compteurs en
+    // dur a été déclarée close deux fois, et un compteur neuf est quand même
+    // apparu : `ecran-probe` ③ exigeait « tout est vert » et a rougi par
+    // « expected 111 to be 112 » quand un autre lot a écarté un geste. Les
+    // trois étages avaient été appliqués comme des CONVERSIONS et jamais posés
+    // comme une GARDE, donc rien n'empêchait le suivant.
+    //
+    // CETTE GARDE EST LA QUATRIÈME COLONNE, CALCULÉE : ce qui périme n'est pas
+    // le nombre GRAND, c'est le nombre dont l'ENTRÉE est lue DEHORS. Une
+    // épreuve qui lit le Drehbuch, l'inventaire de l'app ou le juge, et qui
+    // compare le résultat à un littéral, se recalibrera à chaque train. Une
+    // épreuve qui calcule sur un gabarit écrit dans sa propre ligne ne périme
+    // jamais, quelle que soit la valeur. La garde ne couvre que MES fichiers ;
+    // la famille entière est chez M7.
+    // CE QUI COMPTE COMME « LU DEHORS » : un lecteur qui va chercher le dépôt
+    // LUI-MÊME. `pruefeFenster(dir)` à qui l'on donne un dossier temporaire lit
+    // un gabarit écrit par le banc, pas le corpus : il ne compte pas. La
+    // différence est l'argument, et elle se voit sur la ligne.
+    const LESER = /\b(liesDrehbuch|inventarLesen|katalogLesen|p5TuerenLesen|tabellenMessen|probeTag|probeFenster|leseplanBauen)\s*\(\s*(\)|\{|undefined)/;
+    const LESER_FENSTER = /\bpruefeFenster\s*\(\s*(\)|undefined)/;
+    // ZÉRO ET UN SONT DES LOIS, et la maison les laisse en place : « aucune
+    // faute », « exactement un résultat ». Seuls deux et au-delà chiffrent.
+    const ZAHL = /\b(toBe|toEqual|toHaveLength)\(\s*-?(\d{2,}|[2-9])\b/;
+    const scan = (datei, inhalt) => {
+      const fautes = [];
+      const zeilen = inhalt.split("\n");
+      let imBlock = false, draussen = [], blockZeile = 0;
+      for (const [i, z] of zeilen.entries()) {
+        const code = z.replace(/\/\/.*$/, "");
+        if (/^\s*it\(/.test(code)) { imBlock = true; draussen = []; blockZeile = i + 1; }
+        if (!imBlock) continue;
+        // LE NOM que ce lecteur a nourri : sans lui on accuserait toute
+        // l'épreuve, et une épreuve mélange un corpus et des gabarits.
+        if (LESER.test(code) || LESER_FENSTER.test(code)) {
+          const m = /(?:const|let|var)\s*(?:\{([^}]*)\}|([A-Za-z_$][\w$]*))\s*=/.exec(code);
+          if (m) for (const nom of (m[1] || m[2]).split(",")) {
+            const n2 = nom.split(":").pop().trim();
+            if (n2) draussen.push(n2);
+          }
+        }
+        // UNE ASSERTION COMMENCE SA LIGNE, dans la maison : cela écarte une
+        // ligne de texte qui CITE une assertion (le gabarit de synthèse
+        // ci-dessous en est une), sans rien exempter d'un vrai code.
+        if (!/^\s*expect\(/.test(code)) continue;
+        if (!draussen.length || !ZAHL.test(code)) continue;
+        if (!draussen.some((nom) => new RegExp(`\\b${nom.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(code))) continue;
+        fautes.push(`${datei}:${i + 1} (épreuve ouverte l. ${blockZeile}) : ${code.trim().slice(0, 110)}`);
+      }
+      return fautes;
+    };
+
+    // ① LA GARDE EST ELLE-MÊME VÉRIFIÉE : une garde qui ne garde rien est pire
+    // qu'aucune garde, parce qu'elle rassure. Sur un texte de synthèse qui
+    // porte exactement la faute, elle la NOMME ; et elle laisse passer les
+    // deux formes qui ne périment pas.
+    const faux = [
+      'it("x", () => {',
+      "  const { gesten } = liesDrehbuch();",
+      "  expect(gesten.length).toBe(7281);",
+      "});",
+      'it("y", () => {',
+      "  const dir = mkdtempSync(x);",
+      "  const r = pruefeFenster(dir);",
+      "  expect(r.anzahl).toBe(2);",
+      "  expect(zahlLesen(\"1.234,56\")).toBe(1234.56);",
+      "});",
+      'it("z", () => {',
+      "  const { gesten } = liesDrehbuch();",
+      "  expect(gesten.filter((g) => g.faux)).toHaveLength(0);",
+      "});",
+    ].join("\n");
+    const trouve = scan("synthese.test.js", faux);
+    expect(trouve).toHaveLength(1);
+    expect(trouve[0]).toMatch(/synthese\.test\.js:3 .*expect\(gesten\.length\)\.toBe\(7281\)/);
+
+    // ② ET SUR MES PROPRES FICHIERS, elle doit être muette. Elle ne l'a pas été
+    // la première fois : elle a trouvé que ma conversion de `ecran-schirmnamen`
+    // avait été DÉFAITE PAR UNE FUSION, le socle ayant continué de recalibrer
+    // ces mêmes lignes aux trains 3, 9, 11, 14 et 20. Git a préféré le côté
+    // qui changeait. C'est la loi escaladée cette nuit, prise en flagrant
+    // délit par la garde elle-même, quelques minutes après sa pose.
+    const fautes = readdirSync(BANCS).filter((n) => /^ecran-.*\.test\.js$/.test(n)).sort()
+      .flatMap((datei) => scan(datei, readFileSync(join(BANCS, datei), "utf8")));
+    expect(fautes, `un corpus lu dehors et chiffré en littéral :\n${fautes.join("\n")}`).toEqual([]);
   });
 
   it("⑬ le juge refuse une absence et une présence demandées ensemble", () => {

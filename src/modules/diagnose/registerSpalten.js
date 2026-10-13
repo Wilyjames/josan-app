@@ -64,6 +64,11 @@ export function gespieltZustand(c) {
     const b = c.beweis || {};
     return b.grund ? { z: "blockiert", grund: b.grund } : { z: "rot", ohneBeleg: true };
   }
+  // 13.10.2026 — UNE PORTE DE LECTURE N'A RIEN À PROUVER. Un geste l'a
+  // touchée, et rien ne lui était demandé : la case le dit, au lieu de porter
+  // le verdict global du geste sur onze contrôles que personne n'a joués
+  // (187 cellules, dont 73 rouges, mesurées avant le correctif).
+  if (c.stand === "ohne Objekt") return { z: "ohne" };
   return { z: "offen", unbekannt: true };
 }
 

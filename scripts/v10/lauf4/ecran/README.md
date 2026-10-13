@@ -125,6 +125,24 @@ Un geste qui ne nomme que sa famille de recette et ses ancres (`rezept`: `{ fami
 
 C'est la porte de sortie de la phase D : zéro ancre manquante, zéro recette sans geste.
 
+### 3 bis. Donner le fichier au comparateur, et le piège du nom
+
+C'est l'étape qui manquait à ce README, et c'est celle où une course se perd. **Un jeu à blanc n'écrit PAS `BEWEIS-<jour>.jsonl`**, parce qu'une preuve à blanc n'est pas une preuve : il écrit `TROCKEN-<jour>.jsonl`, dans le même dossier. Le comparateur, lui, cherche `BEWEIS-<jour>.jsonl` par défaut. Lancé sans rien dire, il ne trouvera donc rien et annoncera « pas de ligne à l'écran », ce qui ressemble à un échec de l'exécuteur et n'en est pas un.
+
+Il faut le lui nommer :
+
+```bash
+node scripts/v10/lauf4/vergleich.mjs --tag 2026-11-26   --ecran docs/AUTOPILOT/VT2609/LAUF-4/TROCKEN-2026-11-26.jsonl
+```
+
+Trois choses à savoir avant de lire son verdict :
+
+1. **sans colonne banc, tout sort OFFEN**, et c'est normal : le comparateur confronte DEUX relevés. Sur un jour à blanc sans `BEWEIS-BANC-<jour>.jsonl`, attendez-vous à autant d'OFFEN que de gestes, et ce n'est pas un rouge de l'écran ;
+2. **une valeur n'est chiffrée que si le lecteur du geste porte le même `was` que la valeur attendue.** Mesuré au train 33 : 80 valeurs sur 5 129. Le reste sortira en `werteOffen`, et le comparateur n'aura rien à comparer. Ce n'est pas un défaut de la course ;
+3. **`herkunft.paket` vaut `null` si la copie figée n'est pas servie.** Au jeu réel, `spielen.mjs` refuse de démarrer sans elle (sortie 2, avec le chemin du manifeste attendu) ; à blanc sur un autre sol, la preuve dira `null` plutôt que de prétendre.
+
+Et l'ordre de passage, si la course doit être relancée : `kopie.mjs servieren` tourne dans sa propre console et ne rend pas la main ; `spielen.mjs` vérifie le paquet servi AVANT d'ouvrir un navigateur et sort 2 si l'empreinte ne correspond pas, donc un démarrage qui échoue tout de suite est presque toujours le serveur de la copie, pas l'exécuteur. `--fortsetzen` reprend un jour sans rejouer ce qui est déjà vert.
+
 ### 4. Jouer pour de bon (après le banc vert, phase F)
 
 ```
