@@ -78,8 +78,13 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
 
   it("④ le fichier écrit est le relevé du jour (le tableau se régénère, il ne se fige pas)", () => {
     expect(tabelle, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/joubar.mjs`).not.toBeNull();
-    const fest = (x) => JSON.stringify({ tage: x.tage, synthese: x.synthese, rezepte: x.rezepte, schemaSonstige: x.schemaSonstige });
-    expect(fest(tabelle) === fest(erste), "tableau en retard sur le Drehbuch ou sur le code : relancer node scripts/v10/lauf4/joubar.mjs").toBe(true);
+    // Si ça rougit un jour, le message nomme le champ qui diffère au lieu
+    // d'un binaire : un lecteur qui croise ce rouge sait d'emblée si c'est
+    // l'arbre qui a bougé (tage différents) ou juste un regain de code
+    // (synthese ou rezepte), plutôt que de chercher un défaut absent.
+    const clefs = ["tage", "synthese", "rezepte", "schemaSonstige"];
+    const diff = clefs.filter((k) => JSON.stringify(tabelle[k]) !== JSON.stringify(erste[k]));
+    expect(diff, `tableau en retard sur le Drehbuch ou sur le code (champ(s) différent(s) : ${diff.join(", ")}) : relancer node scripts/v10/lauf4/joubar.mjs`).toEqual([]);
     expect(tabelle.gemessenAm).toBeTruthy();
     expect(tabelle.befehl).toBe("node scripts/v10/lauf4/joubar.mjs");
   });
