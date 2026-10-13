@@ -65,7 +65,7 @@ import { join, dirname } from "node:path";
 import { repositoriesVon, nacktAlle } from "../../scripts/v10/gardes/g8-bildschirm-je-tuer.mjs";
 import {
   SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, balayen, zaehle,
-  hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon,
+  hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon, ruferVon,
 } from "../../scripts/v10/gardes/gate-sweep.mjs";
 import {
   beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED, herkunftVon,
@@ -372,6 +372,34 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       if (id !== c.beweis.geste) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
     }
     expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);
+  });
+
+  it("une absence d'appelant n'est jamais conclue d'un NOM : l'alias d'import est cherché", () => {
+    // 13.10.2026 (trouvaille de la session S2, mesurée ici) — UN MAGASIN PEUT
+    // ÊTRE ÉTALÉ DANS UN AUTRE, et alors les appelants écrivent l'ALIAS.
+    //
+    // `src/modules/datencenter/registerRepository.js:560-562` étale deux
+    // magasins entiers : `{ ...dokumentregisterRepository,
+    // ...dokumentregisterZeigerRepository }`. Un appelant écrit donc
+    // `registerRepository.zeigerSetzen(`, et une recherche sur le nom RÉEL de
+    // la porte ne trouvait RIEN : 12 portes du registre étaient dans ce cas.
+    // La tolérance W0 d'une porte déclarée sans garde exige un appelant réel ;
+    // sans l'alias, elle la refuse pour une absence qui n'existe pas.
+    //
+    // MESURÉ le jour du correctif : résoudre l'alias ne change AUCUN contrôle
+    // du registre d'aujourd'hui (ces douze portes sont gardées à l'export et
+    // n'avaient pas besoin de la tolérance). Le piège était donc latent, et ce
+    // banc est là pour qu'il ne se rouvre pas en silence : ce que le crible
+    // conclut d'un nom, il le conclut faux sur tout module aliasé.
+    const rufer = ruferVon(SRC);
+    const alias = "registerRepository.zeigerSetzen";
+    const echt = "dokumentregisterZeigerRepository.zeigerSetzen";
+    const sousAlias = rufer.get(alias);
+    expect(sousAlias && sousAlias.size, `aucun appelant sous l'alias « ${alias} » : la source a changé, relire ce banc`).toBeGreaterThan(0);
+    const sousNom = rufer.get(echt);
+    expect(sousNom && sousNom.size, `« ${echt} » n'a aucun appelant sous son vrai nom : l'alias n'est plus cherché`).toBeGreaterThan(0);
+    // Et les deux listes disent les MÊMES fichiers : c'est le même appel.
+    expect([...sousNom].sort()).toEqual([...sousAlias].sort());
   });
 
   it("aucune preuve du LAUF 4 ne nomme une porte ou un contrôle inconnus : rien ne se perd en silence", () => {
