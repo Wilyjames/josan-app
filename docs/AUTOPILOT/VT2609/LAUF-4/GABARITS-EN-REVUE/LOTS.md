@@ -1,14 +1,16 @@
 # Les lots de gabarits encore à produire
 
-À produire selon `BRIEF.md` (ce dossier), en Sonnet 5 ou Opus 5 (clause 548), sous `GABARITS-EN-REVUE/<fenêtre>/<lot>/` sur la branche de la fenêtre qui les prend ; CET relit, mesure et pose seul dans le catalogue. W24 à W26 sont faits (S2). Chaque lot : 12 portes, un `_registre.txt` et un `_fini.txt`.
+À produire selon `BRIEF.md` (ce dossier), en Sonnet 5 ou Opus 5 (clause 548), sous `GABARITS-EN-REVUE/<fenêtre>/<lot>/` sur la branche de la fenêtre qui les prend ; CET relit, mesure et pose seul dans le catalogue. W21 à W26 sont faits (S2). Chaque lot : 12 portes, un `_registre.txt` et un `_fini.txt`.
 
 ## État des LOTS
 
 | Lots | Fait par | Hash | État |
 |---|---|---|---|
 | W24, W25, W26 | S2 (claude-sonnet-5) | branche lauf4-cet-gabarits-s2 1f82f9f1 / 97566d5a ; posés par CET c5a22c16e, f316c34cc, 3b837d66d | FAITS, relus, posés |
-| W21, W22, W23 | S2 (réattribués le 13.10 à 02:40 par la coordination) | — | EN MAIN |
-| W27 à W38, R1, R2, FAM | — | — | NON COMMENCÉS (attribués à S3 à S7, voir l'état des sessions) |
+| W21, W22, W23 | S2 (réattribués le 13.10 à 02:15 par la coordination) | branche lauf4-cet-gabarits-s2 a5ad9fe9 / 3bdece24 / 347e0ab1 ; 4 posés par CET au paquet 10 | FAITS, relus ; 4 posés, 3 renvoyés |
+| Les 3 renvoyés de W21 à W23 : `zeitbefundRepository.abrechnungNachtragen`, `fahrgemeinschaftRepository.anlegen`, `lohnKlaerungRepository.anlegen` | S2 | — | EN MAIN (motif de chacun au registre, `PORTES-SANS-GABARIT.md`) |
+| W27, W28, W29 | S2 (suivants de la file, décision de la coordination) | — | EN MAIN |
+| W30 à W38, R1, R2, FAM | — | — | NON COMMENCÉS (attribués à S4 à S7, voir l'état des sessions) |
 
 ## État des SESSIONS
 
@@ -17,8 +19,8 @@ Un lot fait par une autre fenêtre ne rend pas la session d'origine confirmée :
 | Session | Id | Lots d'origine | État de la session |
 |---|---|---|---|
 | S1 | session_01QsPGFFptWHQCrXszesbBZb | W21-W23 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:16 Berlin), attend la confirmation d'authenticité de Wilfrid ; ses lots ont été réattribués à S2 sans que la question soit tranchée |
-| S2 | session_013eQac4bwswE6U2yuCpQLcv | W24-W26 | a accepté son brief au lancement ; active |
-| S3 | session_019bpqJPCAhQXBE7FTSBkuha | W27-W29 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:18 Berlin) |
+| S2 | session_013eQac4bwswE6U2yuCpQLcv | W24-W26 | a accepté son brief au lancement ; active (W21 à W26 rendus ; sur les 3 renvoyés, puis W27 à W29) |
+| S3 | session_019bpqJPCAhQXBE7FTSBkuha | W27-W29 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:18 Berlin) ; ses lots ont été donnés à S2 sans que la question soit tranchée |
 | S4 | session_0184JM5BDtujELYeDRXxagXt | W30-W32 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:18 Berlin) |
 | S5 | session_013zD84q9TByT5G7VFCv7TY7 | W33-W35 | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:18 Berlin) |
 | S6 | session_013ozgdGvjoNQkFyz756zmWS | W36-W38, FAM | JAMAIS CONFIRMÉE PAR L'UTILISATEUR — bloquée depuis son lancement (13.10, 01:18 Berlin) |
