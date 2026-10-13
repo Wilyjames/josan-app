@@ -36,6 +36,8 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { liesDrehbuch, RACINE, DREHBUCH_DIR } from "./geste-schema.mjs";
 
 export const LAUF4_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
@@ -396,6 +398,36 @@ function argumente(argv) {
   return a;
 }
 
+// ------------------------------------------------------------
+//  PAR QUOI CE FICHIER A-T-IL ÉTÉ ÉCRIT ? (13.10.2026)
+// ------------------------------------------------------------
+//  Demande de la coordination, et elle ne coûte qu'une phrase, donc je la pose.
+//  Elle naît d'un vrai dégât : K3 a trouvé 24 des 28 comparaisons identiques à
+//  l'octet près à un comptage de plusieurs trains plus tôt, alors que le
+//  comparateur lui-même avait changé de 89 lignes. Elle a failli signer un
+//  classement rendu par une version ANTÉRIEURE du juge. Relire un rouge sur la
+//  tête du moment ne suffit donc pas : il faut savoir par quelle tête ce qu'on
+//  relit a été PRODUIT. Quatre fenêtres ont perdu une nuit sur cette question.
+//
+//  Le fichier porte donc sa provenance : la tête du dépôt au moment de
+//  l'écriture, l'empreinte du comparateur qui a jugé (son propre fichier, pour
+//  que deux juges différents sur la même tête se distinguent), et l'heure. Si
+//  git n'est pas là, le champ le DIT au lieu de mentir.
+function herkunftStempel() {
+  const lauf = (c) => { try { return execFileSync("git", c, { cwd: RACINE, encoding: "utf8" }).trim() || null; } catch { return null; } };
+  const kopf = lauf(["rev-parse", "HEAD"]);
+  let richter = null;
+  try { richter = createHash("sha256").update(readFileSync(fileURLToPath(import.meta.url))).digest("hex").slice(0, 12); }
+  catch { richter = null; }
+  return {
+    kopf: kopf || "inconnu (git muet dans cet arbre)",
+    kopfKurz: kopf ? kopf.slice(0, 9) : null,
+    sauber: lauf(["status", "--porcelain"]) === null ? null : !lauf(["status", "--porcelain"]),
+    richter: richter ? `vergleich.mjs:${richter}` : "inconnu",
+    geschrieben: new Date().toISOString(),
+  };
+}
+
 export function vergleichLaufen(opt) {
   const tag = opt.tag;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(tag || ""))) throw new Error("--tag AAAA-MM-JJ est obligatoire");
@@ -421,7 +453,9 @@ export function vergleichLaufen(opt) {
   });
   mkdirSync(aus, { recursive: true });
   const datei = join(aus, `VERGLEICH-${tag}.json`);
-  writeFileSync(datei, JSON.stringify(v, null, 2) + "\n");
+  // La provenance en TÊTE du fichier : c'est la première chose qu'un relecteur
+  // doit pouvoir lire, avant de croire un seul de ses chiffres.
+  writeFileSync(datei, JSON.stringify({ herkunft: herkunftStempel(), ...v }, null, 2) + "\n");
   return { v, datei };
 }
 
