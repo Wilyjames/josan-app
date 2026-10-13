@@ -1,4 +1,4 @@
-# REPRISE DE LA COORDINATION LAUF 4 — version du 13.10, après le train 47
+# REPRISE DE LA COORDINATION LAUF 4 — version du 14.10, après le train 54
 
 Tu es la nouvelle fenêtre de coordination du LAUF 4 (Vollunternehmenstest
 26.11–16.12.2026, Wilyjames/josan-app, branche `v2-socle`). La coordination
@@ -7,15 +7,36 @@ dans le dépôt, les fenêtres se joignent par leur NOM D'AFFICHAGE depuis tout
 compte, et ce document donne le stand exact et tous les outils.
 
 ## LE STAND (au moment de cette écriture — REDATE TOUT à ton premier fetch)
-- Tête : voir `origin/v2-socle` (47 trains posés ; dernier connu ici :
-  train 47). LE SOCLE EST VERT : quittance 17 = EXIT 0, zéro essai rouge sur
-  31 679 (12 sautés nommés). Thermomètre joubar : 3 476/7 281 = 47,7 % (il
-  monte à chaque train de gabarits ; rejoue `joubar.mjs` pour le chiffre frais).
-- EN PRODUCTION : lot 10 + correctif Büro déployés (hash servi 9c1ac9405,
-  bundle index-Cgvdd2QC.js les deux mondes). LOT 2 (Koordination 66caa31e9 +
-  geo 39f43e249) ordonné par Wilfrid au guichet — RAPPORT ATTENDU : vérifier
-  qu'il est tombé, sinon relancer le guichet (« Einsatzleiter manual shift
-  confirmation », il déploie seul, jamais toi).
+- Tête : voir `origin/v2-socle` (54 trains posés ; dernier connu ici :
+  train 54, `d3e117828`, posé le 13.10 dans la nuit). Thermomètre joubar, en
+  TRIPLET : 3 650/7 281 = 50,1 %, socle 1b082ede4, `node
+  scripts/v10/lauf4/joubar.mjs` — il n'a PAS bougé au train 54, aucun lot de
+  gabarits n'était livré ; rejoue l'instrument pour le chiffre frais.
+  Banc du train (ecran-schirmnamen, kontrollen, liens, ecran-befehle) :
+  EXIT 0, 36 essais verts. Les DEUX portes : 0 et 0.
+- EN PRODUCTION : le correctif d'urgence du 13.10 est SERVI (Cloudflare
+  `f8526c91`, paquet `index-BjmGaFXZ.js`, les deux mondes, posé par
+  `npm run deploy:beide` sur l'ordre de Wilfrid). Il porte :
+  (A) `fichenZuerst` n'emporte plus la saisie sur un refus de droit — TOUS
+  les comptes Mitarbeiter et TOUS les Einsatzleiter étaient bloqués (premier
+  login, fiches, Schichten) depuis que `read_from.verwaltung` est passé à
+  `tables` en prod ; la cause était le code du 10.10 (`607d8f538`, Wortlaut
+  532 domaine 3), livré au lot 9 le 12.10 et ARMÉ par la bascule, pas un
+  conflit de comptes ;
+  (B) la double casquette Disposition+Mitarbeiter (Dimitri, Nya, Arthur) :
+  un compte dispo relié à une fiche entre dans SA vue salarié, en écriture,
+  par « Profil wählen » et « Profil wechseln ». La vue empruntée de
+  l'Administrator reste en lecture seule (n°303, intact).
+  VÉRIFIÉ À L'ÉCRAN par Wilfrid le 13.10 au soir : Artem passe son premier
+  login ; Arthur voit sa tuile et elle marche. Le staging porte le MÊME
+  paquet (`deploy:beide` — le garde refuse la divergence des deux mondes).
+- RELEVÉ OUVERT, pour Wilfrid seul : `liens.mjs` nu sort 1 sur un compteur
+  CUIT (`portesEcriture !== 502`, liens.mjs l.6268) alors que le code en
+  porte 513 — et le socle 1b082ede4 en portait DÉJÀ 513. L'écart est
+  antérieur au train 54 et aucune fonte de ce train ne l'a bougé
+  (513 → 513). Ce n'est PAS une des deux portes. Le recompte indépendant
+  qui le recalerait est un geste à part : il se décide, il ne se glisse pas
+  dans un train.
 - LA CHAÎNE SIGNÉE (l'ordre est une loi, chaque inversion périme la suite) :
   ① K4 : son RENDU DÉCLARÉ — diff de propriétaire de kontrollen.mjs en
     PREMIÈRE pièce (le socle porte une 4e version du fichier ; la question
@@ -32,7 +53,10 @@ compte, et ce document donne le stand exact et tous les outils.
     rejugent à sa pose), l'entrée AUFRUFER de dispoSenden. Consigne du sens
     du chiffre : si les 234 CLOSED MONTH tombent à 30, l'app ne s'est pas
     améliorée, SON BANC A CESSÉ DE MENTIR.
-  ③ K2 : le rejeu du banc 28 jours, COURSE UNIQUE (aucun coureur concurrent
+  ③ K2 : le rejeu du banc 28 jours, COURSE UNIQUE (au train 54, sa tête
+    déclarait « rejeu UNIQUE EN COURS sur 1b082ede4 » : une course en cours
+    n'est pas une livraison, sa branche est restée hors du train)
+    (aucun coureur concurrent
     — un log vide ne prouve pas une course morte ; arbre à 0 modif ;
     herkunft complet). À sa livraison : M4 se recommissionne sur les 859
     FAIL (devenus 840 au langage des deux générations).
