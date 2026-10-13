@@ -21,10 +21,10 @@
     "B": 0,
     "C": 0,
     "I": 9,
-    "M": 40,
-    "OFFEN": 42
+    "M": 39,
+    "OFFEN": 45
   },
-  "offen": 67,
+  "offen": 66,
   "ohneGeste": [],
   "gesten": [
     {
@@ -186,11 +186,11 @@
       "id": "2026-12-14|master|lage|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 503 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 508 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "503 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
+        "motif": "508 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -395,13 +395,13 @@
     },
     {
       "id": "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt) ; 3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt)",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (statut lu « beantragt », attendu « genehmigt ») ; antr (statut lu « beantragt », attendu « à retenir »)",
       "banc": {
-        "verdict": "MONDE",
+        "verdict": "FAIL",
         "ergebnis": null,
-        "motif": "3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt) ; 3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt)"
+        "motif": "relecture en échec : ma:antr (statut lu « beantragt », attendu « genehmigt ») ; antr (statut lu « beantragt », attendu « à retenir »)"
       },
       "ecran": null,
       "orakel": {
@@ -1229,11 +1229,11 @@
       "id": "2026-12-14|lohn|konditionen-lesen|M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1474,13 +1474,12 @@
     },
     {
       "id": "2026-12-14|verwaltung|austritt|U310-B#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.mitarbeiterEntfernen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« stammdaten.mitarbeiterEntfernen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1529,7 +1528,8 @@
             "soll": "aucune ligne touchée"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
@@ -1776,11 +1776,11 @@
       "id": "2026-12-14|lohn|letzte-lohn|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 467 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 481 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 467 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 481 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
       },
       "ecran": null,
       "orakel": {
@@ -1836,11 +1836,11 @@
       "id": "2026-12-14|master|verlauf-austritt|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 467 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 481 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "467 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+        "motif": "481 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
       },
       "ecran": null,
       "orakel": {
@@ -2062,14 +2062,31 @@
       }
     },
     {
+      "id": "2026-12-14|k10-unterkunft-nichtgetragen-uh-r4#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-14|kraftstoff|kfz-kosten-refus|KA-VT2603#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fzkosten (26 ligne(s) au registre des coûts du parc, aucune ne porte « estimation 180,00 € sur l'Ereignis » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fzkosten (26 ligne(s) au registre des coûts du parc, aucune ne porte « estimation 180,00 € sur l'Ereignis » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : fzkosten (26 ligne(s) au registre des coûts du parc, aucune ne porte « estimation 180,00 € sur l'Ereignis » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
+        "motif": "relecture en échec : fzkosten (26 ligne(s) au registre des coûts du parc, aucune ne porte « estimation 180,00 € sur l'Ereignis » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
       },
       "ecran": null,
       "orakel": {
@@ -2216,11 +2233,11 @@
       "id": "2026-12-14|qm|pflichten-loehne|M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -2271,11 +2288,11 @@
       "id": "2026-12-14|qm|lohn-freigeben-refus|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « nicht freigegeben » (états vus : kraftstoff)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « nicht freigegeben » (états vus : kraftstoff)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
+        "motif": "relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
       },
       "ecran": null,
       "orakel": {
@@ -2387,13 +2404,30 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-14|k10-qm-nichtgetragen-experience#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « App.cycVerf » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : « App.cycVerf » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "« App.cycVerf » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran"
+        "motif": "« App.cycVerf » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -2527,11 +2561,11 @@
       "id": "2026-12-14|gf|aushang|jahresende#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · ) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · )",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg)"
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · ) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · )"
       },
       "ecran": null,
       "orakel": {
@@ -2716,11 +2750,11 @@
       "id": "2026-12-14|mitarbeiter|vorschuss-abzug-lesen|M04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt, genehmigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au données de base, aucune ne porte « 200,00 € » (aucun montant sur ces lignes) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt, genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt, genehmigt)"
+        "motif": "1 ligne(s) au données de base, aucune ne porte « 200,00 € » (aucun montant sur ces lignes) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt, genehmigt)"
       },
       "ecran": null,
       "orakel": {

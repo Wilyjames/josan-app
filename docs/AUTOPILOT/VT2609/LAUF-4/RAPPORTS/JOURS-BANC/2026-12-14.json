@@ -1,41 +1,37 @@
 {
   "tag": "2026-12-14",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-14T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-13.json",
   "banc": {
-    "gesamt": 109,
-    "spielbar": 109,
+    "gesamt": 111,
+    "spielbar": 111,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 96,
+    "spielbar": 111,
     "ausgeschlossen": 0,
-    "fehlerhaft": 13,
-    "ursachen": {
-      "essai interdit sans ancre": 13,
-      "basis fautif": 13,
-      "WRONG ACTOR sans basis": 13
-    }
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
-  "gespielt": 109,
+  "gespielt": 111,
   "summe": {
     "FAIL": 18,
-    "MONDE": 40,
-    "PASS": 38,
-    "NICHT_SPIELBAR": 4,
+    "MONDE": 39,
+    "PASS": 40,
+    "NICHT_SPIELBAR": 5,
     "FEHLER": 9
   },
   "dauer": {
-    "aufbau_ms": 401,
-    "gesten_ms": 47325,
-    "gesamt_ms": 47726
+    "aufbau_ms": 469,
+    "gesten_ms": 47189,
+    "gesamt_ms": 47658
   },
   "klassen": {
     "FAIL": 18,
-    "MONDE": 40,
-    "NICHT_SPIELBAR": 4,
+    "MONDE": 39,
+    "NICHT_SPIELBAR": 5,
     "FEHLER": 9
   },
   "ecarts": [
@@ -79,7 +75,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "503 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
+      "zitat": "508 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-14|material|woche-lesen|B08#woche3",
@@ -112,9 +108,9 @@
     {
       "id": "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt) ; 3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt)"
+      "zitat": "relecture en échec : ma:antr (statut lu « beantragt », attendu « genehmigt ») ; antr (statut lu « beantragt », attendu « à retenir »)"
     },
     {
       "id": "2026-12-14|verwaltung|unterweisung|M16#woche3",
@@ -261,7 +257,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-14|lnb|rechnung-abgleich-lesen|B03#stoerung",
@@ -301,9 +297,9 @@
     {
       "id": "2026-12-14|verwaltung|austritt|U310-B#woche3",
       "tor": "stammdaten.mitarbeiterEntfernen",
-      "verdict": "FAIL",
+      "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)"
+      "zitat": "« stammdaten.mitarbeiterEntfernen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
@@ -345,7 +341,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 467 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 481 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
     },
     {
       "id": "2026-12-14|k10-lohn-refus-assistent-planungrepository-writeweek#deckung",
@@ -359,7 +355,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "467 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+      "zitat": "481 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
     },
     {
       "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
@@ -387,7 +383,7 @@
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzkosten (26 ligne(s) au registre des coûts du parc, aucune ne porte « estimation 180,00 € sur l'Ereignis » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
+      "zitat": "relecture en échec : fzkosten (26 ligne(s) au registre des coûts du parc, aucune ne porte « estimation 180,00 € sur l'Ereignis » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
     },
     {
       "id": "2026-12-14|k10-unterkunft-refus-dateien#deckung",
@@ -422,21 +418,21 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-14|qm|lohn-freigeben-refus|M16#woche3",
       "tor": "lohnRepository.freigeben",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « nicht freigegeben » (états vus : kraftstoff)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
+      "zitat": "relecture en échec : lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
     },
     {
       "id": "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3",
       "tor": "App.cycVerf",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« App.cycVerf » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran"
+      "zitat": "« App.cycVerf » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-14|verwaltung|radar-nicht-planbar|M16-U310-B#woche3",
@@ -450,7 +446,7 @@
       "tor": "anschlaegeRepository.erstellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg)"
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · ) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · )"
     },
     {
       "id": "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3",
@@ -478,7 +474,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt, genehmigt)"
+      "zitat": "1 ligne(s) au données de base, aucune ne porte « 200,00 € » (aucun montant sur ces lignes) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt, genehmigt)"
     },
     {
       "id": "2026-12-14|gf|urlaub-entscheiden|M06#woche3",
@@ -547,7 +543,7 @@
     "B": 0,
     "C": 0,
     "I": 9,
-    "M": 40,
-    "OFFEN": 42
+    "M": 39,
+    "OFFEN": 45
   }
 }
