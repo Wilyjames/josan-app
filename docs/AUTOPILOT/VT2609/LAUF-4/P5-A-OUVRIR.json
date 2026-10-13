@@ -56,12 +56,12 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
        "porte": 1,
-       "sicht": "kalender",
+       "sicht": "lohnmonat",
        "ancres": [
         {
          "anker": "buero-erfassungsart",
@@ -186,10 +186,9 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "datencenter",
-    "anker": "phasec.voile",
+    "anker": "ln-postfach.oeffnen",
     "anker_alle": [
-     "phasec.voile",
-     "phasec.panel"
+     "ln-postfach.oeffnen"
     ],
     "chemin": "Akte > un document, ou DATEN > Datencenter > un document",
     "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
@@ -204,15 +203,28 @@
     ],
     "portes": [
      {
-      "sicht": "datencenter",
-      "weg": "Akte > un document, ou DATEN > Datencenter > un document",
+      "sicht": "ln",
+      "weg": "PLANUNG > Leistungsnachweise > Postfach > ouvrir une piece",
       "anker": [
-       "phasec.voile",
-       "phasec.panel"
+       "ln-postfach.oeffnen"
+      ]
+     },
+     {
+      "sicht": "datencenter",
+      "weg": "DATEN > Datencenter > une ligne > « Details »",
+      "anker": [
+       "datencenter.fiche.oeffnen"
+      ]
+     },
+     {
+      "sicht": "plan",
+      "weg": "PLANUNG > … > une AKTE > ouvrir un document",
+      "anker": [
+       "akte.dokument-oeffnen"
       ]
      }
     ],
-    "tuerenZahl": 1,
+    "tuerenZahl": 3,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
     "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
@@ -225,28 +237,49 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
        "porte": 1,
+       "sicht": "ln",
+       "ancres": [
+        {
+         "anker": "ln-postfach.oeffnen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/lib/tutorial/kapitel/lnb.js",
+          "src/modules/ln/components/LnPostfach.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      },
+      {
+       "porte": 2,
        "sicht": "datencenter",
        "ancres": [
         {
-         "anker": "phasec.voile",
+         "anker": "datencenter.fiche.oeffnen",
          "etat": "VIVANTE",
          "ou": [
-          "src/modules/phasec/anker.js",
-          "src/modules/phasec/PhaseCSchirme.jsx"
+          "src/modules/datencenter/anker.js",
+          "src/modules/datencenter/components/DatencenterView.jsx"
          ],
          "combien": 2
-        },
+        }
+       ]
+      },
+      {
+       "porte": 3,
+       "sicht": "plan",
+       "ancres": [
         {
-         "anker": "phasec.panel",
+         "anker": "akte.dokument-oeffnen",
          "etat": "VIVANTE",
          "ou": [
           "src/modules/phasec/anker.js",
-          "src/modules/phasec/PhaseCSchirme.jsx"
+          "src/modules/projekte/components/AkteAnsicht.jsx"
          ],
          "combien": 2
         }
@@ -312,6 +345,18 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "second_pas": {
+     "d_ou": "RAPPORTS/P3-LES-SECONDS-PAS.md, commit 64fecb783 — lecture de code, aucun navigateur depense",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "ma chaine etait [\"phasec.voile\",\"phasec.panel\"] : elle nomme l ARRIVEE et pas le CHEMIN. « phasec.voile » EST le voile, monte par phaseCOeffnen — l atteindre ne prouve pas qu on y est alle.",
+     "les_vrais_gestes": [
+      "ln-postfach.oeffnen",
+      "datencenter.fiche.oeffnen",
+      "akte.dokument-oeffnen"
+     ],
+     "donc": "trois chemins mènent au meme panneau, et la chaine doit nommer celui qu on joue. Je garde les trois et le verificateur essaiera dans l ordre."
     }
    },
    "mon_hypothese_12_10": {
@@ -335,10 +380,9 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "plan",
-    "anker": "phasec.anr-wahl",
+    "anker": "akte.checkliste-oeffnen",
     "anker_alle": [
-     "phasec.anr-wahl",
-     "phasec.anr-waehlen"
+     "akte.checkliste-oeffnen"
     ],
     "chemin": "Akte > « Checkliste », ou Schicht-Detail > « Baustellen-Checkliste »",
     "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
@@ -354,10 +398,9 @@
     "portes": [
      {
       "sicht": "plan",
-      "weg": "Akte > « Checkliste », ou Schicht-Detail > « Baustellen-Checkliste »",
+      "weg": "PLANUNG > … > une AKTE > « Checkliste » (akte.checkliste-oeffnen, qui appelle phaseCOeffnen)",
       "anker": [
-       "phasec.anr-wahl",
-       "phasec.anr-waehlen"
+       "akte.checkliste-oeffnen"
       ]
      }
     ],
@@ -374,7 +417,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -382,20 +425,11 @@
        "sicht": "plan",
        "ancres": [
         {
-         "anker": "phasec.anr-wahl",
+         "anker": "akte.checkliste-oeffnen",
          "etat": "VIVANTE",
          "ou": [
           "src/modules/phasec/anker.js",
-          "src/modules/phasec/PhaseCSchirme.jsx"
-         ],
-         "combien": 2
-        },
-        {
-         "anker": "phasec.anr-waehlen",
-         "etat": "VIVANTE",
-         "ou": [
-          "src/modules/phasec/anker.js",
-          "src/modules/phasec/PhaseCSchirme.jsx"
+          "src/modules/projekte/components/AkteAnsicht.jsx"
          ],
          "combien": 2
         }
@@ -476,16 +510,12 @@
      "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     },
     "second_pas": {
-     "d_ou": "relevé du rejeu : cinq ancres valent encore zéro APRÈS l ouverture de la case",
-     "decide_par": "coordination",
+     "d_ou": "RAPPORTS/P3-LES-SECONDS-PAS.md, commit 64fecb783 — lecture de code, aucun navigateur depense",
      "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
      "le": "2026-10-13",
-     "quoi": "ma chaine etait [\"phasec.anr-wahl\",\"phasec.anr-waehlen\"], et elle ne MONTE pas la Checkliste.",
-     "mesure": "checkliste.schirm existe DEUX fois dans Checkliste.jsx — :198 (la branche vide, « ni groupe ni brouillon ») et :222 (la branche normale) — donc l ancre parait des que le composant est monte, dans les deux cas. Son zero ne veut donc pas dire « panneau vide » : il veut dire COMPOSANT NON MONTE.",
-     "le_gate": "PhaseCSchirme.jsx:877 — {checklistenGruppe && <Checkliste …>}, et checklistenGruppe = gruppe && gewaehlteAnr ? {…} : null (:172-174). DEUX choses doivent tenir.",
-     "et_ma_chaine_en_tient_deja_une": "`phasec.anr-wahl` › `phasec.anr-waehlen` est exactement le geste qui pose `gewaehlteAnr`. Ce n est donc PAS un geste qui manque a cette chaine.",
-     "ce_qui_manque_est_une_condition": "`gruppe` — le groupe de Baustellen, qui vient de l arrivee et non d un clic. Sans lui, choisir une A-Nummer ne monte rien, et l ancre vaut zero sans que la chaine soit fausse.",
-     "donc": "son zero est de la MEME famille que wochenplan-material : une condition d arrivee, pas une marche manquante. Avant de le compter comme un echec, dire si l ecran a ete atteint AVEC un groupe."
+     "quoi": "ma chaine etait [\"phasec.anr-wahl\",\"phasec.anr-waehlen\"], et elle NOMMAIT UN PAS QUI N EXISTE QUE DANS LE CAS AMBIGU : phasec.anr-wahl est derriere anrWaehlbar = anrAuswahl.anrs.length > 1 (PhaseCSchirme.jsx:848-852). Sur une Baustelle a A-Nummer UNIQUE — le cas NORMAL — ce pas n existe pas, et avec zero A-Nummer l ecran refuse en le disant. Ma chaine etait donc INJOUABLE sur le cas normal.",
+     "le_vrai_geste": "`akte.checkliste-oeffnen` (AkteAnsicht.jsx:854, un vrai <button>), qui appelle phaseCOeffnen. Et PAS depuis la case : l arrivee n est pas le Wochenplan mais une AKTE.",
+     "ce_que_j_avais_cru": "j avais ecrit que « phasec.anr-waehlen pose gewaehlteAnr, donc le geste ne manque pas ». C etait vrai et hors sujet : il le pose quand il EXISTE, et il n existe pas dans le cas normal. Un pas conditionnel ne peut pas porter une chaine."
     }
    },
    "mon_hypothese_12_10": {
@@ -568,7 +598,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -726,7 +756,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -796,6 +826,24 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "④ aucun geste cliquable dans la chaine",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (lnw.schirm, lnw.wahl, lnw.leer, lnw.leitfaden) presente des l arrivee NUE sur « ln », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil master, arriver sur « ln » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -854,7 +902,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -999,7 +1047,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -1007,12 +1055,13 @@
        "sicht": "plan",
        "ancres": [
         {
-         "anker": "plan.schicht-detail",
+         "anker": "wochenplan.karte",
          "etat": "VIVANTE",
          "ou": [
-          "src/legacy/App.jsx"
+          "src/legacy/App.jsx",
+          "src/lib/tutorial/kapitel/einsatzleiter.js"
          ],
-         "combien": 1
+         "combien": 2
         },
         {
          "anker": "wochenplan.zelle.zusatz.detail",
@@ -1100,6 +1149,12 @@
      "quoi": "ma chaine etait [\"plan.schicht-detail\",\"wochenplan.zelle.zusatz.detail\"] : le bon geste y etait, mais DANS LE MAUVAIS ORDRE. « plan.schicht-detail » est le modal qui RESULTE, pas le geste.",
      "le_geste": "wochenplan.zelle.zusatz.detail — un button.linkbtn « Schicht-Details » dont le onClick pose zDetail (App.jsx:10095-10097), a l interieur de la bande Zusatz de la case ouverte",
      "et_le_modal": "« plan.schicht-detail » est un div.modal-bg (App.jsx:11897) dont le onClick FERME quand on touche le fond : il se CONSTATE et ne se clique pas. C est l une des six ancres-panneaux."
+    },
+    "hors_du_lot_des_seconds_pas": {
+     "d_ou": "RAPPORTS/P3-LES-SECONDS-PAS.md, commit 64fecb783 — lecture de code, aucun navigateur depense",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "pourquoi": "DEJA PROUVE : il nait de wochenplan.zelle.zusatz.detail, atteignable apres le prealable. Le « 0 apres le prealable » portait sur l etat AVANT de jouer ce maillon — le compter bloque aurait ete une FAUSSE ABSENTE."
     }
    },
    "mon_hypothese_12_10": {
@@ -1162,7 +1217,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -1170,11 +1225,20 @@
        "sicht": "plan",
        "ancres": [
         {
-         "anker": "sd-nachweis",
+         "anker": "wochenplan.karte",
          "etat": "VIVANTE",
          "ou": [
-          "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-          "src/styles.js"
+          "src/legacy/App.jsx",
+          "src/lib/tutorial/kapitel/einsatzleiter.js"
+         ],
+         "combien": 2
+        },
+        {
+         "anker": "wochenplan.zelle.zusatz.detail",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx",
+          "src/lib/tutorial/kapitel/einsatzleiter.js"
          ],
          "combien": 2
         }
@@ -1254,13 +1318,13 @@
      "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     },
     "second_pas": {
-     "d_ou": "relevé du rejeu : cinq ancres valent encore zéro APRÈS l ouverture de la case",
-     "decide_par": "coordination",
+     "d_ou": "RAPPORTS/P3-LES-SECONDS-PAS.md, commit 64fecb783 — lecture de code, aucun navigateur depense",
      "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
      "le": "2026-10-13",
-     "quoi": "ma chaine etait [\"sd-nachweis\"] : elle commencait DANS le panneau, deux marches apres la porte.",
-     "le_geste": "wochenplan.karte puis wochenplan.zelle.zusatz.detail : le panneau vit dans SchichtDetail (sd-nachweis, SchichtDetail.jsx:639), qui monte NachweisPanel (:641) ou vit l ancre « nw » (NachweisPanel.jsx:249).",
-     "et_une_condition_de_donnees": "sd-nachweis est derriere {personen !== null} (SchichtDetail.jsx:638) : le detail doit avoir CHARGE ses personnes. Un zero avant ce chargement n est pas une absence, c est un « pas encore ne »."
+     "quoi": "un prealable EN DEUX TEMPS : sd-nachweis ne vit pas dans la case mais dans le PANNEAU Schicht-Detail. Le second pas est wochenplan.zelle.zusatz.detail, celui meme qui prouve schicht-detail.",
+     "null_n_est_pas_vide": "DISTINCTION QUI DECIDE D UN VERDICT : une liste VIDE veut dire « personne n est inscrit ce jour-la », et le panneau le DIT ; `null` veut dire « on ne m a rien donne a lire ». L ancre manque donc quand l integrateur ne cable pas `personen`, PAS quand l equipe est vide. Lire l un pour l autre accuserait l app d un defaut qui est un cablage.",
+     "le_registre_nomme_le_panneau": "`sd-nachweis` est un `div` : mon registre nommait LE PANNEAU et pas le geste, exactement comme `assistent.faden`. C est la meme faute, deux fois.",
+     "une_fois_le_panneau_la": "`nw` est rendue sans condition, et `nw-kasten` est posee DEPLIEE d office : il n y a pas de troisieme pas."
     }
    },
    "mon_hypothese_12_10": {
@@ -1316,7 +1380,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -1357,6 +1421,12 @@
      "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
      "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
      "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
+    },
+    "hors_du_lot_des_seconds_pas": {
+     "d_ou": "RAPPORTS/P3-LES-SECONDS-PAS.md, commit 64fecb783 — lecture de code, aucun navigateur depense",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "pourquoi": "DEJA PROUVE, et c est le gain du prealable. Le juge avait rendu PREUVE_VIDE parce que l etat etait releve APRES le prealable ; mesure a part sur l arrivee nue, l ancre vaut 0 a l arrivee et 1 apres. Elle nait donc bien du geste."
     }
    },
    "mon_hypothese_12_10": {
@@ -1398,7 +1468,7 @@
     "portes": [
      {
       "sicht": "plan",
-      "weg": "PLANUNG > Wochenplan > une case > bande « Material »",
+      "weg": "PLANUNG > Wochenplan > une case > bande « Material » (si le jour porte du materiel ; attention au filtre kasten.nur-tag)",
       "anker": [
        "wochenplan.karte"
       ]
@@ -1417,7 +1487,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -1425,12 +1495,13 @@
        "sicht": "plan",
        "ancres": [
         {
-         "anker": "wochenplan.material",
+         "anker": "wochenplan.karte",
          "etat": "VIVANTE",
          "ou": [
-          "src/legacy/App.jsx"
+          "src/legacy/App.jsx",
+          "src/lib/tutorial/kapitel/einsatzleiter.js"
          ],
-         "combien": 1
+         "combien": 2
         }
        ]
       }
@@ -1499,13 +1570,13 @@
      "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
     },
     "second_pas": {
-     "d_ou": "relevé du rejeu : cinq ancres valent encore zéro APRÈS l ouverture de la case",
-     "decide_par": "coordination",
+     "d_ou": "RAPPORTS/P3-LES-SECONDS-PAS.md, commit 64fecb783 — lecture de code, aucun navigateur depense",
      "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
      "le": "2026-10-13",
-     "quoi": "AUCUN second geste ne manque ici : wochenplan.material est rendu des que la case est ouverte, mais SEULEMENT si la journee porte du materiel — `rows.length ?` (App.jsx:10749), ou rows filtre b.mat sur le jour.",
-     "donc": "son zero est un zero de DONNEE, pas de chaine. Avant de le compter comme un echec, il faut dire si la journee jouee portait du materiel. Un outil qui prend l absence de la donnee pour l absence de la chose se tromperait ici.",
-     "ce_qui_le_prouverait": "une journee avec au moins une ligne de materiel ; alors wochenplan.material.zeile nait avec la case."
+     "quoi": "il n ATTEND PAS UN PAS, il attend une DONNEE. Le detail rend un bloc par jour planifie, et le Material ne parait que si ce jour porte une position : le filtre ne garde que les lignes dont le `tag` vaut le jour, et le conteneur n est rendu que si la liste n est pas vide.",
+     "condition_de_base": "la case ouverte doit porter du materiel sur un JOUR PLANIFIE.",
+     "l_ancre_est_un_constat": "un `div` : elle se constate, elle ne se clique pas. Il n y a RIEN a ancrer.",
+     "un_piege_pour_la_passe": "le filtre « Nur dieser Tag » peut MASQUER le jour qui en porte. Ce reglage se lit a l ancre `kasten.nur-tag` : une passe qui trouve zero materiel doit regarder ce reglage AVANT de conclure a une absence."
     }
    },
    "mon_hypothese_12_10": {
@@ -1562,7 +1633,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -1690,7 +1761,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -1808,7 +1879,7 @@
      "mitarbeiter"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -1887,7 +1958,7 @@
      "mitarbeiter"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2006,7 +2077,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2109,7 +2180,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2213,7 +2284,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2251,6 +2322,14 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "2 des 2 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "porte_non_mecanisable": {
+     "d_ou": "RAPPORTS/P3-LES-SECONDS-PAS.md, commit 64fecb783 — lecture de code, aucun navigateur depense",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "cet ecran S OUVRE PAR UNE TOUCHE : aucun geste cliquable. Mon registre donnait `schale-schirm-titel`, un `div` — et la passe l a constate sans le cliquer, a juste titre.",
+     "ce_que_le_verificateur_doit_faire": "S ABSTENIR et le DIRE. Une chaine d ancres ne peut pas jouer une touche ; l abstention est la mesure juste, pas un echec.",
+     "deja_prouve": false
     }
    },
    "mon_hypothese_12_10": {
@@ -2303,7 +2382,7 @@
      "mitarbeiter"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2432,7 +2511,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2506,6 +2585,24 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "② + ④ `gf-bericht-leser` est un <div>, et rien de cliquable",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (bericht-leser, bericht-leser-kopf, bericht-leser-status, bericht-leser-fakten) presente des l arrivee NUE sur « berichte », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil master, arriver sur « berichte » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -2570,7 +2667,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2712,7 +2809,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2847,7 +2944,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -2983,7 +3080,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -3123,7 +3220,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -3281,7 +3378,7 @@
      "verwaltung"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -3435,7 +3532,7 @@
      "verwaltung"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -3443,7 +3540,7 @@
        "sicht": "datencenter",
        "ancres": [
         {
-         "anker": "datencenter.blick.dokumente",
+         "anker": "datencenter.suche.volltext",
          "etat": "VIVANTE",
          "ou": [
           "src/modules/datencenter/anker.js",
@@ -3456,34 +3553,7 @@
      ],
      "ancres_du_panneau": [
       {
-       "anker": "datencenter.blicke",
-       "etat": "VIVANTE",
-       "ou": [
-        "src/modules/datencenter/anker.js",
-        "src/modules/datencenter/components/DatencenterView.jsx"
-       ],
-       "combien": 2
-      },
-      {
-       "anker": "datencenter.suche.volltext",
-       "etat": "VIVANTE",
-       "ou": [
-        "src/modules/datencenter/anker.js",
-        "src/modules/datencenter/components/DatencenterView.jsx"
-       ],
-       "combien": 2
-      },
-      {
        "anker": "datencenter.suche.stand",
-       "etat": "VIVANTE",
-       "ou": [
-        "src/modules/datencenter/anker.js",
-        "src/modules/datencenter/components/DatencenterView.jsx"
-       ],
-       "combien": 2
-      },
-      {
-       "anker": "datencenter.suche.text-lesen",
        "etat": "VIVANTE",
        "ou": [
         "src/modules/datencenter/anker.js",
@@ -3499,10 +3569,19 @@
         "src/modules/datencenter/components/DatencenterView.jsx"
        ],
        "combien": 2
+      },
+      {
+       "anker": "datencenter.suche.text-lesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterView.jsx"
+       ],
+       "combien": 2
       }
      ],
      "critere_de_preuve_tient": true,
-     "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+     "note": "3 des 3 ancres propres vivent au code : le critere de preuve peut etre satisfait."
     },
     "correction_de_registre": {
      "d_ou": "rapport des trois passes, docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-TROIS-PASSES.md",
@@ -3587,7 +3666,7 @@
      "verwaltung"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -3734,7 +3813,7 @@
      "verwaltung"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -3869,7 +3948,7 @@
      "verwaltung"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -4038,7 +4117,7 @@
      "qm"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -4180,7 +4259,7 @@
      "mitarbeiter"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -4309,7 +4388,7 @@
      "mitarbeiter"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -4380,6 +4459,24 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "② + ④ `ma-dokument-tor` est un <div>, et rien de cliquable",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (ma-dokument, ma-dokument-zurueck, ma-dokument-ungelesen, ma-dokument-weg) presente des l arrivee NUE sur « ma », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil p-vt2609-m01, arriver sur « ma » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -4436,7 +4533,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -4513,6 +4610,24 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "② + ④ `pflichten.wirt` est un <div>, et rien de cliquable",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (pflichten.deckung, pflichten.kopf, pflichten.liste, pflichten.grenzen) presente des l arrivee NUE sur « dokumente », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil master, arriver sur « dokumente » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -4602,7 +4717,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -4690,6 +4805,24 @@
      "vers": "master",
      "motif": "decision de la coordination : « erfahrung-karte SE MESURE SOUS MASTER ». La regle « LN seul » reste une regle de CONTENU — la preuve vit a la preparation LN — et elle porte desormais son exception de PROFIL.",
      "lu_comme_non_porte_au_train_15": "le relevé a lu « hote = ln » et en a conclu que la correction manquait. L hote « ln » est JUSTE : la preuve vit a la preparation LN, et la regle « LN seul » est une regle de CONTENU. Ce qui change est le PROFIL, et il est porte : master, parce que einsatzleiter n a PAS « ln » dans ses 35 vues (ansichtenVon, execute)."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "② + ④ `erfahrung.wirt` est un <div>, et rien de cliquable",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (erfahrung.karte, erfahrung.ungelesen, erfahrung.statistik, erfahrung.statistik-aussage) presente des l arrivee NUE sur « ln », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil master, arriver sur « ln » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -4746,7 +4879,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -4872,7 +5005,7 @@
      "master"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -5000,7 +5133,7 @@
      "mitarbeiter"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -5141,7 +5274,7 @@
      "qm"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -5149,14 +5282,13 @@
        "sicht": "lage",
        "ancres": [
         {
-         "anker": "bilanz.tor",
+         "anker": "lage.bilanz-tor",
          "etat": "VIVANTE",
          "ou": [
-          "src/lib/smart/katalog.js",
-          "src/modules/smart/anker.js",
-          "src/modules/smart/components/BilanzWoche.jsx"
+          "src/legacy/App.jsx",
+          "src/modules/smart/anker.js"
          ],
-         "combien": 3
+         "combien": 2
         }
        ]
       }
@@ -5304,7 +5436,7 @@
      "qm"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -5472,7 +5604,7 @@
      "qm"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -5628,7 +5760,7 @@
      "qm"
     ],
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -5830,7 +5962,7 @@
     ],
     "note_portail": "une de ses portes est au portail du salarie : si la premiere echoue sous einsatzleiter, refaire cette porte-la sous p-vt2609-m01.",
     "ancres_relues": {
-     "quand": "2026-10-12",
+     "quand": "2026-10-13",
      "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
      "portes": [
       {
@@ -6091,6 +6223,27 @@
     ]
    },
    "ce_qui_n_a_PAS_besoin_de_K16": "aucun des cinq seconds pas n est un geste SANS ancre. Le geste qui manquait (« Schicht-Details ») porte deja `wochenplan.zelle.zusatz.detail` (App.jsx:10095). Contrairement au premier prealable, il n y a donc RIEN a poser dans l app pour ces cinq : la correction est entierement au registre."
+  },
+  "une_porte_n_est_pas_toujours_un_clic": {
+   "d_ou": "RAPPORTS/P3-LES-SECONDS-PAS.md, commit 64fecb783 — lecture de code, aucun navigateur depense",
+   "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+   "le": "2026-10-13",
+   "loi": "UNE PORTE N EST PAS TOUJOURS UN CLIC. Une donnee, une touche, une phrase, un appel. Tant qu une chaine le suppose, ces ecrans restent INJOUABLES SANS ETRE CASSES — et les compter casses serait une faute de juge, pas une mesure.",
+   "les_quatre_sortes_rencontrees": {
+    "une_donnee": "wochenplan-material (du materiel sur un jour planifie), baustellen-checkliste (un `gruppe`), nachweis-panel (`personen` cable, et `null` n est pas `[]`)",
+    "une_touche": "nav-tasten",
+    "une_phrase": "assistent-befehl",
+    "un_appel": "dokument-ansicht (phaseCOeffnen), baustellen-checkliste (phaseCOeffnen)"
+   },
+   "ou_est_le_blocage": "PAS dans un manque d ancres : tous les seconds pas identifies ont deja la leur (wochenplan.zelle.zusatz.detail, akte.checkliste-oeffnen, phasec.anr-waehlen), et les cas sans geste ne seraient pas reparables par une ancre. Le blocage est le manque d EXACTITUDE DES CHAINES, donc il se repare au registre et K16 n a rien a poser pour ce lot."
+  },
+  "un_critere_statique_se_croise": {
+   "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+   "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+   "le": "2026-10-13",
+   "loi": "UN CRITERE STATIQUE SUR UNE APP VIVANTE SE CROISE, IL NE SE PUBLIE PAS SEUL. Un conteneur nomme dans une chaine est tantot le DESSIN et tantot l ERREUR, et seul le croisement avec ce qui est deja PROUVE le dit.",
+   "le_chiffre_qui_l_a_montree": "l audit statique criait au defaut sur 27 chaines sur 42 ; SEIZE des signalees sont prouvees. Publie seul, ce 27 m aurait envoye reecrire la moitie de mon registre pour rien — et la fenetre a eu raison de ne pas me le livrer brut.",
+   "pour_mon_juge": "c est pourquoi ANCRE_HORS_REGISTRE et les autres constats de mon juge sortent en A_LIRE et non en DIVERGENT : un constat statique propose, il ne condamne pas."
   }
  }
 }

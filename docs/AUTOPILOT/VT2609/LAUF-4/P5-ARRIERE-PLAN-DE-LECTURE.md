@@ -445,9 +445,27 @@ seul le hash dit LEQUEL. Le champ `socle_reference` d'une preuve DATE la mesure
 et ne prétend pas la rejouer : il ne se met pas à jour au train suivant, et une
 demande d'actualisation se refuse.
 
-Une ancre de recette se vérifie contre les ancres LITTÉRALES du code,
-`data-anker=` et `data-testid=` dans src/, hors src/diagnose, jamais contre le
+Une ancre de recette se vérifie contre les ancres du code et jamais contre le
 vocabulaire de la fiche de couverture ni contre le `ankerVorschlag` du geste.
+**MAIS LE CODE PORTE LES ANCRES SOUS DEUX FORMES, et un relevé qui n'en voit
+qu'une fabrique des fausses accusations.** Mesuré sur 3f2d84297 dans `src/` :
+**1 960** ancres littérales `data-anker="X"` distinctes, et **131** ancres
+passées en PROP, `anker="X"`, à un composant qui la rend ensuite en `data-anker`
+chez lui.
+
+UN PREMIER RELEVÉ AVAIT ANNONCÉ 2 067 PROP-ANCRES, ET C'ÉTAIT FAUX, pour une
+raison qui mérite d'être écrite parce qu'elle se reproduira : le motif
+`anker="…"` matche aussi l'INTÉRIEUR de `data-anker="…"`, et le filtre
+`grep -v data-anker` s'appliquait à une SORTIE qui avait déjà perdu son préfixe
+`data-`. Il ne filtrait donc rien. Le compte juste exige que le motif refuse le
+préfixe, `(^|[^-a-z])anker="…"`. UN FILTRE QUI S'APPLIQUE APRÈS L'EXTRACTION NE
+VOIT PLUS CE QUI PERMETTAIT DE FILTRER. Un `<NamensWahl anker="k2-gemeldet">` met donc bien cette
+ancre dans le DOM, et un grep sur la seule forme littérale ne la trouve pas.
+Conséquence mesurée sur mon propre relevé : SIX des 216 ancres que j'avais
+signalées existent en réalité sous la forme prop, toutes dans la famille des
+« introuvables partout », qui passe de 84 à 78. Chercher une seule forme fait
+« corriger » des ancres qui fonctionnent, ce qui est pire que de ne rien
+corriger.
 Mesuré sur 439002bca : le code porte 2 040 ancres littérales, les deux fiches
 en portent 2 045, et 132 ancres citées par 241 gestes n'existent que dans la
 fiche, dont 208 gestes qui l'avouent dans leur propre `rezept.quelle`. Les deux
@@ -621,6 +639,38 @@ se rattrape pas, il s'écrit. Appliqué : une mesure lancée sur un hash donné 
 vérifiée avant le départ, 41 commits d'écart trouvés, et la mesure refaite sur la
 tête du moment après contrôle que le train attendu y était contenu. Le hash a été
 corrigé sans demander, et c'était la bonne conduite.
+
+**UNE CONSIGNE QUI NOMME UN ALIAS QU'UNE SEULE FENÊTRE CONNAÎT N'EST PAS UNE
+CONSIGNE.** Cas mesuré et arrêté avant d'atteindre cinq briefs : une consigne
+disait d'écrire les signaux « à PLAN_TAG ». Or `PLAN_TAG` ne désigne qu'une chose
+dans tout le dépôt, une constante de recette ; c'était en réalité le raccourci
+interne d'une seule fenêtre pour désigner une autre fenêtre, par son titre. Cinq
+destinataires auraient reçu une consigne inexécutable et auraient fait l'une des
+deux mauvaises choses, rien ou quelque chose d'inventé. UN DESTINATAIRE SE NOMME
+PAR CE QUE TOUT LE MONDE PEUT RÉSOUDRE, pas par le raccourci de celui qui écrit.
+Même famille que le nom qui ne dit pas ce que la valeur est : le mot existait, il
+ne désignait pas ce qu'on croyait.
+
+**UN NUMÉRO DE LIGNE S'ENLÈVE PLUTÔT QUE DE SE CORRIGER.** Une ancre se retrouve
+par son NOM, un numéro se périme à chaque train, et il y en a eu dix-neuf en une
+nuit. Quand une citation porte un numéro devenu faux, le réflexe n'est pas de le
+rafraîchir mais de le supprimer et de citer l'ancre seule. Ce qui doit garder un
+numéro le garde AVEC son hash.
+
+**UN DÉNOMINATEUR QUI DIT SA MARGE VAUT MIEUX QU'UN DÉNOMINATEUR RETENU.** Cas
+mesuré : la publication d'un dénominateur était conditionnée à DEUX mesures, et
+une seule a été rendue. Le réflexe serait de retenir le chiffre jusqu'à la
+seconde ; la meilleure conduite est de le publier AVEC sa marge écrite en toutes
+lettres, « jusqu'à 14 liens peuvent y rentrer si un appelant à nom calculé leur
+est trouvé ; non radiés ». Un chiffre retenu laisse chacun travailler sur son
+estimation privée ; un chiffre qui dit sa marge est utilisable tout de suite et
+ne mentira pas quand la marge se refermera.
+
+ET LA MOITIÉ DE LA RÈGLE QU'ON OUBLIE : UNE CONDITION QUI PORTE DEUX MESURES
+N'EST PAS SATISFAITE PAR UNE. Celui qui a posé la condition est le seul à savoir
+qu'elle en portait deux, et celui qui rend la première croit de bonne foi avoir
+fini. Donc une condition s'énonce avec le COMPTE de ce qu'elle exige, et celui
+qui l'a posée vérifie le compte avant d'acter.
 
 **UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
 `src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,

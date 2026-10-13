@@ -136,10 +136,15 @@ vue empruntée (`nurLesen`), ou hors ligne.
 
 ## B.6 Trois indécidables, dits comme tels
 
-1. **`window.__SEED__`** : la branche qui écrit le monde entier au boot sur un
-   index vide. Aucun poseur dans `src/` — il vient de l'extérieur (page hôte,
-   harnais). **À vérifier côté campagne** : si une fenêtre de mesure injecte ce
-   drapeau sur un index vide, elle écrit le monde.
+1. ~~**`window.__SEED__`**~~ — **RÉSOLU, et ma formulation était fausse.**
+   J'avais écrit « aucun poseur dans `src/` — il vient de l'extérieur ». C'est
+   l'inverse : le poseur **est** dans `src/`, et rien ne l'injecte de
+   l'extérieur. La démonstration complète est dans
+   `P3-LE-GLOBAL-D-AMORCAGE.md` ; en un mot, l'app écrit ce global **dans un
+   fichier HTML téléchargé**, pas dans la page qui tourne, et aucun outil de la
+   campagne ne le pose. **L'inconnue est fermée avec sa preuve**, et ma phrase
+   d'origine avait lancé une fausse piste : on a cherché dans le harnais ce qui
+   était dans l'app.
 2. **Le mode `tables` de la cloche** : en mode équipe, chaque cloche part
    **aussi** côté serveur. La valeur effective de `notificationsBackend()` dans
    la fenêtre de mesure n'a pas pu être lue. **Si elle vaut `"tables"`, les
