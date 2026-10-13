@@ -817,6 +817,19 @@ toucher à aucune branche, sur l'arbre que rend `git merge-tree --write-tree` :
 zéro marqueur, `node --check` passe, et le diff contre le côté de la branche fait
 exactement trois lignes.
 
+**ET QUAND UN FICHIER A UN PROPRIÉTAIRE UNIQUE, LE TRAVAIL D'UN AUTRE Y ENTRE PAR
+UN PATCH, PAS PAR UNE FONTE** — régime décidé par la coordination le 13.10 pour
+`kontrollen.mjs`, après le piège ci dessus, et le fichier est dès lors résolu
+`--ours` au train, donc la version ENTIÈRE du socle. Une branche qui garde ses
+édits sur un tel fichier reste en conflit à chaque train sans jamais rien
+changer au socle. **Un patch se vérifie en l'APPLIQUANT sur une copie de la
+version visée**, `cp cible.mjs essai.mjs ; patch -p0 essai.mjs < p.patch ; diff
+essai.mjs attendu.mjs`, et c'est le `diff` final qui prouve. `git apply --check`
+ne sert PAS à cela : il contrôle le patch contre L'ARBRE DE TRAVAIL, et refuse
+un patch juste construit contre le fichier d'un autre commit — refus qui ne dit
+rien du patch. Mesuré le jour même : patch refusé par `git apply`, appliqué par
+`patch -p0`, résultat identique octet pour octet à la version attendue.
+
 **UN CONFLIT SE JUGE PAR LA SÉMANTIQUE, PAS PAR SES MARQUEURS, ET « PLUS DE
 MARQUEURS » N'EST PAS UNE VÉRIFICATION.** Le même fichier, le lendemain du même
 train, a donné la version dangereuse de la leçon. Git marquait TROIS hunks, et
