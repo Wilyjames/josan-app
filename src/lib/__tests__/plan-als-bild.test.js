@@ -55,7 +55,10 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     const L = planBildLayout(P, T, messe);
     expect(L.karten.map((k) => k.tag)).toEqual([MO, DI]);
     const [k0, k1] = L.karten;
-    expect(k1.y, "les bandes se suivent sur une seule feuille").toBeGreaterThan(k0.y + k0.hoehe);
+    expect(L.spalten, "deux jours travaillés, deux colonnes").toBe(2);
+    expect(k1.spalte, "chaque journée est une COLONNE, pas une ligne").toBe(k0.spalte + 1);
+    expect(k1.x).toBeGreaterThan(k0.x);
+    expect(k1.y, "et les deux colonnes partent de la même ligne").toBe(k0.y);
     for (const k of L.karten) {
       expect(k.texte.some((t) => /P-BAU-BILD/.test(t))).toBe(true);
       expect(k.texte.some((t) => /frei/i.test(t))).toBe(false);
@@ -75,7 +78,9 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(L.ops.find((o) => o.art === "avatar").text).toBe("AA");
     expect(initialen("Sam")).toBe("SA");
     // sa fonction à lui, sur chaque carte
-    for (const k of L.karten) expect(k.texte).toContain("Funktion: 100 SI");
+    // la fonction est une pastille dorée : le mot « Funktion » ne se répète
+    // plus, la valeur suffit (c'est ce que « premium » voulait dire)
+    for (const k of L.karten) expect(k.texte).toContain("100 SI");
   });
 
   it("l'état de la réponse se lit sur la carte (pastille et liseré)", () => {
@@ -84,9 +89,9 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     const Ps = planModell("Ali Arbeiter", w, eins, 0, {}, SD, { statusVon });
     const [mo, di] = planBildLayout(Ps, T, messe).karten;
     expect(mo.zustand).toBe("gruen");
-    expect(mo.marke.text).toBe("✓ bestätigt");
+    expect(mo.marke.text).toBe("bestätigt");
     expect(di.zustand).toBe("offen");
-    expect(di.marke.text).toBe("❗ Noch nicht bestätigt");
+    expect(di.marke.text).toBe("Noch nicht bestätigt");
   });
 
   it("sans état connu, l'image n'affirme AUCUN vert (mesuré le 12.10 : « offen » sortait « bestätigt »)", () => {
@@ -122,7 +127,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(e.team).toEqual([{ name: "Sam Sakra", tel: "49222", funktion: "150 SA" }]);
     expect(teamText(e.team[0])).toBe("Sam Sakra (150 SA · +49222)");
     expect(text).toContain("👥 Team: Sam Sakra (150 SA · +49222)");
-    expect(alles(e)).toContain("👥 Sam Sakra (150 SA · +49222)");
+    expect(alles(e)).toContain("Team: Sam Sakra (150 SA · +49222)");
     expect(teamText({ name: "Ohne Tel", tel: "", funktion: "100 SI" })).toBe("Ohne Tel (100 SI)");
     expect(teamText({ name: "Nur Name", tel: "", funktion: "" })).toBe("Nur Name");
   });
@@ -142,12 +147,18 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     const Pz = planModell("Ali Arbeiter", wz, ez, 0, {}, SD);
     const tz = planNachricht("Ali Arbeiter", wz, ez, 0, {}, SD);
     const karte = alles(Pz.tage[0].einsaetze[0]);
-    for (const s of ["Gleisumbau", "📞 Einweisung SAS: Frau Weiche · 0170 1234 · Stellwerk · 06:45",
+    // le TEXTE WhatsApp garde ses émoticônes ; la CARTE, elle, nomme par un
+    // libellé — « 📍 Treffpunkt: … » devenait « TREFFPUNKT » puis la valeur,
+    // et c'est ce qui l'a rendue premium (Wilfrid, 13.10).
+    for (const s of ["🛠 Art der Arbeit: Gleisumbau", "📞 Einweisung SAS: Frau Weiche · 0170 1234 · Stellwerk · 06:45",
       "🎓 Einweisung: Pflicht · geplant · 06:30", "📑 Betra: BETRA 4711", "📐 SiPla: SiPla v3",
-      "📎 Unterlagen: Lageplan", "⚠️ Gleis 3 gesperrt", "⚑ Schlüssel beim Pförtner", "📝 Parkplatz knapp"]) {
+      "📎 Unterlagen: Lageplan", "⚠️ Gleis 3 gesperrt", "⚑ Schlüssel beim Pförtner", "📝 Parkplatz knapp"])
       expect(tz, `le texte porte « ${s} »`).toContain(s);
+    for (const s of ["Art der Arbeit: Gleisumbau", "Einweisung SAS: Frau Weiche · 0170 1234 · Stellwerk · 06:45",
+      "Einweisung: Pflicht · geplant · 06:30", "Betra: BETRA 4711", "SiPla: SiPla v3",
+      "Unterlagen: Lageplan", "Gleis 3 gesperrt", "Schlüssel beim Pförtner", "Parkplatz knapp"])
       expect(karte, `la carte porte « ${s} »`).toContain(s);
-    }
+    expect(karte, "aucune émoticône ne reste sur la carte").not.toMatch(/\p{Extended_Pictographic}/u);
     // le mardi n'a pas de Zusatz : il n'en invente pas
     expect(alles(Pz.tage[1].einsaetze[0])).not.toContain("Gleisumbau");
   });
@@ -214,8 +225,8 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(texte.join("\n")).not.toMatch(/\d+ \/ \d+/);
     expect(L.ops.filter((o) => o.art === "avatar")).toHaveLength(1);
     // la qualité : large pour rester net au pouce, et jamais sous le plancher
-    expect(L.breite).toBeGreaterThanOrEqual(1200);
-    expect(L.dichte).toBeGreaterThanOrEqual(0.62);
+    expect(L.breite).toBeGreaterThanOrEqual(1700);
+    expect(L.dichte).toBeGreaterThanOrEqual(0.82);
   });
 
   it("une semaine courte reste AÉRÉE — la densité ne se resserre que si elle doit", () => {
