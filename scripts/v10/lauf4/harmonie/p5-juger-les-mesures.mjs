@@ -89,9 +89,21 @@ export function juger(donnees, registreBrut) {
     for (const essai of o.preuve || []) {
       for (const pas of essai.pas || []) {
         if (!pas.fait || pas.hors_mesure) continue;
-        if (EXECUTION.test(pas.anker)) dit("DIVERGENT", s.id, "VERBE_EXECUTION_CLIQUE", `« ${pas.anker} » a ete CLIQUEE : son nom est celui d un bouton d execution`, "verifier au Verlauf ce qui est parti ; une porte s ouvre, elle n execute pas");
-        if (ANCRES_PANNEAUX.has(pas.anker)) dit("DIVERGENT", s.id, "ANCRE_PANNEAU_CLIQUEE", `« ${pas.anker} » a ete CLIQUEE : c est le FOND du modal, son onClick REFERME`, "la preuve a pu etre refermee par le geste meme : constater la presence, ne pas cliquer");
+        // CE QUI A ETE CLIQUE N EST PAS TOUJOURS L ANCRE DE LA PORTE : quand le
+        // verificateur DESCEND d un conteneur vers l enfant qui porte le geste,
+        // c est `descendu_vers` qui a recu le clic. Mon crible ne lisait que
+        // `anker`, donc une descente vers un bouton d execution lui echappait —
+        // le meme defaut que mon juge qui ne connaissait qu un format de
+        // dossier, pris sur moi une seconde fois. On crible LES DEUX.
+        const cliquees = [pas.descendu_vers || pas.anker, pas.anker].filter((x, i, l) => x && l.indexOf(x) === i);
+        for (const c of cliquees) {
+          if (EXECUTION.test(c)) dit("DIVERGENT", s.id, "VERBE_EXECUTION_CLIQUE", `« ${c} » a ete CLIQUEE${pas.descendu_vers === c ? " (par descente depuis " + pas.anker + ")" : ""} : son nom est celui d un bouton d execution`, "verifier au Verlauf ce qui est parti ; une porte s ouvre, elle n execute pas");
+          if (ANCRES_PANNEAUX.has(c)) dit("DIVERGENT", s.id, "ANCRE_PANNEAU_CLIQUEE", `« ${c} » a ete CLIQUEE : c est le FOND du modal, son onClick REFERME`, "la preuve a pu etre refermee par le geste meme : constater la presence, ne pas cliquer");
+        }
+        // L ancre de PORTE, elle, se compare au registre — l enfant vers lequel
+        // on descend n y est pas, par construction, et ce n est pas une faute.
         if (portesDuRegistre.size && !portesDuRegistre.has(pas.anker)) dit("A_LIRE", s.id, "ANCRE_HORS_REGISTRE", `« ${pas.anker} » n est pas une ancre de porte du registre`, "d ou vient-elle ? une ancre devinee a deja coute 19 hotes faux sur 42");
+        if (pas.descendu_vers) dit("INFO", s.id, "DESCENTE_DANS_UN_CONTENEUR", `l ancre de porte « ${pas.anker} » est un conteneur ; le geste a ete pris sur « ${pas.descendu_vers} », son enfant dont le nom la prolonge`, "rien a corriger, mais la chaine du registre gagnerait a nommer l enfant plutot que le conteneur");
       }
     }
 
@@ -190,6 +202,9 @@ function controle() {
     { nom: "bilanz prouve sans ses ancres propres", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bilanz-listen", { mesuree_a_l_ecran: true, forme: "OUVERTE_A_L_ARRIVEE", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERTE_A_L_ARRIVEE", ancres_propres_avant: ["bilanz.tor"], nouvelles: [], pas: [] }] })] }, veut: (r) => r.constats.some((c) => c.code === "BILANZ_SANS_SES_ANCRES"), attendu: "BILANZ_SANS_SES_ANCRES (le registre a raison : c est le PROFIL qu il faut regarder)" },
     { nom: "une passe SANS provenance", d: { porte_3: {}, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "PROVENANCE_ABSENTE" && c.gravite === "NON_VERIFIABLE"), attendu: "PROVENANCE_ABSENTE, et NON_VERIFIABLE et non DIVERGENT" },
     { nom: "une passe qui ne nomme pas son hash JOUE", d: { porte_3: { paquet_servi: { ...provenanceOk, hash_joue: null } }, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "HASH_JOUE_ABSENT"), attendu: "HASH_JOUE_ABSENT" },
+    // LA DESCENTE NE DOIT PAS ECHAPPER AU CRIBLE : le clic a porte sur
+    // `descendu_vers`, pas sur `anker`.
+    { nom: "une DESCENTE vers un bouton d execution", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", descendu_vers: "bon.tor-senden", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "VERBE_EXECUTION_CLIQUE"), attendu: "VERBE_EXECUTION_CLIQUE malgre la descente" },
     { nom: "un echec SANS cause nommee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false })] }, veut: (r) => r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "ECHEC_SANS_CAUSE" },
   ];
   console.log(`### AUTOCONTROLE DU JUGE · ${cas.length} cas fabriques\n`);
