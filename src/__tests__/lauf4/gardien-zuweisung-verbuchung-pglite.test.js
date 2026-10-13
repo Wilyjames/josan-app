@@ -70,6 +70,10 @@ const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "202609
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const eins = async (sql, p) => (await q(sql, p))[0];
+// PLAN_TAG (13.10) : « 450 » ne se recopie plus en littéral — la vraie
+// fonction SQL qui pose la Pausenregel (netto_minuten, même migration) est
+// appelée ici, jamais réécrite en arithmétique à côté.
+const nettoAttendu = async (von, bis) => (await eins("select public.netto_minuten($1,$2) as n", [von, bis])).n;
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
@@ -119,7 +123,7 @@ describe("LAUF 4 · gardien ⑥ · zuweisung_verbuchung (verbucht_tag = s.datum,
     const { maId, zId } = await poseSchichtEtZuweisung("2026-11-23");
     const z = await eins("select verbucht_tag::text as t, verbucht_min as m from public.zuweisungen where id = $1", [zId]);
     expect(z.t).toBe("2026-11-23");
-    expect(z.m).toBe(450); // 07:00-15:00 = 480 min brutes, moins 30 min de pause (règle par défaut du seed)
+    expect(z.m).toBe(await nettoAttendu("07:00", "15:00"));
     const agg = await eins("select tag::text as tag, netto_min from public.agg_ma_stunden where mitarbeiter_id = $1", [maId]);
     expect(agg.tag).toBe("2026-11-23");
   });
@@ -131,7 +135,7 @@ describe("LAUF 4 · gardien ⑥ · zuweisung_verbuchung (verbucht_tag = s.datum,
     const z = await eins("select verbucht_tag::text as t from public.zuweisungen where id = $1", [zId]);
     expect(z.t).toBe("2026-11-30");
     const agg = await eins("select tag::text as tag, netto_min from public.agg_ma_stunden where mitarbeiter_id = $1", [maId]);
-    expect(agg.netto_min, "les minutes sont bien comptées, mais au mauvais mois").toBe(450);
+    expect(agg.netto_min, "les minutes sont bien comptées, mais au mauvais mois").toBe(await nettoAttendu("07:00", "15:00"));
     expect(agg.tag.slice(0, 7), "le défaut nommé par LESER-DES-PLANS.jsonl : un total mensuel change sans saisie").toBe("2026-11");
     expect(agg.tag.slice(0, 7)).not.toBe("2026-12");
   });
@@ -139,7 +143,7 @@ describe("LAUF 4 · gardien ⑥ · zuweisung_verbuchung (verbucht_tag = s.datum,
   it("le retrait (DELETE) utilise verbucht_tag mémorisé, pas s.datum relu : le retrait reste cohérent avec ce qui a été compté", async () => {
     const { maId, zId } = await poseSchichtEtZuweisung("2026-11-30");
     const avant = await eins("select netto_min from public.agg_ma_stunden where mitarbeiter_id = $1", [maId]);
-    expect(avant.netto_min).toBe(450);
+    expect(avant.netto_min).toBe(await nettoAttendu("07:00", "15:00"));
     await q("delete from public.zuweisungen where id = $1", [zId]);
     const apres = await eins("select netto_min from public.agg_ma_stunden where mitarbeiter_id = $1", [maId]);
     expect(apres.netto_min, "le retrait annule exactement ce qui avait été compté, sous le même jour (juste ou décalé)").toBe(0);

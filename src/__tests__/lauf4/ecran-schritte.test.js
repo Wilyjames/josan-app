@@ -20,9 +20,12 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc,
+  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, schritteAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, zitiertePfade,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
-import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { rezeptFuerGeste, fehlendeWerte } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
+import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
+import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
+import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
 const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
@@ -30,7 +33,7 @@ const el = (x = {}) => ({ text: "", wert: null, anzeige: null, sichtbar: true, z
 
 describe("LAUF 4 · K9 · les pas d'un geste", () => {
   it("① la forme d'un pas, et la faute nommée quand elle manque", () => {
-    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "taste", "bestaetige", "warte", "lies"]);
+    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
     expect(schrittArt({ klick: "a" })).toBe("klick");
     expect(schrittArt({ inconnu: "a" })).toBe(null);
     expect(pruefeSchritte([{ geh: "plan" }, { klick: "a" }, { fuelle: "b", wert: "x" }, { waehle: "c", rang: 0 }, { taste: "Enter" }, { bestaetige: true }])).toEqual([]);
@@ -44,6 +47,19 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }] } })).toHaveLength(1);
     expect(schritteVon({ rezept: { schritte: [] } })).toBe(null);
     expect(schritteVon({})).toBe(null);
+  });
+
+  it("① bis un champ du métier nommé « schritte » dans la saisie de la porte n'est pas une recette", () => {
+    // 12.10.2026, K7 — mesuré sur kettenRepository.freigeben : la porte prend
+    // `schritte: ["bestaetigung_anfordern"]`, les étapes d'une chaîne. Le juge
+    // y lisait des pas d'écran et reprochait « pas 0 : sorte inconnue (0,1,2…) ».
+    expect(schritteVon({ eingabe: { schritte: ["bestaetigung_anfordern"] } })).toBe(null);
+    expect(schritteVon({ eingabe: { schritte: [1, 2, 3] } })).toBe(null);
+    expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }, "mélange"] } })).toBe(null);
+    // la saisie reste intacte, et les vrais pas d'une saisie passent toujours
+    expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }, { geh: "plan" }] } })).toHaveLength(2);
+    // rezept.schritte l'emporte même quand la saisie porte le même mot
+    expect(schritteVon({ rezept: { schritte: [{ klick: "b" }] }, eingabe: { schritte: ["etape"] } })).toEqual([{ klick: "b" }]);
   });
 
   it("② ce qui agit sur l'app : un clic de navigation n'agit pas, un clic d'action oui", () => {
@@ -74,6 +90,26 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(aktionsAnker({ rezept: { schritte: s } })).toBe("weiter");
     expect(aktionsAnker({ rezept: { anker: ["lohn.speichern"] } })).toBe("lohn.speichern");
     expect(aktionsAnker({})).toBe(null);
+    // ET LE GABARIT DE LA PORTE, en dernier recours (demande de la phase F du
+    // 12.10) : un essai interdit engendré n'a pas l'ancre du geste de scénario
+    // qui joue la même porte, mais le gabarit qui DÉCLARE cette porte l'a.
+    const kat = new Map([
+      ["rz-a", { familie: "rz-a", toren: ["dok.erstellen"], schritte: [{ warte: "x" }, { klick: "dok.senden" }] }],
+      ["rz-b", { familie: "rz-b", toren: ["b.x"], anker: ["b-knopf"] }],
+      ["rz-c", { familie: "rz-c", toren: ["doppelt"], schritte: [{ klick: "c" }] }],
+      ["rz-d", { familie: "rz-d", toren: ["doppelt"], schritte: [{ klick: "d" }] }],
+    ]);
+    expect(aktionsAnker({ tor: "dok.erstellen" }, kat, rezeptFuerGeste)).toBe("dok.senden");
+    expect(aktionsAnker({ tor: "b.x" }, kat, rezeptFuerGeste)).toBe("b-knopf");
+    expect(aktionsAnker({ rezept: { familie: "rz-a" } }, kat, rezeptFuerGeste)).toBe("dok.senden");
+    // l'ancre du geste PASSE AVANT celle du gabarit : le geste a le dernier mot
+    expect(aktionsAnker({ tor: "dok.erstellen", rezept: { anker: ["mienne"] } }, kat, rezeptFuerGeste)).toBe("mienne");
+    // deux gabarits pour une porte : on ne choisit pas, donc toujours null
+    expect(aktionsAnker({ tor: "doppelt" }, kat, rezeptFuerGeste)).toBe(null);
+    // une porte qu'aucun gabarit ne déclare : null, et la faute reste nommée
+    expect(aktionsAnker({ tor: "personne.ne.la.declare" }, kat, rezeptFuerGeste)).toBe(null);
+    // sans catalogue, elle se comporte comme avant
+    expect(aktionsAnker({ tor: "dok.erstellen" })).toBe(null);
     // DOUBLE CLICK : le dernier clic qui agit devient un vrai double clic, les autres pas ne bougent pas
     const d = mitDoppelklick(s);
     expect(d.map(schrittArt)).toEqual(["geh", "warte", "klick", "klick", "lies", "doppelklick"]);
@@ -164,7 +200,7 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(barcodeQuelle()).toContain("jsQR");
   });
 
-  it("⑩ l'adresse d'un écran vient de l'app elle-même ; l'ancre se cherche sous ses trois écritures", () => {
+  it("⑩ l'adresse d'un écran vient de l'app elle-même ; l'ancre se cherche sous ses quatre écritures", () => {
     // le lundi de la semaine d'un jour (la fenêtre commence un jeudi)
     expect(montagVon("2026-11-26").toDateString()).toBe(new Date(2026, 10, 23).toDateString());
     expect(montagVon("2026-11-23").toDateString()).toBe(new Date(2026, 10, 23).toDateString());
@@ -199,8 +235,9 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // ce que l'app ne sait pas adresser jette, et le message dit pourquoi
     expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/n'est ni un id de vue, ni un titre de vue/);
     expect(() => schirmAdresse("", "2026-11-26")).toThrow(/non nommé/);
-    // l'ancre : data-anker, data-testid, id ; et la résolution du LAUF 3 quand elle en a une
-    expect(ankerSelektor("bestaetigung.ja", {})).toBe('[data-anker="bestaetigung.ja"],[data-testid="bestaetigung.ja"],#bestaetigung\\.ja');
+    // l'ancre : data-anker, data-testid, id, data-geste (épreuve ⑯) ; et la résolution du LAUF 3 quand elle en a une
+    expect(ankerSelektor("bestaetigung.ja", {}))
+      .toBe('[data-anker="bestaetigung.ja"],[data-testid="bestaetigung.ja"],#bestaetigung\\.ja,[data-geste="bestaetigung.ja"]');
     expect(ankerSelektor("nav-lupe", { "nav-lupe": ["schale-suche", "nav.favorit"] })).toMatch(/schale-suche.*nav\.favorit/);
     expect(ankerSelektor(".wp .jw-knopf", {})).toBe(".wp .jw-knopf");
     expect(() => ankerSelektor("", {})).toThrow(/ancre vide/);
@@ -218,5 +255,313 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect([...new Set(spielenOptionen)].filter((o) => !imReadme.has(o))).toEqual([]);
     // et les trois commandes de kopie.mjs sont celles que le README fait taper
     for (const b of ["einfrieren", "pruefen", "servieren", "herunterladen"]) expect(readme, b).toContain(`kopie.mjs ${b}`);
+  });
+
+  it("⑪ une valeur s'interpole DANS l'ancre, et un chemin absent ne devient jamais du vide", () => {
+    // Mesure de CET, 12.10 au soir : 15 portes sondées, 13 bloquées par la
+    // STRUCTURE et non par les ancres. Les lignes d'une liste se visent par un
+    // sélecteur composé — `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]`
+    // (WoerterbuchSchirm.jsx:56-64), `mlv-storno-${eingabe.id}`
+    // (MaterialLageVerbrauch.jsx:421-437) — et la forme « $eingabe.x » ne
+    // valait que pour une chaîne ENTIÈRE.
+    const e = { id: "K42", zelle: "mlv-zeile-7", vorher: "checked", n: 3, tief: { a: "x" } };
+    expect(wertAufloesen('[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]', e))
+      .toBe('[data-anker="woerterbuch-vorschlag"][data-id="K42"]');
+    expect(wertAufloesen("mlv-storno-${eingabe.id}", e)).toBe("mlv-storno-K42");
+    expect(wertAufloesen("a-${eingabe.id}-b-${eingabe.zelle}", e)).toBe("a-K42-b-mlv-zeile-7");
+    expect(wertAufloesen("t-${eingabe.tief.a}", e)).toBe("t-x");
+    // la forme entière garde le TYPE de la valeur ; l'interpolée rend une chaîne
+    expect(wertAufloesen("$eingabe.n", e)).toBe(3);
+    expect(wertAufloesen("${eingabe.n}", e)).toBe("3");
+    // ce qui ne cite rien ne bouge pas, et ce qui n'est pas une chaîne non plus
+    expect(wertAufloesen("df-knopf", e)).toBe("df-knopf");
+    expect(wertAufloesen(7, e)).toBe(7);
+    // UN CHEMIN ABSENT EST UNE FAUTE NOMMÉE, jamais du vide : une ancre à trou
+    // cliquerait la mauvaise ligne, ou rien, et on appellerait ça un vert
+    expect(() => wertAufloesen("x-${eingabe.absent}", e)).toThrow(/valeur introuvable : \$\{eingabe\.absent\}/);
+    expect(() => wertAufloesen("x-${eingabe.id}", { id: null })).toThrow(/valeur introuvable/);
+    expect(zitiertePfade("a-${eingabe.id}-b-${eingabe.tief.a}")).toEqual(["id", "tief.a"]);
+    expect(zitiertePfade("rien")).toEqual([]);
+    // deux appels de suite : aucun `lastIndex` ne traîne entre eux
+    for (let i = 0; i < 3; i++) expect(wertAufloesen("mlv-storno-${eingabe.id}", e), `appel ${i}`).toBe("mlv-storno-K42");
+    // et le juge le dit AVANT le premier clic
+    expect(pruefeSchritte([{ klick: "a-${eingabe.absent}" }], {})).toEqual(["pas 0 : klick cite ${eingabe.absent}, que le geste ne porte pas"]);
+    expect(pruefeSchritte([{ klick: "a-${eingabe.id}" }], e)).toEqual([]);
+    expect(pruefeSchritte([{ klick: "a-${eingabe.absent}" }])).toEqual([]);     // sans eingabe, rien n'est cité
+
+    // LES DEUX FORMES, et c'est un défaut mesuré par CET le 13.10 : seule la
+    // forme accoladée était vérifiée, et la forme ENTIÈRE passait, donc un
+    // geste sans la clef était compté JOUABLE par le juge puis levait
+    // « valeur introuvable » AU JEU. Un faux vert est pire qu'un rouge :
+    // personne ne va vérifier un vert, et le thermomètre comptait un jouable
+    // qui ne l'était pas.
+    expect(pruefeSchritte([{ klick: "$eingabe.absent" }], { x: 1 }))
+      .toEqual(["pas 0 : klick cite $eingabe.absent, que le geste ne porte pas"]);
+    expect(pruefeSchritte([{ klick: "$eingabe.x" }], { x: "a" })).toEqual([]);
+    // le périmètre et non la ligne : les DEUX appelants de `zitiertePfade`
+    // sont réparés par la même définition, celui-ci et `fehlendeWerte`
+    expect(zitiertePfade("$eingabe.a.b")).toEqual(["a.b"]);
+    expect(zitiertePfade("x-${eingabe.id}-${eingabe.n}")).toEqual(["id", "n"]);
+    expect(zitiertePfade("plan")).toEqual([]);
+    // `fehlendeWerte` prend le GESTE, pas son `eingabe` : c'est le second
+    // appelant de `zitiertePfade`, et il est réparé par la même définition.
+    expect(fehlendeWerte({ schritte: [{ klick: "$eingabe.zielOrt" }] }, { eingabe: {} })).toEqual(["zielOrt"]);
+    expect(fehlendeWerte({ schritte: [{ klick: "$eingabe.zielOrt" }] }, { eingabe: { zielOrt: "x" } })).toEqual([]);
+
+    // ET LA MOITIÉ INVISIBLE DU MÊME DÉFAUT, trouvée en lisant le périmètre :
+    // le juge appelait `pruefeSchritte(schritte)` SANS `eingabe`, donc la
+    // vérification des chemins cités ne tournait pas du tout de son côté,
+    // pendant que le joueur la faisait. Le banc tient la ligne dans la source.
+    const juge = readFileSync(join(ECRAN, "pruefen.mjs"), "utf8");
+    expect(juge).toMatch(/pruefeSchritte\(schritte, g\.eingabe \|\| \{\}\)/);
+    const g = {
+      id: "2026-11-26|x", tag: "2026-11-26", uhr: "2026-11-26T06:00", quelle: "v3",
+      akteur: { profil: "gf", konto: "p-rolle-chefin" }, tor: "x.y", erwartet: { ergebnis: "ok" },
+      deckt: [], text: "t", eingabe: { autre: 1 },
+      rezept: { schirm: "todos", schritte: [{ klick: "$eingabe.zielOrt" }] },
+    };
+    expect(pruefeGesteAmSchirm(g, {}).join(" | ")).toMatch(/klick cite \$eingabe\.zielOrt, que le geste ne porte pas/);
+  });
+
+  it("⑫ `zustand` se résout aussi : un seul gabarit pour le retrait et pour la rendue", () => {
+    // `{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }` : la même
+    // recette sert au retrait (case cochée avant le clic) et à la rendue.
+    const r = schritteAufloesen([{ lies: "$eingabe.zelle", zustand: "$eingabe.vorher" }], { zelle: "mlv-zeile-7", vorher: "checked" });
+    expect(r).toEqual([{ lies: "mlv-zeile-7", zustand: "checked" }]);
+    const r2 = schritteAufloesen([{ lies: "$eingabe.zelle", zustand: "$eingabe.vorher" }], { zelle: "mlv-zeile-7", vorher: "unchecked" });
+    expect(r2[0].zustand).toBe("unchecked");
+    // et l'état négatif se lit vraiment dans les attributs (seite.mjs)
+    expect(zustandPasst({ zustand: { checked: "false" } }, "unchecked")).toBe(true);
+    expect(zustandPasst({ zustand: { checked: "true" } }, "unchecked")).toBe(false);
+    expect(zustandPasst({ zustand: { checked: "true" } }, "checked")).toBe(true);
+    expect(zustandPasst({ zustand: { expanded: "false" } }, "unexpanded")).toBe(true);
+    expect(zustandPasst({ zustand: { selected: "false" } }, "unselected")).toBe(true);
+  });
+
+  it("⑬ trois défauts mesurés par CET : braucht sur un refus, le double clic sur une boîte, et l'ancre non résolue", () => {
+    const kat = new Map([["f", { familie: "f", toren: ["t.x"], braucht: ["grund", "betrag"], schritte: [{ fuelle: "f-grund", wert: "$eingabe.grund" }, { klick: "lohn.speichern" }] }]]);
+
+    // (a) L'ANCRE DE LA RETOMBÉE EST RÉSOLUE. L'essai interdit la vise
+    // directement (`verbotSpielen`), sans passer par `schritteAufloesen` :
+    // rendue telle quelle, elle ferait chercher un `${eingabe.id}` littéral.
+    const kat2 = new Map([["g", { familie: "g", toren: ["t.y"], schritte: [{ klick: "mlv-storno-${eingabe.id}" }] }]]);
+    expect(aktionsAnker({ tor: "t.y", eingabe: { id: "K42" } }, kat2, rezeptFuerGeste)).toBe("mlv-storno-K42");
+    expect(() => aktionsAnker({ tor: "t.y", eingabe: {} }, kat2, rezeptFuerGeste)).toThrow(/valeur introuvable/);
+    // l'ancre propre du geste se résout aussi
+    expect(aktionsAnker({ rezept: { anker: ["z-${eingabe.id}"] }, eingabe: { id: "K7" } })).toBe("z-K7");
+
+    // (b) LE DOUBLE CLIC QUAND UNE CONFIRMATION SUIT. Le second clic d'un vrai
+    // double clic tomberait sur le voile de la boîte, qui l'ANNULE
+    // (Bestaetigen.jsx:76-77) : le geste finirait par une annulation et on
+    // appellerait ça un double clic joué.
+    expect(mitDoppelklick([{ klick: "loeschen" }, { bestaetige: true }]))
+      .toEqual([{ klick: "loeschen" }, { bestaetige: true }, { klick: "loeschen" }, { bestaetige: true }]);
+    // sans boîte, c'est bien un vrai double clic
+    expect(mitDoppelklick([{ klick: "a", nav: true }, { klick: "lohn.speichern" }]))
+      .toEqual([{ klick: "a", nav: true }, { doppelklick: "lohn.speichern" }]);
+    // le dernier clic qui agit est DANS la boîte : rien à rejouer, il se double
+    expect(mitDoppelklick([{ klick: "oeffnen", nav: true }, { klick: "fg.bestaetigen" }]))
+      .toEqual([{ klick: "oeffnen", nav: true }, { doppelklick: "fg.bestaetigen" }]);
+    expect(kat.size).toBe(1);
+  });
+
+  it("⑭ le DSL sait déposer un fichier et tracer une signature, et les deux ÉCRIVENT", () => {
+    // 62 gestes en dépendaient : urlaubVorlageSetzen (8), belegEinreichen (35),
+    // belegErgaenzen (6), dokumentAblage.unterschreiben (13).
+    expect(schrittArt({ lade: "kf-beleg-datei", name: "beleg.png" })).toBe("lade");
+    expect(schrittArt({ zeichne: "dok-signatur" })).toBe("zeichne");
+    // ils agissent, donc ils ne se jouent JAMAIS à blanc
+    expect(schreibt({ lade: "x", name: "a.pdf" })).toBe(true);
+    expect(schreibt({ zeichne: "x" })).toBe(true);
+    expect(trockenAnker([{ lade: "kf-beleg-datei", name: "a.pdf" }, { klick: "apres" }]))
+      .toEqual({ geprueft: ["kf-beleg-datei"], ungeprueft: ["apres"] });
+    // un dépôt sans nom de fichier est une faute nommée
+    expect(pruefeSchritte([{ lade: "x" }])).toEqual(["pas 0 : lade sans name (le nom du fichier déposé)"]);
+    expect(pruefeSchritte([{ lade: "", name: "a.pdf" }])).toEqual(["pas 0 : lade sans ancre"]);
+    expect(pruefeSchritte([{ zeichne: "" }])).toEqual(["pas 0 : zeichne sans ancre"]);
+    expect(pruefeSchritte([{ lade: "x", name: "a.pdf" }, { zeichne: "y" }])).toEqual([]);
+    // le nom du fichier s'interpole comme le reste
+    expect(schritteAufloesen([{ lade: "x", name: "${eingabe.fname}" }], { fname: "Urlaubsantrag-Vorlage-2026.pdf" })[0].name)
+      .toBe("Urlaubsantrag-Vorlage-2026.pdf");
+  });
+
+  it("⑮ le fichier d'épreuve est fabriqué en mémoire : aucun fichier dans le dépôt, aucun du PC", () => {
+    // Le geste nomme le nom et le type, l'exécuteur fabrique le plus petit
+    // contenu VALIDE de ce type : rien à versionner, rien à trouver sur le PC.
+    const pdf = probeDatei("Urlaubsantrag-Vorlage-2026.pdf");
+    expect(pdf).toMatchObject({ name: "Urlaubsantrag-Vorlage-2026.pdf", mimeType: "application/pdf" });
+    expect(pdf.buffer.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+    const png = probeDatei("beleg.png");
+    expect(png.mimeType).toBe("image/png");
+    expect([...png.buffer.subarray(1, 4)]).toEqual([0x50, 0x4e, 0x47]);        // « PNG »
+    expect(probeDatei("notiz.txt").mimeType).toBe("text/plain");
+    expect(probeDatei("x", "image/png").mimeType).toBe("image/png");           // le type nommé gagne
+    for (const n of ["a.pdf", "b.png", "c.txt"]) expect(probeDatei(n).buffer.length).toBeGreaterThan(0);
+  });
+
+  it("⑯ `data-geste` est la QUATRIÈME écriture d'une ancre : l'app la pose, l'exécuteur la lit", () => {
+    // Découverte du lot K16V, décision de la coordination du 13.10 : des
+    // boutons réels portent `data-geste` (le bouton générique `dossier.geste`
+    // de DossierSchirm.jsx s'y désambigue, FgVorschlaege.jsx en pose aussi).
+    // Ne reconnaître que `data-anker`, `data-testid` et `id` fabriquait des
+    // « sans ancre » FAUX sur des ancres que l'APP pose elle-même.
+    const s = ankerSelektor("dossier.geste", {});
+    expect(s).toContain('[data-anker="dossier.geste"]');
+    expect(s).toContain('[data-testid="dossier.geste"]');
+    expect(s).toContain('[data-geste="dossier.geste"]');
+    expect(s).toContain("#dossier\\.geste");
+    expect(ankerSelektor("wieder-aktivieren", {})).toContain('[data-geste="wieder-aktivieren"]');
+    // un sélecteur DÉJÀ ÉCRIT n'est pas une ancre : on ne lui colle rien
+    expect(ankerSelektor(".btn-prim", {})).toBe(".btn-prim");
+    expect(ankerSelektor('[data-geste="x"]', {})).toBe('[data-geste="x"]');
+    // la résolution du LAUF 3 donne plusieurs ancres : chacune a ses quatre écritures
+    const r = ankerSelektor("nav-lupe", { "nav-lupe": ["schale-suche", "nav.favorit"] });
+    expect(r).toContain('[data-geste="schale-suche"]');
+    expect(r).toContain('[data-geste="nav.favorit"]');
+    // et l'interpolation reste la façon de viser UNE ligne précise
+    expect(wertAufloesen('[data-anker="dossier.geste"][data-geste="${eingabe.geste}"]', { geste: "wieder" }))
+      .toBe('[data-anker="dossier.geste"][data-geste="wieder"]');
+  });
+
+  it("⑰ ce qui est ouvert par-dessus l'écran se referme, SAUF une boîte de question", async () => {
+    // Mesuré au navigateur par la fenêtre de la porte 3 le 13.10 : la fiche du
+    // Datencenter s'ouvre en modal dont le fond `.modal-bg` intercepte TOUS
+    // les clics, et c'est ce qui a arrêté sa première passe. Sans fermeture,
+    // les pas suivants échouent sur un sol muet et on lit ça comme des ancres
+    // absentes.
+    const seite = async (modal) => {
+      const browser = new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene({ modal }) } });
+      const ctx = await browser.newContext({ storageState: fakeState("p-rolle-lohn") });
+      return { page: await ctx.newPage(), ctx };
+    };
+    // rien d'ouvert : rien à faire
+    const vide = await seite(null);
+    expect(await fensterSchliessen(vide.page)).toMatchObject({ geschlossen: false, grund: "rien par-dessus l'écran" });
+
+    // une fiche ouverte, avec son « × » : refermée, et le fait est dit
+    const fiche = await seite({ titel: "Nachweis 2026-11", mitX: true });
+    const r1 = await fensterSchliessen(fiche.page);
+    expect(r1.geschlossen).toBe(true);
+    expect(r1.grund).toMatch(/« Nachweis 2026-11 » refermée par son « × »/);
+
+    // UNE BOÎTE DE QUESTION NE SE FERME PAS : son « × » annulerait la demande
+    const frage = await seite({ titel: "Wirklich löschen?", frage: true, mitX: true });
+    const r2 = await fensterSchliessen(frage.page);
+    expect(r2.geschlossen).toBe(false);
+    expect(r2.grund).toMatch(/se répond par « bestaetige », elle ne se ferme pas/);
+    expect(frage.page.journal.some((j) => j.tat === "click")).toBe(false);   // RIEN n'a été cliqué
+
+    // une fenêtre sans « × » : on le DIT, au lieu de cliquer au hasard pour sortir
+    const sans = await seite({ titel: "Sans sortie" });
+    expect((await fensterSchliessen(sans.page)).grund).toMatch(/ne porte pas de « × »/);
+
+    // le « × » cliqué mais la fenêtre reste : on ne prétend pas l'avoir fermée
+    const collante = await seite({ titel: "Collante", mitX: true, schliesst: false });
+    const r4 = await fensterSchliessen(collante.page);
+    expect(r4.geschlossen).toBe(false);
+    expect(r4.grund).toMatch(/est toujours là/);
+  });
+
+  it("⑱ une preuve d'ancre n'écrit jamais dans le monde : seuls les pas qui agissent cliquent", () => {
+    // Règle demandée par la porte 3 le 13.10, après avoir trouvé
+    // `assistent.befehl.ja` NÉ ET ACTIF à l'écran : elle l'a compté et ne l'a
+    // jamais cliqué, ce qui était la bonne conduite.
+    const quelle = readFileSync(join(ECRAN, "seite.mjs"), "utf8");
+    // les seules lignes qui cliquent appartiennent à klicken, waehlen, au choix
+    // de profil et à la fermeture d'une fenêtre : jamais à une lecture
+    const zeilen = quelle.split("\n");
+    const klicks = zeilen.map((z, i) => [i + 1, z]).filter(([, z]) => /\.(click|dblclick)\(/.test(z));
+    expect(klicks.length).toBeGreaterThan(0);
+    for (const [nr] of klicks) {
+      const kopf = zeilen.slice(0, nr).reverse().find((x) => /^export (async )?function |^async function |^function /.test(x)) || "";
+      const name = (/function (\w+)/.exec(kopf) || [])[1] || "(inconnue)";
+      expect(["klicken", "waehlen", "ankommen", "fensterSchliessen"], `ligne ${nr} dans ${name}`).toContain(name);
+    }
+    // et la lecture ne clique pas : ni befundLesen, ni lesenPruefen
+    for (const f of ["befundLesen", "lesenPruefen", "zahlLesen", "wertPasst", "zustandPasst"]) {
+      const i = quelle.indexOf(`function ${f}`);
+      expect(i, f).toBeGreaterThan(0);
+      const corps = quelle.slice(i, quelle.indexOf("\nexport ", i + 10));
+      expect(corps, f).not.toMatch(/\.(click|dblclick)\(/);
+    }
+  });
+
+  it("⑲ une ancre qui EST le panneau ne se clique pas, et un verbe qui agit n'ouvre rien", async () => {
+    // Mesuré par M3 le 13.10 : `plan.import-vorschau` EST le `div.modal-bg`
+    // (App.jsx:3185), et son onClick FERME quand on touche le fond. Cliquer
+    // cette ancre referme le panneau qu'on voulait ouvrir. Pire pour ce lot :
+    // cette ancre est LISTÉE comme ancre de volet dans le registre de l'app
+    // (schirme-nach-abbildung.json:1441), donc dans la table que
+    // `voletOeffnen` clique.
+    const seite = async (anker) => {
+      const browser = new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene({ anker }) } });
+      const ctx = await browser.newContext({ storageState: fakeState("p-rolle-lohn") });
+      return await ctx.newPage();
+    };
+    const fond = await seite({ "plan.import-vorschau": [{ tag: "div", klassen: ["modal-bg"] }] });
+    const k = await klicken(fond, "plan.import-vorschau", { timeoutMs: 300 });
+    expect(k.ok).toBe(false);
+    expect(k.art).toBe("panneau");
+    expect(k.grund).toMatch(/EST le panneau.*se referme en se faisant cliquer.*sa présence vaut constat/s);
+    expect(fond.journal.some((j) => j.tat === "click")).toBe(false);          // RIEN n'a été cliqué
+    // un vrai bouton se clique, lui
+    const knopf = await seite({ "df-volet-zeit": [{ tag: "button" }] });
+    expect((await klicken(knopf, "df-volet-zeit", { timeoutMs: 300 })).ok).toBe(true);
+
+    // LES VERBES QUI AGISSENT, liste déclarée et jamais devinée
+    // L'ENSEMBLE, PAS LE COMPTE : la liste est DÉCLARÉE (transmise par la
+    // coordination le 13.10), donc la comparer entière est plus strict qu'un
+    // nombre, qui laisserait passer un verbe échangé contre un autre.
+    expect([...AKT_VERBEN].sort()).toEqual([
+      "abrechnen", "abschliessen", "absenden", "anlegen", "ausfuehren", "bestaetigen", "buchen",
+      "erfassen", "freigeben", "ja", "loeschen", "melden", "nein", "senden", "speichern",
+      "starten", "uebertragen", "zuordnen",
+    ]);
+    expect(istAktAnker("bestaetigung.ja")).toBe(true);
+    expect(istAktAnker("lohn.speichern")).toBe(true);
+    expect(istAktAnker("mat-ausfuehren")).toBe(true);
+    expect(istAktAnker("df-volet-zeit")).toBe(false);
+    expect(istAktAnker("ze-abschluss")).toBe(false);                          // « abschluss » n'est pas « abschliessen »
+
+    // et `voletOeffnen` ne paie pas une OUVERTURE avec un acte
+    const volet = await seite({ "ze-abschluss": [{ tag: "button" }] });
+    const r = await voletOeffnen(volet, { anker: "jamais-la", voletAnker: "lohn.speichern" }, { timeoutMs: 300 });
+    expect(r.ok).toBe(false);
+    expect(r.grund).toMatch(/lohn\.speichern non cliqué : verbe qui agit/);
+    expect(volet.journal.some((j) => j.tat === "click")).toBe(false);
+  });
+
+  it("⑳ LA LOI DES TROIS FORMES, sur les deux cas réels qui l'ont motivée", () => {
+    // Décision de la coordination du 13.10 : `data-anker`, `data-testid` et
+    // `data-geste` sont tous les trois des ancres que l'APP pose. Une ancre
+    // que l'app pose et que l'outil ignore fabrique des « sans ancre » FAUX.
+    // Ce lot tient la moitié « juge et exécuteur » ; K12 tient les deux
+    // sources déclarantes, et les deux moitiés vont au même train.
+    //
+    // CAS DE K16V : le bouton générique, désambigué par `data-geste`
+    // (DossierSchirm.jsx), six gestes de `dossierRepository` y passent.
+    const g = ankerSelektor("dossier.geste", {});
+    expect(g).toContain('[data-geste="dossier.geste"]');
+    // viser UNE ligne précise se fait par l'interpolation, pas par une devinette
+    expect(wertAufloesen('[data-anker="dossier.geste"][data-geste="${eingabe.geste}"]', { geste: "wieder" }))
+      .toBe('[data-anker="dossier.geste"][data-geste="wieder"]');
+
+    // CAS DE K12 : une ancre CONSTRUITE, portée en `data-testid`. L'app écrit
+    // `data-testid={"bericht-setz-" + s}` (BerichtEingang.jsx:112) pour la
+    // porte `koordinationRepository.berichtStatusSetzen`. Il faut les DEUX
+    // moitiés : résoudre la construction, et lire cet attribut là.
+    const gebaut = wertAufloesen("bericht-setz-${eingabe.statut}", { statut: "freigegeben" });
+    expect(gebaut).toBe("bericht-setz-freigegeben");
+    const sel = ankerSelektor(gebaut, {});
+    expect(sel).toContain('[data-testid="bericht-setz-freigegeben"]');
+    expect(sel).toContain('[data-anker="bericht-setz-freigegeben"]');
+    expect(sel).toContain('[data-geste="bericht-setz-freigegeben"]');
+    // et l'attribut existe VRAIMENT dans l'app, sous cette forme construite :
+    // si la source changeait d'attribut, ce banc le dirait
+    const app = readFileSync(join(ECRAN, "..", "..", "..", "..", "src", "modules", "koordination", "components", "BerichtEingang.jsx"), "utf8");
+    expect(app).toContain('data-testid={"bericht-setz-" + s}');
+    // les trois attributs sont là, et dans cet ordre, pour toute ancre nommée
+    const ordre = ankerSelektor("x-y", {}).split(",");
+    expect(ordre.map((o) => o.replace(/[="].*/, ""))).toEqual(["[data-anker", "[data-testid", "#x-y", "[data-geste"]);
   });
 });

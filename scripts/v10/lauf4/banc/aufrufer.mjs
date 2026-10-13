@@ -225,6 +225,46 @@ async function wocheLesen(tag, basis = false) {
 }
 
 /** L'Einsatz d'un homme, à un chantier, un jour (et à une heure si elle est dite). */
+// ------------------------------------------------------------
+//  L'INDEX DU PLAN, LU TOLÉRAMMENT, ET POURQUOI IL FALLAIT L'ÊTRE (13.10.2026)
+// ------------------------------------------------------------
+//  150 des 252 rouges d'OUTIL des 28 jours étaient UN SEUL défaut, le mien, et
+//  il empoisonnait la famille la plus importante du Drehbuch : « l'eingabe ne
+//  se construit pas : index.includes is not a function », sur les
+//  `schicht-setzen` de tous les jours à partir du 27.11.
+//
+//  LA CHAÎNE DE CAUSES, mesurée dans l'instantané du 26.11. La clef
+//  `plan:index` y portait un OBJET et non la liste de semaines attendue :
+//  `{ tags: [...], akteur: "VT2609 Einsatzleitung · Marek Wolf", drole:
+//  "einsatzleiter", rolle: ..., schreibRechte: ... }`. Ces quatre derniers
+//  champs sont les MIENS : c'est `mitSitzung` qui les ajoute. Les gestes de
+//  contrôle de `planungRepository.writeIndex` portent une eingabe
+//  `{ tags: [...] }`, exactement le nom du paramètre de `writeIndex(tags)`,
+//  mais la porte passe par `mitWache` et ma lecture de signature déclinait :
+//  le geste tombait donc dans le passage par OBJET, qui a écrit
+//  `{ tags, akteur, … }` à la place de la liste. Mon banc a donc corrompu le
+//  monde de tous les jours suivants, puis a buté sur sa propre corruption.
+//
+//  DEUX CORRECTIFS, et le second est celui qui compte. Les trois portes
+//  positionnelles du plan ont leur adaptateur (ci-dessous), donc l'index ne
+//  se corrompt plus. Et cette lecture-ci est TOLÉRANTE : elle accepte la liste
+//  comme l'objet `{ tags }`, parce qu'un lecteur qui tombe sur la forme qu'il
+//  n'attendait pas doit le dire, pas s'écrouler.
+//
+//  LE DÉFAUT DE L'APP, CONSIGNÉ ET NON CORRIGÉ : `writeIndex`
+//  (src/data/repositories/planung.js:124) écrit dans `plan:index` ce qu'on lui
+//  donne, sans regarder si c'est une liste de semaines. Un seul appelant fautif
+//  empoisonne donc tous les lecteurs du plan. Même famille à la ligne 652,
+//  `praesenzSetzen`, qui bâtit sa clef par concaténation : l'instantané porte
+//  « plan:praesenz:[object Object] », une clef née d'un objet passé où un jour
+//  était attendu.
+async function planIndexLesen() {
+  const brut = await planungRepository.listWeeks();
+  if (Array.isArray(brut)) return brut;
+  if (brut && typeof brut === "object" && Array.isArray(brut.tags)) return brut.tags;
+  return [];
+}
+
 export async function einsatzFinden({ maId, baustelle, datum, schicht = null }) {
   const ma = maVon(maId);
   // Un id absent se NOMME comme absent : « undefined » imprimé tel quel a
@@ -456,7 +496,7 @@ async function schichtSetzen(eingabe, ctx) {
   const frisch = wochenBauen([s]);
   const tag = frisch.index[0];
   const neu = frisch.wochen.get(tag);
-  const index = (await planungRepository.listWeeks()) || [];
+  const index = await planIndexLesen();
   const bName = baustelleName(s.baustelle);
   const d = (D(datum).getDay() + 6) % 7;
   // UNE SEMAINE NEUVE NAÎT COMME À L'ÉCRAN : `addWeek` (src/legacy/App.jsx:2561)
@@ -1056,6 +1096,34 @@ export const AUFRUFER = {
       objekt: { sid: r.e.id, person: ma.name } };
   },
 
+  // LES TROIS PORTES POSITIONNELLES DU PLAN (13.10.2026). `writeIndex(tags)`,
+  // `praesenzSetzen(tag, kasten)` et `praesenzVerlassen(tag)` prennent leurs
+  // arguments UN PAR UN (src/data/repositories/planung.js:124, :931, :967) et
+  // passent par `mitWache`, donc ma lecture de signature déclinait et le geste
+  // tombait dans le passage par OBJET. Conséquence mesurée : `plan:index` a
+  // reçu `{ tags, akteur, drole, rolle, schreibRechte }` au lieu de la liste
+  // des semaines, mon banc a corrompu le monde de tous les jours suivants, et
+  // 150 gestes `schicht-setzen` ont buté sur cette corruption.
+  "planungRepository.writeIndex": async (eingabe) => {
+    const tags = Array.isArray(eingabe.tags) ? eingabe.tags
+      : Array.isArray(eingabe.wochen) ? eingabe.wochen : null;
+    // Le geste qui ne nomme PAS la liste ne dit pas quel index écrire : c'est
+    // à lui qu'elle manque, et l'inventer écrirait un plan que personne n'a
+    // demandé. On garde l'index tel qu'il est et on le dit.
+    if (!tags) return { unspielbar: `le geste ne nomme pas la liste des semaines (attendu « tags »), et l'index du plan ne s'invente pas : ${Object.keys(eingabe).join(", ") || "aucun champ"}` };
+    return { args: [tags], objekt: { wochen: tags.length } };
+  },
+  "planungRepository.praesenzSetzen": async (eingabe, ctx) => {
+    const tag = eingabe.tag || eingabe.woche || wocheVon(ctx.tag);
+    if (typeof tag !== "string") return { unspielbar: "le geste ne nomme pas la semaine par son libellé (« 23.11-29.11.26 »)" };
+    return { args: [tag, eingabe.kasten ?? ""], objekt: { tag, kasten: eingabe.kasten ?? "" } };
+  },
+  "planungRepository.praesenzVerlassen": async (eingabe, ctx) => {
+    const tag = eingabe.tag || eingabe.woche || wocheVon(ctx.tag);
+    if (typeof tag !== "string") return { unspielbar: "le geste ne nomme pas la semaine par son libellé (« 23.11-29.11.26 »)" };
+    return { args: [tag], objekt: { tag } };
+  },
+
   "sonstigeAntraegeRepository.antragStellen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
     if (!ma) return { monde: "Antrag : aucun Mitarbeiter désigné" };
@@ -1084,20 +1152,129 @@ export const AUFRUFER = {
  * Les arguments d'un appel. Rend { args, modus, nachlauf?, objekt? } ou
  * { monde } quand le monde ne porte pas l'objet du geste.
  */
-export async function argumenteBauen(torName, eingabe, ctx) {
+// ------------------------------------------------------------
+//  UNE ENTRÉE QUI DÉCRIT SA DONNÉE AU LIEU DE LA PORTER (13.10.2026)
+// ------------------------------------------------------------
+//  Les gestes de contrôle écrivent souvent leur identifiant en PROSE :
+//  « <id de l'Aushang rendu par erstellen> », « {transaktionId} », « <id de la
+//  Zahlung de 350 € posée par zahlungErfassen> ». Mesuré sur le Drehbuch :
+//  1 032 gestes portent au moins une entrée de cette forme, et 426 d'entre eux
+//  se font refuser par la porte avec « Anschlag nicht gefunden », « Transaktion
+//  nicht gefunden » : le banc passait la PHRASE comme identifiant.
+//
+//  CE QUE FAIT L'ÉCRAN, ET DONC CE QUE FAIT LE BANC. Personne ne tape un
+//  identifiant à l'écran : on clique la ligne qu'on vient de créer. Le banc
+//  demande donc à la porte ELLE-MÊME la liste qu'elle tient (sa méthode de
+//  lecture, par convention `uebersicht`, `liste`, `list`, `alle`) et prend le
+//  dernier enregistrement, filtré par ce que la phrase NOMME (un homme M07,
+//  un chantier B05, un montant, un nom entre guillemets). C'est une
+//  inférence du banc, pas une donnée du geste : elle est donc ÉCRITE dans la
+//  preuve (`aufruf.aufgeloest`), pour qu'un relecteur sache quel
+//  enregistrement a été choisi et sur quelle phrase.
+//
+//  ET QUAND RIEN NE RÉPOND : le geste devient NICHT_SPIELBAR avec sa phrase
+//  en motif, jamais MONDE. Le monde ne manque de rien ici ; c'est le GESTE
+//  qui ne nomme pas sa donnée, et c'est à son auteur de la nommer.
+// ------------------------------------------------------------
+const BESCHREIBUNG = /^\s*[<{][^>}]{3,}[>}]\s*$/;
+const LESE_METHODEN = ["uebersicht", "liste", "list", "alle", "laden", "lesen"];
+
+/** Le champ porte-t-il un identifiant ? (`id`, `transaktionId`, `projektId`) */
+const istIdFeld = (k) => /(^|[a-z])Id$|^id$/.test(String(k));
+
+/** Une entrée qui DÉCRIT au lieu de porter : la phrase, ou null. */
+export function beschreibungVon(v) {
+  return typeof v === "string" && BESCHREIBUNG.test(v) ? v.trim() : null;
+}
+
+/** La liste que la porte tient : son tableau le plus fourni, ou null. */
+async function listeDerTor(tor) {
+  const o = tor && tor.objekt;
+  if (!o) return null;
+  for (const m of LESE_METHODEN) {
+    if (typeof o[m] !== "function") continue;
+    let r = null;
+    try { r = await o[m](); } catch { continue; }
+    if (Array.isArray(r)) return r;
+    if (r && typeof r === "object") {
+      const tableaux = Object.values(r).filter(Array.isArray);
+      if (tableaux.length) return tableaux.sort((a, b) => b.length - a.length)[0];
+    }
+  }
+  return null;
+}
+
+/** Ce que la phrase nomme : un homme, un chantier, un montant, un nom. */
+function hinweise(phrase) {
+  const h = {};
+  const m = phrase.match(/M(\d\d)/i); if (m) h.maId = `m${m[1]}`;
+  const b = phrase.match(/B(\d\d)/); if (b) h.baustelle = `B${b[1]}`;
+  const g = phrase.match(/(\d[\d.,]*)\s*€/); if (g) h.betrag = Number(g[1].replace(/\./g, "").replace(",", "."));
+  const n = phrase.match(/[«"]([^»"]{3,40})[»"]/); if (n) h.name = n[1];
+  return h;
+}
+
+/** L'enregistrement que la phrase désigne : le dernier qui tient ses indices. */
+function satzWaehlen(liste, phrase) {
+  const h = hinweise(phrase);
+  const passt = (x) => {
+    if (!x || typeof x !== "object") return false;
+    if (h.maId && ![x.mitarbeiterId, x.maId, x.person, x.personId].some((v) => String(v || "").toLowerCase() === h.maId)) return false;
+    if (h.betrag != null) {
+      const b = [x.betrag, x.belegBetrag, x.summe].find((v) => typeof v === "number");
+      if (b == null || Math.round(b * 100) !== Math.round(h.betrag * 100)) return false;
+    }
+    return true;
+  };
+  const candidats = liste.filter(passt);
+  const pool = candidats.length ? candidats : (Object.keys(h).length ? [] : liste);
+  return pool.length ? pool[pool.length - 1] : null;
+}
+
+/** Remplace chaque entrée qui DÉCRIT un identifiant par l'identifiant réel.
+ *  Rend { eingabe, aufgeloest[], offen[] } : `offen` nomme ce qui n'a pas pu
+ *  se résoudre, et c'est au geste qu'il manque, pas au monde. */
+export async function beschreibungenAufloesen(eingabe, ctx) {
   const e = eingabe || {};
-  if (Array.isArray(e.aufruf)) return { args: gabaritAufloesen(e.aufruf, ctx), modus: "explizit" };
+  const aufgeloest = []; const offen = [];
+  let liste = null; let gelesen = false;
+  const sortie = { ...e };
+  for (const [k, v] of Object.entries(e)) {
+    const phrase = beschreibungVon(v);
+    if (!phrase || !istIdFeld(k)) continue;
+    if (!gelesen) { liste = await listeDerTor(ctx && ctx.tor); gelesen = true; }
+    const satz = liste && liste.length ? satzWaehlen(liste, phrase) : null;
+    const id = satz && (satz.id ?? satz.key ?? satz.sid);
+    if (id == null) { offen.push({ feld: k, phrase }); continue; }
+    sortie[k] = id;
+    aufgeloest.push({ feld: k, phrase, gewaehlt: id, ausListe: liste.length });
+  }
+  return { eingabe: sortie, aufgeloest, offen };
+}
+
+export async function argumenteBauen(torName, eingabe, ctx) {
+  const brut = eingabe || {};
+  if (Array.isArray(brut.aufruf)) return { args: gabaritAufloesen(brut.aufruf, ctx), modus: "explizit" };
+  // Une entrée qui DÉCRIT son identifiant au lieu de le porter se résout sur
+  // la liste que la porte tient elle-même (voir au-dessus). Ce que le banc a
+  // choisi est écrit dans la preuve ; ce qu'il n'a pas pu choisir rend le
+  // geste injouable, avec sa phrase.
+  const aufl = await beschreibungenAufloesen(brut, ctx);
+  if (aufl.offen.length)
+    return { unspielbar: `l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : ${aufl.offen.map((o) => `${o.feld} = ${o.phrase}`).join(" ; ")}`,
+      modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+  const e = aufl.eingabe;
   const a = AUFRUFER[torName];
   if (a) {
     const r = await a(e, ctx);
-    if (r.monde) return { monde: r.monde, modus: "adaptateur" };
-    if (r.unspielbar) return { unspielbar: r.unspielbar, modus: "adaptateur" };
-    return { ...r, modus: "adaptateur" };
+    if (r.monde) return { monde: r.monde, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+    if (r.unspielbar) return { unspielbar: r.unspielbar, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
+    return { ...r, modus: "adaptateur", aufgeloest: aufl.aufgeloest };
   }
   // La fonction BRUTE, pas l'enveloppe que `torAufloesen` rend : c'est elle
   // qui porte les noms des paramètres.
   const roh = ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
   const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
-  if (nachSig) return { args: nachSig, modus: "signature" };
-  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(e, ctx), ctx))], modus: "objet" };
+  if (nachSig) return { args: nachSig, modus: "signature", aufgeloest: aufl.aufgeloest };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(e, ctx), ctx))], modus: "objet", aufgeloest: aufl.aufgeloest };
 }

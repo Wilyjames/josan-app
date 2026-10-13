@@ -507,6 +507,39 @@
    }
   },
   {
+   "id": "2026-12-05|k10-einsatzleiter-nichtgetragen-nav-r2#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T11:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:nav-r2",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:U|navigation|nav-r2",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/18"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:nav-r2"
+   ],
+   "text": "Einsatzleitung fait : T13 ① L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est"
+  },
+  {
    "id": "2026-12-05|k10-qm-verlauf#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T11:24",
@@ -801,6 +834,35 @@
    ],
    "kontrollen": [],
    "text": "Materialwirtschaft ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-unterkunft-nichtgetragen-experience#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:54",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/1",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Unterkunft consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
   },
   {
    "id": "2026-12-05|k10-gf-monat#deckung",

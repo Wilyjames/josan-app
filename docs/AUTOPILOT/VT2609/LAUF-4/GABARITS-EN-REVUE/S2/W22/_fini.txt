@@ -1,0 +1,21 @@
+S2 · W22 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W22) :
+jouables 3001 -> 3010 ; devenus jouables 9 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+ancres.mjs : toutes les ancres se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour les 2 portes écrites.
+
+2 gabarits écrits (12 portes au registre, _registre.txt) :
+- chatRepository.abteilungPosteingang — lecture automatique à l'ouverture de l'écran msgs (useAbteilungPosteingang), aucun clic requis.
+- lohnKlaerungRepository.anlegen — écran lohnauto, carte "Fall von Hand anlegen" (.klr-neu), formulaire pur sans sélection de ligne.
+
+10 portes non écrites, avec cause (détail dans _registre.txt) :
+- lohnKlaerungRepository.fragen, freigabeZuruecknehmen, geklaert, fallVerwerfen, verwerfenZuruecknehmen, antworten, freigeben — (ii) eingabe.id est littéralement une valeur de remplacement dans les SEPT cas (« <id du cas au statut «...»> »), jamais un id réel rendu à l'écran.
+- fahrgemeinschaftRepository.aendern — (ii) même motif, eingabe.id = « {id de la Fahrt manuelle ...} ».
+- chatRepository.lesungZuruecknehmen — (iv) même obstacle que chatRepository.alsGelesen (W21) : aucun nom de Baustelle dans eingabe pour choisir le fil.
+- fahrgemeinschaftRepository.fahrerAusgefallen — (iv) cascade d'une constatation « Schicht nicht durchgeführt », eingabe.maId est un id interne sans nom lisible.
+
+Doute principal :
+- lohnKlaerungRepository.anlegen : `monat` (le mois du cas) vient de l'état propre de l'écran (le mois affiché), jamais d'un champ du formulaire — aucun pas ne le pose explicitement.

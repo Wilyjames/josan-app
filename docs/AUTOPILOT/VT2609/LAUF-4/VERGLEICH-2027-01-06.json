@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:31.011Z"
+  },
   "tag": "2027-01-06",
-  "erzeugt": "2027-01-06T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:30.955Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2027-01-06.jsonl",
@@ -45,6 +52,7 @@
             "was": "Lohn de décembre de M01",
             "wert": null,
             "orakel": null,
+            "orakelDokument": null,
             "soll": null
           }
         ]
@@ -54,11 +62,11 @@
       "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-25kxu1g : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2vntusm : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-35ta6i5 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1xrj104 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4fudhqu : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5aum75a : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-25kxu1g : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2vntusm : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-35ta6i5 : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-1xrj104 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-4fudhqu : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-5aum75a : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
       },
       "ecran": null,
       "orakel": {
@@ -68,6 +76,7 @@
             "was": "Statut de décembre 2026",
             "wert": null,
             "orakel": null,
+            "orakelDokument": null,
             "soll": null
           }
         ]
@@ -91,6 +100,7 @@
             "was": "DATEV de décembre",
             "wert": null,
             "orakel": null,
+            "orakelDokument": null,
             "soll": null
           }
         ]

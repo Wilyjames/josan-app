@@ -696,6 +696,39 @@
    "text": "Materialwirtschaft ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-einsatzleiter-nichtgetragen-einsatzleiter-cockpit-ist-zeiten#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T12:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:einsatzleiter-cockpit-ist-zeiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "durchfuehrung",
+     "anker": "durchfuehrung"
+    }
+   ],
+   "deckt": [
+    "ansicht:durchfuehrung",
+    "funktion:BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/26"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:einsatzleiter-cockpit-ist-zeiten"
+   ],
+   "text": "Einsatzleitung fait : T1 ⑤ La Zeiterfassung rend le Soll, l'Ist et leur écart pour la même Schicht ; une Klärung s'ouvre sur l'écart et se nomme"
+  },
+  {
    "id": "2026-11-30|k10-gf-entscheidungen#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T12:42",

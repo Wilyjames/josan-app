@@ -48,9 +48,14 @@ function porteBauen({ zeilenDesServers, max = 20000 }) {
   };
   const mitStatus = (e) => e;
   const window = { storage: { PRAEFIX_MAX: max } };
-  const fn = new Function("supabase", "mitStatus", "window",
+  // 13.10.2026 (relevé n°99) : l'adaptateur de `supabase.js` porte désormais un
+  // NOM, et lit son propre plafond par ce nom au lieu de passer par
+  // `window.storage` — qui peut appartenir à quelqu'un d'autre depuis que la
+  // garde existe. Cette porte lit la vraie source : elle suit le nom.
+  const SUPABASE_SPEICHER = window.storage;
+  const fn = new Function("supabase", "mitStatus", "window", "SUPABASE_SPEICHER",
     "return async function getPraefix(praefix) {" + m[1] + "\n};");
-  return { getPraefix: fn(supabase, mitStatus, window), gesehen };
+  return { getPraefix: fn(supabase, mitStatus, window, SUPABASE_SPEICHER), gesehen };
 }
 
 const P = "state:eventlog_archiv_tag_";

@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "",
@@ -28,8 +29,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
-     "anker": "erfahrung.lehre-schliessen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
     }
    ],
    "kontrollen": [
@@ -59,6 +61,13 @@
     "spielbar": true
    },
    "text": "MISSING REASON (G0) de lehrenRepository.lehreSchliessen : G0 contredit par la source : sans motif la porte refuse la clôture, la carte exige aussi le motif (boîte frage, champ Pflicht)",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ]
@@ -74,11 +83,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -96,8 +114,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
-     "anker": "erfahrung.lehre-schliessen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
     },
     {
      "profil": "teamleiter",
@@ -190,6 +209,13 @@
     "spielbar": true
    },
    "text": "Marco Lenz : la clôture motivée d'une leçon : un événement geschlossen avec son rang, la leçon reste au magasin avec son texte et sa source (lehrenRepository.lehreSchliessen), passage du geste",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -208,11 +234,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -222,8 +257,9 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
-     "anker": "erfahrung.lehre-schliessen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
     }
    ],
    "kontrollen": [
@@ -254,6 +290,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente lehrenRepository.lehreSchliessen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -272,6 +315,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : second onglet, même clôture",
@@ -289,7 +333,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -300,13 +344,15 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
-     "anker": "erfahrung.lehre-schliessen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
-     "anker": "erfahrung.lehre-schliessen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
     }
    ],
    "kontrollen": [
@@ -324,8 +370,8 @@
      "quelle": "src/lib/erfahrung/lehren.js:101",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
     }
@@ -341,6 +387,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lehrenRepository.lehreSchliessen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -359,6 +412,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
     "bereich": "ln",
@@ -372,7 +426,15 @@
      ]
     },
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -390,8 +452,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
-     "anker": "erfahrung.festhalten-speichern"
+     "schirm": "ln",
+     "anker": "erfahrung.festhalten-speichern",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten"
     },
     {
      "profil": "teamleiter",
@@ -488,6 +551,13 @@
     "spielbar": true
    },
    "text": "Marco Lenz : une leçon du Erfahrungsgedächtnis (state:lehren) : texte, écran, portée, action, source, auteur ; elle ne se réécrit pas (lehrenRepository.lehreSchreiben), passage du geste",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
    ]
@@ -503,6 +573,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
     "bereich": "ln",
@@ -516,7 +587,15 @@
      ]
     },
     "von": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -526,8 +605,9 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
-     "anker": "erfahrung.festhalten-speichern"
+     "schirm": "ln",
+     "anker": "erfahrung.festhalten-speichern",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten"
     }
    ],
    "kontrollen": [
@@ -558,6 +638,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente lehrenRepository.lehreSchreiben : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
    ],
@@ -576,6 +663,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Die Materialliste vor dem Versand des Leistungsnachweises prüfen",
     "bereich": "ln",
@@ -600,7 +688,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -611,13 +699,15 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
-     "anker": "erfahrung.festhalten-speichern"
+     "schirm": "ln",
+     "anker": "erfahrung.festhalten-speichern",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
-     "anker": "erfahrung.festhalten-speichern"
+     "schirm": "ln",
+     "anker": "erfahrung.festhalten-speichern",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten"
     }
    ],
    "kontrollen": [
@@ -633,8 +723,8 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "state:lehren porte les deux leçons, celle du premier onglet et celle du second : la porte relit la liste fraîche à la reprise et y ajoute sa leçon, rien n'est perdu"
     }
@@ -650,6 +740,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lehrenRepository.lehreSchreiben depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
    ],
@@ -668,11 +765,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
     "schreibRechte": null,
-    "now": "2026-12-08T07:30:00.000Z"
+    "now": "2026-12-08T07:30:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -784,7 +890,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : les rappels d'Aufgaben échues : une cloche par tâche au seul porteur (id stable aufgabe:{id}:erinnerung), le registre state:aufgabenerinnerung et la ligne aufgabe_erinnert. Suppose une Aufgabe ouverte du Lohn (besitzerRolle lohn) dont la Frist du 07.12 est dépassée (todoRepository.aufgabeErinnerungenSenden), passage du geste"
+   "text": "Marco Lenz : les rappels d'Aufgaben échues : une cloche par tâche au seul porteur (id stable aufgabe:{id}:erinnerung), le registre state:aufgabenerinnerung et la ligne aufgabe_erinnert. Suppose une Aufgabe ouverte du Lohn (besitzerRolle lohn) dont la Frist du 07.12 est dépassée (todoRepository.aufgabeErinnerungenSenden), passage du geste",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
+   }
   },
   {
    "id": "2026-12-08|mitarbeiter|falscher-akteur|todoRepository.aufgabeErinnerungenSenden#kontrolle",
@@ -797,11 +907,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "mitarbeiter",
     "akteur": "Marco Lenz",
     "schreibRechte": null,
-    "now": "2026-12-08T07:30:00.000Z"
+    "now": "2026-12-08T07:30:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -844,6 +963,10 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente todoRepository.aufgabeErinnerungenSenden : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
    ]
@@ -859,6 +982,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "einsatzleiter",
     "akteur": "Marek Wolf",
@@ -871,12 +995,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: {k}",
-    "quelle": "src/supabase.js:289",
+    "quelle": "src/supabase.js:314",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -908,11 +1032,11 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: {k}",
-     "quelle": "src/supabase.js:289",
+     "quelle": "src/supabase.js:314",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le registre porte l'écriture de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
     }
@@ -928,6 +1052,10 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit todoRepository.aufgabeErinnerungenSenden depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
    ]
@@ -943,10 +1071,13 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "erfahrung",
     "rolle": "chefin",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.erfahrung.chefin",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -971,7 +1102,14 @@
     "spielbar": false,
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
-   "text": "Le Master retire le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau pendant que son écran est ouvert"
+   "text": "Le Master retire le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
@@ -984,11 +1122,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
     "von": "Bettina Rau",
-    "drole": "chefin"
+    "drole": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -998,8 +1145,9 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
-     "anker": "erfahrung.lehre-schliessen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
     }
    ],
    "kontrollen": [
@@ -1031,6 +1179,13 @@
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreSchliessen : refus",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -1049,6 +1204,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
     "bereich": "ln",
@@ -1062,7 +1218,15 @@
      ]
     },
     "von": "Bettina Rau",
-    "drole": "chefin"
+    "drole": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1072,8 +1236,9 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
-     "anker": "erfahrung.festhalten-speichern"
+     "schirm": "ln",
+     "anker": "erfahrung.festhalten-speichern",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten"
     }
    ],
    "kontrollen": [
@@ -1105,6 +1270,13 @@
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreSchreiben : refus",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
    ],
@@ -1123,11 +1295,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Bettina Rau",
-    "drole": "chefin"
+    "drole": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1137,8 +1318,9 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
-     "anker": "erfahrung.lehre-wiederoeffnen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-wiederoeffnen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -1170,6 +1352,13 @@
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreWiederoeffnen : refus",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -1188,10 +1377,13 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "erfahrung",
     "rolle": "chefin",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.erfahrung.chefin",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1217,6 +1409,13 @@
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
    "text": "Le Master rend le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
     "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
@@ -1234,10 +1433,13 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "koordination",
     "rolle": "einsatzleiter",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.koordination.einsatzleiter",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1261,7 +1463,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Aufgaben & Berichte » à Marek Wolf pendant que son écran est ouvert"
+   "text": "Le Master retire le droit « Aufgaben & Berichte » à Marek Wolf pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
@@ -1274,11 +1483,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1770)",
    "tor": "koordinationRepository.berichtAnlageEntfernen",
+   "torOrt": "src/modules/koordination/repository.js:1770",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-02",
     "anlageId": "file-vt2609-lage-b05",
     "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1288,8 +1506,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen",
-     "anker": "einsatzleiter-todos-ziele-bericht"
+     "schirm": "todos",
+     "anker": "einsatzleiter-todos-ziele-bericht",
+     "ort": "Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen"
     }
    ],
    "kontrollen": [
@@ -1320,6 +1539,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtAnlageEntfernen : refus",
+   "rezept": {
+    "schirm": "todos",
+    "ankerVorschlag": [
+     "einsatzleiter-todos-ziele-bericht"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAnlageEntfernen : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
     "U|bericht-leser|bl-r2"
@@ -1339,9 +1565,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1759)",
    "tor": "koordinationRepository.berichtArchivieren",
+   "torOrt": "src/modules/koordination/repository.js:1759",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1351,8 +1586,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Berichte › 🗂 Archivieren",
-     "anker": "chefin-bericht-archivieren"
+     "schirm": "berichte",
+     "anker": "chefin-bericht-archivieren",
+     "ort": "Berichte › 🗂 Archivieren"
     }
    ],
    "kontrollen": [
@@ -1383,6 +1619,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtArchivieren : refus",
+   "rezept": {
+    "schirm": "berichte",
+    "ankerVorschlag": [
+     "chefin-bericht-archivieren"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtArchivieren : ansicht « berichte », chemin « Berichte › 🗂 Archivieren » ; ancre non trouvée dans le code : « chefin-bericht-archivieren » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|gf|chefin-bericht-archivieren",
     "BE|teamleiter|teamleiter-berichte-archiv"
@@ -1402,10 +1645,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1764)",
    "tor": "koordinationRepository.berichtGelesen",
+   "torOrt": "src/modules/koordination/repository.js:1764",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1415,8 +1667,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli)",
-     "anker": "bericht-leser"
+     "schirm": "koord",
+     "anker": "bericht-leser",
+     "ort": "Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli)"
     }
    ],
    "kontrollen": [
@@ -1447,6 +1700,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtGelesen : refus",
+   "rezept": {
+    "schirm": "koord",
+    "anker": [
+     "bericht-leser"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+   },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
     "BE|gf|chefin-bericht-lesen"
@@ -1466,9 +1726,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1786)",
    "tor": "koordinationRepository.berichtLoeschen",
+   "torOrt": "src/modules/koordination/repository.js:1786",
    "eingabe": {
     "id": "vt2609-bericht-statistiker-01",
-    "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht"
+    "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1478,8 +1747,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Berichte › 🗑 Bericht löschen",
-     "anker": "chefin-bericht-loeschen"
+     "schirm": "berichte",
+     "anker": "chefin-bericht-loeschen",
+     "ort": "Berichte › 🗑 Bericht löschen"
     }
    ],
    "kontrollen": [
@@ -1510,6 +1780,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtLoeschen : refus",
+   "rezept": {
+    "schirm": "berichte",
+    "ankerVorschlag": [
+     "chefin-bericht-loeschen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtLoeschen : ansicht « berichte », chemin « Berichte › 🗑 Bericht löschen » ; ancre non trouvée dans le code : « chefin-bericht-loeschen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|gf|chefin-bericht-loeschen"
    ],
@@ -1528,6 +1805,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1757)",
    "tor": "koordinationRepository.berichtSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1757",
    "eingabe": {
     "abteilung": "einsatzleiter",
     "titel": "Tageslage 26.11. Einsatzleitung",
@@ -1538,7 +1816,15 @@
     "clientRequestId": "r-vt2609-bericht-einsatzleiter-01",
     "baustelle": "VT2609-B05",
     "sid": "",
-    "anlagen": []
+    "anlagen": [],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1548,8 +1834,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Bericht an die Leitung › ＋ Bericht",
-     "anker": "einsatzleiter-todos-ziele-bericht"
+     "schirm": "todos",
+     "anker": "einsatzleiter-todos-ziele-bericht",
+     "ort": "Meine Aufgaben › Bericht an die Leitung › ＋ Bericht"
     }
    ],
    "kontrollen": [
@@ -1580,6 +1867,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtSpeichern : refus",
+   "rezept": {
+    "schirm": "todos",
+    "ankerVorschlag": [
+     "einsatzleiter-todos-ziele-bericht"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtSpeichern : ansicht « todos », chemin « Meine Aufgaben › Bericht an die Leitung › ＋ Bericht » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
     "BE|teamleiter|teamleiter-berichte-lesen"
@@ -1599,11 +1893,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1763)",
    "tor": "koordinationRepository.berichtStatusSetzen",
+   "torOrt": "src/modules/koordination/repository.js:1763",
    "eingabe": {
     "id": "vt2609-bericht-lohn-01",
     "status": "in_bearbeitung",
     "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1613,8 +1916,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung",
-     "anker": "bericht-leser-status-in_bearbeitung"
+     "schirm": "koord",
+     "anker": "bericht-leser-status-in_bearbeitung",
+     "ort": "Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung"
     }
    ],
    "kontrollen": [
@@ -1645,6 +1949,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtStatusSetzen : refus",
+   "rezept": {
+    "schirm": "koord",
+    "ankerVorschlag": [
+     "bericht-leser-status-in_bearbeitung"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtStatusSetzen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung » ; ancre non trouvée dans le code : « bericht-leser-status-in_bearbeitung » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
     "BE|gf|chefin-bericht-lesen"
@@ -1664,10 +1975,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1760)",
    "tor": "koordinationRepository.berichtWiederherstellen",
+   "torOrt": "src/modules/koordination/repository.js:1760",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "grund": "Bericht ist noch in Bearbeitung",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1677,8 +1997,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Berichte › Archiv › Bericht wiederherstellen",
-     "anker": "chefin-bericht-wiederherstellen"
+     "schirm": "berichte",
+     "anker": "chefin-bericht-wiederherstellen",
+     "ort": "Berichte › Archiv › Bericht wiederherstellen"
     }
    ],
    "kontrollen": [
@@ -1709,6 +2030,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtWiederherstellen : refus",
+   "rezept": {
+    "schirm": "berichte",
+    "ankerVorschlag": [
+     "chefin-bericht-wiederherstellen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtWiederherstellen : ansicht « berichte », chemin « Berichte › Archiv › Bericht wiederherstellen » ; ancre non trouvée dans le code : « chefin-bericht-wiederherstellen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|gf|chefin-bericht-wiederherstellen",
     "BE|teamleiter|teamleiter-berichte-archiv"
@@ -1728,6 +2056,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1784)",
    "tor": "koordinationRepository.entscheidungAblehnen",
+   "torOrt": "src/modules/koordination/repository.js:1784",
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
@@ -1736,7 +2065,15 @@
     "sid": null,
     "baustelle": "VT2609-B04",
     "besitzer": "material",
-    "text": "Material nicht bereit"
+    "text": "Material nicht bereit",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1775,7 +2112,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungAblehnen : refus",
    "nach": [
@@ -1793,10 +2131,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1785)",
    "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+   "torOrt": "src/modules/koordination/repository.js:1785",
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
-    "wer": "Marek Wolf"
+    "wer": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1806,8 +2153,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report)",
-     "anker": "dossier.tor"
+     "schirm": "entscheidungen",
+     "anker": "dossier.tor",
+     "ort": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report)"
     }
    ],
    "kontrollen": [
@@ -1838,6 +2186,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungAufschubZuruecknehmen : refus",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "anker": [
+     "dossier.tor"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -1853,6 +2208,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1775)",
    "tor": "koordinationRepository.entscheidungSchliessen",
+   "torOrt": "src/modules/koordination/repository.js:1775",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "regel": "beleg_fehlt",
@@ -1862,7 +2218,15 @@
     "text": "Tankbeleg fehlt",
     "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
     "wer": "Marek Wolf",
-    "ziel": "fuel"
+    "ziel": "fuel",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1872,8 +2236,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen",
-     "anker": "dossier.tor"
+     "schirm": "entscheidungen",
+     "anker": "dossier.tor",
+     "ort": "Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen"
     }
    ],
    "kontrollen": [
@@ -1904,6 +2269,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungSchliessen : refus",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "anker": [
+     "dossier.tor"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -1919,6 +2291,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1782)",
    "tor": "koordinationRepository.entscheidungVertagen",
+   "torOrt": "src/modules/koordination/repository.js:1782",
    "eingabe": {
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-01",
@@ -1929,7 +2302,15 @@
     "baustelle": "VT2609-B02",
     "besitzer": "lnb",
     "text": "LN fehlt",
-    "abdruck": "ln_fehlt|1|orange"
+    "abdruck": "ln_fehlt|1|orange",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1939,8 +2320,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Aufschieben bis …",
-     "anker": "dossier.tor"
+     "schirm": "entscheidungen",
+     "anker": "dossier.tor",
+     "ort": "Entscheidungen › Dossier (Tiroir) › Aufschieben bis …"
     }
    ],
    "kontrollen": [
@@ -1971,6 +2353,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungVertagen : refus",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "anker": [
+     "dossier.tor"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -1986,10 +2375,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1776)",
    "tor": "koordinationRepository.entscheidungZuruecknehmen",
+   "torOrt": "src/modules/koordination/repository.js:1776",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
-    "wer": "Marek Wolf"
+    "wer": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1999,8 +2397,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen",
-     "anker": "dossier.tor"
+     "schirm": "entscheidungen",
+     "anker": "dossier.tor",
+     "ort": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -2031,6 +2430,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungZuruecknehmen : refus",
+   "rezept": {
+    "schirm": "entscheidungen",
+    "anker": [
+     "dossier.tor"
+    ],
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -2046,9 +2452,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1751)",
    "tor": "koordinationRepository.todoLoeschen",
+   "torOrt": "src/modules/koordination/repository.js:1751",
    "eingabe": {
     "id": "vt2609-aufg-lohn-01",
-    "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht"
+    "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2058,8 +2473,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben › 🗑 (corbeille d'une tâche)",
-     "anker": "teamleiter-aufgabe-loeschen"
+     "schirm": "todosall",
+     "anker": "teamleiter-aufgabe-loeschen",
+     "ort": "Alle Aufgaben › 🗑 (corbeille d'une tâche)"
     }
    ],
    "kontrollen": [
@@ -2090,6 +2506,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoLoeschen : refus",
+   "rezept": {
+    "schirm": "todosall",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-loeschen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoLoeschen : ansicht « todosall », chemin « Alle Aufgaben › 🗑 (corbeille d'une tâche) » ; ancre non trouvée dans le code : « teamleiter-aufgabe-loeschen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-loeschen"
    ],
@@ -2108,10 +2531,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1750)",
    "tor": "koordinationRepository.todoNachricht",
+   "torOrt": "src/modules/koordination/repository.js:1750",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "von": "teamleiter",
-    "text": "Bitte die Bestätigung von M04 bis Montag nachreichen."
+    "text": "Bitte die Bestätigung von M04 bis Montag nachreichen.",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2121,8 +2553,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben › 💬 Kommentare",
-     "anker": "teamleiter-aufgabe-kommentare"
+     "schirm": "todosall",
+     "anker": "teamleiter-aufgabe-kommentare",
+     "ort": "Alle Aufgaben › 💬 Kommentare"
     }
    ],
    "kontrollen": [
@@ -2153,6 +2586,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoNachricht : refus",
+   "rezept": {
+    "schirm": "todosall",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-kommentare"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoNachricht : ansicht « todosall », chemin « Alle Aufgaben › 💬 Kommentare » ; ancre non trouvée dans le code : « teamleiter-aufgabe-kommentare » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-kommentare"
    ],
@@ -2171,9 +2611,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1745)",
    "tor": "koordinationRepository.todoOrganisation",
+   "torOrt": "src/modules/koordination/repository.js:1745",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
-    "organisationDeadline": "2026-11-30T00:00:00.000Z"
+    "organisationDeadline": "2026-11-30T00:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2183,8 +2632,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Organisation vorschlagen (Frist)",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "schirm": "todos",
+     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "ort": "Meine Aufgaben › Organisation vorschlagen (Frist)"
     }
    ],
    "kontrollen": [
@@ -2215,6 +2665,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisation : refus",
+   "rezept": {
+    "schirm": "todos",
+    "ankerVorschlag": [
+     "einsatzleiter-todos-meine-aufgaben"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisation : ansicht « todos », chemin « Meine Aufgaben › Organisation vorschlagen (Frist) » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben"
    ],
@@ -2233,8 +2690,17 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+   "torOrt": "src/modules/koordination/repository.js:1746",
    "eingabe": {
-    "id": "vt2609-aufg-einsatzleiter-01"
+    "id": "vt2609-aufg-einsatzleiter-01",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2244,8 +2710,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Überwachung › Organisation akzeptieren",
-     "anker": "teamleiter-aufgabe-organisation"
+     "schirm": "ueberwachung",
+     "anker": "teamleiter-aufgabe-organisation",
+     "ort": "Überwachung › Organisation akzeptieren"
     }
    ],
    "kontrollen": [
@@ -2276,6 +2743,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisationAkzeptieren : refus",
+   "rezept": {
+    "schirm": "ueberwachung",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-organisation"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationAkzeptieren : ansicht « ueberwachung », chemin « Überwachung › Organisation akzeptieren » ; ancre non trouvée dans le code : « teamleiter-aufgabe-organisation » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-organisation"
    ],
@@ -2294,10 +2768,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748)",
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+   "torOrt": "src/modules/koordination/repository.js:1748",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "wer": "chefin",
-    "grund": "Frist vom 30.11. war mit dem Wochenplan nicht abgestimmt"
+    "grund": "Frist vom 30.11. war mit dem Wochenplan nicht abgestimmt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2307,8 +2790,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Überwachung › Organisation zurücknehmen",
-     "anker": "chefin-organisation-zuruecknehmen"
+     "schirm": "ueberwachung",
+     "anker": "chefin-organisation-zuruecknehmen",
+     "ort": "Überwachung › Organisation zurücknehmen"
     }
    ],
    "kontrollen": [
@@ -2339,6 +2823,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisationZurueckziehen : refus",
+   "rezept": {
+    "schirm": "ueberwachung",
+    "ankerVorschlag": [
+     "chefin-organisation-zuruecknehmen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoOrganisationZurueckziehen : ansicht « ueberwachung », chemin « Überwachung › Organisation zurücknehmen » ; ancre non trouvée dans le code : « chefin-organisation-zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|gf|chefin-organisation-zuruecknehmen",
     "BE|teamleiter|teamleiter-aufgabe-organisation-zurueck"
@@ -2358,10 +2849,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749)",
    "tor": "koordinationRepository.todoPruefungAufheben",
+   "torOrt": "src/modules/koordination/repository.js:1749",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
     "wer": "chefin",
-    "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch"
+    "grund": "Endabnahme zu früh : die Bestätigung von M04 fehlt noch",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2371,8 +2871,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben › Prüfung aufheben",
-     "anker": "chefin-pruefung-aufheben"
+     "schirm": "todosall",
+     "anker": "chefin-pruefung-aufheben",
+     "ort": "Alle Aufgaben › Prüfung aufheben"
     }
    ],
    "kontrollen": [
@@ -2403,6 +2904,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoPruefungAufheben : refus",
+   "rezept": {
+    "schirm": "todosall",
+    "ankerVorschlag": [
+     "chefin-pruefung-aufheben"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoPruefungAufheben : ansicht « todosall », chemin « Alle Aufgaben › Prüfung aufheben » ; ancre non trouvée dans le code : « chefin-pruefung-aufheben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|gf|chefin-pruefung-aufheben",
     "BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben"
@@ -2422,6 +2930,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743)",
    "tor": "koordinationRepository.todoSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1743",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
     "besitzerRolle": "einsatzleiter",
@@ -2433,7 +2942,15 @@
     "mitwirkende": [],
     "dateien": [],
     "quelle": "zugewiesen",
-    "zugewiesenVon": "teamleiter"
+    "zugewiesenVon": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2443,8 +2960,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Alle Aufgaben › ＋ Aufgabe zuweisen",
-     "anker": "teamleiter-aufgabe-zuweisen"
+     "schirm": "todosall",
+     "anker": "teamleiter-aufgabe-zuweisen",
+     "ort": "Alle Aufgaben › ＋ Aufgabe zuweisen"
     }
    ],
    "kontrollen": [
@@ -2475,6 +2993,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoSpeichern : refus",
+   "rezept": {
+    "schirm": "todosall",
+    "ankerVorschlag": [
+     "teamleiter-aufgabe-zuweisen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoSpeichern : ansicht « todosall », chemin « Alle Aufgaben › ＋ Aufgabe zuweisen » ; ancre non trouvée dans le code : « teamleiter-aufgabe-zuweisen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|teamleiter|teamleiter-aufgabe-zuweisen",
     "BE|gf|chefin-zuweisen"
@@ -2494,10 +3019,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1744)",
    "tor": "koordinationRepository.todoStatus",
+   "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "status": "erledigt",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2507,8 +3041,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › ✓ Erledigt",
-     "anker": "einsatzleiter-todos-meine-aufgaben"
+     "schirm": "todos",
+     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "ort": "Meine Aufgaben › ✓ Erledigt"
     }
    ],
    "kontrollen": [
@@ -2539,6 +3074,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoStatus : refus",
+   "rezept": {
+    "schirm": "todos",
+    "ankerVorschlag": [
+     "einsatzleiter-todos-meine-aufgaben"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.todoStatus : ansicht « todos », chemin « Meine Aufgaben › ✓ Erledigt » ; ancre non trouvée dans le code : « einsatzleiter-todos-meine-aufgaben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
     "BE|teamleiter|teamleiter-aufgabe-statut",
@@ -2560,10 +3102,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1754)",
    "tor": "koordinationRepository.zielRueckmelden",
+   "torOrt": "src/modules/koordination/repository.js:1754",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
-    "notiz": "Alle kritischen Schichten der Woche sind bestätigt."
+    "notiz": "Alle kritischen Schichten der Woche sind bestätigt.",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2573,8 +3124,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Meine Aufgaben › Ziele & Bericht › Rückmeldung",
-     "anker": "einsatzleiter-todos-ziele-bericht"
+     "schirm": "todos",
+     "anker": "einsatzleiter-todos-ziele-bericht",
+     "ort": "Meine Aufgaben › Ziele & Bericht › Rückmeldung"
     }
    ],
    "kontrollen": [
@@ -2605,6 +3157,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.zielRueckmelden : refus",
+   "rezept": {
+    "schirm": "todos",
+    "ankerVorschlag": [
+     "einsatzleiter-todos-ziele-bericht"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielRueckmelden : ansicht « todos », chemin « Meine Aufgaben › Ziele & Bericht › Rückmeldung » ; ancre non trouvée dans le code : « einsatzleiter-todos-ziele-bericht » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
    ],
@@ -2623,11 +3182,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1755)",
    "tor": "koordinationRepository.zielStatus",
+   "torOrt": "src/modules/koordination/repository.js:1755",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
     "wer": "Marek Wolf",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2637,8 +3205,9 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)",
-     "anker": "teamleiter-ziel-pruefung"
+     "schirm": "ziele",
+     "anker": "teamleiter-ziel-pruefung",
+     "ort": "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)"
     }
    ],
    "kontrollen": [
@@ -2669,6 +3238,13 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.zielStatus : refus",
+   "rezept": {
+    "schirm": "ziele",
+    "ankerVorschlag": [
+     "teamleiter-ziel-pruefung"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.zielStatus : ansicht « ziele », chemin « Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung) » ; ancre non trouvée dans le code : « teamleiter-ziel-pruefung » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|teamleiter|teamleiter-ziel-pruefung",
     "BE|teamleiter|teamleiter-ziel-verdict-manuel",
@@ -2689,11 +3265,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "einsatzleiter",
     "akteur": "Marek Wolf",
     "schreibRechte": null,
-    "now": "2026-12-08T07:30:00.000Z"
+    "now": "2026-12-08T07:30:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2735,6 +3320,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente todoRepository.aufgabeErinnerungenSenden : refus",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -2750,12 +3339,21 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
     "akteur": "Marek Wolf",
     "drole": "einsatzleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2797,6 +3395,10 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente todoRepository.aufgabeErinnerungenZuruecknehmen : refus",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenZuruecknehmen : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
    ]
@@ -2812,10 +3414,13 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "koordination",
     "rolle": "einsatzleiter",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.koordination.einsatzleiter",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -2840,6 +3445,13 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « Aufgaben & Berichte » à Marek Wolf",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
     "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
@@ -2878,6 +3490,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai M2 : Clôture le 04.12",
@@ -2891,8 +3504,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen",
-     "anker": "erfahrung.lehre-schliessen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-schliessen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
     }
    ],
    "kontrollen": [
@@ -2920,6 +3534,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de lehrenRepository.lehreSchliessen : M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se clôt encore ; la porte note l'instant du geste mais ne lit aucun mois",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-schliessen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:205 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchliessen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -2938,6 +3559,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
     "bereich": "ln",
@@ -2960,8 +3582,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
-     "anker": "erfahrung.festhalten-speichern"
+     "schirm": "ln",
+     "anker": "erfahrung.festhalten-speichern",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten"
     }
    ],
    "kontrollen": [
@@ -2989,6 +3612,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de lehrenRepository.lehreSchreiben : M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se tient encore ; la porte note l'instant du geste mais ne lit aucun mois",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
    ],
@@ -3007,6 +3637,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
@@ -3048,6 +3679,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de todoRepository.aufgabeErinnerungenSenden : M2 : après la clôture de novembre du 03.12, la relance du 04.12 passe ; la porte n'écrit ni date de paie, ni mois, ni montant, seulement un registre de rappels et une cloche",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
    ]
@@ -3063,6 +3698,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai M2 : Réouverture le 04.12",
@@ -3076,8 +3712,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
-     "anker": "erfahrung.lehre-wiederoeffnen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-wiederoeffnen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -3105,6 +3742,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de lehrenRepository.lehreWiederoeffnen : M2 : le 04.12, novembre étant clos depuis le 03.12, la leçon se rouvre encore ; la porte note l'instant du geste mais ne lit aucun mois",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ]
@@ -3120,12 +3764,21 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
     "akteur": "Marco Lenz",
     "drole": "teamleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3161,7 +3814,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de todoRepository.aufgabeErinnerungenZuruecknehmen : M2 : après la clôture de novembre du 03.12, retirer un rappel le 04.12 passe ; la porte n'écrit ni date de paie, ni mois, ni montant"
+   "text": "CLOSED MONTH (M2) de todoRepository.aufgabeErinnerungenZuruecknehmen : M2 : après la clôture de novembre du 03.12, retirer un rappel le 04.12 passe ; la porte n'écrit ni date de paie, ni mois, ni montant",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenZuruecknehmen : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) »"
+   }
   },
   {
    "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle",
@@ -3174,6 +3831,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "",
@@ -3188,8 +3846,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
-     "anker": "erfahrung.lehre-wiederoeffnen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-wiederoeffnen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -3219,6 +3878,13 @@
     "spielbar": true
    },
    "text": "MISSING REASON (G0) de lehrenRepository.lehreWiederoeffnen : G0 contredit par la source : sans motif la porte refuse la réouverture, la carte exige aussi le motif (boîte frage, champ Pflicht)",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ]
@@ -3234,11 +3900,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3256,8 +3931,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
-     "anker": "erfahrung.lehre-wiederoeffnen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-wiederoeffnen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
     },
     {
      "profil": "teamleiter",
@@ -3361,6 +4037,13 @@
     "spielbar": true
    },
    "text": "Marco Lenz : la réouverture motivée d'une leçon close : un événement wiedergeoeffnet avec son rang, la leçon réapparaît à la préparation (lehrenRepository.lehreWiederoeffnen), passage du geste",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -3380,11 +4063,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3394,8 +4086,9 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
-     "anker": "erfahrung.lehre-wiederoeffnen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-wiederoeffnen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -3426,6 +4119,13 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente lehrenRepository.lehreWiederoeffnen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -3444,6 +4144,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : second onglet, même réouverture",
@@ -3461,7 +4162,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -3472,13 +4173,15 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
-     "anker": "erfahrung.lehre-wiederoeffnen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-wiederoeffnen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
     },
     {
      "profil": "gf",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
-     "anker": "erfahrung.lehre-wiederoeffnen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-wiederoeffnen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -3496,8 +4199,8 @@
      "quelle": "src/lib/erfahrung/lehren.js:102",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la leçon porte un seul événement wiedergeoeffnet, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà active et refuse"
     }
@@ -3513,6 +4216,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit lehrenRepository.lehreWiederoeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -3531,12 +4241,21 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "",
     "akteur": "Marco Lenz",
     "drole": "teamleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3575,7 +4294,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz tente todoRepository.aufgabeErinnerungenZuruecknehmen sans motif : refus (le retrait motivé d'un rappel d'Aufgabe : l'entrée du registre state:aufgabenerinnerung est supprimée, la cloche aufgabe:{id}:erinnerung est retirée, la ligne aufgabe_erinnerung_zurueckgenommen est écrite)"
+   "text": "Marco Lenz tente todoRepository.aufgabeErinnerungenZuruecknehmen sans motif : refus (le retrait motivé d'un rappel d'Aufgabe : l'entrée du registre state:aufgabenerinnerung est supprimée, la cloche aufgabe:{id}:erinnerung est retirée, la ligne aufgabe_erinnerung_zurueckgenommen est écrite)",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenZuruecknehmen : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) »"
+   }
   },
   {
    "id": "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
@@ -3588,12 +4311,21 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
     "akteur": "Marco Lenz",
     "drole": "teamleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3714,6 +4446,10 @@
     "spielbar": true
    },
    "text": "Marco Lenz : le retrait motivé d'un rappel d'Aufgabe : l'entrée du registre state:aufgabenerinnerung est supprimée, la cloche aufgabe:{id}:erinnerung est retirée, la ligne aufgabe_erinnerung_zurueckgenommen est écrite (todoRepository.aufgabeErinnerungenZuruecknehmen), passage du geste",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenZuruecknehmen : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle",
     "2026-12-08|teamleiter|ohne-grund|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
@@ -3730,12 +4466,21 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
     "akteur": "Marco Lenz",
     "drole": "mitarbeiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:aufgabenerinnerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3778,6 +4523,10 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente todoRepository.aufgabeErinnerungenZuruecknehmen : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenZuruecknehmen : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
    ]
@@ -3793,6 +4542,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id d'une seconde Aufgabe échue}",
     "grund": "Second onglet : autre tâche, même raison",
@@ -3806,12 +4556,12 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kollision: {k}",
-    "quelle": "src/supabase.js:289",
+    "quelle": "src/supabase.js:314",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -3843,11 +4593,11 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Kollision: {k}",
-     "quelle": "src/supabase.js:289",
+     "quelle": "src/supabase.js:314",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le registre porte le seul retrait de la première porte ; la seconde est refusée par le serveur et NON rejouée, parce que todoRepository n'est pas sérialisé (aucun seriellesRepository, repository.js:40) : l'erreur Kollision remonte à l'appelant"
     }
@@ -3863,6 +4613,10 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit todoRepository.aufgabeErinnerungenZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenZuruecknehmen : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
    ]
@@ -3878,6 +4632,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "LAUF 4, essai Rückweg : Frist verlängert, Erinnerung falsch geworden",
@@ -3921,6 +4676,10 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de todoRepository.aufgabeErinnerungenSenden : la source donne le chemin de retour du rappel à la porte sœur aufgabeErinnerungenZuruecknehmen (clause 232) : poser le rappel, le retirer avec son motif (registre et cloche retirés) ; l'écran relit la tâche sans relance",
+   "rezept": {
+    "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
+   },
    "nach": [
     "2026-12-08|teamleiter|passage|todoRepository.aufgabeErinnerungenSenden#kontrolle"
    ]
@@ -3935,12 +4694,21 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
-   "tor": "lehrenRepository.lehreSchliessen",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
     "von": "Marco Lenz",
-    "drole": "teamleiter"
+    "drole": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lehren"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3948,8 +4716,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen",
-     "anker": "erfahrung.lehre-wiederoeffnen"
+     "schirm": "ln",
+     "anker": "erfahrung.lehre-wiederoeffnen",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -3978,6 +4747,13 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R0) de lehrenRepository.lehreWiederoeffnen : R0 : la porte défait la clôture posée par lehreSchliessen ; la leçon quitte erfahrung.geschlossen et reparaît dans erfahrung.lehren avec son motif de réouverture",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.lehre-wiederoeffnen"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:350 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreWiederoeffnen : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r4"
    ],
@@ -3996,6 +4772,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : Lehre durch eine genauere ersetzt",
@@ -4008,8 +4785,9 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
+     "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern",
+     "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten",
      "zustand": "l'état d'avant le passage"
     }
    ],
@@ -4038,6 +4816,13 @@
     "spielbar": true
    },
    "text": "Marco Lenz défait lehrenRepository.lehreSchreiben par lehrenRepository.lehreSchliessen : l'état d'avant revient",
+   "rezept": {
+    "schirm": "ln",
+    "anker": [
+     "erfahrung.festhalten-speichern"
+    ],
+    "quelle": "ancre relevée dans le code : src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lehrenRepository.lehreSchreiben : ansicht « ln », chemin « Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten »"
+   },
    "funktion": [
     "U|erfahrung-karte|erf-r3"
    ],

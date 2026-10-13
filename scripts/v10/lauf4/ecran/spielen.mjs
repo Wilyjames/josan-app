@@ -29,7 +29,7 @@
 //      [--kanal chrome|chromium] [--chrome-pfad P] [--sichtbar] [--trace-dir D]
 //      [--banc-anker fichier.json] [--basis-loeschen] [--fortsetzen] [--timeout-ms N]
 // ============================================================
-import { readFileSync, mkdirSync } from "node:fs";
+import { readFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { homedir, hostname } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -43,14 +43,14 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen } from "./beweis
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten,
+  refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
 import { gardeSetzen, netzBericht, abgewiesenDatei, abgewiesenSchreiben } from "./netz.mjs";
-import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
+import { STANDARD_HOST, STANDARD_PORT, MANIFEST, standardKopieWurzel, serviertePruefen } from "./kopie.mjs";
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
@@ -66,7 +66,7 @@ const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 export class Spieler {
   constructor({
     browser, basis, dir, kontenErlaubt = () => true, trocken = false, maschine = null, traceDir = null,
-    bancAnker = null, basisLoeschen = false, timeoutMs = 15000, log = console.log, apiNeu = null, kameraStarten = null,
+    bancAnker = null, basisLoeschen = false, timeoutMs = 15000, ersteMs = 180000, log = console.log, apiNeu = null, kameraStarten = null,
     kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null, lesenOffen = false,
   }) {
     this.katalog = katalog;                 // Map<familie, gabarit> ; null = aucun catalogue
@@ -80,6 +80,13 @@ export class Spieler {
     this.bancAnker = bancAnker;
     this.basisLoeschen = basisLoeschen;
     this.timeoutMs = timeoutMs;
+    // LE PREMIER CHARGEMENT SE PAIE AVANT LA MONTRE. 90 s était un pari ; la
+    // fenêtre Plugin a mesuré 110 s pour un premier chargement le 13.10 (sur
+    // un Vite à froid, pas sur la copie figée servie depuis le disque, donc
+    // ce n'est pas le même terrain). Le coût d'un budget trop large n'est
+    // qu'un échec plus lent ; celui d'un budget trop court est un rouge qui
+    // ne parle de rien.
+    this.ersteMs = ersteMs;
     this.haltenMs = haltenMs;
     this.log = log;
     this.apiNeu = apiNeu;               // () => APIRequestContext (playwright.request.newContext), hors de toute trace
@@ -180,7 +187,7 @@ export class Spieler {
   /** Arrive dans l'app (la première fois), pose l'heure, puis va à l'écran. */
   async zumSchirm(e, schirm, g, profil = (g.akteur && g.akteur.profil) || null) {
     if (!e.angekommen) {
-      const a = await ankommen(e.page, this.basis, "/");
+      const a = await ankommen(e.page, this.basis, "/", { timeoutMs: this.ersteMs });
       if (!a.ok) return a;
       e.angekommen = true;
     }
@@ -230,7 +237,9 @@ export class Spieler {
         else if (art === "waehle") {
           const ziel = s.wert !== undefined ? { wert: wertAufloesen(s.wert, g.eingabe) } : s.rang !== undefined ? Number(s.rang) : wertAufloesen(s.text, g.eingabe);
           r = await waehlen(e.page, s.waehle, ziel, { timeoutMs: this.timeoutMs });
-        } else if (art === "taste") { await e.page.keyboard.press(String(s.taste)); r = { ok: true }; }
+        } else if (art === "lade") r = await laden(e.page, s.lade, { name: wertAufloesen(s.name, g.eingabe), typ: s.typ ? wertAufloesen(s.typ, g.eingabe) : null, timeoutMs: this.timeoutMs });
+        else if (art === "zeichne") r = await zeichnen(e.page, s.zeichne, { timeoutMs: this.timeoutMs });
+        else if (art === "taste") { await e.page.keyboard.press(String(s.taste)); r = { ok: true }; }
         else if (art === "bestaetige") r = await this.bestaetigen(e.page);
         else if (art === "warte") {
           const w = await lesenPruefen(e.page, { anker: s.warte, zustand: s.zustand }, { timeoutMs: this.timeoutMs });
@@ -324,8 +333,10 @@ export class Spieler {
     const start = g.rezept && g.rezept.schirm;
     const z = await this.zumSchirm(e, start || null, g);
     if (!z.ok) return { ok: false, ursache: z.ursache, grund: z.grund };
-    const anker = aktionsAnker(g);
-    if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)" };
+    let anker;
+    try { anker = aktionsAnker(g, this.katalog, rezeptFuerGeste); }
+    catch (err) { return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` }; }
+    if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)" };
     const aktion = await aktionLesen(e.page, anker, { timeoutMs: Math.min(this.timeoutMs, 8000) });
     let ui;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {
@@ -369,10 +380,36 @@ export class Spieler {
       const v = await voletOeffnen(e.page, leser, { timeoutMs: this.timeoutMs, voletAnker: adr.voletAnker });
       if (!v.ok) { const x = { ...leser, konto, ok: false, ursache: "schicht", grund: v.grund }; gelesen.push(x); erste = erste || x; continue; }
       const volet = adr.volet || null;
+      // À BLANC, ON NE PROUVE QUE LA PRÉSENCE DES ANCRES. Un lecteur d'absence
+      // n'en a pas à prouver : son ancre est justement censée manquer. On
+      // prouve donc son TÉMOIN quand il en nomme un, et sinon on rend non
+      // concluant en le disant, plutôt que d'exiger l'inverse de ce qu'il
+      // demande (sans quoi 362 lectures d'absence rougiraient à blanc).
+      const absence = leser.ohne !== undefined;
       const w = this.trocken
-        ? await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs })
+        ? (absence
+          ? (leser.zeuge
+            ? await lesenPruefen(e.page, { anker: leser.zeuge }, { timeoutMs: this.timeoutMs })
+            : { ok: null, sel: null, grund: "lecture d'absence sans témoin : rien à prouver à blanc" })
+          : await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs }))
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
       const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}) };
+      if (absence) {
+        // LA RAISON EST DÉJÀ NOMMÉE par `ohnePruefen`, et elle dit laquelle
+        // des deux choses a manqué : le témoin, ou l'absence elle-même.
+        x.erwartet = { ohne: leser.ohne, ...(leser.zeuge ? { zeuge: leser.zeuge } : {}) };
+        x.grund = w.grund || null;
+        // `ok: null` est neutre à blanc (il n'y avait rien à prouver) et ROUGE
+        // au jeu réel : on nous a demandé de prouver une absence et le sol
+        // n'était pas là. Un vert sur un écran vide ne prouve rien.
+        if (w.ok === false || (w.ok === null && !this.trocken)) {
+          x.ursache = w.ok === null ? "schicht" : "wert";
+          x.grund = `${leser.anker} : ${w.grund || "absence non prouvée"}`;
+          erste = erste || x;
+        }
+        gelesen.push(x);
+        continue;
+      }
       if (!w.ok) {
         const u = await this.ursache(e.page, { anker: leser.anker });
         x.ursache = this.trocken && u.ursache === "wert" ? "objekt" : u.ursache;
@@ -437,8 +474,13 @@ export class Spieler {
       return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}` });
     }
     const abgeleitet = this.trocken && !gefunden ? trockenSchritte(g) : null;
-    const schritte = gefunden ? schritteAufloesen(gefunden.schritte, g.eingabe) : abgeleitet;
-    const sf = schritte ? pruefeSchritte(schritte) : [];
+    // Un chemin cité qui ne se lit pas dans `eingabe` est un REFUS NOMMÉ, pas
+    // une exception au milieu du geste : `schritteAufloesen` lève, et c'est
+    // ici qu'on le transforme en cause `rezept` (classe I).
+    let schritte;
+    try { schritte = gefunden ? schritteAufloesen(gefunden.schritte, g.eingabe) : abgeleitet; }
+    catch (err) { return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas non résolus : ${err.message}` }); }
+    const sf = schritte ? pruefeSchritte(schritte, g.eingabe) : [];
     if (sf.length) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas illisibles : ${sf.join(" ; ")}` });
     if (this.bancAnker) {
       const anker = [...trockenAnker(schritte || []).geprueft, ...(g.rezept && g.rezept.anker) || []];
@@ -517,7 +559,26 @@ export class Spieler {
       statut, grund: aktionsFehler ? aktionsFehler.grund : "", ursache: aktionsFehler ? aktionsFehler.ursache : null,
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
+      ...this.blindErklaeren(g),
     });
+  }
+
+  /**
+   * CE QUE LE GESTE FAIT D'UNE COMMANDE SANS QUESTION, ÉCRIT AU BEWEIS. L'app
+   * déclare par `braucht` nul qu'un clic écrit tout de suite, sans champ ni
+   * « Bestätigen » (befehle.mjs), et rien à l'écran ne distingue ces
+   * commandes de leurs sœurs. Deux cas, et le second est le vrai sujet : un
+   * essai interdit qui vise une telle commande écrit POUR DE BON si l'app le
+   * laisse passer, et il n'y a pas de dialogue à annuler. Le BEWEIS le dit,
+   * pour que la ligne se relise sans rouvrir l'app.
+   */
+  blindErklaeren(g) {
+    const bl = blindeLast(g, this.katalog, rezeptFuerGeste);
+    if (!bl.gespielt.length && !bl.versucht) return {};
+    const sagen = [];
+    for (const b of bl.gespielt) sagen.push(`${b.anker} (« ${b.befehl.id} ») est joué : écriture au premier clic, sans confirmation`);
+    if (bl.versucht) sagen.push(`${bl.versucht.anker} (« ${bl.versucht.befehl.id} ») est VISÉ par un essai interdit : si l'app laisse passer, l'écriture part au premier clic, sans confirmation à annuler`);
+    return { blindeBefehle: { anker: [...bl.gespielt.map((b) => b.anker), ...(bl.versucht ? [bl.versucht.anker] : [])], erklaerung: sagen.join(" ; ") } };
   }
 
   /** Les écritures vues vers la base pendant le geste, tous contextes confondus (méthode et chemin seulement). */
@@ -644,10 +705,33 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const chromePfad = arg("--chrome-pfad") || (kanal === "chromium" ? resoudreCheminChromium() : null);
   const startOpts = { headless: !flag("--sichtbar"), ...(kanal === "chrome" ? { channel: "chrome" } : {}), ...(chromePfad ? { executablePath: chromePfad } : {}) };
   if (chromePfad) console.log(`  navigateur : ${chromePfad}`);
+  // CE QUI EST SERVI EST-IL BIEN LA COPIE FIGÉE ? On le vérifie AVANT
+  // d'ouvrir un navigateur : un Vite oublié sur le port, une copie d'avant ou
+  // un serveur lancé depuis un autre arbre répondraient tout aussi bien, et on
+  // mesurerait l'app de quelqu'un d'autre. Discipline payée par la fenêtre
+  // Plugin le 13.10 sur son propre terrain (volet d'aperçu lancé par nom :
+  // 1 477 670 octets servis contre 1 628 911 attendus).
+  const kopieDir = arg("--kopie", standardKopieWurzel());
+  const manifestPfad = join(kopieDir, MANIFEST);
+  if (!existsSync(manifestPfad)) {
+    raus(2, `aucun manifeste de copie figée en ${manifestPfad} : figer la copie d'abord (README, étape 1), ou nommer son dossier par --kopie`);
+  }
+  let marke;
+  try { marke = await serviertePruefen({ basis, manifest: JSON.parse(readFileSync(manifestPfad, "utf8")) }); }
+  catch (err) { raus(2, `le marqueur de la copie figée ne se vérifie pas : ${err.message}`); }
+  if (!marke.ok) raus(2, marke.grund);
+  // LE HASH DE L'ARBRE JOUÉ, À CÔTÉ DU MARQUEUR. Demandé par la coordination
+  // le 13.10 : une séance qui ne nomme pas l'arbre servi ne se vérifie pas, et
+  // l'écart avec le socle grandit train après train.
+  const manifestInhalt = JSON.parse(readFileSync(manifestPfad, "utf8"));
+  const baum = manifestInhalt.baum;
+  console.log(`  ${marke.grund}`);
+  console.log(`  arbre joué : ${baum ? `${baum.commit}${baum.schmutzig ? " (arbre sale au gel)" : ""}` : "inconnu (la copie a été figée avant que le manifeste porte le commit)"}`
+    + ` ; figée le ${manifestInhalt.gefroren || "?"}`);
   const browser = await chromium.launch(startOpts);
   const spieler = new Spieler({
     browser, basis, dir, kontenErlaubt: erlaubt, trocken, maschine: arg("--maschine", hostname()), traceDir,
-    bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), katalog: kat.rezepte, lesenOffen,
+    bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), ersteMs: Number(arg("--erste-ms", 180000)), katalog: kat.rezepte, lesenOffen,
     apiNeu: () => request.newContext(),
     kameraWurzel: join(wurzel, "lauf4-kamera"),
     kameraStarten: ({ profilDir, args: kArgs }) => chromium.launchPersistentContext(profilDir, {

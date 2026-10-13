@@ -22,6 +22,7 @@ import { readdirSync, readFileSync, existsSync, mkdtempSync, copyFileSync, rmSyn
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { liesDrehbuch, DREHBUCH_DIR, PROFILE, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { torOrtPruefen, signierteNamen } from "../../../scripts/v10/lauf4/torort.mjs";
 
 const WOCHE3_TAGE = ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"];
 const WERKTAGE_WOCHE3 = ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16"];
@@ -211,27 +212,31 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     expect(WOCHE3.some((g) => /^T([1-9]|1[0-4])$/.test(g.kette || "") && g.tag === "2026-12-16")).toBe(true);
   });
 
-  it("⑨ chaque porte nommée existe dans le code, à la ligne dite (torOrt)", () => {
-    const fautes = [];
-    const cache = new Map();
+  it("⑨ chaque porte nommée existe dans le code du fichier cité ; une ligne qui a glissé ne rougit pas", () => {
+    // 13.10.2026 — CE TEST EXIGEAIT LA LIGNE, ET C'ÉTAIT UNE FAUTE DE BANC.
+    // `src/legacy/App.jsx` a glissé de 25 lignes entre la base de cette
+    // branche et la tête v2-socle 877cbd7c1 : quatre des 271 citations de ce
+    // lot devenaient fausses sans qu'un seul geste ait changé, et le banc
+    // rougissait à chaque train en ne disant rien (la porte est là). La
+    // coordination demande la même chose pour les 85 assertions de chiffre en
+    // dur du LAUF 4 : affirmer la CHOSE qu'on veut dire, et laisser le nombre
+    // qui dérive être une donnée qu'on rafraîchit.
+    //   · ce qui rougit : l'écrivain de la porte n'est plus dans le fichier
+    //     cité (porte renommée, déplacée, supprimée) : une vraie régression ;
+    //   · ce qui ne rougit pas : il y est, à une autre ligne. La dérive est
+    //     NOMMÉE avec sa correction, et se recale par
+    //     `node scripts/v10/lauf4/torort.mjs --recaler --lot woche3`.
+    const signiert = signierteNamen();
+    const regressions = [], derive = [];
     for (const g of GESTEN.filter((x) => x.tor)) {
-      const m = /^([^:]+):(\d+)$/.exec(g.torOrt || "");
-      if (!m) { fautes.push(`${g.id} : torOrt absent`); continue; }
-      const pfad = join(RACINE, m[1]);
-      if (!existsSync(pfad)) { fautes.push(`${g.id} : ${m[1]} absent`); continue; }
-      if (!cache.has(pfad)) cache.set(pfad, readFileSync(pfad, "utf8").split("\n"));
-      const lignes = cache.get(pfad);
-      const n = +m[2];
-      // Un nom SIGNÉ (`TORE-AUSSER-REGISTER.json`, section `namen_signiert`) est un
-      // nom de DOMAINE que la maison a arrêté le 12.10 pour un acte qui persiste
-      // sans porte : la porte reste à créer, et c'est donc l'ÉCRIVAIN RÉEL que le
-      // `torOrt` montre. Exiger le nom de domaine à cette ligne reviendrait à
-      // exiger du code qui n'existe pas encore.
-      const schreiber = SIGNIERT.get(g.tor);
-      const methode = String(schreiber || g.tor).split(".").pop();
-      if (!lignes.slice(Math.max(0, n - 4), n + 3).join("\n").includes(methode)) fautes.push(`${g.id} : ${methode} pas à ${g.torOrt}`);
+      const r = torOrtPruefen(g, signiert);
+      if (r.art === "ok") continue;
+      if (r.art === "derive") { derive.push(`${g.id} : ${g.torOrt} devient ${g.torOrt.split(":")[0]}:${r.zeile}`); continue; }
+      regressions.push(`${g.id} : ${r.grund || r.art}`);
     }
-    expect(fautes).toEqual([]);
+    expect(regressions, "portes qui ne sont plus dans le fichier cité").toEqual([]);
+    // La dérive se voit dans le compte rendu du test, elle ne le fait pas échouer.
+    if (derive.length) console.warn(`⑨ ${derive.length} citation(s) de torOrt ont glissé :\n  ${derive.join("\n  ")}`);
   });
 
   it("⑩ ce que chaque geste couvre et lit existe : registres, écrans, ancres du code", () => {
@@ -276,8 +281,30 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     for (const g of zu) expect(g.erwartet.motif, g.id).toBeTruthy();
   });
 
-  it("⑬ les textes suivent la règle de la maison : aucun tiret long", () => {
-    const mit = GESTEN.filter((g) => JSON.stringify(g).includes("—")).map((g) => g.id);
+  it("⑬ les textes suivent la règle de la maison : aucun tiret long, sauf dans un motif CITÉ de la source", () => {
+    // 13.10.2026 — CETTE RÈGLE A FAIT ÉCHOUER TROIS GESTES AU BANC, et c'était
+    // ma faute de banc. La règle de la maison vaut pour la PROSE que ce lot
+    // écrit ; elle ne vaut pas pour une phrase de refus CITÉE de l'app, qui
+    // doit l'être octet pour octet, parce que le banc compare des chaînes.
+    // Mesuré : `antraege/repository.js:1515` et
+    // `fahrgemeinschaft/repository.js:1226` écrivent un tiret long, et
+    // `fuhrpark/repository.js:148` aussi (son gabarit écrit d'ailleurs
+    // « moeglich » et « oeffnen » sans tréma : on le cite tel quel). Mes
+    // motifs portaient un trait d'union à la place, et le banc rendait
+    // « refus attendu pour X, obtenu X » avec deux textes qui ne diffèrent
+    // que par ce signe. `erwartet.motif` est donc exempté, et lui seul : la
+    // prose du geste, son texte, ses valeurs et les motifs que ce lot RÉDIGE
+    // (banc.motif, ecran.motif) restent sans tiret long.
+    const ohneZitat = (g) => {
+      const c = JSON.parse(JSON.stringify(g));
+      if (c.erwartet) { delete c.erwartet.motif; delete c.erwartet.motifQuelle; }
+      return c;
+    };
+    const mit = GESTEN.filter((g) => JSON.stringify(ohneZitat(g)).includes("—")).map((g) => g.id);
     expect(mit).toEqual([]);
+    // et un motif cité porte sa source, pour qu'on sache d'où vient son texte
+    const zitate = GESTEN.filter((g) => g.erwartet && typeof g.erwartet.motif === "string" && g.erwartet.motif.includes("—"));
+    expect(zitate.length).toBeGreaterThan(0);
+    for (const g of zitate) expect(g.erwartet.motifQuelle, g.id).toMatch(/\.js:\d+/);
   });
 });

@@ -74,6 +74,15 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
       .toMatch(/essai par la base : un PATCH ou un DELETE sans filtre/);
     // un refus par le mois clos ou le motif manquant se prouve par l'interface seule
     expect(fautes({ ...refus, kontrollen: ["CLOSED MONTH"], rezept: { schirm: "loehne", anker: ["lohn.speichern"] } })).toBe("");
+    // ET LE GABARIT DE LA PORTE FERME LA FAUTE (demande de la phase F du
+    // 12.10) : un essai interdit engendré n'hérite pas de l'ancre du geste de
+    // scénario, mais le gabarit qui DÉCLARE sa porte la porte.
+    const kat = new Map([["rz-l", { familie: "rz-l", toren: ["lohnRepository.speichern"], schritte: [{ klick: "lohn.speichern" }] }]]);
+    const essai = { ...refus, kontrollen: ["CLOSED MONTH"], tor: "lohnRepository.speichern", rezept: { schirm: "loehne" } };
+    expect(fautes(essai)).toMatch(/sans ancre d'action/);
+    expect(pruefeGesteAmSchirm({ ...BON, ...essai }, { katalog: kat })).toEqual([]);
+    // la faute nomme désormais les trois sources, pour que le lot sache quoi écrire
+    expect(fautes(essai)).toMatch(/ni rezept\.schritte, ni rezept\.anker, ni le gabarit d'une famille ou d'une porte/);
   });
 
   it("④ un geste écarté avec son motif ne porte aucune faute ; sans motif, le schéma le refuse", () => {
@@ -104,12 +113,19 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
 
   it("⑥ bis l'écran nommé est une vue qui existe : « wochenplan » est un libellé, « plan » est la vue", () => {
     const inv = inventarLesen();
-    // l'inventaire du LAUF 3 : 68 vues, 15 onglets du Mitarbeiter, 52 écrans P5
-    expect(inv.ansichten.size).toBe(68);
+    // LES TAILLES DE L'INVENTAIRE SONT À L'APP, PAS À CE BANC. Elles étaient
+    // en littéral (68 vues, 15 onglets, 52 écrans P5) et `ecran-p5` a rougi au
+    // train 10 pour un écran P5 de PLUS, c'est-à-dire pour une bonne
+    // nouvelle. Ce qui doit tenir est le CONTENU, qui est la raison de cette
+    // épreuve : « plan » est une vue, « wochenplan » est son libellé et n'en
+    // est pas une. Les tailles ne gardent qu'un recul, donc un plancher.
+    // Train 11 : 68 vues, 15 onglets, 52 écrans P5 à l'inventaire, 53 au
+    // registre de l'app (l'écart est nommé dans `ecran-p5` ①).
     expect(inv.ansichten.has("plan")).toBe(true);
     expect(inv.ansichten.has("wochenplan")).toBe(false);
-    expect(inv.tabs.size).toBe(15);
-    expect(inv.p5.size).toBe(52);
+    expect(inv.ansichten.size).toBeGreaterThan(60);
+    expect(inv.tabs.size).toBeGreaterThan(10);
+    expect(inv.p5.size).toBeGreaterThan(50);
     expect(ansichtVon("plan")).toBe("plan");
     expect(ansichtVon("ma/plan")).toBe(null);
     expect(ansichtVon("/plan/kw48-2026")).toBe(null);

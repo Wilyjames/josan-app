@@ -5102,12 +5102,17 @@
             "geh": "psakleidung"
           },
           {
-            "klick": ".sec button.btn-ghost.sm"
+            "klick": "[data-testid^=\"psa-lieferung-zurueck-\"]"
+          },
+          {
+            "fuelle": ".frage-box textarea.frage-voll",
+            "wert": "$eingabe.grund"
           },
           {
             "bestaetige": true
           }
-        ]
+        ],
+        "anmerkung": "mesure dans le semis (toutes sources, jusqu au 08.12 09:45 inclus) : 1 seule Bestellung PSA geliefert a cet instant (B04, livree le 08.12 a 09:30 par psa-liefern|bestellung ; la seconde livraison, psa-liefern-erneut, ne survient qu a 10:00, apres ce geste) - le selecteur prefixe suffit."
       }
     },
     {
@@ -6557,7 +6562,7 @@
       "prosa": "Bürotag M14 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
       "text": "Le Lohn contrôle le Bürotag de M14 : les 4 heures font foi",
       "tor": "bueroRepository.pruefen",
-      "torOrt": "src/modules/lohn/buero.js:373",
+      "torOrt": "src/modules/lohn/buero.js:379",
       "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
       "eingabe": {
         "maId": "m14",

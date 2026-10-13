@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:28.730Z"
+  },
   "tag": "2026-12-14",
-  "erzeugt": "2026-12-14T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:28.672Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-14.jsonl",
@@ -17,14 +24,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 31,
+    "A": 17,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 51,
-    "OFFEN": 45
+    "M": 49,
+    "OFFEN": 46
   },
-  "offen": 82,
+  "offen": 66,
   "ohneGeste": [],
   "gesten": [
     {
@@ -45,30 +52,8 @@
             "was": "Panne KA-VT 2603",
             "wert": "erledigt · 180,00 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "erledigt · 180,00 €"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|fuhrpark|kfzkosten-reparatur|KA-VT2603#stoerung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Betrag ist Pflicht)",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Kfz-Kosten KA-VT 2603",
-            "wert": "reparatur · Reparatur Bremsen · 180,00 € · 14.12.2026",
-            "orakel": null,
-            "soll": "reparatur · Reparatur Bremsen · 180,00 € · 14.12.2026"
           }
         ]
       }
@@ -88,35 +73,38 @@
         "ergebnis": "ok",
         "werte": [
           {
-            "was": "Fahrt B08 14.12",
-            "wert": "Abfahrt 05:00, Sammelplatz VT2609 Karlsruhe, Fahrerin Sarah Collins (M11), Mitfahrerin Léa Martin (M08)",
+            "was": "Fahrt B08 04.01.2027",
+            "wert": "Abfahrt 05:00, Sammelplatz VT2609 Mannheim, Fahrer Mehmet Yıldız (M09), Mitfahrer Andrei Popescu (M06)",
             "orakel": null,
-            "soll": "Abfahrt 05:00, Sammelplatz VT2609 Karlsruhe, Fahrerin Sarah Collins (M11), Mitfahrerin Léa Martin (M08)"
+            "orakelDokument": null,
+            "soll": "Abfahrt 05:00, Sammelplatz VT2609 Mannheim, Fahrer Mehmet Yıldız (M09), Mitfahrer Andrei Popescu (M06)"
           },
           {
             "was": "KA-VT 2603",
             "wert": "einsatzbereit depuis 04:45 (panne erledigt)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "einsatzbereit depuis 04:45 (panne erledigt)"
           },
           {
             "was": "Fahrten B08 créées le 12.12",
-            "wert": "5 (14.12 au 18.12)",
+            "wert": "5 (04.01 au 08.01.2027)",
             "orakel": null,
-            "soll": "5 (14.12 au 18.12)"
+            "orakelDokument": null,
+            "soll": "5 (04.01 au 08.01.2027)"
           }
         ]
       }
     },
     {
-      "id": "2026-12-14|mitarbeiter|fg-b08-lesen|B08-M11#stoerung",
+      "id": "2026-12-14|mitarbeiter|fg-b08-lesen|B08-M09#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan ; 1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 05:00 » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 05:00 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan ; 1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 05:00 » (états vus : offen)"
+        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 05:00 »"
       },
       "ecran": null,
       "orakel": {
@@ -124,9 +112,10 @@
         "werte": [
           {
             "was": "Fahrgemeinschaft B08 14.12",
-            "wert": "05:00 · Sammelplatz VT2609 Karlsruhe · Fahrer M11 (KA-VT 2603) · Mitfahrer M08",
+            "wert": "05:00 · Sammelplatz VT2609 Mannheim · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, du 04.01 au 08.01.2027",
             "orakel": null,
-            "soll": "05:00 · Sammelplatz VT2609 Karlsruhe · Fahrer M11 (KA-VT 2603) · Mitfahrer M08"
+            "orakelDokument": null,
+            "soll": "05:00 · Sammelplatz VT2609 Mannheim · Fahrer M09 (MA-VT 2602) · Mitfahrer M06, du 04.01 au 08.01.2027"
           }
         ]
       }
@@ -146,15 +135,17 @@
         "ergebnis": "ok",
         "werte": [
           {
-            "was": "Schichten B08 du 14.12 sans réponse",
+            "was": "Schichten B08 du 04.01 sans réponse",
             "wert": "0",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0"
           },
           {
-            "was": "M08, M10, M11 le 14.12",
+            "was": "M04, M06, M09, M10 le 04.01",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -164,11 +155,11 @@
       "id": "2026-12-14|fuhrpark|ereignisse-lesen|KA-VT2603#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal des événements du parc, aucune ne porte « erledigt » ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « 180,00 € B08 » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « einsatzbereit » ; aucun Mitarbeiter désigné par le geste",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal des événements du parc, aucune ne porte « erledigt » ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « estimation 180,00 €, sans Baustelle » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « einsatzbereit » ; aucun Mitarbeiter désigné par le geste",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au journal des événements du parc, aucune ne porte « erledigt » ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « 180,00 € B08 » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « einsatzbereit » ; aucun Mitarbeiter désigné par le geste"
+        "motif": "0 ligne(s) au journal des événements du parc, aucune ne porte « erledigt » ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « estimation 180,00 €, sans Baustelle » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « einsatzbereit » ; aucun Mitarbeiter désigné par le geste"
       },
       "ecran": null,
       "orakel": {
@@ -178,164 +169,22 @@
             "was": "panne freins du 12.12",
             "wert": "erledigt le 14.12 à 04:45",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "erledigt le 14.12 à 04:45"
           },
           {
             "was": "Reparatur",
-            "wert": "180,00 € sur VT2609-B08 Heidelberg",
+            "wert": "estimée à 180,00 € sur l'Ereignis ; aucune Kfz-Kosten de décembre, la facture de l'atelier viendra en janvier",
             "orakel": null,
-            "soll": "180,00 € sur VT2609-B08 Heidelberg"
+            "orakelDokument": null,
+            "soll": "estimée à 180,00 € sur l'Ereignis ; aucune Kfz-Kosten de décembre, la facture de l'atelier viendra en janvier"
           },
           {
             "was": "Nutzungssperre",
             "wert": "aucune",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucune"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|fuhrpark|uebergabe-protokoll|KA-VT2603-M11#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : Fuhrpark : le geste ne nomme pas le véhicule",
-      "banc": {
-        "verdict": "MONDE",
-        "motif": "Fuhrpark : le geste ne nomme pas le véhicule"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Fahrer courant de KA-VT 2603",
-            "wert": "Sarah Collins (M11)",
-            "orakel": null,
-            "soll": "Sarah Collins (M11)"
-          },
-          {
-            "was": "Verlauf",
-            "wert": "fahrzeug_uebernommen",
-            "orakel": null,
-            "soll": "fahrzeug_uebernommen"
-          },
-          {
-            "was": "cloches",
-            "wert": "Fahrzeug übernommen, au Fuhrpark et à M11",
-            "orakel": null,
-            "soll": "Fahrzeug übernommen, au Fuhrpark et à M11"
-          },
-          {
-            "was": "garde",
-            "wert": "un kilométrage inférieur au Rückgabe-Protokoll du 10.12 serait refusé (protokollFehler)",
-            "orakel": null,
-            "soll": "un kilométrage inférieur au Rückgabe-Protokoll du 10.12 serait refusé (protokollFehler)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|mitarbeiter|checkin|B08-M11#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Pünktlichkeit » : oracle \"pünktlich, 0 min\", banc null",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Pünktlichkeit",
-            "wert": "pünktlich, 0 min",
-            "orakel": null,
-            "soll": "pünktlich, 0 min"
-          },
-          {
-            "was": "Verlauf",
-            "wert": "checkin_gebucht",
-            "orakel": null,
-            "soll": "checkin_gebucht"
-          },
-          {
-            "was": "Notation",
-            "wert": "une proposition de Pünktlichkeit, aucune note posée sans un oui humain",
-            "orakel": null,
-            "soll": "une proposition de Pünktlichkeit, aucune note posée sans un oui humain"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|mitarbeiter|checkin|B08-M08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Pünktlichkeit » : oracle \"pünktlich, 0 min\", banc null",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Pünktlichkeit",
-            "wert": "pünktlich, 0 min",
-            "orakel": null,
-            "soll": "pünktlich, 0 min"
-          },
-          {
-            "was": "Verlauf",
-            "wert": "checkin_gebucht",
-            "orakel": null,
-            "soll": "checkin_gebucht"
-          },
-          {
-            "was": "Notation",
-            "wert": "une proposition de Pünktlichkeit, aucune note posée sans un oui humain",
-            "orakel": null,
-            "soll": "une proposition de Pünktlichkeit, aucune note posée sans un oui humain"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|mitarbeiter|checkin|B08-M10#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Pünktlichkeit » : oracle \"pünktlich, 0 min\", banc null",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Pünktlichkeit",
-            "wert": "pünktlich, 0 min",
-            "orakel": null,
-            "soll": "pünktlich, 0 min"
-          },
-          {
-            "was": "Verlauf",
-            "wert": "checkin_gebucht",
-            "orakel": null,
-            "soll": "checkin_gebucht"
-          },
-          {
-            "was": "Notation",
-            "wert": "une proposition de Pünktlichkeit, aucune note posée sans un oui humain",
-            "orakel": null,
-            "soll": "une proposition de Pünktlichkeit, aucune note posée sans un oui humain"
           }
         ]
       }
@@ -344,11 +193,11 @@
       "id": "2026-12-14|master|lage|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 287 ligne(s) au cloche, aucune ne porte « B08 démarre » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 648 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "287 ligne(s) au cloche, aucune ne porte « B08 démarre » (états vus : ungelesen, gelesen)"
+        "motif": "648 ligne(s) au cloche, aucune ne porte « B08 planifié pour janvier » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -356,108 +205,17 @@
         "werte": [
           {
             "was": "chantiers qui tournent",
-            "wert": "1 (VT2609-B08 Heidelberg)",
+            "wert": "0 : B01 à B07 ont fini le 09.12, B08 est planifié pour janvier",
             "orakel": null,
-            "soll": "1 (VT2609-B08 Heidelberg)"
+            "orakelDokument": null,
+            "soll": "0 : B01 à B07 ont fini le 09.12, B08 est planifié pour janvier"
           },
           {
             "was": "horizons du jour",
-            "wert": "B08 démarre, Unterweisung M16 07:30, Austritt U310 Person B 10:00, Schlussrechnung B03",
+            "wert": "plan définitif de B08 pour janvier 09:00, Unterweisung M16 07:30, Bürotag de M09, six Resturlaube et deux Krankmeldungen",
             "orakel": null,
-            "soll": "B08 démarre, Unterweisung M16 07:30, Austritt U310 Person B 10:00, Schlussrechnung B03"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|mitarbeiter|sakra-team-melden|B08-M08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannter Präsenzstatus)",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Präsenzstatus"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Meldungen",
-            "wert": "2 anwesend, 0 abwesend",
-            "orakel": null,
-            "soll": "2 anwesend, 0 abwesend"
-          },
-          {
-            "was": "cloche à l'Einsatzleitung",
-            "wert": "Anwesenheit gemeldet, bitte qualifizieren (Sarah Collins, Tobias Reim)",
-            "orakel": null,
-            "soll": "Anwesenheit gemeldet, bitte qualifizieren (Sarah Collins, Tobias Reim)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|mitarbeiter|kraftstoff-anfrage|B08-M10#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannter Grund — bitte aus der Liste wählen)",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Grund — bitte aus der Liste wählen"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "statut",
-            "wert": "eingereicht",
-            "orakel": null,
-            "soll": "eingereicht"
-          },
-          {
-            "was": "betragVorschlag",
-            "wert": "150,00 €",
-            "orakel": null,
-            "soll": "150,00 €"
-          },
-          {
-            "was": "cloche",
-            "wert": "Neue Kraftstoff-Anfrage, au Kraftstoff",
-            "orakel": null,
-            "soll": "Neue Kraftstoff-Anfrage, au Kraftstoff"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|einsatzleiter|praesenz-kontrolle|B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund)",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Präsenz B08 14.12",
-            "wert": "3 anwesend, 0 abwesend",
-            "orakel": null,
-            "soll": "3 anwesend, 0 abwesend"
-          },
-          {
-            "was": "Verlauf",
-            "wert": "zeitbefund_qualifiziert, une ligne par personne",
-            "orakel": null,
-            "soll": "zeitbefund_qualifiziert, une ligne par personne"
+            "orakelDokument": null,
+            "soll": "plan définitif de B08 pour janvier 09:00, Unterweisung M16 07:30, Bürotag de M09, six Resturlaube et deux Krankmeldungen"
           }
         ]
       }
@@ -466,11 +224,11 @@
       "id": "2026-12-14|material|woche-lesen|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 31 ligne(s) au inventaire du matériel, aucune ne porte « kein Engpass » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 31 ligne(s) au inventaire du matériel, aucune ne porte « reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)",
+      "motif": "le monde ne porte pas l'objet du geste : 35 ligne(s) au inventaire du matériel, aucune ne porte « kein Engpass » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 35 ligne(s) au inventaire du matériel, aucune ne porte « reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "31 ligne(s) au inventaire du matériel, aucune ne porte « kein Engpass » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 31 ligne(s) au inventaire du matériel, aucune ne porte « reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
+        "motif": "35 ligne(s) au inventaire du matériel, aucune ne porte « kein Engpass » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 35 ligne(s) au inventaire du matériel, aucune ne porte « reserviert » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
       },
       "ecran": null,
       "orakel": {
@@ -480,67 +238,35 @@
             "was": "positions réservées",
             "wert": "2 Absperrmaterial, 2 Signalmittel, 1 ATWS-Set, 2 Funkgerät, 1 Warnmittel",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "2 Absperrmaterial, 2 Signalmittel, 1 ATWS-Set, 2 Funkgerät, 1 Warnmittel"
           },
           {
             "was": "Empfänger prévu",
-            "wert": "Sarah Collins (M11)",
+            "wert": "Mehmet Yıldız (M09)",
             "orakel": null,
-            "soll": "Sarah Collins (M11)"
+            "orakelDokument": null,
+            "soll": "Mehmet Yıldız (M09)"
           },
           {
             "was": "Engpass",
             "wert": "aucun",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucun"
           }
         ]
       }
     },
     {
-      "id": "2026-12-14|mitarbeiter|material-ausgabe|B08-M11#woche3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : Material : le geste ne nomme pas l'article",
-      "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "Material : le geste ne nomme pas l'article"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "bewegungen",
-            "wert": "5 (une par article)",
-            "orakel": null,
-            "soll": "5 (une par article)"
-          },
-          {
-            "was": "Lager",
-            "wert": "Absperrmaterial -2, Signalmittel -2, ATWS-Set -1, Funkgerät -2, Warnmittel -1",
-            "orakel": null,
-            "soll": "Absperrmaterial -2, Signalmittel -2, ATWS-Set -1, Funkgerät -2, Warnmittel -1"
-          },
-          {
-            "was": "Eigentum",
-            "wert": "Josan",
-            "orakel": null,
-            "soll": "Josan"
-          }
-        ]
-      },
-      "fehlt": "banc"
-    },
-    {
       "id": "2026-12-14|material|materiallage|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 31 ligne(s) au inventaire du matériel, aucune ne porte « bei Mitarbeiter » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 31 ligne(s) au inventaire du matériel, aucune ne porte « lecture » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)",
+      "motif": "le monde ne porte pas l'objet du geste : 35 ligne(s) au inventaire du matériel, aucune ne porte « im Lager » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 35 ligne(s) au inventaire du matériel, aucune ne porte « lecture » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "31 ligne(s) au inventaire du matériel, aucune ne porte « bei Mitarbeiter » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 31 ligne(s) au inventaire du matériel, aucune ne porte « lecture » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
+        "motif": "35 ligne(s) au inventaire du matériel, aucune ne porte « im Lager » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 35 ligne(s) au inventaire du matériel, aucune ne porte « lecture » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
       },
       "ecran": null,
       "orakel": {
@@ -548,73 +274,75 @@
         "werte": [
           {
             "was": "articles dehors sur B08",
-            "wert": "8 pièces en 5 positions, bei Mitarbeiter M11",
+            "wert": "0 : les cinq positions sont réservées au Kasten du 04.01, et une réservation du Kasten ne sort rien du Lager",
             "orakel": null,
-            "soll": "8 pièces en 5 positions, bei Mitarbeiter M11"
+            "orakelDokument": null,
+            "soll": "0 : les cinq positions sont réservées au Kasten du 04.01, et une réservation du Kasten ne sort rien du Lager"
           },
           {
             "was": "Eigentum",
-            "wert": "Josan pour chaque ligne",
+            "wert": "Josan pour chaque ligne du Kasten",
             "orakel": null,
-            "soll": "Josan pour chaque ligne"
+            "orakelDokument": null,
+            "soll": "Josan pour chaque ligne du Kasten"
           },
           {
             "was": "doubles Ausgaben",
             "wert": "0",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0"
           }
         ]
       }
     },
     {
-      "id": "2026-12-14|kraftstoff|anfrage-freigeben|B08-M10#woche3",
+      "id": "2026-12-14|kraftstoff|anfrage-offen-lesen|B08-M10#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 10 » au monde",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 20 ligne(s) au écran des Anträge, aucune ne porte « aucune Anfrage ouverte » (états vus : beantragt, genehmigt)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Anfrage « nr 10 » au monde"
+        "ergebnis": null,
+        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 20 ligne(s) au écran des Anträge, aucune ne porte « aucune Anfrage ouverte » (états vus : beantragt, genehmigt)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": [
           {
-            "was": "statut",
-            "wert": "angenommen",
+            "was": "Anfragen ouvertes pour B08",
+            "wert": "0",
             "orakel": null,
-            "soll": "angenommen"
+            "orakelDokument": null,
+            "soll": "0"
           },
           {
-            "was": "Freigegeben",
-            "wert": "150,00 €",
+            "was": "pourquoi",
+            "wert": "la semaine de M10 est confirmée mais ses Schichten sont du 04.01 au 08.01.2027 : la demande se fera dans la semaine de l'Einsatz",
             "orakel": null,
-            "soll": "150,00 €"
+            "orakelDokument": null,
+            "soll": "la semaine de M10 est confirmée mais ses Schichten sont du 04.01 au 08.01.2027 : la demande se fera dans la semaine de l'Einsatz"
+          },
+          {
+            "was": "Kosten-Position",
+            "wert": "aucune : une Anfrage de Kraftstoff pose sa position de coût à la date de sa création (statistik/sammler.js:301), une demande de décembre pèserait sur l'année 2026",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "aucune : une Anfrage de Kraftstoff pose sa position de coût à la date de sa création (statistik/sammler.js:301), une demande de décembre pèserait sur l'année 2026"
           },
           {
             "was": "Auszahlung",
-            "wert": "150,00 € (aucune Aufrechnung ouverte pour M10)",
+            "wert": "0,00 €",
             "orakel": null,
-            "soll": "150,00 € (aucune Aufrechnung ouverte pour M10)"
-          },
-          {
-            "was": "Beleg",
-            "wert": "fehlt, Erinnerungsstufe 1",
-            "orakel": null,
-            "soll": "fehlt, Erinnerungsstufe 1"
-          },
-          {
-            "was": "cloche à M10",
-            "wert": "Kraftstoff freigegeben: 150,00 €",
-            "orakel": null,
-            "soll": "Kraftstoff freigegeben: 150,00 €"
+            "orakelDokument": null,
+            "soll": "0,00 €"
           }
         ]
       }
     },
     {
-      "id": "2026-12-14|kraftstoff|verbrauch-woche|KW51-B08#woche3",
+      "id": "2026-12-14|kraftstoff|verbrauch-woche|KW01-2027-B08#woche3",
       "klasse": "M",
       "stand": "M",
       "motif": "le monde ne porte pas l'objet du geste : aucun Mitarbeiter désigné par le geste",
@@ -629,14 +357,16 @@
         "werte": [
           {
             "was": "ligne M10",
-            "wert": "estimation de la semaine B08, 150,00 € déjà libérés défalqués",
+            "wert": "estimation de la semaine B08 tirée du plan, aucun euro libéré",
             "orakel": null,
-            "soll": "estimation de la semaine B08, 150,00 € déjà libérés défalqués"
+            "orakelDokument": null,
+            "soll": "estimation de la semaine B08 tirée du plan, aucun euro libéré"
           },
           {
             "was": "hors planning",
             "wert": "0",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0"
           }
         ]
@@ -644,9 +374,9 @@
     },
     {
       "id": "2026-12-14|gf|glocke-lesen|panne-erledigt#stoerung",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Cloches de la Geschäftsführung » : oracle \"la remontée « an Leitung » du 12.12 est lue ; la panne se lit erledigt\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Cloches de la Geschäftsführung » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -660,20 +390,25 @@
             "was": "Cloches de la Geschäftsführung",
             "wert": "la remontée « an Leitung » du 12.12 est lue ; la panne se lit erledigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "la remontée « an Leitung » du 12.12 est lue ; la panne se lit erledigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Cloches de la Geschäftsführung"
+      ]
     },
     {
       "id": "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt) ; 2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)"
+        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « genehmigt » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {
@@ -683,12 +418,14 @@
             "was": "statut",
             "wert": "genehmigt (11.12)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "genehmigt (11.12)"
           },
           {
             "was": "retenue",
             "wert": "Dezember, pas encore abgezogen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Dezember, pas encore abgezogen"
           }
         ]
@@ -711,24 +448,28 @@
             "was": "Verlauf",
             "wert": "schulung_angelegt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "schulung_angelegt"
           },
           {
             "was": "Kosten",
             "wert": "0,00 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0,00 €"
           },
           {
             "was": "Profil de M16",
             "wert": "MEINE UNTERWEISUNGEN & SCHULUNGEN porte la ligne, bis 14.12.2027",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "MEINE UNTERWEISUNGEN & SCHULUNGEN porte la ligne, bis 14.12.2027"
           },
           {
             "was": "Pflichten und Deckung",
             "wert": "Unterweisung gültig ; la limite kein_katalog reste nommée (registre.js:476)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Unterweisung gültig ; la limite kein_katalog reste nommée (registre.js:476)"
           }
         ]
@@ -738,10 +479,10 @@
       "id": "2026-12-14|verwaltung|aufgabe-erledigt|M16-unterweisung#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « Sicherheitsunterweisung Nadia Schäfer (M16) vor de » au monde (4 au registre)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « Sicherheitsunterweisung Nadia Schäfer (M16) vor de » au monde (5 au registre)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Aufgabe « Sicherheitsunterweisung Nadia Schäfer (M16) vor de » au monde (4 au registre)"
+        "motif": "aucune Aufgabe « Sicherheitsunterweisung Nadia Schäfer (M16) vor de » au monde (5 au registre)"
       },
       "ecran": null,
       "orakel": {
@@ -751,18 +492,21 @@
             "was": "statut",
             "wert": "erledigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "erledigt"
           },
           {
             "was": "statusVerlauf",
             "wert": "zugewiesen vers erledigt, par la Verwaltung",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "zugewiesen vers erledigt, par la Verwaltung"
           },
           {
             "was": "cloche",
             "wert": "au Teamleiter, qui a donné la tâche",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "au Teamleiter, qui a donné la tâche"
           }
         ]
@@ -785,12 +529,14 @@
             "was": "Verlauf",
             "wert": "nachricht_gesendet",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "nachricht_gesendet"
           },
           {
             "was": "cloche",
             "wert": "au fil de l'Einsatzleitung seulement",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "au fil de l'Einsatzleitung seulement"
           }
         ]
@@ -801,33 +547,36 @@
       "id": "2026-12-14|gf|digest|morgen#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au cockpit de la GF, aucune ne porte « mêmes compteurs » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au cockpit de la GF, aucune ne porte « mêmes compteurs » (états vus : neu, offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "4 ligne(s) au cockpit de la GF, aucune ne porte « mêmes compteurs » (états vus : neu, offen)"
+        "motif": "5 ligne(s) au cockpit de la GF, aucune ne porte « mêmes compteurs » (états vus : neu, offen)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": [
           {
-            "was": "Bestätigungen offen 14.12",
+            "was": "Bestätigungen offen",
             "wert": "0",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0"
           },
           {
             "was": "Kraftstoff",
-            "wert": "1 libérée (150,00 €), Beleg fehlt",
+            "wert": "0 libérée, aucun Beleg attendu",
             "orakel": null,
-            "soll": "1 libérée (150,00 €), Beleg fehlt"
+            "orakelDokument": null,
+            "soll": "0 libérée, aucun Beleg attendu"
           },
           {
             "was": "Ziele décembre",
-            "wert": "B08 démarré, embauche faite (Unterweisung 07:30)",
+            "wert": "B08 planifié pour janvier, embauche faite (Unterweisung 07:30)",
             "orakel": null,
-            "soll": "B08 démarré, embauche faite (Unterweisung 07:30)"
+            "orakelDokument": null,
+            "soll": "B08 planifié pour janvier, embauche faite (Unterweisung 07:30)"
           }
         ]
       }
@@ -836,11 +585,11 @@
       "id": "2026-12-14|verwaltung|radar-jplus14|M06#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 23 ligne(s) au écran des absences, aucune ne porte « 14 Tage ohne AU » (états vus : beantragt, genehmigt) ; 23 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt, genehmigt) ; 29 ligne(s) au écran des Anträge, aucune ne porte « AU fehlt, seit zwei Wochen » (états vus : beantragt, genehmigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 19 ligne(s) au écran des absences, aucune ne porte « 14 Tage ohne AU » (états vus : beantragt, genehmigt) ; 19 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt, genehmigt) ; 20 ligne(s) au écran des Anträge, aucune ne porte « AU fehlt, seit zwei Wochen » (états vus : beantragt, genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "23 ligne(s) au écran des absences, aucune ne porte « 14 Tage ohne AU » (états vus : beantragt, genehmigt) ; 23 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt, genehmigt) ; 29 ligne(s) au écran des Anträge, aucune ne porte « AU fehlt, seit zwei Wochen » (états vus : beantragt, genehmigt)"
+        "motif": "19 ligne(s) au écran des absences, aucune ne porte « 14 Tage ohne AU » (états vus : beantragt, genehmigt) ; 19 ligne(s) au écran des absences, aucune ne porte « AU offen » (états vus : beantragt, genehmigt) ; 20 ligne(s) au écran des Anträge, aucune ne porte « AU fehlt, seit zwei Wochen » (états vus : beantragt, genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -850,24 +599,28 @@
             "was": "âge du dossier",
             "wert": "14 jours (von 30.11)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "14 jours (von 30.11)"
           },
           {
             "was": "étage",
             "wert": "AU-Bescheinigung seit zwei Wochen offen (kritisch)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "AU-Bescheinigung seit zwei Wochen offen (kritisch)"
           },
           {
             "was": "escalade",
             "wert": "dispo:verwaltung et dispo:lohn (abwesenheit/logic.js:391)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "dispo:verwaltung et dispo:lohn (abwesenheit/logic.js:391)"
           },
           {
             "was": "effet",
             "wert": "rien n'est bloqué ni retenu",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "rien n'est bloqué ni retenu"
           }
         ]
@@ -877,11 +630,11 @@
       "id": "2026-12-14|master|assistent|woche51#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan ; 4 ligne(s) au registre des logements, aucune ne porte « 1/32 » (états vus : frei)",
+      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan ; 4 ligne(s) au registre des logements, aucune ne porte « 32/32 » (états vus : frei)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan ; 4 ligne(s) au registre des logements, aucune ne porte « 1/32 » (états vus : frei)"
+        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan ; 4 ligne(s) au registre des logements, aucune ne porte « 32/32 » (états vus : frei)"
       },
       "ecran": null,
       "orakel": {
@@ -889,27 +642,31 @@
         "werte": [
           {
             "was": "Baustellen KW51",
-            "wert": "1 (VT2609-B08 Heidelberg)",
+            "wert": "0 : B01 à B07 ont fini le 09.12, la semaine de B08 est celle du 04.01.2027",
             "orakel": null,
-            "soll": "1 (VT2609-B08 Heidelberg)"
+            "orakelDokument": null,
+            "soll": "0 : B01 à B07 ont fini le 09.12, la semaine de B08 est celle du 04.01.2027"
           },
           {
             "was": "planifiés le 15.12 à 08:05",
-            "wert": "3 (M08, M10, M11) ; M16 n'est planifiée qu'à 09:00",
+            "wert": "0 Einsatz ; M04, M06, M09 et M10 ont leur Baustelleneinweisung (UP), six hommes sont en Resturlaub, M02 est malade",
             "orakel": null,
-            "soll": "3 (M08, M10, M11) ; M16 n'est planifiée qu'à 09:00"
+            "orakelDokument": null,
+            "soll": "0 Einsatz ; M04, M06, M09 et M10 ont leur Baustelleneinweisung (UP), six hommes sont en Resturlaub, M02 est malade"
           },
           {
             "was": "lits libres le 14.12",
-            "wert": "31 sur 32 (lit M16 de VT2609-U01 occupé)",
+            "wert": "32 sur 32 : plus aucune Belegung après le 09.12, et la Zuordnung de B08 ne commence qu'au 04.01.2027",
             "orakel": null,
-            "soll": "31 sur 32 (lit M16 de VT2609-U01 occupé)"
+            "orakelDokument": null,
+            "soll": "32 sur 32 : plus aucune Belegung après le 09.12, et la Zuordnung de B08 ne commence qu'au 04.01.2027"
           },
           {
             "was": "personnes sorties",
-            "wert": "0 à 08:05 ; l'Austritt de U310 Person B tombe à 10:00",
+            "wert": "0 à 08:05 ; l'Austritt de U310 Person B tombe au 15.12",
             "orakel": null,
-            "soll": "0 à 08:05 ; l'Austritt de U310 Person B tombe à 10:00"
+            "orakelDokument": null,
+            "soll": "0 à 08:05 ; l'Austritt de U310 Person B tombe au 15.12"
           }
         ]
       }
@@ -932,14 +689,58 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-14|lnb|lnw-vorbereitung|B08-KW51#woche3",
+      "id": "2026-12-14|fuhrpark|uebergabe-protokoll|MA-VT2602-M09#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « FSG 1.0 » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun Mitarbeiter désigné par le geste",
+      "motif": "le monde ne porte pas l'objet du geste : Fuhrpark : le geste ne nomme pas le véhicule",
+      "banc": {
+        "verdict": "MONDE",
+        "motif": "Fuhrpark : le geste ne nomme pas le véhicule"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrer courant de MA-VT 2602",
+            "wert": "Mehmet Yıldız (M09)",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Mehmet Yıldız (M09)"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrzeug_uebernommen",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "fahrzeug_uebernommen"
+          },
+          {
+            "was": "cloches",
+            "wert": "Fahrzeug übernommen, au Fuhrpark et à M09",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Fahrzeug übernommen, au Fuhrpark et à M09"
+          },
+          {
+            "was": "garde",
+            "wert": "un kilométrage inférieur au dernier Protokoll de MA-VT 2602 serait refusé (protokollFehler)",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "un kilométrage inférieur au dernier Protokoll de MA-VT 2602 serait refusé (protokollFehler)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-14|lnb|lnw-vorbereitung|B08-KW01-2027#woche3",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun Mitarbeiter désigné par le geste",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « FSG 1.0 » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun Mitarbeiter désigné par le geste"
+        "motif": "7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « InfraGO 2.1 » (états vus : offen) ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun Mitarbeiter désigné par le geste"
       },
       "ecran": null,
       "orakel": {
@@ -947,20 +748,23 @@
         "werte": [
           {
             "was": "Vorlage",
-            "wert": "FSG 1.0, aucune alerte lnw.vorlage-fehlt",
+            "wert": "InfraGO 2.1, aucune alerte lnw.vorlage-fehlt",
             "orakel": null,
-            "soll": "FSG 1.0, aucune alerte lnw.vorlage-fehlt"
+            "orakelDokument": null,
+            "soll": "InfraGO 2.1, aucune alerte lnw.vorlage-fehlt"
           },
           {
             "was": "planzeiten",
-            "wert": "M08, M11, M10 06:00-16:00 du 14.12 au 18.12",
+            "wert": "M04, M06, M09, M10 06:00-18:00 du 04.01 au 08.01.2027",
             "orakel": null,
-            "soll": "M08, M11, M10 06:00-16:00 du 14.12 au 18.12"
+            "orakelDokument": null,
+            "soll": "M04, M06, M09, M10 06:00-18:00 du 04.01 au 08.01.2027"
           },
           {
             "was": "source",
             "wert": "plan du 11.12, Ist encore vide à 08:15",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "plan du 11.12, Ist encore vide à 08:15"
           }
         ]
@@ -968,9 +772,9 @@
     },
     {
       "id": "2026-12-14|teamleiter|ueberwachung|M16-aufgaben#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Verwaltung, Unterweisung » : oracle \"erledigt 07:35, zu prüfen\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Verwaltung, Unterweisung », « Einsatzleitung, erste Schicht » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -984,38 +788,48 @@
             "was": "Verwaltung, Unterweisung",
             "wert": "erledigt 07:35, zu prüfen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "erledigt 07:35, zu prüfen"
           },
           {
             "was": "Einsatzleitung, erste Schicht",
             "wert": "offen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "offen"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Verwaltung, Unterweisung",
+        "Einsatzleitung, erste Schicht"
+      ]
     },
     {
       "id": "2026-12-14|k10-mitarbeiter-refus-heute-materialrepository-nichterhaltenmelden#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `onNichtErhalten={nurLesen?null:…}` (src/legacy/App.jsx:19478), le bouton n'est pas rendu », obtenu « Ohne Ausrüstung kann nichts als nicht erhalten gemeldet werden »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `onNichtErhalten={nurLesen?null:…}` (src/legacy/App.jsx:19478), le bouton n'est pas rendu », obtenu « Ohne Ausrüstung kann nichts als nicht erhalten gemeldet werden »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-14|teamleiter|aufgabe-pruefen|M16-unterweisung#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « Sicherheitsunterweisung Nadia Schäfer (M16) vor de » au monde (4 au registre)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « Sicherheitsunterweisung Nadia Schäfer (M16) vor de » au monde (5 au registre)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Aufgabe « Sicherheitsunterweisung Nadia Schäfer (M16) vor de » au monde (4 au registre)"
+        "motif": "aucune Aufgabe « Sicherheitsunterweisung Nadia Schäfer (M16) vor de » au monde (5 au registre)"
       },
       "ecran": null,
       "orakel": {
@@ -1025,12 +839,14 @@
             "was": "statut",
             "wert": "geprueft",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "geprueft"
           },
           {
             "was": "garde",
             "wert": "le porteur ne prüft pas sa propre tâche (todo/aufgabe.js:246)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "le porteur ne prüft pas sa propre tâche (todo/aufgabe.js:246)"
           }
         ]
@@ -1053,18 +869,21 @@
             "was": "Einführung",
             "wert": "assistant de bienvenue en allemand",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "assistant de bienvenue en allemand"
           },
           {
             "was": "MEINE UNTERWEISUNGEN & SCHULUNGEN",
             "wert": "Sicherheitsunterweisung 14.12.2026, bis 14.12.2027",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Sicherheitsunterweisung 14.12.2026, bis 14.12.2027"
           },
           {
             "was": "lieu de lecture",
             "wert": "onglet Profil (App.jsx:21155), pas le Ma-Dokument",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "onglet Profil (App.jsx:21155), pas le Ma-Dokument"
           }
         ]
@@ -1087,18 +906,21 @@
             "was": "barre du bas",
             "wert": "4 entrées et Mehr",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "4 entrées et Mehr"
           },
           {
             "was": "pastilles",
             "wert": "chiffrées, jamais un tiret",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "chiffrées, jamais un tiret"
           },
           {
             "was": "Plan avant 09:00",
             "wert": "aucune Schicht",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucune Schicht"
           }
         ]
@@ -1125,14 +947,18 @@
       "id": "2026-12-14|k10-projektmanager-refus-fuhrpark#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|mitarbeiter|push-aktivieren|M16#woche3",
@@ -1151,12 +977,14 @@
             "was": "abonnement",
             "wert": "enregistré pour p-vt2609-m16",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "enregistré pour p-vt2609-m16"
           },
           {
             "was": "état",
             "wert": "push.aktiv",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "push.aktiv"
           }
         ]
@@ -1179,12 +1007,14 @@
             "was": "Verlauf",
             "wert": "nachricht_gesendet",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "nachricht_gesendet"
           },
           {
             "was": "cloche",
             "wert": "à M02",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "à M02"
           }
         ]
@@ -1209,7 +1039,7 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-14|lnb|schlussrechnung-refus|RE-9003-S#stoerung",
+      "id": "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « refus », le banc obtient « ok »",
@@ -1223,16 +1053,17 @@
         "ergebnis": "refus",
         "werte": [
           {
-            "was": "Zuordnung RE-VT2609-9003-S",
+            "was": "Zuordnung RE-VT2609-9003",
             "wert": "aucune",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucune"
           }
         ]
       }
     },
     {
-      "id": "2026-12-14|einsatzleiter|erste-schicht-setzen|B08-M16#woche3",
+      "id": "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
       "klasse": "M",
       "stand": "M",
       "motif": "le monde ne porte pas l'objet du geste : Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)",
@@ -1245,28 +1076,38 @@
         "ergebnis": "ok",
         "werte": [
           {
-            "was": "Sperre",
-            "wert": "aucune (documents du 11.12, Unterweisung de 07:30)",
+            "was": "Schichten",
+            "wert": "20, inchangées depuis le 11.12 et confirmées le 13.12",
             "orakel": null,
-            "soll": "aucune (documents du 11.12, Unterweisung de 07:30)"
+            "orakelDokument": null,
+            "soll": "20, inchangées depuis le 11.12 et confirmées le 13.12"
           },
           {
-            "was": "Schichten de M16",
-            "wert": "2, offen jusqu'à sa réponse",
+            "was": "retour de la porte",
+            "wert": "gespeichert, aucune fusion (aucun collègue n'a touché la semaine)",
             "orakel": null,
-            "soll": "2, offen jusqu'à sa réponse"
+            "orakelDokument": null,
+            "soll": "gespeichert, aucune fusion (aucun collègue n'a touché la semaine)"
           },
           {
-            "was": "Kasten B08 le 15.12 et le 16.12",
-            "wert": "4 personnes",
+            "was": "M16",
+            "wert": "aucune ligne",
             "orakel": null,
-            "soll": "4 personnes"
+            "orakelDokument": null,
+            "soll": "aucune ligne"
+          },
+          {
+            "was": "Kosten 2026",
+            "wert": "0,00 € : les vingt Schichten sont datées de 2027",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "0,00 € : les vingt Schichten sont datées de 2027"
           }
         ]
       }
     },
     {
-      "id": "2026-12-14|lnb|schlussrechnung-refus-wiederholt|RE-9003-S#stoerung",
+      "id": "2026-12-14|lnb|zeitraum-refus-wiederholt|RE-9003#stoerung",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « refus », le banc obtient « ok »",
@@ -1285,11 +1126,11 @@
       "id": "2026-12-14|lohn|abschluss-lesen|2026-11#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Monat 2026-11 ist geschlossen » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Monat 2026-11 ist geschlossen » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Monat 2026-11 ist geschlossen » (états vus : offen)"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « Monat 2026-11 ist geschlossen » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -1299,12 +1140,14 @@
             "was": "Monatsabschluss 2026-11",
             "wert": "geschlossen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "geschlossen"
           },
           {
             "was": "Monatsabschluss 2026-12",
             "wert": "offen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "offen"
           }
         ]
@@ -1328,13 +1171,15 @@
             "was": "Checklisten pour A9001008",
             "wert": "1",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "1"
           },
           {
             "was": "annexe Personal",
-            "wert": "14.12 : M08, M11, M10 ; 15.12 et 16.12 : M08, M11, M10, M16 (200 ARB)",
+            "wert": "04.01 au 08.01.2027 : M04, M06, M09 (250 BAE), M10 (200 ARB) ; aucune ligne de M16",
             "orakel": null,
-            "soll": "14.12 : M08, M11, M10 ; 15.12 et 16.12 : M08, M11, M10, M16 (200 ARB)"
+            "orakelDokument": null,
+            "soll": "04.01 au 08.01.2027 : M04, M06, M09 (250 BAE), M10 (200 ARB) ; aucune ligne de M16"
           }
         ]
       }
@@ -1343,11 +1188,11 @@
       "id": "2026-12-14|statistiker|erloes-lesen|B03#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (états vus : Gewinn)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (états vus : Gewinn)"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B03 · 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -1355,9 +1200,10 @@
         "werte": [
           {
             "was": "Erlös B03",
-            "wert": "30 600,00 € (la Schlussrechnung n'est pas encore comptée)",
+            "wert": "30 600,00 € : le refus n'a rien changé, et les deux Rechnungen couvrent tout",
             "orakel": null,
-            "soll": "30 600,00 € (la Schlussrechnung n'est pas encore comptée)"
+            "orakelDokument": null,
+            "soll": "30 600,00 € : le refus n'a rien changé, et les deux Rechnungen couvrent tout"
           }
         ]
       }
@@ -1366,11 +1212,11 @@
       "id": "2026-12-14|lnb|rechnung-abgleich-lesen|B03#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003-S offen » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « zwei Rechnungen, keine dritte » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9003-S offen » (états vus : offen)"
+        "motif": "7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « zwei Rechnungen, keine dritte » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -1378,9 +1224,10 @@
         "werte": [
           {
             "was": "Rechnung-Abgleich B03",
-            "wert": "RE-VT2609-9003 et RE-VT2609-9003-N1 rattachées, RE-VT2609-9003-S en attente",
+            "wert": "RE-VT2609-9003 et RE-VT2609-9003-N1 rattachées, aucune troisième attendue",
             "orakel": null,
-            "soll": "RE-VT2609-9003 et RE-VT2609-9003-N1 rattachées, RE-VT2609-9003-S en attente"
+            "orakelDokument": null,
+            "soll": "RE-VT2609-9003 et RE-VT2609-9003-N1 rattachées, aucune troisième attendue"
           }
         ]
       }
@@ -1389,11 +1236,11 @@
       "id": "2026-12-14|lohn|konditionen-lesen|M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1403,12 +1250,14 @@
             "was": "Grundlohn",
             "wert": "40,80 € gültig ab 14.12.2026",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "40,80 € gültig ab 14.12.2026"
           },
           {
             "was": "Vertrag",
             "wert": "vollzeit_168, Steuerklasse 1",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "vollzeit_168, Steuerklasse 1"
           }
         ]
@@ -1435,14 +1284,18 @@
       "id": "2026-12-14|k10-fahrgemeinschaft-refus-unterkunft#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|projektmanager|machbarkeit-lesen|B08#woche3",
@@ -1459,16 +1312,18 @@
         "ergebnis": "ok",
         "werte": [
           {
-            "was": "200 ARB 15.12 et 16.12",
-            "wert": "couvert par Nadia Schäfer",
+            "was": "200 ARB du 04.01 au 08.01.2027",
+            "wert": "couvert par M10 sur les cinq jours ; la seconde personne (M16) viendra en 2027",
             "orakel": null,
-            "soll": "couvert par Nadia Schäfer"
+            "orakelDokument": null,
+            "soll": "couvert par M10 sur les cinq jours ; la seconde personne (M16) viendra en 2027"
           },
           {
             "was": "budget",
-            "wert": "24 000 €",
+            "wert": "14 500 €",
             "orakel": null,
-            "soll": "24 000 €"
+            "orakelDokument": null,
+            "soll": "14 500 €"
           }
         ]
       }
@@ -1477,11 +1332,11 @@
       "id": "2026-12-14|unterkunft|uebersicht|U01-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au registre des logements, aucune ne porte « 1/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « même compte » (états vus : frei)",
+      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « même compte » (états vus : frei)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "4 ligne(s) au registre des logements, aucune ne porte « 1/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « même compte » (états vus : frei)"
+        "motif": "4 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « même compte » (états vus : frei)"
       },
       "ecran": null,
       "orakel": {
@@ -1489,21 +1344,24 @@
         "werte": [
           {
             "was": "Kapazität",
-            "wert": "1 sur 32",
+            "wert": "0 sur 32",
             "orakel": null,
-            "soll": "1 sur 32"
+            "orakelDokument": null,
+            "soll": "0 sur 32"
           },
           {
             "was": "Zuordnung",
-            "wert": "VT2609-U01 › B08 du 14.12 au 18.12",
+            "wert": "VT2609-U01 › B08 du 04.01 au 08.01.2027, 4 geplant",
             "orakel": null,
-            "soll": "VT2609-U01 › B08 du 14.12 au 18.12"
+            "orakelDokument": null,
+            "soll": "VT2609-U01 › B08 du 04.01 au 08.01.2027, 4 geplant"
           },
           {
             "was": "Leerstand",
-            "wert": "VT2609-U02, VT2609-U03, VT2609-U04 ; U03 Vertragsende 31.12",
+            "wert": "VT2609-U01, VT2609-U02, VT2609-U03, VT2609-U04 ; U03 Vertragsende 31.12",
             "orakel": null,
-            "soll": "VT2609-U02, VT2609-U03, VT2609-U04 ; U03 Vertragsende 31.12"
+            "orakelDokument": null,
+            "soll": "VT2609-U01, VT2609-U02, VT2609-U03, VT2609-U04 ; U03 Vertragsende 31.12"
           }
         ]
       }
@@ -1512,7 +1370,7 @@
       "id": "2026-12-14|projektmanager|rechnung-zuordnen-refus|B03#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« écrit » : oracle \"rien\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : WRONG ACTOR (accepté sous « teamleiter », qui n'a pas le droit « ln »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
@@ -1526,66 +1384,15 @@
             "was": "écrit",
             "wert": "rien",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "rien"
           },
           {
             "was": "trace",
             "wert": "zugriffVerweigert (torwache.js:82)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "zugriffVerweigert (torwache.js:82)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Baustellen rattachées » : oracle \"1 (VT2609-B03 Karlsruhe)\", banc null",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : finanzen (1 ligne(s) au pilotage du Statistiker, aucune ne porte « 1 400,00 € » (états vus : summe)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn))"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Baustellen rattachées",
-            "wert": "1 (VT2609-B03 Karlsruhe)",
-            "orakel": null,
-            "soll": "1 (VT2609-B03 Karlsruhe)"
-          },
-          {
-            "was": "Verlauf",
-            "wert": "rechnung_zeitraum_zugeordnet",
-            "orakel": null,
-            "soll": "rechnung_zeitraum_zugeordnet"
-          },
-          {
-            "was": "cloche",
-            "wert": "Rechnung einer Baustelle zugeordnet, à la Geschäftsführung et au Projektmanager",
-            "orakel": null,
-            "soll": "Rechnung einer Baustelle zugeordnet, à la Geschäftsführung et au Projektmanager"
-          },
-          {
-            "was": "Erlös fakturiert B03",
-            "wert": "32 000 € (28 000 + 2 600 + 1 400)",
-            "orakel": null,
-            "soll": "32 000 € (28 000 + 2 600 + 1 400)"
-          },
-          {
-            "was": "Erlös fakturiert VT2609",
-            "wert": "190 700 €",
-            "orakel": null,
-            "soll": "190 700 €"
-          },
-          {
-            "was": "mois",
-            "wert": "décembre ouvert, aucun verrou",
-            "orakel": null,
-            "soll": "décembre ouvert, aucun verrou"
           }
         ]
       }
@@ -1608,30 +1415,32 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-14|statistiker|finanzen-schlussrechnung|B03#woche3",
+      "id": "2026-12-14|statistiker|finanzen-acht-rechnungen|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au chantiers en déficit, aucune ne porte « 32 000 € » ; 1 ligne(s) au pilotage du Statistiker, aucune ne porte « même ligne » (états vus : summe) ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 32 000 € »",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 1 ligne(s) au pilotage du Statistiker, aucune ne porte « même ligne » (états vus : summe) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au chantiers en déficit, aucune ne porte « 32 000 € » ; 1 ligne(s) au pilotage du Statistiker, aucune ne porte « même ligne » (états vus : summe) ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 32 000 € »"
+        "motif": "7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 1 ligne(s) au pilotage du Statistiker, aucune ne porte « même ligne » (états vus : summe) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": [
           {
-            "was": "RE-VT2609-9003-S",
-            "wert": "1 400,00 €, 10.12 au 10.12",
+            "was": "Rechnungen de B03",
+            "wert": "deux : RE-VT2609-9003 (28 000,00 €, 26.11 au 09.12) et RE-VT2609-9003-N1 (2 600,00 €, 01.12 au 09.12, émise le 08.12)",
             "orakel": null,
-            "soll": "1 400,00 €, 10.12 au 10.12"
+            "orakelDokument": null,
+            "soll": "deux : RE-VT2609-9003 (28 000,00 €, 26.11 au 09.12) et RE-VT2609-9003-N1 (2 600,00 €, 01.12 au 09.12, émise le 08.12)"
           },
           {
             "was": "Erlös fakturiert B03",
-            "wert": "32 000 €",
+            "wert": "30 600 €",
             "orakel": null,
-            "soll": "32 000 €"
+            "orakelDokument": null,
+            "soll": "30 600 €"
           }
         ]
       }
@@ -1657,73 +1466,132 @@
       "id": "2026-12-14|k10-verwaltung-refus-sakra#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|verwaltung|austritt|U310-B#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« boîte, plan » : oracle \"0 geplante Schicht(en) betroffen\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.mitarbeiterEntfernen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« stammdaten.mitarbeiterEntfernen » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": [
           {
-            "was": "boîte, plan",
+            "was": "boite, plan",
             "wert": "0 geplante Schicht(en) betroffen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0 geplante Schicht(en) betroffen"
           },
           {
-            "was": "boîte, promesses",
-            "wert": "Schichten nicht bestätigt, Lohn vorläufig : au plus 2 (01.10 et 02.10, U310 Baustelle Muster A), la ligne dite même à zéro",
+            "was": "boite, promesses",
+            "wert": "Schichten nicht bestaetigt, Lohn vorlaeufig : au plus 2 (01.10 et 02.10, U310 Baustelle Muster A), la ligne dite meme a zero",
             "orakel": null,
-            "soll": "Schichten nicht bestätigt, Lohn vorläufig : au plus 2 (01.10 et 02.10, U310 Baustelle Muster A), la ligne dite même à zéro"
+            "orakelDokument": null,
+            "soll": "Schichten nicht bestaetigt, Lohn vorlaeufig : au plus 2 (01.10 et 02.10, U310 Baustelle Muster A), la ligne dite meme a zero"
+          },
+          {
+            "was": "Stammdaten, liste des Mitarbeiter",
+            "wert": "120 fiches puis 119 : la porte retire la fiche de la liste (src/lib/stammdaten.js:229, alt.filter). Les 120 du staging sont le semis : trois fiches d essai et 102 fiches FIT ELBA avec les quinze du lauf (src/__tests__/vt2609/welt/generieren.mjs:349 et :375)",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "120 fiches puis 119 : la porte retire la fiche de la liste (src/lib/stammdaten.js:229, alt.filter). Les 120 du staging sont le semis : trois fiches d essai et 102 fiches FIT ELBA avec les quinze du lauf (src/__tests__/vt2609/welt/generieren.mjs:349 et :375)"
           },
           {
             "was": "registre austritte",
-            "wert": "u310-b, datum 2026-12-14, personalnr P-U310-B, satz conservé",
+            "wert": "une entree de plus, u310-b : datum 2026-12-15, personalnr P-U310-B, steuerklasse, vertrag et satz conserves (src/lib/stammdaten.js:255). Le taux quitte loehne et vit la (:238)",
             "orakel": null,
-            "soll": "u310-b, datum 2026-12-14, personalnr P-U310-B, satz conservé"
+            "orakelDokument": null,
+            "soll": "une entree de plus, u310-b : datum 2026-12-15, personalnr P-U310-B, steuerklasse, vertrag et satz conserves (src/lib/stammdaten.js:255). Le taux quitte loehne et vit la (:238)"
           },
           {
             "was": "Verlauf",
-            "wert": "mitarbeiter_entfernt (details.austritt 2026-12-14)",
+            "wert": "mitarbeiter_entfernt (details.austritt 2026-12-15)",
             "orakel": null,
-            "soll": "mitarbeiter_entfernt (details.austritt 2026-12-14)"
-          },
-          {
-            "was": "cascade verwaltungRepository.mitarbeiterEntfernt",
-            "wert": "grund « Austritt » ; Nachweis u310-q2 (U310 Sakra-Schein) archivé ; 0 lit, 0 véhicule, 0 FG, 0 Material",
-            "orakel": null,
-            "soll": "grund « Austritt » ; Nachweis u310-q2 (U310 Sakra-Schein) archivé ; 0 lit, 0 véhicule, 0 FG, 0 Material"
+            "orakelDokument": null,
+            "soll": "mitarbeiter_entfernt (details.austritt 2026-12-15)"
           },
           {
             "was": "M15",
-            "wert": "aucune ligne touchée",
+            "wert": "aucune ligne touchee",
             "orakel": null,
-            "soll": "aucune ligne touchée"
+            "orakelDokument": null,
+            "soll": "aucune ligne touchee"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-14|verwaltung|austritt-kaskade|U310-B#woche3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Stammdaten, liste des Mitarbeiter",
+            "wert": "inchangee par CETTE porte : la cascade ne retire personne de la liste, elle reste a 119 telle que la porte des Stammdaten l a laissee",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "inchangee par CETTE porte : la cascade ne retire personne de la liste, elle reste a 119 telle que la porte des Stammdaten l a laissee"
+          },
+          {
+            "was": "Nachweis u310-q2",
+            "wert": "U310 Sakra-Schein archive, grund « Austritt »",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "U310 Sakra-Schein archive, grund « Austritt »"
+          },
+          {
+            "was": "lit, vehicule, fahrgemeinschaft, materiel",
+            "wert": "0 lit, 0 vehicule, 0 FG, 0 Material : les quatre cascades voisines n ont rien a defaire pour cette personne",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "0 lit, 0 vehicule, 0 FG, 0 Material : les quatre cascades voisines n ont rien a defaire pour cette personne"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "les lignes de la cascade portent la cause « Austritt »",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "les lignes de la cascade portent la cause « Austritt »"
+          },
+          {
+            "was": "M15",
+            "wert": "aucune ligne touchee",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "aucune ligne touchee"
+          }
+        ]
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« refus de l'interface » : oracle \"Diese Ansicht ist für dein Profil nicht freigegeben (Lohnbuchhaltung)\", banc null",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung », obtenu « Cannot destructure property 'schreiben' of 'undefined' as it is undefined. »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
@@ -1737,18 +1605,21 @@
             "was": "refus de l'interface",
             "wert": "Diese Ansicht ist für dein Profil nicht freigegeben (Lohnbuchhaltung)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Diese Ansicht ist für dein Profil nicht freigegeben (Lohnbuchhaltung)"
           },
           {
             "was": "refus de la base",
             "wert": "stammdaten_fichen_lesen, errcode 42501 : Keine Berechtigung, Mitarbeiter-Stammdaten (le texte du serveur porte un tiret long)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "stammdaten_fichen_lesen, errcode 42501 : Keine Berechtigung, Mitarbeiter-Stammdaten (le texte du serveur porte un tiret long)"
           },
           {
             "was": "U310 Person A",
             "wert": "toujours présente",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "toujours présente"
           }
         ]
@@ -1772,62 +1643,30 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-14|master|verlauf-austritt|U310-B#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, checkin_gebucht, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt)",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "500 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, checkin_gebucht, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "mitarbeiter_entfernt",
-            "wert": "ref u310-b, vorher U310 Person B, austritt 2026-12-14",
-            "orakel": null,
-            "soll": "ref u310-b, vorher U310 Person B, austritt 2026-12-14"
-          },
-          {
-            "was": "cascade",
-            "wert": "Nachweis u310-q2 archiviert, grund Austritt",
-            "orakel": null,
-            "soll": "Nachweis u310-q2 archiviert, grund Austritt"
-          },
-          {
-            "was": "M15",
-            "wert": "aucune ligne",
-            "orakel": null,
-            "soll": "aucune ligne"
-          }
-        ]
-      }
-    },
-    {
       "id": "2026-12-14|k10-mitarbeiter-refus-antr-lnrepository-entfernen#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Grund ist Pflicht (src/modules/ln/repository.js:294) », obtenu « Grund ist Pflicht »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Grund ist Pflicht (src/modules/ln/repository.js:294) », obtenu « Grund ist Pflicht »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-14|projektmanager|rentabilitaet|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn)"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -1835,15 +1674,17 @@
         "werte": [
           {
             "was": "Erlös fakturiert B03",
-            "wert": "32 000 €",
+            "wert": "30 600 €",
             "orakel": null,
-            "soll": "32 000 €"
+            "orakelDokument": null,
+            "soll": "30 600 €"
           },
           {
             "was": "dernière Rechnung",
-            "wert": "RE-VT2609-9003-S, 1 400 €",
+            "wert": "RE-VT2609-9003-N1, 2 600 €, émise le 08.12",
             "orakel": null,
-            "soll": "RE-VT2609-9003-S, 1 400 €"
+            "orakelDokument": null,
+            "soll": "RE-VT2609-9003-N1, 2 600 €, émise le 08.12"
           }
         ]
       }
@@ -1852,11 +1693,11 @@
       "id": "2026-12-14|gf|rentabilitaet|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn) ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 32 000 € » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn) ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 32 000 € » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 32 000 € » (états vus : Gewinn)"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -1864,18 +1705,19 @@
         "werte": [
           {
             "was": "Erlös fakturiert B03",
-            "wert": "32 000 €",
+            "wert": "30 600 €",
             "orakel": null,
-            "soll": "32 000 €"
+            "orakelDokument": null,
+            "soll": "30 600 €"
           }
         ]
       }
     },
     {
       "id": "2026-12-14|qm|qm-uebersicht|B03-B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« B03 » : oracle \"Kontrolle 11.12 freigegeben, 0 écart ouvert\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « B03 », « B08 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -1889,16 +1731,23 @@
             "was": "B03",
             "wert": "Kontrolle 11.12 freigegeben, 0 écart ouvert",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Kontrolle 11.12 freigegeben, 0 écart ouvert"
           },
           {
             "was": "B08",
             "wert": "0 écart",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0 écart"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "B03",
+        "B08"
+      ]
     },
     {
       "id": "2026-12-14|k10-unterkunft-konto#deckung",
@@ -1921,61 +1770,24 @@
       "id": "2026-12-14|k10-projektmanager-refus-entscheidung#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
-      "id": "2026-12-14|lohn|letzte-lohn|U310-B#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 500 ligne(s) au journal, aucune ne porte « austritt 2026-12-14 » (états vus : zugriff_verweigert, checkin_gebucht, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt)",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 500 ligne(s) au journal, aucune ne porte « austritt 2026-12-14 » (états vus : zugriff_verweigert, checkin_gebucht, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "marque",
-            "wert": "ausgeschieden 14.12.2026",
-            "orakel": null,
-            "soll": "ausgeschieden 14.12.2026"
-          },
-          {
-            "was": "heures de Baustelle en décembre",
-            "wert": "0",
-            "orakel": null,
-            "soll": "0"
-          },
-          {
-            "was": "registre austritte",
-            "wert": "personalnr P-U310-B, satz conservé",
-            "orakel": null,
-            "soll": "personalnr P-U310-B, satz conservé"
-          },
-          {
-            "was": "Urlaub d'octobre",
-            "wert": "12.10 au 14.10 genehmigt, lisible (octobre clos)",
-            "orakel": null,
-            "soll": "12.10 au 14.10 genehmigt, lisible (octobre clos)"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|fahrgemeinschaft|analyse|B08-2026-12-15#woche3",
+      "id": "2026-12-14|fahrgemeinschaft|analyse|B08-2027-01-05#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Vorschlag Mannheim » : oracle \"Fahrer Tobias Reim (M10), Mitfahrerin Nadia Schäfer (M16) depuis VT2609-U01\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « simulation » (états vus : offen)) ; ma:profil (aucun Mitarbeiter désigné par le geste) ; ma:profil (aucun Mitarbeiter désigné par le geste)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -1987,43 +1799,132 @@
         "werte": [
           {
             "was": "Vorschlag Mannheim",
-            "wert": "Fahrer Tobias Reim (M10), Mitfahrerin Nadia Schäfer (M16) depuis VT2609-U01",
+            "wert": "Fahrer Mehmet Yıldız (M09), Mitfahrer Andrei Popescu (M06) depuis Mannheim",
             "orakel": null,
-            "soll": "Fahrer Tobias Reim (M10), Mitfahrerin Nadia Schäfer (M16) depuis VT2609-U01"
+            "orakelDokument": null,
+            "soll": "Fahrer Mehmet Yıldız (M09), Mitfahrer Andrei Popescu (M06) depuis Mannheim"
           },
           {
             "was": "statut",
-            "wert": "Vorschlag, simulation (Schicht de M16 du 15.12 offen)",
+            "wert": "Vorschlag, déjà couvert par la Fahrt du 05.01 créée le 12.12",
             "orakel": null,
-            "soll": "Vorschlag, simulation (Schicht de M16 du 15.12 offen)"
+            "orakelDokument": null,
+            "soll": "Vorschlag, déjà couvert par la Fahrt du 05.01 créée le 12.12"
           },
           {
             "was": "condition",
-            "wert": "Führerschein valide de M10 (règle 7) ; sans lui aucune proposition",
+            "wert": "Führerschein valide de M09 (règle 7) ; sans lui aucune proposition",
             "orakel": null,
-            "soll": "Führerschein valide de M10 (règle 7) ; sans lui aucune proposition"
+            "orakelDokument": null,
+            "soll": "Führerschein valide de M09 (règle 7) ; sans lui aucune proposition"
           },
           {
             "was": "cloche",
-            "wert": "Fahrgemeinschaft möglich: VT2609-B08 Heidelberg, au Fahrgemeinschaft et à l'Einsatzleitung",
+            "wert": "Fahrgemeinschaft möglich: VT2609-B08 Ludwigshafen, au Fahrgemeinschaft et à l'Einsatzleitung",
             "orakel": null,
-            "soll": "Fahrgemeinschaft möglich: VT2609-B08 Heidelberg, au Fahrgemeinschaft et à l'Einsatzleitung"
+            "orakelDokument": null,
+            "soll": "Fahrgemeinschaft möglich: VT2609-B08 Ludwigshafen, au Fahrgemeinschaft et à l'Einsatzleitung"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-14|lohn|letzte-lohn|U310-B#woche3",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 465 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte » (états vus : vollzeit_168, stamm, teilzeit_100) ; 465 ligne(s) au journal, aucune ne porte « austritt 2026-12-15 » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "marque",
+            "wert": "ausgeschieden 15.12.2026",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "ausgeschieden 15.12.2026"
+          },
+          {
+            "was": "heures de Baustelle en décembre",
+            "wert": "0",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "0"
+          },
+          {
+            "was": "registre austritte",
+            "wert": "personalnr P-U310-B, satz conservé",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "personalnr P-U310-B, satz conservé"
+          },
+          {
+            "was": "Urlaub d'octobre",
+            "wert": "12.10 au 14.10 genehmigt, lisible (octobre clos)",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "12.10 au 14.10 genehmigt, lisible (octobre clos)"
           }
         ]
       }
     },
     {
       "id": "2026-12-14|k10-lohn-refus-assistent-planungrepository-writeweek#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)",
+      "banc": {
+        "verdict": "MONDE",
+        "motif": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
+      }
+    },
+    {
+      "id": "2026-12-14|master|verlauf-austritt|U310-B#woche3",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 465 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "465 ligne(s) au journal, aucune ne porte « même ligne » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen)"
       },
-      "fehlt": "banc"
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "mitarbeiter_entfernt",
+            "wert": "ref u310-b, vorher U310 Person B, austritt 2026-12-15",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "ref u310-b, vorher U310 Person B, austritt 2026-12-15"
+          },
+          {
+            "was": "cascade",
+            "wert": "Nachweis u310-q2 archiviert, grund Austritt",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "Nachweis u310-q2 archiviert, grund Austritt"
+          },
+          {
+            "was": "M15",
+            "wert": "aucune ligne",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "aucune ligne"
+          }
+        ]
+      }
     },
     {
       "id": "2026-12-14|k10-teamleiter-wa#deckung",
@@ -2046,17 +1947,21 @@
       "id": "2026-12-14|k10-statistiker-refus-kette#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
-      "id": "2026-12-14|lnb|sakra-kanal|B08-KW51#woche3",
+      "id": "2026-12-14|lnb|sakra-kanal|B08-KW01-2027#woche3",
       "klasse": "A",
       "stand": "A",
       "motif": "l'oracle attend « ok », le banc obtient « refus » (Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben)",
@@ -2073,13 +1978,60 @@
             "was": "Verlauf",
             "wert": "sakra_nachricht",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "sakra_nachricht"
           },
           {
             "was": "risque relevé au code",
             "wert": "la garde torWache(« sakra ») (kanalRepository.js:116, roles.js:1558) ne nomme pas lnb alors que kanal.js:25 en fait un membre ; un refus « Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben » est le défaut rapporté",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "la garde torWache(« sakra ») (kanalRepository.js:116, roles.js:1558) ne nomme pas lnb alors que kanal.js:25 en fait un membre ; un refus « Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben » est le défaut rapporté"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-14|lohn|lohnmonat-dezember|absenzen#woche3",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « décembre 2026, aucune heure de chantier après le 09.12 » ; 20 ligne(s) au écran des Anträge, aucune ne porte « six Urlaube, deux Krankmeldungen » (états vus : beantragt, genehmigt) ; 20 ligne(s) au écran des Anträge, aucune ne porte « les absences de la semaine » (états vus : beantragt, genehmigt)",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « décembre 2026, aucune heure de chantier après le 09.12 » ; 20 ligne(s) au écran des Anträge, aucune ne porte « six Urlaube, deux Krankmeldungen » (états vus : beantragt, genehmigt) ; 20 ligne(s) au écran des Anträge, aucune ne porte « les absences de la semaine » (états vus : beantragt, genehmigt)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "heures de chantier après le 09.12",
+            "wert": "0 : les sept chantiers ont fini le 09.12",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "0 : les sept chantiers ont fini le 09.12"
+          },
+          {
+            "was": "ce que la troisième semaine paie",
+            "wert": "six Resturlaube du 14 au 16.12 (M01, M03, M05, M07, M08, M13), deux Krankmeldungen du 14.12 (M02 deux jours, M12 un jour), quatre Bürotage (M14 le 10.12, M03 et M11 le 11.12, M09 le 14.12) et la Baustelleneinweisung du 15.12",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "six Resturlaube du 14 au 16.12 (M01, M03, M05, M07, M08, M13), deux Krankmeldungen du 14.12 (M02 deux jours, M12 un jour), quatre Bürotage (M14 le 10.12, M03 et M11 le 11.12, M09 le 14.12) et la Baustelleneinweisung du 15.12"
+          },
+          {
+            "was": "taux",
+            "wert": "le Grundlohn de chacun ; la Statistik ne voit aucune de ces lignes",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "le Grundlohn de chacun ; la Statistik ne voit aucune de ces lignes"
+          },
+          {
+            "was": "M16",
+            "wert": "aucune ligne : aucune Schicht, aucune Schulung payée",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "aucune ligne : aucune Schicht, aucune Schulung payée"
           }
         ]
       }
@@ -2101,12 +2053,14 @@
             "was": "message complet",
             "wert": "Monat 2026-11 ist geschlossen, Zahlung erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen. (tiret long dans le code)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Monat 2026-11 ist geschlossen, Zahlung erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen. (tiret long dans le code)"
           },
           {
             "was": "écrit",
             "wert": "rien",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "rien"
           }
         ]
@@ -2149,26 +2103,46 @@
     },
     {
       "id": "2026-12-14|k10-unterkunft-refus-dateien#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
+      }
+    },
+    {
+      "id": "2026-12-14|k10-unterkunft-nichtgetragen-uh-r4#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
       },
-      "fehlt": "banc"
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|kraftstoff|kfz-kosten-refus|KA-VT2603#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« écrit » : oracle \"rien, 180,00 € inchangés\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fzkosten (3 ligne(s) au registre des coûts du parc, aucune ne porte « estimation 180,00 € sur l'Ereignis » (montants vus : 250,00 €, 150,00 €, 80,00 €)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : fzkosten (4 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € » (états vus : reparatur, sonstiges)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
+        "motif": "relecture en échec : fzkosten (3 ligne(s) au registre des coûts du parc, aucune ne porte « estimation 180,00 € sur l'Ereignis » (montants vus : 250,00 €, 150,00 €, 80,00 €)) ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)"
       },
       "ecran": null,
       "orakel": {
@@ -2176,9 +2150,10 @@
         "werte": [
           {
             "was": "écrit",
-            "wert": "rien, 180,00 € inchangés",
+            "wert": "rien : aucune Kfz-Kosten de décembre n'est créée",
             "orakel": null,
-            "soll": "rien, 180,00 € inchangés"
+            "orakelDokument": null,
+            "soll": "rien : aucune Kfz-Kosten de décembre n'est créée"
           }
         ]
       }
@@ -2201,12 +2176,14 @@
             "was": "30.11 B06",
             "wert": "06:00-19:00, inchangé",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-19:00, inchangé"
           },
           {
             "was": "Nachtrag",
             "wert": "+30 min, colonne Nachtrag côté Lohn",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "+30 min, colonne Nachtrag côté Lohn"
           }
         ]
@@ -2214,13 +2191,13 @@
     },
     {
       "id": "2026-12-14|mitarbeiter|stundenzettel|M12#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« heures de novembre » : oracle \"identiques au Lohn-Monat November\", banc null",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : m12 n'a pas de ligne au Lohn-Monat 2026-11",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "relecture en échec : lohnmonat (statut lu « null », attendu « novembre clos, mêmes heures »)"
+        "motif": "m12 n'a pas de ligne au Lohn-Monat 2026-11"
       },
       "ecran": null,
       "orakel": {
@@ -2230,6 +2207,7 @@
             "was": "heures de novembre",
             "wert": "identiques au Lohn-Monat November",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "identiques au Lohn-Monat November"
           }
         ]
@@ -2256,14 +2234,18 @@
       "id": "2026-12-14|k10-qm-refus-kette#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|statistiker|kostenzuordnung|B08#woche3",
@@ -2281,20 +2263,23 @@
         "werte": [
           {
             "was": "B08",
-            "wert": "Reparatur KA-VT 2603 180,00 € (source fuhrpark)",
+            "wert": "aucune position de coût en 2026",
             "orakel": null,
-            "soll": "Reparatur KA-VT 2603 180,00 € (source fuhrpark)"
+            "orakelDokument": null,
+            "soll": "aucune position de coût en 2026"
           },
           {
-            "was": "Schulung M16",
+            "was": "Unterweisung M16",
             "wert": "0,00 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0,00 €"
           },
           {
             "was": "B03 après le 10.12",
             "wert": "aucun coût",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucun coût"
           }
         ]
@@ -2304,11 +2289,11 @@
       "id": "2026-12-14|qm|pflichten-loehne|M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « 40,80 € » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -2318,18 +2303,21 @@
             "was": "Unterweisung",
             "wert": "gültig bis 14.12.2027",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "gültig bis 14.12.2027"
           },
           {
             "was": "limite",
             "wert": "kein_katalog nommée",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "kein_katalog nommée"
           },
           {
             "was": "Grundlohn",
             "wert": "40,80 € ab 14.12",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "40,80 € ab 14.12"
           }
         ]
@@ -2339,20 +2327,24 @@
       "id": "2026-12-14|k10-material-refus-datencenter-datencenterrepository-unterlageanfordern#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|qm|lohn-freigeben-refus|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« écrit » : oracle \"rien\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « nicht freigegeben ») ; verlauf (statut lu « zugriff_verweigert », attendu « Zugriff verweigert »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
@@ -2366,6 +2358,7 @@
             "was": "écrit",
             "wert": "rien",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "rien"
           }
         ]
@@ -2392,20 +2385,24 @@
       "id": "2026-12-14|k10-lnb-refus-anschlaege#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|material|rueckgabe-radar|B03-B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« B03 » : oracle \"0 article dehors\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « B03 », « B08 », « en retard » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2419,22 +2416,31 @@
             "was": "B03",
             "wert": "0 article dehors",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0 article dehors"
           },
           {
             "was": "B08",
-            "wert": "8 pièces bei M11, retour prévu après le 18.12",
+            "wert": "0 pièce dehors : les huit sont réservées au Kasten du 04.01.2027",
             "orakel": null,
-            "soll": "8 pièces bei M11, retour prévu après le 18.12"
+            "orakelDokument": null,
+            "soll": "0 pièce dehors : les huit sont réservées au Kasten du 04.01.2027"
           },
           {
             "was": "en retard",
             "wert": "0",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "B03",
+        "B08",
+        "en retard"
+      ]
     },
     {
       "id": "2026-12-14|k10-material-tache-material-monat-abweichung-melden#deckung",
@@ -2454,13 +2460,30 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-14|k10-qm-nichtgetragen-experience#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « App.cycVerf » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : « App.cycVerf » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "« App.cycVerf » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran"
+        "motif": "« App.cycVerf » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -2470,13 +2493,22 @@
             "was": "Verfügbarkeit M07",
             "wert": "4 jours en « plus »",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "4 jours en « plus »"
           },
           {
             "was": "Schichten",
             "wert": "aucune annulée ni créée",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucune annulée ni créée"
+          },
+          {
+            "was": "garde",
+            "wert": "aucune : la Verfügbarkeit n'a pas de porte, donc aucun contrôle du Gate Sweep ne la garde ; seul nurLesen la retient à l'écran (sperrHinweis)",
+            "orakel": null,
+            "orakelDokument": null,
+            "soll": "aucune : la Verfügbarkeit n'a pas de porte, donc aucun contrôle du Gate Sweep ne la garde ; seul nurLesen la retient à l'écran (sperrHinweis)"
           }
         ]
       },
@@ -2503,14 +2535,18 @@
       "id": "2026-12-14|k10-unterkunft-refus-notation#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|verwaltung|radar-nicht-planbar|M16-U310-B#woche3",
@@ -2530,18 +2566,21 @@
             "was": "M16",
             "wert": "planbar",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "planbar"
           },
           {
             "was": "U310 Person B",
             "wert": "absente (Austritt 14.12)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "absente (Austritt 14.12)"
           },
           {
             "was": "M06",
             "wert": "planbar",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "planbar"
           }
         ]
@@ -2551,14 +2590,18 @@
       "id": "2026-12-14|k10-teamleiter-refus-einsatz-freigabe#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|k10-lnb-quartal#deckung",
@@ -2581,7 +2624,7 @@
       "id": "2026-12-14|gf|aushang|jahresende#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Aushang » : oracle \"publié, 0 quittung au départ\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ) ; IDEMPOTENCE (le geste rejoué change le monde : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-31\",\"text\":\"Urlaubsanträ)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -2595,12 +2638,14 @@
             "was": "Aushang",
             "wert": "publié, 0 quittung au départ",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "publié, 0 quittung au départ"
           },
           {
             "was": "cloche",
             "wert": "aux Mitarbeiter",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aux Mitarbeiter"
           }
         ]
@@ -2610,20 +2655,24 @@
       "id": "2026-12-14|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-zuordnungperiodebearb#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« statut » : oracle \"eingereicht\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « sichtbar, nicht entscheidbar » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « en attente »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -2637,24 +2686,28 @@
             "was": "statut",
             "wert": "eingereicht",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "eingereicht"
           },
           {
             "was": "chevauchement",
             "wert": "aucun",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucun"
           },
           {
             "was": "cloches antrag_neu",
             "wert": "Verwaltung, Lohn, Teamleiter, Geschäftsführung",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Verwaltung, Lohn, Teamleiter, Geschäftsführung"
           },
           {
             "was": "Verlauf",
             "wert": "antrag_eingereicht",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "antrag_eingereicht"
           }
         ]
@@ -2664,11 +2717,11 @@
       "id": "2026-12-14|mitarbeiter|aushang-gelesen|M01#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« quittungen » : oracle \"1 au moins\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : msgs (2 ligne(s) au fils de chat, aucune ne porte « 1 gelesen » (états vus : gesendet)) ; msgs (2 ligne(s) au fils de chat, aucune ne porte « 1 gelesen » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : msgs (0 ligne(s) au fils de chat, aucune ne porte « 1 gelesen ») ; msgs (0 ligne(s) au fils de chat, aucune ne porte « 1 gelesen »)"
+        "motif": "relecture en échec : msgs (2 ligne(s) au fils de chat, aucune ne porte « 1 gelesen » (états vus : gesendet)) ; msgs (2 ligne(s) au fils de chat, aucune ne porte « 1 gelesen » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -2678,12 +2731,14 @@
             "was": "quittungen",
             "wert": "1 au moins",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "1 au moins"
           },
           {
             "was": "rejeu",
             "wert": "une seule signature par lecteur",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "une seule signature par lecteur"
           }
         ]
@@ -2693,11 +2748,11 @@
       "id": "2026-12-14|mitarbeiter|aushang-gelesen|M03#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« quittungen » : oracle \"2 au moins\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : msgs (5 ligne(s) au fils de chat, aucune ne porte « 2 gelesen » (états vus : gesendet)) ; msgs (5 ligne(s) au fils de chat, aucune ne porte « 2 gelesen » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : msgs (0 ligne(s) au fils de chat, aucune ne porte « 2 gelesen ») ; msgs (0 ligne(s) au fils de chat, aucune ne porte « 2 gelesen »)"
+        "motif": "relecture en échec : msgs (5 ligne(s) au fils de chat, aucune ne porte « 2 gelesen » (états vus : gesendet)) ; msgs (5 ligne(s) au fils de chat, aucune ne porte « 2 gelesen » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -2707,12 +2762,14 @@
             "was": "quittungen",
             "wert": "2 au moins",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "2 au moins"
           },
           {
             "was": "rejeu",
             "wert": "une seule signature par lecteur",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "une seule signature par lecteur"
           }
         ]
@@ -2739,24 +2796,28 @@
       "id": "2026-12-14|k10-lnb-refus-material#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|mitarbeiter|vorschuss-abzug-lesen|M04#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au écran des Anträge, aucune ne porte « 200,00 € » (aucun montant sur ces lignes) ; 1 ligne(s) au données de base, aucune ne porte « 200,00 € » (aucun montant sur ces lignes) ; 3 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt) ; 3 ligne(s) au écran des Anträge, aucune ne porte « 200,00 € » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au données de base, aucune ne porte « 200,00 € » (états vus : vollzeit_168) ; 4 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt)"
+        "motif": "3 ligne(s) au écran des Anträge, aucune ne porte « 200,00 € » (aucun montant sur ces lignes) ; 1 ligne(s) au données de base, aucune ne porte « 200,00 € » (aucun montant sur ces lignes) ; 3 ligne(s) au écran des Anträge, aucune ne porte « abgezogen » (états vus : beantragt) ; 3 ligne(s) au écran des Anträge, aucune ne porte « 200,00 € » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -2766,12 +2827,14 @@
             "was": "statut",
             "wert": "genehmigt, vom Lohn Dezember abgezogen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "genehmigt, vom Lohn Dezember abgezogen"
           },
           {
             "was": "montant",
             "wert": "200,00 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "200,00 €"
           }
         ]
@@ -2795,128 +2858,6 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-14|mitarbeiter|feierabend|B08-M08#woche3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « App.mutiereAnwesen » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran",
-      "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "« App.mutiereAnwesen » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "state:anwesen",
-            "wert": "feierabend, horodaté",
-            "orakel": null,
-            "soll": "feierabend, horodaté"
-          },
-          {
-            "was": "effet",
-            "wert": "base du constat de la Durchführung",
-            "orakel": null,
-            "soll": "base du constat de la Durchführung"
-          }
-        ]
-      },
-      "fehlt": "banc"
-    },
-    {
-      "id": "2026-12-14|mitarbeiter|feierabend|B08-M10#woche3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « App.mutiereAnwesen » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran",
-      "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "« App.mutiereAnwesen » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "state:anwesen",
-            "wert": "feierabend, horodaté",
-            "orakel": null,
-            "soll": "feierabend, horodaté"
-          },
-          {
-            "was": "effet",
-            "wert": "base du constat de la Durchführung",
-            "orakel": null,
-            "soll": "base du constat de la Durchführung"
-          }
-        ]
-      },
-      "fehlt": "banc"
-    },
-    {
-      "id": "2026-12-14|mitarbeiter|feierabend|B08-M11#woche3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « App.mutiereAnwesen » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran",
-      "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "« App.mutiereAnwesen » est une fonction d'un composant de l'app, pas une porte du magasin : ce geste se joue à l'écran"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "state:anwesen",
-            "wert": "feierabend, horodaté",
-            "orakel": null,
-            "soll": "feierabend, horodaté"
-          },
-          {
-            "was": "effet",
-            "wert": "base du constat de la Durchführung",
-            "orakel": null,
-            "soll": "base du constat de la Durchführung"
-          }
-        ]
-      },
-      "fehlt": "banc"
-    },
-    {
-      "id": "2026-12-14|einsatzleiter|durchfuehrung-alle|B08#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« anzahl » : oracle \"3\", banc null",
-      "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; ln › ln-postfach (2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « LN attendu B08 » (états vus : offen)) ; durchfuehrung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Schicht durchgeführt » (états vus : offen))"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "anzahl",
-            "wert": "3",
-            "orakel": null,
-            "soll": "3"
-          },
-          {
-            "was": "uebersprungen",
-            "wert": "0",
-            "orakel": null,
-            "soll": "0"
-          },
-          {
-            "was": "effet",
-            "wert": "chaque Schicht zählt für den Lohn",
-            "orakel": null,
-            "soll": "chaque Schicht zählt für den Lohn"
-          }
-        ]
-      }
-    },
-    {
       "id": "2026-12-14|k10-gf-fzfahrten#deckung",
       "klasse": null,
       "stand": "OFFEN",
@@ -2937,121 +2878,28 @@
       "id": "2026-12-14|k10-fahrgemeinschaft-refus-ziele#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
-    },
-    {
-      "id": "2026-12-14|einsatzleiter|zeiterfassung|B08#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun Mitarbeiter « undefined » dans le monde",
-      "banc": {
-        "verdict": "MONDE",
-        "motif": "aucun Mitarbeiter « undefined » dans le monde"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Soll",
-            "wert": "9,00 h chacun",
-            "orakel": null,
-            "soll": "9,00 h chacun"
-          },
-          {
-            "was": "Ist",
-            "wert": "9,00 h chacun",
-            "orakel": null,
-            "soll": "9,00 h chacun"
-          },
-          {
-            "was": "écart",
-            "wert": "0",
-            "orakel": null,
-            "soll": "0"
-          },
-          {
-            "was": "Verlauf",
-            "wert": "zeitbefund_ist_gesetzt x3",
-            "orakel": null,
-            "soll": "zeitbefund_ist_gesetzt x3"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|statistiker|kosten-zuordnen|reparatur-KA-VT2603#stoerung",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : le geste ne nomme ni id ni désignation de position",
-      "banc": {
-        "verdict": "MONDE",
-        "motif": "le geste ne nomme ni id ni désignation de position"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Kosten-Zuordnung",
-            "wert": "Reparatur Bremsen 180,00 € → VT2609-B08 Heidelberg",
-            "orakel": null,
-            "soll": "Reparatur Bremsen 180,00 € → VT2609-B08 Heidelberg"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|fahrgemeinschaft|fahrt-erfolgt|B08#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt du 14.12 » (états vus : offen) ; 0 ligne(s) au registre des protocoles, aucune ne porte « Fahrt B08 14.12 » ; aucun maId dans le geste : le monde ne peut pas etre interroge",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt du 14.12 » (états vus : offen) ; 0 ligne(s) au registre des protocoles, aucune ne porte « Fahrt B08 14.12 » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Fahrt B08 14.12",
-            "wert": "Fahrerin M11 et Mitfahrerin M08, Schichten durchgeführt (16:10)",
-            "orakel": null,
-            "soll": "Fahrerin M11 et Mitfahrerin M08, Schichten durchgeführt (16:10)"
-          },
-          {
-            "was": "Fahrer fehlt",
-            "wert": "non (aucun nicht durchgeführt)",
-            "orakel": null,
-            "soll": "non (aucun nicht durchgeführt)"
-          },
-          {
-            "was": "marque durchgeführt",
-            "wert": "absente pour une Fahrt manuelle ; durchgefuehrtSetzen (repository.js:1123) ne vise que les FG bestätigt",
-            "orakel": null,
-            "soll": "absente pour une Fahrt manuelle ; durchgefuehrtSetzen (repository.js:1123) ne vise que les FG bestätigt"
-          }
-        ]
-      }
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 180,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · 180,00 € » (états vus : Gewinn)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 180,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · 180,00 € » (états vus : Gewinn)"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · 0,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -3061,6 +2909,7 @@
             "was": "Statistik source fuhrpark, B08",
             "wert": "180,00 € (Reparatur Bremsen, 14.12)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "180,00 € (Reparatur Bremsen, 14.12)"
           }
         ]
@@ -3070,11 +2919,11 @@
       "id": "2026-12-14|gf|urlaub-entscheiden|M06#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« statut » : oracle \"genehmigt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « genommen débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « genommen débité ») ; abwesenheiten (24 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))"
+        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « genommen débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12-31.12 » (états vus : beantragt, genehmigt))"
       },
       "ecran": null,
       "orakel": {
@@ -3084,24 +2933,28 @@
             "was": "statut",
             "wert": "genehmigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "genehmigt"
           },
           {
             "was": "Urlaubstage verbucht (genommen)",
             "wert": "9 selon urlaubstage (verwaltung/logic.js:996, lundi à vendredi, le 25.12 férié compris) ; 8 jours ouvrés hors férié, le Nachweis rend le 25.12 en Feiertag",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "9 selon urlaubstage (verwaltung/logic.js:996, lundi à vendredi, le 25.12 férié compris) ; 8 jours ouvrés hors férié, le Nachweis rend le 25.12 en Feiertag"
           },
           {
             "was": "Einsatz-Freigabe",
             "wert": "aucune, pas de Schicht dans la période",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucune, pas de Schicht dans la période"
           },
           {
             "was": "cloche",
             "wert": "à M06",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "à M06"
           }
         ]
@@ -3111,24 +2964,28 @@
       "id": "2026-12-14|k10-einsatzleiter-refus-entscheidung-vorschlag#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-14|statistiker|b08-ueberall|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au chantiers en déficit, aucune ne porte « 24 000 € » ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 150,00 € » ; 4 ligne(s) au registre des logements, aucune ne porte « U01 › B08 » (états vus : frei) ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 24 000 € »",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0,00 € » (aucun montant sur ces lignes) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 › B08 » (états vus : frei) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au chantiers en déficit, aucune ne porte « 24 000 € » ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 150,00 € » ; 4 ligne(s) au registre des logements, aucune ne porte « U01 › B08 » (états vus : frei) ; 0 ligne(s) au chantiers en déficit, aucune ne porte « 24 000 € »"
+        "motif": "7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 0 ligne(s) au centre des documents, aucune ne porte « dossier B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0,00 € » (aucun montant sur ces lignes) ; 4 ligne(s) au registre des logements, aucune ne porte « U01 › B08 » (états vus : frei) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
       },
       "ecran": null,
       "orakel": {
@@ -3136,58 +2993,65 @@
         "werte": [
           {
             "was": "budget",
-            "wert": "24 000 €",
+            "wert": "14 500 €",
             "orakel": null,
-            "soll": "24 000 €"
+            "orakelDokument": null,
+            "soll": "14 500 €"
           },
           {
             "was": "Erlös",
             "wert": "0 € (aucune Rechnung)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "0 € (aucune Rechnung)"
           },
           {
-            "was": "Lohn du 14.12",
-            "wert": "3 x 9,00 h, au taux daté de décembre de chacun",
+            "was": "Lohn 2026",
+            "wert": "0,00 € : les vingt Schichten sont datées du 04.01 au 08.01.2027",
             "orakel": null,
-            "soll": "3 x 9,00 h, au taux daté de décembre de chacun"
+            "orakelDokument": null,
+            "soll": "0,00 € : les vingt Schichten sont datées du 04.01 au 08.01.2027"
           },
           {
             "was": "Kraftstoff",
-            "wert": "Σ Belege 0 € ; Leitstand Σ libéré 150,00 €",
+            "wert": "Σ Belege 0 € ; Leitstand Σ libéré 0,00 €",
             "orakel": null,
-            "soll": "Σ Belege 0 € ; Leitstand Σ libéré 150,00 €"
+            "orakelDokument": null,
+            "soll": "Σ Belege 0 € ; Leitstand Σ libéré 0,00 €"
           },
           {
             "was": "Fuhrpark",
-            "wert": "180,00 € (Reparatur KA-VT 2603)",
+            "wert": "0,00 € : MA-VT 2602 est attribué à M09 pour la semaine de janvier, sans coût de décembre",
             "orakel": null,
-            "soll": "180,00 € (Reparatur KA-VT 2603)"
+            "orakelDokument": null,
+            "soll": "0,00 € : MA-VT 2602 est attribué à M09 pour la semaine de janvier, sans coût de décembre"
           },
           {
             "was": "Unterkunft",
-            "wert": "lit M16 de VT2609-U01 par la Zuordnung U01 › B08",
+            "wert": "Zuordnung U01 › B08 du 04.01 au 08.01.2027, 4 geplant, aucun loyer de 2026",
             "orakel": null,
-            "soll": "lit M16 de VT2609-U01 par la Zuordnung U01 › B08"
+            "orakelDokument": null,
+            "soll": "Zuordnung U01 › B08 du 04.01 au 08.01.2027, 4 geplant, aucun loyer de 2026"
           },
           {
             "was": "nom",
-            "wert": "VT2609-B08 Heidelberg partout",
+            "wert": "VT2609-B08 Ludwigshafen partout",
             "orakel": null,
-            "soll": "VT2609-B08 Heidelberg partout"
+            "orakelDokument": null,
+            "soll": "VT2609-B08 Ludwigshafen partout"
           }
         ]
       }
     },
     {
-      "id": "2026-12-14|einsatzleiter|erinnern|B08-M16#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« relances » : oracle \"1 (M16)\", banc null",
+      "id": "2026-12-14|einsatzleiter|erinnern|B08-KW01-2027#woche3",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : la semaine 14.12-20.12.26 n'existe pas au plan ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; unbest (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:heute (aucun maId dans le geste : le monde ne peut pas etre interroge)"
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "la semaine 14.12-20.12.26 n'existe pas au plan ; la semaine 14.12-20.12.26 n'existe pas au plan ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -3195,62 +3059,24 @@
         "werte": [
           {
             "was": "relances",
-            "wert": "1 (M16)",
+            "wert": "0 : les quatre ont confirmé le 13.12",
             "orakel": null,
-            "soll": "1 (M16)"
+            "orakelDokument": null,
+            "soll": "0 : les quatre ont confirmé le 13.12"
           },
           {
             "was": "Verlauf",
-            "wert": "bestaetigung_erinnert, anzahl 1",
+            "wert": "aucune ligne : le bouton ne part pas sans destinataire",
             "orakel": null,
-            "soll": "bestaetigung_erinnert, anzahl 1"
+            "orakelDokument": null,
+            "soll": "aucune ligne : le bouton ne part pas sans destinataire"
           },
           {
-            "was": "rejeu",
-            "wert": "même horodatage, un seul cran",
+            "was": "bouton",
+            "wert": "« Alle erinnern » est grisé, la boîte ne s'ouvre pas",
             "orakel": null,
-            "soll": "même horodatage, un seul cran"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|lohn|lohnmonat-dezember|B08#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « aucune alerte B08 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 0 ligne(s) au registre des Abzüge, aucune ne porte « 9 h x 3 »",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « aucune alerte B08 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 0 ligne(s) au registre des Abzüge, aucune ne porte « 9 h x 3 »"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "B08 14.12",
-            "wert": "Léa Martin, Sarah Collins, Tobias Reim : 9,00 h chacun, taux daté de décembre de chacun",
-            "orakel": null,
-            "soll": "Léa Martin, Sarah Collins, Tobias Reim : 9,00 h chacun, taux daté de décembre de chacun"
-          },
-          {
-            "was": "Nadia Schäfer",
-            "wert": "Eintritt 14.12, 0 h",
-            "orakel": null,
-            "soll": "Eintritt 14.12, 0 h"
-          },
-          {
-            "was": "U310 Person B",
-            "wert": "ausgeschieden 14.12",
-            "orakel": null,
-            "soll": "ausgeschieden 14.12"
-          },
-          {
-            "was": "Dezember",
-            "wert": "partiel",
-            "orakel": null,
-            "soll": "partiel"
+            "orakelDokument": null,
+            "soll": "« Alle erinnern » est grisé, la boîte ne s'ouvre pas"
           }
         ]
       }
@@ -3259,11 +3085,11 @@
       "id": "2026-12-14|teamleiter|unbest-board|B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au cockpit de la GF, aucune ne porte « 2 Bestätigungen offen » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au cockpit de la GF, aucune ne porte « 0 Bestätigung offen » (états vus : neu, offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "4 ligne(s) au cockpit de la GF, aucune ne porte « 2 Bestätigungen offen » (états vus : neu, offen)"
+        "motif": "5 ligne(s) au cockpit de la GF, aucune ne porte « 0 Bestätigung offen » (états vus : neu, offen)"
       },
       "ecran": null,
       "orakel": {
@@ -3271,53 +3097,26 @@
         "werte": [
           {
             "was": "M16",
-            "wert": "2 offen, stufe 1",
+            "wert": "aucune ligne au plan",
             "orakel": null,
-            "soll": "2 offen, stufe 1"
+            "orakelDokument": null,
+            "soll": "aucune ligne au plan"
           },
           {
-            "was": "M08, M10, M11",
+            "was": "M04, M06, M09, M10",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
       }
     },
     {
-      "id": "2026-12-14|lnb|ln-postfach-erwartung|B08#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même attente » (états vus : offen)",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même attente » (états vus : offen)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "attente",
-            "wert": "LN KW51 de B08 établie par la Durchführung du 14.12",
-            "orakel": null,
-            "soll": "LN KW51 de B08 établie par la Durchführung du 14.12"
-          },
-          {
-            "was": "reçu",
-            "wert": "0",
-            "orakel": null,
-            "soll": "0"
-          }
-        ]
-      }
-    },
-    {
       "id": "2026-12-14|fuhrpark|fahrten|KA-VT2603#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Fahrten 14.12 » : oracle \"1 (B08), Fahrerin M11, Mitfahrerin M08\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Fahrten 14.12 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3329,12 +3128,17 @@
         "werte": [
           {
             "was": "Fahrten 14.12",
-            "wert": "1 (B08), Fahrerin M11, Mitfahrerin M08",
+            "wert": "0 : KA-VT 2603 n'a plus de Fahrer depuis le 10.12 et aucune Fahrt n'est posée sur elle",
             "orakel": null,
-            "soll": "1 (B08), Fahrerin M11, Mitfahrerin M08"
+            "orakelDokument": null,
+            "soll": "0 : KA-VT 2603 n'a plus de Fahrer depuis le 10.12 et aucune Fahrt n'est posée sur elle"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Fahrten 14.12"
+      ]
     },
     {
       "id": "2026-12-14|mitarbeiter|au-erinnerung-lesen|M06#woche3",
@@ -3354,12 +3158,14 @@
             "was": "cloche",
             "wert": "AU-Bescheinigung seit zwei Wochen offen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "AU-Bescheinigung seit zwei Wochen offen"
           },
           {
             "was": "dossier",
             "wert": "offen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "offen"
           }
         ]
@@ -3369,11 +3175,11 @@
       "id": "2026-12-14|mitarbeiter|fahrzeug-lesen|M13#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « TÜV abgelaufen » (états vus : eingereicht)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « TÜV abgelaufen »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « TÜV abgelaufen » (états vus : eingereicht)"
+        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « TÜV abgelaufen »"
       },
       "ecran": null,
       "orakel": {
@@ -3383,48 +3189,15 @@
             "was": "TÜV",
             "wert": "abgelaufen 03.12.2026",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "abgelaufen 03.12.2026"
           },
           {
             "was": "usage",
             "wert": "bloqué",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bloqué"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2026-12-14|unterkunft|einzug|U01-M16#woche3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 4 ligne(s) au registre des logements, aucune ne porte « M16 logée » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 1/8 » (états vus : frei)",
-      "banc": {
-        "verdict": "MONDE",
-        "ergebnis": null,
-        "motif": "4 ligne(s) au registre des logements, aucune ne porte « M16 logée » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 1/8 » (états vus : frei)"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "U01",
-            "wert": "1 sur 8",
-            "orakel": null,
-            "soll": "1 sur 8"
-          },
-          {
-            "was": "lit M16",
-            "wert": "Nadia Schäfer, 14.12 au 18.12",
-            "orakel": null,
-            "soll": "Nadia Schäfer, 14.12 au 18.12"
-          },
-          {
-            "was": "doublon",
-            "wert": "aucun (réservation erronée du 11.12 annulée)",
-            "orakel": null,
-            "soll": "aucun (réservation erronée du 11.12 annulée)"
           }
         ]
       }
@@ -3446,12 +3219,14 @@
             "was": "adresse",
             "wert": "Käfertaler Str. 190, 68167 Mannheim",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Käfertaler Str. 190, 68167 Mannheim"
           },
           {
             "was": "lit",
             "wert": "M16, 14.12 au 18.12",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "M16, 14.12 au 18.12"
           }
         ]

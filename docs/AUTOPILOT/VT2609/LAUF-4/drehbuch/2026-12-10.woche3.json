@@ -3090,7 +3090,8 @@
     "stammdaten › unterkunft"
    ],
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte inexistante : fermeture locale d'App.jsx, exportee nulle part. Mesure du 13.10 : neuerMitarbeiterMitSpur est declare const a src/legacy/App.jsx:18229 et n apparait qu a :18223 (son seul appelant) et dans un commentaire ; aucun export, aucun module ne peut l appeler, donc aucun banc ne joue ce geste par une porte. L acte persiste pourtant (la fiche est ecrite), c est le cas (2) du registre TORE-AUSSER-REGISTER.json : la porte reste a creer. Ce geste se joue a l ECRAN seulement."
    },
    "ecran": {
     "spielbar": true
@@ -3110,7 +3111,8 @@
     "ankerVorschlag": [
      "verwaltung-stamm-nouveau-mitarbeiter"
     ]
-   }
+   },
+   "torHinweis": "torOrt montre l ECRIVAIN REEL, selon la regle du registre signe le 12.10 (TORE-AUSSER-REGISTER.json, namen_signiert : stammdaten.neuerMitarbeiterMitSpur a pour schreiber App.mutiereStammdaten) : App.jsx:2416 porte bien mutiereStammdaten, et c est ce que la regle demande. La fermeture locale, elle, est a App.jsx:18229."
   },
   {
    "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",

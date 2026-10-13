@@ -49,6 +49,16 @@ import { wertGleich } from "../vergleich.mjs";
 
 const D = (iso) => new Date(`${iso}T00:00:00`);
 const plusTage = (iso, n) => { const d = D(iso); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+/** « src/modules/antraege/repository.js:1600 » → le chemin seul. Le Drehbuch
+ *  écrit l'endroit de la porte avec son numéro de ligne ; un numéro appartient
+ *  à un arbre et vieillit, le chemin non. */
+export const ortDatei = (x) => {
+  const s = String(x || "").trim();
+  if (!s) return null;
+  const m = s.match(/^(.+?\.(?:js|jsx|mjs))(?::\d+)?$/);
+  return m ? m[1] : null;
+};
+
 export const veilleVon = (tag) => plusTage(tag, -1);
 export const beweisDatei = (aus, tag) => join(aus, `BEWEIS-BANC-${tag}.jsonl`);
 export const schnappschussDatei = (aus, tag) => join(aus, `SCHNAPPSCHUSS-BANC-${tag}.json`);
@@ -195,7 +205,18 @@ export async function gesteSpielen(geste, { tag } = {}) {
 
   if (geste.tor) {
     let tor;
-    try { tor = await torAufloesen(geste.tor, { torDatei: geste.torDatei || null }); }
+    // 13.10.2026 — LE DREHBUCH DIT OÙ EST LA PORTE, ET JE NE L'ÉCOUTAIS PAS.
+    //  Je lisais `geste.torDatei`, qu'AUCUN geste ne porte : les 2 355 gestes
+    //  qui nomment l'endroit de leur porte l'écrivent sous `torOrt`, avec son
+    //  numéro de ligne (« src/modules/antraege/repository.js:1600 »). Le
+    //  joueur retombait donc toujours sur la recherche par convention, et
+    //  quand elle échouait il rendait « porte introuvable », un rouge d'outil
+    //  là où le geste avait pourtant donné l'adresse. Mesuré : 256 gestes
+    //  nomment `anwesenheit.fahrtStatusMelden`, qui n'existe nulle part sous
+    //  ce nom, et dont le `torOrt` pointe src/legacy/App.jsx, c'est-à-dire un
+    //  composant : ces gestes se jouent à l'écran, et le motif le dit
+    //  maintenant au lieu de prétendre que rien n'a été trouvé.
+    try { tor = await torAufloesen(geste.tor, { torDatei: geste.torDatei || ortDatei(geste.torOrt) }); }
     catch (e) {
       // UN GESTE D'ÉCRAN N'EST PAS UNE FAUTE DE CONVERSION. Quand le nom est
       // celui d'une fonction de composant, le geste se joue à l'écran et le
@@ -203,6 +224,14 @@ export async function gesteSpielen(geste, { tag } = {}) {
       // le Drehbuch déclare lui-même injouable ici. Le registre de couverture
       // y lira ce qui reste dû à l'écran, au lieu d'un rouge d'outil.
       if (e.imSchirm) return fertig("NICHT_SPIELBAR", e.message);
+      // UN NOM QUI NE PEUT NOMMER AUCUNE PORTE N'EST PAS NON PLUS UNE FAUTE DE
+      // MON OUTIL. « logEreignis (src/lib/verlauf.js) » (citation mal formée du
+      // générateur des contrôles, deux gestes des 29 et 30.11) donne la méthode
+      // « js) » : rien ne l'exportera jamais. Mon outil n'a pas échoué, il a
+      // reconnu que le GESTE ne nomme pas de porte, et FEHLER dirait le
+      // contraire. Le geste est injouable, avec son nom en motif, et c'est à
+      // son auteur de le corriger.
+      if (e.schlechterName) return fertig("NICHT_SPIELBAR", e.message);
       return fertig("FEHLER", e.message);
     }
     // La porte, dans le ctx : l'adaptateur par défaut y lit sa signature.

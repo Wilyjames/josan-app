@@ -27,8 +27,11 @@
 //       qu'il numérote au delà) ;
 //    7. les gestes : TOUS les fichiers de LAUF-4/drehbuch/, toutes sources,
 //       par liesDrehbuch (scripts/v10/lauf4/geste-schema.mjs) ;
-//    8. la liste des exclusions (LAUF-4/AUSSCHLUESSE-LAUF-4.json), qui ne
-//       vaut que ligne signée par Wilfrid (§12, décision 4).
+//    8. le registre des exclusions (LAUF-4/PORTE-6-AUSSCHLUSS-LISTE.json,
+//       226 éléments signés par délégation de Wilfrid à la coordination le
+//       12.10 — une signature pour tout le registre, pas ligne par ligne),
+//       qui ne vaut que signé (§12, décision 4) : ausschluesseAusPorte6
+//       convertit sa forme réelle vers celle que le calcul attend.
 //  Une source de liens ou de profils absente du socle est lue sur la branche
 //  de son lot (origin/lauf4-k1-liens, origin/lauf4-k10-profile) ; absente
 //  partout, ou lue sans qu'aucun élément n'en sorte, elle n'est JAMAIS
@@ -100,8 +103,18 @@
 //
 //  Usage :
 //    node scripts/v10/lauf4/deckung-plan.mjs              écrit le plan ; sort 1 tant qu'un trou existe
-//    node scripts/v10/lauf4/deckung-plan.mjs --rapport    écrit le plan ; sort toujours 0
+//    node scripts/v10/lauf4/deckung-plan.mjs --rapport    écrit AUSSI le plan ; sort toujours 0
+//    node scripts/v10/lauf4/deckung-plan.mjs --pruefen    N'ÉCRIT RIEN ; sort 1 si le fichier posé n'est plus à jour
 //    node scripts/v10/lauf4/deckung-plan.mjs --drehbuch <dossier>   lit les gestes d'un autre dossier
+//  DEUX DÉFAUTS MESURÉS PAR QUITTANCE (BEFUNDE, 13.10), CORRIGÉS ICI :
+//   1. --rapport n'a JAMAIS été le mode qui écrit ; l'exécution nue écrivait déjà
+//      DECKUNG-PLAN-LAUF-4.json (seul le code de sortie changeait). --pruefen est le
+//      VRAI mode lecture seule qui manquait : il calcule, compare au fichier déjà posé,
+//      et n'écrit jamais rien (même convention que app-struktur-4.mjs --pruefen).
+//   2. Le code de sortie 1 (bare ou --pruefen) N'EST PAS UN ÉCHEC DE L'OUTIL : c'est la
+//      porte de sortie de la phase B (§8) qui reste fermée, une MESURE sur le plan, pas
+//      un crash. Elle se lit dans le message imprimé à chaque sortie non nulle, jamais
+//      au seul code de sortie.
 //  La sortie 1 est la porte de sortie de la phase B (§8) : elle tombe aussi
 //  quand une source manque (ou que les chaînes T1 à T17 ne sont pas toutes
 //  lues), quand un fichier du Drehbuch viole le schéma ou fait lever son
@@ -125,7 +138,7 @@ export const QUELLEN_PFADE = Object.freeze({
   gateSweep: "src/diagnose/gate-sweep.json",
   liens: ["docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json", "docs/AUTOPILOT/VT2609/LIENS-LAUF-4.json"],
   profile: ["docs/AUTOPILOT/VT2609/LAUF-4/PROFILE-LAUF-4.json", "docs/AUTOPILOT/VT2609/PROFILE-LAUF-4.json"],
-  ausschluesse: "docs/AUTOPILOT/VT2609/LAUF-4/AUSSCHLUESSE-LAUF-4.json",
+  ausschluesse: "docs/AUTOPILOT/VT2609/LAUF-4/PORTE-6-AUSSCHLUSS-LISTE.json",
   konzept3: "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md",
   konzept4: "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md",
   drehbuchV3: "docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json",
@@ -743,6 +756,33 @@ export function quelleLesen(pfade, zweig, repo = RACINE) {
   return { daten: null, herkunft: "absente" };
 }
 
+/** Le registre RÉEL des 226 exclusions signées (PORTE-6-AUSSCHLUSS-LISTE.json, §12 décision 4) :
+ *  UNE signature pour tout le registre (`unterschrift_wilfrid.am`, délégation de Wilfrid à la
+ *  coordination selon son vorschlag), pas un `signiert` par ligne, et `element` (pas `id`) pour
+ *  la clé de chaque ligne. Convertit vers la forme que `planBerechnen` attend ({ id, motif,
+ *  signiert: { von, am } } par ligne), SANS jamais toucher au fichier ni à son contenu : une
+ *  ligne qui ne colle pas (l'inventaire a dérivé depuis le 12.10) reste de la responsabilité de
+ *  `planBerechnen` (`ausschluesse.nichtAngewendet`, "élément inconnu") — ce n'est pas corrigé
+ *  ici. Un écart de FORME du registre lui-même (sa signature absente, son compte annoncé qui ne
+ *  correspond pas à ce qu'il porte) est rendu à part (`ecarts`), jamais réparé. */
+export function ausschluesseAusPorte6(au) {
+  if (!au || typeof au !== "object" || Array.isArray(au)) return { lignes: [], ecarts: [] };
+  const sig = au.unterschrift_wilfrid || {};
+  const dateValide = /^\d{4}-\d{2}-\d{2}$/.test(String(sig.am || ""));
+  const elements = Array.isArray(au.elemente) ? au.elemente : [];
+  const ecarts = [];
+  if (!dateValide) ecarts.push(`unterschrift_wilfrid.am absente ou pas au format AAAA-MM-JJ : « ${sig.am} »`);
+  if (au.summe && typeof au.summe.elemente === "number" && au.summe.elemente !== elements.length) {
+    ecarts.push(`summe.elemente annonce ${au.summe.elemente}, le registre en porte ${elements.length}`);
+  }
+  const lignes = elements.map((e) => ({
+    id: e && e.element,
+    motif: (e && e.motif) || null,
+    signiert: dateValide ? { von: UNTERZEICHNER, am: sig.am } : {},
+  }));
+  return { lignes, ecarts };
+}
+
 /** Tout lire, puis calculer. */
 export function planAusDateien({ repo = RACINE, drehbuchDir = DREHBUCH_DIR } = {}) {
   const pf = QUELLEN_PFADE;
@@ -750,7 +790,8 @@ export function planAusDateien({ repo = RACINE, drehbuchDir = DREHBUCH_DIR } = {
   const gs = existsSync(join(repo, pf.gateSweep)) ? lireJson(join(repo, pf.gateSweep)) : null;
   const li = quelleLesen(pf.liens, ZWEIGE.liens, repo);
   const pr = quelleLesen(pf.profile, ZWEIGE.profile, repo);
-  const au = existsSync(join(repo, pf.ausschluesse)) ? lireJson(join(repo, pf.ausschluesse)) : [];
+  const auBrut = existsSync(join(repo, pf.ausschluesse)) ? lireJson(join(repo, pf.ausschluesse)) : null;
+  const { lignes: auLignes, ecarts: auEcarts } = ausschluesseAusPorte6(auBrut);
   const text = (p) => (existsSync(join(repo, p)) ? readFileSync(join(repo, p), "utf8").replace(/\r\n/g, "\n") : "");
   const ketten = kettenBauen({ konzept3: text(pf.konzept3), konzept4: text(pf.konzept4), drehbuchV3: existsSync(join(repo, pf.drehbuchV3)) ? lireJson(join(repo, pf.drehbuchV3)) : null });
   // Le Drehbuch se lit sans jamais faire tomber le plan : une forme qui fait lever le lecteur est une faute nommée.
@@ -771,9 +812,11 @@ export function planAusDateien({ repo = RACINE, drehbuchDir = DREHBUCH_DIR } = {
     profile: pr.daten ? { herkunft: pr.herkunft, paare: profile.paare.length, aufgaben: profile.aufgaben.length, verweigert: profile.verweigert.length } : "absente",
     ketten: { konzepte: [pf.konzept3, pf.konzept4], drehbuchV3: pf.drehbuchV3, anzahl: ketten.length, ...(kettenFehlen.length ? { fehlt: kettenFehlen } : {}) },
     drehbuch: { dossier: rel(drehbuchDir), gesten: gesten.length, fehler: fehler.length },
-    ausschluesse: Array.isArray(au) && au.length ? { datei: pf.ausschluesse, zeilen: au.length } : "aucune",
+    ausschluesse: auLignes.length
+      ? { datei: pf.ausschluesse, elemente: auLignes.length, signeAm: (auBrut.unterschrift_wilfrid || {}).am || null, ...(auEcarts.length ? { ecarts: auEcarts } : {}) }
+      : auEcarts.length ? { datei: pf.ausschluesse, elemente: 0, ecarts: auEcarts } : "aucune",
   };
-  return planBerechnen({ inventar: inv, gateSweep: gs, gesten, drehbuchFehler: fehler, liens, profile, ketten: kettenFehlen.length ? [] : ketten, ausschluesse: Array.isArray(au) ? au : au.ausschluesse || [], quellen });
+  return planBerechnen({ inventar: inv, gateSweep: gs, gesten, drehbuchFehler: fehler, liens, profile, ketten: kettenFehlen.length ? [] : ketten, ausschluesse: auLignes, quellen });
 }
 
 /** Le code de sortie : 1 tant que le plan est ouvert, sauf en --rapport. */
@@ -783,10 +826,23 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const i = process.argv.indexOf("--drehbuch");
   const drehbuchDir = i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : DREHBUCH_DIR;
   const plan = planAusDateien({ drehbuchDir });
-  writeFileSync(ZIEL, planText(plan));
+  const texte = planText(plan);
+  // --pruefen : LECTURE SEULE, vraie celle-là — rien n'est écrit, jamais (panne mesurée par
+  // Quittance le 13.10 : --rapport n'a jamais été un mode lecture, il n'y avait aucun mode
+  // qui n'écrive pas).
+  if (process.argv.includes("--pruefen")) {
+    const surDisque = existsSync(ZIEL) ? readFileSync(ZIEL, "utf8") : "";
+    const aJour = surDisque === texte;
+    console.log(aJour ? "DECKUNG-PLAN-LAUF-4.json est à jour." : "DECKUNG-PLAN-LAUF-4.json n'est plus à jour : relancer sans --pruefen.");
+    process.exit(aJour ? 0 : 1);
+  }
+  writeFileSync(ZIEL, texte);
   console.log("LAUF 4 · plan de couverture, version 4 → docs/AUTOPILOT/VT2609/LAUF-4/DECKUNG-PLAN-LAUF-4.json");
   for (const z of plan.resume) console.log("  " + z);
   const code = ausgangsCode(plan, { rapport: process.argv.includes("--rapport") });
-  if (code) console.log("  Sortie 1 : la porte de sortie de la phase B reste fermée (--rapport pour sortir 0).");
+  // Ce code n'est PAS un échec de l'outil (mesure Quittance, 13.10) : c'est la porte de
+  // sortie de la phase B qui reste fermée, un CONSTAT sur le plan. Dit en toutes lettres
+  // ici, jamais au seul code de sortie.
+  if (code) console.log("  Sortie 1 : CONSTAT, pas un échec de l'outil — la porte de sortie de la phase B reste fermée (--rapport pour sortir 0 malgré tout).");
   process.exit(code);
 }

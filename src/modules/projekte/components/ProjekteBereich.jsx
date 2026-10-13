@@ -624,7 +624,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     un champ non contrôlé garderait le prix du précédent.
                    ============================================================ */}
                 <tbody><tr>{CODES.map((c) => (
-                  <td key={katalogKunde.trim() + "|" + c} className="r"><input className="inp cell w-betrag" type="number" step="0.5"
+                  <td key={katalogKunde.trim() + "|" + c} className="r" data-anker={"projekte.preiskatalog." + katalogKunde.trim() + "." + c}><input className="inp cell w-betrag" type="number" step="0.5"
                     defaultValue={(kataloge[katalogKunde.trim()] || {})[c] ?? ""} placeholder="—" disabled={!darfSchreiben}
                     onBlur={(e) => projekteRepository.katalogSetzen(katalogKunde.trim(), c, e.target.value, akteur)
                       .catch((err) => toast && toast(err.message, "err"))} /></td>))}

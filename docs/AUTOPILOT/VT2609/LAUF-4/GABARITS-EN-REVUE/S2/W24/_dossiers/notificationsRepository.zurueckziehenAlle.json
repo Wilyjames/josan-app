@@ -1,0 +1,89 @@
+{
+ "tor": "notificationsRepository.zurueckziehenAlle",
+ "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1438)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "ids": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: aucun écran : la porte est appelée par les modules émetteurs et par la lecture des fils de chat ; les cloches disparaissent de la Glocke de leurs destinataires",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "mitarbeiter: aucun écran : la porte est appelée par les modules émetteurs et par la lecture des fils de chat ; les cloches disparaissent de la Glocke de leurs destinataires",
+  "gf: aucun écran : la porte est appelée par les modules émetteurs et par la lecture des fils de chat ; les cloches disparaissent de la Glocke de leurs destinataires"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.zurueckziehenAlle#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "ids": [
+    "schicht-zuweisung:m03:23.11-29.11.26:2:3",
+    "schicht-zuweisung:m04:23.11-29.11.26:3:3",
+    "schicht-zuweisung:m05:23.11-29.11.26:5:3"
+   ]
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : un lot de cloches retiré de state:notifv2 en une écriture avec leurs accusés effacés ; une ligne notifications_zurueckgezogen pour le lot (notificationsRepository.zurueckziehenAlle), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.zurueckziehenAlle#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ids"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.zurueckziehenAlle#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ids"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|notificationsRepository.zurueckziehenAlle#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ids",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.zurueckziehenAlle#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ids"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.zurueckziehenAlle#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ids"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

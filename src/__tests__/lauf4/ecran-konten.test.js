@@ -28,7 +28,11 @@ describe("LAUF 4 · K9 · les comptes et leurs contextes", () => {
   it("① chaque profil de bureau du Drehbuch a son compte ; quinze Mitarbeiter", () => {
     for (const p of PROFILE.filter((x) => x !== "mitarbeiter")) expect(PROFIL_KONTO[p], p).toMatch(/^p-rolle-/);
     expect(PROFIL_KONTO.gf).toBe("p-rolle-chefin");
-    expect(MITARBEITER_KONTEN).toHaveLength(15);
+    // L'ENSEMBLE, PAS LE COMPTE : le parc est une liste DÉCLARÉE, donc la
+    // comparer entière est plus strict qu'un nombre (un compte laisse passer
+    // un renommage) et ne périme que si le parc change pour de bon.
+    expect([...MITARBEITER_KONTEN]).toEqual(
+      Array.from({ length: 15 }, (_, i) => `p-vt2609-m${String(i + 1).padStart(2, "0")}`));
     expect(MITARBEITER_KONTEN[2]).toBe("p-vt2609-m03");
     expect(kontoPruefen("P-VT2609-M03@josan-test.invalid")).toBe("p-vt2609-m03");
     expect(() => kontoPruefen("../etc/passwd")).toThrow(/invalide/);

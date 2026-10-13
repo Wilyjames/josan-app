@@ -27,8 +27,8 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import { DREHBUCH_DIR, RACINE, FENSTER, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN } from "../../../scripts/v10/lauf4/kontrollen.mjs";
+import { DREHBUCH_DIR, RACINE, FENSTER, WINTERTAGE, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js";
 
 const SWEEP = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "gate-sweep.json"), "utf8"));
@@ -63,7 +63,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(g.quelle).toBe(QUELLE);
       expect(g.id.startsWith(`${g.tag}|`), g.id).toBe(true);
       expect(g.id.endsWith("#kontrolle"), g.id).toBe(true);
-      expect(g.tag >= FENSTER.von && g.tag <= FENSTER.bis).toBe(true);
+      expect((g.tag >= FENSTER.von && g.tag <= FENSTER.bis) || WINTERTAGE.includes(g.tag), g.id).toBe(true);
       expect(ids.has(g.id), `id en double : ${g.id}`).toBe(false);
       ids.set(g.id, g);
     }
@@ -71,13 +71,21 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(ids.has(v), `${g.id} → ${v}`).toBe(true);
       expect(ids.get(v).uhr <= g.uhr, `${g.id} dépend d'un geste plus tardif`).toBe(true);
     }
+    // la forme d'une porte citée, jamais une prose entre parenthèses (défaut
+    // relevé le 13.10 : "logEreignis (src/lib/verlauf.js)" n'est pas un nom de
+    // porte, un nom s'écrit « repository.methode ») — ferme la famille plutôt
+    // que le seul cas déjà corrigé.
+    for (const g of GESTEN) if (g.tor) expect(g.tor, g.id).toMatch(/^[A-Za-z_][\w]*\.[A-Za-z_][\w]*$/);
   });
 
-  it("③ chacun des 5 621 contrôles est couvert exactement une fois, aucun n'est inventé", () => {
-    expect(SCHREIB.length).toBe(513); // 12.10 soir : 513, avec verwaltungRepository.dokumentAnfordern (n483)
+  it("③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé", () => {
+    // plancher, jamais une égalité : le nombre de portes écrivantes ne recule
+    // pas, il grandit quand l'app grandit (mesure du 12.10 soir : 513)
+    expect(SCHREIB.length).toBeGreaterThanOrEqual(513);
     const soll = new Map();
     for (const t of SCHREIB) for (const k of KONTROLLEN) soll.set(`${t.porte}#${k}`, t.kontrollen[k]);
-    expect(soll.size).toBe(5643);
+    // mécanique, pas un littéral : exactement SCHREIB × KONTROLLEN, jamais périmé
+    expect(soll.size).toBe(SCHREIB.length * KONTROLLEN.length);
     const ist = new Map();
     for (const p of PRUEF) {
       const key = `${p.porte}#${p.kontrolle}`;
@@ -88,9 +96,13 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(p.stand, key).toBe(s.stand);
       if (s.stand === "ohne") expect(p.grund, key).toBe(s.grund);
     }
+    // l'ensemble entier est déjà couvert exactement une fois ci-dessus (ni
+    // inventé, ni oublié, ni doublé) : la vraie garde contre la dérive. Les
+    // deux planchers qui suivent ne sont qu'un repère de grandeur, jamais une
+    // égalité (mesure du 12.10 soir : 4086 gruen, 1546 ohne).
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4086);
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1546);
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4086);
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1546);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
@@ -102,13 +114,17 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       // un refus attendu nomme toujours son motif (schéma) ; le bon acteur n'est jamais refusé
       if (g.kontrollen.includes("GOOD ACTOR")) expect(g.erwartet.ergebnis, g.id).toBe("ok");
     }
-    // les seuls gestes sans contrôle sont le retrait et la remise du droit dans la Rechte-Matrix
-    for (const g of GESTEN.filter((x) => !x.pruefungen.length)) expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\|/);
+    // les seuls gestes sans contrôle sont le retrait et la remise du droit dans la Rechte-Matrix,
+    // et l'essai d'écran des portes destructrices rejoué en séance finale (le banc a déjà prouvé
+    // ses contrôles au passage du jour naturel ; ce doublon ne prouve rien de nouveau)
+    for (const g of GESTEN.filter((x) => !x.pruefungen.length))
+      expect(g.id, g.id).toMatch(/\|master\|rechte-(entzug|rueckgabe)\||\|passage-ecran-final\|/);
   });
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
     const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
-    expect(wa.length).toBe(491); // 12.10 soir : +1, dokumentAnfordern (matrice verwaltung, statistiker refusé)
+    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
+    expect(wa.length).toBeGreaterThanOrEqual(491);
     for (const p of wa) {
       const g = p.geste;
       expect(g.erwartet.ergebnis, g.id).toBe("refus");
@@ -119,7 +135,8 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (g.akteur.profil === "mitarbeiter" && p.bereich) expect(g.banc.spielbar, g.id).toBe(false);
     }
     const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
-    expect(lrr.length).toBe(491); // 12.10 soir : +1, dokumentAnfordern (droit retirable par la matrice)
+    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
+    expect(lrr.length).toBeGreaterThanOrEqual(491);
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;
@@ -128,7 +145,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
         expect(darfSchreiben(p.bereich, drole(g.akteur.profil)), `${g.id} : ${g.akteur.profil} n'avait pas le droit`).toBe(true);
         const entzug = (g.nach || []).map((v) => ids.get(v)).find((x) => x && /rechte-entzug/.test(x.id));
         expect(entzug, `${g.id} : retrait absent`).toBeTruthy();
-        expect(entzug.eingabe).toEqual({ bereich: p.bereich, rolle: drole(g.akteur.profil), an: false });
+        expect(entzug.eingabe).toEqual({ bereich: p.bereich, rolle: drole(g.akteur.profil), an: false, zelle: `schreibrecht.${p.bereich}.${drole(g.akteur.profil)}`, vorher: "checked" });
       }
     }
     for (const g of GESTEN) expect([...ALLE_PROFILE.map((d) => (d === "chefin" ? "gf" : d)), "mitarbeiter"]).toContain(g.akteur.profil);
@@ -159,6 +176,9 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("⑦ chaque motif cité se lit à sa ligne de source", () => {
     const pruefe = (motif, quelle, wo) => {
+      // `src\/` exige un slash, jamais l'antislash de l'OS qui régénère (le
+      // même défaut de famille que le `tor` validé plus haut, en ②, pour
+      // l'autre champ de citation) : une citation à l'antislash échoue déjà ici.
       const m = String(quelle).match(/^(src\/[^:]+):(\d+)$/);
       expect(m, `${wo} : quelle ${quelle}`).toBeTruthy();
       const L = lies(m[1]);

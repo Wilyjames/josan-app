@@ -1,0 +1,60 @@
+{
+  "zeitbefundRepository.abrechnungNachtragen": {
+    "etat": "ecrit",
+    "note": "REPRIS après renvoi de CET (ze-abr-nachtrag ne bornait pas le jour) : resserré par le Kasten du jour via .ze-kasten-tag:has-text(\"${eingabe.ort.d}.\"), braucht += ort."
+  },
+  "zeitbefundRepository.abrechnungZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1505-1509 (bouton data-anker=\"ze-abr-zurueck\"). eingabe.abrechnungId vaut littéralement « <id du décompte posé par abrechnungSetzen> » — une valeur de remplacement (règle 4), pas un id réel. eingabe.id (« t:2026-11-26|p:jonas-weber ») est un identifiant interne, pas le nom affiché (« Jonas Weber ») ni filtrable via ze-filter-person (qui attend le nom exact, pas ce slug). Aucun levier pour viser la bonne ligne sans deviner.",
+    "recette": "une fois la bonne ligne trouvée (filtre ze-filter-person par nom réel) : {\"klick\":\"ze-abr-zurueck\"},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.grund\"},{\"bestaetige\":true}."
+  },
+  "zeitbefundRepository.melden": {
+    "etat": "ecrit"
+  },
+  "zeitbefundRepository.abwesenheitEintragen": {
+    "etat": "ecrit"
+  },
+  "zeitbefundRepository.korrekturAlsGelesen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Même obstacle que abrechnungZuruecknehmen : eingabe.korrekturId vaut littéralement « <id du décompte abrechnungSetzen> » (valeur de remplacement), eingabe.id un identifiant interne non affiché. Bouton data-anker=\"ze-abr-gesehen\" (Zeiterfassung.jsx:1413-1415) clair une fois la ligne trouvée.",
+    "recette": "{\"klick\":\"ze-abr-gesehen\"},{\"fuelle\":\".frage-box .frage-voll\",\"wert\":\"$eingabe.kommentar\"},{\"bestaetige\":true} — kommentar facultatif, peut être omis."
+  },
+  "chatRepository.nachrichtZuruecknehmen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/chat/components/MaChatSchichten.jsx:338-363 (zieheZurueck, bulle 🗑). Chaque bulle (<div key={m.id} className=\"bub\">, ligne 508) ne porte AUCUN attribut DOM réel (ni data-anker ni data-id), seul son TEXTE (m.text) la distingue — et eingabe ne donne que le texte de remplacement/le motif de retrait, jamais le texte ORIGINAL du message à retrouver. Aucun sélecteur fiable sans deviner laquelle des bulles du fil viser."
+  },
+  "chatRepository.nachrichtBearbeiten": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Même obstacle que nachrichtZuruecknehmen : bulle sans ancre, eingabe.text est la NOUVELLE valeur (pas l'originale, qui permettrait un :has-text()). MaChatSchichten.jsx:341 (speichereKorrektur), bouton ✎ ligne 524-525."
+  },
+  "chatRepository.bloeckeVerschieben": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/legacy/App.jsx:8405 : appelé automatiquement par dupB(bi) (Kasten dupliqué, bouton copy App.jsx:6744) — chatRepository.bloeckeVerschieben(week.tag, bi+1), remappe les fils de chat quand l'insertion décale les index. eingabe.abBi est un INDEX de bloc brut (ex. 8), sans nom de Baustelle correspondant pour choisir LEQUEL des Kästen dupliquer (abBi-1) ; aucune garantie que cet index corresponde à une position visuelle (nth-child) stable."
+  },
+  "chatRepository.archivieren": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/chat/components/DispoPosteingang.jsx:80-85 (archiviere(f), pas d'ancre sur la ligne de fil — liste sichtbar.map, pas de data-anker trouvé). eingabe.konvId (« a_lohn_jonas-weber ») est un identifiant composite opaque ; le seul filtre de l'écran (filter) trie par Abteilung, pas par nom de Mitarbeiter ; aucun champ de eingabe ne donne le nom affiché (offen.wer) pour cibler la bonne ligne."
+  },
+  "chatRepository.reaktivieren": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Même obstacle qu'archivieren. DispoPosteingang.jsx:87-92 (hole(f))."
+  },
+  "chatRepository.alsGelesen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "MaChatSchichten.jsx:327 : effet automatique à l'ouverture d'un fil (chatRepository.alsGelesen(aktiv.konvId, michId)) — atteignable en ouvrant N'IMPORTE QUEL fil, mais eingabe (konvId, michId) ne donne aucun nom de Baustelle pour choisir LE fil que le geste nomme (contrairement à chatRepository.senden dont eingabe.msg.baustelle est lisible). Ouvrir le premier fil visible appellerait la porte, mais pas nécessairement pour le bon konvId."
+  },
+  "chatRepository.senden": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "Au moins deux chemins incompatibles pour les variantes ok : (a) profil mitarbeiter, eingabe={konvId,msg:{...,baustelle},optionen} → MaChatSchichten.jsx (compose .chat-ta/.sendbtn, fil choisi par .chat-schicht-karte:has-text(\"${eingabe.msg.baustelle}\")) ; (b) profil lohn, eingabe={faden,konvId,text} ou {faden,text} SANS objet msg ni champ baustelle (ex. 2026-12-10|lohn|chat-antwort|M06#woche3) — une forme et un écran que je n'ai pas identifiés avec certitude (ni DispoChatFaeden.jsx, qui appelle dispoSenden et non senden, ni DispoPosteingang.jsx). Un gabarit fixé sur (a) cliquerait au mauvais endroit pour (b).",
+    "recette": "pour la famille (a) seule : {\"klick\":\"...\" (ouvrir ma/chat, carte .chat-schicht-karte:has-text(\\\"${eingabe.msg.baustelle}\\\"))},{\"fuelle\":\".chat-ta\",\"wert\":\"$eingabe.msg.text\"},{\"klick\":\".sendbtn\"}."
+  }
+}

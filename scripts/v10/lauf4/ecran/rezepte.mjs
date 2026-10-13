@@ -38,6 +38,7 @@
 //  avec sa note d'origine.
 // ============================================================
 import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { zitiertePfade } from "./schritte.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -55,14 +56,25 @@ export function pruefeRezept(r, datei = "") {
   return f;
 }
 
-/** Lit le catalogue. Rend { rezepte: Map<familie, gabarit>, fehler }. */
+/** Lit le catalogue. Rend { rezepte: Map<familie, gabarit>, fehler }.
+ *
+ *  12.10.2026, K7 — UN DOSSIER NUL N'EST PAS UN DOSSIER VIDE. Le défaut par
+ *  paramètre ne prend que pour `undefined` : les deux CLI passaient le `null`
+ *  que leur `arg(nom, undefined)` rend quand le drapeau est absent, et
+ *  `existsSync(null)` rend `false` sans rien dire. Le catalogue revenait donc
+ *  VIDE chaque fois qu'on ne nommait pas `--rezepte`, et le juge accusait
+ *  « aucun gabarit ne déclare la porte … » sans l'avoir ouvert. Un dir nul,
+ *  vide ou absent vaut maintenant le dossier de la maison ; un chemin DONNÉ
+ *  qui n'existe pas rend toujours un catalogue vide, sans faute (c'est ce que
+ *  le banc `ecran-rezepte.test.js` mesure). */
 export function katalogLesen(dir = REZEPTE_DIR) {
   const rezepte = new Map();
   const fehler = [];
-  if (!existsSync(dir)) return { rezepte, fehler };
-  for (const datei of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
+  const ort = dir || REZEPTE_DIR;
+  if (!existsSync(ort)) return { rezepte, fehler };
+  for (const datei of readdirSync(ort).filter((n) => n.endsWith(".json")).sort()) {
     let r;
-    try { r = JSON.parse(readFileSync(join(dir, datei), "utf8")); }
+    try { r = JSON.parse(readFileSync(join(ort, datei), "utf8")); }
     catch (e) { fehler.push(`${datei} : JSON illisible (${e.message})`); continue; }
     const f = pruefeRezept(r, datei);
     if (f.length) { fehler.push(...f); continue; }
@@ -76,7 +88,20 @@ export function katalogLesen(dir = REZEPTE_DIR) {
 /** Les valeurs qu'un gabarit exige et que le geste ne porte pas. */
 export function fehlendeWerte(rezept, geste) {
   const e = (geste && geste.eingabe) || {};
-  return (rezept.braucht || []).filter((k) => e[k] === undefined || e[k] === null || e[k] === "");
+  // `braucht`, PLUS les chemins que les pas du gabarit citent eux-mêmes
+  // (`${eingabe.id}`) : son auteur n'a pas à les répéter dans `braucht`, et un
+  // gabarit qui cite une valeur absente refuse le geste au lieu de viser une
+  // ancre à trou.
+  const zitiert = new Set();
+  for (const s of rezept.schritte || []) {
+    for (const k of Object.keys(s || {})) for (const pfad of zitiertePfade(s[k])) zitiert.add(pfad.split(".")[0]);
+  }
+  const alle = [...new Set([...(rezept.braucht || []), ...zitiert])];
+  // UNE CHAÎNE VIDE N'EST PAS UNE ABSENCE : un contrôle MISSING REASON porte
+  // exprès `grund: ""` pour prouver que l'app refuse sans motif. La compter
+  // comme manquante faisait tomber ces gestes de jouables à fautifs (mesure
+  // de CET, 12.10 au soir). Seuls `undefined` et `null` sont des absences.
+  return alle.filter((k) => e[k] === undefined || e[k] === null);
 }
 
 /**

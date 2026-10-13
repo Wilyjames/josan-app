@@ -43,6 +43,7 @@
 // ============================================================
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync, renameSync, rmSync } from "node:fs";
 import { join, dirname, resolve, sep, relative, extname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -107,6 +108,63 @@ export function manifestPruefen(dir, manifest) {
   for (const f of Object.keys(jetzt.dateien)) if (!(f in (manifest.dateien || {}))) ecarts.push(`ajouté : ${f}`);
   if (manifest.eintritt && jetzt.eintritt !== manifest.eintritt) ecarts.push(`entrée ${jetzt.eintritt} au lieu de ${manifest.eintritt}`);
   return ecarts;
+}
+
+/**
+ * CE QUE LE SERVEUR SERT EST-IL BIEN LA COPIE FIGÉE ?
+ *
+ * `manifestPruefen` vérifie la copie SUR LE DISQUE. Elle ne dit rien de ce
+ * qu'un serveur répond : un Vite oublié sur le port, une copie d'avant, un
+ * serveur lancé depuis un autre arbre répondraient tout aussi bien, et on
+ * mesurerait l'app de quelqu'un d'autre en signant un vert sur la sienne.
+ *
+ * La fenêtre Plugin l'a payé le 13.10 sur son propre terrain : le volet
+ * d'aperçu lancé PAR NOM servait l'arbre du checkout principal, 1 477 670
+ * octets contre 1 628 911 attendus, et quatre marqueurs à zéro occurrence.
+ * Son terrain n'est pas le mien (un Vite avec `?dev=dispo`, pas la copie
+ * figée), mais la discipline l'est : on vérifie par marqueur AVANT de mesurer.
+ *
+ * Ici le marqueur est le meilleur possible, parce que la copie est figée : le
+ * sha256 du MORCEAU D'ENTRÉE tel qu'il est servi, comparé au manifeste. Rend
+ * { ok, grund, eintritt, erwartet, erhalten }.
+ */
+export async function serviertePruefen({ basis, manifest, holen = holenMitFetch } = {}) {
+  const eintritt = manifest && manifest.eintritt;
+  if (!eintritt) return { ok: false, grund: "le manifeste de la copie ne nomme pas son morceau d'entrée : rien à confronter" };
+  const erwartet = (manifest.dateien || {})[`assets/${eintritt}`] || (manifest.dateien || {})[eintritt] || null;
+  if (!erwartet) return { ok: false, grund: `le manifeste ne porte pas le sha256 de son morceau d'entrée (${eintritt})`, eintritt };
+  // LA BARRE HAUTE DU VÉRIFICATEUR : le NOM du morceau d'entrée, relevé sur
+  // CE QUI EST SERVI (son `index.html`) et comparé au manifeste. Le nom porte
+  // l'empreinte du contenu, donc il prouve QUEL build répond. On le relève
+  // avant le contenu, pour que le refus dise « un autre build » au lieu d'un
+  // 404 qui laisserait croire à un serveur cassé.
+  try {
+    const i = await holen(new URL("/index.html", basis).toString());
+    if (i.status === 200) {
+      const serviert = eintrittAusIndex(i.body.toString("utf8"));
+      if (serviert && serviert !== eintritt) {
+        return {
+          ok: false, eintritt, erwartet, serviert,
+          grund: `UN AUTRE BUILD EST SERVI : son index.html nomme « ${serviert} » comme morceau d'entrée, le manifeste attend « ${eintritt} ».`
+            + " Le nom porte l'empreinte du contenu : ce n'est pas la copie figée",
+        };
+      }
+    }
+  } catch { /* l'index ne se lit pas : le sha256 ci-dessous le dira */ }
+  const url = new URL(`/assets/${eintritt}`, basis).toString();
+  let antwort;
+  try { antwort = await holen(url); } catch (e) { return { ok: false, grund: `le morceau d'entrée ne se charge pas (${url}) : ${e.message}`, eintritt, erwartet }; }
+  if (antwort.status !== 200) return { ok: false, grund: `le morceau d'entrée répond ${antwort.status} (${url}) : ce n'est pas la copie figée`, eintritt, erwartet };
+  const octets = antwort.body;
+  const erhalten = createHash("sha256").update(octets).digest("hex");
+  if (erhalten !== erwartet) {
+    return {
+      ok: false, eintritt, erwartet, erhalten,
+      grund: `CE QUI EST SERVI N'EST PAS LA COPIE FIGÉE : ${url} rend ${octets.length} octets de sha256 ${erhalten.slice(0, 16)}…,`
+        + ` le manifeste attend ${erwartet.slice(0, 16)}… — un autre serveur, un autre arbre, ou une copie d'avant répond sur cette adresse`,
+    };
+  }
+  return { ok: true, eintritt, erwartet, erhalten, grund: `copie figée confirmée : ${eintritt} sert le sha256 du manifeste` };
 }
 
 /**
@@ -309,6 +367,23 @@ export async function holenMitFetch(url) {
   return { status: r.status, headers, body: Buffer.from(await r.arrayBuffer()) };
 }
 
+/**
+ * Le commit de l'arbre d'où sort une copie, ou null hors d'un dépôt. On ne
+ * fabrique pas un faux : « inconnu » est une information, un hash inventé non.
+ */
+export function baumHash(lauf = null) {
+  // Le `trim` est ICI et pas dans le lanceur : sinon un lanceur injecté (un
+  // banc) rendrait un hash avec son saut de ligne, et la comparaison mentirait.
+  const roh = lauf || ((cmd) => execFileSync("git", cmd, { cwd: RACINE, encoding: "utf8" }));
+  const f = (cmd) => String(roh(cmd)).trim();
+  try {
+    const kopf = f(["rev-parse", "HEAD"]);
+    let schmutzig = false;
+    try { schmutzig = f(["status", "--porcelain"]).length > 0; } catch { schmutzig = false; }
+    return { commit: kopf, schmutzig };
+  } catch { return null; }
+}
+
 export function einfrieren({ von, nach, erwartet = null, log = console.log }) {
   if (!existsSync(join(von, "index.html"))) throw new Error(`« ${von} » n'a pas d'index.html : ce n'est pas un dist`);
   const index = readFileSync(join(von, "index.html"), "utf8");
@@ -328,7 +403,14 @@ export function einfrieren({ von, nach, erwartet = null, log = console.log }) {
   mkdirSync(wurzel, { recursive: true });
   const tmp = `${ziel}.tmp-${process.pid}`;
   cpSync(von, tmp, { recursive: true });
-  const manifest = manifestBauen(tmp, { quelle: resolve(von), gefroren: new Date().toISOString(), erwartet: erwartet || null });
+  // LE HASH DE L'ARBRE JOUÉ, à côté du marqueur. Demandé par la coordination le
+  // 13.10 : la séance de la porte 3 avait tourné sur un arbre d'un cran en
+  // arrière du socle, sans conséquence cette fois, mais l'écart grandit train
+  // après train. Le manifeste portait la source et l'heure, pas le commit :
+  // une copie figée ne disait donc pas DE QUEL ARBRE elle sortait.
+  const manifest = manifestBauen(tmp, {
+    quelle: resolve(von), gefroren: new Date().toISOString(), erwartet: erwartet || null, baum: baumHash(),
+  });
   writeFileSync(join(tmp, MANIFEST), JSON.stringify(manifest, null, 2) + "\n");
   renameSync(tmp, ziel);
   log(`Copie figée : ${ziel} (entrée ${eintritt}, ${manifest.anzahl} fichiers)`);

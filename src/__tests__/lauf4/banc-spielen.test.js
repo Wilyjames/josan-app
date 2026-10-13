@@ -86,18 +86,55 @@ afterAll(() => {
 const zeile = (r, id) => r.zeilen.find((z) => z.id === id);
 const fehlKontrollen = (z) => (z.kontrollen || []).filter((k) => k.verdict === "FAIL").map((k) => k.kontrolle).sort();
 
+// ------------------------------------------------------------
+//  LES GESTES D'ESSAI, NOMMÉS UN PAR UN (13.10.2026)
+// ------------------------------------------------------------
+//  Écrits ici comme ENSEMBLE et non comptés : un « 14 » périme dès qu'un geste
+//  d'essai s'ajoute, et son rouge ne dit pas lequel manque. Un ensemble ne
+//  change que quand la chose change, et il nomme ce qui a bougé. C'est la
+//  forme du banc de K1 (`liens.test.js`), reprise ici pour mes deux bancs.
+const ESSAIS_26 = [
+  "2026-11-26|einsatzleiter|durchfuehrung|M01",
+  "2026-11-26|einsatzleiter|schicht-setzen|M01-B05",
+  "2026-11-26|einsatzleiter|schicht-setzen|M02-B05",
+  "2026-11-26|einsatzleiter|schicht-setzen|M03-B01",
+  "2026-11-26|gf|vorschuss-genehmigen|M01",
+  "2026-11-26|lohn|buero-eintragen|M01",
+  "2026-11-26|lohn|buero-pruefen|M01",
+  "2026-11-26|lohn|schicht-setzen-refus|M05-B02",
+  "2026-11-26|lohn|stunden-relesen|M01",
+  "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01",
+  "2026-11-26|mitarbeiter|schicht-bestaetigen-refus|M03-fuer-M01",
+  "2026-11-26|mitarbeiter|schicht-bestaetigen|M02",
+  "2026-11-26|mitarbeiter|vorschuss-beantragen|M01",
+  "2026-11-26|statistiker|buero-eintragen-refus|M05",
+];
+const ESSAIS_27 = [
+  "2026-11-27|einsatzleiter|bestaetigung-zuruecknehmen|M01",
+  "2026-11-27|einsatzleiter|schicht-setzen|M01-B01",
+  "2026-11-27|lohn|vortag-relesen|M01",
+  "2026-11-27|mitarbeiter|schicht-bestaetigen|M01",
+];
+
 describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
-  it("① les gestes d'essai respectent le schéma : 14 le 26.11, 4 le 27.11, quatre profils au moins", () => {
+  it("① les gestes d'essai respectent le schéma : l'ensemble des deux jours, quatre profils au moins", () => {
     const { gesten, fehler } = gestenLaden([FIXTURES]);
     expect(fehler).toEqual([]);
-    expect(gesten.filter((g) => g.tag === "2026-11-26")).toHaveLength(14);
-    expect(gesten.filter((g) => g.tag === "2026-11-27")).toHaveLength(4);
+    // 13.10.2026 — L'ENSEMBLE DES IDS, ET NON LEUR NOMBRE. Un « 14 » périme
+    // dès qu'un geste d'essai s'ajoute, et son rouge ne dit pas lequel ; un
+    // ensemble ne change que quand la chose change, et il NOMME ce qui a
+    // bougé. C'est la forme du banc de K1 (liens.test.js), reprise ici.
+    expect(gesten.filter((g) => g.tag === "2026-11-26").map((g) => g.id).sort())
+      .toEqual(ESSAIS_26.slice().sort());
+    expect(gesten.filter((g) => g.tag === "2026-11-27").map((g) => g.id).sort())
+      .toEqual(ESSAIS_27.slice().sort());
     const profile = new Set(gesten.map((g) => g.akteur.profil));
     for (const p of ["einsatzleiter", "mitarbeiter", "lohn", "gf", "statistiker"]) expect(profile.has(p), p).toBe(true);
   });
 
   it("② chaque geste a sa ligne de preuve, et chaque verdict est celui qui a été mesuré", () => {
-    expect(TAG1.zeilen).toHaveLength(14);
+    // Chaque geste d'essai du jour a SA ligne, nommée : l'ensemble, pas le compte.
+    expect(TAG1.zeilen.map((z) => z.id).sort()).toEqual(ESSAIS_26.slice().sort());
     for (const z of TAG1.zeilen) {
       const bekannt = BEFUNDE[z.id];
       if (bekannt) {
@@ -207,7 +244,7 @@ describe("LAUF 4 · banc · l'instantané et le jour suivant", () => {
     expect(j0.schluessel).toContain("app:stammdaten");
     const s26 = schnappschussLesen(schnappschussDatei(AUS, "2026-11-26"));
     expect(s26.schluessel).toEqual(expect.arrayContaining(["plan:index", "state:conf2", "state:buero", "state:sonstige_antraege", "state:durchfuehrung"]));
-    expect(s26.gesten).toBe(14);
+    expect(s26.gesten).toBe(ESSAIS_26.length);
     expect(Object.keys(s26.fingerabdruck)).toEqual(s26.schluessel);
   });
 
@@ -287,7 +324,17 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       { re: /fonction d'un composant de l'app.*se joue à l'écran/, tor: true },
       // Un nom que seul un `.jsx` définit : le fichier est nommé dans le motif.
       { re: /est définie dans un composant de l'app \(src\/.*\.jsx\)/, tor: false },
+      // Depuis le 13.10 le joueur lit l'endroit que le Drehbuch DONNE
+      // (`torOrt`) : quand il pointe un `.jsx`, la porte est nommée dans un
+      // composant, et c'est l'écran qui joue le geste.
+      { re: /est nommée dans un composant de l'app \(src\/.*\.jsx\)/, tor: false },
       { re: /ne vit que dans le navigateur/, tor: false },
+      // 13.10.2026 — une entrée qui DÉCRIT sa donnée au lieu de la porter
+      // (« <id de l'Aushang rendu par erstellen> ») se résout sur la liste que
+      // la porte tient elle-même ; quand cette liste ne la rend pas, c'est au
+      // GESTE que la donnée manque, et le motif porte la phrase pour que son
+      // auteur la nomme.
+      { re: /décrit sa donnée au lieu de la porter/, tor: false },
       { re: /ne nomme pas|ne nomme ni|n'invente pas|ne dit pas/, tor: false },
     ];
     const schirm = ns.filter((z) => !deklariert.includes(z.id));
@@ -339,5 +386,90 @@ describe("LAUF 4 · banc · la durée", () => {
     expect(essais).toBeGreaterThan(60);
     // Ce que le banc a mesuré, pour le compte rendu.
     console.log(`[LAUF 4 · banc] 26.11 : ${TAG1.zeilen.length} gestes, ${essais} essais, ${TAG1.dauer.gesten_ms} ms ; 27.11 : ${TAG2.zeilen.length} gestes, ${TAG2.dauer.gesamt_ms} ms`);
+  });
+});
+
+// ------------------------------------------------------------
+//  L'ARGENT SE COMPARE AU CENTIME (12.10.2026)
+// ------------------------------------------------------------
+//  Le Drehbuch écrit l'argent comme l'écran l'écrit (« 250,00 € », 213 valeurs
+//  sur les 28 jours) et la maison le garde en nombre (`betrag: 250`). Le
+//  lecteur découpait le soll sur la virgule et cherchait « 00 € » : la ligne
+//  ne gagnait jamais, porte verte et montant écrit. Les deux dernières
+//  différences de valeur des 28 jours naissaient là. Ces témoins tiennent la
+//  règle dans les deux sens : un montant se rencontre quelle que soit la forme
+//  de son écriture, et un nombre NU n'est pas un montant (le soll « 3 » d'un
+//  compte de lignes ne doit pas se comparer au centime contre un prix).
+describe("LAUF 4 · banc · l'argent, dans les deux formes de son écriture", () => {
+  it("lit un montant écrit comme l'écran l'écrit, et seulement lui", async () => {
+    const { alsGeld } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    expect(alsGeld("250,00 €")).toBe(250);
+    expect(alsGeld("1.250,50 €")).toBe(1250.5);
+    expect(alsGeld("250 €")).toBe(250);
+    expect(alsGeld("-42,10 €")).toBe(-42.1);
+    // Un nombre nu et un texte sans € ne sont pas des montants.
+    expect(alsGeld(250)).toBe(null);
+    expect(alsGeld("3")).toBe(null);
+    expect(alsGeld("beantragt")).toBe(null);
+    expect(alsGeld(null)).toBe(null);
+  });
+
+  it("le Vorschuss de 250 déposé se relit sous « 250,00 € »", async () => {
+    const { leserVon } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    const { sonstigeAntraegeRepository } = await import("../../lib/../modules/antraege/repository.js");
+    const { setGlobalDemo } = await import("../../lib/storage.js");
+    setGlobalDemo(false);
+    await sonstigeAntraegeRepository.antragStellen({
+      typ: "vorschuss", name: "Témoin Argent", mitarbeiterId: "mGeld", betrag: 250, grund: "témoin du centime",
+    });
+    const leser = leserVon("ma-tab:antr");
+    expect(typeof leser).toBe("function");
+    const ctx = { akteur: { maId: "mGeld" }, geste: { akteur: { konto: "p-mGeld" } } };
+    const r = await leser({ profil: "mitarbeiter", schirm: "ma-tab:antr", wert: "250,00 €", maId: "mGeld" }, ctx);
+    expect(r.gefunden, r.motif || "").toBe(true);
+    // Et un montant que personne ne porte dit lesquels il a vus.
+    const faux = await leser({ profil: "mitarbeiter", schirm: "ma-tab:antr", wert: "999,00 €", maId: "mGeld" }, ctx);
+    expect(faux.gefunden).toBe(false);
+    expect(faux.motif).toMatch(/montants vus : .*250,00 €/);
+  });
+});
+
+// ------------------------------------------------------------
+//  UN NOM QUE LE GESTE DONNE N'EST PAS UN MOTIF (13.10.2026)
+// ------------------------------------------------------------
+//  Le banc de la maison (`src/__tests__/gate-sweep.test.js`) a rougi sur deux
+//  de mes preuves, et il avait raison de les nommer : un geste de contrôle
+//  nomme sa porte « logEreignis (src/lib/verlauf.js) », citation mal formée du
+//  générateur, et mon outil n'a pas dit « ce n'est pas un nom de porte », il a
+//  LEVÉ : découpée sur le point, cette citation donne la méthode « js) », dont
+//  la parenthèse cassait l'expression régulière de ma recherche
+//  (« Invalid regular expression: /export\s+…\s+js)\b/ »). Deux leçons, et la
+//  seconde est la vraie : un nom qui entre dans une expression régulière
+//  s'échappe, et un nom qui ne peut nommer aucune porte se REFUSE avec son
+//  motif plutôt que de faire tomber l'outil.
+//
+//  LE CONTRÔLE NE PORTE QUE SUR LA MÉTHODE, et c'est mesuré : des quatre noms
+//  du Drehbuch qui ne sont pas faits d'identifiants, « admin-accounts.invite »
+//  a son trait d'union dans le PRÉFIXE, illégal pour un objet JavaScript mais
+//  légal pour un fichier, et c'est un fichier que la convention cherche. Il
+//  doit donc garder son motif « introuvable, voici les fichiers cherchés ».
+describe("LAUF 4 · banc · un nom de porte qui n'en est pas", () => {
+  it("la citation mal formée est REFUSÉE avec son motif, elle ne fait pas tomber l'outil", async () => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await expect(torAufloesen("logEreignis (src/lib/verlauf.js)")).rejects.toThrow(/n'est pas un nom de porte/);
+    // Et surtout PAS l'ancienne chute, qui parlait d'expression régulière.
+    await expect(torAufloesen("logEreignis (src/lib/verlauf.js)")).rejects.not.toThrow(/regular expression/);
+  });
+
+  it("un préfixe à trait d'union garde le motif « introuvable », pas celui du mauvais nom", async () => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await expect(torAufloesen("admin-accounts.invite")).rejects.toThrow(/introuvable \(cherché :/);
+  });
+
+  it("une vraie porte se résout toujours", async () => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const t = await torAufloesen("sonstigeAntraegeRepository.antragStellen");
+    expect(t.datei).toMatch(/antraege\/repository\.js$/);
+    expect(typeof t.fn).toBe("function");
   });
 });

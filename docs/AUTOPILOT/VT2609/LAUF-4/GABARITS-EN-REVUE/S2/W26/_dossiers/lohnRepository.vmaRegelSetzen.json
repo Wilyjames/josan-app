@@ -1,0 +1,115 @@
+{
+ "tor": "lohnRepository.vmaRegelSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.vmaRegelSetzen (src/modules/lohn/repository.js:693)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "regel": 6,
+  "akteur": 6,
+  "drole": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+  "master: verlauf",
+  "gf: glocke",
+  "lohn: glocke",
+  "qm: Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)",
+  "gf: Lohn (automatisch) › Konditionen › Verpflegungsmehraufwand (VMA)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|lohn|passage|lohnRepository.vmaRegelSetzen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "regel": {
+    "modus": "auszahlung",
+    "satz": 14,
+    "schwelle": 8,
+    "gueltigAb": "2026-12-01"
+   },
+   "akteur": "Sabine Krug",
+   "drole": "lohn"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : le régime VMA (hinweis ou auszahlung, taux, seuil, date d'effet) dans state:lohnsaetze (lohnRepository.vmaRegelSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|lohn|passage|lohnRepository.vmaRegelSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "regel",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|lohnRepository.vmaRegelSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "regel",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|lohnRepository.vmaRegelSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "regel",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|lohn|ohne-r2|lohnRepository.vmaRegelSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "regel",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.vmaRegelSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "regel",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|lohnRepository.vmaRegelSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "regel",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

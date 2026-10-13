@@ -1,0 +1,22 @@
+S2 · W25 · fini (reprise après la relecture de CET du 13.10 : erwartungBestaetigen resserré sur Baustelle)
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot.
+
+Chiffres (fenêtre complète, après fusion de claude/active-cet-environment-72cko6 f7ec660eb,
+_outils/regress.mjs, avant=_vide, après=W25) :
+jouables 2751 -> 2757 ; devenus jouables 6 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+ancres.mjs : toutes les ancres se retrouvent dans src/.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour la porte écrite.
+
+1 gabarit écrit (12 portes au registre, _registre.txt) :
+- lnPostfachRepository.erwartungBestaetigen — écran ln › onglet Postfach › vue Deckung, filtre de date (von=bis=$eingabe.datum) PLUS sélection de la ligne par Baustelle rendue (.lnp-erwartung:has-text("${eingabe.baustelleKey}")), sur demande de CET. braucht=["datum","baustelleKey","grund"].
+
+11 portes non écrites, avec cause (détail dans _registre.txt) :
+- dossierRepository.abgleichen, anlegen — (v) aucun appelant écran (seulement le hook et des données de démo).
+- dossierRepository.aufschieben, entscheiden, ketteVermerken, loesungBestaetigen — RECLASSÉES (ii), pas (iv) : même famille que wiederOeffnen/weitergeben (W24) ; vérifié dans le Drehbuch réel que eingabe.id vaut littéralement « <id du dossier du fait beleg_fehlt:VT2609-B04> », une valeur de remplacement (règle 4), pas un id réel — l'interpolation K9 ne change donc rien pour cette famille.
+- lnPostfachRepository.ausnahmeSetzen, ausnahmeZuruecknehmen, erwartungZuruecknehmen — (iv) confirmé après vérification : la ligne d'attente (key={e.sid}) ne porte AUCUN attribut DOM réel (data-sid ou équivalent), key React n'étant jamais rendu ; et sid/datum/baustelleKey manquent dans ces 3 portes pour filtrer par date comme erwartungBestaetigen.
+- lnPostfachRepository.prioritaetSetzen — (iv) confirmé après vérification : la ligne de tâche (key={a.id}) ne porte non plus aucun attribut DOM ; $eingabe.aufgabeId (id interne, forme <règle>:<clé>) ne correspond à aucun texte filtrable de l'écran.
+- lnPostfachRepository.kwSchliessen — (i) la semaine visée se dérive du filtre de DATE "von" (kwDerAnsicht), jamais directement de eingabe.kw (une chaîne ISO-semaine) : aucune date littérale n'en dérive sans arithmétique — l'interpolation K9 fait de la substitution, pas de l'arithmétique, donc reste bloqué.
+
+Doute principal :
+- erwartungBestaetigen : collision improbable si deux Baustellen portaient le même nom à la même date exacte.

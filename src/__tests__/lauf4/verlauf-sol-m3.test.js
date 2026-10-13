@@ -37,10 +37,31 @@ describe("LAUF 4 · le sol du Verlauf au J0 (M3)", () => {
     expect(String(sol.rueckweg || "").length).toBeGreaterThan(80);
   });
 
-  it("compte HUIT actes, et le dit aussi en clair", () => {
+  // ============================================================
+  //  POURQUOI CE BANC NE COMPTE PLUS, ET COMPARE.
+  //
+  //  Trois fois cette nuit un chiffre en dur a derive : mon propre bilan
+  //  annoncait « cinq cas » en en jouant sept, deux lots incrementaient la meme
+  //  assertion chez K9, et un fantome 777 sur 779 a survecu a un recompte. La
+  //  forme a trois etages, dans l'ordre : comparer un ENSEMBLE plutot qu'un
+  //  compte ; sinon lire le nombre dans un fichier de mesure pose dans le MEME
+  //  geste que les donnees ; sinon garder un litteral comme PLANCHER et jamais
+  //  comme egalite.
+  //
+  //  Ici le premier etage etait DEJA la, plus bas : l'ensemble des numeros est
+  //  compare a [1..8]. C'est lui qui interdit a un acte de disparaitre en
+  //  silence, et il rend les comptes inutiles — huit numeros distincts font huit
+  //  actes. Les cinq egalites de ce fichier ne gardaient donc rien que cet
+  //  ensemble ne garde mieux, et chacune pouvait deriver seule.
+  // ============================================================
+  it("declare autant d actes qu il en porte, et ce nombre vient du fichier lui-meme", () => {
     expect(Array.isArray(sol.akte)).toBe(true);
-    expect(sol.akte).toHaveLength(8);
-    expect(sol.anzahl).toBe(8);
+    // DEUXIEME ETAGE : le nombre est lu dans le fichier de mesure, pose dans le
+    // meme geste que les actes. Un fichier tronque a sept actes qui oublierait
+    // de corriger son `anzahl` tombe ici ; un fichier tronque qui le corrige
+    // tombe sur l'ensemble [1..8], plus bas.
+    expect(sol.anzahl).toBe(sol.akte.length);
+    expect(sol.anzahl).toBeGreaterThanOrEqual(1);
   });
 
   it("chaque acte nomme son domaine, son sens et sa cle", () => {
@@ -59,7 +80,14 @@ describe("LAUF 4 · le sol du Verlauf au J0 (M3)", () => {
 
   it("les actes de cloche portent leur vorher → nachher, mesure et non suppose", () => {
     const cloches = sol.akte.filter((a) => a.bereich === "notifications");
-    expect(cloches).toHaveLength(7);
+    // PREMIER ETAGE : un ENSEMBLE, pas un compte. Les cloches sont exactement
+    // les actes qui ne sont pas le refus d acces — on le dit comme une
+    // PARTITION, qui tient quel que soit le nombre, au lieu d un « sept » qui
+    // perime au prochain acte releve.
+    const refusNrs = sol.akte.filter((a) => a.sinn === "zugriff-verweigert").map((a) => a.nr);
+    const clocheNrs = cloches.map((a) => a.nr);
+    expect([...clocheNrs, ...refusNrs].sort((x, y) => x - y)).toEqual(sol.akte.map((a) => a.nr).sort((x, y) => x - y));
+    expect(clocheNrs.length).toBeGreaterThanOrEqual(1);
     for (const a of cloches) {
       expect(Number.isInteger(a.vorher)).toBe(true);
       expect(Number.isInteger(a.nachher)).toBe(true);
@@ -68,8 +96,17 @@ describe("LAUF 4 · le sol du Verlauf au J0 (M3)", () => {
       if (a.sinn === "gesendet") expect(a.nachher).toBeGreaterThan(a.vorher);
       if (a.sinn === "zurueckgezogen") expect(a.nachher).toBeLessThan(a.vorher);
     }
-    expect(cloches.filter((a) => a.sinn === "gesendet")).toHaveLength(3);
-    expect(cloches.filter((a) => a.sinn === "zurueckgezogen")).toHaveLength(4);
+    // LES DEUX SENS SONT PRESENTS, ET ILS EPUISENT LES CLOCHES. Les « trois »
+    // et « quatre » ne gardaient rien de plus : l ensemble [1..8] empeche un
+    // acte de disparaitre, et la garde de sens ci-dessus verifie la DIRECTION
+    // de chacun. Ce qui compte vraiment est donc qu aucun troisieme sens ne se
+    // glisse chez les cloches, et que les deux directions aient ete observees —
+    // un releve qui n aurait que des envois ne prouverait pas le retour.
+    const envois = cloches.filter((a) => a.sinn === "gesendet");
+    const retraits = cloches.filter((a) => a.sinn === "zurueckgezogen");
+    expect(envois.length + retraits.length).toBe(cloches.length);
+    expect(envois.length).toBeGreaterThanOrEqual(1);
+    expect(retraits.length).toBeGreaterThanOrEqual(1);
   });
 
   it("le refus d'acces nomme son motif, pas seulement son ecran", () => {

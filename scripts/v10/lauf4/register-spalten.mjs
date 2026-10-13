@@ -301,6 +301,29 @@ export function kontrolleAusDeckt(d) {
 
 const torAusDeckt = (d) => (String(d || "").startsWith("tor:") ? String(d).slice(4).trim() : null);
 
+// 13.10.2026 — « PORTE INCONNUE » ET « CE N'EST PAS UN NOM DE PORTE » NE SONT
+// PAS LA MÊME FAUTE, et les confondre ouvre la porte à une fausse signature.
+//
+// Mesuré ce jour sur les preuves du banc : trois lignes portent dans `tor` une
+// PHRASE au lieu d'un nom — « logEreignis (src/lib/verlauf.js) » deux fois,
+// « antrag.auNachreichen » une fois. La première est la légende du motif S3 du
+// balayage (« la porte qui écrit vraiment »), recopiée dans le champ ; la
+// seconde nomme une fonction de logique, pas une porte de repository.
+//
+// Les dire « porte inconnue » les rendait signables dans la liste
+// d'exclusions, et une liste qui porte « logEreignis (src/lib/verlauf.js) »
+// comme une porte qu'on accepte de ne pas avoir n'est plus un acte, c'est une
+// faute écrite deux fois. Une valeur qui n'a pas la FORME d'un nom de porte
+// est donc nommée pour ce qu'elle est, et aucune signature ne la couvre.
+// Le discriminant est ce qui a été OBSERVÉ, pas une idée du bon goût : une
+// PHRASE porte une espace, une parenthèse ou une barre oblique. Un nom signé
+// peut, lui, porter un trait d'union (« admin-accounts.invite », une route de
+// serveur) ou n'avoir aucun point (« backupHerunterladen », un nom d'étage
+// d'écran déjà signé) : les refuser casserait des signatures justes. Éprouvé
+// sur la liste signée entière avant d'être gardé.
+const NAME_FORM = /^[^\s()/\\<>"'`]+$/;
+export const istTorName = (x) => NAME_FORM.test(String(x || "").trim());
+
 /** Le verdict d'un contrôle nommé dans `kontrollen`, sinon celui de la ligne ; et son statut brut.
  *  Trois formes vivent dans les preuves : la liste de noms (le geste), l'objet
  *  nom → verdict, et — depuis le joueur du banc de K2 — la liste d'objets
@@ -345,7 +368,12 @@ export function kontrollZiele(z, toreIndex) {
   }
   const lesePorte = (porte) => {
     const t = toreIndex.get(porte);
-    if (!t) { verwaist.push(`porte inconnue « ${porte} »`); return; }
+    if (!t) {
+      verwaist.push(istTorName(porte)
+        ? `porte inconnue « ${porte} »`
+        : `ce n'est pas un nom de porte : « ${porte} » (un nom s'écrit « repository.methode »)`);
+      return;
+    }
     if (!t.schreibend) for (const k of KONTROLLEN) setze(porte, k, verdiktFuer(z, k));
     return t;
   };
@@ -365,7 +393,12 @@ export function kontrollZiele(z, toreIndex) {
   for (const d of z.deckt || []) {
     const kd = kontrolleAusDeckt(d);
     if (kd) {
-      if (!toreIndex.has(kd.porte)) { verwaist.push(`porte inconnue « ${kd.porte} » (${d})`); continue; }
+      if (!toreIndex.has(kd.porte)) {
+        verwaist.push(istTorName(kd.porte)
+          ? `porte inconnue « ${kd.porte} » (${d})`
+          : `ce n'est pas un nom de porte : « ${kd.porte} » (${d})`);
+        continue;
+      }
       if (!KONTROLLEN.includes(kd.kontrolle)) { verwaist.push(`contrôle inconnu « ${kd.kontrolle} » (${d})`); continue; }
       setze(kd.porte, kd.kontrolle, verdiktFuer(z, kd.kontrolle));
       continue;

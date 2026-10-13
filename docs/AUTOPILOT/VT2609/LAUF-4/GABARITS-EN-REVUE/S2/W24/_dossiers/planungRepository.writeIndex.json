@@ -1,0 +1,175 @@
+{
+ "tor": "planungRepository.writeIndex",
+ "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1033)",
+ "gestenSansRecette": 11,
+ "eingabeKeysFrequence": {
+  "basis": 4,
+  "tags": 6,
+  "_zweitesOnglet": 1,
+  "datei": 1,
+  "woche": 1,
+  "zeilen": 1,
+  "quelle": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Wochenplan › liste des semaines (WeekPicker, enregistrement complet)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Wochenplan › liste des semaines (WeekPicker, enregistrement complet)",
+  "gf: Wochenplan › liste des semaines (WeekPicker, enregistrement complet)",
+  "einsatzleiter: ma-tab:plan",
+  "lohn: lohnauto",
+  "lnb: lnw-vorbereitung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|planungRepository.writeIndex#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tags": [
+    "23.11-29.11.26",
+    "30.11-06.12.26"
+   ]
+  },
+  "erwartet": {
+   "ergebnis": "ok"
+  },
+  "text": "Marek Wolf : la liste ordonnée des semaines du plan (plan:index) ; elle porte aussi les semaines vides et l'ordre de navigation (planungRepository.writeIndex), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|k10-lohn-refus-quartal-planungrepository-writeindex#deckung",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-plan-semaine-copier"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|passage|planungRepository.writeIndex#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tags"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|planungRepository.writeIndex#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tags"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|planungRepository.writeIndex#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tags",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeIndex#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tags"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.writeIndex#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tags"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|import-kw49|73-zeilen#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datei",
+    "woche",
+    "zeilen",
+    "quelle"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-fuhrpark-refus-quartal-planungrepository-writeindex#deckung",
+   "profil": "fuhrpark",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-plan-semaine-copier"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-material-refus-quartal-planungrepository-writeindex#deckung",
+   "profil": "material",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-plan-semaine-copier"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|planungRepository.writeIndex#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tags"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-kraftstoff-refus-quartal-planungrepository-writeindex#deckung",
+   "profil": "kraftstoff",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-plan-semaine-copier"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-plan-semaine-copier#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-2.mjs",
+    "anker": [
+     "einsatzleiter-plan-semaine-copier"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Wochenplan — copier la semaine (+7 jours)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Wochenplan — copier la semaine (+7 jours)",
+   "input": "Bouton « Woche kopieren → +7 Tage » → copyWeek(wi,tuerFuerName) ( App.jsx:5747-5749 ). Chaque nom copié repasse, jour par jour, par la MÊME porte que…",
+   "anker": "einsatzleiter-plan-semaine-copier",
+   "szenario": "BE|einsatzleiter|einsatzleiter-plan-semaine-copier"
+  }
+ ]
+}

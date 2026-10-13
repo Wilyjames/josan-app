@@ -24,10 +24,11 @@
 import { describe, it, expect } from "vitest";
 import {
   planBerechnen, ausgangsCode, normKey, liensNormalisieren, profileNormalisieren, planText,
-  kettenAusKonzept, kettenBauen, fensterTage, spielbar, KONTEN, FAMILIEN,
+  kettenAusKonzept, kettenBauen, fensterTage, spielbar, KONTEN, FAMILIEN, ausschluesseAusPorte6,
 } from "../../../scripts/v10/lauf4/deckung-plan.mjs";
 import { ankerAus, appKomponenten } from "../../../scripts/v10/lauf4/app-struktur-4.mjs";
-import { pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { pruefeGeste, FENSTER, WINTERTAGE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { VT2609_KONTEN } from "../../../scripts/v10/oeil/rollen-konten.mjs";
 
 // ---------------------------------------------------------------- un petit monde
 const ANTWORT = "bestaetigungRepository.antwort";
@@ -186,6 +187,34 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(trou(p3, "modul:bestaetigung")).toBeUndefined();
   });
 
+  it("ausschluesseAusPorte6 · convertit le registre réel (signature unique, `element` pas `id`) sans y toucher", () => {
+    const registre = {
+      summe: { elemente: 2 },
+      unterschrift_wilfrid: { am: "2026-10-12", wortlaut: "le reste tu decides selon ton vorschlag" },
+      elemente: [
+        { element: "ansicht:navigation", gesten: ["x"], motif: "le presse-papiers est un geste du navigateur" },
+        { element: "tor:x.y", gesten: ["y"], motif: "m" },
+      ],
+    };
+    const { lignes, ecarts } = ausschluesseAusPorte6(registre);
+    expect(ecarts).toEqual([]);
+    expect(lignes).toEqual([
+      { id: "ansicht:navigation", motif: "le presse-papiers est un geste du navigateur", signiert: { von: "Wilfrid", am: "2026-10-12" } },
+      { id: "tor:x.y", motif: "m", signiert: { von: "Wilfrid", am: "2026-10-12" } },
+    ]);
+    // la signature n'est JAMAIS inventée : absente ou mal formée, aucune ligne n'est signée, et c'est un écart nommé, pas une correction.
+    const sansSignature = ausschluesseAusPorte6({ summe: { elemente: 1 }, elemente: [{ element: "a:b", motif: "m" }] });
+    expect(sansSignature.lignes).toEqual([{ id: "a:b", motif: "m", signiert: {} }]);
+    expect(sansSignature.ecarts[0]).toMatch(/unterschrift_wilfrid\.am/);
+    // un compte annoncé qui ne colle pas au registre réel est un écart, jamais réparé en silence.
+    const compteFaux = ausschluesseAusPorte6({ summe: { elemente: 226 }, unterschrift_wilfrid: { am: "2026-10-12" }, elemente: [{ element: "a:b", motif: "m" }] });
+    expect(compteFaux.ecarts[0]).toMatch(/226.*\b1\b/);
+    expect(compteFaux.lignes).toHaveLength(1); // l'écart se signale, il ne change pas ce qui est appliqué
+    // absent ou mal formé (tableau au lieu de l'objet attendu) : rien à appliquer, rien à inventer.
+    expect(ausschluesseAusPorte6(null)).toEqual({ lignes: [], ecarts: [] });
+    expect(ausschluesseAusPorte6([])).toEqual({ lignes: [], ecarts: [] });
+  });
+
   it("R3 · une lecture couvre l'onglet, la vue, l'écran et le composant par leur ancre, jamais une fonction", () => {
     const plan = rechne([geste()]);
     expect(trou(plan, "ma-tab:plan")).toBeUndefined();
@@ -212,7 +241,11 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(trou(plan, "kette:T1|2")).toBeTruthy();
     expect(trou(plan, "konto:M01")).toBeUndefined();
     expect(trou(plan, "konto:M02")).toBeTruthy();
-    expect(KONTEN).toHaveLength(15);
+    // Ensemble contre ensemble, jamais un compte en dur : KONTEN (ce que CE plan exige comme
+    // comptes Mitarbeiter) doit nommer exactement les mêmes comptes que VT2609_KONTEN
+    // (scripts/v10/oeil/rollen-konten.mjs, la source réelle qui les crée). Si cette source
+    // changeait de nombre, ce banc le dirait sans qu'on ait à retoucher un chiffre ici.
+    expect(new Set(KONTEN.map((m) => m.toLowerCase()))).toEqual(new Set(VT2609_KONTEN.map((k) => k.mitarbeiterId)));
   });
 
   it("R5 · le travail de chaque profil : son menu, ses tâches, ses refus, jamais par la lecture d'un autre", () => {
@@ -240,8 +273,15 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
 
   it("R5 · les jours : une perturbation sur trois lieux réels, chaque profil chaque jour ouvré", () => {
     const tage = fensterTage();
-    expect(tage).toHaveLength(28); // 21 jours de la fenêtre + 7 jours d'hiver ciblés (WINTERTAGE)
-    expect(tage.filter((t) => t.werktag)).toHaveLength(21); // 15 + 6 jours d'hiver ouvrés (le 26.12 est un samedi)
+    // Ensemble contre ensemble, jamais un compte en dur : l'attendu se dérive de FENSTER et
+    // WINTERTAGE (geste-schema.mjs, la source réelle), pas d'un chiffre figé ici — si WINTERTAGE
+    // gagne ou perd un jour, ce banc suit sans qu'on ait à le retoucher.
+    const joursFenster = [];
+    for (let t = new Date(`${FENSTER.von}T12:00:00Z`); t <= new Date(`${FENSTER.bis}T12:00:00Z`); t = new Date(t.getTime() + 864e5)) joursFenster.push(t.toISOString().slice(0, 10));
+    const attendu = new Set([...joursFenster, ...WINTERTAGE]);
+    expect(new Set(tage.map((t) => t.tag))).toEqual(attendu);
+    const estOuvre = (d) => { const wt = new Date(`${d}T12:00:00Z`).getUTCDay(); return wt >= 1 && wt <= 5; };
+    expect(new Set(tage.filter((t) => t.werktag).map((t) => t.tag))).toEqual(new Set([...attendu].filter(estOuvre)));
     const st = (n, over) => nu(`2026-11-26|einsatzleiter|stoerung|${n}`, { quelle: "stoerung", uhr: `2026-11-26T0${n}:00`, ...over });
     // des noms d'écran inventés ne sont pas des lieux
     const faux = rechne([st(6, { lesen: [{ profil: "lohn", schirm: "xx", anker: "a" }, { profil: "lohn", schirm: "yy", anker: "b" }, { profil: "lohn", schirm: "zz", anker: "c" }] })]);

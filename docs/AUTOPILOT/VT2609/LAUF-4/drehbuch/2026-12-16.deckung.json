@@ -778,6 +778,39 @@
    }
   },
   {
+   "id": "2026-12-16|k10-qm-nichtgetragen-qm-ue-r4#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T12:12",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/aufgaben/qm:tag:qm-ue-r4",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:qmcockpit",
+    "funktion:U|qm-uebersicht|qm-ue-r4",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-06/qm/3"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "qm:tag:qm-ue-r4"
+   ],
+   "text": "Qualitätsmanagement fait : QM-ÜBERSICHT, HAUTEUR BORNÉE ET DÉFILEMENT INTÉRIEUR · les six colonnes et la file d'attente de l'Übersicht prennent une hauteur BORNÉE, et chacune défile DANS "
+  },
+  {
    "id": "2026-12-16|k10-statistiker-finanzen#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T13:06",

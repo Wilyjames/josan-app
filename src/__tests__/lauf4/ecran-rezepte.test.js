@@ -68,6 +68,22 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     expect(katalogLesen(REZEPTE_DIR).fehler).toEqual([]);
   });
 
+  // 12.10.2026, K7 — UN DOSSIER NUL N'EST PAS UN DOSSIER VIDE. Les deux CLI
+  //  (pruefen.mjs, spielen.mjs) lisent leur drapeau par `arg("--rezepte",
+  //  undefined)`, et `arg` est déclaré `(n, d = null)` : sans le drapeau,
+  //  c'est `null` qui partait au catalogue. Le défaut par paramètre ne prend
+  //  que pour `undefined`, et `existsSync(null)` rend `false` sans rien dire :
+  //  le catalogue revenait VIDE, et le juge accusait « aucun gabarit ne
+  //  déclare la porte … » sans l'avoir ouvert. Mesuré le 12.10 : 3 128 gestes
+  //  à reprendre sans le drapeau contre 3 124 avec lui, sur le même arbre.
+  it("un dossier nul, vide ou absent de l'appel vaut le dossier de la maison", () => {
+    const maison = [...katalogLesen(REZEPTE_DIR).rezepte.keys()];
+    for (const nul of [undefined, null, ""])
+      expect([...katalogLesen(nul).rezepte.keys()], `katalogLesen(${JSON.stringify(nul)})`).toEqual(maison);
+    // un chemin DONNÉ qui n'existe pas rend toujours un catalogue vide, sans faute
+    expect([...katalogLesen(join(tmpdir(), "nulle-part-lauf4-k7")).rezepte.keys()]).toEqual([]);
+  });
+
   it("③ l'appariement est nommé : la famille exacte, ou une porte qu'un seul gabarit déclare", () => {
     const { rezepte } = katalogMit(GABARIT);
     expect(rezeptFuerGeste(GESTE, rezepte)).toMatchObject({ quelle: "katalog:rz-ma-schicht", fehlt: [] });
@@ -84,9 +100,25 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
   it("④ le gabarit dit ce qu'il exige, et une valeur qui manque refuse le geste au lieu de jouer à moitié", () => {
     const { rezepte } = katalogMit(GABARIT);
     expect(fehlendeWerte(GABARIT, GESTE)).toEqual([]);
-    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: "" } })).toEqual(["antwort"]);
-    expect(rezeptFuerGeste({ ...GESTE, eingabe: {} }, rezepte).fehlt).toEqual(["antwort"]);
-    expect(pruefeGesteAmSchirm({ ...GESTE, eingabe: {} }, { katalog: rezepte }).join())
+    // UNE CHAÎNE VIDE N'EST PAS UNE ABSENCE : un contrôle MISSING REASON porte
+    // exprès `grund: ""` pour prouver que l'app refuse sans motif, et le
+    // compter comme manquant faisait tomber ces gestes de jouables à fautifs.
+    // (les gabarits portent `antwortAnker` dans ces trois cas, pour que chaque
+    // ligne n'éprouve QUE sa règle : le gabarit cite `$eingabe.antwortAnker`
+    // dans ses pas, et depuis le 13.10 cette forme est vérifiée elle aussi)
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: "", antwortAnker: "a" } })).toEqual([]);
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwortAnker: "a" } })).toEqual(["antwort"]);
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: null, antwortAnker: "a" } })).toEqual(["antwort"]);
+
+    // ET LA FORME ENTIÈRE EST COMPTÉE, ce qui est le défaut que CET a mesuré
+    // le 13.10 : le gabarit cite `$eingabe.antwortAnker`, et un geste qui ne
+    // le porte pas était compté JOUABLE puis levait « valeur introuvable » au
+    // jeu. Démontré ici sur le gabarit de ce banc, qui portait le trou sans
+    // que personne le voie.
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: "bestaetigt" } })).toEqual(["antwortAnker"]);
+    expect(fehlendeWerte(GABARIT, { eingabe: {} }).sort()).toEqual(["antwort", "antwortAnker"]);
+    expect(rezeptFuerGeste({ ...GESTE, eingabe: { antwortAnker: "a" } }, rezepte).fehlt).toEqual(["antwort"]);
+    expect(pruefeGesteAmSchirm({ ...GESTE, eingabe: { antwortAnker: "a" } }, { katalog: rezepte }).join())
       .toMatch(/katalog:rz-ma-schicht exige des valeurs que le geste ne porte pas : antwort/);
     // et avec ses valeurs, le juge le tient pour jouable pour de bon
     expect(pruefeGesteAmSchirm(GESTE, { katalog: rezepte })).toEqual([]);
@@ -192,5 +224,25 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     expect(nurTrockenSpielbar(g({ tor: null, rezept: { anker: ["a"] } }), kat, rezeptFuerGeste)).toBe(false);  // aucune porte
     expect(nurTrockenSpielbar(g({ rezept: { familie: "rz-el-schicht", anker: ["a"] } }), kat, rezeptFuerGeste)).toBe(false); // il a des pas
     expect(nurTrockenSpielbar(g({ rezept: { anker: ["a"] }, erwartet: { ergebnis: "refus" } }), kat, rezeptFuerGeste)).toBe(false); // un essai interdit n'est pas ça
+  });
+
+  it("⑧ un gabarit qui CITE une valeur l'exige, sans que son auteur la répète dans `braucht`", () => {
+    // Avec l'interpolation (`${eingabe.id}` dans l'ancre), un gabarit peut
+    // dépendre d'une valeur sans la nommer dans `braucht`. Alors il viserait
+    // une ancre à trou : `fehlendeWerte` compte donc les chemins cités.
+    const rez = { familie: "rz-woerterbuch", toren: ["w.x"], braucht: [], schritte: [{ klick: '[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]' }] };
+    expect(fehlendeWerte(rez, { eingabe: {} })).toEqual(["id"]);
+    expect(fehlendeWerte(rez, { eingabe: { id: "K42" } })).toEqual([]);
+    expect(fehlendeWerte(rez, { eingabe: { id: "" } })).toEqual([]);         // une chaîne vide est portée, pas absente
+    expect(fehlendeWerte(rez, { eingabe: { id: null } })).toEqual(["id"]);
+    // `braucht` et les chemins cités se cumulent, sans doublon
+    const r2 = { ...rez, braucht: ["id", "grund"] };
+    expect(fehlendeWerte(r2, { eingabe: { id: "K42" } })).toEqual(["grund"]);
+    expect(fehlendeWerte(r2, { eingabe: {} }).sort()).toEqual(["grund", "id"]);
+    // un chemin profond n'exige que sa racine : c'est elle que le geste porte
+    expect(fehlendeWerte({ ...rez, schritte: [{ klick: "x-${eingabe.tief.a}" }] }, { eingabe: { tief: { a: "x" } } })).toEqual([]);
+    // et le geste reste refusé plutôt que joué à moitié (le mécanisme du ④)
+    const treffer = rezeptFuerGeste({ tor: "w.x", eingabe: {} }, new Map([["rz-woerterbuch", rez]]));
+    expect(treffer.fehlt).toEqual(["id"]);
   });
 });

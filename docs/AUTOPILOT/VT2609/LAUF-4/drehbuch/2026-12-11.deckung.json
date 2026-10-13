@@ -660,6 +660,38 @@
    }
   },
   {
+   "id": "2026-12-11|k10-mitarbeiter-nichtgetragen-mitarbeiter-wecker#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:42",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#mitarbeiter/aufgaben/mitarbeiter:tag:mitarbeiter-wecker",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ma-tab:plan",
+    "funktion:BE|mitarbeiter|mitarbeiter-wecker"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:tag:mitarbeiter-wecker"
+   ],
+   "text": "Mitarbeiter fait : Browser-Erinnerung (rappel local du navigateur) en plus du Wecker .ics"
+  },
+  {
    "id": "2026-12-11|k10-fahrgemeinschaft-konto#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T12:36",
@@ -883,6 +915,35 @@
     "material:tag:tagesbericht"
    ],
    "text": "Materialwirtschaft fait : Tagesbericht de l'Abteilung Materialwirtschaft envoyer à la direction (GF, Teamleiter, Admin), en fin de journée (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-11|k10-projektmanager-nichtgetragen-experience#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T13:30",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-07/projektmanager/0",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Projektmanager consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
   },
   {
    "id": "2026-12-11|k10-gf-plan#deckung",

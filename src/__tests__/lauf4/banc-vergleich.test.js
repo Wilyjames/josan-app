@@ -25,13 +25,15 @@
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, statSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
 import {
-  alsZahl, wertGleich, pfadLesen, liesJsonl, vergleicheGeste, vergleicheTag, vergleichLaufen, KLASSEN, OFFEN,
+  alsZahl, wertGleich, pfadLesen, zitatLesen, liesJsonl, vergleicheGeste, vergleicheTag, vergleichLaufen, KLASSEN, OFFEN,
 } from "../../../scripts/v10/lauf4/vergleich.mjs";
+import { ergebnisLesen, motifPasst } from "../../../scripts/v10/lauf4/banc/ergebnis.mjs";
 import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const TMP = mkdtempSync(join(tmpdir(), "lauf4-vergleich-"));
@@ -202,6 +204,188 @@ describe("LAUF 4 · comparateur · les valeurs (alsZahl, wertGleich)", () => {
 // ------------------------------------------------------------
 //  ② Le chemin d'oracle
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  LA CITATION D'ORACLE : SON DOCUMENT, PUIS SON CHEMIN (12.10.2026)
+// ------------------------------------------------------------
+//  Le rouge que ce banc n'avait pas : le comparateur passait la citation
+//  ENTIÈRE (« orakel.json#lohnJeMonat.2026-11 ») à `pfadLesen`, qui découpe
+//  sur [./] et cherchait donc `orakel.orakel`. Trente-deux lignes du Drehbuch
+//  accusaient l'oracle d'un manque dont il n'était pas coupable. K3 l'a vu en
+//  relisant les 28 VERGLEICH ligne à ligne ; la mesure est refaite ici, et le
+//  banc la garde pour que la faute ne revienne pas.
+// ------------------------------------------------------------
+//  LE MOTIF D'UN REFUS : SA RAISON, ET LES TROUS DE SA CITATION
+// ------------------------------------------------------------
+//  Deux fautes du 12.10, trouvées en instruisant les 644 « refus attendu pour
+//  X, obtenu Y » des 28 jours. Elles ne sont pas de l'app : elles sont du
+//  lecteur d'issue, le mien.
+describe("LAUF 4 · le motif d'un refus", () => {
+  it("① un refus porte son libellé ET la raison que la maison y met", () => {
+    // `nichtkonformitaeten.js:896` et `dokument/ablage.js:1986` enveloppent le
+    // refus de la garde : le libellé devient générique, la raison précise
+    // voyage sous `grund`. Mon lecteur ne prenait que le libellé.
+    const r = ergebnisLesen({ refus: { code: "keine_berechtigung",
+      text: "Keine Berechtigung für diesen Schritt.",
+      grund: "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben" } }, null);
+    expect(r.ergebnis).toBe("refus");
+    expect(r.motif).toMatch(/Keine Berechtigung für diesen Schritt\./);
+    expect(r.motif).toMatch(/Rolle „Statistiker“ darf im Bereich/);
+    // Un geste qui cite l'UNE ou l'AUTRE formulation se reconnaît.
+    expect(motifPasst("Keine Berechtigung für diesen Schritt.", r.motif)).toBe(true);
+    expect(motifPasst("Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben", r.motif)).toBe(true);
+  });
+
+  it("② un refus sans raison garde exactement son libellé, sans séparateur en trop", () => {
+    const r = ergebnisLesen({ refus: { code: "ohne_titel", text: "Ohne Titel" } }, null);
+    expect(r.motif).toBe("Ohne Titel · ohne_titel");
+    expect(ergebnisLesen({ refus: "Nur die Chefin" }, null).motif).toBe("Nur die Chefin");
+  });
+
+  it("③ un gabarit dans la citation est un TROU, et le reste est pris au mot", () => {
+    expect(motifPasst("Büro-Monat {monat} ist bereits geschlossen.",
+      "Büro-Monat 2026-10 ist bereits geschlossen.")).toBe(true);
+    // Le trou ne dispense de rien d'autre : « bereits » manque, donc non.
+    expect(motifPasst("Büro-Monat {monat} ist bereits geschlossen.",
+      "Büro-Monat 2026-10 ist geschlossen.")).toBe(false);
+  });
+
+  it("④ sans gabarit, la règle d'avant ne bouge pas", () => {
+    expect(motifPasst("Grund ist Pflicht", "Ablehnungsgrund ist Pflicht")).toBe(true);
+    expect(motifPasst("Keine Berechtigung: Rolle „X“", "Rolle fehlt")).toBe(false);
+    expect(motifPasst("/Keine Berechtigung/", "Keine Berechtigung für diesen Schritt.")).toBe(true);
+    expect(motifPasst(null, "n'importe quoi")).toBe(true);
+  });
+});
+
+// ------------------------------------------------------------
+//  UNE VALEUR QUE LE BANC N'AVAIT RIEN À CHIFFRER N'EST PAS UN ÉCART
+// ------------------------------------------------------------
+//  Le second rouge que ce banc n'avait pas, et le plus lourd : mes deux
+//  outils se contredisaient. Le joueur écrit `fuerEcran: true` et laisse le
+//  geste PASS ; le comparateur lisait `wert: null` et prononçait une classe A.
+//  1 307 lignes des 28 jours accusaient une divergence là où aucune valeur
+//  n'avait été lue. La classe de ce qui attend un témoin est OFFEN.
+describe("LAUF 4 · comparateur · une valeur à relire à l'écran", () => {
+  const geste = { id: "g1", tag: "2026-11-26", erwartet: { ergebnis: "ok",
+    werte: [{ was: "Schicht M01", wert: "13:00-19:00 · 100 SI" }] } };
+
+  it("① marquée `fuerEcran`, elle laisse le geste OUVERT et nomme ce qui manque", () => {
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" },
+      werte: [{ was: "Schicht M01", wert: null, fuerEcran: true, ok: true }] };
+    const z = vergleicheGeste(geste, banc, undefined, null);
+    expect(z.klasse).toBe(null);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.fehlt).toBe("ecran");
+    expect(z.motif).toMatch(/rien à chiffrer pour « Schicht M01 »/);
+  });
+
+  it("② NON marquée et absente, elle reste une classe A : le banc devait la lire", () => {
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] };
+    expect(vergleicheGeste(geste, banc, undefined, null).klasse).toBe("A");
+  });
+
+  it("③ lue et DIFFÉRENTE, elle reste une classe A : c'est le vrai écart", () => {
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" },
+      werte: [{ was: "Schicht M01", wert: "06:00-12:00 · 100 SI", ok: false }] };
+    const z = vergleicheGeste(geste, banc, undefined, null);
+    expect(z.klasse).toBe("A");
+    expect(z.motif).toMatch(/oracle .*, banc /);
+  });
+
+  it("④ `fuerEcran` sur un geste que le banc ne juge PAS vert ne masque rien", () => {
+    const banc = { verdict: "FAIL", motif: "contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      ergebnis: { erhalten: "ok" },
+      werte: [{ was: "Schicht M01", wert: null, fuerEcran: true, ok: true }] };
+    const z = vergleicheGeste(geste, banc, undefined, null);
+    expect(z.klasse).toBe("A");
+    expect(z.motif).toMatch(/le banc juge le geste FAIL/);
+  });
+});
+
+describe("LAUF 4 · comparateur · la citation d'oracle", () => {
+  it("① le document se sépare du chemin, et seul le chemin se lit dans l'oracle", () => {
+    expect(zitatLesen("orakel.json#lohnJeMonat.2026-11"))
+      .toEqual({ dokument: "orakel.json", pfad: "lohnJeMonat.2026-11", imOrakel: true });
+    // Une citation sans document est un chemin nu : elle vise l'oracle.
+    expect(zitatLesen("lohnTotal")).toEqual({ dokument: null, pfad: "lohnTotal", imOrakel: true });
+  });
+
+  it("② une citation vers un AUTRE document ne se cherche pas dans l'oracle", () => {
+    // Sur les 65 citations du Drehbuch, une nomme le Gate Sweep : couper
+    // aveuglément avant le « # » ferait lire « summe.rot » DANS l'oracle, et
+    // l'accuserait d'un manque une seconde fois.
+    const z = zitatLesen("src/diagnose/gate-sweep.json#summe.rot");
+    expect(z.dokument).toBe("src/diagnose/gate-sweep.json");
+    expect(z.pfad).toBe("summe.rot");
+    expect(z.imOrakel).toBe(false);
+  });
+
+  it("③ une citation vide ne vise rien, et ne se lit pas", () => {
+    expect(zitatLesen("")).toEqual({ dokument: null, pfad: null, imOrakel: false });
+    expect(zitatLesen(undefined).imOrakel).toBe(false);
+    expect(zitatLesen("orakel.json#").pfad).toBe(null);
+  });
+
+  it("④ MESURE : le chemin entier ne se lit pas, le chemin seul se lit", () => {
+    const o = { lohnJeMonat: { "2026-11": 43605.48 } };
+    expect(pfadLesen(o, "orakel.json#lohnJeMonat.2026-11").gefunden).toBe(false);
+    expect(pfadLesen(o, zitatLesen("orakel.json#lohnJeMonat.2026-11").pfad))
+      .toEqual({ gefunden: true, wert: 43605.48 });
+  });
+});
+
+// ------------------------------------------------------------
+//  UN ORACLE CITÉ MAIS INTROUVABLE NE SE REPLIE PAS EN SILENCE (13.10.2026)
+// ------------------------------------------------------------
+//  Objection de la coordination, et elle est juste à poser : `orakelWerte`
+//  calcule `e.soll = e.orakelGefunden ? e.orakelWert : e.wert`, donc une
+//  citation d'oracle qui ne trouve pas son chemin retomberait sur la valeur
+//  ÉCRITE À LA MAIN dans le geste. Un repli muet fabrique des PASS qui ne
+//  prouvent rien : le geste serait vert contre sa propre attente, et l'oracle
+//  n'aurait rien dit. Ces témoins mesurent que le repli N'A PAS LIEU, parce
+//  que le jugement refuse d'abord, avec son motif, et qu'il nomme le chemin
+//  comme le document.
+describe("LAUF 4 · comparateur · l'oracle cité et introuvable", () => {
+  const geste = (zitat) => ({ id: "g1", tag: "2026-11-26", erwartet: { ergebnis: "ok",
+    werte: [{ was: "Lohn M01", wert: "1 000,00 €", orakel: zitat }] } });
+  const bancDaccord = { verdict: "PASS", ergebnis: { erhalten: "ok" },
+    werte: [{ was: "Lohn M01", wert: "1 000,00 €", ok: true }] };
+  const orakel = { lohnJeMonat: { "2026-11": 43605.48 } };
+
+  it("① le chemin cité manque : classe A motivée, et JAMAIS un vert", () => {
+    const z = vergleicheGeste(geste("orakel.json#lohnJeMonat.2026-12"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe("A");
+    expect(z.stand).not.toBe("PASS");
+    // Le motif nomme le chemin cherché ET la citation entière, pour qu'on
+    // sache si c'est le chemin ou le document qui est en faute.
+    expect(z.motif).toMatch(/l'oracle ne porte pas le chemin « lohnJeMonat\.2026-12 »/);
+    expect(z.motif).toMatch(/orakel\.json#lohnJeMonat\.2026-12/);
+  });
+
+  it("② le chemin cité existe : c'est l'oracle qui fait le soll, pas la valeur écrite", () => {
+    // La valeur écrite à la main (1 000,00 €) est FAUSSE contre l'oracle
+    // (43 605,48) : le geste doit rougir sur le chiffre de l'oracle, ce qui
+    // prouve que le soll vient bien de lui.
+    const z = vergleicheGeste(geste("orakel.json#lohnJeMonat.2026-11"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe("A");
+    expect(z.motif).toMatch(/43605\.48/);
+  });
+
+  it("③ une citation vers un AUTRE document laisse la valeur écrite faire le soll", () => {
+    // Et c'est juste : le Gate Sweep n'est pas l'oracle, le comparateur ne
+    // prétend pas l'avoir lu. Le document est écrit dans la preuve pour qu'un
+    // relecteur voie d'où vient le soll.
+    const z = vergleicheGeste(geste("src/diagnose/gate-sweep.json#summe.rot"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe(null);
+    const w = z.orakel.werte[0];
+    expect(w.orakelDokument).toBe("src/diagnose/gate-sweep.json");
+    expect(w.orakelGefunden).toBeUndefined();
+    // Le soll reste la valeur écrite, et la preuve dit de quel document elle
+    // vient : le repli est NOMMÉ, il n'est pas muet.
+    expect(w.soll).toBe("1 000,00 €");
+  });
+});
+
 describe("LAUF 4 · comparateur · pfadLesen", () => {
   const o = { vorschuss: { m01: 300, leer: null }, liste: [{ betrag: 12.5 }, { betrag: 7 }] };
 
@@ -558,10 +742,17 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const { gesten, banc, ecran } = jour();
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
     expect(v.summe).toEqual({ PASS: 2, A: 1, B: 1, C: 1, I: 1, M: 1, OFFEN: 3 });
-    expect(v.offen).toBe(5);
+    // L'ENSEMBLE des états attendus, écrit UNE fois, et tous les comptes en
+    // découlent : un ensemble ne périme que quand la chose change, là où un
+    // littéral « 5 » périme dès que la fixture grandit, et il NOMME ce qui a
+    // bougé au lieu de dire « 5 attendu, 6 obtenu ».
+    const STAENDE = ["PASS", "PASS", "A", "B", "C", "I", "M", "OFFEN", "OFFEN", "OFFEN"];
+    expect(v.gesten.map((z) => z.stand)).toEqual(STAENDE);
+    const klassiert = STAENDE.filter((x) => x !== "PASS" && x !== OFFEN);
+    expect(v.offen).toBe(klassiert.length);
     expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(Object.values(v.summe).reduce((a, b) => a + b, 0)).toBe(v.gesten.length);
-    expect(v.gesten.map((z) => z.stand)).toEqual(["PASS", "PASS", "A", "B", "C", "I", "M", "OFFEN", "OFFEN", "OFFEN"]);
+    expect(v.gesten.length).toBe(STAENDE.length);
     for (const z of v.gesten) expect(z.motif.length, z.id).toBeGreaterThan(0);
     expect(v.tag).toBe(TAG);
     expect(v.klassen).toEqual(KLASSEN);
@@ -585,9 +776,10 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const autre = { ...kurz(1), id: "2026-11-27|lohn|essai|01", tag: "2026-11-27", uhr: "2026-11-27T09:00" };
     const { gesten, banc, ecran } = jour();
     const v = vergleicheTag({ tag: TAG, gesten: [autre, ...gesten, null], banc, ecran, orakel: null });
-    expect(v.gesten).toHaveLength(10);
+    // L'ensemble exact des gestes du jour, et non leur nombre.
+    expect(v.gesten.map((z) => z.id)).toEqual(gesten.map((g) => g.id));
     expect(v.gesten.map((z) => z.id)).not.toContain(autre.id);
-    expect(v.summe.A + v.summe.PASS + v.summe.OFFEN + v.summe.B + v.summe.C + v.summe.I + v.summe.M).toBe(10);
+    expect(Object.values(v.summe).reduce((a, b) => a + b, 0)).toBe(v.gesten.length);
     // Témoin contraire : le même appel pour le 27.11 ne classe que le geste du 27.11.
     const v27 = vergleicheTag({ tag: "2026-11-27", gesten: [autre, ...gesten], banc, ecran, orakel: null });
     expect(v27.gesten.map((z) => z.id)).toEqual([autre.id]);
@@ -606,8 +798,12 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
     expect(v.ohneGeste).toEqual([fremd2, fremd1]);
     // Ces lignes ne comptent dans aucune classe.
-    expect(v.gesten).toHaveLength(10);
-    expect(v.summe.PASS).toBe(2);
+    // Les lignes étrangères ne changent NI l'ensemble des gestes classés, ni
+    // celui des verts : c'est ce qu'on dit, et non deux nombres. Les deux
+    // premiers gestes de la fixture sont les verts, par construction.
+    expect(v.gesten.map((z) => z.id)).toEqual(gesten.map((g) => g.id));
+    expect(v.gesten.filter((z) => z.stand === "PASS").map((z) => z.id))
+      .toEqual(gesten.slice(0, 2).map((g) => g.id));
     // Témoin contraire : sans ligne étrangère, rien.
     const j = jour();
     expect(vergleicheTag({ tag: TAG, gesten: j.gesten, banc: j.banc, ecran: j.ecran, orakel: null }).ohneGeste).toEqual([]);
@@ -625,7 +821,7 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
       ecran: new Map([[ID, ecranZeile()]]), orakel: ORAKEL, quellen });
     expect(v.quellen).toEqual(quellen);
     expect(v.gesten[0].stand).toBe("A");
-    expect(v.offen).toBe(1);
+    expect(v.gesten.filter((z) => z.klasse).map((z) => z.id)).toEqual([ID]);
   });
 });
 
@@ -644,14 +840,15 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
   it("① un fichier absent rend fehlt true, sans erreur ni ligne (un fichier vide n'est pas absent)", () => {
     const absent = liesJsonl(join(TMP, "jsonl", "nulle-part.jsonl"));
     expect(absent.fehlt).toBe(true);
-    expect(absent.zeilen.size).toBe(0);
+    // Les CLEFS lues, et non leur nombre : si une ligne fuit, le rouge la nomme.
+    expect([...absent.zeilen.keys()]).toEqual([]);
     expect(absent.fehler).toEqual([]);
     expect(liesJsonl(undefined).fehlt).toBe(true);
     expect(liesJsonl("").fehlt).toBe(true);
     // Témoin contraire.
     const vide = liesJsonl(jsonlDatei("leer.jsonl", ""));
     expect(vide.fehlt).toBe(false);
-    expect(vide.zeilen.size).toBe(0);
+    expect([...vide.zeilen.keys()]).toEqual([]);
     expect(vide.fehler).toEqual([]);
   });
 
@@ -672,11 +869,12 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
     const sansId = liesJsonl(jsonlDatei("ohne-id.jsonl", `${JSON.stringify({ statut: "PASS" })}\n${JSON.stringify({ id: "c" })}\n`));
     expect(sansId.fehler).toHaveLength(1);
     expect(sansId.fehler[0]).toMatch(/:1 : ligne sans id/);
-    expect(sansId.zeilen.size).toBe(1);
+    // La ligne qui SURVIT est nommée : c'est « c », celle qui portait un id.
+    expect([...sansId.zeilen.keys()]).toEqual(["c"]);
     // Témoin contraire : un fichier sain n'a aucune faute (fins de ligne Windows comprises).
     const sain = liesJsonl(jsonlDatei("sain.jsonl", `${JSON.stringify({ id: "a" })}\r\n${JSON.stringify({ id: "b" })}\r\n`));
     expect(sain.fehler).toEqual([]);
-    expect(sain.zeilen.size).toBe(2);
+    expect([...sain.zeilen.keys()]).toEqual(["a", "b"]);
   });
 
   it("③ la dernière ligne d'un même id gagne (un jour rejoué réécrit son geste), les autres ids restent", () => {
@@ -911,5 +1109,81 @@ describe("LAUF 4 · comparateur · les fichiers de preuve absents", () => {
     expect(v.summe.OFFEN).toBe(3);
     expect(v.summe.PASS).toBe(0);
     expect(v.gesten.every((z) => z.fehlt === "banc")).toBe(true);
+  });
+});
+
+// ------------------------------------------------------------
+//  LES DOSSIERS P3 : UN ÉCRAN JOIGNABLE N'EST PAS UNE VALEUR RELUE (13.10.2026)
+// ------------------------------------------------------------
+//  La coordination demande de brancher `DOSSIERS/P3-*.json` sur la colonne
+//  ÉCRAN et de chiffrer ce que ça libère. Mesuré sur les trois dossiers du
+//  socle avant d'écrire : 42 écrans, 21 avec `mesuree_a_l_ecran: true`, 18 pas
+//  `fait: true`, 35 des 42 noms d'écran aussi nommés par des gestes, et 96
+//  gestes nommant dans leur `lesen` un écran prouvé ouvert. Mais ZÉRO des 18
+//  pas faits ne porte une ancre qu'un geste nomme : leurs ancres sont celles du
+//  harnais. Et aucun champ, dans aucun des 42 écrans, ne porte une VALEUR
+//  relue : `forme` dit « OUVERT_PAR_LE_PAS », rien ne dit ce qu'on a lu.
+//
+//  Le branchement libère donc ZÉRO PASS, et c'est le chiffre demandé. Accorder
+//  PASS parce qu'un écran s'ouvre fabriquerait exactement les verts que ce banc
+//  a servi à retirer. Ce que la plomberie fait, et qui est utile : elle rend
+//  l'OFFEN instructif en nommant le dossier et l'écran prouvé ouvert, et elle
+//  est prête pour le jour où un dossier portera une valeur.
+describe("LAUF 4 · comparateur · les dossiers P3 de l'écran", () => {
+  const DOSSIERS = join(dirname(fileURLToPath(import.meta.url)), "fixtures", "dossiers");
+
+  it("① il lit les écrans prouvés ouverts et les ancres dont un pas est fait", async () => {
+    const { dossiersP3Lesen } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const t = dossiersP3Lesen(DOSSIERS);
+    expect([...t.keys()].sort()).toEqual(["essai-ecran-non-prouve", "essai-ecran-prouve"]);
+    const prouve = t.get("essai-ecran-prouve");
+    expect(prouve.ouvert).toBe(true);
+    expect(prouve.dossier).toBe("P3-essai.json");
+    // Seules les ancres dont le PAS est fait comptent : « pas-nee » n'y est pas.
+    expect([...prouve.ancres]).toEqual(["essai.ancre-jouee"]);
+    expect(t.get("essai-ecran-non-prouve").ouvert).toBe(false);
+    // Un dossier absent ne fait pas tomber le comparateur.
+    expect(dossiersP3Lesen(join(DOSSIERS, "nulle-part")).size).toBe(0);
+  });
+
+  it("② un écran prouvé ouvert rend l'OFFEN instructif, et n'accorde AUCUN vert", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-prouve", anker: "essai.ancre-jouee" }] };
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] };
+    const z = vergleicheGeste(g, banc, undefined, null, schirme);
+    // LE POINT : toujours OFFEN, jamais PASS. L'écran s'ouvre, personne n'a lu.
+    expect(z.stand).toBe(OFFEN);
+    expect(z.klasse).toBe(null);
+    expect(z.fehlt).toBe("ecran");
+    expect(z.motif).toMatch(/prouvé ouvert/);
+    expect(z.motif).toMatch(/P3-essai\.json/);
+    expect(z.motif).toMatch(/il manque la LECTURE de la valeur/);
+    expect(z.schirmBeleg).toMatchObject({ schirm: "essai-ecran-prouve", ankerFait: true });
+  });
+
+  it("③ un écran NON prouvé laisse le motif d'avant : rien n'est inventé", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-non-prouve", anker: "essai.ancre-jouee" }] };
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] };
+    const z = vergleicheGeste(g, banc, undefined, null, schirme);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.motif).toMatch(/pas de ligne à l'écran/);
+    expect(z.schirmBeleg).toBeUndefined();
+  });
+
+  it("④ une ancre PRÉSENTE mais non jouée se distingue d'une ancre jouée", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-prouve", anker: "essai.ancre-pas-nee" }] };
+    const z = vergleicheGeste(g, { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] }, undefined, null, schirme);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.motif).toMatch(/prouvé ouvert/);
+    expect(z.motif).not.toMatch(/son ancre/);
+    expect(z.schirmBeleg.ankerFait).toBe(false);
   });
 });

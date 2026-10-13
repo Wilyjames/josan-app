@@ -1,0 +1,32 @@
+S2 · W24 · fini (reprise après la relecture de CET du 13.10 — voir ma réponse cross-session pour le point sur praesenzSetzen/praesenzVerlassen/planKonfliktWahlSetzen, déjà corrigés avant cette relecture)
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot.
+
+Chiffres (fenêtre complète, après fusion de claude/active-cet-environment-72cko6 f7ec660eb,
+_outils/regress.mjs, avant=_vide, après=W24) :
+jouables 2751 -> 2772 ; devenus jouables 21 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+ancres.mjs : toutes les ancres se retrouvent dans src/, SAUF une fausse alerte attendue (voir
+planKonfliktWahlSetzen ci-dessous : ce script ne résout pas encore le ${eingabe.x} interpolé que K9 a
+ajouté après son écriture — vérifié à la main, et le juge pruefen.mjs, qui le résout, ne signale rien).
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour les 4 portes écrites.
+
+4 gabarits écrits (12 portes au registre, _registre.txt) :
+- notificationsRepository.markAlleGelesen — bouton "Alle als gelesen markieren" (.nc-alle) sous la cloche (schale-glocke-knopf/panel), NotificationBell.jsx (composant partagé bureau + Mitarbeiter).
+- planungRepository.praesenzSetzen — ouvre le Kasten visé par $eingabe.kasten (filtre .fsearch) ; braucht=["kasten"].
+- planungRepository.praesenzVerlassen — quitter l'écran plan vers datencenter (démontage de l'effet).
+- planungRepository.planKonfliktWahlSetzen — débloqué par l'interpolation K9 (24b210fd1) : plan-konflikt-0-nimm-${eingabe.wahl} résout le bon bouton (meins/server).
+
+REFUSÉ par CET et retiré : planungRepository.writeIndex (rejouait la variante import-kw49 comme une
+« copie de semaine », une autre écriture que celle nommée par le geste) — déplacé en « non », cause (iii).
+
+7 portes non écrites, avec cause (détail dans _registre.txt) :
+- notificationsRepository.sendeAlle, zurueckziehenAlle — (v) aucun appelant écran, uniquement des sentinelles/effets internes.
+- planungRepository.vormerkenWeek — (v) uniquement pagehide/visibilitychange, aucun pas du vocabulaire ne simule une fermeture réelle de page.
+- planungRepository.writeWeek — (iii) piège RÜCKWEG : une variante ok nommant vormerkenWeek porte en fait tor=writeWeek et ne passe pas par "Woche kopieren".
+- planungRepository.writeWeekZusammengefuehrt — (iii+iv) ≥8 familles de gestes à chemins incompatibles ; même la famille dominante exigerait un calcul d'écart de jour depuis eingabe.datum — l'interpolation K9 fait de la substitution, pas de l'arithmétique.
+- planungRepository.writeIndex — (iii) REFUSÉ par CET (voir ci-dessus).
+- dossierRepository.wiederOeffnen (cause ii+iii), weitergeben (cause ii) — eingabe.id vaut littéralement « <id du dossier du fait beleg_fehlt:VT2609-B04> », une valeur de remplacement vérifiée dans le Drehbuch réel, pas un id réel rendu à l'écran.
+
+Doutes principaux (ce qui pourrait cliquer à côté) :
+- praesenzSetzen : pour la variante ok "ohne-r2" (kasten==""), le filtre de recherche reçoit une chaîne vide (aucun filtrage), et le premier Kasten visible est ouvert.
+- planKonfliktWahlSetzen : le `grund` réellement écrit par l'UI est un texte fixe ("meine Eingabe behalten"/l'équivalent serveur), jamais celui du dossier narratif.

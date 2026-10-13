@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen, winterJalonMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -548,6 +548,83 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(w.tage["2027-01-06"].laender).toEqual(["BW", "BY", "ST"]);
     expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
+  });
+
+  it("les sept jours d'hiver ne bougent rien qu'un compteur, et pas un euro", async () => {
+    // 13.10.2026 · LAUF 4 — lecture seule, huit mondes. Dérivé d'avance pour K13 et K11.
+    const w = await winterJalonMessen();
+    expect(w).toEqual(ORAKEL.winterJalon);
+    expect(w.unveraendert.length, "les quatre jours de décembre sont identiques au 16.12").toBe(4);
+    expect(w.geldUnberuehrt, "et aucun euro ne bouge sur les sept").toBe(true);
+    for (const iso of w.veraendert)
+      expect(w.bewegt[iso].map((d) => d.zaehler), `${iso} : seules les Schichten planifiées de 2027 entrent`).toEqual(["schichten"]);
+  }, 900000);
+
+  it("les quatre gestes décrits du sol rendent ce que l'oracle dit, et ne bougent aucun euro", async () => {
+    // 13.10.2026 · LAUF 4 — ce cas ÉCRIT (Abnahmen, relecture, Austritt) : le monde est rebâti après.
+    const b = await beschriebeneGestenMessen(W);
+    expect(b).toEqual(ORAKEL.beschriebeneGesten);
+    // Les trois faits que K5 à K7 doivent savoir avant d'écrire le 15 et le 16.12.
+    expect(b.pforten.schlussrechnung.je.filter((x) => x.ergebnis === "refusé").length,
+      "la relecture du Leistungszeitraum refuse pour sept factures sur huit : leur période commence dans novembre clos").toBe(7);
+    expect(b.pforten.einstellung.spielbarAmBanc, "l'embauche n'a aucune porte : le banc ne peut pas la jouer").toBe(false);
+    expect(b.pforten.austritt.dieFuenfzehnUnberuehrt, "et aucun des quinze n'est touché par l'Austritt").toBe(true);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 600000);
+
+  it("le jalon quotidien complet retombe sur les quatre jalons, et aucun compteur ne décroît", async () => {
+    // 13.10.2026 · LAUF 4 — ce cas rebâtit VINGT ET UN mondes (une quarantaine de secondes) : c'est
+    // le prix de la seule garde qui prouve que la construction du monde est reproductible. Les deux
+    // mesures passent par la même définition mais sur des mondes bâtis séparément ; si un seul
+    // nombre diffère, plus rien de cet oracle ne vaut.
+    const tj = await tagesJalonMessen();
+    expect(tj).toEqual(ORAKEL.tagesJalon);
+    expect(tj.ruecklaeufig, "aucun compteur ne décroît d'un jour au suivant").toEqual([]);
+    for (const j of Object.keys(ORAKEL.jalons).filter((k) => k !== "_"))
+      expect(tj.tage[j], `le jalon du ${j} se retrouve dans la table quotidienne`).toEqual(ORAKEL.jalons[j].welt);
+  }, 900000);
+
+  it("les compteurs des Schulungen et des Bürotage disent juste CHAQUE jour, pas seulement au dernier", () => {
+    // 13.10.2026 · LAUF 4 — lecture pure. Un total juste en fin de fenêtre peut être faux au milieu.
+    const t = tagesZaehlerMessen(W);
+    expect(t).toEqual(ORAKEL.tagesZaehler);
+    expect(t.summe.schulungen, "rien n'est perdu en répartissant par date").toBe(t.summe.schulungenImDepot);
+    expect(t.summe.bueroTage).toBe(t.summe.bueroTageImDepot);
+    expect(t.tage["2026-11-30"].schulungen.kumuliert, "au 30.11 l'écran montre zéro Schulung, pas dix-neuf").toBe(0);
+  });
+
+  it("la semaine de 2027 porte ses vingt Schichten et pas un euro de 2026", async () => {
+    // 13.10.2026 · LAUF 4 — lecture pure : ce cas n'écrit rien et ne rebâtit pas le monde.
+    const w = await woche2027Messen(W);
+    expect(w).toEqual(ORAKEL.woche2027);
+    expect(w.inhalt.schichten, "vingt Schichten planifiées").toBe(20);
+    expect(w.inhalt.durchgefuehrt, "aucune constatée").toBe(0);
+    expect(w.nullEuro.ausDemZustand.brutto, "zéro euro, même en demandant janvier 2027").toBe(0);
+    expect(w.nullEuro.ausDemJahr.neueBaustelleHatZeile, "et aucune ligne de Rentabilität pour le nouveau chantier").toBe(false);
+  }, 300000);
+
+  it("chaque porte qui écrit de l'argent rend, dans le mois clos, ce que l'oracle dit", async () => {
+    // 13.10.2026 · LAUF 4 — ce cas ÉCRIT sur les portes qui n'ont pas de verrou : monde rebâti après.
+    const f = await verriegelungFamilieMessen(W);
+    expect(f).toEqual(ORAKEL.verriegelungFamilie);
+    // Les deux faits que la phase F doit savoir, et que Wilfrid tranchera sur la famille entière.
+    expect(f.klassen.ohneVerriegelung.pforten, "confirmer une Schicht et réécrire une semaine du mois clos passent, écriture prouvée")
+      .toEqual(["bestaetigung", "planung"]);
+    expect(f.summe.nichtBeweisbar, "aucune ligne « accepté sans rien écrire »").toBe(0);
+    expect(f.summe.beidseitigAbgelehnt, "aucun refus qui vaudrait aussi dans le mois ouvert").toBe(0);
+    expect(f.pforten.durchfuehrungMitGrund.imGeschlossenen.ergebnis, "la Durchführung a une porte de service, motivée").toBe("accepté");
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+
+  it("la paie rend une ligne par homme qui travaille, pas une par fiche du staging", async () => {
+    // 13.10.2026 · LAUF 4 — le monde porte 120 fiches, l'écran Lohn ne doit pas en montrer 120.
+    const z = lohnZeilenMessen(W);
+    expect(z).toEqual(ORAKEL.lohnZeilen);
+    expect(z.stammdaten, "120 fiches en Stammdaten").toBe(120);
+    for (const m of MONATE) {
+      expect(z.monate[m].zeilen, `${m} : quinze lignes, pas cent vingt`).toBe(15);
+      expect(z.monate[m].ohneSatz, `${m} : personne sans Stundenlohn dans la paie`).toBe(0);
+    }
   });
 
   it("la décision du 12.10 est tenue : aucun geste d'argent NOUVEAU de K7 ne contredit le sol", () => {

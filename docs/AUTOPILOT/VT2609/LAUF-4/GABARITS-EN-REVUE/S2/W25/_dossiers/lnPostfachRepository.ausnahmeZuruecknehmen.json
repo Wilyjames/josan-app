@@ -1,0 +1,120 @@
+{
+ "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeZuruecknehmen (src/modules/ln/postfachRepository.js:400)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "sid": 7,
+  "von": 7,
+  "grund": 7,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen",
+  "gf: Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen",
+  "lnb: Leistungsnachweise › Postfach › Deckung › Ausnahme nennen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+   "von": "Carla Ihde",
+   "grund": "Nachweis liegt inzwischen vor : Ausnahme entfällt"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le retrait motivé d'une exception (marquée zurueckgenommen, elle reste inscrite) dans state:ln_postfach (lnPostfachRepository.ausnahmeZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|ohne-grund|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.ausnahmeSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

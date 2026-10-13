@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:25.796Z"
+  },
   "tag": "2026-12-05",
-  "erzeugt": "2026-12-05T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:25.743Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-05.jsonl",
@@ -17,21 +24,21 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 107,
+    "A": 94,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 14,
-    "OFFEN": 87
+    "M": 17,
+    "OFFEN": 99
   },
-  "offen": 121,
+  "offen": 111,
   "ohneGeste": [],
   "gesten": [
     {
       "id": "2026-12-05|einsatzleiter|schicht-planen|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M01 B05 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -45,6 +52,7 @@
             "was": "Schicht M01 B05",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -54,7 +62,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M02#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M02 B05 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -68,6 +76,7 @@
             "was": "Schicht M02 B05",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -77,7 +86,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M03 B01 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -91,6 +100,7 @@
             "was": "Schicht M03 B01",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -100,7 +110,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M04#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M04 B07 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -114,6 +124,7 @@
             "was": "Schicht M04 B07",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -123,7 +134,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M05#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M05 B01 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -137,6 +148,7 @@
             "was": "Schicht M05 B01",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -146,7 +158,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M06 B02 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -160,6 +172,7 @@
             "was": "Schicht M06 B02",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -169,7 +182,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M07#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M07 B06 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -183,6 +196,7 @@
             "was": "Schicht M07 B06",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -192,7 +206,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M08 B03 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -206,6 +220,7 @@
             "was": "Schicht M08 B03",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -215,7 +230,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M09 B02 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -229,6 +244,7 @@
             "was": "Schicht M09 B02",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -238,7 +254,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M10#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M10 B03 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -252,6 +268,7 @@
             "was": "Schicht M10 B03",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -261,7 +278,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M11 B03 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -275,6 +292,7 @@
             "was": "Schicht M11 B03",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -284,7 +302,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M12 B04 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -298,6 +316,7 @@
             "was": "Schicht M12 B04",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -307,7 +326,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M13 B04 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -321,6 +340,7 @@
             "was": "Schicht M13 B04",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -330,11 +350,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M01 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 885 → 886 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 885 → 886 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 318 → 319 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 318 → 319 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 885 → 886 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 885 → 886 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -344,6 +364,7 @@
             "was": "Schicht M01",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -353,7 +374,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M14 B06 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -367,6 +388,7 @@
             "was": "Schicht M14 B06",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -392,11 +414,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M02#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M02 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 887 → 888 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 887 → 888 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 320 → 321 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 320 → 321 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 887 → 888 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 887 → 888 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -406,6 +428,7 @@
             "was": "Schicht M02",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -415,7 +438,7 @@
       "id": "2026-12-05|einsatzleiter|schicht-planen|M15#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M15 B06 » : oracle \"06:00-18:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -429,6 +452,7 @@
             "was": "Schicht M15 B06",
             "wert": "06:00-18:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00-18:00"
           }
         ]
@@ -438,11 +462,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M03 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 888 → 889 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 888 → 889 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 321 → 322 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 321 → 322 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 888 → 889 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 888 → 889 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -452,6 +476,7 @@
             "was": "Schicht M03",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -461,11 +486,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M04#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M04 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 889 → 890 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 889 → 890 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 322 → 323 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 322 → 323 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 889 → 890 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 889 → 890 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -475,6 +500,7 @@
             "was": "Schicht M04",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -484,11 +510,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M05#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M05 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 890 → 891 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 890 → 891 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 323 → 324 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 323 → 324 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 890 → 891 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 890 → 891 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -498,6 +524,7 @@
             "was": "Schicht M05",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -507,11 +534,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M06 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 891 → 892 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 891 → 892 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 324 → 325 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 324 → 325 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 891 → 892 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 891 → 892 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -521,6 +548,7 @@
             "was": "Schicht M06",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -528,9 +556,9 @@
     },
     {
       "id": "2026-12-05|fahrgemeinschaft|fg-planen|B01#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Fahrgemeinschaft B01 » : oracle \"2 Personen, F-VT 2601\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Fahrgemeinschaft B01 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -544,20 +572,25 @@
             "was": "Fahrgemeinschaft B01",
             "wert": "2 Personen, F-VT 2601",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "2 Personen, F-VT 2601"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Fahrgemeinschaft B01"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M07#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M07 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 896 → 897 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 896 → 897 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 329 → 330 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 329 → 330 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 896 → 897 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 896 → 897 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -567,6 +600,7 @@
             "was": "Schicht M07",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -576,11 +610,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M08 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 897 → 898 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 897 → 898 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 330 → 331 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 330 → 331 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 897 → 898 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 897 → 898 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -590,6 +624,7 @@
             "was": "Schicht M08",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -597,9 +632,9 @@
     },
     {
       "id": "2026-12-05|fahrgemeinschaft|fg-planen|B02#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Fahrgemeinschaft B02 » : oracle \"2 Personen, MA-VT 2602\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Fahrgemeinschaft B02 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -613,20 +648,25 @@
             "was": "Fahrgemeinschaft B02",
             "wert": "2 Personen, MA-VT 2602",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "2 Personen, MA-VT 2602"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Fahrgemeinschaft B02"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M09 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 902 → 903 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 902 → 903 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 335 → 336 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 335 → 336 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 902 → 903 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 902 → 903 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -636,6 +676,7 @@
             "was": "Schicht M09",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -645,7 +686,7 @@
       "id": "2026-12-05|mitarbeiter|fg-antworten|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« M03 dans la Fahrgemeinschaft B01 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -659,6 +700,7 @@
             "was": "M03 dans la Fahrgemeinschaft B01",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -668,11 +710,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M10#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M10 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 903 → 904 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 903 → 904 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 336 → 337 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 336 → 337 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 903 → 904 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 903 → 904 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -682,6 +724,7 @@
             "was": "Schicht M10",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -689,9 +732,9 @@
     },
     {
       "id": "2026-12-05|mitarbeiter|fg-antworten|M05#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« M05 dans la Fahrgemeinschaft B01 » : oracle \"bestätigt\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « M05 dans la Fahrgemeinschaft B01 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -705,16 +748,21 @@
             "was": "M05 dans la Fahrgemeinschaft B01",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "M05 dans la Fahrgemeinschaft B01"
+      ]
     },
     {
       "id": "2026-12-05|fahrgemeinschaft|fg-planen|B03#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Fahrgemeinschaft B03 » : oracle \"2 Personen, KA-VT 2603\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Fahrgemeinschaft B03 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -728,20 +776,25 @@
             "was": "Fahrgemeinschaft B03",
             "wert": "2 Personen, KA-VT 2603",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "2 Personen, KA-VT 2603"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Fahrgemeinschaft B03"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M11 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 909 → 910 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 909 → 910 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 342 → 343 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 342 → 343 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 909 → 910 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 909 → 910 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -751,6 +804,7 @@
             "was": "Schicht M11",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -760,7 +814,7 @@
       "id": "2026-12-05|mitarbeiter|fg-antworten|M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« M09 dans la Fahrgemeinschaft B02 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -774,6 +828,7 @@
             "was": "M09 dans la Fahrgemeinschaft B02",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -783,11 +838,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M12 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 910 → 911 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 910 → 911 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 343 → 344 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 343 → 344 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 910 → 911 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 910 → 911 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -797,6 +852,7 @@
             "was": "Schicht M12",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -804,9 +860,9 @@
     },
     {
       "id": "2026-12-05|mitarbeiter|fg-antworten|M06#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« M06 dans la Fahrgemeinschaft B02 » : oracle \"bestätigt\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « M06 dans la Fahrgemeinschaft B02 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -820,16 +876,21 @@
             "was": "M06 dans la Fahrgemeinschaft B02",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "M06 dans la Fahrgemeinschaft B02"
+      ]
     },
     {
       "id": "2026-12-05|fahrgemeinschaft|fg-planen|B05#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Fahrgemeinschaft B05 » : oracle \"2 Personen, DA-VT 2605\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Fahrgemeinschaft B05 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -843,20 +904,25 @@
             "was": "Fahrgemeinschaft B05",
             "wert": "2 Personen, DA-VT 2605",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "2 Personen, DA-VT 2605"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Fahrgemeinschaft B05"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M13 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 916 → 917 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 916 → 917 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 349 → 350 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 349 → 350 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 916 → 917 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 916 → 917 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -866,6 +932,7 @@
             "was": "Schicht M13",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -875,7 +942,7 @@
       "id": "2026-12-05|mitarbeiter|fg-antworten|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« M11 dans la Fahrgemeinschaft B03 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -889,6 +956,7 @@
             "was": "M11 dans la Fahrgemeinschaft B03",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -898,11 +966,11 @@
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M14 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 917 → 918 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 917 → 918 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 350 → 351 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 350 → 351 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 917 → 918 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 917 → 918 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -912,6 +980,7 @@
             "was": "Schicht M14",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -919,9 +988,9 @@
     },
     {
       "id": "2026-12-05|mitarbeiter|fg-antworten|M08#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« M08 dans la Fahrgemeinschaft B03 » : oracle \"bestätigt\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « M08 dans la Fahrgemeinschaft B03 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -935,16 +1004,21 @@
             "was": "M08 dans la Fahrgemeinschaft B03",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "M08 dans la Fahrgemeinschaft B03"
+      ]
     },
     {
       "id": "2026-12-05|fahrgemeinschaft|fg-planen|B06#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Fahrgemeinschaft B06 » : oracle \"3 Personen, N-VT 2606\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Fahrgemeinschaft B06 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -958,20 +1032,25 @@
             "was": "Fahrgemeinschaft B06",
             "wert": "3 Personen, N-VT 2606",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "3 Personen, N-VT 2606"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Fahrgemeinschaft B06"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|schicht-bestaetigen|M15#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Schicht M15 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 924 → 925 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 924 → 925 avis)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 357 → 358 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 357 → 358 avis)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 924 → 925 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 924 → 925 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -981,6 +1060,7 @@
             "was": "Schicht M15",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -990,7 +1070,7 @@
       "id": "2026-12-05|mitarbeiter|fg-antworten|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« M01 dans la Fahrgemeinschaft B05 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -1004,6 +1084,7 @@
             "was": "M01 dans la Fahrgemeinschaft B05",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -1011,9 +1092,9 @@
     },
     {
       "id": "2026-12-05|mitarbeiter|fg-antworten|M02#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« M02 dans la Fahrgemeinschaft B05 » : oracle \"bestätigt\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « M02 dans la Fahrgemeinschaft B05 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -1027,16 +1108,21 @@
             "was": "M02 dans la Fahrgemeinschaft B05",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "M02 dans la Fahrgemeinschaft B05"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|fg-antworten|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« M14 dans la Fahrgemeinschaft B06 » : oracle \"bestätigt\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
@@ -1050,6 +1136,7 @@
             "was": "M14 dans la Fahrgemeinschaft B06",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
@@ -1059,11 +1146,11 @@
       "id": "2026-12-05|mitarbeiter|kraftstoff-anfrage|nr24#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Anfrage nr 24 » : oracle \"eingereicht\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 500 € » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 500 € » (états vus : eingereicht))"
+        "motif": "relecture en échec : fuel › Anfragen (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 500 € » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -1073,6 +1160,7 @@
             "was": "Anfrage nr 24",
             "wert": "eingereicht",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "eingereicht"
           }
         ]
@@ -1080,9 +1168,9 @@
     },
     {
       "id": "2026-12-05|mitarbeiter|fg-antworten|M07#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« M07 dans la Fahrgemeinschaft B06 » : oracle \"bestätigt\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « M07 dans la Fahrgemeinschaft B06 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -1096,20 +1184,25 @@
             "was": "M07 dans la Fahrgemeinschaft B06",
             "wert": "bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "M07 dans la Fahrgemeinschaft B06"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|check-in|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M01 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 928 → 929 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 928 → 929 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 361 → 362 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 361 → 362 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 928 → 929 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 928 → 929 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1119,6 +1212,7 @@
             "was": "Check-in M01",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1128,11 +1222,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M02#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M02 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 929 → 930 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 929 → 930 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 362 → 363 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 362 → 363 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 929 → 930 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 929 → 930 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1142,6 +1236,7 @@
             "was": "Check-in M02",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1151,11 +1246,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M03 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 930 → 931 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 930 → 931 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 363 → 364 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 363 → 364 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 930 → 931 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 930 → 931 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1165,6 +1260,7 @@
             "was": "Check-in M03",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1174,11 +1270,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M04#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M04 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 931 → 932 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 931 → 932 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 364 → 365 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 364 → 365 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 931 → 932 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 931 → 932 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1188,6 +1284,7 @@
             "was": "Check-in M04",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1197,11 +1294,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M05#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M05 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 932 → 933 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 932 → 933 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 365 → 366 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 365 → 366 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 932 → 933 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 932 → 933 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1211,6 +1308,7 @@
             "was": "Check-in M05",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1220,11 +1318,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M06 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 933 → 934 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 933 → 934 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 366 → 367 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 366 → 367 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 933 → 934 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 933 → 934 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1234,6 +1332,7 @@
             "was": "Check-in M06",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1243,11 +1342,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M07#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M07 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 934 → 935 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 934 → 935 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 367 → 368 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 367 → 368 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 934 → 935 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 934 → 935 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1257,6 +1356,7 @@
             "was": "Check-in M07",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1266,11 +1366,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M08 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 935 → 936 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 935 → 936 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 368 → 369 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 368 → 369 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 935 → 936 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 935 → 936 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1280,6 +1380,7 @@
             "was": "Check-in M08",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1289,11 +1390,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M09 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 936 → 937 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 936 → 937 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 369 → 370 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 369 → 370 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 936 → 937 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 936 → 937 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1303,6 +1404,7 @@
             "was": "Check-in M09",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1312,11 +1414,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M10#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M10 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 937 → 938 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 937 → 938 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 370 → 371 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 370 → 371 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 937 → 938 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 937 → 938 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1326,6 +1428,7 @@
             "was": "Check-in M10",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1335,11 +1438,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M11 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 938 → 939 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 938 → 939 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 371 → 372 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 371 → 372 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 938 → 939 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 938 → 939 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1349,6 +1452,7 @@
             "was": "Check-in M11",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1358,11 +1462,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M12 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 939 → 940 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 939 → 940 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 372 → 373 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 372 → 373 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 939 → 940 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 939 → 940 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1372,6 +1476,7 @@
             "was": "Check-in M12",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1381,11 +1486,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M13 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 940 → 941 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 940 → 941 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 373 → 374 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 373 → 374 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 940 → 941 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 940 → 941 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1395,6 +1500,7 @@
             "was": "Check-in M13",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1404,11 +1510,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M14 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 941 → 942 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 941 → 942 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 374 → 375 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 374 → 375 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 941 → 942 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 941 → 942 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1418,6 +1524,7 @@
             "was": "Check-in M14",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1427,11 +1534,11 @@
       "id": "2026-12-05|mitarbeiter|check-in|M15#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Check-in M15 » : oracle \"06:00\", banc null",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 942 → 943 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 942 → 943 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 375 → 376 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 375 → 376 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 942 → 943 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 942 → 943 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1441,6 +1548,7 @@
             "was": "Check-in M15",
             "wert": "06:00",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "06:00"
           }
         ]
@@ -1464,6 +1572,7 @@
             "was": "M15 dans la Fahrgemeinschaft B06",
             "wert": "abgesagt, Problem",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "abgesagt, Problem"
           }
         ]
@@ -1473,10 +1582,10 @@
       "id": "2026-12-05|mitarbeiter|tankbeleg-hochladen|nr15#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 15 » de Ioana Dumitru au monde (2 au Leitstand)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 15 » de Ioana Dumitru au monde (0 au Leitstand)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Anfrage « nr 15 » de Ioana Dumitru au monde (2 au Leitstand)"
+        "motif": "aucune Anfrage « nr 15 » de Ioana Dumitru au monde (0 au Leitstand)"
       },
       "ecran": null,
       "orakel": {
@@ -1486,6 +1595,7 @@
             "was": "Beleg nr 15",
             "wert": "300 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "300 €"
           }
         ]
@@ -1495,10 +1605,10 @@
       "id": "2026-12-05|mitarbeiter|tankbeleg-hochladen|nr16#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 16 » de Ioana Dumitru au monde (2 au Leitstand)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 16 » de Ioana Dumitru au monde (0 au Leitstand)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Anfrage « nr 16 » de Ioana Dumitru au monde (2 au Leitstand)"
+        "motif": "aucune Anfrage « nr 16 » de Ioana Dumitru au monde (0 au Leitstand)"
       },
       "ecran": null,
       "orakel": {
@@ -1508,6 +1618,7 @@
             "was": "Beleg nr 16",
             "wert": "300 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "300 €"
           }
         ]
@@ -1531,6 +1642,7 @@
             "was": "Leitstand",
             "wert": "ouvert, onglet Belege",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "ouvert, onglet Belege"
           }
         ]
@@ -1540,10 +1652,10 @@
       "id": "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechtUmschalten » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechtUmschalten » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "« stammdaten.rechtUmschalten » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+        "motif": "« stammdaten.rechtUmschalten » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1553,18 +1665,21 @@
             "was": "Schreibrechte « Kraftstoff »",
             "wert": "Administrator, Geschäftsführung",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Administrator, Geschäftsführung"
           },
           {
             "was": "Cloche dispo:kraftstoff",
             "wert": "Schreibrecht entzogen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Schreibrecht entzogen"
           },
           {
             "was": "Verlauf",
             "wert": "schreibrechte_geaendert",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "schreibrechte_geaendert"
           }
         ]
@@ -1589,6 +1704,7 @@
             "was": "Cloche kritisch dispo:kraftstoff",
             "wert": "Schreibrecht entzogen · Du darfst hier nicht mehr schreiben.",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Schreibrecht entzogen · Du darfst hier nicht mehr schreiben."
           }
         ]
@@ -1598,7 +1714,7 @@
       "id": "2026-12-05|kraftstoff|chat-refus|nr15-M12#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Fil de la transaction nr 15 » : oracle \"aucun message nouveau\", banc null",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben », obtenu « Transaktion nicht gefunden »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
@@ -1612,6 +1728,7 @@
             "was": "Fil de la transaction nr 15",
             "wert": "aucun message nouveau",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucun message nouveau"
           }
         ]
@@ -1621,11 +1738,11 @@
       "id": "2026-12-05|master|verlauf-lesen|recht-kraftstoff#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 149 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+        "motif": "149 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
       },
       "ecran": null,
       "orakel": {
@@ -1635,6 +1752,7 @@
             "was": "Verlauf",
             "wert": "schreibrechte_geaendert (Kraftstoff) puis le refus tracé de la porte chatSenden pour le rôle Kraftstoff",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "schreibrechte_geaendert (Kraftstoff) puis le refus tracé de la porte chatSenden pour le rôle Kraftstoff"
           }
         ]
@@ -1644,10 +1762,10 @@
       "id": "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechteStandard » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.rechteStandard » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "« stammdaten.rechteStandard » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+        "motif": "« stammdaten.rechteStandard » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1657,12 +1775,14 @@
             "was": "Schreibrechte « Kraftstoff »",
             "wert": "Standard : Administrator, Geschäftsführung, Kraftstoff",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Standard : Administrator, Geschäftsführung, Kraftstoff"
           },
           {
             "was": "Cloche dispo:kraftstoff",
             "wert": "Schreibrecht erhalten",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Schreibrecht erhalten"
           }
         ]
@@ -1703,6 +1823,7 @@
             "was": "Cloche dispo:kraftstoff",
             "wert": "Schreibrecht erhalten · Du darfst hier jetzt schreiben. (remplace la cloche du retrait, même id)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Schreibrecht erhalten · Du darfst hier jetzt schreiben. (remplace la cloche du retrait, même id)"
           }
         ]
@@ -1726,10 +1847,14 @@
     },
     {
       "id": "2026-12-05|kraftstoff|chat-senden|nr15-M12#stoerung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Transaktion nicht gefunden)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Transaktion nicht gefunden"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -1738,17 +1863,18 @@
             "was": "Fil de la transaction nr 15",
             "wert": "un message du Kraftstoff",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "un message du Kraftstoff"
           },
           {
             "was": "Cloche de M12",
             "wert": "message du Kraftstoff-Manager",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "message du Kraftstoff-Manager"
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|mitarbeiter|chat-privat|M08#v3",
@@ -1770,11 +1896,11 @@
       "id": "2026-12-05|teamleiter|verlauf-lesen|recht-kraftstoff#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 149 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "500 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
+        "motif": "149 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht, schicht_bestaetigt, bestaetigt)"
       },
       "ecran": null,
       "orakel": {
@@ -1784,6 +1910,7 @@
             "was": "Verlauf",
             "wert": "schreibrechte_geaendert (retour au standard) et le message du Kraftstoff",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "schreibrechte_geaendert (retour au standard) et le message du Kraftstoff"
           }
         ]
@@ -1858,10 +1985,10 @@
       "id": "2026-12-05|kraftstoff|beleg-pruefen|nr19#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 19 » de Jonas Weber au monde (1 au Leitstand)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 19 » de Jonas Weber au monde (0 au Leitstand)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Anfrage « nr 19 » de Jonas Weber au monde (1 au Leitstand)"
+        "motif": "aucune Anfrage « nr 19 » de Jonas Weber au monde (0 au Leitstand)"
       },
       "ecran": null,
       "orakel": {
@@ -1871,15 +1998,17 @@
             "was": "Beleg nr 19",
             "wert": "200 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "200 €"
           },
           {
             "was": "Kosten par la source kraftstoff",
             "wert": "8 400 € à la fin",
             "orakel": "orakel.json#kosten.kraftstoff",
-            "orakelGefunden": false,
-            "orakelWert": null,
-            "soll": "8 400 € à la fin"
+            "orakelDokument": "orakel.json",
+            "orakelGefunden": true,
+            "orakelWert": 8400,
+            "soll": 8400
           }
         ]
       }
@@ -1888,10 +2017,10 @@
       "id": "2026-12-05|kraftstoff|beleg-pruefen|nr22#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 22 » de Kamil Nowak au monde (2 au Leitstand)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 22 » de Kamil Nowak au monde (0 au Leitstand)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Anfrage « nr 22 » de Kamil Nowak au monde (2 au Leitstand)"
+        "motif": "aucune Anfrage « nr 22 » de Kamil Nowak au monde (0 au Leitstand)"
       },
       "ecran": null,
       "orakel": {
@@ -1901,15 +2030,17 @@
             "was": "Beleg nr 22",
             "wert": "250 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "250 €"
           },
           {
             "was": "Kosten par la source kraftstoff",
             "wert": "8 400 € à la fin",
             "orakel": "orakel.json#kosten.kraftstoff",
-            "orakelGefunden": false,
-            "orakelWert": null,
-            "soll": "8 400 € à la fin"
+            "orakelDokument": "orakel.json",
+            "orakelGefunden": true,
+            "orakelWert": 8400,
+            "soll": 8400
           }
         ]
       }
@@ -1918,10 +2049,10 @@
       "id": "2026-12-05|kraftstoff|beleg-pruefen|nr23#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 23 » de Kamil Nowak au monde (2 au Leitstand)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 23 » de Kamil Nowak au monde (0 au Leitstand)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Anfrage « nr 23 » de Kamil Nowak au monde (2 au Leitstand)"
+        "motif": "aucune Anfrage « nr 23 » de Kamil Nowak au monde (0 au Leitstand)"
       },
       "ecran": null,
       "orakel": {
@@ -1931,15 +2062,17 @@
             "was": "Beleg nr 23",
             "wert": "250 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "250 €"
           },
           {
             "was": "Kosten par la source kraftstoff",
             "wert": "8 400 € à la fin",
             "orakel": "orakel.json#kosten.kraftstoff",
-            "orakelGefunden": false,
-            "orakelWert": null,
-            "soll": "8 400 € à la fin"
+            "orakelDokument": "orakel.json",
+            "orakelGefunden": true,
+            "orakelWert": 8400,
+            "soll": 8400
           }
         ]
       }
@@ -1965,14 +2098,18 @@
       "id": "2026-12-05|k10-fahrgemeinschaft-refus-buero#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|kraftstoff|anfrage-freigeben|nr24#v3",
@@ -1991,6 +2128,7 @@
             "was": "Freigegeben nr 24",
             "wert": "500 €",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "500 €"
           }
         ]
@@ -1999,9 +2137,9 @@
     },
     {
       "id": "2026-12-05|verwaltung|au-relance-lesen|M02#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« AU M02 » : oracle \"fehlt, relancée\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « AU M02 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2015,10 +2153,15 @@
             "was": "AU M02",
             "wert": "fehlt, relancée",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "fehlt, relancée"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "AU M02"
+      ]
     },
     {
       "id": "2026-12-05|kraftstoff|anfrage-ablehnen|nr30#v3",
@@ -2038,6 +2181,7 @@
             "was": "Anfrage nr 30",
             "wert": "absente du Leitstand, refus tracé",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "absente du Leitstand, refus tracé"
           }
         ]
@@ -2064,14 +2208,18 @@
       "id": "2026-12-05|k10-verwaltung-refus-berichte-lesen#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : WRONG ACTOR"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-qm-quartal#deckung",
@@ -2108,6 +2256,7 @@
             "was": "écran du Mitarbeiter",
             "wert": "Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen.",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Diese Schicht ist noch NICHT bestätigt — erst bestätigen, dann Kraftstoff anfragen."
           }
         ]
@@ -2115,22 +2264,25 @@
     },
     {
       "id": "2026-12-05|k10-mitarbeiter-refus-material-planungrepository-writeweek#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Même garde planRechtFehler (src/data/repositories/planung.js:583-603, writeWeek à :789), même chemin updateWeek », obtenu « Keine Berechtigung: Rolle „mitarbeiter“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Même garde planRechtFehler (src/data/repositories/planung.js:583-603, writeWeek à :789), même chemin updateWeek », obtenu « Keine Berechtigung: Rolle „mitarbeiter“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|kraftstoff|belege-drei-tage|leitstand#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Belege > 3 Tage » : oracle \"traités, aucun en retard\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Belege > 3 Tage » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2144,10 +2296,15 @@
             "was": "Belege > 3 Tage",
             "wert": "traités, aucun en retard",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "traités, aucun en retard"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Belege > 3 Tage"
+      ]
     },
     {
       "id": "2026-12-05|k10-unterkunft-bilanz#deckung",
@@ -2170,14 +2327,18 @@
       "id": "2026-12-05|k10-projektmanager-refus-ln-anforderung#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|lnb|ln-ablehnen|B05#v3",
@@ -2197,6 +2358,7 @@
             "was": "LN B05 Abschnitt 2",
             "wert": "abgelehnt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "abgelehnt"
           }
         ]
@@ -2223,21 +2385,29 @@
       "id": "2026-12-05|k10-statistiker-refus-lohn-export#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|lnb|ln-neu-hochladen|B05#v3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:ln.undefined.ersetzt : absent → {\"fileId\":null,\"fname\":\"\",\"pruefer\":null,\"quelle\":\"ln_manager\",\"st\":\"hochgeladen) ; IDEMPOTENCE (le geste rejoué change le monde : state:ln.undefined.ersetzt : absent → {\"fileId\":null,\"fname\":\"\",\"pruefer\":null,\"quelle\":\"ln_manager\",\"st\":\"hochgeladen)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:ln.undefined.ersetzt : absent → {\"fileId\":null,\"fname\":\"\",\"pruefer\":null,\"quelle\":\"ln_manager\",\"st\":\"hochgeladen) ; IDEMPOTENCE (le geste rejoué change le monde : state:ln.undefined.ersetzt : absent → {\"fileId\":null,\"fname\":\"\",\"pruefer\":null,\"quelle\":\"ln_manager\",\"st\":\"hochgeladen)"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -2246,11 +2416,11 @@
             "was": "LN B05 Abschnitt 2",
             "wert": "erneut eingereicht",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "erneut eingereicht"
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|lnb|ln-ablehnen-zweimal|B05#v3",
@@ -2270,6 +2440,7 @@
             "was": "LN B05 Abschnitt 2",
             "wert": "abgelehnt (2.)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "abgelehnt (2.)"
           }
         ]
@@ -2310,6 +2481,7 @@
             "was": "AU M02",
             "wert": "nachgereicht",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "nachgereicht"
           }
         ]
@@ -2333,6 +2505,7 @@
             "was": "LN B05",
             "wert": "Sakra angefordert",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Sakra angefordert"
           }
         ]
@@ -2359,14 +2532,35 @@
       "id": "2026-12-05|k10-verwaltung-refus-entscheidung#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-05|k10-einsatzleiter-nichtgetragen-nav-r2#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-qm-verlauf#deckung",
@@ -2387,16 +2581,19 @@
     },
     {
       "id": "2026-12-05|k10-mitarbeiter-refus-profil-notificationsrepository-sende#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|k10-fahrgemeinschaft-todos#deckung",
@@ -2417,26 +2614,26 @@
     },
     {
       "id": "2026-12-05|k10-qm-refus-dateien#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|mitarbeiter|t13-7-mappe-offline|M03#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : le réseau coupé et sa file de reprise n'existent pas dans le monde en mémoire : le banc n'est pas un navigateur",
-      "banc": {
-        "verdict": "NICHT_SPIELBAR",
-        "motif": "le réseau coupé et sa file de reprise n'existent pas dans le monde en mémoire : le banc n'est pas un navigateur"
-      },
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -2445,12 +2642,14 @@
             "was": "hors ligne",
             "wert": "lokal erfasst, nicht bestätigt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "lokal erfasst, nicht bestätigt"
           },
           {
             "was": "retour du réseau",
             "wert": "bestätigt ou conflit nommé",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "bestätigt ou conflit nommé"
           }
         ]
@@ -2461,14 +2660,18 @@
       "id": "2026-12-05|k10-material-refus-postfach-lnpostfachrepository-prioritaetsetzen#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|mitarbeiter|t13-8-service-schreiben|M10#v3",
@@ -2487,6 +2690,7 @@
             "was": "message au Lohn",
             "wert": "gesendet",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "gesendet"
           }
         ]
@@ -2514,14 +2718,18 @@
       "id": "2026-12-05|k10-statistiker-refus-qm-freigabe#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|lohn|t13-8-service-antwort|M10#v3",
@@ -2540,6 +2748,7 @@
             "was": "réponse du Lohn",
             "wert": "lue par M10",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "lue par M10"
           }
         ]
@@ -2548,6 +2757,23 @@
     },
     {
       "id": "2026-12-05|k10-material-konto#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-05|k10-unterkunft-nichtgetragen-experience#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -2584,27 +2810,35 @@
       "id": "2026-12-05|k10-unterkunft-refus-nichtkonformitaet#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-teamleiter-refus-lohn-abzuege#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-statistiker-projekte#deckung",
@@ -2627,27 +2861,33 @@
       "id": "2026-12-05|k10-qm-refus-entscheidung-vorschlag#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-kraftstoff-refus-assistent-planungrepository-writeweekzusammengefue#deckung",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)",
+      "banc": {
+        "verdict": "MONDE",
+        "motif": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|k10-einsatzleiter-fzliste#deckung",
@@ -2670,14 +2910,18 @@
       "id": "2026-12-05|k10-lnb-refus-lohn-abzuege#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-fuhrpark-abweichungen#deckung",
@@ -2698,9 +2942,9 @@
     },
     {
       "id": "2026-12-05|mitarbeiter|ln-unterwegs|uw-r1#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit » : oracle \"lu par l'ancre\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2714,16 +2958,21 @@
             "was": "Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit",
             "wert": "lu par l'ancre",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "lu par l'ancre"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|ln-unterwegs|uw-r2#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« sans copie, « nicht gelesen » avec la cause » : oracle \"lu par l'ancre\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « sans copie, « nicht gelesen » avec la cause » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2737,16 +2986,21 @@
             "was": "sans copie, « nicht gelesen » avec la cause",
             "wert": "lu par l'ancre",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "lu par l'ancre"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "sans copie, « nicht gelesen » avec la cause"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|ln-unterwegs|uw-r3#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert » » : oracle \"lu par l'ancre\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert » » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2760,16 +3014,21 @@
             "was": "Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert »",
             "wert": "lu par l'ancre",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "lu par l'ancre"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert »"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|ln-unterwegs|uw-r4#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Le réseau revient : la signature part par la porte et se confirme » : oracle \"lu par l'ancre\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Le réseau revient : la signature part par la porte et se confirme » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2783,16 +3042,21 @@
             "was": "Le réseau revient : la signature part par la porte et se confirme",
             "wert": "lu par l'ancre",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "lu par l'ancre"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Le réseau revient : la signature part par la porte et se confirme"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|ln-unterwegs|uw-r5#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau » : oracle \"lu par l'ancre\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2806,10 +3070,15 @@
             "was": "Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau",
             "wert": "lu par l'ancre",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "lu par l'ancre"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau"
+      ]
     },
     {
       "id": "2026-12-05|k10-gf-fahrgemeinschaft#deckung",
@@ -2832,14 +3101,18 @@
       "id": "2026-12-05|k10-fahrgemeinschaft-refus-antraege#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-teamleiter-nichtgetragen-cloches#deckung",
@@ -2860,9 +3133,9 @@
     },
     {
       "id": "2026-12-05|mitarbeiter|ln-unterwegs|uw-r6#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« Écarter demande un motif, et le geste revient du panier » : oracle \"lu par l'ancre\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Écarter demande un motif, et le geste revient du panier » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2876,23 +3149,32 @@
             "was": "Écarter demande un motif, et le geste revient du panier",
             "wert": "lu par l'ancre",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "lu par l'ancre"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Écarter demande un motif, et le geste revient du panier"
+      ]
     },
     {
       "id": "2026-12-05|k10-einsatzleiter-refus-nichtkonformitaet-abschluss#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-projektmanager-assistent#deckung",
@@ -2915,14 +3197,18 @@
       "id": "2026-12-05|k10-kraftstoff-refus-fzversicherung-fuhrparkrepository-versicherungloeschen#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|k10-verwaltung-datencenter#deckung",
@@ -2945,20 +3231,24 @@
       "id": "2026-12-05|k10-projektmanager-refus-abschluss#deckung",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|statistiker|jalon-orakel-0512|B05-B07#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle ne porte pas le chemin « orakel.json#vorRechnungen.B05 » cité par « B05 au 05.12 : Kosten sans Rechnung »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « B05 au 05.12 : Kosten sans Rechnung », « Lohn B05 au 05.12 », « B07 au 05.12 : Kosten sans Rechnung », « Lohn B07 au 05.12 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2972,43 +3262,82 @@
             "was": "B05 au 05.12 : Kosten sans Rechnung",
             "wert": "erloesFehlt, aucun déficit artificiel",
             "orakel": "orakel.json#vorRechnungen.B05",
-            "orakelGefunden": false,
-            "orakelWert": null,
-            "soll": "erloesFehlt, aucun déficit artificiel"
+            "orakelDokument": "orakel.json",
+            "orakelGefunden": true,
+            "orakelWert": {
+              "erloes": 0,
+              "erloesFehlt": true,
+              "defizit": false,
+              "lohn": 6932.6,
+              "kosten": 9317.73
+            },
+            "soll": {
+              "erloes": 0,
+              "erloesFehlt": true,
+              "defizit": false,
+              "lohn": 6932.6,
+              "kosten": 9317.73
+            }
           },
           {
             "was": "Lohn B05 au 05.12",
             "wert": 6932.6,
             "orakel": "orakel.json#vorRechnungen.B05.lohn",
-            "orakelGefunden": false,
-            "orakelWert": null,
+            "orakelDokument": "orakel.json",
+            "orakelGefunden": true,
+            "orakelWert": 6932.6,
             "soll": 6932.6
           },
           {
             "was": "B07 au 05.12 : Kosten sans Rechnung",
             "wert": "erloesFehlt, aucun déficit artificiel",
             "orakel": "orakel.json#vorRechnungen.B07",
-            "orakelGefunden": false,
-            "orakelWert": null,
-            "soll": "erloesFehlt, aucun déficit artificiel"
+            "orakelDokument": "orakel.json",
+            "orakelGefunden": true,
+            "orakelWert": {
+              "erloes": 0,
+              "erloesFehlt": true,
+              "defizit": false,
+              "lohn": 6316.56,
+              "kosten": 9716.29
+            },
+            "soll": {
+              "erloes": 0,
+              "erloesFehlt": true,
+              "defizit": false,
+              "lohn": 6316.56,
+              "kosten": 9716.29
+            }
           },
           {
             "was": "Lohn B07 au 05.12",
             "wert": 6316.56,
             "orakel": "orakel.json#vorRechnungen.B07.lohn",
-            "orakelGefunden": false,
-            "orakelWert": null,
+            "orakelDokument": "orakel.json",
+            "orakelGefunden": true,
+            "orakelWert": 6316.56,
             "soll": 6316.56
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "B05 au 05.12 : Kosten sans Rechnung",
+        "Lohn B05 au 05.12",
+        "B07 au 05.12 : Kosten sans Rechnung",
+        "Lohn B07 au 05.12"
+      ]
     },
     {
       "id": "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : verlauf (165 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht)) ; glocke (29 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : verlauf (165 ligne(s) au journal, aucune ne porte « chatindex_repariert » (états vus : zugriff_verweigert, ln_hochgeladen, notenvorschlag_erstellt, checkin_gebucht, empfang_bestaetigt, anfrage_eingereicht)) ; glocke (29 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -3017,23 +3346,24 @@
             "was": "écritures après deux appels en vol",
             "wert": 1,
             "orakel": null,
+            "orakelDokument": null,
             "soll": 1
           },
           {
             "was": "écritures après la répétition du geste",
             "wert": 1,
             "orakel": null,
+            "orakelDokument": null,
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M01#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M01 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M01 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3047,16 +3377,21 @@
             "was": "présence M01",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M01"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M02#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M02 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M02 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3070,16 +3405,21 @@
             "was": "présence M02",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M02"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M03#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M03 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M03 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3093,16 +3433,21 @@
             "was": "présence M03",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M03"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M04#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M04 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M04 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3116,16 +3461,21 @@
             "was": "présence M04",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M04"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M05#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M05 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M05 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3139,16 +3489,21 @@
             "was": "présence M05",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M05"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M06#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M06 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M06 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3162,16 +3517,21 @@
             "was": "présence M06",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M06"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M07#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M07 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M07 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3185,16 +3545,21 @@
             "was": "présence M07",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M07"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M08#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M08 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M08 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3208,16 +3573,21 @@
             "was": "présence M08",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M08"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M09#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M09 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M09 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3231,16 +3601,21 @@
             "was": "présence M09",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M09"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M10#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M10 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M10 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3254,16 +3629,21 @@
             "was": "présence M10",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M10"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M11#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M11 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M11 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3277,16 +3657,21 @@
             "was": "présence M11",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M11"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M12#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M12 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M12 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3300,16 +3685,21 @@
             "was": "présence M12",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M12"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M13#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M13 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M13 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3323,16 +3713,21 @@
             "was": "présence M13",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M13"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M14#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M14 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M14 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3346,16 +3741,21 @@
             "was": "présence M14",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M14"
+      ]
     },
     {
       "id": "2026-12-05|mitarbeiter|feierabend|M15#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "« présence M15 » : oracle \"feierabend\", banc null",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « présence M15 » : ces valeurs se relisent à l'écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3369,30 +3769,42 @@
             "was": "présence M15",
             "wert": "feierabend",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "feierabend"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "présence M15"
+      ]
     },
     {
       "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|lohn|veraltet|chatRepository.abteilungPosteingang#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -3401,37 +3813,51 @@
             "was": "collision du magasin",
             "wert": "Kollision: {key}",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
             "wert": "le fil figure une seule fois dans state:chatindex (écriture du premier onglet) et une seule ligne chatindex_repariert ; l'écriture d'index du second onglet, refusée en Kollision, est avalée par chatIndexEintragen (l.129-132) et la porte rend quand même sa liste, car les candidats se calculent sans l'index ; le passage suivant répare ce qui manquerait encore",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "le fil figure une seule fois dans state:chatindex (écriture du premier onglet) et une seule ligne chatindex_repariert ; l'écriture d'index du second onglet, refusée en Kollision, est avalée par chatIndexEintragen (l.129-132) et la porte rend quand même sa liste, car les candidats se calculent sans l'index ; le passage suivant répare ce qui manquerait encore"
           }
         ]
       },
-      "fehlt": "banc"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-12-05|lohn|ohne-g0|chatRepository.archivieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (29 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : glocke (29 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -3440,11 +3866,11 @@
             "was": "écritures après deux appels en vol",
             "wert": 1,
             "orakel": null,
+            "orakelDokument": null,
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.archivieren#kontrolle",
@@ -3477,12 +3903,14 @@
             "was": "Durchführung M13",
             "wert": "nicht durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "nicht durchgeführt"
           },
           {
             "was": "Klärung",
             "wert": "AH offen",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "AH offen"
           }
         ]
@@ -3492,8 +3920,12 @@
       "id": "2026-12-05|gf|veraltet|chatRepository.archivieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -3502,24 +3934,34 @@
             "was": "collision du magasin",
             "wert": "Kollision: {key}",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
             "wert": "le fil est archivé une seule fois, par Sabine Krug (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "le fil est archivé une seule fois, par Sabine Krug (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
           }
         ]
       },
-      "fehlt": "banc"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Nichtkonformität steht nicht im Register. · unbekannt)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -3528,37 +3970,46 @@
             "was": "écritures après deux appels en vol",
             "wert": 1,
             "orakel": null,
+            "orakelDokument": null,
             "soll": 1
           },
           {
             "was": "écritures après la répétition du geste",
             "wert": 1,
             "orakel": null,
+            "orakelDokument": null,
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Diese Maßnahme ist bereits als erledigt gemeldet. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Diese Maßnahme ist bereits als erledigt gemeldet. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
@@ -3567,24 +4018,28 @@
             "was": "collision du magasin",
             "wert": "Kollision: {key}",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
             "wert": "le registre ne porte qu'une déclaration (celle du premier onglet) ; le rejeu du second après la collision trouve gemeldetAm déjà posé et refuse",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "le registre ne porte qu'une déclaration (celle du premier onglet) ; le rejeu du second après la collision trouve gemeldetAm déjà posé et refuse"
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "le banc ne sait pas jouer ce geste : « rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -3594,78 +4049,93 @@
     },
     {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.bloeckeVerschieben#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M01 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3675,6 +4145,7 @@
             "was": "Durchführung M01",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3682,26 +4153,28 @@
     },
     {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : Chat : l'acteur n'est pas un Mitarbeiter du monde",
+      "banc": {
+        "verdict": "MONDE",
+        "motif": "Chat : l'acteur n'est pas un Mitarbeiter du monde"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M02#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M02 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3711,6 +4184,7 @@
             "was": "Durchführung M02",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3718,26 +4192,28 @@
     },
     {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtZuruecknehmen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : Chat : l'acteur n'est pas un Mitarbeiter du monde",
+      "banc": {
+        "verdict": "MONDE",
+        "motif": "Chat : l'acteur n'est pas un Mitarbeiter du monde"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M03 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3747,6 +4223,7 @@
             "was": "Durchführung M03",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3754,26 +4231,29 @@
     },
     {
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.reaktivieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M04#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M04 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3783,6 +4263,7 @@
             "was": "Durchführung M04",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3792,8 +4273,11 @@
       "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "le banc ne sait pas jouer ce geste : Chat : le geste ne nomme pas la conversation",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Chat : le geste ne nomme pas la conversation"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
@@ -3805,11 +4289,11 @@
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M05#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M05 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3819,6 +4303,7 @@
             "was": "Durchführung M05",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3828,8 +4313,11 @@
       "id": "2026-12-05|master|rechte-rueckgabe|nachrichten|lohn#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "le banc ne sait pas jouer ce geste : « rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -3841,11 +4329,11 @@
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M06 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3855,6 +4343,7 @@
             "was": "Durchführung M06",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3864,24 +4353,28 @@
       "id": "2026-12-05|lohn|ohne-m2|chatRepository.abteilungPosteingang#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M07#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M07 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3891,6 +4384,7 @@
             "was": "Durchführung M07",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3900,24 +4394,28 @@
       "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M08 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3927,6 +4425,7 @@
             "was": "Durchführung M08",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3934,26 +4433,29 @@
     },
     {
       "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Nichtkonformität steht nicht im Register. · unbekannt)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M09 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3963,6 +4465,7 @@
             "was": "Durchführung M09",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -3972,24 +4475,28 @@
       "id": "2026-12-05|lohn|ohne-m2|chatRepository.reaktivieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M10#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M10 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3999,6 +4506,7 @@
             "was": "Durchführung M10",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -4006,26 +4514,29 @@
     },
     {
       "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Diese Nichtkonformität steht nicht im Register. · unbekannt)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Diese Nichtkonformität steht nicht im Register. · unbekannt"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M11 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -4035,6 +4546,7 @@
             "was": "Durchführung M11",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -4042,10 +4554,14 @@
     },
     {
       "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (29 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : glocke (29 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -4054,21 +4570,21 @@
             "was": "écritures après deux appels en vol",
             "wert": 1,
             "orakel": null,
+            "orakelDokument": null,
             "soll": 1
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M12 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -4078,6 +4594,7 @@
             "was": "Durchführung M12",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -4100,11 +4617,11 @@
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M13 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -4114,6 +4631,7 @@
             "was": "Durchführung M13",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -4123,8 +4641,12 @@
       "id": "2026-12-05|gf|veraltet|chatRepository.reaktivieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
@@ -4133,27 +4655,33 @@
             "was": "collision du magasin",
             "wert": "Kollision: {key}",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
             "wert": "le fil est rouvert une seule fois, par Sabine Krug ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "le fil est rouvert une seule fois, par Sabine Krug ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
           }
         ]
       },
-      "fehlt": "banc"
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M14 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -4163,6 +4691,7 @@
             "was": "Durchführung M14",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -4172,24 +4701,28 @@
       "id": "2026-12-05|qm|ohne-grund|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert ; contrôles non jouables au banc : MISSING REASON"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|einsatzleiter|durchfuehrung|M15#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "« Durchführung M15 » : oracle \"durchgeführt\", banc null",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "PASS",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "vert"
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -4199,6 +4732,7 @@
             "was": "Durchführung M15",
             "wert": "durchgeführt",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "durchgeführt"
           }
         ]
@@ -4208,21 +4742,29 @@
       "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "refus",
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Diese Maßnahme ist bereits zurückgezogen. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Diese Maßnahme ist bereits zurückgezogen. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
@@ -4231,53 +4773,61 @@
             "was": "collision du magasin",
             "wert": "Kollision: {key}",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "Kollision: {key}"
           },
           {
             "was": "état final",
             "wert": "la mesure n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "la mesure n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse"
           }
         ]
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|lohn|ohne-r2|chatRepository.archivieren#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Diese Maßnahme ist bereits als erledigt gemeldet. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Diese Maßnahme ist bereits als erledigt gemeldet. », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      },
-      "fehlt": "banc"
+      }
     },
     {
       "id": "2026-12-05|einsatzleiter|samstag-lesen|durchfuehrung#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 »"
+        "motif": "0 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 0 € le 05.12 » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -4287,12 +4837,14 @@
             "was": "Schichten du samedi au sol",
             "wert": "15 posées (la prose dit douze hommes)",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "15 posées (la prose dit douze hommes)"
           },
           {
             "was": "Zuschlag samedi",
             "wert": "aucun",
             "orakel": null,
+            "orakelDokument": null,
             "soll": "aucun"
           }
         ]
