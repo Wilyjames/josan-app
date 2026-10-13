@@ -77,6 +77,23 @@ possibles, et **elles ne se départagent pas au code** :
 2. **la chaîne nomme l'arrivée d'un panneau qui, lui, demande un geste** —
    comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.
 
+> **DÉPARTAGÉ, le 13.10 — c'est l'explication 2, pour quatre sur cinq.**
+> Les arrivées nues sont mesurées : `bericht-leser`, `pflichten-deckung`,
+> `lnw-vorbereitung` et `ma-dokument` rendent leur hôte normalement (117 à 184
+> ancres, aucun voile) et n'y portent **aucune** de leurs ancres de preuve. Il
+> manque donc un pas, et **aucun hôte n'est à corriger** : le registre déclare
+> pour chacun une ancre de PORTE distincte de ses ancres d'écran, dans le
+> fichier `wirt` qu'il nomme. Le pas manquant de chacun est nommé dans
+> [`P3-ARRIVEES-NUES.md`](P3-ARRIVEES-NUES.md). `erfahrung-karte` reste à
+> mesurer : son registre change au commit de M3.
+>
+> Deux lectures de cette page même s'en trouvent corrigées : « aucun geste
+> cliquable dans la chaîne » voulait dire **que l'ancre de la chaîne est un
+> conteneur et que le geste est ailleurs** (un onglet, un bouton de liste) — pas
+> qu'il n'existe pas ; et `ln.lnw-vorbereitung`, que j'avais relevée comme
+> n'existant « que comme prop », est bien un `data-anker` à l'exécution, rendu
+> par `Sec`.
+
 **Le départage est bon marché** : il suffit, pour chacun, de mesurer les ancres
 de preuve **à l'arrivée nue sur son hôte**, sans jouer la chaîne. C'est une
 seule page par écran, et cela tranche entre « déjà là » et « il manque un pas ».
