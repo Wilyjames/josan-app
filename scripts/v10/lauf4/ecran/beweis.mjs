@@ -97,6 +97,7 @@ export function beweisZeile(g, r) {
     // LA VALEUR RELUE sous le `was` du geste, et `ergebnis` le verdict mesuré.
     // Sans ces deux clefs, une preuve complète reste invisible à la colonne
     // écran (vergleich.mjs:177 et 189).
+    aufruf: aufrufVon(g, r),
     werte: werteVonGelesen(g, r.gelesen || []),
     werteOffen: werteOffenVonGelesen(g, r.gelesen || []),
     ...ergebnisVon(r),
@@ -188,6 +189,49 @@ export function ergebnisVon(r) {
   else if (r && r.statut === "PASS") out.ergebnis = "ok";
   else out.ergebnis = null;
   if (basis && basis.verweigert !== undefined) out.basis = { ergebnis: mot(basis.verweigert), art: basis.art ?? null, motif: basis.motif ?? null };
+  return out;
+}
+
+/**
+ * COMMENT LA PORTE A ÉTÉ ATTEINTE, écrit dans la preuve. Demandé par la
+ * coordination le 13.10, après le défaut de l'adaptateur du banc : une porte
+ * sans entrée dédiée dans `AUFRUFER` et dont un paramètre est déstructuré
+ * reçoit UN SEUL OBJET FUSIONNÉ, et son refus n'a alors rien à voir avec le
+ * droit. Ce défaut a pu être reconnu SANS DEVINER parce que la preuve du banc
+ * porte `aufruf.modus` : 449 « objet » sur un seul jour.
+ *
+ * L'EXÉCUTEUR D'ÉCRAN N'A PAS CE DÉFAUT, et pas parce qu'il est prudent :
+ * parce qu'il ne construit AUCUN argument de porte. Il clique, il remplit, il
+ * lit ; c'est l'app qui appelle sa porte avec ce qu'elle a dans ses propres
+ * champs. Il n'importe rien de `banc/`, et de `src/` il ne prend que trois
+ * déclarations pures (l'adresse, l'environnement, la table des commandes).
+ *
+ * MAIS LA RÈGLE VAUT QUAND MÊME, et c'est celle du bloc `herkunft` étendue à
+ * l'appel : ce qui a agi sur le verdict doit être lisible dans le verdict. La
+ * preuve d'écran dit donc par quel CHEMIN elle a atteint la porte :
+ *   · `interface`  : des pas joués dans l'app, et `quelle` dit d'où ils
+ *     viennent (le geste, un gabarit de famille, le gabarit d'une porte) ;
+ *   · `basis-rest` / `basis-rpc` : l'essai interdit par la base, le seul
+ *     chemin où CE lot construit une requête, et `pruefeBasis` la refuse
+ *     avant l'envoi si la table, la méthode ou le filtre manquent ;
+ *   · `lecture`    : aucune porte appelée, le geste ne fait que relire ;
+ *   · `aucun`      : rien n'a été joué (geste écarté, compte d'une autre
+ *     machine, dépendance non verte).
+ * PURE.
+ */
+export function aufrufVon(g, r) {
+  const basis = r && r.verbot && r.verbot.basis;
+  const art = basis && basis.art ? String(basis.art) : null;
+  const out = { modus: "aucun", quelle: r && r.quelle ? String(r.quelle) : null };
+  if (r && r.anker) out.anker = String(r.anker);
+  if (basis && basis.art !== "trocken") {
+    const b = (g && g.eingabe && g.eingabe.basis) || {};
+    out.modus = b.art === "rpc" ? "basis-rpc" : "basis-rest";
+    out.basisArt = art;
+    return out;
+  }
+  if (r && r.gespielt) { out.modus = "interface"; return out; }
+  if (g && (g.tor === null || g.tor === undefined)) { out.modus = "lecture"; return out; }
   return out;
 }
 
