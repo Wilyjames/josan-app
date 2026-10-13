@@ -826,6 +826,24 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "④ aucun geste cliquable dans la chaine",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (lnw.schirm, lnw.wahl, lnw.leer, lnw.leitfaden) presente des l arrivee NUE sur « ln », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil master, arriver sur « ln » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -2567,6 +2585,24 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "② + ④ `gf-bericht-leser` est un <div>, et rien de cliquable",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (bericht-leser, bericht-leser-kopf, bericht-leser-status, bericht-leser-fakten) presente des l arrivee NUE sur « berichte », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil master, arriver sur « berichte » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -4423,6 +4459,24 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "② + ④ `ma-dokument-tor` est un <div>, et rien de cliquable",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (ma-dokument, ma-dokument-zurueck, ma-dokument-ungelesen, ma-dokument-weg) presente des l arrivee NUE sur « ma », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil p-vt2609-m01, arriver sur « ma » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -4556,6 +4610,24 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "② + ④ `pflichten.wirt` est un <div>, et rien de cliquable",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (pflichten.deckung, pflichten.kopf, pflichten.liste, pflichten.grenzen) presente des l arrivee NUE sur « dokumente », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil master, arriver sur « dokumente » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -4733,6 +4805,24 @@
      "vers": "master",
      "motif": "decision de la coordination : « erfahrung-karte SE MESURE SOUS MASTER ». La regle « LN seul » reste une regle de CONTENU — la preuve vit a la preparation LN — et elle porte desormais son exception de PROFIL.",
      "lu_comme_non_porte_au_train_15": "le relevé a lu « hote = ln » et en a conclu que la correction manquait. L hote « ln » est JUSTE : la preuve vit a la preparation LN, et la regle « LN seul » est une regle de CONTENU. Ce qui change est le PROFIL, et il est porte : master, parce que einsatzleiter n a PAS « ln » dans ses 35 vues (ansichtenVon, execute)."
+    },
+    "departage_a_faire": {
+     "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "ce_que_l_audit_lit": "② + ④ `erfahrung.wirt` est un <div>, et rien de cliquable",
+     "pourquoi_le_code_ne_tranche_pas": "sa chaine ne contient aucun geste, et cela peut vouloir dire DEUX choses opposees. Le code ne les departage pas ; une seule mesure le fait.",
+     "hypothese_1": {
+      "quoi": "la chaine est JUSTE et l ecran s ouvre A L ARRIVEE, comme les seize que l audit a signales a tort — une ancre de vue qui ne se clique pas est le DESSIN, la navigation ETANT l ouverture.",
+      "ce_que_la_mesure_montrerait": "au moins une de ses ancres propres (erfahrung.karte, erfahrung.ungelesen, erfahrung.statistik, erfahrung.statistik-aussage) presente des l arrivee NUE sur « ln », sans aucun pas joue",
+      "alors": "forme OUVERTE_A_L_ARRIVEE, chaine inchangee, et son echec actuel vient d AILLEURS : l hote, le monde, un voile, le profil."
+     },
+     "hypothese_2": {
+      "quoi": "la chaine nomme l ARRIVEE d un panneau qui, lui, demande un geste — comme `sd-nachweis` ou `assistent.faden`. Alors il manque un pas.",
+      "ce_que_la_mesure_montrerait": "aucune de ses ancres propres a l arrivee nue",
+      "alors": "chercher le pas DANS LE CODE autour du montage du panneau, et ne le nommer qu une fois trouve. Pas de pas invente : c est ce qui m a coute baustellen-checkliste, dont le pas nomme n existait que si plusieurs A-Nummer."
+     },
+     "la_mesure_a_faire": "une page, profil master, arriver sur « ln » et NE RIEN JOUER : relever lesquelles des ancres propres sont la. C est tout."
     }
    },
    "mon_hypothese_12_10": {
@@ -6146,6 +6236,14 @@
     "un_appel": "dokument-ansicht (phaseCOeffnen), baustellen-checkliste (phaseCOeffnen)"
    },
    "ou_est_le_blocage": "PAS dans un manque d ancres : tous les seconds pas identifies ont deja la leur (wochenplan.zelle.zusatz.detail, akte.checkliste-oeffnen, phasec.anr-waehlen), et les cas sans geste ne seraient pas reparables par une ancre. Le blocage est le manque d EXACTITUDE DES CHAINES, donc il se repare au registre et K16 n a rien a poser pour ce lot."
+  },
+  "un_critere_statique_se_croise": {
+   "d_ou": "RAPPORTS/P3-AUDIT-DES-42-CHAINES.md, commit 4ad508ec8 — les 42 chaines passees a la grille des quatre formes, sans navigateur",
+   "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+   "le": "2026-10-13",
+   "loi": "UN CRITERE STATIQUE SUR UNE APP VIVANTE SE CROISE, IL NE SE PUBLIE PAS SEUL. Un conteneur nomme dans une chaine est tantot le DESSIN et tantot l ERREUR, et seul le croisement avec ce qui est deja PROUVE le dit.",
+   "le_chiffre_qui_l_a_montree": "l audit statique criait au defaut sur 27 chaines sur 42 ; SEIZE des signalees sont prouvees. Publie seul, ce 27 m aurait envoye reecrire la moitie de mon registre pour rien — et la fenetre a eu raison de ne pas me le livrer brut.",
+   "pour_mon_juge": "c est pourquoi ANCRE_HORS_REGISTRE et les autres constats de mon juge sortent en A_LIRE et non en DIVERGENT : un constat statique propose, il ne condamne pas."
   }
  }
 }
