@@ -1,0 +1,115 @@
+{
+ "tor": "kanalRepository.pinnen",
+ "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.pinnen (src/modules/ln/kanalRepository.js:64)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "on": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: ln",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "qm: ln",
+  "gf: ln",
+  "einsatzleiter: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "{id du message posté par kanalRepository.senden}",
+   "on": true,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:sakrakanal"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la marque gepinnt d'un message du fil Sakra-Kanal (annonce de la direction) dans state:sakrakanal (kanalRepository.pinnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|passage|kanalRepository.pinnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "on",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|kanalRepository.pinnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "on",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|kanalRepository.pinnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "on",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "on",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|ohne-r2|kanalRepository.pinnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "on"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.pinnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "on",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

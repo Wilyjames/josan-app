@@ -1,0 +1,272 @@
+{
+ "tor": "klaerungRepository.abschliessen",
+ "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:129)",
+ "gestenSansRecette": 15,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "entscheidung": 7,
+  "akteur": 7,
+  "basis": 12,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "qm: ln",
+  "gf: ln",
+  "statistiker: lage",
+  "fahrgemeinschaft: lage",
+  "projektmanager: lage",
+  "einsatzleiter: lage",
+  "teamleiter: ln",
+  "unterkunft: lage",
+  "verwaltung: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "id": "{id de la Klärung posée par klaerungRepository.fragen}",
+   "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
+   "akteur": "Carla Ihde",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la décision finale du LN-Management qui clôt une Klärung (entscheidung, statut abgeschlossen) dans state:lnklaerung ; signature abschliessen(id, entscheidung, akteur) (klaerungRepository.abschliessen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lnb|passage|klaerungRepository.abschliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|klaerungRepository.abschliessen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|klaerungRepository.abschliessen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|ohne-r2|klaerungRepository.abschliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|rueckweg|klaerungRepository.fragen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-27|k10-qm-refus-ln#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnb-klaerung-reponse-cloture"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-statistiker-refus-ln#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnb-klaerung-reponse-cloture"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|klaerungRepository.abschliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-fahrgemeinschaft-refus-ln#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnb-klaerung-reponse-cloture"
+   ]
+  },
+  {
+   "id": "2026-12-04|k10-projektmanager-refus-ln#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnb-klaerung-reponse-cloture"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|klaerungRepository.abschliessen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entscheidung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-einsatzleiter-refus-ln#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnb-klaerung-reponse-cloture"
+   ]
+  },
+  {
+   "id": "2026-12-07|k10-teamleiter-refus-ln#deckung",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnb-klaerung-reponse-cloture"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-unterkunft-refus-ln#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnb-klaerung-reponse-cloture"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-verwaltung-refus-ln#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnb-klaerung-reponse-cloture"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lnb|funktion|lnb-klaerung-reponse-cloture#v3",
+   "rezept": {
+    "familie": "be/lnb-2.mjs",
+    "anker": [
+     "lnb-klaerung-reponse-cloture"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Klärung › Lire la réponse et clore par une décision"
+   }
+  },
+  {
+   "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-09#woche3",
+   "rezept": {
+    "familie": "klaerung-abschliessen",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-klaerung-reponse-cloture"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-klaerung-reponse-cloture de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "lnb-klaerung-reponse-cloture"
+    ]
+   },
+   "eingabe": {
+    "entscheidung": "LN übernimmt die Stunden des 09.12 ohne Korrektur"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Klärung › Lire la réponse et clore par une décision",
+   "input": "Réponse reçue : cloche dispo:lnb , typ ln_klaerung , ziel {view:\"ln\", weekTag,bi,tag} (klaerung.js:108-111) — CETTE fois, la cloche mène bien vers l'…",
+   "anker": "lnb-klaerung-reponse-cloture",
+   "szenario": "BE|lnb|lnb-klaerung-reponse-cloture"
+  }
+ ]
+}
