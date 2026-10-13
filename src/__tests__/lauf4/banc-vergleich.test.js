@@ -25,7 +25,8 @@
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, statSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
@@ -1108,5 +1109,81 @@ describe("LAUF 4 · comparateur · les fichiers de preuve absents", () => {
     expect(v.summe.OFFEN).toBe(3);
     expect(v.summe.PASS).toBe(0);
     expect(v.gesten.every((z) => z.fehlt === "banc")).toBe(true);
+  });
+});
+
+// ------------------------------------------------------------
+//  LES DOSSIERS P3 : UN ÉCRAN JOIGNABLE N'EST PAS UNE VALEUR RELUE (13.10.2026)
+// ------------------------------------------------------------
+//  La coordination demande de brancher `DOSSIERS/P3-*.json` sur la colonne
+//  ÉCRAN et de chiffrer ce que ça libère. Mesuré sur les trois dossiers du
+//  socle avant d'écrire : 42 écrans, 21 avec `mesuree_a_l_ecran: true`, 18 pas
+//  `fait: true`, 35 des 42 noms d'écran aussi nommés par des gestes, et 96
+//  gestes nommant dans leur `lesen` un écran prouvé ouvert. Mais ZÉRO des 18
+//  pas faits ne porte une ancre qu'un geste nomme : leurs ancres sont celles du
+//  harnais. Et aucun champ, dans aucun des 42 écrans, ne porte une VALEUR
+//  relue : `forme` dit « OUVERT_PAR_LE_PAS », rien ne dit ce qu'on a lu.
+//
+//  Le branchement libère donc ZÉRO PASS, et c'est le chiffre demandé. Accorder
+//  PASS parce qu'un écran s'ouvre fabriquerait exactement les verts que ce banc
+//  a servi à retirer. Ce que la plomberie fait, et qui est utile : elle rend
+//  l'OFFEN instructif en nommant le dossier et l'écran prouvé ouvert, et elle
+//  est prête pour le jour où un dossier portera une valeur.
+describe("LAUF 4 · comparateur · les dossiers P3 de l'écran", () => {
+  const DOSSIERS = join(dirname(fileURLToPath(import.meta.url)), "fixtures", "dossiers");
+
+  it("① il lit les écrans prouvés ouverts et les ancres dont un pas est fait", async () => {
+    const { dossiersP3Lesen } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const t = dossiersP3Lesen(DOSSIERS);
+    expect([...t.keys()].sort()).toEqual(["essai-ecran-non-prouve", "essai-ecran-prouve"]);
+    const prouve = t.get("essai-ecran-prouve");
+    expect(prouve.ouvert).toBe(true);
+    expect(prouve.dossier).toBe("P3-essai.json");
+    // Seules les ancres dont le PAS est fait comptent : « pas-nee » n'y est pas.
+    expect([...prouve.ancres]).toEqual(["essai.ancre-jouee"]);
+    expect(t.get("essai-ecran-non-prouve").ouvert).toBe(false);
+    // Un dossier absent ne fait pas tomber le comparateur.
+    expect(dossiersP3Lesen(join(DOSSIERS, "nulle-part")).size).toBe(0);
+  });
+
+  it("② un écran prouvé ouvert rend l'OFFEN instructif, et n'accorde AUCUN vert", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-prouve", anker: "essai.ancre-jouee" }] };
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] };
+    const z = vergleicheGeste(g, banc, undefined, null, schirme);
+    // LE POINT : toujours OFFEN, jamais PASS. L'écran s'ouvre, personne n'a lu.
+    expect(z.stand).toBe(OFFEN);
+    expect(z.klasse).toBe(null);
+    expect(z.fehlt).toBe("ecran");
+    expect(z.motif).toMatch(/prouvé ouvert/);
+    expect(z.motif).toMatch(/P3-essai\.json/);
+    expect(z.motif).toMatch(/il manque la LECTURE de la valeur/);
+    expect(z.schirmBeleg).toMatchObject({ schirm: "essai-ecran-prouve", ankerFait: true });
+  });
+
+  it("③ un écran NON prouvé laisse le motif d'avant : rien n'est inventé", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-non-prouve", anker: "essai.ancre-jouee" }] };
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] };
+    const z = vergleicheGeste(g, banc, undefined, null, schirme);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.motif).toMatch(/pas de ligne à l'écran/);
+    expect(z.schirmBeleg).toBeUndefined();
+  });
+
+  it("④ une ancre PRÉSENTE mais non jouée se distingue d'une ancre jouée", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-prouve", anker: "essai.ancre-pas-nee" }] };
+    const z = vergleicheGeste(g, { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] }, undefined, null, schirme);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.motif).toMatch(/prouvé ouvert/);
+    expect(z.motif).not.toMatch(/son ancre/);
+    expect(z.schirmBeleg.ankerFait).toBe(false);
   });
 });

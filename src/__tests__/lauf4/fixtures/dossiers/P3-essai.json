@@ -1,0 +1,36 @@
+{
+  "porte_3": {
+    "hash_joue": "essai",
+    "profil": "einsatzleiter",
+    "paquet_servi": { "serveur_lance_comment": "essai du banc K2 : aucun serveur, aucun navigateur" }
+  },
+  "schirme": [
+    {
+      "id": "essai-ecran-prouve",
+      "ouverture": {
+        "hote": "plan",
+        "mesuree_a_l_ecran": true,
+        "forme": "OUVERT_PAR_LE_PAS",
+        "nouvelles": ["essai-ecran-prouve"],
+        "preuve": [
+          { "porte": 1, "pas": [
+            { "anker": "essai.ancre-jouee", "present": true, "balise": "button", "fait": true },
+            { "anker": "essai.ancre-pas-nee", "present": false, "balise": null, "fait": false, "constat": "PAS_ENCORE_NEE" }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "essai-ecran-non-prouve",
+      "ouverture": {
+        "hote": "plan",
+        "mesuree_a_l_ecran": false,
+        "forme": null,
+        "preuve": [
+          { "porte": 1, "pas": [{ "anker": "essai.ancre-jouee", "present": false, "fait": false }] }
+        ],
+        "cause_si_echec": "PORTE_PAS_NEE"
+      }
+    }
+  ]
+}
