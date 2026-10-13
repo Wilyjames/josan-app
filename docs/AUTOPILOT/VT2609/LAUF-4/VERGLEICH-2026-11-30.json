@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-30",
-  "erzeugt": "2026-11-30T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:31:44.548Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-11-30.jsonl",
@@ -3329,7 +3329,7 @@
       "id": "2026-11-30|unterkunft|funktion|ue-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « unterkunft-entscheidung » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3340,7 +3340,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "unterkunft-entscheidung",
+        "anker": "ue-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-30|fahrgemeinschaft|funktion|fg-nicht-optimiert#v3",
@@ -3607,7 +3613,7 @@
       "id": "2026-11-30|master|funktion|bilanz-listen-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « bilanz-listen » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3618,7 +3624,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "bilanz-listen",
+        "anker": "bilanz-listen-r1",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-30|gf|funktion|chefin-fuel-annehmen#v3",
@@ -3725,7 +3737,7 @@
       "id": "2026-11-30|kraftstoff|funktion|kfv-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « kraftstoff-verbrauch-woche » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3736,7 +3748,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "kraftstoff-verbrauch-woche",
+        "anker": "kfv-r1",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-anlegen#v3",
@@ -3909,7 +3927,7 @@
       "id": "2026-11-30|kraftstoff|funktion|kfv-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « kraftstoff-verbrauch-woche » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3920,7 +3938,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "kraftstoff-verbrauch-woche",
+        "anker": "kfv-r2",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-beenden#v3",

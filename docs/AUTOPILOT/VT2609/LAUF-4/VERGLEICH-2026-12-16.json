@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-16",
-  "erzeugt": "2026-12-16T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:31:48.384Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-16.jsonl",
@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 21,
+    "A": 29,
     "B": 0,
     "C": 0,
-    "I": 22,
-    "M": 54,
+    "I": 1,
+    "M": 67,
     "OFFEN": 36
   },
   "offen": 97,
@@ -62,11 +62,11 @@
       "id": "2026-12-16|master|lage|briefing#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 509 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 77 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 649 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "509 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 77 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
+        "motif": "649 ligne(s) au cloche, aucune ne porte « briefing affiché avant toute question » (états vus : ungelesen, gelesen) ; 88 ligne(s) au cloche, aucune ne porte « mêmes nombres sous la Geschäftsführung » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -124,11 +124,11 @@
       "id": "2026-12-16|mitarbeiter|urlaub-antrag|M14#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (4 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : genehmigt, beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « demande à décider » (états vus : genehmigt, beantragt)) ; abwesenheiten (statut lu « beantragt », attendu « Urlaub M14 beantragt ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « compte de M14 encore inchangé »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « demande à décider » (états vus : beantragt)) ; abwesenheiten (statut lu « beantragt », attendu « Urlaub M14 beantragt ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « compte de M14 encore inchangé »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:antr (4 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : genehmigt, beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « demande à décider » (états vus : genehmigt, beantragt)) ; abwesenheiten (statut lu « beantragt », attendu « Urlaub M14 beantragt ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « compte de M14 encore inchangé »)"
+        "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « demande à décider » (états vus : beantragt)) ; abwesenheiten (statut lu « beantragt », attendu « Urlaub M14 beantragt ») ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « compte de M14 encore inchangé »)"
       },
       "ecran": null,
       "orakel": {
@@ -148,11 +148,11 @@
       "id": "2026-12-16|fuhrpark|fahrzeuge|KA-VT2603#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 en service sur B08 » (états vus : verfuegbar) ; 9 ligne(s) au registre des affectations, aucune ne porte « période B08 ouverte depuis le 14.12 » (états vus : aktiv, beendet) ; 10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 disponible pour B08 » (états vus : verfuegbar) ; 10 ligne(s) au parc des véhicules, aucune ne porte « lecture seule » (états vus : verfuegbar)",
+      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 en service sur B08 » (états vus : verfuegbar) ; 0 ligne(s) au registre des affectations, aucune ne porte « période B08 ouverte depuis le 14.12 » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « 180 € » (aucun montant sur ces lignes) ; 10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 disponible pour B08 » (états vus : verfuegbar) ; 10 ligne(s) au parc des véhicules, aucune ne porte « lecture seule » (états vus : verfuegbar)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 en service sur B08 » (états vus : verfuegbar) ; 9 ligne(s) au registre des affectations, aucune ne porte « période B08 ouverte depuis le 14.12 » (états vus : aktiv, beendet) ; 10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 disponible pour B08 » (états vus : verfuegbar) ; 10 ligne(s) au parc des véhicules, aucune ne porte « lecture seule » (états vus : verfuegbar)"
+        "motif": "10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 en service sur B08 » (états vus : verfuegbar) ; 0 ligne(s) au registre des affectations, aucune ne porte « période B08 ouverte depuis le 14.12 » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « 180 € » (aucun montant sur ces lignes) ; 10 ligne(s) au parc des véhicules, aucune ne porte « KA-VT 2603 disponible pour B08 » (états vus : verfuegbar) ; 10 ligne(s) au parc des véhicules, aucune ne porte « lecture seule » (états vus : verfuegbar)"
       },
       "ecran": null,
       "orakel": {
@@ -215,13 +215,13 @@
     },
     {
       "id": "2026-12-16|gf|cockpit|gleiche-fakten#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au cockpit de la GF, aucune ne porte « 30 600 € » (aucun montant sur ces lignes) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « B08 seul chantier actif » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Nadia Schäfer présente depuis le 14.12, U310 Person B sortie le 14.12 » (états vus : neu, offen) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "5 ligne(s) au cockpit de la GF, aucune ne porte « 30 600 € » (aucun montant sur ces lignes) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « B08 seul chantier actif » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Nadia Schäfer présente depuis le 14.12, U310 Person B sortie le 14.12 » (états vus : neu, offen) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -293,11 +293,11 @@
       "id": "2026-12-16|material|lage|B08-B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 35 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces unterwegs sur B08 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 11 ligne(s) au journal du suivi QR, aucune ne porte « aucun mouvement neuf depuis le 14.12 » (états vus : ausgabe, verlust, schaden, rueckgabe) ; 11 ligne(s) au journal du suivi QR, aucune ne porte « retour de B08 attendu le 18.12 » (états vus : ausgabe, verlust, schaden, rueckgabe) ; 35 ligne(s) au inventaire du matériel, aucune ne porte « M09 : 8 pièces réservées au Kasten du 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)",
+      "motif": "le monde ne porte pas l'objet du geste : 35 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces unterwegs sur B08 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « aucun mouvement neuf depuis le 14.12 » ; 0 ligne(s) au journal du suivi QR, aucune ne porte « retour de B08 attendu le 18.12 » ; 35 ligne(s) au inventaire du matériel, aucune ne porte « M09 : 8 pièces réservées au Kasten du 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "35 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces unterwegs sur B08 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 11 ligne(s) au journal du suivi QR, aucune ne porte « aucun mouvement neuf depuis le 14.12 » (états vus : ausgabe, verlust, schaden, rueckgabe) ; 11 ligne(s) au journal du suivi QR, aucune ne porte « retour de B08 attendu le 18.12 » (états vus : ausgabe, verlust, schaden, rueckgabe) ; 35 ligne(s) au inventaire du matériel, aucune ne porte « M09 : 8 pièces réservées au Kasten du 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
+        "motif": "35 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces unterwegs sur B08 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 0 ligne(s) au journal du suivi QR, aucune ne porte « aucun mouvement neuf depuis le 14.12 » ; 0 ligne(s) au journal du suivi QR, aucune ne porte « retour de B08 attendu le 18.12 » ; 35 ligne(s) au inventaire du matériel, aucune ne porte « M09 : 8 pièces réservées au Kasten du 04.01 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
       },
       "ecran": null,
       "orakel": {
@@ -329,13 +329,13 @@
     },
     {
       "id": "2026-12-16|lohn|pruefassistent|2026-12#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « trois points, chacun avec son geste » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « causes nommées » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « lecture seule »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « trois points, chacun avec son geste » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « causes nommées » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « lecture seule »"
       },
       "ecran": null,
       "orakel": {
@@ -369,11 +369,11 @@
       "id": "2026-12-16|statistiker|kostenzuordnung-oeffnen|leasing-B03#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (aucun montant sur ces lignes)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (aucun montant sur ces lignes)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (aucun montant sur ces lignes)"
+        "motif": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « 300,00 € → B03 » (aucun montant sur ces lignes)"
       },
       "ecran": null,
       "orakel": {
@@ -515,11 +515,11 @@
       "id": "2026-12-16|statistiker|glocke-entzogen|kosten#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Schreibrecht entzogen » (états vus : abgelehnt)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Schreibrecht entzogen »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Schreibrecht entzogen » (états vus : abgelehnt)"
+        "motif": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Schreibrecht entzogen »"
       },
       "ecran": null,
       "orakel": {
@@ -562,11 +562,11 @@
       "id": "2026-12-16|teamleiter|ueberwachung|M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au tableau de surveillance, aucune ne porte « avancée lisible par Abteilung » (états vus : offen, erledigt) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « statut de chaque tâche » (états vus : offen, erledigt) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « même liste » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au tableau de surveillance, aucune ne porte « avancée lisible par Abteilung » (états vus : offen, erledigt) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « statut de chaque tâche » (états vus : offen, erledigt) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « même liste » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "9 ligne(s) au tableau de surveillance, aucune ne porte « avancée lisible par Abteilung » (états vus : offen, erledigt) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « statut de chaque tâche » (états vus : offen, erledigt) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « même liste » (états vus : offen, erledigt)"
+        "motif": "5 ligne(s) au tableau de surveillance, aucune ne porte « avancée lisible par Abteilung » (états vus : offen, erledigt) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « statut de chaque tâche » (états vus : offen, erledigt) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « même liste » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -586,11 +586,11 @@
       "id": "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)",
+      "motif": "le monde ne porte pas l'objet du geste : 454 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, backup_erstellt, eingestiegen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
+        "motif": "454 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, backup_erstellt, eingestiegen)"
       },
       "ecran": null,
       "orakel": {
@@ -610,11 +610,11 @@
       "id": "2026-12-16|lnb|ln-postfach|B03-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 24 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B08 : attente de la KW01 2027 » (états vus : offen) ; 24 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 couvert jusqu'au 10.12 » (états vus : offen) ; 24 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même tri » (états vus : offen) ; 24 ligne(s) au registre des Leistungsnachweise, aucune ne porte « aucun LN manquant pour B03 » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B08 : attente de la KW01 2027 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 couvert jusqu'au 10.12 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même tri » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « aucun LN manquant pour B03 » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "24 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B08 : attente de la KW01 2027 » (états vus : offen) ; 24 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 couvert jusqu'au 10.12 » (états vus : offen) ; 24 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même tri » (états vus : offen) ; 24 ligne(s) au registre des Leistungsnachweise, aucune ne porte « aucun LN manquant pour B03 » (états vus : offen)"
+        "motif": "7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B08 : attente de la KW01 2027 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B03 couvert jusqu'au 10.12 » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « même tri » (états vus : offen) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « aucun LN manquant pour B03 » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -772,11 +772,11 @@
       "id": "2026-12-16|statistiker|glocke-erhalten|kosten#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Schreibrecht erhalten » (états vus : abgelehnt)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Schreibrecht erhalten »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Schreibrecht erhalten » (états vus : abgelehnt)"
+        "motif": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Schreibrecht erhalten »"
       },
       "ecran": null,
       "orakel": {
@@ -819,11 +819,11 @@
       "id": "2026-12-16|teamleiter|verlauf-lesen|recht-kosten#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)",
+      "motif": "le monde ne porte pas l'objet du geste : 454 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, backup_erstellt, eingestiegen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "470 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, eingestiegen, fahrt_angelegt)"
+        "motif": "454 ligne(s) au journal, aucune ne porte « schreibrechte_geaendert · Standard » (états vus : zugriff_verweigert, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, backup_erstellt, eingestiegen)"
       },
       "ecran": null,
       "orakel": {
@@ -843,11 +843,11 @@
       "id": "2026-12-16|qm|nk-register|B03-matin#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des non-conformités, aucune ne porte « 1 dossier ouvert sur B08 » (états vus : erfasst, wirksamkeit_geprueft) ; 2 ligne(s) au registre des non-conformités, aucune ne porte « Maßnahme et Wirksamkeit manquent » (états vus : erfasst, wirksamkeit_geprueft) ; aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des non-conformités, aucune ne porte « 1 dossier ouvert sur B08 » (états vus : erfasst) ; 2 ligne(s) au registre des non-conformités, aucune ne porte « Maßnahme et Wirksamkeit manquent » (états vus : erfasst) ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au registre des non-conformités, aucune ne porte « 1 dossier ouvert sur B08 » (états vus : erfasst, wirksamkeit_geprueft) ; 2 ligne(s) au registre des non-conformités, aucune ne porte « Maßnahme et Wirksamkeit manquent » (états vus : erfasst, wirksamkeit_geprueft) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "2 ligne(s) au registre des non-conformités, aucune ne porte « 1 dossier ouvert sur B08 » (états vus : erfasst) ; 2 ligne(s) au registre des non-conformités, aucune ne porte « Maßnahme et Wirksamkeit manquent » (états vus : erfasst) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -887,13 +887,13 @@
     },
     {
       "id": "2026-12-16|statistiker|befund|B08#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable ; le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : defizit › wirtschaft (7 ligne(s) au chantiers en déficit, aucune ne porte « 1 Befund offen sur B08 » (états vus : Defizit)) ; lage › lage (350 ligne(s) au cloche, aucune ne porte « cloche « Befund VT2609-B08 Ludwigshafen » » (états vus : ungelesen, gelesen)) ; defizit › wirtschaft (7 ligne(s) au chantiers en déficit, aucune ne porte « Hypothese, Frist 18.12 » (états vus : Defizit))",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable ; le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable"
+        "motif": "relecture en échec : defizit › wirtschaft (7 ligne(s) au chantiers en déficit, aucune ne porte « 1 Befund offen sur B08 » (états vus : Defizit)) ; lage › lage (350 ligne(s) au cloche, aucune ne porte « cloche « Befund VT2609-B08 Ludwigshafen » » (états vus : ungelesen, gelesen)) ; defizit › wirtschaft (7 ligne(s) au chantiers en déficit, aucune ne porte « Hypothese, Frist 18.12 » (états vus : Defizit))"
       },
       "ecran": null,
       "orakel": {
@@ -959,13 +959,13 @@
     },
     {
       "id": "2026-12-16|lohn|datev-dezember|B03#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnmonat (14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « fichier sorti ») ; lohnmonat (14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « une pièce aktuell pour 2026-12 ») ; lohnmonat (14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « même pièce ») ; verlauf (456 ligne(s) au journal, aucune ne porte « lohn_export_abgelegt 2026-12 » (états vus : zugriff_verweigert, befund_angelegt, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, backup_erstellt))",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "relecture en échec : lohnmonat (14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « fichier sorti ») ; lohnmonat (14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « une pièce aktuell pour 2026-12 ») ; lohnmonat (14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « même pièce ») ; verlauf (456 ligne(s) au journal, aucune ne porte « lohn_export_abgelegt 2026-12 » (états vus : zugriff_verweigert, befund_angelegt, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, backup_erstellt))"
       },
       "ecran": null,
       "orakel": {
@@ -1082,13 +1082,13 @@
     },
     {
       "id": "2026-12-16|master|monat-oeffnen|2026-10-befund#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « monat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (456 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : zugriff_verweigert, befund_angelegt, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, backup_erstellt))",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "le banc ne sait pas relire : le lecteur « monat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober nie geschlossen, November geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober offen ») ; verlauf (456 ligne(s) au journal, aucune ne porte « aucune ligne monat_geoeffnet 2026-10 » (états vus : zugriff_verweigert, befund_angelegt, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht, backup_erstellt))"
       },
       "ecran": null,
       "orakel": {
@@ -1120,13 +1120,13 @@
     },
     {
       "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (457 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, zugriff_verweigert, befund_angelegt, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht))",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 28.10.2026 au 30.11.2026 » (états vus : Defizit)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 21 000,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)) ; rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 porte la Rechnung » (états vus : Defizit)) ; ln (7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « RE-VT2609-9005 · 21 000,00 € » (états vus : offen)) ; verlauf (457 ligne(s) au journal, aucune ne porte « rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30 » (états vus : rechnung_manuell_zugeordnet, zugriff_verweigert, befund_angelegt, nichtkonformitaet_erfasst, rechnung_zeitraum_gesetzt, anfrage_eingereicht))"
       },
       "ecran": null,
       "orakel": {
@@ -1237,13 +1237,13 @@
     },
     {
       "id": "2026-12-16|lnb|rechnung-zuordnung-aufheben|B05-RE-9005#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 ne porte plus cette Zuordnung » (états vus : Defizit)) ; ln (7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « sans Zuordnung » (états vus : offen))",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "relecture en échec : rentab (7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « la ligne de B05 ne porte plus cette Zuordnung » (états vus : Defizit)) ; ln (7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « sans Zuordnung » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -1275,13 +1275,13 @@
     },
     {
       "id": "2026-12-16|verwaltung|akte-m16|M16#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « quatre pièces, toutes valides » ; 0 ligne(s) au centre des documents, aucune ne porte « verte » ; 0 ligne(s) au registre des formations, aucune ne porte « Unterweisung du 14.12 » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « aucune Dokument-Sperre pour M16 » ; la semaine 14.12-20.12.26 n'existe pas au plan",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « quatre pièces, toutes valides » ; 0 ligne(s) au centre des documents, aucune ne porte « verte » ; 0 ligne(s) au registre des formations, aucune ne porte « Unterweisung du 14.12 » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « aucune Dokument-Sperre pour M16 » ; la semaine 14.12-20.12.26 n'existe pas au plan"
       },
       "ecran": null,
       "orakel": {
@@ -1306,13 +1306,13 @@
     },
     {
       "id": "2026-12-16|master|monat-schliessen|2026-10-befund#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « monat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (476 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet))",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : le lecteur « monat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "relecture en échec : monat (1 ligne(s) au pilotage du Statistiker, aucune ne porte « Oktober geschlossen » (états vus : summe)) ; lohnmonat (0 ligne(s) au Lohn-Monat 2026-10, aucune ne porte « Oktober geschlossen ») ; verlauf (476 ligne(s) au journal, aucune ne porte « monat_geschlossen 2026-10 » (états vus : dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, zugriff_verweigert, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet))"
       },
       "ecran": null,
       "orakel": {
@@ -1346,10 +1346,10 @@
       "id": "2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (9 au registre)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (5 au registre)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (9 au registre)"
+        "motif": "aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (5 au registre)"
       },
       "ecran": null,
       "orakel": {
@@ -1577,13 +1577,13 @@
     },
     {
       "id": "2026-12-16|fahrgemeinschaft|analyse|B08-2027-01-07#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « résultat du 17.12 affiché » (états vus : offen)) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « proposition à valider s'il y en a une » (états vus : offen)) ; defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « le Befund B08 reste offen »)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable"
+        "motif": "relecture en échec : fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « résultat du 17.12 affiché » (états vus : offen)) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « proposition à valider s'il y en a une » (états vus : offen)) ; defizit › wirtschaft (0 ligne(s) au chantiers en déficit, aucune ne porte « le Befund B08 reste offen »)"
       },
       "ecran": null,
       "orakel": {
@@ -1617,11 +1617,11 @@
       "id": "2026-12-16|material|team-mitteilung|B08-2027-01-08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (3 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (3 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; msgs (3 ligne(s) au fils de chat, aucune ne porte « message au fil Material » (états vus : gesendet))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « message au fil Material » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (3 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (3 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; msgs (3 ligne(s) au fils de chat, aucune ne porte « message au fil Material » (états vus : gesendet))"
+        "motif": "relecture en échec : ma:chat (14 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:chat (14 ligne(s) au fils de chat, aucune ne porte « M09 : message Material du 08.01.2027 » (états vus : gesendet)) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; msgs (14 ligne(s) au fils de chat, aucune ne porte « message au fil Material » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -1715,13 +1715,13 @@
     },
     {
       "id": "2026-12-16|verwaltung|austritt-lesen|U310-B#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « U310 Person B introuvable parmi les actifs » (états vus : vollzeit_168, stamm, teilzeit_100) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « U310 Person B avec Austritt 14.12 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « U310 Person B introuvable parmi les actifs » (états vus : vollzeit_168, stamm, teilzeit_100) ; la semaine 14.12-20.12.26 n'existe pas au plan ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « U310 Person B avec Austritt 14.12 »"
       },
       "ecran": null,
       "orakel": {
@@ -1764,11 +1764,11 @@
       "id": "2026-12-16|einsatzleiter|urlaub-sehen|M14#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 54 ligne(s) au écran des Anträge, aucune ne porte « lecture seule » (états vus : genehmigt, beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 26 ligne(s) au écran des Anträge, aucune ne porte « lecture seule » (états vus : beantragt, genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "54 ligne(s) au écran des Anträge, aucune ne porte « lecture seule » (états vus : genehmigt, beantragt)"
+        "motif": "26 ligne(s) au écran des Anträge, aucune ne porte « lecture seule » (états vus : beantragt, genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -1850,13 +1850,13 @@
     },
     {
       "id": "2026-12-16|lohn|ankunft-lesen|M16#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 40,80 € » (montants vus : 18,53 €, 2,00 €, 925,04 €, 4467,44 €, 12,15 €, 641,52 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 9,00 h » (états vus : Defizit) ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 40,80 € » (montants vus : 18,53 €, 2,00 €, 925,04 €, 4467,44 €, 12,15 €, 641,52 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 9,00 h » (états vus : Defizit) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -1905,13 +1905,13 @@
     },
     {
       "id": "2026-12-16|lohn|lohnmonat-dezember|2026-12#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Vormonat de novembre repris » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « décembre partiel » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 48,00 € » (montants vus : 18,53 €, 2,00 €, 925,04 €, 4467,44 €, 12,15 €, 641,52 €) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Vormonat de novembre repris » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « décembre partiel » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 48,00 € » (montants vus : 18,53 €, 2,00 €, 925,04 €, 4467,44 €, 12,15 €, 641,52 €) ; 120 ligne(s) au données de base, aucune ne porte « lecture seule » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -2005,13 +2005,13 @@
     },
     {
       "id": "2026-12-16|lohn|lohnmonat-dezember|B03-M08#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 244,20 € » (montants vus : 18,53 €, 2,00 €, 925,04 €, 4467,44 €, 12,15 €, 641,52 €) ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 244,20 € » (montants vus : 18,53 €, 2,00 €, 925,04 €, 4467,44 €, 12,15 €, 641,52 €) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -2072,10 +2072,10 @@
       "id": "2026-12-16|teamleiter|aufgabe-pruefen|M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (9 au registre)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (5 au registre)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (9 au registre)"
+        "motif": "aucune Aufgabe « tâche d'arrivée de Nadia Schäfer confiée à la Verw » au monde (5 au registre)"
       },
       "ecran": null,
       "orakel": {
@@ -2110,13 +2110,13 @@
     },
     {
       "id": "2026-12-16|statistiker|statistik-b03|B03#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 244,20 € » (montants vus : 18,53 €, 2,00 €, 925,04 €, 4467,44 €, 12,15 €, 641,52 €)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « lohnmonat » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 244,20 € » (montants vus : 18,53 €, 2,00 €, 925,04 €, 4467,44 €, 12,15 €, 641,52 €)"
       },
       "ecran": null,
       "orakel": {
@@ -2218,11 +2218,11 @@
       "id": "2026-12-16|mitarbeiter|aushang-gelesen|M07#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (2 ligne(s) au fils de chat, aucune ne porte « gelesen & verstanden » (états vus : gesendet)) ; msgs (2 ligne(s) au fils de chat, aucune ne porte « une Lesung de plus sur l'Aushang Jahresende » (états vus : gesendet)) ; msgs (2 ligne(s) au fils de chat, aucune ne porte « même compte » (états vus : gesendet))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (4 ligne(s) au fils de chat, aucune ne porte « gelesen & verstanden » (états vus : gesendet)) ; msgs (4 ligne(s) au fils de chat, aucune ne porte « une Lesung de plus sur l'Aushang Jahresende » (états vus : gesendet)) ; msgs (4 ligne(s) au fils de chat, aucune ne porte « même compte » (états vus : gesendet))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (2 ligne(s) au fils de chat, aucune ne porte « gelesen & verstanden » (états vus : gesendet)) ; msgs (2 ligne(s) au fils de chat, aucune ne porte « une Lesung de plus sur l'Aushang Jahresende » (états vus : gesendet)) ; msgs (2 ligne(s) au fils de chat, aucune ne porte « même compte » (états vus : gesendet))"
+        "motif": "relecture en échec : ma:chat (4 ligne(s) au fils de chat, aucune ne porte « gelesen & verstanden » (états vus : gesendet)) ; msgs (4 ligne(s) au fils de chat, aucune ne porte « une Lesung de plus sur l'Aushang Jahresende » (états vus : gesendet)) ; msgs (4 ligne(s) au fils de chat, aucune ne porte « même compte » (états vus : gesendet))"
       },
       "ecran": null,
       "orakel": {
@@ -2249,11 +2249,11 @@
       "id": "2026-12-16|mitarbeiter|lohnabrechnung-lesen|M03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »",
+      "motif": "le monde ne porte pas l'objet du geste : 9 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "10 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
+        "motif": "9 ligne(s) au profil de Camille Perrin, aucune ne porte « 45,60 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « heures de décembre en cours »"
       },
       "ecran": null,
       "orakel": {
@@ -2302,13 +2302,13 @@
     },
     {
       "id": "2026-12-16|statistiker|kraftstoff-dezember|B08#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 41,30 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 41,30 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 41,30 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 41,30 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -2384,13 +2384,13 @@
     },
     {
       "id": "2026-12-16|statistiker|material-dezember|B03-B08#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : rentab (valeur lue -2103, attendue \"0 €\") ; material (valeur lue \"Erdungsgarnitur\", attendue \"0 €\") ; rentab (valeur lue -2103, attendue \"0 €\")",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "relecture en échec : rentab (valeur lue -2103, attendue \"0 €\") ; material (valeur lue \"Erdungsgarnitur\", attendue \"0 €\") ; rentab (valeur lue -2103, attendue \"0 €\")"
       },
       "ecran": null,
       "orakel": {
@@ -2466,11 +2466,11 @@
       "id": "2026-12-16|master|diagnose-austritt|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 451 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 485 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 451 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 16 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
+        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « aucune référence morte » ; 485 ligne(s) au journal, aucune ne porte « Stammdaten : deux lignes, les bonnes dates » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « même arrivée, même départ » (états vus : neu, offen)"
       },
       "ecran": null,
       "orakel": {
@@ -2560,13 +2560,13 @@
     },
     {
       "id": "2026-12-16|statistiker|fuhrpark-dezember|B03-B08#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 180 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 3 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (montants vus : 250,00 €, 150,00 €, 80,00 €) ; 3 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (montants vus : 250,00 €, 150,00 €, 80,00 €)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 180 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 3 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (montants vus : 250,00 €, 150,00 €, 80,00 €) ; 3 ligne(s) au registre des coûts du parc, aucune ne porte « 180 € » (montants vus : 250,00 €, 150,00 €, 80,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -2593,11 +2593,11 @@
       "id": "2026-12-16|gf|urlaub-entscheiden|M14#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (47 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12 au 31.12 » (états vus : genehmigt, beantragt)) ; lohn › buero-kalender (120 ligne(s) au données de base, aucune ne porte « absence posée » (états vus : vollzeit_168, stamm, teilzeit_100))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; lohn › buero-kalender (120 ligne(s) au données de base, aucune ne porte « absence posée » (états vus : vollzeit_168, stamm, teilzeit_100))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (47 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12 au 31.12 » (états vus : genehmigt, beantragt)) ; lohn › buero-kalender (120 ligne(s) au données de base, aucune ne porte « absence posée » (états vus : vollzeit_168, stamm, teilzeit_100))"
+        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; lohn › buero-kalender (120 ligne(s) au données de base, aucune ne porte « absence posée » (états vus : vollzeit_168, stamm, teilzeit_100))"
       },
       "ecran": null,
       "orakel": {
@@ -2631,11 +2631,11 @@
       "id": "2026-12-16|gf|urlaub-entscheiden|M04#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (47 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12 au 31.12 » (états vus : genehmigt, beantragt)) ; lohn › buero-kalender (120 ligne(s) au données de base, aucune ne porte « absence posée » (états vus : vollzeit_168, stamm, teilzeit_100))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; lohn › buero-kalender (120 ligne(s) au données de base, aucune ne porte « absence posée » (états vus : vollzeit_168, stamm, teilzeit_100))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (47 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12 au 31.12 » (états vus : genehmigt, beantragt)) ; lohn › buero-kalender (120 ligne(s) au données de base, aucune ne porte « absence posée » (états vus : vollzeit_168, stamm, teilzeit_100))"
+        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune ne porte « Urlaub 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; lohn › buero-kalender (120 ligne(s) au données de base, aucune ne porte « absence posée » (états vus : vollzeit_168, stamm, teilzeit_100))"
       },
       "ecran": null,
       "orakel": {
@@ -2827,11 +2827,11 @@
       "id": "2026-12-16|master|verlauf|tag#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 454 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)",
+      "motif": "le monde ne porte pas l'objet du geste : 488 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 488 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 488 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "454 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 454 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)"
+        "motif": "488 ligne(s) au journal, aucune ne porte « journal entier du jour » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 488 ligne(s) au journal, aucune ne porte « 16.12 » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet) ; 488 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, dokumentation_monat_archiviert, dokumentation_archiviert, lohn_monat_geschlossen, rechnung_zuordnung_aufgehoben, rechnung_manuell_zugeordnet)"
       },
       "ecran": null,
       "orakel": {
@@ -2873,13 +2873,13 @@
     },
     {
       "id": "2026-12-16|statistiker|unterkunft-dezember|B03-B08#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « unterkunft par chantier » (états vus : Defizit) ; 4 ligne(s) au registre des logements, aucune ne porte « mêmes périodes » (états vus : frei) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « U01 sur B08 » (états vus : Defizit)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « unterkunft par chantier » (états vus : Defizit) ; 4 ligne(s) au registre des logements, aucune ne porte « mêmes périodes » (états vus : frei) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « U01 sur B08 » (états vus : Defizit)"
       },
       "ecran": null,
       "orakel": {
@@ -2913,11 +2913,11 @@
       "id": "2026-12-16|qm|qm-uebersicht|B03-B08#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 16 ligne(s) au cockpit de la GF, aucune ne porte « six espaces lus » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au cockpit de la GF, aucune ne porte « six espaces lus » (états vus : neu, offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "16 ligne(s) au cockpit de la GF, aucune ne porte « six espaces lus » (états vus : neu, offen)"
+        "motif": "5 ligne(s) au cockpit de la GF, aucune ne porte « six espaces lus » (états vus : neu, offen)"
       },
       "ecran": null,
       "orakel": {
@@ -2942,13 +2942,13 @@
     },
     {
       "id": "2026-12-16|statistiker|rentab-final|B03-B08#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable ; le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 600 € » (aucun montant sur ces lignes) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable ; le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « defizit › wirtschaft » a levé : (index || []) is not iterable"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au registre des Leistungsnachweise, aucune ne porte « 2 600 € » (aucun montant sur ces lignes) ; 7 ligne(s) au chantiers en déficit, aucune ne porte « 14 500 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, -1863,00 €, 1863,00 €, -1462,76 €)"
       },
       "ecran": null,
       "orakel": {
@@ -3102,13 +3102,13 @@
     },
     {
       "id": "2026-12-16|gf|assistent-b03|B03#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -3135,11 +3135,11 @@
       "id": "2026-12-16|lohn|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 36 ligne(s) au cloche, aucune ne porte « Lohn-Monat Dezember ouvert, motif : mois en cours, partiel jusqu'au 31.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 31 ligne(s) au cloche, aucune ne porte « Lohn-Monat Dezember ouvert, motif : mois en cours, partiel jusqu'au 31.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "36 ligne(s) au cloche, aucune ne porte « Lohn-Monat Dezember ouvert, motif : mois en cours, partiel jusqu'au 31.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "31 ligne(s) au cloche, aucune ne porte « Lohn-Monat Dezember ouvert, motif : mois en cours, partiel jusqu'au 31.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3166,11 +3166,11 @@
       "id": "2026-12-16|verwaltung|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 16 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "16 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "14 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3197,11 +3197,11 @@
       "id": "2026-12-16|einsatzleiter|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 195 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM sur B03 pour le 17.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt) ; 195 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 350 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM sur B03 pour le 17.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt) ; 350 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "195 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM sur B03 pour le 17.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt) ; 195 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : ungelesen, gelesen)"
+        "motif": "350 ligne(s) au cloche, aucune ne porte « Befund B08, motif : Frist 18.12 ; Maßnahme du QM sur B03 pour le 17.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt) ; 350 ligne(s) au cloche, aucune ne porte « cloche Befund B08 ouverte sur Wirtschaft » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -3228,11 +3228,11 @@
       "id": "2026-12-16|gf|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 79 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 90 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "79 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "90 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3259,11 +3259,11 @@
       "id": "2026-12-16|teamleiter|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 54 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 61 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "54 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "61 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3290,11 +3290,11 @@
       "id": "2026-12-16|fuhrpark|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 18 ligne(s) au cloche, aucune ne porte « KA-VT 2603 sans conducteur depuis le 10.12, motif : les sept chantiers sont finis » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 18 ligne(s) au cloche, aucune ne porte « KA-VT 2603 sans conducteur depuis le 10.12, motif : les sept chantiers sont finis » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "18 ligne(s) au cloche, aucune ne porte « KA-VT 2603 sans conducteur depuis le 10.12, motif : les sept chantiers sont finis » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "18 ligne(s) au cloche, aucune ne porte « KA-VT 2603 sans conducteur depuis le 10.12, motif : les sept chantiers sont finis » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3321,11 +3321,11 @@
       "id": "2026-12-16|kraftstoff|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 63 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 53 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "63 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "53 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3352,11 +3352,11 @@
       "id": "2026-12-16|unterkunft|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 13 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 13 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "13 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "13 ligne(s) au cloche, aucune ne porte « Vertrag de VT2609-U03 jusqu'au 31.12, motif : échéance décidée le 12.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3383,11 +3383,11 @@
       "id": "2026-12-16|fahrgemeinschaft|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 55 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 55 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "55 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "55 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3414,11 +3414,11 @@
       "id": "2026-12-16|statistiker|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 33 ligne(s) au cloche, aucune ne porte « Befund B08 offen, motif : porté par l'Einsatzleitung jusqu'au 18.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 33 ligne(s) au cloche, aucune ne porte « Befund B08 offen, motif : porté par l'Einsatzleitung jusqu'au 18.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "33 ligne(s) au cloche, aucune ne porte « Befund B08 offen, motif : porté par l'Einsatzleitung jusqu'au 18.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "33 ligne(s) au cloche, aucune ne porte « Befund B08 offen, motif : porté par l'Einsatzleitung jusqu'au 18.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3445,11 +3445,11 @@
       "id": "2026-12-16|lnb|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 19 ligne(s) au cloche, aucune ne porte « LN InfraGO de la KW01 2027, motif : dû après le 08.01.2027 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 19 ligne(s) au cloche, aucune ne porte « LN InfraGO de la KW01 2027, motif : dû après le 08.01.2027 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "19 ligne(s) au cloche, aucune ne porte « LN InfraGO de la KW01 2027, motif : dû après le 08.01.2027 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "19 ligne(s) au cloche, aucune ne porte « LN InfraGO de la KW01 2027, motif : dû après le 08.01.2027 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3476,11 +3476,11 @@
       "id": "2026-12-16|projektmanager|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 11 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 11 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "11 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "11 ligne(s) au cloche, aucune ne porte « rien » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3507,11 +3507,11 @@
       "id": "2026-12-16|qm|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 12 ligne(s) au cloche, aucune ne porte « Wirksamkeit de la Maßnahme B03, motif : Frist 17.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 12 ligne(s) au cloche, aucune ne porte « Wirksamkeit de la Maßnahme B03, motif : Frist 17.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "12 ligne(s) au cloche, aucune ne porte « Wirksamkeit de la Maßnahme B03, motif : Frist 17.12 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "12 ligne(s) au cloche, aucune ne porte « Wirksamkeit de la Maßnahme B03, motif : Frist 17.12 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3538,11 +3538,11 @@
       "id": "2026-12-16|material|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 19 ligne(s) au cloche, aucune ne porte « Rückgabe de B08 le 08.01.2027, motif : fin de la semaine de B08 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 23 ligne(s) au cloche, aucune ne porte « Rückgabe de B08 le 08.01.2027, motif : fin de la semaine de B08 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "19 ligne(s) au cloche, aucune ne porte « Rückgabe de B08 le 08.01.2027, motif : fin de la semaine de B08 » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "23 ligne(s) au cloche, aucune ne porte « Rückgabe de B08 le 08.01.2027, motif : fin de la semaine de B08 » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3569,11 +3569,11 @@
       "id": "2026-12-16|master|zu-erledigen|abend#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 513 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 653 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "513 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 9 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
+        "motif": "653 ligne(s) au cloche, aucune ne porte « rien, aucun protocole effacé » (états vus : ungelesen, gelesen) ; 5 ligne(s) au boîte « zu erledigen », aucune ne porte « aucune tâche due du jour laissée sans motif » (états vus : offen, erledigt)"
       },
       "ecran": null,
       "orakel": {
@@ -3661,11 +3661,11 @@
       "id": "2026-12-16|mitarbeiter|abend|M10#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
+        "motif": "1 ligne(s) au écran des Anträge, aucune ne porte « 41,30 € » (aucun montant sur ces lignes) ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 9,00 h »"
       },
       "ecran": null,
       "orakel": {
@@ -3692,11 +3692,11 @@
       "id": "2026-12-16|mitarbeiter|abend|M11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 35 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 3 ligne(s) au fils de chat, aucune ne porte « message Material lu » (états vus : gesendet)",
+      "motif": "le monde ne porte pas l'objet du geste : 35 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 14 ligne(s) au fils de chat, aucune ne porte « message Material lu » (états vus : gesendet)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "35 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 3 ligne(s) au fils de chat, aucune ne porte « message Material lu » (états vus : gesendet)"
+        "motif": "35 ligne(s) au inventaire du matériel, aucune ne porte « 8 pièces » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch) ; 14 ligne(s) au fils de chat, aucune ne porte « message Material lu » (états vus : gesendet)"
       },
       "ecran": null,
       "orakel": {

@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-29",
-  "erzeugt": "2026-11-29T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:31:44.223Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-11-29.jsonl",
@@ -3693,7 +3693,7 @@
       "id": "2026-11-29|master|funktion|heute-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « assistent-heute » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -3704,7 +3704,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "assistent-heute",
+        "anker": "heute-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-29|gf|funktion|chefin-aufgabe-pruefen#v3",
@@ -6562,7 +6568,7 @@
       "id": "2026-11-29|einsatzleiter|funktion|wp-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « wochenplan-zelle-zusatz » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -6573,7 +6579,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "wochenplan-zelle-zusatz",
+        "anker": "wp-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-29|k10-gf-unbest#deckung",
