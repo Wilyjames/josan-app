@@ -545,6 +545,29 @@ exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de 
 SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
 « lots repris ailleurs ».
 
+**QUAND DEUX MESURES HONNÊTES DIVERGENT SUR LA MÊME OBSERVATION, CE N'EST PAS
+UNE ERREUR DE MESURE, C'EST UNE DÉFINITION QUI MANQUE.** Le cas qui l'a révélée :
+sur `datencenter-fiche`, un vérificateur avait corrigé la forme en « un PAS, non
+une navigation », et l'instrument officiel la classait `OUVERT_PAR_NAVIGATION`.
+Les DEUX lectures étaient vraies en même temps, le geste EST un clic et l'adresse
+CHANGE. Personne ne s'était trompé : la doctrine ne disait pas ce que la forme
+comptait. Avant de chercher lequel des deux a mal mesuré, chercher si la
+définition existe.
+
+**LA FORME COMPTE LE GESTE, JAMAIS SON EFFET**, et c'est la définition qui
+manquait. Le motif : le GESTE est reproductible, l'adresse en découle. Donc un
+clic qui change l'adresse est `OUVERT_PAR_LE_PAS`, avec un attribut
+`adresse_changee` porté sur la ligne pour que l'effet soit dit sans être compté ;
+et `OUVERT_PAR_NAVIGATION` est RÉSERVÉ aux portes dont le GESTE est lui même un
+acte de navigation, entrée de menu, onglet, adresse tapée.
+
+**UN TRAIN PASSÉ AVANT LE DÉPART SE CORRIGE, UN TRAIN PASSÉ PENDANT LA COURSE SE
+DATE.** Le premier se répare en changeant de hash avant de lancer ; le second ne
+se rattrape pas, il s'écrit. Appliqué : une mesure lancée sur un hash donné a été
+vérifiée avant le départ, 41 commits d'écart trouvés, et la mesure refaite sur la
+tête du moment après contrôle que le train attendu y était contenu. Le hash a été
+corrigé sans demander, et c'était la bonne conduite.
+
 **UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
 `src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,
 pour 766 valeurs DISTINCTES, dont la chaîne vide qui compte pour une. Donc 765
@@ -567,11 +590,20 @@ la relit avant de s'en servir. Un cas qui le dit bien : on avait nommé
 `c34193b4b` comme tête d'une branche, la vraie était `b605ece15`, six commits
 plus loin.
 
-**LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.** Le
-balayage de src/__tests__/lauf4 en a mesuré QUATRE-VINGT-CINQ dans VINGT-HUIT
-fichiers, dont six dans le seul banc qui s'est disputé trois fois en une nuit
-(`ecran-schirmnamen`), six dans `kontrollen`, `bilan` et `banc-vergleich`, cinq
-dans `liens`, `befunde-01` et `banc-spielen`. L'ordre de préférence : ① partout
+**LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.**
+Balayage de `src/__tests__/lauf4/`, méthode dite : lignes portant `toBe(`,
+`toEqual(` ou `toHaveLength(` suivi d'un nombre, dans les `*.test.js`, sur la
+tête 877cbd7c1. Le chiffre brut est de 276, et il ne faut PAS le traiter en bloc,
+parce qu'il mélange trois choses que les trois étages distinguent justement :
+QUATRE-VINGT-DIX assertions portent un nombre de dix ou plus, CINQUANTE-NEUF un
+nombre de deux à neuf, et CENT VINGT-SEPT un `0` ou un `1`. Ces cent vingt-sept
+sont presque toutes des LOIS, zéro faute ou exactement un résultat, et les trois
+étages les laissent où elles sont : les convertir serait du travail pur. La
+famille à traiter est donc de 149 et non de 276, et un compte brut aurait envoyé
+cent vingt-sept assertions dans une conversion dont elles n'ont pas besoin.
+
+Un relevé antérieur annonçait 85 sur 28 fichiers avec un seuil à deux chiffres,
+ce qui était un PLANCHER et le disait. L'ordre de préférence : ① partout
 où c'est possible, comparer un ENSEMBLE et non un compte, ce qui est plus strict
 ET ne périme jamais, puisqu'un ensemble ne change que quand la chose change ;
 ② là où le nombre EST la chose mesurée, le lire dans un fichier de mesure posé
@@ -615,7 +647,25 @@ question qu'on cesse de pouvoir poser n'est pas une question résolue. C'est la
 jumelle de la loi de la section F sur les faux négatifs : les deux disent qu'un
 dossier doit porter ce qu'il ne sait pas.
 
-## I. Chiffres de cadrage
+## I. La carte des instruments
+
+Tout relevé dit par quel INSTRUMENT il a été obtenu, et dans lequel des trois
+états : MESURÉ PAR MOI, LU SANS JOUER, PAS JOUÉ. Un « lu sans jouer » reste une
+lecture honnête, mais il ne se compte pas comme une mesure, et un « pas joué » ne
+se compte pas du tout.
+
+ET DEUX COLONNES QUI ONT DÉJÀ ÉVITÉ DEUX FAUX, à porter pour chaque instrument :
+① l'instrument ÉCRIT-il quand on le joue ; ② son code de sortie veut-il dire ce
+qu'on croit. Mesuré : DEUX instruments de mesure sur TROIS salissent l'arbre
+qu'ils mesurent, et AUCUN ne le dit dans sa documentation. Un instrument qui
+écrit en mesurant n'est pas disqualifié, mais il doit être joué dans un arbre
+séparé et le relevé doit le dire.
+
+Le thermomètre a quatre éléments et pas un de moins : l'instrument NOMMÉ, le
+DÉNOMINATEUR, le HASH, et un rejoueur INDÉPENDANT de celui qui tient l'outil,
+dans un arbre séparé, puisque l'outil écrit sa propre table.
+
+## J. Chiffres de cadrage
 
 Sur les 2 160 ancres du dépôt, **1 444 sont des CONSTATS et non des gestes** :
 deux sur trois se prouvent par leur seule présence, gratuitement. C'est la voie
