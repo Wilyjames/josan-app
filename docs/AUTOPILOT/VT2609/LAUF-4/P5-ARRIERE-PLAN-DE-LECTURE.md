@@ -555,11 +555,41 @@ comptait. Avant de chercher lequel des deux a mal mesuré, chercher si la
 définition existe.
 
 **LA FORME COMPTE LE GESTE, JAMAIS SON EFFET**, et c'est la définition qui
-manquait. Le motif : le GESTE est reproductible, l'adresse en découle. Donc un
+manquait. Le motif, et il faut le dire en entier parce que la première version
+était vraie sans dire POURQUOI : une forme qui compte l'EFFET dépend de
+l'implémentation du ROUTAGE, qu'un refactor peut changer sans que la porte bouge
+d'un pouce ; une forme qui compte le GESTE décrit ce que la personne FAIT, et
+elle ne bouge que si la porte bouge. La règle choisit donc l'INVARIANT contre le
+détail d'implémentation, et c'est pour cela qu'elle tient. Donc un
 clic qui change l'adresse est `OUVERT_PAR_LE_PAS`, avec un attribut
 `adresse_changee` porté sur la ligne pour que l'effet soit dit sans être compté ;
 et `OUVERT_PAR_NAVIGATION` est RÉSERVÉ aux portes dont le GESTE est lui même un
 acte de navigation, entrée de menu, onglet, adresse tapée.
+
+**UN CRIBLE QUI RATE DOIT RENDRE UNE LIGNE CORRIGIBLE, JAMAIS UNE VALEUR QU'ON
+CROIRA.** Mise en œuvre à citer : le crible d'onglets est EXPLICITE (`.blick.`,
+`.seg-`, `.reiter`, `ln-volet-`), et s'il rencontre un onglet nommé autrement, il
+rend un PAS avec l'attribut `adresse_changee`, donc une ligne lisible et
+corrigible, et jamais une forme inventée. C'est l'exact contraire des faux de
+cette nuit, qui tous AFFIRMAIENT quelque chose que la mesure n'autorisait pas. Un
+outil doit savoir de quoi son zéro est le zéro, et un crible doit savoir ce qu'il
+n'a pas su classer.
+
+**UNE RÈGLE NOUVELLE NE FORCE PAS TOUJOURS À REJOUER.** Distinguer ce qui change
+l'OBSERVATION de ce qui change sa CLASSIFICATION. La règle de forme ci dessus a
+été appliquée SANS remesurer, au motif que l'observation ne bouge pas et que
+seule l'ÉTIQUETTE change : une seule ligne reclassée sur trois dossiers,
+vérifiée dans la SOURCE geste par geste et non d'après les noms, et le juge
+officiel a accepté le dossier reclassé à l'identique, zéro divergent et zéro non
+vérifiable. Rejouer aurait coûté une séance pour rien.
+
+**TENIR UN BANC VERT ENTRE DEUX TRAINS, C'EST EN ÊTRE LE GARDIEN MÉCANIQUE ET
+NON LE PROPRIÉTAIRE.** La distinction manquait à la carte des bancs et elle
+explique un cas : `ecran-schirmnamen` a été recalibré DEUX fois par une fenêtre
+qui n'avait pas à le convertir. Recalibrer un compteur pour garder un banc vert
+est un geste mécanique ; CONVERTIR une assertion demande de connaître
+l'INTENTION de ce qu'elle garde, donc d'être le propriétaire. Une carte de bancs
+porte deux colonnes : qui le tient vert, et qui en connaît l'intention.
 
 **UN TRAIN PASSÉ AVANT LE DÉPART SE CORRIGE, UN TRAIN PASSÉ PENDANT LA COURSE SE
 DATE.** Le premier se répare en changeant de hash avant de lancer ; le second ne
