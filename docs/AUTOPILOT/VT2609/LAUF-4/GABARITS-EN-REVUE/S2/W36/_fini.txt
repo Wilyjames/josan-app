@@ -1,0 +1,39 @@
+S2 · W36 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée nécessitant un sous-dossier destructeur/ (faelleRepository.entfernenWo est un
+outil de purge de données de TEST, non écrit — voir détail).
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W36) :
+jouables 3183 -> 3203 ; devenus jouables 20 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 0.
+trockensplit.mjs : nurTrocken 288 -> 288, 0 quitte.
+ancres.mjs : faux positifs documentés sur ${eingabe.x} (non résolu par l'outil).
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+4 gabarits écrits (4 portes) :
+- entscheidungRepository.vorschlagen — ligne réelle du Pilotage (data-baustelle), formulaire plat
+  « Entscheidung vorschlagen » (écran rentab).
+- faelleRepository.antworten — panneau DispoFalte (<details data-falte>, ancre réelle = eingabe.bereich),
+  puce ciblée par Baustelle+datum en clair, boîte frage() multiligne.
+- lnAnfrageRepository.anfordern — même famille que wocheBestaetigen/alleDurchgefuehrt (empfaenger/
+  ganzesTeam calculés par l'écran) ; contrairement à ln.sakraAnschreiben (même écran), eingabe porte
+  un champ tag séparé permettant de régler la semaine sans découper de chaîne.
+- aktenRepository.konsolidieren — réutilise le chemin postfach établi en W33 (sélecteur de dossier →
+  bouton Akte → Checkliste → « Akte anlegen und Entwurf erzeugen »).
+
+8 portes non écrites — détail ligne à ligne dans _registre.txt :
+- entscheidungRepository.korrigieren (ii) : id de remplacement, felder.massnahme est le texte corrigé
+  (nouveau), pas l'original à chercher.
+- lnAnfrageRepository.erledigen (i) : grund toujours littéral côté appelant, et le chemin mesuré
+  (\"hochgeladen\") exige un vrai dépôt de fichier — même réserve `lade` que lnRepository.einreichen.
+- datencenterRepository.einstellungenSpeichern (i) : la clé de l'objet patch.dokumente EST ELLE-MÊME
+  un id de remplacement — le DSL ne construit pas de nom de propriété dynamique.
+- datencenterRepository.unterlageAnfordern (iv) : appelant réel trouvé, mais le nom affiché
+  (\"Führerschein\") est probablement partagé par de nombreux employés et eingabe ne porte que l'id
+  interne du Mitarbeiter, jamais son nom affiché.
+- aktenRepository.setzen, todoRepository.aufgabeErinnerungenSenden/aufgabeErinnerungenZuruecknehmen
+  (v) : alias vérifié, aucun appelant nulle part dans src/.
+- faelleRepository.entfernenWo (i) : seul appelant = un outil d'administration qui purge les données
+  de semis de test ; eingabe.pruefer est la DESCRIPTION d'une fonction de filtre, pas une valeur
+  saisissable.

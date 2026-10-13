@@ -1,0 +1,261 @@
+{
+ "tor": "qmFreigabeRepository.freigabeErteilen",
+ "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
+ "gestenSansRecette": 12,
+ "eingabeKeysFrequence": {
+  "basis": 11,
+  "vorlage": 5,
+  "version": 5,
+  "von": 5,
+  "drole": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: abweichungen",
+  "verwaltung: abweichungen",
+  "statistiker: abweichungen",
+  "qm: plan",
+  "qm: verlauf",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "statistiker: plan",
+  "gf: plan",
+  "fahrgemeinschaft: abweichungen",
+  "projektmanager: abweichungen",
+  "einsatzleiter: abweichungen"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
+  "akteur": {
+   "profil": "qm",
+   "konto": "p-rolle-qm"
+  },
+  "eingabe": {
+   "vorlage": "JOS-QM-FB-IBK-001",
+   "version": "2.0",
+   "von": "Qualitätsmanagement VT2609",
+   "drole": "qm",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:qm_freigaben"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Qualitätsmanagement : la libération QM de la version 2.0 du modèle Interne Baustellenkontrolle (state:qm_freigaben) : version, jour, personne, profil (qmFreigabeRepository.freigabeErteilen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|k10-lnb-refus-qm-freigabe#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle-vorbereiten-r8"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-verwaltung-refus-qm-freigabe#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle-vorbereiten-r8"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-statistiker-refus-qm-freigabe#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle-vorbereiten-r8"
+   ]
+  },
+  {
+   "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vorlage",
+    "version",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-06|statistiker|falscher-akteur|qmFreigabeRepository.freigabeErteilen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vorlage",
+    "version",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeErteilen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vorlage",
+    "version",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeErteilen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vorlage",
+    "version",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-06|qm|ohne-m2|qmFreigabeRepository.freigabeErteilen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vorlage",
+    "version",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-10|k10-fahrgemeinschaft-refus-qm-freigabe#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle-vorbereiten-r8"
+   ]
+  },
+  {
+   "id": "2026-12-11|k10-projektmanager-refus-qm-freigabe#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle-vorbereiten-r8"
+   ]
+  },
+  {
+   "id": "2026-12-12|k10-einsatzleiter-refus-qm-freigabe#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle-vorbereiten-r8"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-unterkunft-refus-qm-freigabe#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle-vorbereiten-r8"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|teamleiter|funktion|kontrolle-vorbereiten-r8#v3",
+   "rezept": {
+    "familie": "u-kontrolle-vorbereiten.schirm.mjs",
+    "anker": [
+     "kontrolle-vorbereiten-r8"
+    ]
+   },
+   "eingabe": {
+    "von": "06:00",
+    "drole": "teamleiter"
+   }
+  },
+  {
+   "id": "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3",
+   "rezept": {
+    "familie": "qm-freigabe",
+    "schirm": "plan › kontrolle-vorbereiten",
+    "schritte": [
+     {
+      "klick": "kontrolle.freigabe",
+      "nav": true
+     },
+     {
+      "klick": "kontrolle.freigeben"
+     }
+    ],
+    "quelle": "KontrolleVorbereiten.jsx : zone « kontrolle.freigabe » (:316), bouton « kontrolle.freigeben » (:326)"
+   },
+   "eingabe": {
+    "vorlage": "JOS-QM-FB-IBK-001 Interne Baustellenkontrolle",
+    "version": "2.0"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Kontrolle vorbereiten › Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré",
+   "input": "Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré : kontrolle.freigabe porte kontrolle.freigeben ; après confirmation, kontroll…",
+   "anker": "kontrolle-vorbereiten-r8",
+   "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r8"
+  }
+ ]
+}
