@@ -1,0 +1,82 @@
+{
+ "arbre": "f9a194715",
+ "rezept": "dcnp-r2",
+ "gestes": 1,
+ "kasten_pris": {
+  "i": 1,
+  "texte": "Karlsruhe Gbf · 05.10-11.10.26"
+ },
+ "choix": {
+  "trouve": true,
+  "liste_vide": false,
+  "texte_du_vide": null,
+  "options": [
+   {
+    "i": 0,
+    "texte": "Bitte wählen\n✓"
+   },
+   {
+    "i": 1,
+    "texte": "Karlsruhe Gbf · 05.10-11.10.26"
+   },
+   {
+    "i": 2,
+    "texte": "BÜ Wiesloch · 05.10-11.10.26"
+   },
+   {
+    "i": 3,
+    "texte": "Kaiserslautern Hbf · 12.10-18.10.26"
+   },
+   {
+    "i": 4,
+    "texte": "Mannheim Rbf · 12.10-18.10.26"
+   },
+   {
+    "i": 5,
+    "texte": "Karlsruhe Gbf · 12.10-18.10.26"
+   },
+   {
+    "i": 6,
+    "texte": "Homburg (Saar) · 12.10-18.10.26"
+   },
+   {
+    "i": 7,
+    "texte": "Bf Bruchsal · 12.10-18.10.26"
+   },
+   {
+    "i": 8,
+    "texte": "Ludwigshafen Rbf · 12.10-18.10.26"
+   },
+   {
+    "i": 9,
+    "texte": "BÜ Wiesloch · 12.10-18.10.26"
+   }
+  ]
+ },
+ "bouton_avant": {
+  "texte": "Nachweis-Paket vorbereiten",
+  "titre": "Zuerst einen Kasten wählen.",
+  "desactive": true
+ },
+ "bouton_apres": {
+  "texte": "Nachweis-Paket vorbereiten",
+  "titre": "Zuerst den Zeitraum wählen.",
+  "desactive": true
+ },
+ "bouton_jamais_presse": "datencenter.nachweis-paket.vorbereiten",
+ "clauses": [
+  {
+   "quoi": "avant tout choix, le title dit « Zuerst einen Kasten wahlen. »",
+   "attendu": "Zuerst einen Kasten wählen.",
+   "lu": "Zuerst einen Kasten wählen.",
+   "ok": true
+  },
+  {
+   "quoi": "apres le choix du Kasten SEUL, le title dit « Zuerst den Zeitraum wahlen. »",
+   "attendu": "Zuerst den Zeitraum wählen.",
+   "lu": "Zuerst den Zeitraum wählen.",
+   "ok": true,
+   "non_jouee": null
+  }
+ ]
+}
