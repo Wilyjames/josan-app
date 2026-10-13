@@ -302,7 +302,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la porte relit les Zeiger après la collision et confirme le second : les deux Zeiger sont confirmés, rien de perdu"
     }
@@ -680,7 +680,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le Zeiger est clos une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -1030,7 +1030,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la porte relit les Zeiger après la collision et ajoute le second : deux Zeiger proposés, deux cloches distinctes, rien de perdu"
     }
@@ -1384,7 +1384,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le dossier ne porte qu'une réponse (celle du premier onglet) ; le rejeu du second après la collision trouve antwortAm déjà posé et refuse"
     }
@@ -1730,7 +1730,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "sSeriell rejoue l'écriture du second onglet sur le registre relu : comme la porte ACCUMULE, les deux mesures (M01 du premier onglet, M02 du second) survivent toutes les deux, mais rien n'empêcherait non plus un doublon si les deux onglets proposaient la même mesure"
     }
@@ -2182,7 +2182,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux onglets posent chacun leur Nachtrag ; après la collision et la reprise sur l'état frais, LES DEUX versions survivent (append-only), la DERNIÈRE rejouée commande la paie, le mois reste clos et sa photo ne bouge pas"
     }
@@ -2510,7 +2510,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux onglets marquent la même korrektur comme vue par teamleiter ; après la collision et la reprise sur l'état frais, seule la DERNIÈRE marque (ts, kommentar) reste sous gesehenVon.teamleiter, les deux autres rôles restent inchangés"
     }
@@ -2546,7 +2546,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dateien",
@@ -6571,7 +6571,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dateien",
@@ -6671,7 +6671,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet_melden",
@@ -6885,7 +6885,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet_melden",
@@ -6938,7 +6938,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "zeitbefund",
@@ -8190,7 +8190,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "zeitbefund",
@@ -18728,7 +18728,7 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-artikel-modifier",
+     "anker": "material",
      "ort": "Material › Bestand & Radar (édition rapide d'un champ)"
     }
    ],
@@ -18759,14 +18759,8 @@
    "text": "CLOSED MONTH (M2) de materialRepository.inventarFeld : M2 : la fiche ne porte pas de date et ne nourrit aucun document payé ; le 04.12, novembre étant clos, poser le Mindestbestand passe encore",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
-     "material-artikel-modifier"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) » ; ancre non trouvée dans le code : « material-artikel-modifier » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ]
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) »"
+   }
   },
   {
    "id": "2026-12-04|material|ohne-m2|materialRepository.inventarSpeichern#kontrolle",
@@ -30581,7 +30575,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le Zeiger reste clos une seule fois avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -30972,7 +30966,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le Zeiger est rouvert une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà ouvert et ne change rien"
     }
@@ -31219,7 +31213,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la question n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse"
     }
@@ -31817,7 +31811,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le premier onglet marque le décompte zurueckgenommen ; le second, rejoué sur l'état frais après la collision, ne retrouve plus de cible non reprise et échoue, le décompte n'est repris qu'une seule fois"
     }

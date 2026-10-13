@@ -106,7 +106,7 @@
       "datei": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "art": "defaut",
       "jsonl": true,
-      "elemente": 114
+      "elemente": 115
     },
     {
       "id": "docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl",
@@ -28178,6 +28178,35 @@
         "am": "2026-10-13",
         "verdict": "corrige",
         "explication": "M7 (13.10.2026), défaut mesuré par K6B champ par champ : reAufGleicheBaustellen lisait e.anr (inexistant) avec un repli sur e.tage (des indices numériques, jamais d'objets) — clean(undefined) rendait toujours '', la propagation RE aux chantiers frères n'a jamais eu lieu depuis l'écriture de la porte, pour aucun des deux appelants (rechnungBestaetigen, rechnungManuellZuordnen). Corrigé en une ligne : lecture directe de (e.anrs||[])[0]."
+      }
+    },
+    {
+      "id": "DEF:VT2609#115",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 115",
+      "titel": "LE CACHE DE GEOCODAGE GEO: / ROUTE: N ETAIT PAS ISOLE DE LA DEMO GLOBALE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "pruefen": "Au banc : src/lib/__tests__/n-geo-cache-pas-isole-de-la-demo-globale.test.js — écrit geo:/route: en démo globale (activée/désactivée via globalDemoAktivieren/Deaktivieren), vérifie que le réel n'a ni été remplacé ni reçu de clé neuve. Avant le correctif : le réel était remplacé/recevait la clé — rouge sur les 3 cas. Après : isolé.",
+      "code": [
+        "src/lib/storage.js:235",
+        "src/lib/geo.js:61",
+        "src/lib/geo.js:99",
+        "src/lib/geo.js:146"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/storage.js",
+          "symbol": "inDemoWelt"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-13",
+        "verdict": "corrige",
+        "explication": "M7 (13.10.2026), défaut mesuré par la fenêtre des 42 en balayant les écritures : geo.js écrit geo:/route: par sGet/sSet sans jamais consulter GLOBAL_DEMO, donc une estimation de trajet calculée en démo globale (Kraftstoff-Anfrage → distanceKm) atterrissait dans le magasin réel. Vérifié d'abord que le partage n'était pas voulu (aucun commentaire, aucun banc, aucune exclusion documentée de cette famille — contrairement à app:demoglobal, le seul cas déjà exclu et justifié). Corrigé en ajoutant geo:/route: à la regex inDemoWelt (storage.js:235) ; route: couvert dans le même geste (même producteur, cacheSchluessel)."
       }
     }
   ],

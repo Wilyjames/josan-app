@@ -6083,8 +6083,18 @@ async function main(argv) {
         : "même arbre et même relevé, et pourtant un écart : la table est périmée";
       console.log(ecart.identique
         ? `LAUF 4 · table de jeu : la table écrite est celle du code d'aujourd'hui (${s.gestes} gestes, ${s.liensOuverts} liens ouverts). Rien à relancer.`
-        : `LAUF 4 · table de jeu, écart avec le code d'ici. Cause : ${cause}. Gestes nommés qui n'existent plus : ${ecart.gestesDisparus} ; gestes d'ici qui lui manquent : ${ecart.gestesNouveaux}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. Champs en écart : ${ecart.champsEnEcartTexte || "aucun"}. Un relevé plus récent que la table s'excuse dans une branche, jamais à la pose : ce contrôle rend donc 1 dans tous les cas d'écart. À relancer par le poseur, avec toute la chaîne : node scripts/v10/lauf4/liens.mjs && node scripts/v10/lauf4/liens.mjs --plan`);
-      process.exitCode = ecart.identique ? 0 : 1;
+        : `LAUF 4 · table de jeu, écart avec le code d'ici (code ${(!ecart.memeDrehbuch || ecart.memeReleve || ecart.releveInconnu) ? "1, relancer la chaîne ou fusionner une tête" : "2, l'arbre est bon et le relevé s'est corrigé depuis la pose"}). Cause : ${cause}. Gestes nommés qui n'existent plus : ${ecart.gestesDisparus} ; gestes d'ici qui lui manquent : ${ecart.gestesNouveaux}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. Champs en écart : ${ecart.champsEnEcartTexte || "aucun"}. Un relevé plus récent que la table s'excuse dans une branche, jamais à la pose : ce contrôle ne rend 0 que sur l'identité. À relancer par le poseur, avec toute la chaîne : node scripts/v10/lauf4/liens.mjs && node scripts/v10/lauf4/liens.mjs --plan`);
+      // DEUX CODES POUR DEUX CAUSES, demande de la coordination du 13.10 : un
+      // contrôle qui rend le même chiffre pour deux causes force à lire son
+      // texte, et un jour quelqu'un lira le chiffre seul.
+      //   0 : la table posée est celle du code d'ici.
+      //   1 : il faut relancer la chaîne ou fusionner une tête. L'arbre a
+      //       bougé, ou bien c'est le même relevé et la table est périmée, ou
+      //       bien la table ne porte pas d'empreinte et sa provenance ne se
+      //       prouve pas (on la tient alors pour périmée, par prudence).
+      //   2 : l'arbre est le bon et le relevé s'est corrigé depuis la pose.
+      //       La chaîne doit tourner avec CE relevé ; rien n'est à fusionner.
+      process.exitCode = ecart.identique ? 0 : (!ecart.memeDrehbuch || ecart.memeReleve || ecart.releveInconnu) ? 1 : 2;
       return;
     }
     writeFileSync(join(RACINE, PLAN_REL), JSON.stringify(plan, null, 1) + "\n");

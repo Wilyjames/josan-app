@@ -303,6 +303,24 @@ try {
   // part en boucle de rafraichissement (vecu le 10.09).
   await ctx.addInitScript(uhrQuelle(versatzFuer(UHR + "T05:40")));
   await ctx.addInitScript(seite.TOAST_QUELLE);
+  // LA DENSITÉ DU WOCHENPLAN EST UN RÉGLAGE PAR APPAREIL, donc une mesure qui
+  // ne la pose pas dépend de ce qu'un navigateur traîne.
+  //
+  // Mesuré chez son lecteur : elle est lue à UN SEUL endroit
+  // (`App.jsx:6454`, depuis `josan:wochenplan:dichte`) et ne décide QUE d'une
+  // classe sur l'enveloppe (`:6694`, `wm wm-dichte-<v>`). Aucun rendu
+  // conditionnel n'en dépend : ce qu'elle cache, elle le cache en CSS
+  // (`styles.js:14905`, `display:none` sur `.wm-crew`, `.wm-mat`,
+  // `.wm-luecken>span`). Le DOM garde donc ses ancres à toute densité — une
+  // ancre ne peut pas DISPARAÎTRE à cause d'elle.
+  //
+  // MAIS CE QUI EST CACHÉ NE SE CLIQUE PAS : `display:none` laisse l'ancre au
+  // compte et la retire au clic. On pose donc la densité la plus riche, pour
+  // qu'un échec de clic ne puisse jamais venir d'un réglage d'appareil. Et
+  // c'est une écriture dans le NAVIGATEUR, pas dans la base.
+  await ctx.addInitScript(([c, v]) => {
+    try { globalThis.localStorage.setItem(c, v); } catch (e) { /* stockage refusé : la densité reste celle du navigateur */ }
+  }, ["josan:wochenplan:dichte", "detail"]);
   await ctx.route("**/*", async (route) => {
     const r = route.request();
     const sans = r.url().replace(/\?.*/, "");

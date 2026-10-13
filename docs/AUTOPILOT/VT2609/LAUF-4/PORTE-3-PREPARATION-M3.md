@@ -189,3 +189,51 @@ c'est exactement ce que ce schéma donne.
 10790 pour voir si la densité du Wochenplan — `uebersicht`, `normal`,
 `detail`, défaut `detail` — conditionne ces bandes. Elle n'y apparaît pas. Je
 n'affirme rien au-delà de cet intervalle.)*
+
+### Le relevé borné est FERMÉ : la densité ne conditionne aucune des quatre
+
+Cherchée **chez son lecteur** et non dans un intervalle de lignes. Dans tout
+`src/`, hors bancs, la densité compte **23 occurrences**, et une seule est un
+lecteur :
+
+| où | ce qui s'y passe |
+|---|---|
+| `geraete-schluessel.js:58` | la clef : `josan:wochenplan:dichte` |
+| `App.jsx:6454` | **le seul lecteur** : l'état, lu du `localStorage`, défaut `detail` |
+| `App.jsx:6455` | l'écrivain (`setDichte`) |
+| `App.jsx:6694` | **tout ce qu'elle décide** : une classe sur l'enveloppe, `"wm wm-dichte-" + dichte` |
+| `App.jsx:6698-6700` | les trois boutons qui la changent |
+| `sammler.js:82` | la diagnose, qui la relève |
+| `styles.js` ×16 | la mise en page |
+
+**Aucun rendu conditionnel n'en dépend.** Ce qu'elle cache, elle le cache en
+**CSS** (`styles.js:14905`) :
+
+```
+.wm-dichte-uebersicht .wm-crew, .wm-dichte-uebersicht .wm-mat,
+.wm-dichte-uebersicht .wm-luecken>span, .wm-dichte-normal .wm-mat { display:none }
+```
+
+**Donc la réponse est plus forte que « elle n'y apparaît pas » :**
+
+1. Elle ne retire **rien** du DOM, elle masque. Une ancre ne peut donc **jamais**
+   disparaître à cause d'elle, et le compte — qui porte sur la présence dans le
+   DOM — n'en est pas affecté. **Pas de fausse ABSENTE venue de la densité,
+   nulle part.**
+2. Les trois classes qu'elle masque (`.wm-crew`, `.wm-mat`,
+   `.wm-luecken>span`) vivent dans la **mosaïque** de la semaine (`wm-*`,
+   `App.jsx:6673-6680`). Les ancres de mes quatre écrans sont ailleurs : celle
+   de `wochenplan-material` est sur un `k2-teamwrap` dont la table porte
+   `k2-team k2-mat` (`:10749`) — **`k2-mat`, pas `wm-mat`**, et un sélecteur de
+   classe est exact. **La densité ne conditionne aucune des quatre.**
+
+**Le résidu, nommé pour qui viendra après** : ce qui est masqué est **présent
+mais invisible**, donc il se **compte** et ne se **clique** pas. Une chaîne qui
+devrait cliquer dans `.wm-crew` ou `.wm-mat` échouerait sous `uebersicht` (ou
+`normal` pour `.wm-mat`) avec « présente dans le DOM, mais le clic n'a pas
+pris » — et la cause serait le réglage, pas l'ancre. Une ancre de la maison est
+dans ce cas : `wochenplan.besetzung` (`App.jsx:6673`, dans `.wm-crew`).
+
+**Et le vérificateur pose désormais `detail`** par `addInitScript` sur
+`josan:wochenplan:dichte` : une mesure ne doit pas dépendre de ce qu'un
+navigateur traîne. C'est une écriture dans le **navigateur**, pas dans la base.

@@ -351,7 +351,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "dernier écrit gagne : la seconde relit la décision fraîche et remplace le rueckblick par le sien (nicht wieder, 560 €) ; les deux lignes restent au Verlauf avec leur vorher chaîné"
     }
@@ -730,7 +730,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les documents de m15 sont archivés une seule fois ; la seconde, rejouée sur l'état frais, ne trouve plus de pièce vivante (archiviert 0), aucune seconde ligne dokument_archiviert"
     }
@@ -769,7 +769,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet_abschluss",
@@ -979,7 +979,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nichtkonformitaet_abschluss",
@@ -1033,7 +1033,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "unterkunft",
@@ -3745,7 +3745,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "unterkunft",
@@ -3829,7 +3829,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "verwaltung",
@@ -6975,7 +6975,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "verwaltung",
@@ -7808,7 +7808,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les périodes de m15 sont closes une seule fois, ses véhicules sont libres ; la seconde écriture, rejouée sur l'état frais, ne trouve plus rien et rend { perioden: 0, fahrzeuge: 0 }"
     }
@@ -8131,7 +8131,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le dossier n'est rouvert qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà null et refuse"
     }
@@ -8281,7 +8281,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les positions des deux hommes sont marquées austrittOffen, une cloche par homme (ids mat-austritt:m15 et mat-austritt:m05) ; la seconde écriture, rejouée sur l'état frais, marque les positions du second sans toucher à celles du premier"
     }
@@ -8452,7 +8452,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les Belegungen de m15 sont closes une seule fois au 2026-12-07 ; la seconde, rejouée sur l'état frais, ne trouve plus rien d'ouvert et n'écrit rien"
     }

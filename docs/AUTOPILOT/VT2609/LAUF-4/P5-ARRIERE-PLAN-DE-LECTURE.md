@@ -365,7 +365,7 @@ peut écrire.
 
 ## F. Hygiène de mesure
 
-**LES TROIS VERDICTS D'UNE ANCRE, et le troisième est celui qu'on oublie.**
+**LES QUATRE VERDICTS D'UNE ANCRE, et les deux derniers sont ceux qu'on oublie.**
 ABSENTE : hors du DOM alors que la source la veut, et c'est un défaut.
 COUVERTE : dans le DOM, mais les clics interceptés par un voile. PAS ENCORE
 NÉE : la condition de montage n'est pas remplie, et ce n'est PAS un défaut,
@@ -375,6 +375,36 @@ confondre voile et absence mérite d'être dit : une lecture compte la PRÉSENCE
 dans le DOM et non la visibilité, donc un voile ne fait jamais lire « absente »
 une ancre présente, il n'empêche que les clics. Une séance meurt sur un clic
 bloqué, pas sur un compte nul.
+
+**PRÉSENTE MAIS MASQUÉE**, le quatrième état, et il ne se range ni sous ABSENTE
+ni sous COUVERTE. Vérifié par moi dans le code : la densité du Wochenplan
+(`uebersicht`, `normal`, `detail`, défaut `detail`) ne conditionne AUCUN rendu.
+Sur dix-neuf occurrences dans `src/` hors bancs, une seule est en JSX,
+`App.jsx:6701`, et elle ne décide qu'une classe,
+`className={"wm wm-dichte-"+dichte}`. Ce qu'elle cache, elle le cache en CSS :
+`styles.js:14905` porte `display:none` sur `.wm-dichte-uebersicht .wm-crew`,
+`.wm-dichte-uebersicht .wm-mat`, `.wm-dichte-uebersicht .wm-luecken>span` et
+`.wm-dichte-normal .wm-mat`.
+
+Première conséquence, rassurante : une ancre ne peut JAMAIS quitter le DOM à
+cause de la densité, donc un relevé qui compte la présence ne peut pas produire
+une fausse ABSENTE venue d'un réglage, nulle part dans l'app. Le résidu est le
+quatrième état : ce qui est masqué est présent mais invisible, donc il se COMPTE
+et ne se CLIQUE pas. Une chaîne qui cliquerait dans `.wm-crew` échouerait sous
+`uebersicht`, et dans `.wm-mat` sous `uebersicht` comme sous `normal`, avec
+« présente dans le DOM mais le clic n'a pas pris », et la cause serait le
+RÉGLAGE et non l'ancre. Une ancre de la maison est dans ce cas :
+`wochenplan.besetzung`, qui vit dans `.wm-crew`.
+
+Pourquoi c'est un état et non une variante de COUVERTE : un voile intercepte les
+clics en étant un AUTRE élément au dessus, et on le referme ; ici il n'y a rien à
+refermer, c'est l'élément lui même qui est invisible par réglage, et le geste qui
+répare est de CHANGER LE RÉGLAGE. Les deux produisent « le clic n'a pas pris »
+et se réparent à deux endroits différents, donc ils ne peuvent pas porter le même
+nom. La parade est de POSER le réglage au lieu de le subir : l'écrire par
+`addInitScript` sur la clef du Wochenplan, comme on injecte l'horloge. Une mesure
+ne doit pas dépendre de ce qu'un navigateur traîne, et c'est une écriture dans le
+NAVIGATEUR, pas dans la base.
 
 Toute séance d'écran repart d'un ARBRE À JOUR, et sa note nomme le hash de
 l'arbre JOUÉ en plus du socle de référence. Le marqueur dit « arbre à jour »,
@@ -418,6 +448,45 @@ peuvent alors parler de deux arbres. Pendant un chantier à trente fenêtres, un
 relevé « absent du socle » vieillit en minutes : refetcher et redater la tête
 AVANT d'alerter.
 
+**UN OUTIL QUI PREND L'ABSENCE DE SA FORME POUR L'ABSENCE DE LA CHOSE FABRIQUE
+DES FAUX NÉGATIFS.** Payée trois fois en une nuit, ce qui en fait une loi et non
+une remarque. Le comparateur ignorait `fuerEcran`, donc une valeur à relire à
+l'écran était jugée manquante ou divergente, le drapeau naissant et mourant chez
+deux fichiers du joueur. La table des registres ne lisait pas `data-testid`,
+alors qu'elle savait lire une ancre CONSTRUITE et même posée par une constante
+importée : ce n'était pas la paramétrisation qui bloquait, c'était l'ATTRIBUT.
+Et le juge des muets ne connaissait que la forme de dossier de son propre
+vérificateur, et a classé cinq preuves irréprochables en « forme inconnue ».
+Les trois ont fabriqué des faux négatifs qui se COMPTAIENT au thermomètre, et
+aucun ne se voyait à la lecture du code : chaque fois il a fallu que quelqu'un
+joue l'outil sur une chose qu'il savait bonne. La règle opératoire qui va avec :
+AVANT DE CROIRE UN ZÉRO, LUI DONNER À MANGER UN CAS QU'ON SAIT VRAI. Et son
+corollaire déjà mesuré ailleurs : un graphe vide est trivialement épuisé, donc
+« fouille allée au bout » ne prouve rien quand rien n'a été lu.
+
+**SA SŒUR : UN OUTIL QUI PREND L'ABSENCE DE LA DONNÉE POUR L'ABSENCE DE LA
+CHOSE.** Quatre faux évités d'un coup : sur `wochenplan-material`,
+`nav-favoriten`, `stammdaten-kombinationen` et `wochenplan-zelle-zusatz`, les
+ancres de preuve sont des morceaux du PANNEAU conditionnés aux DONNÉES. Sur un
+monde vide elles manquent, et les lire comme ABSENTE_DU_DOM serait un faux : ce
+n'est pas l'écran qui est cassé, c'est la base qui ne porte pas ce qu'il faut
+montrer, et c'est la famille des quatre cas « D » de la section I. Le geste de
+juge est le même pour les deux sœurs, et c'est lui qu'il faut retenir :
+DEMANDER CE QUI MANQUAIT AVANT DE DIRE CE QUI EST CASSÉ.
+
+Et un cas à citer parce qu'il se retient et qu'il interdit de généraliser :
+l'ancre de `wochenplan-zelle-zusatz` n'apparaît QUE SI le Zusatz est VIDE. Un
+monde vide l'AIDE au lieu de la cacher. Donc « ancre absente sur monde vide »
+n'est même pas une règle générale, et il faut regarder chaque ancre plutôt que
+de se donner une loi commode.
+
+**PAR QUELLE ROUTE LA MESURE A ÉTÉ FAITE S'ÉCRIT DANS LA LIGNE.** Pour les six
+écrans du portail mesurés au harnais, chaque ligne porte sa route. Une preuve au
+harnais reste une preuve, mais le portail d'un salarié qui existe avec ses
+données et une vue forcée par `?dev=ma&mid=` ne montrent pas tout à fait la même
+chose. L'écart s'ÉCRIT, il ne se comble pas, et surtout il ne se comble pas par
+un prêt de jetons.
+
 Avant d'appliquer un test de provenance, NOMMER le genre du paquet. Un test
 d'égalité d'octets a refusé un arbre frais parce que Vite transforme le JSX :
 5 339 747 octets servis contre 1 603 467 sur le disque, et cette taille n'est
@@ -448,7 +517,85 @@ moments. Deux chiffres qui n'ont ni le même mot ni le même dénominateur ne se
 comparent pas, et se citer l'un à côté de l'autre sans les nommer fabriquerait
 une dispute que personne ne saurait défaire dans deux jours.
 
-## H. Chiffres de cadrage
+## H. Constat d'atelier : une session pair ne vaut pas l'utilisateur
+
+Daté du 13.10 à 01 h 18, mesuré fenêtre par fenêtre. SIX fenêtres sur sept ont
+REFUSÉ une instruction venue d'une session pair et attendent que l'utilisateur
+confirme, dans chacune, que la tâche vient bien de lui. Personne d'autre ne peut
+lever cette attente : ni la coordination, ni une adjointe, ni la fenêtre qui a
+lancé l'instruction. Ce n'est pas un incident de cette campagne, c'est un mur
+qui retombera au même endroit au prochain déploiement de fenêtres en nombre :
+qui lance vingt sessions doit le savoir avant, pas après.
+
+ET LA SECONDE MOITIÉ DU CONSTAT, qui est celle qui compte pour l'honnêteté du
+dossier. Les lots des six sont repris un par un par une fenêtre qui travaillait
+déjà sur la campagne et avait accepté son travail AVANT le blocage : ce n'est
+donc pas un contournement de permission. Mais cette reprise ne RÉPOND PAS à la
+question que les six ont posée, elle la laisse sans réponse. D'où la forme
+exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de la
+SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
+« lots repris ailleurs ».
+
+**ON NE TRAVAILLE PAS SUR UN HASH QU'ON N'A PAS VÉRIFIÉ SOI MÊME.** Un hash
+qu'on vous donne vieillit en minutes. Trois fois en une journée, et chaque fois
+ça a coûté quelque chose : un lot a rejoué sur une tête vieille de huit trains ;
+trois rouges ont été dépêchés depuis un train déjà mort ; et deux adjointes se
+sont crues mutuellement sur l'état d'une branche, l'une l'ayant mesuré sur le
+socle et l'autre sur la branche de l'outil, sans que l'énoncé porte son arbre.
+Une tête nommée dans un message est une HYPOTHÈSE datée : on la refetche et on
+la relit avant de s'en servir. Un cas qui le dit bien : on avait nommé
+`c34193b4b` comme tête d'une branche, la vraie était `b605ece15`, six commits
+plus loin.
+
+**LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.** Le
+balayage de src/__tests__/lauf4 en a mesuré QUATRE-VINGT-CINQ dans VINGT-HUIT
+fichiers, dont six dans le seul banc qui s'est disputé trois fois en une nuit
+(`ecran-schirmnamen`), six dans `kontrollen`, `bilan` et `banc-vergleich`, cinq
+dans `liens`, `befunde-01` et `banc-spielen`. L'ordre de préférence : ① partout
+où c'est possible, comparer un ENSEMBLE et non un compte, ce qui est plus strict
+ET ne périme jamais, puisqu'un ensemble ne change que quand la chose change ;
+② là où le nombre EST la chose mesurée, le lire dans un fichier de mesure posé
+dans le MÊME geste que les données ; ③ et ne garder un littéral que comme
+PLANCHER, jamais comme égalité, un plancher ne rougissant que si l'on RECULE.
+
+ET LA CONDUITE QUI VA AVEC, qui compte autant que la règle : NE PAS confier les
+vingt-huit fichiers à une seule fenêtre. Ce sont des bancs PARTAGÉS, et une
+fenêtre qui en réécrit vingt-huit entrera en collision avec tous les lots qui
+les touchent. Chaque banc se convertit par le lot qui le TIENT, un fichier à la
+fois, le compte des 85 servant de feuille de route.
+
+**UN LOT QUI AMÉLIORE UNE MESURE DOIT PRÉVENIR LE LOT QUI TIENT LE RELEVÉ.** Un
+rouge qui dit « relance l'instrument » n'est pas un défaut, c'est un BÉNÉFICE
+qui attend d'être inscrit, et seul celui qui tient l'instrument peut l'inscrire.
+Cas mesuré : les nouveaux gabarits d'une fenêtre rendent neuf gestes jouables,
+3 169 vers 3 178, et les fautifs tombent de 2 541 à 2 532 ; son banc rougit donc
+en disant que le tableau est en retard, alors que rien n'est cassé. Mais le
+tableau et son générateur appartiennent à une AUTRE fenêtre. Faute de le dire à
+celle là, le rouge reste et la fenêtre suivante qui le croise cherchera un
+défaut qui n'existe pas, exactement comme le « 777 sur 779 » qui a circulé une
+nuit entière avant qu'un recompte ne le tue. Avant de supposer un défaut devant
+un rouge d'instrument, RELANCER L'INSTRUMENT pour mesurer l'écart, puis prévenir
+son propriétaire avec les deux chiffres.
+
+**UN ORDRE DE PRÉSERVATION SE VÉRIFIE COMME UN DÉFAUT : EN OUVRANT L'OBJET.**
+« Étiquette X avant de supprimer Y » n'est pas une instruction, c'est une
+HYPOTHÈSE sur l'endroit où vit le contenu. Cas mesuré : l'ordre était
+d'étiqueter le socle de l'époque avant de supprimer une branche de préparation,
+et les cinq sorties signées qu'il fallait sauver n'étaient pas dans ce socle mais
+dans le commit de FUSION posé au dessus. L'étiquette demandée aurait préservé un
+arbre et perdu exactement ce qu'elle devait garder, et personne ne l'aurait su
+avant d'en avoir besoin, c'est à dire trop tard. Les quatre gestes, dans cet
+ordre : ouvrir l'objet et comparer les empreintes de ce qu'on veut garder ;
+étiqueter le commit qui les porte VRAIMENT ; contrôler que le contenu est
+joignable PAR l'étiquette ; revérifier APRÈS la suppression. C'est la seule
+façon de supprimer sans pari.
+
+ON NE CONTOURNE PAS UNE QUESTION, ON LA LAISSE OUVERTE EN LE DISANT. Une
+question qu'on cesse de pouvoir poser n'est pas une question résolue. C'est la
+jumelle de la loi de la section F sur les faux négatifs : les deux disent qu'un
+dossier doit porter ce qu'il ne sait pas.
+
+## I. Chiffres de cadrage
 
 Sur les 2 160 ancres du dépôt, **1 444 sont des CONSTATS et non des gestes** :
 deux sur trois se prouvent par leur seule présence, gratuitement. C'est la voie
