@@ -112,14 +112,22 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // 13.10 · train 3 (33caaf404, dix-sept branches, +11 gestes au Drehbuch) :
     // 14 622 noms, recompte indépendant au train — les lots ne recalibrent pas
     // ce compteur dans leurs branches, il se recalibre à la pose.
-    expect(namen.length).toBe(14625);
-    expect(ok).toBe(13900);
-    expect(refus).toBe(725);
+    // 13.10 · train 8 (cfb3b3788, douze branches dont le PREMIER PAQUET DE CET,
+    // recompte indépendant de M7) : +3001 noms d'un coup. Le paquet de CET
+    // amène des écrans que la table ne connaît pas encore (« inconnu de
+    // l'app » devient l'écrasante majorité du refus) ; les trois anciennes
+    // raisons (debut-de-titre, titre-ambigu, onglet-sous-un-autre-profil)
+    // n'ont plus UN SEUL porteur dans la fenêtre d'aujourd'hui — leurs
+    // gestes d'origine ne sont plus dans le Drehbuch lu (vérifié : zéro
+    // occurrence de "Rentabilität"/"Bestätigungen" dans les gestes actuels).
+    // Ce n'est donc plus une liste de CINQ raisons mais de DEUX : la mesure
+    // suit le Drehbuch réel, elle ne force pas un passé qui a bougé.
+    expect(namen.length).toBe(17626);
+    expect(ok).toBe(17429);
+    expect(refus).toBe(197);
     expect(ok + refus).toBe(namen.length);
-    // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
-    // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
-    expect([...warum.keys()].sort()).toEqual(["debut-de-titre", "inconnu de l'app", "onglet-sous-un-autre-profil", "section-du-menu", "titre-ambigu"]);
-    expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("titre-ambigu"));
+    expect([...warum.keys()].sort()).toEqual(["inconnu de l'app", "section-du-menu"]);
+    expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("section-du-menu"));
   });
 
   it("⑤ le refus nommé arrive jusqu'au lot de gestes : le juge le dit, et plus « écran illisible »", () => {
@@ -152,7 +160,14 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
       if (vague.test(m)) throw new Error(`faute d'écran sans raison nommée, ${e.id} : ${m}`);
       if (nomme.test(m)) gezaehlt++;
     }
-    expect(gezaehlt).toBe(715);
+    // 13.10 · train 8 (cfb3b3788, premier paquet de CET, recompte indépendant
+    // de M7) : 715 → 3. Zéro refus VAGUE (aucune ligne « écran illisible » ou
+    // « écran non nommé » levée — le throw ci-dessus ne s'est pas déclenché),
+    // mais la plupart des gestes de CET sont sans recette encore écrite : ils
+    // tombent en nurTrocken (ci-dessous), pas en fehler nommé. Les anciennes
+    // causes nommées (debut-de-titre, titre-ambigu, …) viennent avec leurs
+    // gestes d'origine, qui ne sont plus dans la fenêtre d'aujourd'hui.
+    expect(gezaehlt).toBe(3);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
     // 13.10 · K16 (renfort conversion) : +60. Les soixante lecteurs d'écran P5 des
@@ -160,7 +175,14 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // null pour les 42 écrans » ; ce motif est PÉRIMÉ (p5.mjs ouvre par la table de
     // l'app, src/diagnose/schirme-nach-abbildung.json, et les 60 y ont une porte).
     // Rouverts, ils sont jouables, et le compte monte d'exactement soixante.
-    expect(r.spielbar).toBe(2751); // 13.10 train 3 : K16 (+60, motif P5-A-OUVRIR périmé) ET M7 (+7, les nurTrocken relus)
-    expect(r.nurTrocken).toBe(0); // 13.10 (M7, recompte indépendant) : les sept derniers à-blanc sont tombés
+    // 13.10 · train 8 (cfb3b3788, premier paquet de CET) : +250 spielbar, ET
+    // nurTrocken quitte zéro pour 288 — CE N'EST PAS UNE RÉGRESSION : « à
+    // blanc (recette à écrire) » (pruefen.mjs:233) est l'état normal d'un
+    // geste neuf avant que son auteur n'écrive la recette qui le joue pour de
+    // bon. Signalé à la coordination : 288 gestes de CET sans recette, 190
+    // écrans de CET « inconnu de l'app » (ci-dessus) — matière pour CET ou
+    // pour qui tient la table des noms d'écran, pas un défaut de ce banc.
+    expect(r.spielbar).toBe(3001);
+    expect(r.nurTrocken).toBe(288);
   });
 });
