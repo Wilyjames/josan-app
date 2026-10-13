@@ -36,6 +36,7 @@
 import fs, { readFileSync, readdirSync, statSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import path, { join, dirname, posix, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { createHash } from "node:crypto";
 import { balayen, modulVon, wachenVon } from "../gardes/gate-sweep.mjs";
 import { nacktAlle } from "../gardes/g8-bildschirm-je-tuer.mjs";
 
@@ -950,7 +951,18 @@ Relevé.prototype.leserVon = function (fakt) {
     if (s.tiefe === 0 && !lesTor && ((torHier.length && torHier.every((t) => t.schreibend && this.torSchreibtDirekt(t, fakt)))
       || (e && e.name && e.name !== "<module>" && this.schreibtIn(s.datei, e, fakt, faktArt(fakt) === "journal")))) continue;
     raus.push({ datei: s.datei, zeile: s.zeile, einheit, weg: s.weg, via: s.via, ...(s.rpc ? { rpc: s.rpc } : {}), ...(s.kanal ? { kanal: s.kanal } : {}), ...(s.domaene ? { domaene: s.domaene } : {}), ...(s.als ? { als: s.als } : {}) });
-    if (s.tiefe >= 3 || /\.jsx$/.test(s.datei)) continue;
+    if (s.tiefe >= 4 || /\.jsx$/.test(s.datei)) continue;
+    // LA DERNIÈRE MARCHE, QUAND ELLE NOMME UN ÉCRAN. La remontée s'arrêtait à
+    // la profondeur 3. Mesuré le 13.10 sur le train 16, en suivant les unités
+    // de lib jusqu'à leurs appelants composants : 134 liens métier restaient
+    // sans écran nommé alors qu'un composant appelle l'unité qui lit, soit 323
+    // lecteurs, et un lien changeait de verdict
+    // (lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze). On autorise donc une
+    // marche de plus, et SEULEMENT lorsqu'elle tombe sur un composant : un
+    // `.jsx` n'escalade pas plus loin, donc la marche est auto-bornée, et
+    // toutes les gardes de la remontée restent les mêmes puisque c'est la même
+    // machine qui la franchit.
+    const nurEcran = s.tiefe >= 3;
     // qui appelle cet endroit ?
     const ziele = [];
     const portes = [...(this.korpusAn.get(schluessel) || [])].filter((p) => !this.torNamen.get(p).schreibend);
@@ -967,6 +979,7 @@ Relevé.prototype.leserVon = function (fakt) {
       ziele.push({ datei: s.datei, name: e.name, via: s.datei + "#" + e.name });
     for (const z of ziele) {
       for (const r of this.karte.referenzenAuf(z.datei, z.name)) {
+        if (nurEcran && !/\.jsx$/.test(r.datei)) continue;   // au delà de trois marches, seul un écran se nomme
         if (r.datei === s.datei && e && r.zeile >= (e.methodeVon || e.von) && r.zeile <= (e.methodeBis || e.bis)) continue;   // l'appel de soi-même
         // le journal se lit par domaine : `verlaufListe("lohn")` ne montre que la paie
         let domaene = s.domaene;
@@ -976,6 +989,7 @@ Relevé.prototype.leserVon = function (fakt) {
         // le nom écrit sur la ligne, quand l'import le renomme (`useNotifications as useSmartMeldungen`)
         const als = r.form && !String(r.form).includes(String(z.name).split(".").pop()) ? String(r.form) : null;
         stapel.push({ datei: r.datei, zeile: r.zeile, weg: "aufruf", via: [...s.via, z.via], tiefe: s.tiefe + 1, domaene, ...(als ? { als } : {}) });
+        if (nurEcran) continue;   // la dernière marche ne suit pas les props : elle ne sert qu'à nommer l'écran
         // …et l'écran à qui ce référent PASSE l'objet du hook par une prop
         // (`const mat = useMaterial()` puis `<MaterialAktionSheet mat={mat} …>`) :
         // la lecture vit dans le hook, l'écran qui l'affiche est lecteur lui aussi.
@@ -1073,7 +1087,7 @@ export function ankerIn(q, datei, e) {
   const raus = new Set();
   const von = e.methodeVon || e.von, bis = e.methodeBis || e.bis;
   for (let z = von - 1; z < bis && z < d.zeilen.length; z++)
-    for (const m of String(d.zeilen[z]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) raus.add(m[1]);
+    for (const a of ankerAufZeile(d.zeilen[z])) raus.add(a);
   return [...raus].sort();
 }
 
@@ -1237,7 +1251,7 @@ export function notOrte(erg, ankerId) {
     const anker = new Map(), ident = new Map(), klasse = new Map();
     for (const [rel, d] of erg.q) for (let i = 0; i < d.zeilen.length; i++) {
       const roh = d.zeilen[i] || "";
-      for (const m of roh.matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (!anker.has(m[1])) anker.set(m[1], { datei: rel, zeile: i + 1 });
+      for (const a of ankerAufZeile(roh)) if (!anker.has(a)) anker.set(a, { datei: rel, zeile: i + 1 });
       const dm = /^\s*(?:export\s+)?(?:async\s+)?(?:function|const|let)\s+([A-Za-z_$][\w$]*)/.exec(d.nz[i] || "");
       if (dm) { if (!ident.has(dm[1])) ident.set(dm[1], []); ident.get(dm[1]).push({ datei: rel, zeile: i + 1 }); }
       if (/\.jsx$/.test(rel)) for (const m of roh.matchAll(/className="([^"]+)"/g))
@@ -1277,6 +1291,15 @@ export function fonctionsVon(erg, deps) {
   const expose = hookPorten(erg.q, erg.tore);
   const raus = {};
   for (const z of abdeckung.zeilen) {
+    // UNE LIGNE SANS IDENTIFIANT N'EST PAS UNE FONCTION. Le Seitenabdeckung du
+    // train 8 porte deux lignes dont le `szenario` est la chaîne vide
+    // (src/diagnose/seiten-abdeckung.json:505 et :506, ancres be-r1 et be-r2,
+    // source « schirme-nach-abbildung »). Les prendre fabriquait une entrée de
+    // clef vide, où les deux lignes se fondaient : un lot n'aurait jamais pu
+    // nommer cette fonction, ni la jouer. On les écarte et on les rend dans
+    // `quellen.seitenAbdeckung.lignesSansId`, pour que leur producteur les
+    // voie, puisque ce fichier n'est pas le mien.
+    if (!z.szenario) continue;
     let o = orte.get(z.szenario) || { orte: [], motif: "fonction absente de l'ancrage" };
     if (!o.orte.length) {
       const not = notOrte(erg, z.anker);
@@ -1520,10 +1543,24 @@ Relevé.prototype.domaeneVon = function (f) {
  *  et `an: "ma:" + …` écrits dans son corps. Rend des noms de profils. */
 Relevé.prototype.empfaengerVon = function (t) {
   const raus = new Set();
+  // Le rôle calculé (`an: `dispo:${rolle}``) ne nomme pas un profil, mais il
+  // nomme la FAMILLE : la cloche part à la Disposition et non au Mitarbeiter.
+  // Garder toute la Disposition est encore une borne haute, mais elle écarte
+  // les écrans du Mitarbeiter, ce que « aucun destinataire » ne faisait pas.
+  const DISPO_TOUS = PROFIL_ORDNUNG.filter((x) => x !== "mitarbeiter");
   const lies = (txt) => {
     for (const m of String(txt).matchAll(/\ban\s*:\s*(?:["'`])(dispo|ma):([\w-]*)/g)) {
       if (m[1] === "ma") raus.add("mitarbeiter");
       else if (m[2]) raus.add(PROFIL_NAME(m[2]));
+      else for (const p of DISPO_TOUS) raus.add(p);          // `dispo:${…}` : la famille, pas le rôle
+    }
+    // LA FORME ABRÉGÉE. Le code écrit le plus souvent `sende({ an, typ, … })`,
+    // et `an` est une variable posée plus haut dans la même unité. Mesuré le
+    // 13.10 sur le train 16 : des 294 liens de cloche sans destinataire, 46
+    // portent une famille littérale que cette forme cachait, 40 en `dispo:` et
+    // 6 en `ma:`. On résout donc `const an = …` avant de lire.
+    if (/(^|[\s{,])an\s*(,|$)/m.test(String(txt))) {
+      for (const m of String(txt).matchAll(/\b(?:const|let|var)\s+an\s*=\s*([^;\n]+)/g)) lies("an: " + m[1]);
     }
   };
   for (const z of t.korpus) {
@@ -5928,6 +5965,18 @@ export async function liensBerechnen(racine = RACINE) {
   const q0 = quelleLesen(racine);
   const erg = erheben(racine, { karte, server, roles: { schreibRollen: roles.schreibRollen, wachen: wachenAlle(q0) } });
   erg.lienParId = new Map(erg.liens.map((l) => [l.id, l]));
+  // Les radiations signées s'appliquent AVANT tout compte, pour qu'aucun chiffre
+  // du registre ne porte un lien rayé : il sort de `liens`, de `lienParId` et
+  // des listes des portes, et il est rendu dans `rayesSignes` avec sa décision.
+  const rayesSignes = [];
+  for (const r of RAYES_SIGNES) {
+    const lien = erg.lienParId.get(r.id);
+    if (!lien) { rayesSignes.push({ ...r, etat: "déjà absent du relevé : la rayure n'a plus d'objet, et la décision reste citée" }); continue; }
+    erg.liens = erg.liens.filter((l) => l.id !== r.id);
+    erg.lienParId.delete(r.id);
+    for (const p of Object.values(erg.portes)) if (p.liens) p.liens = p.liens.filter((x) => x !== r.id);
+    rayesSignes.push({ ...r, etat: "rayé du registre", fait: lien.fait, porte: lien.ecrivain.porte, lecteursQuIlAvait: lien.lecteurs.map((x) => x.datei + ":" + x.zeile) });
+  }
   const funktionsOrte = FONCTIONS.funktionsOrte(racine);
   const fonctions = fonctionsVon(erg, { racine, karte, funktionsOrte });
   const karten = CARTES.kartenEintraege(racine);
@@ -5978,6 +6027,87 @@ export async function liensBerechnen(racine = RACINE) {
   const matriceMetier = matriceVon(erg.liens.filter((l) => l.art === "metier"));
   const fl = Object.values(fonctions);
   const offen = erg.sites.filter((x) => !x.werte.length);
+  // LES LIENS QU'AUCUN ÉCRAN NE LIT (demande de la coordination du 13.10,
+  // pièce « c »). Un lien s'ouvre quand un geste pousse la porte qui écrit ; il
+  // ne se ferme que lorsqu'un écran montre la valeur à l'autre bout. Ceux dont
+  // aucun lecteur n'est nommé par un écran ne se fermeront jamais à l'écran :
+  // tant qu'ils restent dans la liste des joueurs, une fenêtre dépense son
+  // temps sur des impossibles sans savoir que c'était impossible. On les rend
+  // donc nommés, avec leur lecteur, l'unité qui lit, le nombre d'appelants, et
+  // l'hypothèse que la mesure soutient. Je ne tranche pas la radiation, qui est
+  // du registre : je dis seulement ce que la mesure soutient.
+  // QUI CHARGE CE MODULE. Une lecture au chargement d'un module n'a pas
+  // d'appelant : elle s'exécute dès que le module est importé. Dire « aucune
+  // unité ne l'appelle » est donc vrai et trompeur à la fois. On cherche donc
+  // les composants qui importent ce fichier, directement ou à un remove, pour
+  // distinguer « lu au chargement d'un module qu'un écran charge » de « code
+  // que rien n'atteint ». Mesuré le 13.10 sur le train 16 : des 14 liens sans
+  // appelant, 13 se lisent au chargement de src/modules/dokumentation/repository.js,
+  // importé par src/modules/abschluss/repository.js, lui-même importé par six
+  // composants ; le quatorzième, src/data/repositories/planung.js:110
+  // (leseSyncFehler), n'a qu'UNE occurrence dans tout le dépôt, sa propre
+  // définition, donc aucun appelant même par un nom calculé.
+  const importeursJsx = (rel) => {
+    const nom = rel.replace(/^src\//, "").replace(/\.jsx?$/, "");
+    const queue = [nom], vus = new Set([nom]), ecrans = new Set();
+    for (let tour = 0; tour < 2 && queue.length; tour++) {
+      for (const cible of queue.splice(0, queue.length)) {
+        const kurz = cible.split("/").slice(-2).join("/");
+        const motif = new RegExp("(?:from|import\\()\\s*[\"'][^\"']*" + kurz.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:\\.jsx?)?[\"']");
+        for (const [datei, d] of erg.q) {
+          if (!(d.zeilen || []).some((z) => motif.test(z))) continue;
+          if (/\.jsx$/.test(datei)) { ecrans.add(datei); continue; }
+          const n2 = datei.replace(/^src\//, "").replace(/\.jsx?$/, "");
+          if (!vus.has(n2)) { vus.add(n2); queue.push(n2); }
+        }
+      }
+    }
+    return [...ecrans].sort();
+  };
+  const liensSansEcran = erg.liens.filter((l) => !l.lecteurs.some((r) => r.ecran)).map((l) => {
+    const lecteurs = l.lecteurs.map((r) => {
+      const u = karte.einheitAn ? karte.einheitAn(r.datei, r.zeile) : null;
+      const nom = (u && (u.name || u.einheit)) || null;
+      const appelants = nom && karte.referenzenAuf ? (karte.referenzenAuf(r.datei, nom) || []) : [];
+      // UN COMPOSANT APPELANT NE COMPTE QUE S'IL SURVIVRAIT AUX GARDES DU
+      // RELEVÉ. Mesuré le 13.10 : mon premier classement disait « jouable » dès
+      // qu'un composant appelait l'unité qui lit, et c'était faux pour
+      // lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze : le seul composant
+      // qui lit ce fait est atteint par le semis de démo, que la décision 4
+      // écarte comme outil, et le site direct d'App.jsx est écarté par « lire
+      // pour réécrire n'est pas lire ». Un composant n'est donc compté ici que
+      // s'il n'est pas un fichier d'outil et que son unité n'écrit pas le fait.
+      const parEcran = appelants.filter((x) => {
+        const f = String(x.datei || x.von || "");
+        if (!/\.jsx$/.test(f) || SYSTEM_DATEI.test(f)) return false;
+        const e2 = karte.einheitAn ? karte.einheitAn(f, x.zeile) : null;
+        return !(e2 && e2.name && e2.name !== "<module>" && erg.R.schreibtIn(f, e2, l.fait, false));
+      });
+      return { modul: r.modul, datei: r.datei, zeile: r.zeile, unite: nom || "<module>", appelants: appelants.length, appelantsEcran: parEcran.length, chemin: r.weg };
+    });
+    const aucunAppelant = lecteurs.every((x) => !x.appelants);
+    // pour une lecture au chargement, l'écran qui charge le module vaut l'appelant
+    const chargeurs = auChargementDeModule(lecteurs) ? [...new Set(lecteurs.flatMap((x) => (x.unite === "<module>" ? importeursJsx(x.datei) : [])))] : [];
+    const parEcran = lecteurs.some((x) => x.appelantsEcran);
+    const auChargement = lecteurs.every((x) => x.unite === "<module>");
+    const motif = auChargement && chargeurs.length
+      ? "lu au chargement du module, et ce module est chargé par " + chargeurs.length + " composant(s) : " + chargeurs.slice(0, 3).map((x) => x.replace(/^src\//, "")).join(", ")
+      : aucunAppelant
+      ? "aucune unité du code n'appelle le lecteur"
+      : parEcran
+        ? "un composant appelle le lecteur, survit aux gardes du relevé, et la remontée ne nomme pourtant pas l'écran"
+        : auChargement
+          ? "la lecture a lieu au chargement du module, hors de toute unité appelable"
+          : "le lecteur est appelé, mais par aucun composant : collecteur, chaîne ou outil";
+    const hypothese = auChargement && chargeurs.length
+      ? "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
+      : aucunAppelant
+      ? "à instruire, et peut-être à rayer : aucun appelant, et aucun composant ne charge son module, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+      : parEcran
+        ? "jouable : l'écran existe et c'est mon relevé qui ne le nomme pas encore ; rien à rayer"
+        : "à jouer autrement : la lecture a lieu hors écran, et sa preuve est la sortie du collecteur ou de la chaîne, pas une ancre";
+    return { id: l.id, fait: l.fait, art: l.art, porte: l.ecrivain.porte, lecteurs, ...(chargeurs.length ? { chargeurs } : {}), motif, hypothese };
+  });
   const summe = {
     portesEcriture: Object.keys(erg.portes).length,
     portesAvecLien: Object.values(erg.portes).filter((p) => p.liens.length).length,
@@ -5995,6 +6125,10 @@ export async function liensBerechnen(racine = RACINE) {
     sites: erg.sites.length,
     sitesNonResolus: offen.length,
     ecrituresHorsPortes: ecrituresHorsPortes.length,
+    rayesSignes: rayesSignes.filter((r) => r.etat === "rayé du registre").length,
+    liensSansEcran: liensSansEcran.length,
+    liensSansEcranParHypothese: Object.fromEntries([...new Set(liensSansEcran.map((x) => x.hypothese.split(" :")[0]))].sort()
+      .map((h) => [h, liensSansEcran.filter((x) => x.hypothese.startsWith(h)).length])),
   };
   const ergebnis = {
     erzeugtAm: new Date().toISOString(),
@@ -6003,7 +6137,13 @@ export async function liensBerechnen(racine = RACINE) {
       relevé: "scripts/v10/lauf4/liens.mjs",
       code: "src/ (hors __tests__), lu le jour du relevé ; seule source qui crée un lien (clause 546)",
       gateSweep: { datei: "src/diagnose/gate-sweep.json", portesEcriture: Object.keys(erg.portes).length, decoupage: "balayen et korpusVon de scripts/v10/gardes/gate-sweep.mjs" },
-      seitenAbdeckung: { datei: "src/diagnose/seiten-abdeckung.json", fonctions: fl.length, usage: "colonnes upstream et downstream confrontées aux modules des liens (indice, jamais source)" },
+      seitenAbdeckung: {
+        datei: "src/diagnose/seiten-abdeckung.json",
+        couple: abdeckungCouple(RACINE),
+        fonctions: fl.length,
+        lignesSansId: lignesSansId(RACINE),
+        usage: "colonnes upstream et downstream confrontées aux modules des liens (indice, jamais source) ; une ligne sans `szenario` n'est pas une fonction et n'entre pas dans `fonctions`, elle est rendue dans `lignesSansId` pour son producteur",
+      },
       documents: { ...dok.zaehler, cartes: ["docs/TEST-ULTIME/DATA-LINEAGE.md", "docs/TEST-ULTIME/IMPACT-GRAPH.md", "docs/TEST-ULTIME/EVENT-EFFECT.md"] },
       rpcTabellen: Object.fromEntries([...new Set((sk.aufrufe || []).filter((a) => a.art === "rpc").map((a) => a.name))].sort()
         .map((fn) => [fn, (({ schreibt, liest }) => ({ schreibt, liest }))(server.tabellenVonRpc(fn))])),
@@ -6030,6 +6170,8 @@ export async function liensBerechnen(racine = RACINE) {
     fonctions: Object.fromEntries(Object.keys(fonctions).sort().map((k) => [k, fonctions[k]])),
     rayes: dok.rayes,
     horsDesLiens: dok.ohneLien,
+    liensSansEcran,
+    rayesSignes,
     ecrituresHorsPortes,
     sitesNonResolus: offen.map((x) => ({ art: x.art, modus: x.modus, datei: x.datei, zeile: x.zeile, ausdruck: x.ausdruck })),
   };
@@ -6053,10 +6195,61 @@ async function main(argv) {
   // --plan : la table de jeu, depuis le registre déjà écrit (aucun balayage)
   if (argv.includes("--plan")) {
     const plan = planBerechnen(RACINE);
-    writeFileSync(join(RACINE, PLAN_REL), JSON.stringify(plan, null, 1) + "\n");
     const s = plan.summe;
+    const avant = existsSync(join(RACINE, PLAN_REL)) ? JSON.parse(readFileSync(join(RACINE, PLAN_REL), "utf8")) : null;
+    const ecart = avant ? planEcart(avant, plan) : null;
+    // --controle : on ne rend qu'un chiffre, on n'écrit rien. La chaîne tourne
+    // chez le poseur, une fois par train ; un lot contrôle sans régénérer.
+    if (argv.includes("--controle")) {
+      if (!avant) { console.log(`LAUF 4 · table de jeu : ${PLAN_REL} absent, rien à contrôler`); process.exitCode = 1; return; }
+      const cause = ecart.identique ? "aucune"
+        : !ecart.memeDrehbuch ? `l'arbre a bougé : le Drehbuch qu'elle a lu portait ${ecart.drehbuchEcrit && ecart.drehbuchEcrit.gestes} gestes, celui d'ici ${s.gestes}`
+        : ecart.releveInconnu ? "la table ne porte pas l'empreinte du relevé qui l'a faite : elle précède cette mesure, et la prochaine course de la chaîne la lui donnera"
+        : !ecart.memeReleve ? `le relevé s'est corrigé depuis : empreinte ${ecart.releveEcrit} dans la table, ${ecart.releveAujourdhui} ici`
+        : "même arbre et même relevé, et pourtant un écart : la table est périmée";
+      console.log(ecart.identique
+        ? `LAUF 4 · table de jeu : la table écrite est celle du code d'aujourd'hui (${s.gestes} gestes, ${s.liensOuverts} liens ouverts). Rien à relancer.`
+        : `LAUF 4 · table de jeu, écart avec le code d'ici (code ${(!ecart.memeDrehbuch || ecart.memeReleve || ecart.releveInconnu) ? "1, relancer la chaîne ou fusionner une tête" : "2, l'arbre est bon et le relevé s'est corrigé depuis la pose"}). Cause : ${cause}. Gestes nommés qui n'existent plus : ${ecart.gestesDisparus} ; gestes d'ici qui lui manquent : ${ecart.gestesNouveaux}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. Champs en écart : ${ecart.champsEnEcartTexte || "aucun"}. Un relevé plus récent que la table s'excuse dans une branche, jamais à la pose : ce contrôle ne rend 0 que sur l'identité. À relancer par le poseur, avec toute la chaîne : node scripts/v10/lauf4/liens.mjs && node scripts/v10/lauf4/liens.mjs --plan`);
+      // DEUX CODES POUR DEUX CAUSES, demande de la coordination du 13.10 : un
+      // contrôle qui rend le même chiffre pour deux causes force à lire son
+      // texte, et un jour quelqu'un lira le chiffre seul.
+      //   0 : la table posée est celle du code d'ici.
+      //   1 : il faut relancer la chaîne ou fusionner une tête. L'arbre a
+      //       bougé, ou bien c'est le même relevé et la table est périmée, ou
+      //       bien la table ne porte pas d'empreinte et sa provenance ne se
+      //       prouve pas (on la tient alors pour périmée, par prudence).
+      //   2 : l'arbre est le bon et le relevé s'est corrigé depuis la pose.
+      //       La chaîne doit tourner avec CE relevé ; rien n'est à fusionner.
+      process.exitCode = ecart.identique ? 0 : (!ecart.memeDrehbuch || ecart.memeReleve || ecart.releveInconnu) ? 1 : 2;
+      return;
+    }
+    writeFileSync(join(RACINE, PLAN_REL), JSON.stringify(plan, null, 1) + "\n");
     console.log(`LAUF 4 · table de jeu : ${s.liensOuverts} liens ouverts et ${s.liensFermes} fermés par ${s.gestesPorteurs} des ${s.gestes} gestes des ${s.joursEcrits} jours écrits sur ${s.joursAttendus} ; ${s.liensSansGeste} liens sans geste dans ${s.portesSansGeste} portes ; écrit ${PLAN_REL}`);
+    if (ecart && !ecart.identique) console.log(`   la table précédente était en retard : ${ecart.gestesDisparus} gestes qu'elle nommait n'existent plus, ${ecart.gestesNouveaux} gestes lui manquaient.`);
     process.exitCode = 0;
+    return;
+  }
+  // --ancres : les ancres que chaque vue porte vraiment, et les candidates des introuvables
+  if (argv.includes("--ancres")) {
+    const karte = await ECRANS.ecranKarte(RACINE);
+    const plan = existsSync(join(RACINE, PLAN_REL)) ? JSON.parse(readFileSync(join(RACINE, PLAN_REL), "utf8")) : null;
+    const a = ancresKarte(RACINE, karte, plan);
+    writeFileSync(join(RACINE, ANCRES_REL), JSON.stringify(a, null, 1) + "\n");
+    const s = a.summe;
+    console.log(`LAUF 4 · ancres : ${s.ancresDansLeCode} ancres dans le code sur ${s.vues} vues ; ${s.ancresIntrouvables} citées et absentes, dont ${s.avecCandidate} avec une candidate de leur propre vue et ${s.sansCandidate} sans ; ${s.lecturesConcernees} lectures nommées ; écrit ${ANCRES_REL}`);
+    return;
+  }
+  // --tabellen : la carte { porte → table ou fonction serveur }, pour K4
+  if (argv.includes("--tabellen")) {
+    const karte = await ECRANS.ecranKarte(RACINE);
+    const sk = SERVER.serverKarte(RACINE);
+    const server = { ...sk, tabellenVonRpc: (n, o) => SERVER.tabellenVonRpc(sk, n, o) };
+    const roles = await import(pathToFileURL(join(RACINE, "src", "lib", "roles.js")).href);
+    const erg = erheben(RACINE, { karte, server, roles: { schreibRollen: roles.schreibRollen, wachen: wachenAlle(quelleLesen(RACINE)) } });
+    const t = tablesKarte(erg, sk);
+    writeFileSync(join(RACINE, TABLES_REL), JSON.stringify(t, null, 1) + "\n");
+    const s = t.summe;
+    console.log(`LAUF 4 · portes et tables : ${s.portesEcriture} portes d'écriture, ${s.avecTable} touchent ${s.tables} tables (${s.parArt.tabelle} directes, ${s.parArt.rpc} par fonction serveur, ${s.parArt.mixte} les deux), ${s.parArt.kv} en KV seule, ${s.parArt.ecrivainNonTrouve} dont l écrivain n a pas été trouvé ; ${s.ambigues} ambiguës nommées ; écrit ${TABLES_REL}`);
     return;
   }
   const r = await liensBerechnen(RACINE);
@@ -6254,6 +6447,26 @@ Relevé.prototype.propLeser = function (name) {
 
 export const PLAN_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json";
 export const SIGNES_REL = "docs/AUTOPILOT/VT2609/LAUF-4/TORE-AUSSER-REGISTER.json";
+
+/** LES RADIATIONS SIGNÉES PAR LA COORDINATION. Un lien ne se raye pas sur une
+ *  impression : il se raye sur une décision, qui cite la mesure. Le LIEN est
+ *  rayé du registre ; le code, lui, ne se touche pas, sa suppression étant du
+ *  nettoyage d'app qui rejoint la liste groupée d'après-test (règle 3 du lot).
+ *  Chaque entrée porte sa décision, son motif complet et sa preuve, pour que
+ *  la rayure se relise sans revenir demander pourquoi. */
+export const RAYES_SIGNES = [
+  {
+    id: "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
+    decision: "coordination du LAUF 4, 13.10.2026 : radiation signée, sur ma mesure du train 16 (84acb413c), revérifiée à la relecture",
+    motif: "code mort : le lecteur de ce lien est leseSyncFehler (src/data/repositories/planung.js:110), dont le nom n'a qu'UNE occurrence dans tout le dépôt, sa propre définition ; aucun appelant par son nom, ni par un nom calculé, ni par une chaîne de caractères, ni dans src/, ni dans scripts/ ; et aucun composant ne charge son module d'une façon qui provoque la lecture",
+    preuve: [
+      "src/data/repositories/planung.js:110 : « export function leseSyncFehler() », seule occurrence du nom dans le dépôt",
+      "grep du nom dans src/ et scripts/ : 1 occurrence, la définition elle-même",
+      "appelants relevés par la carte des références : 0, dont 0 composant",
+    ],
+    note: "le lien est rayé, la fonction ne se touche pas : sa suppression est du nettoyage d'app et rejoint la liste groupée d'après-test",
+  },
+];
 export const DREHBUCH_REL = "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch";
 
 /** Les jours écrits du Drehbuch : [{ datei, tag, quelle, gesten }]. */
@@ -6457,11 +6670,77 @@ export function setzerBereich(racine, name) {
   return raus;
 }
 
+/** Les lignes du Seitenabdeckung, et celles qui n'ont pas d'identifiant. Une
+ *  ligne sans `szenario` ne nomme aucune fonction : personne ne peut la jouer
+ *  ni la citer dans un geste. Elles sont rendues avec leur ligne de fichier,
+ *  pour leur producteur. */
+export function abdeckungZeilen(racine = RACINE) {
+  try { return JSON.parse(readFileSync(join(racine, "src", "diagnose", "seiten-abdeckung.json"), "utf8")).zeilen || []; }
+  catch { return []; }
+}
+
+/** LE COUPLE, et non un compte. Le champ `szenario` du Seitenabdeckung n'est
+ *  pas un identifiant : c'est la liste des gestes qui couvrent la ligne
+ *  (src/__tests__/seiten-abdeckung.test.js:323 et :395), vide quand aucun
+ *  geste ne cite l'ancre. Un compte de lignes dit donc autre chose à chaque
+ *  train sans que personne n'ait rien cassé, tandis que le couple « couvertes
+ *  par au moins un geste » et « sans geste » garde son sens : déclarer un
+ *  écran déplace un nombre d'une colonne à l'autre. Les lignes dont le champ
+ *  nomme plusieurs gestes sont comptées à part, puisqu'elles se lisent mal
+ *  quand on prend ce champ pour une clef. */
+export function abdeckungCouple(racine = RACINE) {
+  const z = abdeckungZeilen(racine);
+  const couvertes = z.filter((x) => x.szenario);
+  return {
+    lignes: z.length,
+    couvertesParUnGeste: couvertes.length,
+    sansGeste: z.length - couvertes.length,
+    aGestesJoints: couvertes.filter((x) => String(x.szenario).includes(" · ")).length,
+    parSource: Object.fromEntries([...new Set(z.map((x) => x.quelle || "(fiche)"))].sort().map((q) => {
+      const l = z.filter((x) => (x.quelle || "(fiche)") === q);
+      return [q, { lignes: l.length, couvertes: l.filter((x) => x.szenario).length, sansGeste: l.filter((x) => !x.szenario).length }];
+    })),
+    regle: "le champ szenario nomme les gestes qui couvrent la ligne, et non une clef : vide veut dire « aucun geste ne cite cette ancre », et ce vide est produit par construction, pas par accident",
+  };
+}
+
+export function lignesSansId(racine = RACINE) {
+  const rel = "src/diagnose/seiten-abdeckung.json";
+  let texte = [];
+  try { texte = readFileSync(join(racine, rel), "utf8").split("\n"); } catch { /* illisible : on rend la forme sans la ligne */ }
+  return abdeckungZeilen(racine).filter((z) => !z.szenario).map((z) => {
+    const i = texte.findIndex((l) => z.anker && l.includes('"anker":"' + z.anker + '"'));
+    return { ...(i >= 0 ? { lieu: rel + ":" + (i + 1) } : { lieu: rel }), anker: z.anker || null, profil: z.profil || null, quelle: z.quelle || null, schirm: z.schirm || null };
+  });
+}
+
+/** Une ancre littérale, et non un morceau d'interpolation. Le Tutorial écrit
+ *  du balisage dans des chaînes (`data-anker="' + anker + '"`), et le motif
+ *  d'extraction y attrapait l'expression elle-même : quatre fausses ancres
+ *  relevées le 13.10, toutes dans src/modules/tutorial. Une ancre ne porte que
+ *  des lettres, des chiffres et les séparateurs du vocabulaire des ancres. */
+export const istAnkerLiteral = (x) => typeof x === "string" && /^[A-Za-z0-9_.:#*-]+$/.test(x);
+
+/** LES ANCRES QU'UNE LIGNE PORTE, SOUS LES DEUX FORMES. Le code écrit une
+ *  ancre de deux façons : littérale, `data-anker="X"` ou `data-testid="X"`, et
+ *  passée en PROP, `anker="X"`, à un composant qui la rend ensuite en
+ *  `data-anker` chez lui. Ne lire que la première comptait comme absentes des
+ *  ancres qui sont bien dans le DOM. Mesuré le 13.10 sur le train 16 : 132
+ *  ancres passées en prop, dont 127 que la forme littérale ne porte pas, et 16
+ *  de mes 779 « citées et absentes » existent ainsi. Trouvé par le balayage de
+ *  la coordinatrice adjointe, vérifié chez moi avant d'être pris. */
+export function ankerAufZeile(text) {
+  const raus = [];
+  for (const m of String(text).matchAll(/(?:data-anker|(?<!data-)\banker)\s*=\s*\{?["`]([^"`{}]+)["`]/g))
+    if (istAnkerLiteral(m[1])) raus.push(m[1]);
+  return raus;
+}
+
 /** Les ancres que le code porte aujourd'hui : Set des valeurs de `data-anker`. */
 export function ankerImCode(racine = RACINE) {
   const raus = new Set();
   for (const [, d] of quelleLesen(racine)) for (const zeile of d.zeilen)
-    for (const m of String(zeile).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) raus.add(m[1]);
+    for (const a of ankerAufZeile(zeile)) raus.add(a);
   return raus;
 }
 
@@ -6474,16 +6753,41 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
   // (`module.verbe`) pour chaque acte qui persiste sans porte, et six
   // renommages depuis les noms que les gestes citaient. On les relie ici aux
   // noms cités, pour que le lot qui renomme son geste sache quoi écrire.
-  const signes = { umbenennungen: {}, parSchreiber: new Map() };
+  const signes = { umbenennungen: {}, parSchreiber: new Map(), parNom: new Map() };
   const sPfad = join(racine, SIGNES_REL);
   if (existsSync(sPfad)) {
     try {
       const t = JSON.parse(readFileSync(sPfad, "utf8"));
       const ns = (t && t.namen_signiert) || {};
       signes.umbenennungen = ns.umbenennungen || {};
-      for (const x of ns.namen || []) for (const m of String(x.schreiber || "").matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)) {
-        if (!signes.parSchreiber.has(m[1])) signes.parSchreiber.set(m[1], []);
-        if (!signes.parSchreiber.get(m[1]).includes(x.name)) signes.parSchreiber.get(m[1]).push(x.name);
+      for (const x of ns.namen || []) {
+        for (const m of String(x.schreiber || "").matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)) {
+          if (!signes.parSchreiber.has(m[1])) signes.parSchreiber.set(m[1], []);
+          if (!signes.parSchreiber.get(m[1]).includes(x.name)) signes.parSchreiber.get(m[1]).push(x.name);
+        }
+        // Un geste cite parfois le nom SIGNÉ lui-même (`rechte.schreibrechtSetzen`),
+        // qui n'est le nom d'aucun symbole du code : c'est un nom d'acte. Son
+        // écrivain, son fichier et sa clef sont dans la colonne `schreiber`
+        // (« App.mutiereAnwesen (src/legacy/App.jsx:2105, state:anwesen) »).
+        // On les sort ici pour résoudre le nom par son écrivain.
+        const s = String(x.schreiber || "");
+        const ecrivains = [...s.matchAll(/\b([A-Za-z_$][\w$/.]*\.[A-Za-z_$][\w$]*)/g)].map((m) => m[1])
+          .filter((n) => !/^(src\/|supabase\/)/.test(n) && !/\.(js|jsx|mjs|sql|ts|tsx)$/.test(n));
+        const stelle = s.match(/\b((?:src|supabase)\/[\w./-]+):(\d+)/);
+        const fait = (s.match(/\b((?:state|app|plan|v2|kv):[\w:*-]+)/) || [])[1] || null;
+        signes.parNom.set(x.name, {
+          nom: x.name,
+          schreiber: x.schreiber === undefined ? null : x.schreiber,
+          ecrivains,
+          ...(stelle ? { datei: stelle[1], zeile: Number(stelle[2]) } : {}),
+          ...(fait ? { fait } : {}),
+        });
+      }
+      // un renommage signé vaut aussi comme nom d'acte : le geste peut citer l'un ou l'autre
+      for (const [ancien, neuf] of Object.entries(signes.umbenennungen)) {
+        if (/^refus/i.test(String(neuf))) continue;
+        const cible = signes.parNom.get(neuf);
+        if (cible && !signes.parNom.has(ancien)) signes.parNom.set(ancien, { ...cible, citeSous: ancien });
       }
     } catch { /* un registre illisible ne casse pas la table */ }
   }
@@ -6580,6 +6884,13 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     erzeugtAm: new Date().toISOString(),
     quellen: {
       registre: ZIEL_REL,
+      // L'empreinte du relevé qui a écrit cette table. Un fichier fabriqué est
+      // fonction de DEUX choses, l'arbre et le code qui le fabrique : sans
+      // cette empreinte, une table qui diffère du recalcul ne dit pas si
+      // l'arbre a bougé (elle est périmée) ou si le relevé s'est corrigé
+      // depuis (elle attend la prochaine course de la chaîne). Le banc ⑨
+      // s'appuie dessus pour rester rouge dans le premier cas.
+      releve: { fichier: "scripts/v10/lauf4/liens.mjs", empreinte: releveEmpreinte(racine) },
       drehbuch: { dossier: DREHBUCH_REL, fichiers: tage.length, jours: jours.length, gestes: gesten },
       regles: [
         "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -6610,31 +6921,52 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       // le nom cité est souvent un setter de l'écran legacy (`App.mutiereAnwesen`), qui
       // n'est pas une porte : on dit alors ce qu'il écrit HORS de toute porte, et si un
       // lien existe quand même sur ce fait, écrit ailleurs par une vraie porte
-      const name = String(k).split(".").pop();
-      // le setter d'un écran legacy est une fonction INTERNE au composant : l'unité relevée
-      // est le composant (`App`), pas le setter. On borne donc sa définition et on prend
-      // les écritures qui tombent dedans.
-      const innen = setzerBereich(racine, name);
-      const passt = (o) => o.einheit === name || o.einheit === k
-        || innen.some((b) => b.datei === o.datei && o.zeile >= b.von && o.zeile <= b.bis);
-      const horsPorte = (r.ecrituresHorsPortes || []).filter((e) => e.orte.some(passt));
-      // …et les clefs que le setter NOMME, l'écriture vivant souvent un étage plus bas
-      // (`setAntraege` appelle `spiegelSchreiben("state:antraege", v)`)
-      const genannt = genannteSchluessel(racine, innen).map((x) => "kv:" + x)
-        .filter((f) => (r.ecrituresHorsPortes || []).some((e) => e.fait === f) || parFait.has(f));
-      const fakten = [...new Set([...horsPorte.map((e) => e.fait), ...genannt])].sort(cmp);
-      // le nom désigne peut-être une fonction, un setter d'écran ou une fonction serveur :
-      // on résout alors ce qu'il appelle, ce qui donne les liens que le geste ouvre
-      const auf = fakten.length ? null : citeeAufloesen(racine, k);
-      const durchPorte = auf ? [...new Set(auf.porten.flatMap((x) => parPorte.get(x) || []))].sort(cmp) : [];
       const rpcTab = (r.quellen && r.quellen.rpcTabellen) || {};
-      const durchRpc = auf ? [...new Set([k, ...auf.rpc].flatMap((fn) => [
-        ...r.liens.filter((l) => l.ecrivain.ecriture.rpc === fn).map((l) => l.id),
-        ...((rpcTab[fn] && rpcTab[fn].schreibt) || []).flatMap((tb) => parFait.get("tabelle:" + tb) || []),
-      ]))].sort(cmp) : [];
-      const durchKey = auf ? [...new Set(auf.schluessel.map((x) => "kv:" + x).flatMap((f) => parFait.get(f) || []))].sort(cmp) : [];
-      const indirekt = [...new Set([...durchPorte, ...durchRpc, ...durchKey])].sort(cmp);
-      const liens = [...new Set(fakten.flatMap((f) => parFait.get(f) || []))].sort(cmp);
+      // La résolution d'UN nom, qu'il soit le nom cité ou l'écrivain que le
+      // registre des noms signés lui donne.
+      const loese = (nom) => {
+        const name = String(nom).split(".").pop();
+        // le setter d'un écran legacy est une fonction INTERNE au composant : l'unité relevée
+        // est le composant (`App`), pas le setter. On borne donc sa définition et on prend
+        // les écritures qui tombent dedans.
+        const innen = setzerBereich(racine, name);
+        const passt = (o) => o.einheit === name || o.einheit === nom
+          || innen.some((b) => b.datei === o.datei && o.zeile >= b.von && o.zeile <= b.bis);
+        const horsPorte = (r.ecrituresHorsPortes || []).filter((e) => e.orte.some(passt));
+        // …et les clefs que le setter NOMME, l'écriture vivant souvent un étage plus bas
+        // (`setAntraege` appelle `spiegelSchreiben("state:antraege", v)`)
+        const genannt = genannteSchluessel(racine, innen).map((x) => "kv:" + x)
+          .filter((f) => (r.ecrituresHorsPortes || []).some((e) => e.fait === f) || parFait.has(f));
+        const fakten = [...new Set([...horsPorte.map((e) => e.fait), ...genannt])].sort(cmp);
+        // le nom désigne peut-être une fonction, un setter d'écran ou une fonction serveur :
+        // on résout alors ce qu'il appelle, ce qui donne les liens que le geste ouvre
+        const auf = fakten.length ? null : citeeAufloesen(racine, nom);
+        const durchPorte = auf ? [...new Set(auf.porten.flatMap((x) => parPorte.get(x) || []))].sort(cmp) : [];
+        const durchRpc = auf ? [...new Set([nom, ...auf.rpc].flatMap((fn) => [
+          ...r.liens.filter((l) => l.ecrivain.ecriture.rpc === fn).map((l) => l.id),
+          ...((rpcTab[fn] && rpcTab[fn].schreibt) || []).flatMap((tb) => parFait.get("tabelle:" + tb) || []),
+        ]))].sort(cmp) : [];
+        const durchKey = auf ? [...new Set(auf.schluessel.map((x) => "kv:" + x).flatMap((f) => parFait.get(f) || []))].sort(cmp) : [];
+        const indirekt = [...new Set([...durchPorte, ...durchRpc, ...durchKey])].sort(cmp);
+        const liens = [...new Set(fakten.flatMap((f) => parFait.get(f) || []))].sort(cmp);
+        return { innen, passt, horsPorte, fakten, auf, indirekt, liens, vide: !fakten.length && !indirekt.length && !(auf && auf.bereiche.length) };
+      };
+      let { passt, horsPorte, fakten, auf, indirekt, liens, innen, vide } = loese(k);
+      // LE NOM CITÉ EST LUI-MÊME UN NOM SIGNÉ. `rechte.schreibrechtSetzen` n'est
+      // le nom d'aucun symbole du code : c'est un nom d'acte, signé par la
+      // coordination, et son écrivain est nommé dans le registre signé
+      // (`App.setStammdaten`). On résout alors par cet écrivain, et on le dit.
+      const acte = signes.parNom.get(k) || null;
+      let parEcrivainSigne = null;
+      if (vide && acte) {
+        for (const e of acte.ecrivains) {
+          const r2 = loese(e);
+          if (!r2.vide) { ({ passt, horsPorte, fakten, auf, indirekt, liens, innen } = r2); parEcrivainSigne = e; vide = false; break; }
+        }
+      }
+      // la clef que le registre signé donne à cet acte, quand il la donne
+      const faitSigne = acte && acte.fait ? (parFait.has("kv:" + acte.fait) ? "kv:" + acte.fait : parFait.has(acte.fait) ? acte.fait : null) : null;
+      const liensDuFaitSigne = faitSigne ? [...(parFait.get(faitSigne) || [])].sort(cmp) : [];
       // le nom signé qui remplace ce nom cité, quand la coordination en a posé un
       const umbenannt = signes.umbenennungen[k];
       const signiert = [...new Set([
@@ -6645,6 +6977,14 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       return [k, {
         gestes: v.sort().slice(0, 8), gestesCompte: v.length,
         ...(signiert.length ? { nomSigne: signiert } : {}),
+        ...(acte ? { acteSigne: {
+          ...(acte.citeSous ? { citeSousSonAncienNom: acte.nom } : {}),
+          schreiber: acte.schreiber,
+          ...(acte.datei ? { ecrivainEn: acte.datei + ":" + acte.zeile } : {}),
+          ...(acte.fait ? { faitSigne: acte.fait } : {}),
+        } } : {}),
+        ...(parEcrivainSigne ? { resoluParSonEcrivainSigne: parEcrivainSigne } : {}),
+        ...(liensDuFaitSigne.length ? { liensDuFaitSigne } : {}),
         ...(umbenannt && /^refus/i.test(String(umbenannt)) ? { nomRefuse: String(umbenannt) } : {}),
         ...(fakten.length ? { ecritHorsPorte: fakten, orte: [...new Set([...horsPorte.flatMap((e) => e.orte.filter(passt).map((o) => o.datei + ":" + o.zeile)), ...innen.map((b) => b.datei + ":" + b.von)])].sort().slice(0, 4) } : {}),
         ...(liens.length ? { liensDuMemeFait: liens } : {}),
@@ -6655,7 +6995,9 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         ...(auf && auf.sqlFunktion ? { fonctionSql: auf.sqlFunktion } : {}),
         ...(auf && auf.durch ? { parCeQuElleAppelle: auf.durch } : {}),
         ...(indirekt.length ? { liensParCeQuElleAppelle: indirekt } : {}),
-        motif: fakten.length
+        motif: parEcrivainSigne
+          ? "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (" + parEcrivainSigne + "), et les liens nommés sont ceux de ce que cet écrivain touche"
+          : fakten.length
           ? (liens.length
             ? "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, mais une vraie porte écrit le même fait ailleurs, d'où les liens nommés"
             : "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste")
@@ -6667,10 +7009,313 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
                 ? "le nom cité est une fonction SQL, définie en migration mais qu'aucun appel de src/ ne porte : le geste doit citer la porte qui en est le miroir, ou l'app ne joue pas ce chemin"
                 : auf && auf.serverFunktion
                 ? "le nom cité est une fonction serveur Deno (" + auf.serverFunktion + ") : elle agit hors du navigateur, aucun lien du registre ne la porte"
-                : "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste",
+                : acte
+                  ? "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte, et son écrivain n'est pas nommé par le registre signé (" + (acte.schreiber === null ? "colonne schreiber vide" : "écrivain « " + acte.schreiber + " » non résolu dans le code") + ") : le geste se joue, mais le relevé ne peut pas dire quel fait il écrit"
+                  : "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste",
       }];
     })),
     ancresIntrouvables: Object.fromEntries([...unbekannteAnker].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),
+  };
+}
+
+/** Une lecture qui n'a lieu qu'au chargement d'un module. */
+export const auChargementDeModule = (lecteurs) => lecteurs.length > 0 && lecteurs.every((x) => x.unite === "<module>");
+
+/** L'empreinte du relevé lui-même : les douze premiers signes du sha256 de
+ *  `scripts/v10/lauf4/liens.mjs`. Elle est écrite dans la table pour qu'on
+ *  sache, en la relisant, quelle version du relevé l'a faite. */
+export function releveEmpreinte(racine = RACINE) {
+  try {
+    return createHash("sha256").update(readFileSync(join(racine, "scripts", "v10", "lauf4", "liens.mjs"))).digest("hex").slice(0, 12);
+  } catch { return null; }
+}
+
+/** L'écart entre la table de jeu écrite et celle que le code d'aujourd'hui
+ *  donne. Deux usages : le contrôle `--plan --controle`, qui ne rend qu'un
+ *  chiffre et n'écrit rien, et le banc ⑨, qui exige l'identité quand c'est le
+ *  même Drehbuch et la seule cohérence sinon. Un fichier fabriqué est fonction
+ *  de l'arbre entier : il peut donc venir d'une autre course de la chaîne que
+ *  celle de la branche où on le lit, et la différence se mesure au lieu de se
+ *  deviner. */
+export function planEcart(ecrite, neuve) {
+  const sansZeit = (x) => JSON.stringify({ ...x, erzeugtAm: null });
+  const memeDrehbuch = JSON.stringify(ecrite.quellen && ecrite.quellen.drehbuch) === JSON.stringify(neuve.quellen && neuve.quellen.drehbuch);
+  const gestenVon = (p) => new Set(Object.values(p.parJour || {}).flatMap((j) => (j.gesten || []).map((g) => g.id)));
+  const a = gestenVon(ecrite), b = gestenVon(neuve);
+  const disparus = [...a].filter((x) => !b.has(x)).sort();
+  const nouveaux = [...b].filter((x) => !a.has(x)).sort();
+  // les champs du premier étage qui diffèrent, avec leur taille des deux
+  // côtés : un vert qui ne dit pas ce qu'il a excusé devient un vert qu'on
+  // cite plus tard comme une identité (condition de la coordination, 13.10)
+  const champsEnEcart = [];
+  for (const k of new Set([...Object.keys(ecrite), ...Object.keys(neuve)])) {
+    if (k === "erzeugtAm") continue;
+    const x = JSON.stringify(ecrite[k]), y = JSON.stringify(neuve[k]);
+    if (x !== y) champsEnEcart.push({ clef: k, octetsTablePosee: (x || "").length, octetsRecalcul: (y || "").length });
+  }
+  champsEnEcart.sort((a, b) => (a.clef < b.clef ? -1 : a.clef > b.clef ? 1 : 0));
+  // les chiffres qui bougent, nommés un par un : « en retard » sans dire en
+  // quoi ne guide aucune reprise
+  const champs = [];
+  for (const k of new Set([...Object.keys(ecrite.summe || {}), ...Object.keys(neuve.summe || {})])) {
+    const x = (ecrite.summe || {})[k], y = (neuve.summe || {})[k];
+    if (JSON.stringify(x) !== JSON.stringify(y)) champs.push(k + " " + JSON.stringify(x) + " vers " + JSON.stringify(y));
+  }
+  // l'empreinte du relevé qui a écrit la table, quand elle la porte : elle
+  // sépare « l'arbre a bougé » de « le relevé s'est corrigé depuis »
+  const empreinteEcrite = ((ecrite.quellen || {}).releve || {}).empreinte || null;
+  const empreinteAujourdhui = ((neuve.quellen || {}).releve || {}).empreinte || null;
+  return {
+    identique: sansZeit(ecrite) === sansZeit(neuve),
+    memeDrehbuch,
+    memeReleve: empreinteEcrite !== null && empreinteEcrite === empreinteAujourdhui,
+    releveInconnu: empreinteEcrite === null,
+    releveEcrit: empreinteEcrite,
+    releveAujourdhui: empreinteAujourdhui,
+    drehbuchEcrit: (ecrite.quellen || {}).drehbuch || null,
+    drehbuchAujourdhui: (neuve.quellen || {}).drehbuch || null,
+    gestesDisparus: disparus.length,
+    gestesNouveaux: nouveaux.length,
+    exemplesDisparus: disparus.slice(0, 5),
+    exemplesNouveaux: nouveaux.slice(0, 5),
+    champsDifferents: champs.sort(),
+    champsEnEcart,
+    champsEnEcartTexte: champsEnEcart.map((c) => c.clef + " (" + c.octetsTablePosee + " octets posés contre " + c.octetsRecalcul + ")").join(" ; "),
+    liensEcrits: (ecrite.summe || {}).liens ?? null,
+    liensAujourdhui: (neuve.summe || {}).liens ?? null,
+  };
+}
+
+
+// ------------------------------------------------------------
+//  17. LA CARTE { PORTE → TABLE OU FONCTION SERVEUR }.
+//     Demande de la coordination du 12.10 : K4 mécanise la famille « basis »
+//     et doit savoir, pour chacune des portes d'écriture, ce qu'elle touche
+//     côté serveur. Le relevé des liens le sait déjà, porte par porte et avec
+//     la ligne : on l'extrait tel quel, sans nouvelle mesure.
+//     Trois cas sont nommés plutôt que lissés : plusieurs tables, un rpc
+//     composite (sa table n'est atteinte que par un trigger, ou il en écrit
+//     plusieurs), et l'écriture KV seule (aucune table, aucun rpc).
+// ------------------------------------------------------------
+
+export const TABLES_REL = "docs/AUTOPILOT/VT2609/LAUF-4/PORTES-TABLES-LAUF-4.json";
+
+/** Les tables de SERVICE : la cloche et le journal, que presque toute porte
+ *  touche. Elles ne disent pas ce que la porte fait, et les mêler au métier
+ *  ferait croire que 270 portes écrivent en base. */
+export const DIENST_TABELLEN = /^(notifications|push_subscriptions|event_log|event_idempotenz)$/;
+
+export function tablesKarte(erg, server) {
+  const portes = {};
+  const parTable = {};
+  const ambigues = [];
+  for (const t of erg.tore.filter((x) => x.schreibend)) {
+    const fakten = erg.R.torFakten(t.porte);
+    const direkt = new Set(), parRpc = new Map(), trigger = new Set(), kv = new Set(), lokal = new Set(), rpcOhne = new Set(), offenOrte = new Set(), belege = new Map();
+    for (const f of fakten) {
+      const [art, ...r] = f.fakt.split(":");
+      const wert = r.join(":");
+      // LA PREUVE PAR LIGNE : le fichier et la ligne qui touchent vraiment, jamais une
+      // déduction du nom. Pour un rpc, l'appel ET la migration qui définit la fonction.
+      const beleg = f.stelle ? f.stelle.datei + ":" + f.stelle.zeile : null;
+      if (beleg) {
+        const cle = f.fakt;
+        if (!belege.has(cle)) belege.set(cle, { ecrit: beleg, ...(f.via && f.via.length ? { par: f.via.map((v) => (v.porte || v.funktion) + "@" + v.datei + ":" + v.zeile) } : {}) });
+      }
+      if (art === "kv") { kv.add(wert); if (wert === "?" && f.stelle) offenOrte.add(f.stelle.datei + ":" + f.stelle.zeile); }
+      else if (art === "lokal") lokal.add(wert);
+      else if (art === "rpc") rpcOhne.add(wert);
+      else if (art === "tabelle") {
+        if (f.rpc) { if (!parRpc.has(f.rpc)) parRpc.set(f.rpc, new Set()); parRpc.get(f.rpc).add(wert); if (f.ueberTrigger) trigger.add(wert); }
+        else direkt.add(wert);
+      }
+    }
+    // LA CLOCHE ET LE JOURNAL NE SONT PAS L'ACTE. Presque toute porte sonne et
+    // trace : sans cette séparation, 270 portes paraîtraient écrire en base alors
+    // que leur seule table est `notifications`. `art` juge donc le MÉTIER.
+    const dienst = (tb) => DIENST_TABELLEN.test(tb);
+    const direktM = [...direkt].filter((x) => !dienst(x)).sort();
+    const parRpcM = new Map();
+    const dienstTab = new Set([...direkt].filter(dienst));
+    const dienstRpc = new Set();
+    for (const [fn, tb] of parRpc) {
+      const metier = [...tb].filter((x) => !dienst(x)).sort();
+      for (const x of tb) if (dienst(x)) dienstTab.add(x);
+      if (metier.length) parRpcM.set(fn, new Set(metier)); else dienstRpc.add(fn);
+    }
+    const triggerM = [...trigger].filter((x) => !dienst(x)).sort();
+    // les clefs KV de service : le journal, son archive, la cloche et son statut
+    const kvD = [...kv].filter((x) => /^state:(eventlog|notifv2|notifstatus|hinweise)/.test(x)).sort();
+    const kvM = [...kv].filter((x) => x !== "?" && !kvD.includes(x)).sort();
+    // une clef non résolue qui vit dans le journal ou la cloche n'est pas l'acte de la porte :
+    // 466 portes l'héritaient de `logEreignis` (src/lib/verlauf.js), ce qui ne dit rien d'elles
+    const offenMetier = [...offenOrte].filter((o) => !/^src\/(?:lib\/verlauf\.js|modules\/notifications\/)/.test(o)).sort();
+    const tabellen = [...new Set([...direktM, ...[...parRpcM.values()].flatMap((s) => [...s])])].sort();
+    const art = tabellen.length ? (direktM.length && parRpcM.size ? "mixte" : parRpcM.size ? "rpc" : "tabelle")
+      : (rpcOhne.size ? "rpc" : kvM.length ? "kv" : lokal.size ? "lokal" : (dienstTab.size || kvD.length) ? "service" : "ecrivainNonTrouve");
+    const warum = [];
+    if (tabellen.length > 1) warum.push("plusieurs tables");
+    if (parRpcM.size > 1) warum.push("plusieurs fonctions serveur");
+    for (const [fn, tb] of parRpcM) if (tb.size > 1) warum.push(`rpc composite : ${fn} écrit ${[...tb].sort().join(", ")}`);
+    if (triggerM.length) warum.push(`table atteinte seulement par un trigger : ${triggerM.join(", ")}`);
+    if (!tabellen.length && !rpcOhne.size && kvM.length) warum.push("écriture KV seule, aucune table ni fonction serveur de métier");
+    if (!tabellen.length && !rpcOhne.size && !kvM.length && !lokal.size) warum.push((dienstTab.size || kvD.length) ? "ne touche que la cloche ou le journal" : "écrivain non trouvé : le relevé ne voit aucune écriture dans le corps de la porte ni dans ce qu'elle appelle, ce qui n'est PAS un zéro mesuré mais une absence de source");
+    if (offenMetier.length) warum.push("une écriture dont le relevé ne résout pas la clef : " + offenMetier.join(", "));
+    const e = {
+      modul: t.modul, datei: t.datei, zeile: t.zeile, art,
+      ...(direktM.length ? { tablesDirectes: direktM } : {}),
+      ...(parRpcM.size ? { tablesParRpc: Object.fromEntries([...parRpcM].sort((a, b) => cmp(a[0], b[0])).map(([fn, tb]) => [fn, [...tb].sort()])) } : {}),
+      ...(triggerM.length ? { tablesParTrigger: triggerM } : {}),
+      ...(dienstTab.size ? { tablesDeService: [...dienstTab].sort() } : {}),
+      ...(dienstRpc.size ? { rpcDeService: [...dienstRpc].sort() } : {}),
+      ...(rpcOhne.size ? { rpcSansTable: [...rpcOhne].sort() } : {}),
+      ...(kvM.length ? { kv: kvM } : {}),
+      ...(kvD.length ? { kvDeService: kvD } : {}),
+      ...(offenMetier.length ? { kvNonResolu: offenMetier } : {}),
+      ...(lokal.size ? { navigateur: [...lokal].sort() } : {}),
+      ...(warum.length ? { ambigu: warum } : {}),
+      // la preuve, fait par fait : où l'écriture a lieu, par quel chemin, et pour un
+      // rpc la migration qui définit la fonction serveur
+      preuves: Object.fromEntries([...belege].sort((a, b) => cmp(a[0], b[0])).map(([fakt, b]) => {
+        const fn = [...parRpc.keys(), ...parRpcM.keys()].find((x) => (parRpc.get(x) || new Set()).has(fakt.replace(/^tabelle:/, "")));
+        const def = fn && (server.funktionen || []).find((x) => x.name === fn && !x.entfernt);
+        return [fakt, { ...b, ...(def ? { fonctionServeur: fn, definieEn: def.datei + ":" + def.zeile } : {}) }];
+      })),
+    };
+    portes[t.porte] = e;
+    if (warum.length) ambigues.push({ porte: t.porte, art, ambigu: warum });
+    for (const tb of tabellen) { parTable[tb] = parTable[tb] || []; parTable[tb].push(t.porte); }
+  }
+  for (const k of Object.keys(parTable)) parTable[k].sort();
+  const liste = Object.values(portes);
+  return {
+    erzeugtAm: new Date().toISOString(),
+    quellen: {
+      registre: ZIEL_REL, relevé: "scripts/v10/lauf4/liens.mjs (option --tabellen)",
+      gateSweep: "src/diagnose/gate-sweep.json, champ schreibend",
+      serveur: { migrations: "supabase/migrations/*.sql", fonctions: (server.funktionen || []).length, triggers: (server.trigger || []).length },
+      regles: [
+        "une table DIRECTE vient d'un from(\"table\") suivi d'insert, update, upsert ou delete dans le corps de la porte ou dans ce qu'elle appelle",
+        "une table PAR RPC vient des migrations : ce que la fonction serveur écrit, en suivant ses appels et ses triggers ; c'est une borne haute statique, les branches et les clauses when ne sont pas évaluées",
+        "une table marquée parTrigger n'est atteinte que par un trigger de la table que le rpc écrit lui-même",
+        "kv nomme les clefs MÉTIER du magasin versionné (sSet) ; kvDeService le journal et la cloche ; navigateur, celles de localStorage ; kvNonResolu donne le fichier et la ligne d'une écriture dont la clef n'est pas résolue, et seulement hors du journal et de la cloche, que 466 portes héritaient sans que cela dise rien d'elles",
+        "la cloche et le journal (notifications, push_subscriptions, event_log, event_idempotenz) sont des tables de SERVICE : presque toute porte les touche, elles sont rendues à part et ne comptent pas dans art",
+        "art vaut tabelle, rpc, mixte, kv, lokal, service ou ecrivainNonTrouve, et juge le MÉTIER ; ambigu nomme le cas plutôt que de le lisser",
+        "ecrivainNonTrouve dit qu'aucune écriture n'a été VUE : c'est une absence de source, jamais un zéro mesuré",
+        "preuves donne, fait par fait, le fichier et la ligne de l'écriture, le chemin suivi (par) et, pour une fonction serveur, la migration qui la définit : rien n'est déduit d'un nom",
+      ],
+    },
+    summe: {
+      portesEcriture: liste.length,
+      parArt: Object.fromEntries(["tabelle", "rpc", "mixte", "kv", "lokal", "service", "ecrivainNonTrouve"].map((a) => [a, liste.filter((x) => x.art === a).length])),
+      avecTable: liste.filter((x) => x.tablesDirectes || x.tablesParRpc).length,
+      tables: Object.keys(parTable).length,
+      ambigues: ambigues.length,
+    },
+    portes: Object.fromEntries(Object.keys(portes).sort().map((k) => [k, portes[k]])),
+    parTable: Object.fromEntries(Object.keys(parTable).sort().map((k) => [k, parTable[k]])),
+    ambigues: ambigues.sort((a, b) => cmp(a.porte, b.porte)),
+  };
+}
+
+
+// ------------------------------------------------------------
+//  18. LES ANCRES QUE CHAQUE VUE PORTE VRAIMENT.
+//     Mesuré le 12.10 au soir : 7 463 des 13 516 lectures du Drehbuch citent
+//     une ancre que le code ne porte pas (780 ancres distinctes), et la
+//     correspondance mécanique par les mots n'en sauve que 57. Une recette
+//     d'écran ne trouvera donc pas son élément, et le geste n'est pas jouable
+//     (clause 546 : le code fait foi).
+//     Ce que les lots peuvent faire, eux, c'est citer une ancre qui existe
+//     DANS LA VUE que le geste ouvre. On leur donne donc la liste, vue par
+//     vue, avec le fichier et la ligne, puis pour chaque ancre introuvable
+//     les candidates de sa propre vue, triées par proximité de mots.
+// ------------------------------------------------------------
+
+export const ANCRES_REL = "docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-PAR-VUE-LAUF-4.json";
+
+const mots = (a) => String(a).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+
+export function ancresParVue(racine, karte) {
+  const q = quelleLesen(racine);
+  const parVue = new Map();
+  const orte = new Map();
+  for (const [rel, d] of q) {
+    if (!/\.jsx$/.test(rel)) continue;
+    for (let i = 0; i < d.zeilen.length; i++)
+      for (const nom of ankerAufZeile(d.zeilen[i])) {
+        if (!orte.has(nom)) orte.set(nom, { datei: rel, zeile: i + 1 });
+        for (const v of karte.ansichtenVon(rel, i + 1)) {
+          if (!parVue.has(v)) parVue.set(v, new Set());
+          parVue.get(v).add(nom);
+        }
+      }
+  }
+  return { parVue, orte };
+}
+
+export function ancresKarte(racine, karte, plan) {
+  const { parVue, orte } = ancresParVue(racine, karte);
+  const introuvables = {};
+  const drehbuch = drehbuchLesen(racine);
+  const citees = new Map();        // ancre → Map(vue → [gestes])
+  for (const t of drehbuch) for (const g of t.gesten || []) for (const l of g.lesen || []) {
+    if (!l || !l.anker || orte.has(l.anker)) continue;
+    let gefunden = false;
+    for (const a of orte.keys()) if (a.startsWith(l.anker) || a.endsWith(l.anker) || l.anker.startsWith(a)) { gefunden = true; break; }
+    if (gefunden) continue;
+    if (!citees.has(l.anker)) citees.set(l.anker, new Map());
+    const vue = l.schirm || "<sans vue>";
+    if (!citees.get(l.anker).has(vue)) citees.get(l.anker).set(vue, []);
+    const liste = citees.get(l.anker).get(vue);
+    if (liste.length < 4) liste.push(g.id);
+  }
+  for (const [anker, parV] of [...citees].sort((a, b) => cmp(a[0], b[0]))) {
+    const w = mots(anker);
+    const vues = {};
+    for (const [vue, gestes] of [...parV].sort((a, b) => cmp(a[0], b[0]))) {
+      // les ancres de CETTE vue, les plus proches d'abord ; la vue d'un geste est
+      // souvent une vue de l'app (`fuel`, `monat`), parfois un écran P5 ou une phrase
+      const dieser = parVue.get(vue) || new Set();
+      const note = (a) => { const m = mots(a); return w.filter((x) => m.some((y) => y.includes(x) || x.includes(y))).length; };
+      const kandidaten = [...dieser].map((a) => ({ anker: a, note: note(a) })).filter((x) => x.note > 0)
+        .sort((a, b) => b.note - a.note || cmp(a.anker, b.anker)).slice(0, 8)
+        .map((x) => ({ anker: x.anker, ...orte.get(x.anker) }));
+      vues[vue] = {
+        gestes, ancresDeLaVue: dieser.size,
+        ...(kandidaten.length ? { candidates: kandidaten } : {}),
+        ...(dieser.size ? {} : { motif: "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase" }),
+      };
+    }
+    introuvables[anker] = vues;
+  }
+  const liste = Object.values(introuvables);
+  return {
+    erzeugtAm: new Date().toISOString(),
+    quellen: {
+      relevé: "scripts/v10/lauf4/liens.mjs (option --ancres)",
+      code: "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
+      vues: "la carte des écrans du relevé : l'aiguillage de Dispo, les onglets du Mitarbeiter, DISPO_ALLOW",
+      drehbuch: DREHBUCH_REL,
+      regles: [
+        "une ancre est portée par une vue quand la ligne qui l'écrit est atteinte par cette vue",
+        "une ancre citée par un geste et absente du code est introuvable ; un préfixe de gabarit ou une abréviation de recette ne compte pas comme absente",
+        "les candidates sont les ancres de la VUE que le geste ouvre, triées par le nombre de mots communs ; c'est une proposition à valider, jamais un remplacement d'office",
+        "rien n'est écrit dans les fichiers d'un autre lot : cette carte se lit",
+      ],
+    },
+    summe: {
+      ancresDansLeCode: orte.size,
+      vues: parVue.size,
+      ancresIntrouvables: liste.length,
+      avecCandidate: liste.filter((v) => Object.values(v).some((x) => x.candidates)).length,
+      sansCandidate: liste.filter((v) => !Object.values(v).some((x) => x.candidates)).length,
+      lecturesConcernees: [...citees.values()].reduce((n, m) => n + [...m.values()].reduce((k, l) => k + l.length, 0), 0),
+      ...(plan ? { lecturesTotales: plan.summe.lectures } : {}),
+    },
+    parVue: Object.fromEntries([...parVue].sort((a, b) => cmp(a[0], b[0]))
+      .map(([v, s]) => [v, [...s].sort().map((a) => ({ anker: a, ...orte.get(a) }))])),
+    introuvables,
   };
 }
 

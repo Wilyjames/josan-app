@@ -143,6 +143,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/projekte",
    "tor": "aktenRepository.setzen",
+   "torOrt": "src/modules/projekte/repository.js:117",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -156,7 +157,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+    "motif": "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle)"
    },
    "lesen": [
     {
@@ -321,6 +322,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -612,6 +614,39 @@
    }
   },
   {
+   "id": "2026-12-09|k10-einsatzleiter-nichtgetragen-dokument-ansicht-r24#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T11:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:dokument-ansicht-r24",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "funktion:U|dokument-ansicht|dokument-ansicht-r24",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/15"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:dokument-ansicht-r24"
+   ],
+   "text": "Einsatzleitung fait : T11 ⑧ La Dokument-Ansicht montre le PDF avant de partir, avec ses QUATRE sorties (télécharger, imprimer, WhatsApp, envoyer dans l'app) ; l'envoi est ouvert à to"
+  },
+  {
    "id": "2026-12-09|k10-fahrgemeinschaft-abweichungen#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T12:24",
@@ -836,6 +871,35 @@
     "material:monat:abschluss-vorbereiten"
    ],
    "text": "Materialwirtschaft fait : Avant la clôture du mois : Rückgaben, Fehlschläge et Verbräuche ouverts régler, car une écriture dans un mois clos est refusée (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-09|k10-lnb-nichtgetragen-experience#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T13:18",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-06/lnb/0",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de LN-Management consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
   },
   {
    "id": "2026-12-09|k10-gf-statkosten#deckung",

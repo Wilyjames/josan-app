@@ -1,6 +1,31 @@
 // ============================================================
 //  LAUF 4 · L'HÉRITAGE DES TESTS PASSÉS (Wortlaut 543, tempéré par 546).
 //
+//  PROPRIÉTAIRE : lot K8 (l'héritage des tests passés), qui l'a conçu et a
+//  choisi ses assertions. Posé au commit `d06491ad2`, « LAUF 4 K8 :
+//  l'héritage des tests passés placé ». Un autre lot peut le tenir vert
+//  entre deux trains et y toucher pour cela : il en est alors le GARDIEN
+//  MÉCANIQUE, pas le propriétaire, et l'INTENTION des assertions reste à K8.
+//  La distinction est écrite ici parce que le fichier ne la disait pas, et
+//  qu'une propriété tacite a déjà coûté trois trains de collisions ailleurs.
+//
+//  CE QUE CE BANC LIT, puisque son titre nomme une idée et non des fichiers :
+//    · docs/AUTOPILOT/VT2609/LAUF-4/HERITAGE-LAUF-4.json (le relevé) ;
+//    · HERITAGE-INVARIANTS-LAUF-4.json et LECONS-ECRAN-LAUF-4.json ;
+//    · docs/TEST-ULTIME/REGISTRE-DEFAUTS.md (les numéros de la série n) ;
+//    · les bancs `n<NNN>-*.test.js` PRÉSENTS SUR LE DISQUE, et les .jsonl de
+//      BEFUNDE que `quellen` nomme ;
+//    · src/diagnose/gate-sweep.json et le code que les lignes citent.
+//  Il n'écrit rien : c'est un juge, et tous ses comptes se mesurent sur le
+//  disque à l'instant du jeu.
+//
+//  LA BORNE EST UNE DÉCISION, PAS UNE MESURE, et c'est le seul point par où
+//  ce banc peut rester vert sur un périmètre faux. `quellen[n-baenke].max_n`
+//  sépare les bancs de l'HÉRITAGE de ceux écrits PENDANT le lauf ; elle est
+//  lue dans les données, et rien ailleurs ne la garde. La relever
+//  reclasserait en « hérités » des correctifs de ce lauf sans qu'une seule
+//  assertion rougisse. Qui la change doit dire d'où elle vient.
+//
 //  Concept : docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md, §1 bis.
 //  Wortlaut 543 : « apprend egalement de tout les test qui ont deja ete fait
 //  dans l app ». Wortlaut 546 : « les test passé ne doivent pas trop

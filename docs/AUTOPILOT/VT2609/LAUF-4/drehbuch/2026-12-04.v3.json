@@ -4244,14 +4244,14 @@
       "torOrt": "src/modules/lohn/repository.js:599",
       "knopf": "src/modules/lohn/components/LohnBereich.jsx:1189 « ↩ Freigabe zurücknehmen »",
       "eingabe": {
-        "maId": "m01",
+        "mitarbeiterId": "m01",
         "monat": "2026-11",
         "grund": "Klärung korrigiert, neu berechnen"
       },
       "erwartet": {
         "ergebnis": "refus",
-        "motif": "Der Monat 2026-11 ist geschlossen. Monat wieder öffnen",
-        "motifOrt": "src/modules/lohn/repository.js:441"
+        "motif": "Dieser Lohn ist nicht freigegeben",
+        "motifOrt": "src/modules/lohn/repository.js:606"
       },
       "lesen": [
         {
@@ -4260,7 +4260,7 @@
           "anker": "tr.lm-det",
           "ankerArt": "css",
           "ankerOrt": "src/modules/lohn/components/LohnBereich.jsx:281",
-          "zustand": "freigegeben"
+          "zustand": "nicht freigegeben"
         },
         {
           "profil": "master",
@@ -5085,13 +5085,22 @@
             "nav": true
           },
           {
+            "klick": "kraftstoff.reiter-belege",
+            "nav": true
+          },
+          {
             "warte": "kraftstoff.belege-phase"
           },
           {
-            "klick": ".kf-lt-akt button"
+            "klick": ".kf-papierkorb .kf-lt-akt button.btn-ghost.sm",
+            "nav": true
           },
           {
-            "bestaetige": true
+            "fuelle": ".kf-papierkorb .kf-revision textarea",
+            "wert": "$eingabe.grund"
+          },
+          {
+            "klick": ".kf-papierkorb .kf-revision button.bst-ok"
           }
         ]
       }
@@ -5205,7 +5214,7 @@
       "prosa": "Bürotag M09 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)",
       "text": "Le Lohn contrôle le Bürotag de M09 : les 4 heures font foi",
       "tor": "bueroRepository.pruefen",
-      "torOrt": "src/modules/lohn/buero.js:373",
+      "torOrt": "src/modules/lohn/buero.js:379",
       "knopf": "src/modules/lohn/components/BueroTab.jsx:649 « Validieren »",
       "eingabe": {
         "maId": "m09",

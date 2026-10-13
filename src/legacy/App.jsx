@@ -34,7 +34,7 @@ import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
-import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum } from "../lib/dates.js";
+import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTageDiff } from "../lib/dates.js";
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
@@ -6189,7 +6189,11 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
   const now=today0();
   const twi=weekIndexForDate(data,now);
   const week=twi>=0?data.weeks[twi]:null;
-  const tag=week?Math.floor((now-revDate(week.monday))/86400000):null;
+  // 13.10.2026 (annexe n°101, paire 3) — LA COLONNE DU JOUR SE COMPTE EN JOURS
+  // DE BERLIN. En millisecondes, un lundi relu en date seule vaut minuit UTC :
+  // l'écart du poste se RETRANCHE et `Math.floor` désignait la colonne de la
+  // veille toute la semaine, pas seulement le lundi.
+  const tag=week?berlinTageDiff(week.monday,now):null;
   const E=week?weekEinsaetze(week):[];
   const heute=E.filter(e=>e.tag===tag).sort((a,b)=>(a.von||"").localeCompare(b.von||""));
   const S=week?computeWeek(week):null;
@@ -6263,8 +6267,11 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
        // 04.09.2026, règle (2) — C-1 : chaque avertissement porte SON écran.
        for(const m of motifs)warns.push({t:`Arbeitszeit: ${nm} am ${tt(DAYS[d])} — ${m===">10h"?tt("mehr als 10 Stunden an einem Tag"):tt("weniger als 11 Stunden Ruhe zur vorherigen Schicht")}`,c:C.red,ziel:{view:"plan"}});}}}
   if(!Array.isArray(qualis))warns.push({t:tt("Nachweise noch nicht gelesen — Ablaufdaten nicht geprüft"),c:C.amber,ziel:{view:"stamm"}});
-  (Array.isArray(qualis)?qualis:[]).forEach(qq=>{if(!qq.ablauf)return;const dl=Math.floor((revDate(qq.ablauf)-today0())/86400000);
-    if(dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
+  // 13.10.2026 (annexe n°101, paire 10) — les jours restants se comptent en
+  // jours de Berlin : à l'OUEST de Greenwich, la soustraction en millisecondes
+  // perdait un jour. Une échéance illisible rend `null` et ne crie pas.
+  (Array.isArray(qualis)?qualis:[]).forEach(qq=>{if(!qq.ablauf)return;const dl=berlinTageDiff(today0(),qq.ablauf);
+    if(dl!=null&&dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
       warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber,ziel:{view:"stamm"}});}});
   msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)==="problem").forEach(m=>
     warns.push({t:`⚠ Problem gemeldet — ${m.name}: ${m.text.replace(/^⚠?\s*PROBLEM\s*·?\s*/i,"").slice(0,90)}`,c:C.red,ziel:{view:"msgs"}}));
@@ -10522,7 +10529,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const bstAufAb=!!clean(pd.abgerechnet);
               const bstTitel=bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):"";
               return(<tr key={pi}>
-                <td><select className="k2-in cell" value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
+                <td>{/* 13.10.2026 · K16 (renfort conversion) — LA PRISE DU CHOIX DE FONCTION.
+                      Mesuré : les gestes du Drehbuch qui posent une Schicht étaient écartés
+                      de l'écran parce que ce choix ne portait AUCUNE prise (ni data-anker, ni
+                      data-testid, ni id), et que les deux colonnes de noms voisines réutilisent
+                      la même ancre sur chaque ligne, chaque jour et chaque Kasten de la semaine.
+                      Même règle qu'au statut de trajet : l'ancre est STABLE (un nom de colonne,
+                      jamais un indice ni un mot traduit), et ce qui DISTINGUE la cellule vit à
+                      côté, en attributs de donnée. LE JOUR, LE KASTEN ET LA LIGNE sont
+                      obligatoires, et c'est mesuré : deux lignes VIDES du même Kasten, le même
+                      jour, ne se distinguent ni par l'homme (il n'y en a pas encore) ni par le
+                      chantier (c'est le même) — or poser une Schicht COMMENCE sur une ligne
+                      vide. Ce sont les identifiants que l'app emploie déjà pour une cellule
+                      (`${week.tag}:${bi}:${pi}:${d}` pour les lignes fraîches,
+                      `${week.tag}_${bi}_${d}_${pi}` pour la couleur de Bestätigung). L'homme et
+                      le chantier restent, par commodité de lecture, jamais comme identité. */}
+                  <select className="k2-in cell" data-anker="k2-funktion" data-tag={dd}
+                  data-kasten={bi} data-zeile={pi}
+                  data-ma={effektiveZelle(pd).maId||""} data-baustelle={clean(b.titles&&b.titles[d])||""}
+                  value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}
                   {/* 17.09.2026 — DOPPELFUNKTIONEN (Wilfrid : « choisir la seconde en bas
                       ne me plaît pas, ça sort SA/BE ») : les paires réglées dans les
@@ -10558,7 +10583,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     propositions des deux cellules de noms. La ligne peut
                     porter une paire (« 150 SA / 100 SI ») : `namenEintraege`
                     la déplie, et les deux moitiés valent. */}
-                <td><NamensWahl anker="k2-gemeldet" wert={pd.gemeldet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
+                <td><NamensWahl anker="k2-gemeldet" kennung={{"data-tag":dd,"data-kasten":bi,"data-zeile":pi,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.gemeldet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&!bstAufAb?" bst-nm-"+bstFarbe:"")}
                   title={bstAufAb?"":bstTitel}
                   platzhalter={tt("Name …")} disabled={nurLesen}
@@ -10568,7 +10593,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
                   chips={<>{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen"
                   title={tt("Diese Personenzeile löschen")} onClick={()=>delPersonenZeile(bi,pi)}>🗑</button>}</td>
-                <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
+                <td><NamensWahl anker="k2-abgerechnet" kennung={{"data-tag":dd,"data-kasten":bi,"data-zeile":pi,"data-ma":effektiveZelle(pd).maId||"","data-baustelle":clean(b.titles&&b.titles[d])||""}} wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&bstAufAb?" bst-nm-"+bstFarbe:"")}
                   title={bstAufAb?bstTitel:""} platzhalter={tt("wie gemeldet")} disabled={nurLesen}
                   pruefe={(wert)=>zellePruefen(bi,pi,d,"abgerechnet",wert)}
@@ -17312,7 +17337,7 @@ function ZertPflege({sd,qualis,setQualis,toast}){
       <label className="btn-ghost filebtn">{I.doc}<span>{f?.name||tt("Datei (optional)")}</span>
         <input type="file" accept="image/*,application/pdf" style={{display:"none"}} onChange={e=>setF(e.target.files?.[0]||null)}/></label>{f&&<button type="button" className="linkbtn" style={{color:C.red}} onClick={()=>setF(null)}>✕</button>}
       <button className="btn-prim" style={{width:"auto"}} onClick={add}>{tt("Speichern")}</button></div>
-    {list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;
+    {list===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:list.length?list.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
       return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
         <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
         {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`${tt("noch")} ${dl} ${tt("Tage")}`}</span>}
@@ -18932,7 +18957,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               <label key={r} className="lbl" style={{display:"flex",gap:4,alignItems:"center",margin:0}}>
                 {/* Q9 (03.09, Wilfrid) : les profils qui changent les droits gardent
                     le leur la ou le standard les porte — plus seulement l Administrator. */}
-                <input type="checkbox" disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}
+                <input type="checkbox" data-anker={"schreibrecht."+b+"."+r} disabled={unentziehbar(b).includes(r)} checked={aktiv.includes(r)}
                   onChange={e=>rechtUmschalten(b,r,e.target.checked)}/>
                 <span>{DROLE_LABEL[r]||r}</span></label>))}</div></td>
             <td>{eigen&&<button className="linkbtn" onClick={()=>rechteStandard(b)}>{tt("Standard")}</button>}</td></tr>);})}
@@ -20587,8 +20612,25 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 {(()=>{const t=(e.ap||"").replace(/[^0-9+]/g,"");return t.length>=8?<a className="linkbtn" href={"tel:"+t}>{tt("📞 Ansprechpartner")}</a>:null;})()}
                 {isToday&&(()=>{const a=anwesen[e.id];
                   return(<span className="anw-btns">
+                    {/* 13.10.2026 · K16 (renfort conversion) — L'ANCRE DU STATUT DE TRAJET.
+                        Mesuré : 78 gestes du Drehbuch du LAUF 4 (anwesenheit.fahrtStatusMelden)
+                        étaient écartés de l'écran au motif « écrite par un setter d'état brut
+                        sans data-anker : aucun pas ne peut s'y poser sans en inventer un ».
+                        Le bouton existait, il n'avait pas de prise.
+                        LE STATUT ENTRE DANS L'ANCRE, la Schicht reste un attribut : « unterwegs »,
+                        « vorort » et « feierabend » sont une énumération du code, jamais traduite
+                        et jamais un chiffre (c'est ce que la règle des ancres stables demande,
+                        comme « ma-tab- »+id et « menue-eintrag- »+id). L'identité de la Schicht,
+                        elle, EST une donnée : elle ne va pas dans l'ancre, elle va dans
+                        `data-schicht`, et le joueur vise les deux ensemble, dans un seul
+                        sélecteur d'attributs, ce que `selektorVon` accepte déjà. (L'ancre
+                        n'est pas CITÉE ici : une citation en commentaire se fait prendre pour
+                        la pose elle-même, et un banc la compte deux fois.) Sans cet attribut, l'ancre
+                        serait la MÊME sur chaque Schicht du jour et le premier clic viserait
+                        une autre que celle du geste. */}
                     {[["unterwegs","🚗"],["vorort","🟢"],["feierabend","🏁"]].map(([s,ic])=>(
                       <button key={s} className={"anw"+(a&&a.st===s?" on":"")} {...gesperrt}
+                        data-anker={"ma-anwesenheit-"+s} data-schicht={e.id}
                         onClick={()=>{if(nurLesen)return sperrHinweis();
                           // 24.09 : par la file, et par ENTREE (voir `mutiereAnwesen`).
                           mutiereAnwesen(e.id,{st:s,ts:new Date().toISOString(),name}).catch(()=>{});}}>{ic} {s==="vorort"?tt("vor Ort"):tt(s)}</button>))}
@@ -21388,7 +21430,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
           onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.tel||"")){updMe({tel:v});toast(tt("Telefon aktualisiert — Stammdaten angepasst ✓"));}}}/></label></Sec>
     <Sec n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">
-      {meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?Math.floor((revDate(q.ablauf)-today0())/86400000):null;
+      {meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
         return(<div key={q.id} className="drow"><span className="b w150">{q.name}</span>
           <span className="mono">{q.ablauf||tt("ohne Ablauf")}</span>
           {dl!=null&&dl<30&&<span className={"wchip "+(dl<0?"red":"amber")}>{dl<0?tt("abgelaufen"):`noch ${dl} Tage`}</span>}

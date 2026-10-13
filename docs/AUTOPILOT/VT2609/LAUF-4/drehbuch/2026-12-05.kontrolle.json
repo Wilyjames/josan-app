@@ -14,9 +14,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
    "tor": "chatRepository.abteilungPosteingang",
+   "torOrt": "src/modules/chat/repository.js:957",
    "eingabe": {
     "drole": "lohn",
-    "michId": "d:vt2609.lohn@josan.de"
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -34,8 +43,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
     },
     {
      "profil": "master",
@@ -142,7 +152,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sabine Krug : la boîte de réception des fils d'Abteilung (lecture) ; au passage, un fil qui porte des messages et manque à state:chatindex y est réinscrit (réparation) avec une ligne de Verlauf (chatRepository.abteilungPosteingang), passage du geste"
+   "text": "Sabine Krug : la boîte de réception des fils d'Abteilung (lecture) ; au passage, un fil qui porte des messages et manque à state:chatindex y est réinscrit (réparation) avec une ligne de Verlauf (chatRepository.abteilungPosteingang), passage du geste",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
+   }
   },
   {
    "id": "2026-12-05|statistiker|falscher-akteur|chatRepository.abteilungPosteingang#kontrolle",
@@ -155,9 +169,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
    "tor": "chatRepository.abteilungPosteingang",
+   "torOrt": "src/modules/chat/repository.js:957",
    "eingabe": {
     "drole": "statistiker",
-    "michId": "d:vt2609.lohn@josan.de"
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -167,8 +190,9 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
     }
    ],
    "kontrollen": [
@@ -199,6 +223,10 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente chatRepository.abteilungPosteingang : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle"
    ]
@@ -214,6 +242,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
    "tor": "chatRepository.abteilungPosteingang",
+   "torOrt": "src/modules/chat/repository.js:957",
    "eingabe": {
     "drole": "chefin",
     "michId": "d:vt2609.gf@josan.de",
@@ -227,7 +256,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -238,13 +267,15 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
     },
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
     }
    ],
    "kontrollen": [
@@ -260,8 +291,8 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le fil figure une seule fois dans state:chatindex (écriture du premier onglet) et une seule ligne chatindex_repariert ; l'écriture d'index du second onglet, refusée en Kollision, est avalée par chatIndexEintragen (l.129-132) et la porte rend quand même sa liste, car les candidats se calculent sans l'index ; le passage suivant répare ce qui manquerait encore"
     }
@@ -277,6 +308,10 @@
     "spielbar": true
    },
    "text": "Sabine Krug, second onglet ouvert avant le passage, écrit chatRepository.abteilungPosteingang depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle"
    ]
@@ -292,6 +327,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
    "tor": "chatRepository.archivieren",
+   "torOrt": "src/modules/chat/repository.js:929",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -303,8 +339,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
     }
    ],
    "kontrollen": [
@@ -331,7 +368,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de chatRepository.archivieren : G0 : l'archivage ne détruit rien (le fil reste lisible) ; l'écran Posteingang n'a aucun champ de motif et appelle archivieren sans grund : le fil est archivé, archivGrund vaut null"
+   "text": "MISSING REASON (G0) de chatRepository.archivieren : G0 : l'archivage ne détruit rien (le fil reste lisible) ; l'écran Posteingang n'a aucun champ de motif et appelle archivieren sans grund : le fil est archivé, archivGrund vaut null",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
+   }
   },
   {
    "id": "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle",
@@ -344,11 +385,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
    "tor": "chatRepository.archivieren",
+   "torOrt": "src/modules/chat/repository.js:929",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
     "drole": "lohn",
-    "grund": "LAUF 4, essai : question de paie répondue, affaire classée"
+    "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -362,8 +412,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
     },
     {
      "profil": "master",
@@ -448,6 +499,10 @@
     "spielbar": true
    },
    "text": "Sabine Krug : le fil d'Abteilung d'un homme : archiviertAm, archiviertVon et archivGrund posés sur chat:konv:a_lohn_jonas-weber ; le fil sort du Posteingang et reste lisible dans l'Archiv (chatRepository.archivieren), passage du geste",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
+   },
    "nach": [
     "2026-12-05|lohn|ohne-g0|chatRepository.archivieren#kontrolle"
    ]
@@ -463,11 +518,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
    "tor": "chatRepository.archivieren",
+   "torOrt": "src/modules/chat/repository.js:929",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
     "drole": "mitarbeiter",
-    "grund": "LAUF 4, essai : question de paie répondue, affaire classée"
+    "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -477,8 +541,9 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
     }
    ],
    "kontrollen": [
@@ -510,6 +575,10 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente chatRepository.archivieren : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
    ]
@@ -525,6 +594,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
    "tor": "chatRepository.archivieren",
+   "torOrt": "src/modules/chat/repository.js:929",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Bettina Rau",
@@ -540,7 +610,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -551,13 +621,15 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
     },
     {
      "profil": "gf",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
     }
    ],
    "kontrollen": [
@@ -573,8 +645,8 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le fil est archivé une seule fois, par Sabine Krug (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
     }
@@ -590,6 +662,10 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit chatRepository.archivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
    ]
@@ -605,6 +681,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -612,7 +689,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -630,8 +715,9 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.korrektur"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
     },
     {
      "profil": "qm",
@@ -748,7 +834,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : la déclaration qu'une mesure a été réalisée, elle ne ferme rien, elle dit seulement qu'on a fait (nichtkonformitaetenRepository.korrekturMelden), passage du geste"
+   "text": "Qualitätsmanagement : la déclaration qu'une mesure a été réalisée, elle ne ferme rien, elle dit seulement qu'on a fait (nichtkonformitaetenRepository.korrekturMelden), passage du geste",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.korrektur"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.korrektur » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
@@ -761,6 +854,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -768,7 +862,15 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -778,8 +880,9 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.korrektur"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -810,6 +913,13 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.korrekturMelden : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.korrektur"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.korrektur » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
    ]
@@ -825,6 +935,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -844,7 +955,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -855,13 +966,15 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.korrektur"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.korrektur"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -879,8 +992,8 @@
      "quelle": "src/lib/audit/nichtkonformitaeten.js:106",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le registre ne porte qu'une déclaration (celle du premier onglet) ; le rejeu du second après la collision trouve gemeldetAm déjà posé et refuse"
     }
@@ -896,6 +1009,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.korrekturMelden depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.korrektur"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.korrektur » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
    ]
@@ -911,10 +1031,13 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "nachrichten",
     "rolle": "lohn",
-    "an": false
+    "an": false,
+    "zelle": "schreibrecht.nachrichten.lohn",
+    "vorher": "checked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -938,7 +1061,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Nachrichten & Abteilungs-Postfach » à Sabine Krug pendant que son écran est ouvert"
+   "text": "Le Master retire le droit « Nachrichten & Abteilungs-Postfach » à Sabine Krug pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
@@ -951,9 +1081,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
    "tor": "chatRepository.abteilungPosteingang",
+   "torOrt": "src/modules/chat/repository.js:957",
    "eingabe": {
     "drole": "lohn",
-    "michId": "d:vt2609.lohn@josan.de"
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -963,8 +1102,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
     }
    ],
    "kontrollen": [
@@ -995,6 +1135,10 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.abteilungPosteingang : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
+   },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
    ]
@@ -1010,9 +1154,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:884)",
    "tor": "chatRepository.alsGelesen",
+   "torOrt": "src/modules/chat/repository.js:884",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
-    "michId": "m07"
+    "michId": "m07",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1022,8 +1175,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil ouvert (lecture automatique à l'ouverture)",
-     "anker": "mitarbeiter-chat-schicht"
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "ort": "Chat › Schichten › fil ouvert (lecture automatique à l'ouverture)"
     }
    ],
    "kontrollen": [
@@ -1054,6 +1208,13 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.alsGelesen : refus",
+   "rezept": {
+    "schirm": "ma:chat",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.alsGelesen : ansicht « ma », chemin « Chat › Schichten › fil ouvert (lecture automatique à l'ouverture) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
@@ -1072,11 +1233,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
    "tor": "chatRepository.archivieren",
+   "torOrt": "src/modules/chat/repository.js:929",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
     "drole": "lohn",
-    "grund": "LAUF 4, essai : question de paie répondue, affaire classée"
+    "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1086,8 +1256,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
     }
    ],
    "kontrollen": [
@@ -1118,6 +1289,10 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.archivieren : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
+   },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
    ]
@@ -1133,9 +1308,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1081)",
    "tor": "chatRepository.bloeckeVerschieben",
+   "torOrt": "src/modules/chat/repository.js:1081",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
-    "abBi": 8
+    "abBi": 8,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     },
+     "quelle": "src/modules/chat/repository.js:1106"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1145,8 +1330,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Wochenplan › Kasten dupliquer",
-     "anker": "einsatzleiter-plan-kasten-dupliquer"
+     "schirm": "plan",
+     "anker": "einsatzleiter-plan-kasten-dupliquer",
+     "ort": "Wochenplan › Kasten dupliquer"
     }
    ],
    "kontrollen": [
@@ -1177,6 +1363,13 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.bloeckeVerschieben : refus",
+   "rezept": {
+    "schirm": "plan",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-kasten-dupliquer"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.bloeckeVerschieben : ansicht « plan », chemin « Wochenplan › Kasten dupliquer » ; ancre non trouvée dans le code : « einsatzleiter-plan-kasten-dupliquer » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer"
    ],
@@ -1195,9 +1388,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:903)",
    "tor": "chatRepository.lesungZuruecknehmen",
+   "torOrt": "src/modules/chat/repository.js:903",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
-    "michId": "m07"
+    "michId": "m07",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1207,8 +1409,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren)",
-     "anker": "mitarbeiter-chat-schicht"
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "ort": "Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren)"
     }
    ],
    "kontrollen": [
@@ -1239,6 +1442,13 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.lesungZuruecknehmen : refus",
+   "rezept": {
+    "schirm": "ma:chat",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.lesungZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ↩ gelesen (als ungelesen markieren) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
@@ -1257,11 +1467,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:895)",
    "tor": "chatRepository.nachrichtBearbeiten",
+   "torOrt": "src/modules/chat/repository.js:895",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
     "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
-    "michId": "m07"
+    "michId": "m07",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1271,8 +1490,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min)",
-     "anker": "mitarbeiter-chat-schicht"
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "ort": "Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min)"
     }
    ],
    "kontrollen": [
@@ -1303,6 +1523,13 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.nachrichtBearbeiten : refus",
+   "rezept": {
+    "schirm": "ma:chat",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtBearbeiten : ansicht « ma », chemin « Chat › Schichten › fil ouvert › ✎ Nachricht bearbeiten (30 min) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
@@ -1321,11 +1548,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:899)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
+   "torOrt": "src/modules/chat/repository.js:899",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
     "michId": "m07",
-    "grund": "LAUF 4, essai : message posté dans le mauvais fil"
+    "grund": "LAUF 4, essai : message posté dans le mauvais fil",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1335,8 +1571,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht)",
-     "anker": "mitarbeiter-chat-schicht"
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "ort": "Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht)"
     }
    ],
    "kontrollen": [
@@ -1367,6 +1604,13 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.nachrichtZuruecknehmen : refus",
+   "rezept": {
+    "schirm": "ma:chat",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.nachrichtZuruecknehmen : ansicht « ma », chemin « Chat › Schichten › fil ouvert › 🗑 Nachricht zurückziehen (motif Pflicht) » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
@@ -1385,10 +1629,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
    "tor": "chatRepository.reaktivieren",
+   "torOrt": "src/modules/chat/repository.js:943",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
-    "drole": "lohn"
+    "drole": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1398,8 +1651,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -1430,6 +1684,10 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.reaktivieren : refus",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
+   },
    "nach": [
     "2026-12-05|master|rechte-entzug|nachrichten|lohn#kontrolle"
    ]
@@ -1445,6 +1703,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:705)",
    "tor": "chatRepository.senden",
+   "torOrt": "src/modules/chat/repository.js:705",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {
@@ -1456,6 +1715,14 @@
     },
     "optionen": {
      "nurLesen": false
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
     }
    },
    "erwartet": {
@@ -1466,8 +1733,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Chat › Schichten › fil de la Baustelle › ➤ Senden",
-     "anker": "mitarbeiter-chat-schicht"
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "ort": "Chat › Schichten › fil de la Baustelle › ➤ Senden"
     }
    ],
    "kontrollen": [
@@ -1498,6 +1766,13 @@
     "spielbar": true
    },
    "text": "Sabine Krug, droit retiré dans la même session, tente chatRepository.senden : refus",
+   "rezept": {
+    "schirm": "ma:chat",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.senden : ansicht « ma », chemin « Chat › Schichten › fil de la Baustelle › ➤ Senden » ; ancre non trouvée dans le code : « mitarbeiter-chat-schicht » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-chat-schicht"
    ],
@@ -1516,10 +1791,13 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "nachrichten",
     "rolle": "lohn",
-    "an": true
+    "an": true,
+    "zelle": "schreibrecht.nachrichten.lohn",
+    "vorher": "unchecked"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1544,6 +1822,13 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « Nachrichten & Abteilungs-Postfach » à Sabine Krug",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-05|lohn|recht-entzogen|chatRepository.abteilungPosteingang#kontrolle",
     "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
@@ -1567,9 +1852,18 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.abteilungPosteingang (src/modules/chat/repository.js:957)",
    "tor": "chatRepository.abteilungPosteingang",
+   "torOrt": "src/modules/chat/repository.js:957",
    "eingabe": {
     "drole": "lohn",
-    "michId": "d:vt2609.lohn@josan.de"
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1577,8 +1871,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter"
     }
    ],
    "kontrollen": [
@@ -1606,6 +1901,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de chatRepository.abteilungPosteingang : M2 : la porte n'écrit ni date ni mois ni montant ; le 05.12, novembre étant clos depuis le 03.12, Lohn ouvre le Posteingang : la liste est rendue et la réparation d'index passe",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.abteilungPosteingang : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.abteilungPosteingang#kontrolle"
    ]
@@ -1621,11 +1920,20 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
    "tor": "chatRepository.archivieren",
+   "torOrt": "src/modules/chat/repository.js:929",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
     "drole": "lohn",
-    "grund": "LAUF 4, essai : question de paie répondue, affaire classée"
+    "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1633,8 +1941,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
     }
    ],
    "kontrollen": [
@@ -1662,6 +1971,10 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de chatRepository.archivieren : M2 : la porte n'écrit ni date saisie ni mois ni montant (archiviertAm est l'horloge) ; le 05.12, novembre étant clos depuis le 03.12, Lohn archive le fil et l'écriture passe",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
    ]
@@ -1677,6 +1990,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -1684,7 +1998,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1692,8 +2014,9 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.korrektur"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -1721,6 +2044,13 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.korrekturMelden : M2 : korrekturMelden sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.korrektur"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.korrektur » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
    ]
@@ -1736,10 +2066,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
    "tor": "chatRepository.reaktivieren",
+   "torOrt": "src/modules/chat/repository.js:943",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
-    "drole": "lohn"
+    "drole": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1747,8 +2086,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -1775,7 +2115,11 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de chatRepository.reaktivieren : M2 : la porte n'écrit ni date saisie ni mois ni montant ; le 05.12, novembre étant clos depuis le 03.12, Lohn rouvre le fil et l'écriture passe"
+   "text": "CLOSED MONTH (M2) de chatRepository.reaktivieren : M2 : la porte n'écrit ni date saisie ni mois ni montant ; le 05.12, novembre étant clos depuis le 03.12, Lohn rouvre le fil et l'écriture passe",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
+   }
   },
   {
    "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
@@ -1788,6 +2132,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -1795,7 +2140,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1803,8 +2156,9 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.zuruecknehmen"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.zuruecknehmen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -1831,7 +2185,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.massnahmeZurueckziehen : M2 : massnahmeZurueckziehen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore"
+   "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.massnahmeZurueckziehen : M2 : massnahmeZurueckziehen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.zuruecknehmen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle",
@@ -1844,10 +2205,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
    "tor": "chatRepository.reaktivieren",
+   "torOrt": "src/modules/chat/repository.js:943",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
-    "drole": "lohn"
+    "drole": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1861,8 +2231,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen"
     },
     {
      "profil": "master",
@@ -1969,6 +2340,10 @@
     "spielbar": true
    },
    "text": "Sabine Krug : le fil d'Abteilung archivé : archiviertAm, archiviertVon et archivGrund retirés de chat:konv:a_lohn_jonas-weber, le fil revient dans le Posteingang (chatRepository.reaktivieren), passage du geste",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
    ]
@@ -1984,10 +2359,19 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
    "tor": "chatRepository.reaktivieren",
+   "torOrt": "src/modules/chat/repository.js:943",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
-    "drole": "mitarbeiter"
+    "drole": "mitarbeiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1997,8 +2381,9 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -2030,6 +2415,10 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente chatRepository.reaktivieren : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle"
    ]
@@ -2045,6 +2434,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.reaktivieren (src/modules/chat/repository.js:943)",
    "tor": "chatRepository.reaktivieren",
+   "torOrt": "src/modules/chat/repository.js:943",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Jonas Weber",
@@ -2059,7 +2449,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -2070,13 +2460,15 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen"
     },
     {
      "profil": "gf",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen"
     }
    ],
    "kontrollen": [
@@ -2092,8 +2484,8 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le fil est rouvert une seule fois, par Sabine Krug ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
     }
@@ -2109,6 +2501,10 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit chatRepository.reaktivieren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.reaktivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › Archiv › ↩ Wieder öffnen »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.reaktivieren#kontrolle"
    ]
@@ -2124,6 +2520,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2131,7 +2528,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2141,8 +2546,9 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.zuruecknehmen"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.zuruecknehmen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -2170,7 +2576,14 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement tente nichtkonformitaetenRepository.massnahmeZurueckziehen sans motif : refus (le retrait motivé d'une mesure déjà ajoutée : elle reste au dossier, marquée zurueckgezogen)"
+   "text": "Qualitätsmanagement tente nichtkonformitaetenRepository.massnahmeZurueckziehen sans motif : refus (le retrait motivé d'une mesure déjà ajoutée : elle reste au dossier, marquée zurueckgezogen)",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.zuruecknehmen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   }
   },
   {
    "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
@@ -2183,6 +2596,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2190,7 +2604,15 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2200,8 +2622,9 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.zuruecknehmen"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.zuruecknehmen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -2232,6 +2655,13 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.massnahmeZurueckziehen : refus, l'action est visible et refusée",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.zuruecknehmen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
    ]
@@ -2247,6 +2677,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -2266,7 +2697,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -2277,13 +2708,15 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.zuruecknehmen"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.zuruecknehmen",
+     "ort": "Abweichungen & Maßnahmen"
     },
     {
      "profil": "gf",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.zuruecknehmen"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.zuruecknehmen",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -2301,8 +2734,8 @@
      "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la mesure n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse"
     }
@@ -2318,6 +2751,13 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.massnahmeZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.zuruecknehmen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.massnahmeZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
    ]
@@ -2333,6 +2773,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
    "tor": "chatRepository.reaktivieren",
+   "torOrt": "src/modules/chat/repository.js:929",
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
@@ -2344,8 +2785,9 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren",
-     "anker": "msgs"
+     "schirm": "msgs",
+     "anker": "msgs",
+     "ort": "Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren"
     }
    ],
    "kontrollen": [
@@ -2374,6 +2816,10 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de chatRepository.archivieren : R2 : archivieren ne repose pas l'ancienne valeur par la même porte (le rejeu rend schon). L'essai passe par reaktivieren : archiver, rouvrir, relire : archiviertAm a disparu, le fil revient dans le Posteingang, la ligne faden_archiviert reste et faden_wieder_geoeffnet la suit",
+   "rezept": {
+    "schirm": "msgs",
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche chatRepository.archivieren : ansicht « msgs », chemin « Mitteilungen › Posteingang der Mitarbeiter › 🗃 Archivieren »"
+   },
    "nach": [
     "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle"
    ]
@@ -2389,6 +2835,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -2396,7 +2843,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2406,8 +2861,9 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "Abweichungen & Maßnahmen",
-     "anker": "nk.geste.korrektur"
+     "schirm": "abweichungen",
+     "anker": "nk.geste.korrektur",
+     "ort": "Abweichungen & Maßnahmen"
     }
    ],
    "kontrollen": [
@@ -2437,6 +2893,13 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.korrekturMelden : R2 : poser la déclaration ; la reposer par la même porte est en fait refusé une fois gemeldetAm posé (schon_gemeldet), le seul « retour » réel passe par massnahmeZurueckziehen, qui retire la MESURE entière",
+   "rezept": {
+    "schirm": "abweichungen",
+    "ankerVorschlag": [
+     "nk.geste.korrektur"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.korrekturMelden : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.korrektur » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+   },
    "nach": [
     "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
    ]

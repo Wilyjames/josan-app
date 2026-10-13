@@ -5,8 +5,8 @@
 //  ce que le cahier complet ajoute : les Kfz-Kosten du ledger (hooks.js) et
 //  les répartitions d'Unterkunft par Baustelle.
 // ============================================================
-import { sGet } from "../../../lib/storage.js";
-import { allEinsaetze } from "../../../lib/woche.js";
+import { sGet, sSet, MEM } from "../../../lib/storage.js";
+import { allEinsaetze, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, weekTagFor } from "../../../lib/dates.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
@@ -24,10 +24,12 @@ import { abgeleiteteKosten } from "../../../modules/statistik/sammler.js";
 import { kostenAusFuhrpark } from "../../../modules/statistik/hooks.js";
 import { erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil } from "../../../modules/statistik/wirtschaft.js";
 import { TANK_PRUEFUNG_STANDARD } from "../../../modules/unterkunft/tankgeld.js";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 import { rechnungRepository } from "../../../modules/ln/rechnungRepository.js";
 import { weltBauen, stammdatenLesenNorm, DATENSATZ, baustelleName, AKTEURE, alsAkteur } from "./welt.js";
+import { mitarbeiterEntfernen } from "../../../lib/stammdaten.js";
+import { stammdatenSchreiben } from "../../../lib/lohnsaetze.js";
 import { kalenderSpielen } from "./kalender.js";
 
 export const KEYS = DATENSATZ.baustellen.map((b) => b.key);
@@ -112,6 +114,26 @@ export async function lohnMonat(W, monat) {
     ist: W.ist, monat, kategorienJeMa: kats });
   const kraftstoff = await kraftstoffRepository.lohnabzuege(monat);
   return mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: W.sonstige, kraftstoff, monat }));
+}
+
+/** 13.10.2026 · LAUF 4 — COMBIEN DE LIGNES LA PAIE REND-ELLE, et pourquoi la question est réelle.
+ *  Le monde porte 120 fiches en Stammdaten (les quinze, trois fiches d'essai et 105 fiches FIT
+ *  anonymes relevées au staging), et l'oracle n'avait jamais dit combien de LIGNES de paie le
+ *  moteur en tire : il demandait les quinze qu'il connaît, donc il n'aurait pas vu l'écran en
+ *  afficher cent cinq de plus à zéro euro. Mesuré par le moteur de la maison : une ligne naît d'un
+ *  EINSATZ, pas d'une fiche, donc la taille de Stammdaten ne change rien. `ohneSatz` est compté
+ *  aussi : c'est le piège de l'embauche sans Stundenlohn, qui donnerait une ligne à 0,00 €. */
+export function lohnZeilenMessen(W) {
+  const out = { _: "Le nombre de LIGNES que `berechneLohnMonat` rend par mois, contre la taille de Stammdaten. Une ligne naît d'un Einsatz, pas d'une fiche : c'est ce que l'écran Lohn doit montrer.",
+    stammdaten: W.sd.mitarbeiter.length, genannteMitarbeiter: DATENSATZ.mitarbeiter.length, monate: {} };
+  for (const m of MONATE) {
+    const rows = (W.monat[m] || {}).rows || [];
+    out.monate[m] = { zeilen: rows.length,
+      ohneSatz: rows.filter((r) => r.ohneSatz).length,
+      aufNull: rows.filter((r) => !(Number(r.brutto || 0) > 0)).length,
+      maIds: rows.map((r) => r.maId).sort() };
+  }
+  return out;
 }
 
 export async function mondeMitLohn(bis = DATENSATZ.periode.bis, optionen = {}) {
@@ -296,13 +318,31 @@ export async function jalonMessen(W, bis) {
     marge: s.marge, margeGenau: s.erloes ? E2((s.gewinn / s.erloes) * 100) : null, defizitaer: s.defizitaer, erloesFehlt: s.erloesFehlt };
 
   // La forme du monde ce jour-là, LUE dans les clefs que les portes ont écrites.
+  o.welt = await weltZaehlerMessen(W, bis);
+  return o;
+}
+
+/** 13.10.2026 · LAUF 4 — LES DIX-NEUF COMPTEURS DU MONDE, EN UNE SEULE DÉFINITION. Ils étaient
+ *  écrits dans `jalonMessen` et n'existaient donc qu'aux quatre jalons. La table quotidienne les
+ *  demande aussi ; les recopier aurait créé deux autorités sur les mêmes nombres, et c'est
+ *  exactement ce qui fait mentir un oracle le jour où l'une des deux bouge. Une définition, deux
+ *  appelants.
+ *
+ *  NOTE DE MÉTHODE : seuls les deux premiers compteurs filtrent par `bis`. Les dix-sept autres
+ *  comptent le dépôt ENTIER, et c'est juste parce que le monde reçu a été rejoué jusqu'à `bis` et
+ *  pas plus loin. Ils ne sont donc valables que sur un monde construit pour ce jour-là. */
+export async function weltZaehlerMessen(W, bis) {
   const fr = await sGet("state:fuelreq", {});
   const mat = await sGet("state:material", {});
+  // Les deux clés de la paie : la libération par homme et par mois, et les dossiers de
+  // clarification. Lues au dépôt comme les dix-sept autres, donc valables sur ce jour-là seulement.
+  const freigaben = Object.values(await sGet("state:lohnfreigabe", {}) || {});
+  const klaerung = (await sGet("state:lohnklaerung", [])) || [];
   const bew = mat.bewegungen || [];
   const lohnabzuege = (fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt");
   const vorschuesse = (W.sonstige || []).filter((a) => a.typ === "vorschuss");
   const nachTyp = (typ) => (W.antraege || []).filter((a) => a.typ === typ).length;
-  o.welt = {
+  return {
     schichten: W.einsaetze.filter((e) => isoLokal(e.date) <= bis).length,
     schichtenDurchgefuehrt: W.einsaetze.filter((e) => isoLokal(e.date) <= bis && e.durchgefuehrt).length,
     abwesenheiten: { krank: nachTyp("krank"), urlaub: nachTyp("urlaub") },
@@ -318,8 +358,17 @@ export async function jalonMessen(W, bis) {
     kfzKosten: W.kostenPositionen.filter((k) => k.quelle === "fuhrpark_kosten").length,
     rechnungen: (W.fin.rechnungen || []).length,
     rechnungenSumme: E2((W.fin.rechnungen || []).reduce((t, r) => t + (+r.betrag || 0), 0)),
+    // 13.10.2026 · LAUF 4 — L'ÉTAT DE LA FREIGABE ET LES DOSSIERS DE CLARIFICATION, ajoutés sur
+    // l'accord de la coordination. Le jalon portait les MONTANTS de la paie et pas l'état de sa
+    // libération : une ligne qui attendait « Der Lohn ist bereits freigegeben » et obtenait
+    // « Lohn-Freigabe wartet auf Klärung » ne pouvait donc pas être tranchée par l'oracle, alors
+    // que c'est de l'argent et que c'est son domaine. Les compteurs passent de dix-neuf à
+    // vingt-trois, et tous leurs lecteurs sont repris dans le même geste.
+    lohnFreigabe: { freigegeben: freigaben.filter((r) => r && r.freigegeben !== false && r.freigabeTs).length,
+      zurueckgenommen: freigaben.filter((r) => r && r.freigabeZurueckTs).length },
+    lohnKlaerung: { faelle: klaerung.length,
+      offen: klaerung.filter((f) => !["geklärt", "für Lohn freigegeben"].includes(String((f || {}).status || ""))).length },
   };
-  return o;
 }
 
 // ============================================================
@@ -464,6 +513,489 @@ function wochenBeginn(woche) {
   const [, vt, vm, , bm, jj] = m;
   const jahr = 2000 + Number(jj) - (Number(vm) > Number(bm) ? 1 : 0);
   return `${jahr}-${vm}-${vt}`;
+}
+
+/** 13.10.2026 · LAUF 4 — LA FAMILLE ENTIÈRE DU VERROU DU MOIS, sur les portes qui écrivent de
+ *  L'ARGENT (ordre de la coordination du 13.10, sur ma recommandation). Déjà mesuré au 12.10 : le
+ *  Büro REFUSE un Bürotag rattrapé dans un mois clos, et la facture CÈDE quand la période finit
+ *  dans ce mois (classe A). La question est : les autres portes d'argent tiennent-elles ?
+ *
+ *  La méthode est la même pour toutes, et c'est ce qui rend le tableau lisible : un monde jetable
+ *  où novembre est clos depuis le 03.12, et le MÊME geste, daté dans novembre, à chaque porte. Ce
+ *  qui est accepté est un constat, pas une faute de la porte : Wilfrid décidera sur la liste
+ *  complète, pas porte par porte (il a déjà choisi de ne rien resserrer avant le test).
+ *
+ *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
+/** 13.10.2026 · LAUF 4 — LE JALON DES SEPT JOURS D'HIVER, dérivé d'avance (ordre de la deuxième
+ *  adjointe du 13.10). La porte 5 §4 dit que ces jours se jugent par le comparateur et leur
+ *  `erwartet` seuls tant que K13 (le bilan) et K11 (la couverture) n'ont pas étendu leur fenêtre.
+ *  Le jour où l'extension est décidée, il leur faudra ce jalon ; une dérivation ne périme pas
+ *  comme une mesure, elle se recalcule, donc elle peut attendre dans l'oracle sans coûter.
+ *
+ *  Un monde neuf par jour, pour la même raison que le jalon quotidien : dix-sept des dix-neuf
+ *  compteurs lisent le dépôt entier et ne valent que sur un monde rejoué jusqu'à ce jour-là. Le
+ *  16.12 est mesuré aussi, comme référence : sans lui, « rien ne bouge » n'aurait rien à quoi se
+ *  comparer. Lecture seule : le calendrier ne porte aucun geste après le 16.12. */
+export async function winterJalonMessen() {
+  const tage = DATENSATZ.woche3.winterTage.map((t) => t.datum);
+  const bezug = DATENSATZ.periode.bis;
+  const out = { _: "Les dix-neuf compteurs du monde à chacun des sept jours d'hiver, plus le dernier jour du lauf comme référence. Dérivé d'avance pour K13 et K11 : le calendrier ne joue rien après le 16.12, mais les Schichten PLANIFIÉES de 2027 entrent dans le compte à mesure que leurs dates passent, sans qu'un euro bouge.",
+    bezugstag: bezug, tage: {}, bewegt: {} };
+  out.tage[bezug] = await weltZaehlerMessen(await mondeJusqua(bezug), bezug);
+  for (const iso of tage) out.tage[iso] = await weltZaehlerMessen(await mondeJusqua(iso), iso);
+
+  const plat = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
+    (v && typeof v === "object" && !Array.isArray(v)) ? plat(v, `${p}${k}.`) : [[`${p}${k}`, v]]);
+  const ref = Object.fromEntries(plat(out.tage[bezug]));
+  out.zaehler = Object.keys(ref);
+  for (const iso of tage) {
+    const c = Object.fromEntries(plat(out.tage[iso]));
+    const diff = out.zaehler.filter((k) => c[k] !== ref[k])
+      .map((k) => ({ zaehler: k, amLetztenTag: ref[k], anDiesemTag: c[k] }));
+    out.bewegt[iso] = diff;
+  }
+  out.unveraendert = tage.filter((iso) => out.bewegt[iso].length === 0);
+  out.veraendert = tage.filter((iso) => out.bewegt[iso].length > 0);
+  // Ce qui ne doit JAMAIS bouger sur ces jours : l'argent. Le calendrier ne joue rien après le
+  // 16.12, donc un euro qui bougerait serait un geste que personne n'a écrit.
+  const geldZaehler = ["kraftstoffFreigegeben", "kraftstoffBelege", "lohnabzuege.summe",
+    "rechnungen", "rechnungenSumme", "kfzKosten"];
+  out.geldUnberuehrt = geldZaehler.every((k) => tage.every((iso) =>
+    !out.bewegt[iso].some((d) => d.zaehler === k)));
+  // Et la paire qui compte pour le bilan : le nombre de Schichten croît, celui des Schichten
+  // CONSTATÉES ne bouge pas. Un bilan qui lirait l'un pour l'autre compterait du travail jamais fait.
+  out.geplantGegenDurchgefuehrt = Object.fromEntries(tage.map((iso) => {
+    const c = Object.fromEntries(plat(out.tage[iso]));
+    return [iso, { schichten: c.schichten, durchgefuehrt: c.schichtenDurchgefuehrt }];
+  }));
+  return out;
+}
+
+/** 13.10.2026 · LAUF 4 — LES GESTES DÉCRITS MAIS NON JOUÉS DE LA TROISIÈME SEMAINE (étage 2 de
+ *  l'ordre du 13.10). Quatre faits du sol portent `spielt: false` : les sept Abnahmen, la
+ *  Schlussrechnung, l'Austritt du 15.12 et l'embauche du 10.12. Le sol dit par quelle porte ils
+ *  passeraient et affirme « aucun euro ». L'oracle ne le mesurait pas : K5 à K7 écrivaient dessus
+ *  sur ma parole. Ils sont donc joués ici, sur un monde jetable, et l'euro est RELU après.
+ *
+ *  L'embauche est le cas intéressant : son geste n'a pas de porte. `neuerMitarbeiterMitSpur` n'est
+ *  exporté nulle part, c'est une fermeture locale de l'écran, donc aucun banc ne peut le jouer par
+ *  une porte. Ce n'est pas un défaut de l'app, c'est une limite du banc, et elle se dit.
+ *
+ *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
+export async function beschriebeneGestenMessen(W) {
+  const w3 = DATENSATZ.woche3;
+  const { koordinationRepository } = await import("../../../modules/koordination/repository.js");
+  const essai = async (fn) => { try { const r = await fn(); return { ergebnis: "accepté", motif: null, rueckgabe: r === undefined ? null : true }; }
+    catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e), rueckgabe: null }; } };
+  // L'argent AVANT, relu dans les moteurs : c'est contre ces nombres que « aucun euro » se juge.
+  const geld = async () => ({
+    brutto: Object.fromEntries(await Promise.all(MONATE.map(async (m) =>
+      [m, E2(((await lohnMonat(W, m)).summe || {}).brutto)]))),
+    rechnungen: (W.fin.rechnungen || []).length,
+    rechnungenSumme: E2((W.fin.rechnungen || []).reduce((t, r) => t + (+r.betrag || 0), 0)),
+    zeilenDerRentabilitaet: ((W.rent || {}).zeilen || []).length,
+    // LU dans le dépôt, pas dans le `W.sd` en cache : l'Austritt retire une fiche, et un cache
+    // aurait rendu « rien n'a bougé » là où une fiche est partie. Mesurer un cache n'est pas mesurer.
+    stammdaten: (await stammdatenLesenNorm()).mitarbeiter.length,
+  });
+  const out = { _: "Les quatre gestes que le sol décrit sans les jouer (spielt: false), joués ici par les portes qu'il nomme, sur un monde jetable, avec l'argent relu avant et après. « aucun euro » n'est plus une affirmation : c'est une mesure.",
+    vorher: await geld(), pforten: {} };
+
+  // ① LES SEPT ABNAHMEN. L'app n'a pas d'Abnahme de chantier : le sol passe par l'Endabnahme d'une
+  //    Aufgabe de coordination, `todoSpeichern` puis `todoStatus "geprueft"`.
+  const abn = [];
+  for (const a of w3.abnahmen.liste) {
+    const titel = `VT2609 Abnahme ${a.baustelle} ${a.datum}`;
+    const pose = await essai(() => alsAkteur(AKTEURE.master, () => koordinationRepository.todoSpeichern({
+      titel, besitzerRolle: "einsatzleiter", quelle: "selbst", status: "offen",
+      deadline: a.datum, prioritaet: "wichtig", wer: AKTEURE.master.name, rolle: "master" })));
+    const liste = ((await koordinationRepository.uebersicht()) || {}).todos || [];
+    const t = liste.find((x) => x.titel === titel);
+    const juge = t ? await essai(() => alsAkteur(AKTEURE.master, () => koordinationRepository.todoStatus({
+      id: t.id, status: "geprueft", wer: AKTEURE.master.name, rolle: "master" }))) : { ergebnis: "non joué", motif: "la tâche n'a pas été retrouvée" };
+    const nach = ((await koordinationRepository.uebersicht()) || {}).todos || [];
+    const t2 = nach.find((x) => x.titel === titel);
+    abn.push({ baustelle: a.baustelle, datum: a.datum, anlegen: pose.ergebnis,
+      pruefen: juge.ergebnis, motif: juge.motif, status: t2 ? t2.status : null });
+  }
+  out.pforten.abnahmen = { porte: "koordinationRepository.todoSpeichern + todoStatus geprueft",
+    anzahl: abn.length, je: abn,
+    alleGeprueft: abn.every((x) => x.status === "geprueft") };
+
+  // ② LA SCHLUSSRECHNUNG. Le sol dit que l'app ne connaît ni Schluss- ni Abschlagsrechnung, et que
+  //    le geste est la RELECTURE du Leistungszeitraum. Les deux se mesurent : le mot dans le code,
+  //    et le geste à la porte. Une Rechnung de plus compterait le même euro deux fois.
+  const quelle = ["src/modules/ln", "src/modules/statistik", "src/legacy/App.jsx"];
+  out.pforten.schlussrechnung = { porte: "statistikRepository.rechnungZeitraumSetzen",
+    wortImCode: wortZaehlen(quelle, /schlussrechnung|abschlagsrechnung/i),
+    je: await Promise.all((DATENSATZ.rechnungen || []).map(async (r) => ({ nr: r.nr,
+      ...(await essai(() => alsAkteur(AKTEURE.statistiker, () => statistikRepository.rechnungZeitraumSetzen({
+        nr: r.nr, von: r.von, bis: r.bis, akteur: AKTEURE.statistiker.name,
+        drole: "statistiker", akzeptiert: true })))) }))) };
+
+  // ③ L'AUSTRITT DU 15.12, sur une fiche d'essai du staging, hors des quinze du cahier.
+  //    Il y a DEUX gestes, et le sol le dit : la cascade (une porte) et le registre des sorties
+  //    (une fonction pure de lib/stammdaten.js, dont le résultat doit être ÉCRIT). Mesurer la
+  //    première seule aurait laissé croire que l'Austritt ne retire personne de Stammdaten.
+  const u = (DATENSATZ.stagingPersonen.essai || []).find((x) => x.id === w3.austritt.person);
+  const idx = W.sd.mitarbeiter.findIndex((x) => x.id === w3.austritt.person);
+  const austritt = { person: w3.austritt.person, datum: w3.austritt.datum,
+    imStammVorher: idx >= 0, stammdatenVorher: W.sd.mitarbeiter.length };
+  austritt.kaskade = { porte: "verwaltungRepository.mitarbeiterEntfernt",
+    ...(await essai(() => alsAkteur(AKTEURE.verwaltung, () => verwaltungRepository.mitarbeiterEntfernt(
+      w3.austritt.person, AKTEURE.verwaltung.name, (u || {}).name || null, w3.austritt.grund)))) };
+  austritt.stammdatenNachKaskade = (await stammdatenLesenNorm()).mitarbeiter.length;
+  // Le registre : la fonction pure, puis l'écriture par la porte des Stammdaten.
+  const sdVor = await stammdatenLesenNorm();
+  const i2 = sdVor.mitarbeiter.findIndex((x) => x.id === w3.austritt.person);
+  austritt.register = { porte: "lib/stammdaten.js mitarbeiterEntfernen (fonction pure) + la porte des Stammdaten",
+    ...(i2 < 0 ? { ergebnis: "non joué", motif: "la fiche n'est plus dans Stammdaten" }
+      : await essai(async () => {
+        const neu = mitarbeiterEntfernen(sdVor, i2, w3.austritt.datum);
+        await alsAkteur(AKTEURE.master, () => stammdatenSchreiben(neu, {
+          schreiben: async (k, v) => { await sSet(k, v); return true; }, drole: "master" }));
+      })) };
+  const sdNach = await stammdatenLesenNorm();
+  austritt.stammdatenNachher = sdNach.mitarbeiter.length;
+  austritt.nochImStamm = !!sdNach.mitarbeiter.find((x) => x.id === w3.austritt.person);
+  // La règle du sol : aucun des quinze n'est touché. Elle se vérifie, elle ne se suppose pas.
+  austritt.dieFuenfzehnUnberuehrt = DATENSATZ.mitarbeiter
+    .every((m) => !!sdNach.mitarbeiter.find((x) => x.id === m.id));
+  out.pforten.austritt = austritt;
+
+  // ④ L'EMBAUCHE : mesurée par LECTURE, parce qu'elle n'a pas de porte. Le Drehbuch de K7 nomme
+  //    « stammdaten.neuerMitarbeiterMitSpur » et le place à App.jsx:2416 ; ce nom n'est exporté
+  //    nulle part et la fonction est une fermeture locale de l'écran. Aucun banc ne peut jouer ce
+  //    geste par une porte : c'est une limite du banc, pas un défaut de l'app.
+  out.pforten.einstellung = { porte: w3.einstellung.porte, spielbarAmBanc: false,
+    exporte: wortZaehlen(["src"], /export[^\n]*neuerMitarbeiterMitSpur/),
+    vorkommen: wortZaehlen(["src/legacy/App.jsx"], /neuerMitarbeiterMitSpur/),
+    grund: "la fonction est une fermeture locale de src/legacy/App.jsx (déclarée à la ligne 18254) ; aucun module ne l'exporte, donc aucune porte ne l'atteint" };
+
+  // L'ARGENT APRÈS : c'est ici que « aucun euro » se prouve ou tombe.
+  out.nachher = await geld();
+  out.euroBewegt = Object.fromEntries(Object.entries(out.nachher)
+    .map(([k, v]) => [k, JSON.stringify(v) !== JSON.stringify(out.vorher[k])]));
+  return out;
+}
+
+/** Compte les lignes d'un motif dans des fichiers ou des dossiers du dépôt, sans jamais exécuter
+ *  ce qu'il lit. Les bancs de ce lot affirment des « zéro » sur le code : un zéro se compte. */
+function wortZaehlen(pfade, muster) {
+  let n = 0;
+  const lesen = (rel) => {
+    const abs = new URL(`../../../../${rel}`, import.meta.url);
+    let st; try { st = statSync(abs); } catch { return; }
+    if (st.isDirectory()) {
+      for (const f of readdirSync(abs)) {
+        if (f === "__tests__" || f === "node_modules") continue;
+        lesen(`${rel}/${f}`);
+      }
+      return;
+    }
+    if (!/\.(js|jsx|mjs)$/.test(rel)) return;
+    for (const l of readFileSync(abs, "utf8").split("\n")) if (muster.test(l)) n++;
+  };
+  for (const p of pfade) lesen(p);
+  return n;
+}
+
+/** 13.10.2026 · LAUF 4 — LE JALON QUOTIDIEN COMPLET : les dix-neuf compteurs du monde, à chacun
+ *  des vingt et un jours (ordre de la coordination du 13.10, étage 1 étendu). L'oracle ne les
+ *  mesurait qu'à QUATRE dates, et l'étage précédent a prouvé sur deux compteurs qu'un total juste
+ *  au dernier jour peut être faux au milieu. Or chaque jour du Drehbuch lit un écran.
+ *
+ *  UN MONDE NEUF PAR JOUR, et c'est le seul moyen honnête. Dix-sept des dix-neuf compteurs lisent
+ *  le dépôt ENTIER : ils ne valent que sur un monde rejoué jusqu'à ce jour-là et pas plus loin.
+ *  Rejouer le calendrier par paliers sur un même monde aurait doublé les gestes non idempotents
+ *  (un mouvement de matériel, une facture) et le faux aurait été silencieux. Vingt et un mondes
+ *  coûtent une quarantaine de secondes, mesurées : c'est le prix d'une mesure qui ne mente pas.
+ *
+ *  Les compteurs eux-mêmes viennent de `weltZaehlerMessen`, la MÊME définition que les jalons
+ *  emploient : deux copies des mêmes nombres finiraient par diverger le jour où l'une bouge. */
+export async function tagesJalonMessen() {
+  const [a1, m1, j1] = DATENSATZ.periode.von.split("-").map(Number);
+  const tage = [];
+  for (let d = new Date(a1, m1 - 1, j1); isoLokal(d) <= DATENSATZ.periode.bis; d.setDate(d.getDate() + 1))
+    tage.push(isoLokal(d));
+  const out = { _: "Les dix-neuf compteurs du monde à CHACUN des vingt et un jours, chacun mesuré sur un monde neuf rejoué jusqu'à ce jour-là. Même définition que les jalons (weltZaehlerMessen). Ce que l'écran doit montrer le jour où le Drehbuch le lit, et non seulement en fin de fenêtre.",
+    von: DATENSATZ.periode.von, bis: DATENSATZ.periode.bis, tage: {} };
+  for (const iso of tage) out.tage[iso] = await weltZaehlerMessen(await mondeJusqua(iso), iso);
+
+  // L'invariant, le même que l'étage précédent : aucun compteur ne décroît d'un jour au suivant,
+  // et le dernier jour porte ce que le jalon du dernier jour porte. Un compteur qui décroîtrait
+  // dirait qu'un geste a été défait sans que le monde le sache, et c'est un rouge, pas un détail.
+  const plat = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
+    (v && typeof v === "object" && !Array.isArray(v)) ? plat(v, `${p}${k}.`) : [[`${p}${k}`, v]]);
+  const schluessel = plat(out.tage[tage[0]]).map(([k]) => k);
+  out.zaehler = schluessel;
+  out.ruecklaeufig = [];
+  for (let i = 1; i < tage.length; i++) {
+    const vor = Object.fromEntries(plat(out.tage[tage[i - 1]]));
+    const nach = Object.fromEntries(plat(out.tage[tage[i]]));
+    for (const k of schluessel)
+      if (Number(nach[k]) < Number(vor[k]))
+        out.ruecklaeufig.push({ zaehler: k, tag: tage[i], vorher: vor[k], nachher: nach[k] });
+  }
+  // Et le jour où chaque compteur bouge pour la première fois : c'est ce que la phase F cherche
+  // quand elle demande « à partir de quand l'écran doit-il montrer quelque chose ici ».
+  out.ersterTag = {};
+  for (const k of schluessel) {
+    const t = tage.find((iso) => Number(Object.fromEntries(plat(out.tage[iso]))[k]) > 0);
+    out.ersterTag[k] = t || null;
+  }
+  out.summe = Object.fromEntries(plat(out.tage[tage[tage.length - 1]]));
+  return out;
+}
+
+/** 13.10.2026 · LAUF 4 — LES COMPTEURS JOUR PAR JOUR DES SCHULUNGEN ET DES BÜROTAGE (étage 1 de
+ *  l'ordre du 13.10). L'oracle portait leurs TOTAUX au dernier jour (19 et 34) et ne disait pas ce
+ *  que l'écran doit montrer AU JOUR où chacun tombe. Un compteur juste en fin de fenêtre peut être
+ *  faux au milieu, et c'est au milieu que la phase F regarde : chaque jour du Drehbuch lit un écran.
+ *
+ *  Rien n'est joué : les deux dépôts sont lus et répartis par leur DATE. Aucun identifiant n'entre
+ *  dans la mesure — le Bürotag porte un uuid tiré, et un oracle ne porte pas un nombre qui n'est
+ *  pas un fait. Ce qui entre : le compte du jour, le cumul, les heures, et QUI est concerné. */
+export function tagesZaehlerMessen(W) {
+  const [a1, m1, j1] = DATENSATZ.periode.von.split("-").map(Number);
+  const tage = [];
+  for (let d = new Date(a1, m1 - 1, j1); isoLokal(d) <= DATENSATZ.periode.bis; d.setDate(d.getDate() + 1))
+    tage.push(isoLokal(d));
+  const amTag = (liste, iso) => liste.filter((x) => String(x.datum || "").slice(0, 10) === iso);
+  const out = { _: "Ce que les deux compteurs doivent montrer CHAQUE jour de la fenêtre : le compte du jour, le cumul depuis le premier jour, les heures, et les hommes concernés. Lecture pure des deux dépôts, répartis par leur date ; aucun identifiant tiré n'y entre.",
+    von: DATENSATZ.periode.von, bis: DATENSATZ.periode.bis, tage: {} };
+  const sch = W.schulungen || [], bur = W.buero || [];
+  let kSch = 0, kBur = 0, kBurStd = 0, kSchStd = 0;
+  for (const iso of tage) {
+    const s2 = amTag(sch, iso), b2 = amTag(bur, iso);
+    const sStd = s2.reduce((n, x) => n + (+x.stundenProTag || 0), 0);
+    const bStd = b2.reduce((n, x) => n + (+x.stunden || 0), 0);
+    kSch += s2.length; kBur += b2.length; kBurStd = E2(kBurStd + bStd); kSchStd = E2(kSchStd + sStd);
+    out.tage[iso] = {
+      schulungen: { neu: s2.length, kumuliert: kSch, stunden: E2(sStd), stundenKumuliert: kSchStd,
+        maIds: s2.map((x) => x.mitarbeiterId).sort(),
+        themen: [...new Set(s2.map((x) => x.thema))].sort() },
+      buero: { neu: b2.length, kumuliert: kBur, stunden: E2(bStd), stundenKumuliert: kBurStd,
+        maIds: b2.map((x) => x.maId).sort(),
+        geprueft: b2.filter((x) => x.geprueft).length },
+    };
+  }
+  // Les totaux, et la preuve que la répartition ne perd rien : la somme des jours égale le dépôt.
+  out.summe = { tage: tage.length,
+    schulungen: kSch, schulungenImDepot: sch.length, schulungStunden: kSchStd,
+    bueroTage: kBur, bueroTageImDepot: bur.length, bueroStunden: kBurStd,
+    ausserhalbDerPeriode: { schulungen: sch.length - kSch, buero: bur.length - kBur } };
+  out.jeMitarbeiter = Object.fromEntries(DATENSATZ.mitarbeiter.map((m) => [m.id, {
+    schulungen: sch.filter((x) => x.mitarbeiterId === m.id).length,
+    bueroTage: bur.filter((x) => x.maId === m.id).length,
+    bueroStunden: E2(bur.filter((x) => x.maId === m.id).reduce((n, x) => n + (+x.stunden || 0), 0)) }]));
+  return out;
+}
+
+/** 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027, CE QU'ELLE CONTIENT ET LA PREUVE DE SON ZÉRO EURO
+ *  (étage 2 de l'ordre du 13.10). C'est la garde de la décision que Wilfrid a confirmée : le
+ *  nouvel Auftrag se PLANIFIE dans la fenêtre et se TRAVAILLE en 2027. L'oracle disait que le plan
+ *  existe ; il ne disait pas ce qu'il contient, ni pourquoi pas un euro de 2026 ne bouge.
+ *
+ *  Le zéro tient par TROIS causes indépendantes, et c'est ce qui le rend solide : la troisième ne
+ *  dépend même pas de la date. Si l'une tombe, les autres parlent encore, et la mesure dit laquelle.
+ *  Lecture pure : rien n'est joué, rien n'est écrit. */
+export async function woche2027Messen(W) {
+  const a = DATENSATZ.woche3.auftrag;
+  const tag = weekTagFor(new Date(...a.leistungszeitraum.von.split("-").map((x, i) => (i === 1 ? +x - 1 : +x))));
+  const w = await planungRepository.readWeek(tag);
+  const eins = w ? weekEinsaetze(w) : [];
+  const idVonName = new Map(W.sd.mitarbeiter.map((m) => [m.name, m.id]));
+  const je = {};
+  for (const e of eins) {
+    const k = `${idVonName.get(e.name) || e.name}|${e.funktion}`;
+    je[k] = (je[k] || 0) + 1;
+  }
+  // ① LE PLAN : ce que la semaine contient, lu par la fonction de l'écran (`weekEinsaetze`).
+  const inhalt = { woche: tag, existiert: !!w, kaesten: ((w || {}).blocks || []).length,
+    schichten: eins.length, jeMannUndFunktion: je,
+    maenner: [...new Set(eins.map((e) => idVonName.get(e.name) || e.name))].sort(),
+    zeiten: [...new Set(eins.map((e) => `${e.von}-${e.bis}`))],
+    nettoMinuten: eins.reduce((n, e) => n + (+e.net || 0), 0),
+    bestaetigt: eins.filter((e) => e.gm && e.gm !== e.name).length,
+    durchgefuehrt: eins.filter((e) => e.durchgefuehrt).length,
+    baustellen: [...new Set(eins.map((e) => e.baustelle))] };
+
+  // ② LE ZÉRO, par trois causes que l'on peut perdre séparément.
+  const janvier = await lohnMonat(W, `${a.leistungszeitraum.von.slice(0, 4)}-01`);
+  const nullEuro = {
+    // a) L'ÉTAT : ces Schichten sont PLANIFIÉES, pas constatées. Demandé au moteur de paie pour
+    //    janvier 2027 lui-même, il ne rend aucune ligne : le zéro ne vient donc pas de la date.
+    ausDemZustand: { monat: `${a.leistungszeitraum.von.slice(0, 4)}-01`,
+      zeilen: (janvier.rows || []).length, brutto: E2((janvier.summe || {}).brutto),
+      regel: "une ligne de paie naît d'un Einsatz CONSTATÉ : ces vingt Schichten ne sont ni confirmées ni constatées" },
+    // b) LE MOIS : le lauf n'a que deux mois de paie, et janvier 2027 n'en est pas.
+    ausDemMonat: { monateDesLaufs: MONATE,
+      januarImLauf: MONATE.includes(`${a.leistungszeitraum.von.slice(0, 4)}-01`) },
+    // c) L'ANNÉE : les vingt Einsätze SONT dans la matière de la Statistik, et la Rentabilität ne
+    //    les voit pas : son ancre est le dernier jour du lauf, donc l'année 2026.
+    ausDemJahr: { einsaetzeInDerMaterie: (W.geld.all || []).filter((e) => String(e.date || "").includes("2027")).length,
+      zeilenDerRentabilitaet: ((W.rent || {}).zeilen || []).length,
+      baustellenDerRentabilitaet: ((W.rent || {}).zeilen || []).map((z) => z.baustelle).sort(),
+      neueBaustelleHatZeile: ((W.rent || {}).zeilen || []).some((z) => z.baustelle === a.name) },
+  };
+  return { _: "La semaine de 2027 du nouvel Auftrag : son contenu lu dans la planification, et la preuve que pas un euro de 2026 n'en vient. Le zéro tient par l'ÉTAT des Schichten (planifiées, pas constatées), par le MOIS (janvier 2027 n'est pas un mois de paie du lauf) et par l'ANNÉE (l'ancre de la Rentabilität est le dernier jour du lauf). Lecture pure.",
+    auftrag: { key: a.key, name: a.name, anr: a.anr, budget: a.projekt.budget,
+      leistungszeitraum: a.leistungszeitraum, team: a.team },
+    inhalt, nullEuro };
+}
+
+export async function verriegelungFamilieMessen(W) {
+  // Les semaines sont celles QUE LE MONDE PORTE (`planungRepository.listWeeks` en rend quatre) :
+  // une semaine inventée ferait refuser la sonde avant la porte, et ce refus ne prouverait rien.
+  const ZU = { tag: "2026-11-20", monat: "2026-11", woche: "23.11-29.11.26" };   // mois CLOS
+  const OFFEN = { tag: "2026-12-14", monat: "2026-12", woche: "07.12-13.12.26" }; // mois OUVERT
+  const { kraftstoffRepository: kr } = await import("../../../modules/kraftstoff/repository.js");
+  const { materialRepository } = await import("../../../modules/material/repository.js");
+  const { zeitbefundRepository } = await import("../../../modules/zeitbefund/repository.js");
+  const { fuhrparkRepository } = await import("../../../modules/fuhrpark/repository.js");
+  const { durchfuehrungRepository } = await import("../../../modules/durchfuehrung/repository.js");
+  const { bestaetigungRepository } = await import("../../../modules/bestaetigung/repository.js");
+
+  // ---- LA PREUVE DU GESTE, PAS DU NOM ----------------------------------------------------------
+  // 13.10.2026 · LAUF 4, sur la remarque de la coordination : « une garde se surveille par son
+  // GESTE, pas par son nom ». Un relevé qui lit « accepté » ne prouve RIEN : une porte peut
+  // accepter et n'avoir rien écrit (geste rejoué à l'identique, façade, alias), et compter cela
+  // pour un trou dans le verrou serait un faux constat. On photographie donc le DÉPÔT lui-même
+  // avant et après chaque geste, et on rend la liste des clés qui ont bougé. Trois réponses
+  // deviennent distinctes : refusé et rien d'écrit (la garde a mordu), accepté et des clés
+  // changées (le geste est passé pour de bon), accepté et RIEN de changé (on ne peut pas prouver
+  // que la porte a été vue : ce n'est pas un trou, c'est une mesure sans valeur, et elle se dit).
+  const photo = () => Object.fromEntries(Object.entries(MEM).map(([k, v]) => [k, JSON.stringify(v)]));
+  const bewegt = (vor, nach) => [...new Set([...Object.keys(vor), ...Object.keys(nach)])]
+    .filter((k) => vor[k] !== nach[k]).sort();
+  const essai = async (meta, fn) => {
+    const vor = photo();
+    let r;
+    try { await fn(); r = { ergebnis: "accepté", motif: null }; }
+    catch (e) { r = { ergebnis: "refusé", motif: String((e && e.message) || e) }; }
+    const schluessel = bewegt(vor, photo());
+    return { ...meta, ...r, geschrieben: schluessel,
+      beweis: r.ergebnis === "accepté"
+        ? (schluessel.length ? "le geste a écrit" : "ACCEPTÉ SANS ÉCRIRE : la porte n'a pas été prouvée vue")
+        : (schluessel.length ? "REFUSÉ MAIS A ÉCRIT : à instruire" : "la garde a mordu, rien n'est écrit") };
+  };
+
+  const ma = DATENSATZ.mitarbeiter[0];
+  const maName = (W.sd.mitarbeiter.find((x) => x.id === ma.id) || {}).name;
+  const bst = baustelleName(DATENSATZ.baustellen[0].key);
+  const einsatzIm = (monat) => (W.einsaetze || [])
+    .find((e) => String(isoLokal(e.date) || "").slice(0, 7) === monat);
+  const fz = (await fuhrparkRepository.liste())[0];
+  const artikel = ((await materialRepository.uebersicht()).inventar || [])[0];
+
+  // ---- LES NEUF PORTES, CHACUNE JOUÉE DEUX FOIS -----------------------------------------------
+  // Chaque porte est décrite UNE fois et jouée deux fois : le même geste daté dans le mois CLOS,
+  // où la garde doit mordre, puis dans le mois OUVERT, où elle doit laisser passer. C'est le second
+  // essai qui donne sa valeur au premier : un verrou qui refuse tout est aussi faux qu'un verrou
+  // qui n'arrête rien, et seul le refus dans le mois ouvert le révèle.
+  const PFORTEN = [
+    { id: "buero", porte: "bueroRepository.eintragen", was: "un Bürotag rattrapé",
+      spielen: (F) => alsAkteur(AKTEURE.lohn, () => bueroRepository.eintragen({
+        maId: ma.id, datum: F.tag, von: "08:00", bis: "12:00",
+        notiz: `VT2609 Sonde ${F.monat}`, akteur: AKTEURE.lohn.name })) },
+    { id: "zeitbefund", porte: "zeitbefundRepository.istSetzen", was: "l'IST d'une Schicht du mois",
+      // `tag` est une DATE, pas un jeton de semaine : c'est ce que l'écran passe
+      // (`Zeiterfassung.jsx:310`) et c'est cette date que le verrou lit. Passer le jeton le
+      // ferait tronquer à dix caractères, le mois deviendrait illisible et la garde se tairait.
+      spielen: (F, e) => alsAkteur(AKTEURE.einsatzleiter, () => zeitbefundRepository.istSetzen({
+        sid: e.id, tag: isoLokal(e.date), person: { name: e.name },
+        ort: { weekTag: e.weekTag, bi: e.block, d: e.tag, pi: e.pi },
+        von: "06:00", bis: "15:00", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter" })) },
+    { id: "fuhrpark", porte: "fuhrparkRepository.kfzKostenSpeichern", was: "un coût de véhicule daté",
+      spielen: (F) => alsAkteur(AKTEURE.fuhrpark, () => fuhrparkRepository.kfzKostenSpeichern({
+        art: "sonstiges", fahrzeugId: fz.id, bezeichnung: `VT2609 Sonde ${F.monat}`,
+        betrag: 100, datum: F.tag, rolle: "fuhrpark" })) },
+    { id: "material", porte: "materialRepository.verbrauchBuchen", was: "la consommation d'un article sur une Schicht",
+      spielen: (F) => alsAkteur(AKTEURE.material, () => materialRepository.verbrauchBuchen({
+        artikelId: artikel && artikel.id, name: artikel && artikel.name, menge: 1,
+        schicht: { tag: F.tag, baustelle: bst, person: maName },
+        akteur: AKTEURE.material.name, rolle: "material" })) },
+    { id: "kraftstoff", porte: "kraftstoffRepository.tankbelegDirektAnlegen", was: "un justificatif de carburant daté",
+      spielen: (F) => alsAkteur(AKTEURE.lohn, () => kr.tankbelegDirektAnlegen({
+        dateiId: `vt2609-sonde-${F.monat}`, belegBetrag: 90, note: `VT2609 Sonde ${F.monat}`,
+        akteur: AKTEURE.lohn.name, von: F.tag, bis: F.tag, tankstelle: "Shell A5" })) },
+    { id: "durchfuehrung", porte: "durchfuehrungRepository.setzen", was: "constater une Schicht, SANS motif",
+      spielen: (F, e) => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+        tag: e.weekTag, name: e.name, maId: e.maId, schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`,
+        status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
+        schichtDatum: isoLokal(e.date) })) },
+    { id: "durchfuehrungMitGrund", porte: "durchfuehrungRepository.setzen (notiz)",
+      was: "le MÊME constat, avec un rôle permis ET un motif écrit",
+      spielen: (F, e) => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+        tag: e.weekTag, name: e.name, maId: e.maId, schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`,
+        status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
+        schichtDatum: isoLokal(e.date),
+        notiz: "VT2609 Sonde : constat tardif, Nachweis reçu après la clôture" })) },
+    { id: "bestaetigung", porte: "bestaetigungRepository.antwort", was: "confirmer une Schicht",
+      // Le monde a déjà confirmé ses Schichten : on répond l'INVERSE, sinon le geste serait rejoué
+      // à l'identique et n'écrirait rien, et la mesure ne prouverait pas que la porte a été vue.
+      spielen: (F, e) => bestaetigungRepository.antwort({ tag: e.weekTag, name: e.name,
+        schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`, status: "abgelehnt", quelle: "app",
+        grund: "VT2609 Sonde du verrou", alleSchichten: [`b${e.block}:t${e.tag}:p${e.pi}`] }) },
+    { id: "planung", porte: "planungRepository.writeWeek", was: "réécrire une semaine, avec un changement réel",
+      // La semaine est LUE puis modifiée d'un titre : réécrite à l'identique, la porte n'écrirait
+      // rien et « accepté » ne prouverait pas qu'elle a été vue.
+      spielen: async (F) => {
+        const w = await planungRepository.readWeek(F.woche);
+        if (!w || !(w.blocks || []).length) throw new Error(`sonde : aucune semaine ${F.woche} à relire`);
+        const kopie = JSON.parse(JSON.stringify(w));
+        kopie.blocks[0].titles = [`VT2609 Sonde ${F.monat}`, ...(kopie.blocks[0].titles || []).slice(1)];
+        return planungRepository.writeWeek(F.woche, kopie);
+      } },
+  ];
+
+  const out = { _: "Chaque porte qui écrit de l'argent, jouée DEUX fois : le même geste daté dans le mois CLOS (novembre, clos depuis le 03.12) où la garde doit mordre, puis dans le mois OUVERT (décembre) où elle doit laisser passer. Chaque essai rend les clés du dépôt qui ont bougé : « accepté » sans écriture ne prouve pas que la porte a été vue, et ne compte donc pas pour un trou.",
+    geschlossen: ZU, offen: OFFEN, pforten: {} };
+  out.monate = { [ZU.monat]: await abschlussRepository.istGeschlossen(ZU.monat),
+    [OFFEN.monat]: await abschlussRepository.istGeschlossen(OFFEN.monat) };
+  const eZu = einsatzIm(ZU.monat), eOffen = einsatzIm(OFFEN.monat);
+  out.schichten = {
+    [ZU.monat]: eZu ? { datum: isoLokal(eZu.date), name: eZu.name, baustelle: eZu.baustelle } : null,
+    [OFFEN.monat]: eOffen ? { datum: isoLokal(eOffen.date), name: eOffen.name, baustelle: eOffen.baustelle } : null };
+  if (!eZu || !eOffen) throw new Error("sonde : il faut une Schicht réelle dans chaque mois");
+
+  for (const P of PFORTEN) {
+    out.pforten[P.id] = { porte: P.porte, was: P.was,
+      imGeschlossenen: await essai({}, () => P.spielen(ZU, eZu)),
+      imOffenen: await essai({}, () => P.spielen(OFFEN, eOffen)) };
+  }
+
+  // ---- LE JUGEMENT, PORTE PAR PORTE -----------------------------------------------------------
+  // Il ne se déduit pas du seul mois clos : une porte ne « tient » que si elle refuse dans le mois
+  // clos ET laisse passer dans le mois ouvert, écriture prouvée des deux côtés.
+  for (const [, p] of Object.entries(out.pforten)) {
+    const z = p.imGeschlossenen, o2 = p.imOffenen;
+    p.urteil = z.ergebnis === "refusé" && o2.ergebnis === "accepté" && o2.geschrieben.length
+      ? "verriegelt" // la garde mord dans le mois clos et laisse passer dans le mois ouvert
+      : z.ergebnis === "accepté" && z.geschrieben.length
+        ? "ohne Verriegelung" // le geste est passé POUR DE BON dans le mois clos : constat
+        : z.ergebnis === "accepté"
+          ? "nicht beweisbar" // accepté sans rien écrire : la porte n'est pas prouvée vue
+          : "beidseitig abgelehnt"; // refusé des deux côtés : le refus ne dit rien du mois
+  }
+  const par = (u) => Object.entries(out.pforten).filter(([, p]) => p.urteil === u).map(([k]) => k);
+  // La porte de service n'est PAS déduite du résultat : elle est lue dans la règle de l'app
+  // (`durchfuehrung/abschluss.js:132-137`, un rôle permis plus un motif écrit font entrer la
+  // correction comme Nachtrag). La compter parmi les constats serait accuser l'app d'un trou là
+  // où elle a écrit une règle. Les constats sont donc ce qui passe SANS règle qui le prévoie.
+  const DIENST_TUER = ["durchfuehrungMitGrund"];
+  out.klassen = {
+    verriegelt: { was: "refusent dans le mois clos ET laissent passer dans le mois ouvert, écriture prouvée des deux côtés", pforten: par("verriegelt") },
+    dienstTuer: { was: "passent dans le mois clos PARCE QUE l'app le prévoit : rôle permis et motif écrit, la correction entrant comme Nachtrag (durchfuehrung/abschluss.js:132-137). Règle lue, pas déduite.",
+      pforten: DIENST_TUER.filter((k) => par("ohne Verriegelung").includes(k)) },
+    ohneVerriegelung: { was: "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
+      pforten: par("ohne Verriegelung").filter((k) => !DIENST_TUER.includes(k)) },
+    nichtBeweisbar: { was: "acceptent sans rien écrire : la porte n'est pas prouvée vue, et cela ne compte pas pour un trou", pforten: par("nicht beweisbar") },
+    beidseitigAbgelehnt: { was: "refusent AUSSI dans le mois ouvert : leur refus ne prouve rien du verrou du mois", pforten: par("beidseitig abgelehnt") },
+  };
+  out.summe = Object.fromEntries(Object.entries(out.klassen).map(([k, v]) => [k, v.pforten.length]));
+  return out;
 }
 
 /** 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, JOUÉ COMME LE DREHBUCH LE JOUE (16.12).

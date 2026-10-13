@@ -65,7 +65,7 @@ import {
 } from "../registerSpalten.js";
 
 const ts = (iso) => berlinZeit(iso);
-const CHIP = { gruen: "gruen", rot: "rot", ohne: "grau", offen: "grau" };
+const CHIP = { gruen: "gruen", rot: "rot", ohne: "grau", offen: "grau", blockiert: "grau" };
 // Les onze contrôles portent un numéro en tête de colonne : onze noms
 // entiers feraient une table illisible. La légende les nomme sous la table.
 const ZIFFER = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪"];
@@ -88,6 +88,7 @@ function zustandWort(z) {
   if (z === "gruen") return tt("grün");
   if (z === "rot") return tt("rot");
   if (z === "ohne") return tt("ohne Objekt");
+  if (z === "blockiert") return tt("nie gemessen (BLOCKED)");
   return tt("nicht gespielt");
 }
 
@@ -95,6 +96,9 @@ function zustandWort(z) {
 function zustandZusatz(r) {
   if (r.ohneBeleg) return tt("grün ohne Beweis, als rot gezeigt");
   if (r.unbekannt) return tt("Stand unbekannt");
+  // Le motif d'un bloqué vient du joueur : il passe par le filtre du poison,
+  // comme tout texte étranger, et jamais réécrit.
+  if (r.z === "blockiert" && r.grund) return fremdText(r.grund);
   return "";
 }
 
@@ -118,6 +122,12 @@ function gespieltText(c) {
     if (r.ohneBeleg) return zustandZusatz(r);
     const b = (c && c.beweis) || {};
     return [fremdText(b.statut) || tt("Status fehlt"), fremdText(b.grund), fremdText(beweisLang(b))].filter(Boolean).join(" · ");
+  }
+  if (r.z === "blockiert") {
+    // Un bloqué dit POURQUOI, et où le joueur l'a écrit : sans cela, le
+    // master lirait un gris muet et ne saurait pas quoi semer.
+    const b = (c && c.beweis) || {};
+    return [fremdText(b.statut), fremdText(b.grund), fremdText(beweisLang(b))].filter(Boolean).join(" · ");
   }
   // Non joué : l'état est déjà dit à côté ; seul un état inconnu ajoute un mot.
   return zustandZusatz(r);
@@ -145,6 +155,11 @@ function SpaltenZaehler({ spalte, z, quelle }) {
       <span><b>{spaltenName(spalte)}</b></span>
       <span>{SYMBOL.gruen} {tt("grün")}: <b>{z.gruen}</b></span>
       <span>{SYMBOL.rot} {tt("rot")}: <b>{z.rot}</b></span>
+      {/* 13.10.2026 — le quatrième état se montre TOUJOURS, même à zéro : un
+          bloqué compté dans les non joués faisait croire la campagne en
+          retard, et un bloqué compté en rouge accusait l'app. */}
+      <span title={tt("Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.")}>
+        {SYMBOL.blockiert} {tt("nie gemessen (BLOCKED)")}: <b>{z.blockiert || 0}</b></span>
       <span>{SYMBOL.offen} {tt("nicht gespielt")}: <b>{z.offen}</b></span>
       <span className="fns">{tt("Beweisdateien")}: {bekannt ? quelle.dateien.length : tt("unbekannt")}</span>
       {bekannt && quelle.unlesbar > 0
@@ -291,7 +306,7 @@ export function GateSweep({ gate = GATE, start = {} }) {
         {K.map((k, i) => <span key={k} className="dg-kat">{ZIFFER[i]} {k}</span>)}
       </div>
       <div className="dg-kats">
-        {["gruen", "rot", "ohne", "offen"].map((z) => <span key={z} className="dg-kat">{SYMBOL[z]} {zustandWort(z)}</span>)}
+        {["gruen", "rot", "blockiert", "ohne", "offen"].map((z) => <span key={z} className="dg-kat">{SYMBOL[z]} {zustandWort(z)}</span>)}
       </div>
       <div className="hint">{tt("Ein Grün ohne Beweis wird als Rot gezeigt. Ein Tor, das der LAUF 4 noch nicht gespielt hat, steht auf « nicht gespielt », nie auf grün.")}</div>
       <div className="hint">{tt("Zeile anklicken zeigt für jede Kontrolle die drei Spalten und ihre Beweise.")}</div>

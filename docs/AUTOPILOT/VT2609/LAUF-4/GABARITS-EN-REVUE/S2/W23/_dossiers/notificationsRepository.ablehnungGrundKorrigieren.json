@@ -1,0 +1,137 @@
+{
+ "tor": "notificationsRepository.ablehnungGrundKorrigieren",
+ "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1407)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "who": 6,
+  "id": 6,
+  "neuerGrund": 6,
+  "grund": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: Glocke",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "einsatzleiter: Glocke"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m03"
+  },
+  "eingabe": {
+   "who": {
+    "art": "ma",
+    "id": "m03"
+   },
+   "id": "schicht-zuweisung:m03:30.11-06.12.26:2:0",
+   "neuerGrund": "Arzttermin am 30.11. morgens",
+   "grund": "LAUF 4, essai : motif de refus mal copié"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : la phrase d'un refus (ag) dans l'espace de statut du destinataire, avec ligne notification_ablehnung_grund_korrigiert (ancienne et nouvelle phrase) ; le refus lui-même reste un fait daté (notificationsRepository.ablehnungGrundKorrigieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|mitarbeiter|ohne-grund|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "neuerGrund",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-11-30|mitarbeiter|passage|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "neuerGrund",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|falscher-akteur|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "neuerGrund",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-11-30|mitarbeiter|veraltet|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "neuerGrund",
+    "grund",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "neuerGrund",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "neuerGrund",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

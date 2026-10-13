@@ -6,14 +6,19 @@
 //  POSÉE, jamais espérée. Ce banc ne mesure donc rien de lui-même : il est le
 //  bras du joueur, appelé un jour à la fois.
 //
-//  CE QU'IL JOUE, ET CE QU'IL NE JOUE PAS. Le thermomètre d'entrée est le juge
-//  de K9 (`scripts/v10/lauf4/ecran/pruefen.mjs`), celui-là même que le tableau
-//  des jouables de F2 fait tourner (`scripts/v10/lauf4/joubar.mjs`) : un geste
-//  que le Drehbuch écarte (`ecran.spielbar === false`) n'est pas joué et dit
-//  SON motif ; un geste que le juge déclare fautif n'est pas joué et dit la
-//  CAUSE du juge, dans le mot stable que le tableau compte (`ursacheVon`). Le
-//  banc ne juge pas de nouveau ce que K9 a jugé, et il ne rejoue pas un geste
-//  que les lots de conversion doivent d'abord écrire.
+//  CE QU'IL JOUE, ET CE QU'IL NE JOUE PAS (corrigé le 12.10.2026 au soir).
+//  LE BANC A SA PROPRE DÉCLARATION, et c'est `banc.spielbar`. Jusqu'ici ce
+//  joueur filtrait avec le juge de l'ÉCRAN (`pruefeGesteAmSchirm`, celui du
+//  tableau des jouables de F2) : il ne jouait donc que 2 256 gestes sur 7 236,
+//  et 5 175 n'avaient AUCUNE ligne au banc, ce que K3 a vu en relisant les 28
+//  VERGLEICH. C'était une faute de raisonnement de ma part : les causes du
+//  juge d'écran (« aucune recette », « essai interdit sans ancre », « schirm
+//  illisible ») parlent de l'ÉCRAN, de sa recette et de son ancre ; le banc,
+//  lui, n'a besoin ni de recette ni d'ancre, il a besoin d'une porte et d'un
+//  monde. Le filtre est donc `banc.spielbar !== false` : 6 752 gestes, les 484
+//  autres étant ceux que le Drehbuch déclare lui-même injouables ici, avec
+//  LEUR motif. Le verdict du juge d'écran reste rendu dans le tableau du jour,
+//  comme information pour la phase F, jamais comme filtre du banc.
 //
 //  CE QU'IL REND. Les preuves du jour (BEWEIS-BANC-<jour>.jsonl,
 //  SCHNAPPSCHUSS-BANC-<jour>.json) sous `docs/AUTOPILOT/VT2609/LAUF-4/`, le
@@ -31,7 +36,7 @@
 // ============================================================
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import process from "node:process";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { liesDrehbuch, DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ordneTag } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
@@ -45,6 +50,55 @@ const JOUR = process.env.K2_JOUR || null;
 const AUS = process.env.K2_AUS || LAUF4_DIR;
 const VEILLE = process.env.K2_VEILLE || null;
 const TABELLEN = join(LAUF4_DIR, "RAPPORTS", "JOURS-BANC");
+// ------------------------------------------------------------
+//  UN INSTRUMENT NON NEUTRE INTERDIT LA CONCURRENCE (13.10.2026)
+// ------------------------------------------------------------
+//  Loi tirée d'un dégât payé par Quittance cette nuit, et qui me visait
+//  ensuite : elle a cru sa course perdue (log vide, HEAD qui semblait
+//  ailleurs) et l'a relancée. LA PREMIÈRE TOURNAIT ENCORE. Deux suites sur le
+//  même arbre ont réécrit les mêmes instantanés versionnés en même temps, et
+//  son verdict est à jeter, pas à nuancer : elle ne peut plus distinguer ce qui
+//  vient du socle de ce qui vient de sa propre concurrence. La durée l'a
+//  trahie, 1 754 s au lieu de 790.
+//
+//  CE BANC EST EXACTEMENT LE CAS DE LA LOI : il écrit BEWEIS-BANC,
+//  SCHNAPPSCHUSS et VERGLEICH dans l'arbre qu'il mesure. Vérifier « l'arbre est
+//  propre au départ » ne protège de RIEN si une seconde course démarre après.
+//  Il manquait le contrôle de la CONCURRENCE, pas celui de la propreté.
+//
+//  LE VERROU dit aussi la deuxième moitié de la leçon : un log vide ne prouve
+//  pas une course morte. Un verrou dont le processus VIT refuse le départ et
+//  NOMME le coureur en place ; un verrou dont le processus est mort est repris
+//  avec son âge, pour qu'on sache ce qu'on écrase. C'est la différence entre
+//  « je crois que c'est fini » et « je l'ai prouvé ».
+const VERROU = join(LAUF4_DIR, "RAPPORTS", "JOURS-BANC", "_coureur.json");
+
+function vivant(pid) {
+  if (!pid) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return e && e.code === "EPERM"; }
+}
+
+function verrouNehmen(jour) {
+  if (existsSync(VERROU)) {
+    let alt;
+    try { alt = JSON.parse(readFileSync(VERROU, "utf8")); } catch { alt = null; }
+    if (alt && vivant(alt.pid)) {
+      throw new Error(`UN COUREUR TOURNE DÉJÀ dans cet arbre : pid ${alt.pid}, jour ${alt.jour}, parti à ${alt.seit}.`
+        + ` Ce banc écrit dans l'arbre qu'il mesure, donc deux courses se corrompent l'une l'autre.`
+        + ` Attends-la, ou prouve qu'elle est morte (un log vide ne le prouve pas) avant de reprendre ce verrou.`);
+    }
+    if (alt) console.warn(`[banc] verrou repris : le coureur pid ${alt.pid} (jour ${alt.jour}, parti à ${alt.seit}) ne vit plus.`);
+  }
+  writeFileSync(VERROU, JSON.stringify({ pid: process.pid, jour, seit: new Date().toISOString() }, null, 2) + "\n");
+}
+
+function verrouLassen() {
+  try {
+    const a = JSON.parse(readFileSync(VERROU, "utf8"));
+    if (a && a.pid === process.pid) rmSync(VERROU, { force: true });
+  } catch { /* pas de verrou à nous : rien à rendre */ }
+}
+
 /** Un fichier d'écran vide : sans lui le comparateur chercherait BEWEIS-<jour>.jsonl. */
 const OHNE_ECRAN = join(TABELLEN, "_sans-ecran.jsonl");
 
@@ -56,6 +110,8 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
     // l'heure de chaque geste (leçon R17 : jamais espérée).
     vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] });
     mkdirSync(TABELLEN, { recursive: true });
+    // AVANT TOUT : qu'aucun autre coureur ne tourne dans cet arbre.
+    verrouNehmen(JOUR);
     if (!existsSync(OHNE_ECRAN)) writeFileSync(OHNE_ECRAN, "");
 
     // ① LE TRI, par le juge de K9 et par lui seul.
@@ -63,16 +119,18 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
     const { plan, fehler: ordnung } = ordneTag(gesten, JOUR);
     const inventar = inventarLesen();
     const katalog = katalogLesen().rezepte;
-    tri = { spielbar: [], ausgeschlossen: [], fehlerhaft: [], ordnung };
+    tri = { spielbar: [], ausgeschlossen: [], ordnung, schirm: { spielbar: 0, ausgeschlossen: 0, fehlerhaft: 0, ursachen: {} } };
     for (const g of plan) {
-      if (g.ecran && g.ecran.spielbar === false) {
-        tri.ausgeschlossen.push({ id: g.id, tor: g.tor || null, motif: (g.ecran && g.ecran.motif) || null });
-        continue;
-      }
+      // ① LE FILTRE DU BANC : sa propre déclaration, et rien d'autre.
+      if (g.banc && g.banc.spielbar === false) {
+        tri.ausgeschlossen.push({ id: g.id, tor: g.tor || null, motif: (g.banc && g.banc.motif) || null });
+      } else tri.spielbar.push(g);
+      // ② LE VERDICT DU JUGE D'ÉCRAN, rendu comme information de la phase F.
+      if (g.ecran && g.ecran.spielbar === false) { tri.schirm.ausgeschlossen++; continue; }
       const f = pruefeGesteAmSchirm(g, { inventar, katalog });
-      if (!f.length) { tri.spielbar.push(g); continue; }
-      tri.fehlerhaft.push({ id: g.id, tor: g.tor || null, quelle: g.quelle,
-        ursachen: [...new Set(f.map(ursacheVon))], erste: f[0] });
+      if (!f.length) { tri.schirm.spielbar++; continue; }
+      tri.schirm.fehlerhaft++;
+      for (const u of new Set(f.map(ursacheVon))) tri.schirm.ursachen[u] = (tri.schirm.ursachen[u] || 0) + 1;
     }
 
     // ② LE JEU, sur les jouables seulement, depuis l'instantané de la veille.
@@ -97,7 +155,7 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
     v = vergleichLaufen({ tag: JOUR, drehbuch: DREHBUCH_DIR, aus: AUS,
       banc: beweisDatei(AUS, JOUR), ecran: OHNE_ECRAN }).v;
   }, 1800000);
-  afterAll(() => vi.useRealTimers());
+  afterAll(() => { vi.useRealTimers(); verrouLassen(); });
 
   it("le jour est joué, ses preuves écrites, et son tableau rendu", () => {
     expect(R.zeilen).toHaveLength(tri.spielbar.length);
@@ -117,20 +175,20 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
     const tabelle = {
       tag: JOUR, kopf: process.env.K2_KOPF || null, gemessenAm: new Date().toISOString(),
       herkunft: R.herkunft,
-      joubar: { gesamt: tri.spielbar.length + tri.ausgeschlossen.length + tri.fehlerhaft.length,
+      // Le compte du BANC (ce qui a été joué) et, à côté, celui du juge
+      // d'ÉCRAN (ce que la phase F pourra jouer) : deux mesures, jamais
+      // confondues.
+      banc: { gesamt: tri.spielbar.length + tri.ausgeschlossen.length,
         spielbar: tri.spielbar.length, ausgeschlossen: tri.ausgeschlossen.length,
-        fehlerhaft: tri.fehlerhaft.length, ordnung: tri.ordnung.length },
+        ordnung: tri.ordnung.length },
+      schirm: tri.schirm,
       gespielt: R.zeilen.length, summe: R.summe, dauer: R.dauer,
       klassen: parKlasse,
       ecarts,
-      // Les injouables, avec LEUR cause, groupée (le détail est dans le tableau de F2).
+      // Les gestes que le Drehbuch déclare injouables AU BANC, avec leur motif.
       injouables: {
         ausgeschlossen: tri.ausgeschlossen.length,
-        fehlerhaft: tri.fehlerhaft.reduce((o, x) => {
-          for (const u of x.ursachen) o[u] = (o[u] || 0) + 1;
-          return o;
-        }, {}),
-        beispiele: tri.fehlerhaft.slice(0, 5).map((x) => ({ id: x.id, erste: x.erste })),
+        beispiele: tri.ausgeschlossen.slice(0, 5),
       },
       vergleich: v.summe || null,
     };
@@ -147,14 +205,14 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
       gruppen.get(k).push(e.id);
     }
     const l = [];
-    l.push(`### ${JOUR} · joués ${R.zeilen.length} · verts ${R.summe.PASS || 0} · écarts ${ecarts.length} (${gruppen.size} causes) · injouables ${tri.ausgeschlossen.length + tri.fehlerhaft.length} · ${R.dauer.gesamt_ms} ms`);
+    l.push(`### ${JOUR} · joués ${R.zeilen.length} · verts ${R.summe.PASS || 0} · écarts ${ecarts.length} (${gruppen.size} causes) · injouables au banc ${tri.ausgeschlossen.length} · ${R.dauer.gesamt_ms} ms`);
     l.push(`    départ ${R.herkunft} · verdicts ${JSON.stringify(R.summe)} · classes ${JSON.stringify(parKlasse)}`);
     for (const [k, ids] of [...gruppen.entries()].sort((a, b) => b[1].length - a[1].length)) {
       const [klasse, tor, motif] = k.split("|");
       l.push(`    ${String(ids.length).padStart(3)} × [${klasse}] ${tor} · ${motif}`);
       l.push(`        ex: ${ids[0]}`);
     }
-    l.push(`    injouables : écartés ${tri.ausgeschlossen.length}, fautifs ${tri.fehlerhaft.length} (${Object.entries(tabelle.injouables.fehlerhaft).map(([k, n]) => `${k} ${n}`).join(", ") || "aucun"})`);
+    l.push(`    juge d'écran (information) : jouables ${tri.schirm.spielbar}, écartés ${tri.schirm.ausgeschlossen}, fautifs ${tri.schirm.fehlerhaft}`);
     console.log(l.join("\n"));
   });
 });

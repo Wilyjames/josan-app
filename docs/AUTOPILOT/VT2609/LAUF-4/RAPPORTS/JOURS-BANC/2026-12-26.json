@@ -1,23 +1,28 @@
 {
   "tag": "2026-12-26",
-  "kopf": "e3ae3658c",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-26T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-25.json (veille nommée : le calendrier n'en a pas)",
-  "joubar": {
+  "banc": {
     "gesamt": 1,
     "spielbar": 1,
     "ausgeschlossen": 0,
-    "fehlerhaft": 0,
     "ordnung": 0
+  },
+  "schirm": {
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
   "gespielt": 1,
   "summe": {
     "MONDE": 1
   },
   "dauer": {
-    "aufbau_ms": 109,
-    "gesten_ms": 90,
-    "gesamt_ms": 199
+    "aufbau_ms": 237,
+    "gesten_ms": 133,
+    "gesamt_ms": 370
   },
   "klassen": {
     "MONDE": 1
@@ -28,12 +33,11 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie »"
+      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
     }
   ],
   "injouables": {
     "ausgeschlossen": 0,
-    "fehlerhaft": {},
     "beispiele": []
   },
   "vergleich": {

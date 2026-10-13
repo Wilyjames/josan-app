@@ -23,8 +23,9 @@
 //  Ce module est pur : il vérifie les pas, résout les valeurs, et dit ce que
 //  le jeu à blanc a le droit de toucher. Le jeu lui-même est dans spielen.mjs.
 // ============================================================
+import { blinderBefehl } from "./befehle.mjs";
 
-export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "taste", "bestaetige", "warte", "lies"]);
+export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
 
 const artVon = (s) => SCHRITT_ARTEN.find((a) => s && Object.prototype.hasOwnProperty.call(s, a)) || null;
 export { artVon as schrittArt };
@@ -62,7 +63,10 @@ export function schritteAufloesen(schritte, eingabe) {
     const art = artVon(s);
     const out = { ...s };
     if (art && typeof s[art] === "string") out[art] = wertAufloesen(s[art], eingabe);
-    for (const k of ["wert", "text"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
+    // `zustand` se résout comme le reste depuis le 12.10 au soir : le même
+    // gabarit sert alors au retrait (case cochée avant le clic) et à la rendue
+    // (décochée), avec `{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`.
+    for (const k of ["wert", "text", "zustand", "name", "typ"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
     return out;
   });
 }
@@ -86,12 +90,27 @@ export function schritteFuer(g, katalog = null, suche = null) {
 }
 
 /** Les fautes des pas (vide = jouables). */
-export function pruefeSchritte(schritte) {
+export function pruefeSchritte(schritte, eingabe = undefined) {
   const f = [];
   (schritte || []).forEach((s, i) => {
     const art = artVon(s);
     if (!art) { f.push(`pas ${i} : sorte inconnue (${Object.keys(s || {}).join(",") || "vide"})`); return; }
-    if (["klick", "doppelklick", "fuelle", "waehle", "warte", "lies"].includes(art) && !String(s[art] || "").trim()) f.push(`pas ${i} : ${art} sans ancre`);
+    // LES CHEMINS CITÉS, quand on nous donne `eingabe` : un `${eingabe.x}` qui
+    // ne se lit pas ne devient jamais du vide, et la faute se dit AVANT le
+    // premier clic plutôt qu'en levant au milieu du geste.
+    if (eingabe !== undefined) {
+      for (const k of [art, "wert", "text", "zustand", "name", "typ"]) {
+        if (!zitiertePfade(s[k]).length) continue;
+        // ON RÉSOUT LA VALEUR TELLE QU'ELLE EST ÉCRITE, et non une forme
+        // reconstruite : c'est exactement ce que le joueur fera, donc le juge
+        // ne peut plus dire vert là où le jeu lèvera. Les deux formes passent
+        // par ici, celle-ci et l'accoladée.
+        try { wertAufloesen(s[k], eingabe); }
+        catch (e) { f.push(`pas ${i} : ${k} cite ${String(e.message).replace(/^valeur introuvable : /, "")}, que le geste ne porte pas`); }
+      }
+    }
+    if (["klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "warte", "lies"].includes(art) && !String(s[art] || "").trim()) f.push(`pas ${i} : ${art} sans ancre`);
+    if (art === "lade" && !String(s.name || "").trim()) f.push(`pas ${i} : lade sans name (le nom du fichier déposé)`);
     if (art === "fuelle" && s.wert === undefined) f.push(`pas ${i} : fuelle sans wert`);
     if (art === "waehle" && s.text === undefined && s.rang === undefined && s.wert === undefined) f.push(`pas ${i} : waehle sans text, rang ni wert`);
     if (art === "geh" && !s.geh) f.push(`pas ${i} : geh sans écran`);
@@ -102,26 +121,149 @@ export function pruefeSchritte(schritte) {
 /** Un pas qui agit sur l'app (et ne se joue donc jamais à blanc). */
 export function schreibt(s) {
   const art = artVon(s);
+  // UNE COMMANDE SANS QUESTION ÉCRIT, MÊME MARQUÉE `nav`. C'est l'app qui dit
+  // ce qu'un clic fait (`braucht` nul : `onBefehl` au premier clic,
+  // befehle.mjs), pas l'étiquette du pas. Sans cette ligne, un `nav: true`
+  // posé par mégarde ferait écrire le jeu à blanc, qui ne doit RIEN toucher.
+  // Le juge nomme la même faute du côté du Drehbuch (pruefen.mjs) : ici on
+  // protège la base, là-bas on fait corriger le geste.
+  if ((art === "klick" || art === "doppelklick") && blinderBefehl(s[art])) return true;
   if (art === "klick") return !s.nav;
-  return ["doppelklick", "fuelle", "waehle", "taste", "bestaetige"].includes(art);
+  return ["doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige"].includes(art);
+}
+
+/**
+ * LES PAS QUI JOUENT UNE COMMANDE SANS QUESTION. L'app déclare que `braucht`
+ * nul écrit au premier clic, sans champ ni « Bestätigen » (befehle.mjs) : un
+ * tel pas est un GESTE, jamais un constat, et le geste qui le porte doit
+ * nommer sa porte. Calculé depuis la table de l'app, pas appris par cœur.
+ * `nav` EST GARDÉ, et c'est le cas le plus grave : `schreibt` tient un clic
+ * marqué `nav` pour une navigation, donc le JEU À BLANC le joue. Un `nav`
+ * sur une commande sans question ferait écrire une répétition qui ne doit
+ * rien toucher. Le pas est rendu avec son `nav`, et le juge le nomme à part.
+ * Rend [{ i, art, anker, nav, befehl }]. PURE.
+ */
+export function blindeSchritte(schritte) {
+  const treffer = [];
+  (schritte || []).forEach((s, i) => {
+    const art = artVon(s);
+    if (art !== "klick" && art !== "doppelklick") return;
+    const b = blinderBefehl(s[art]);
+    if (b) treffer.push({ i, art, anker: String(s[art]), nav: !!s.nav, befehl: b });
+  });
+  return treffer;
 }
 
 /** « $eingabe.a.b » → la valeur dans `eingabe` ; toute autre valeur telle quelle. */
-export function wertAufloesen(v, eingabe) {
-  if (typeof v !== "string" || !v.startsWith("$eingabe.")) return v;
+// « ${eingabe.chemin} » : la forme interpolée, à l'intérieur d'une chaîne. Deux
+// constantes, parce que `test` veut une expression sans drapeau global (sinon
+// elle garde un `lastIndex` entre deux appels) et `matchAll` en exige un.
+const INTERPOL = /\$\{eingabe\.([A-Za-z0-9_$.]+)\}/;
+const INTERPOL_ALLE = /\$\{eingabe\.([A-Za-z0-9_$.]+)\}/g;
+
+/** Un chemin « a.b.c » lu dans `eingabe`, ou la faute nommée. */
+function pfadLesen(pfad, eingabe, ganz) {
   let x = eingabe;
-  for (const k of v.slice("$eingabe.".length).split(".")) {
-    if (x == null || !(k in Object(x))) throw new Error(`valeur introuvable : ${v}`);
+  for (const k of String(pfad).split(".")) {
+    if (x == null || !(k in Object(x))) throw new Error(`valeur introuvable : ${ganz}`);
     x = x[k];
   }
   return x;
 }
 
-/** L'ancre de l'action d'un geste : celle du dernier pas qui agit, sinon la première de rezept.anker. */
-export function aktionsAnker(g) {
-  const s = schritteVon(g) || [];
-  for (let i = s.length - 1; i >= 0; i--) if (schreibt(s[i]) && s[i][artVon(s[i])] && typeof s[i][artVon(s[i])] === "string") return s[i][artVon(s[i])];
-  return (g && g.rezept && Array.isArray(g.rezept.anker) && g.rezept.anker[0]) || null;
+/**
+ * Les chemins qu'une valeur CITE, dans l'ordre, et pour LES DEUX FORMES.
+ *
+ * DÉFAUT MESURÉ PAR CET LE 13.10, et c'était le pire genre : cette fonction
+ * ne connaissait que la forme accoladée `${eingabe.x}`. La forme ENTIÈRE
+ * `$eingabe.x`, que `wertAufloesen` résout vingt lignes plus bas dans ce même
+ * fichier, n'était donc citée par personne. Conséquence : `pruefeSchritte` et
+ * `fehlendeWerte` (rezepte.mjs) prenaient la présence d'une forme qu'ils ne
+ * connaissaient pas pour l'absence de problème, et un geste dont la variante
+ * ne porte pas la clef était compté JOUABLE puis levait « valeur introuvable »
+ * au jeu. Un faux vert est pire qu'un rouge : personne ne va vérifier un vert.
+ *
+ * Le périmètre, et non la ligne : les deux appelants de cette fonction
+ * (`pruefeSchritte` ici, `fehlendeWerte` dans rezepte.mjs) sont réparés par
+ * cette seule définition, parce que tous deux passaient par elle.
+ */
+export const zitiertePfade = (v) => {
+  if (typeof v !== "string") return [];
+  if (v.startsWith("$eingabe.") && !INTERPOL.test(v)) return [v.slice("$eingabe.".length)];
+  return [...v.matchAll(INTERPOL_ALLE)].map((m) => m[1]);
+};
+
+/**
+ * Une valeur du DSL, résolue dans `eingabe`. DEUX FORMES, et la seconde a été
+ * ajoutée le 12.10 au soir sur la mesure de CET (15 portes sondées, 13
+ * bloquées par la STRUCTURE et non par les ancres) :
+ *
+ *   « $eingabe.chemin »                   la chaîne ENTIÈRE vaut la valeur, et
+ *                                         la valeur garde son type (un nombre
+ *                                         reste un nombre) ;
+ *   « …${eingabe.chemin}… »               INTERPOLÉE dans la chaîne, parce que
+ *                                         les lignes d'une liste se visent par
+ *                                         un sélecteur composé :
+ *                                         `[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]`
+ *                                         (WoerterbuchSchirm.jsx:56-64),
+ *                                         `mlv-storno-${eingabe.id}`
+ *                                         (MaterialLageVerbrauch.jsx:421-437).
+ *
+ * Un chemin cité qui n'existe pas ne devient JAMAIS du vide : la faute est
+ * nommée, et `pruefeSchritte` la rend sans jouer (une ancre à trou cliquerait
+ * la mauvaise ligne, ou rien, et appellerait ça un vert).
+ */
+export function wertAufloesen(v, eingabe) {
+  if (typeof v !== "string") return v;
+  if (v.startsWith("$eingabe.") && !INTERPOL.test(v)) return pfadLesen(v.slice("$eingabe.".length), eingabe, v);
+  if (!INTERPOL.test(v)) return v;
+  return v.replace(INTERPOL_ALLE, (_, pfad) => {
+    const x = pfadLesen(pfad, eingabe, `\${eingabe.${pfad}}`);
+    if (x === null || x === undefined) throw new Error(`valeur introuvable : \${eingabe.${pfad}}`);
+    return String(x);
+  });
+}
+
+/** L'ancre de l'action, dans une liste de pas : celle du DERNIER pas qui agit. */
+function ankerAusSchritten(s) {
+  for (let i = (s || []).length - 1; i >= 0; i--) {
+    const x = s[i];
+    if (schreibt(x) && x[artVon(x)] && typeof x[artVon(x)] === "string") return x[artVon(x)];
+  }
+  return null;
+}
+
+/**
+ * L'ancre de l'action d'un geste : celle du dernier pas qui agit, sinon la
+ * première de `rezept.anker`, SINON CELLE DU GABARIT DE SA FAMILLE ou de sa
+ * porte (`ecran/rezepte/`, apparié par `rezepte.mjs`).
+ *
+ * Le dernier chemin a été ajouté le 12.10 au soir, à la demande de la phase F.
+ * Il n'ajoute aucune devinette : un gabarit qui déclare une porte dans son
+ * champ `toren` DIT que ses pas la jouent, et `rezeptFuerGeste` refuse déjà
+ * d'apparier quand deux gabarits se disputent une porte. Un essai interdit
+ * engendré hérite donc de l'ancre du gabarit, au lieu de rester « sans ancre
+ * d'action » parce que le générateur ne la lui a pas recopiée.
+ *
+ * `katalog` et `suche` sont injectés pour que la fonction reste pure : sans
+ * eux, elle se comporte comme avant.
+ */
+export function aktionsAnker(g, katalog = null, suche = null) {
+  const roh = ankerAusSchritten(schritteVon(g))
+    || ((g && g.rezept && Array.isArray(g.rezept.anker) && g.rezept.anker[0]) || null)
+    || (() => {
+      const treffer = katalog && suche ? suche(g, katalog) : null;
+      if (!treffer || !treffer.rezept) return null;
+      return ankerAusSchritten(treffer.rezept.schritte)
+        || (Array.isArray(treffer.rezept.anker) && treffer.rezept.anker[0]) || null;
+    })();
+  if (!roh) return null;
+  // RÉSOLUE, pas rendue telle quelle : l'essai interdit vise cette ancre
+  // directement (`verbotSpielen`), sans passer par `schritteAufloesen`, donc
+  // un `${eingabe.id}` non résolu ferait chercher un littéral dans la page.
+  // Un chemin cité qui manque LÈVE : l'appelant le nomme, il ne clique pas à
+  // côté (`wertAufloesen` dit lequel).
+  return wertAufloesen(roh, (g && g.eingabe) || {});
 }
 
 /**
@@ -130,7 +272,21 @@ export function aktionsAnker(g) {
  */
 export function mitDoppelklick(schritte) {
   const s = (schritte || []).map((x) => ({ ...x }));
-  for (let i = s.length - 1; i >= 0; i--) if (artVon(s[i]) === "klick" && !s[i].nav) { s[i] = { doppelklick: s[i].klick }; break; }
+  for (let i = s.length - 1; i >= 0; i--) {
+    if (artVon(s[i]) !== "klick" || s[i].nav) continue;
+    // UNE BOÎTE DE QUESTION CHANGE LE SENS DE « DEUX FOIS ». Quand une
+    // confirmation suit ce clic, un vrai double clic enverrait son second clic
+    // sur le voile de la boîte, et ce voile l'ANNULE (`.modal-bg` rend
+    // `onAbbrechen` quand la cible est lui-même, `Bestaetigen.jsx:76-77`) : le
+    // geste se terminerait par une annulation, et on appellerait ça un double
+    // clic joué. Le « deux fois » se joue donc en REJOUANT le clic et sa
+    // confirmation, ce qui est d'ailleurs ce que le contrôle veut savoir : une
+    // seconde demande, confirmée, double-t-elle le fait ?
+    const danach = s.slice(i + 1);
+    if (danach.some((x) => artVon(x) === "bestaetige")) return [...s, ...s.slice(i).map((x) => ({ ...x }))];
+    s[i] = { doppelklick: s[i].klick };
+    return s;
+  }
   return s;
 }
 
@@ -180,6 +336,32 @@ export function nurTrockenSpielbar(g, katalog = null, suche = null) {
   if (g.erwartet && g.erwartet.ergebnis === "refus") return false;
   if (schritteFuer(g, katalog, suche)) return false;
   return !!trockenSchritte(g);
+}
+
+/**
+ * CE QU'UN GESTE FAIT D'UNE COMMANDE SANS QUESTION, en deux comptes séparés,
+ * parce qu'ils ne se corrigent pas de la même façon :
+ *   · `gespielt` : les pas qui la cliquent pour de bon. Le geste doit nommer
+ *     sa porte, et le juge le lui dit (pruefen.mjs) ;
+ *   · `versucht` : l'essai interdit qui la VISE. Celui-là est légitime, c'est
+ *     tout le sujet de l'essai, mais il se déclare : si l'app laisse passer,
+ *     le clic écrit SANS confirmation à annuler, et l'app ne grise le bouton
+ *     que pour une commande sans question (`gesperrt = !offenbar && !!grund`,
+ *     AufgabePanel.jsx:249). Le BEWEIS le dit au lieu de le taire.
+ * PURE.
+ */
+export function blindeLast(g, katalog = null, suche = null) {
+  const gefunden = schritteFuer(g, katalog, suche);
+  const schritte = gefunden && !gefunden.fehlt.length ? gefunden.schritte : schritteVon(g);
+  const gespielt = blindeSchritte(schritte || []);
+  let versucht = null;
+  if (g && g.erwartet && g.erwartet.ergebnis === "refus") {
+    let anker = null;
+    try { anker = aktionsAnker(g, katalog, suche); } catch { anker = null; }
+    const b = blinderBefehl(anker);
+    if (b) versucht = { anker: String(anker), befehl: b };
+  }
+  return { gespielt, versucht };
 }
 
 /**

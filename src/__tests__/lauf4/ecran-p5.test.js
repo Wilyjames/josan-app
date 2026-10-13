@@ -22,10 +22,27 @@ const GESTE = {
 const fautes = (leser) => pruefeGesteAmSchirm({ ...GESTE, lesen: [leser] }).join(" | ");
 
 describe("LAUF 4 · K9 · les écrans P5 et leur porte", () => {
-  it("① l'app nomme la porte de ses 52 écrans P5 : une vue hôte et des ancres", () => {
+  it("① l'app nomme la porte de CHACUN de ses écrans P5 : une vue hôte et des ancres", () => {
+    // LE NOMBRE EST À L'APP, PAS À MOI, et recopier le compte faisait rougir
+    // ce banc pour un écran de plus, c'est-à-dire pour une bonne nouvelle. Ce
+    // qui doit tenir est que la table des portes COUVRE l'inventaire.
+    //
+    // ET LES DEUX NE SE SUIVENT PAS : le registre de l'app
+    // (`src/diagnose/schirme-nach-abbildung.json`) déclare 53 écrans P5 au
+    // train 10, l'inventaire (`APP-STRUKTUR-LAUF-4.json`, rejoué par K11 au
+    // train 3) en porte 52. Le manquant est `bericht-eingang`
+    // (`BerichtEingang.jsx`, registre l. 508). L'inventaire est donc en
+    // retard sur l'app, et ce n'est pas un fichier de ce lot : le banc tient
+    // le SENS de l'écart (le registre peut être en avance, jamais en retard)
+    // et nomme ce qui manque, au lieu de recopier deux nombres.
     const tueren = p5TuerenLesen();
-    expect(tueren.size).toBe(52);
-    expect(inv.p5.size).toBe(52);
+    expect([...inv.p5].filter((id) => !tueren.has(id))).toEqual([]);
+    expect([...tueren.keys()].filter((id) => !inv.p5.has(id))).toEqual(["bericht-eingang"]);
+    expect(inv.p5.size).toBeGreaterThan(50);
+    // le joueur le traite quand même comme un P5, parce que `istP5` consulte
+    // aussi la table des portes : un écran que l'app déclare n'est pas perdu
+    // par un inventaire en retard
+    expect(istP5("bericht-eingang", inv)).toBe(true);
     const zeit = tueren.get("zeiterfassung");
     expect(zeit[0]).toMatchObject({ sicht: "durchfuehrung", anker: expect.arrayContaining(["df-volet-zeit"]) });
     expect(zeit.length).toBeGreaterThan(1);                       // plusieurs portes : la première, et on le dit

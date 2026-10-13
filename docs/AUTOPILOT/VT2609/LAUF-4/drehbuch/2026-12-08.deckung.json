@@ -294,6 +294,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
    "tor": "materialRepository.uebergabeBestaetigen",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -585,6 +586,39 @@
    }
   },
   {
+   "id": "2026-12-08|k10-einsatzleiter-nichtgetragen-iv-r2#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T11:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:iv-r2",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:U|import-vorschau|iv-r2",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/7"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:iv-r2"
+   ],
+   "text": "Einsatzleitung fait : T6 ⑤ Le plan REFUSE une cellule pour M06 et DIT pourquoi, en nommant le document et sa date"
+  },
+  {
    "id": "2026-12-08|k10-fahrgemeinschaft-fzzuord#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T12:18",
@@ -743,6 +777,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -756,7 +791,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+    "motif": "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen."
    },
    "lesen": [
     {
@@ -809,6 +844,35 @@
     "material:woche:verbrauch-bestaetigen"
    ],
    "text": "Materialwirtschaft fait : Verbrauch par Schicht confirmer (Material-Lage mit Verbrauch) : demande du plan contre consommation, Verbrauch zurücknehmen si faux (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-statistiker-nichtgetragen-experience#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T13:12",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/statistiker/1",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Statistiker consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
   },
   {
    "id": "2026-12-08|k10-gf-statzuord#deckung",
@@ -971,6 +1035,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -984,7 +1049,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+    "motif": "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen."
    },
    "lesen": [
     {

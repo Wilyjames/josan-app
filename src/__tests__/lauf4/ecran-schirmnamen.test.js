@@ -109,14 +109,21 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
     // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
     // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    expect(namen.length).toBe(14550);
-    expect(ok).toBe(13829);
-    expect(refus).toBe(721);
+    // 13.10 · train 3 (33caaf404, dix-sept branches, +11 gestes au Drehbuch) :
+    // 14 622 noms, recompte indépendant au train — les lots ne recalibrent pas
+    // ce compteur dans leurs branches, il se recalibre à la pose.
+    // 13.10 · train 8 (cfb3b3788) : le lot K9 (data-geste + requalification des
+    // retenus P5) ouvre ~3 000 lecteurs d'écran de plus — recompte au train.
+    expect(namen.length).toBe(17634); // 13.10 train 20, au recompte
+    expect(ok).toBe(17437); // 13.10 train 20
+    expect(refus).toBe(197);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
-    expect([...warum.keys()].sort()).toEqual(["debut-de-titre", "inconnu de l'app", "onglet-sous-un-autre-profil", "section-du-menu", "titre-ambigu"]);
-    expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("titre-ambigu"));
+    // 13.10 train 8 : l'échelle éteint debut-de-titre, titre-ambigu et
+    // onglet-sous-un-autre-profil ; restent 190 inconnus de l'app et 7 sections.
+    expect([...warum.keys()].sort()).toEqual(["inconnu de l'app", "section-du-menu"]);
+    expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("section-du-menu"));
   });
 
   it("⑤ le refus nommé arrive jusqu'au lot de gestes : le juge le dit, et plus « écran illisible »", () => {
@@ -149,10 +156,15 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
       if (vague.test(m)) throw new Error(`faute d'écran sans raison nommée, ${e.id} : ${m}`);
       if (nomme.test(m)) gezaehlt++;
     }
-    expect(gezaehlt).toBe(715);
+    expect(gezaehlt).toBe(3); // 13.10 train 8 : l'échelle des noms résout 712 des 715 causes
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2653); // 12.10 tard : le train des conversions (K5/K6/K10, recettes posees)
-    expect(r.nurTrocken).toBe(7); // 12.10 tard : les a-blanc tombent de 101 a 6, meme compte que joubar
+    // 13.10 · K16 (renfort conversion) : +60. Les soixante lecteurs d'écran P5 des
+    // 30.11, 01.12 et 02.12 étaient écartés au motif « P5-A-OUVRIR.json : ouverture
+    // null pour les 42 écrans » ; ce motif est PÉRIMÉ (p5.mjs ouvre par la table de
+    // l'app, src/diagnose/schirme-nach-abbildung.json, et les 60 y ont une porte).
+    // Rouverts, ils sont jouables, et le compte monte d'exactement soixante.
+    expect(r.spielbar).toBe(3183); // 13.10 train 11 : K16 (ancres posees), K9, CET -- au recompte
+    expect(r.nurTrocken).toBe(288); // 13.10 train 8 : les requalifiés de K9 attendent leur recette d'écran — à blanc en attendant
   });
 });

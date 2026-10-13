@@ -1,0 +1,13 @@
+{
+  "familie": "tor-dokumentationRepository-senden",
+  "schirm": "dokumentation",
+  "braucht": ["an"],
+  "toren": ["dokumentationRepository.senden"],
+  "schritte": [
+    { "klick": "dokumentation.anzeigen" },
+    { "warte": "dokumentation.vorschau" },
+    { "waehle": ".dok-ausgabe label:has-text(\"Senden an\") .jw-knopf", "wert": "$eingabe.an" },
+    { "klick": ".dok-ausgabe button:last-of-type" }
+  ],
+  "anmerkung": "Même chemin que l'exemple du catalogue tor-dok-lohn-senden/rz-dok-lohn-senden.json (dokumentationRepository.erstellen) : le bouton 📨 \"Senden\" (.dok-ausgabe, dernier <button>, src/modules/dokumentation/components/DokumentationBereich.jsx:394-396) appelle senden() (:174-199) qui appelle D'ABORD dokumentationRepository.erstellen(gemeinsam()) (déjà au catalogue) PUIS dokumentationRepository.senden({abteilungId,spanne,an,datei,...}) (:188-193) — la MÊME action UI déclenche les deux portes, chacune avec son propre gabarit (toren différents, pas de doublon). Ajouté : JosanWahl \"Senden an\" (:390-393, sans ancre, option value={e.id} — valeur = eingabe.an, ex. \"chefin\" déjà la valeur par défaut :74 mais réglée explicitement pour les variantes qui en demandent une autre) scopée à .dok-ausgabe label:has-text. `datei` (le PDF) est généré côté client (pdfDatenUrl), jamais un upload — aucun pas d'upload nécessaire."
+}

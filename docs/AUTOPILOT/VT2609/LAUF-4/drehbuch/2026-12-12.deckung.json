@@ -13,6 +13,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/heute/verweigert",
    "tor": "dokumentAblage.korrigieren",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -370,6 +371,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -661,6 +663,41 @@
    }
   },
   {
+   "id": "2026-12-12|k10-mitarbeiter-nichtgetragen-menue-r1#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:48",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#mitarbeiter/aufgaben/mitarbeiter:tag:menue-r1",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "heute",
+     "anker": "heute"
+    }
+   ],
+   "deckt": [
+    "ma-tab:heute",
+    "funktion:U|menue|menue-r1",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/27",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/35",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:tag:menue-r1"
+   ],
+   "text": "Mitarbeiter fait : Le menu en tiroir (☰) avec groupes repliés, ordre par l'usage et chiffres de la file, et la barre mobile à quatre entrées et « Mehr », pour le Mitarbeiter"
+  },
+  {
    "id": "2026-12-12|k10-fahrgemeinschaft-showroom#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T12:42",
@@ -746,6 +783,7 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/datencenter/verweigert",
    "tor": "datencenterRepository.bearbStatusSetzen",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -885,6 +923,38 @@
     "material:woche:wochenbericht"
    ],
    "text": "Materialwirtschaft fait : Wochenbericht de l'Abteilung Materialwirtschaft envoyer à la direction (KW, date ancrée sur le lundi) (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-qm-nichtgetragen-nichtkonformitaetenrepository-massnahmehinzu#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:36",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/aufgaben/qm:tag:nichtkonformitaetenrepository-massnahmehinzu",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:qmcockpit",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-02/qm/0"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "qm:tag:nichtkonformitaetenrepository-massnahmehinzu"
+   ],
+   "text": "Qualitätsmanagement fait : T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif"
   },
   {
    "id": "2026-12-12|k10-gf-quartal#deckung",

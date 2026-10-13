@@ -20,11 +20,12 @@ import vm from "node:vm";
 //  LE DOM MINIMAL
 // ------------------------------------------------------------
 export class Elt {
-  constructor(tag, { attrs = {}, klassen = [], text = "", sichtbar = true, kinder = [], disabled = false, value = undefined, onClick = null } = {}) {
+  constructor(tag, { attrs = {}, klassen = [], text = "", sichtbar = true, kinder = [], disabled = false, value = undefined, onClick = null, stil = {} } = {}) {
     this.tagName = String(tag).toUpperCase();
     this.attrs = { ...attrs };
     this.klassen = new Set(klassen);
     this.eigenText = text;
+    this.stil = { ...stil };          // ce que `getComputedStyle` rendra (cursor, pour l'essentiel)
     this.sichtbar = sichtbar;
     this.children = [];
     this.parentElement = null;
@@ -40,6 +41,7 @@ export class Elt {
   get id() { return this.attrs.id || ""; }
   getAttribute(n) { return Object.prototype.hasOwnProperty.call(this.attrs, n) ? String(this.attrs[n]) : null; }
   setAttribute(n, v) { this.attrs[n] = String(v); }
+  hasAttribute(n) { return Object.prototype.hasOwnProperty.call(this.attrs, n); }
   removeAttribute(n) { delete this.attrs[n]; }
   anfuegen(k) { k.parentElement = this; this.children.push(k); return k; }
   entfernen() { if (this.parentElement) this.parentElement.children = this.parentElement.children.filter((x) => x !== this); this.parentElement = null; }
@@ -133,13 +135,37 @@ function dokumentBauen(szene, page) {
   if (szene.formular) body.anfuegen(new Elt("form", { kinder: [new Elt("input", { attrs: { type: "email" } }), new Elt("input", { attrs: { type: "password" } })] }));
   if (szene.laedt) body.anfuegen(new Elt("div", { attrs: { id: "boot0" } }));
   if (szene.warteschlange) body.anfuegen(new Elt("div", { klassen: ["off-leiste"] }));
-  if (szene.modal) body.anfuegen(new Elt("div", { klassen: ["modal-bg"], kinder: [new Elt("div", { klassen: ["modal-h"], text: szene.modal })] }));
+  // Une fenêtre par-dessus l'écran. `szene.modal` est son titre ; sous la
+  // forme { titel, frage, mitX } elle porte aussi sa boîte de question et son
+  // « × » de fermeture, pour que la fermeture se joue comme dans l'app
+  // (`.frage-box` ne se ferme pas, son « × » annulerait la demande).
+  if (szene.modal) {
+    const m = typeof szene.modal === "string" ? { titel: szene.modal, frage: false, mitX: false } : szene.modal;
+    const kopf = new Elt("div", { klassen: ["modal-h"], kinder: [new Elt("b", { text: m.titel || "" })], text: "" });
+    if (m.mitX) {
+      kopf.anfuegen(new Elt("button", {
+        klassen: ["m-x"], text: "×",
+        onClick: (sz) => { if (m.schliesst !== false) sz.modal = null; },
+      }));
+    }
+    const innen = new Elt("div", { klassen: m.frage ? ["modal", "frage-box"] : ["modal"], kinder: [kopf] });
+    body.anfuegen(new Elt("div", { klassen: ["modal-bg"], kinder: [innen] }));
+  }
   for (const [name, els] of Object.entries(szene.anker || {})) {
     for (const d of els) {
       const el = new Elt(d.tag || "button", {
         attrs: { "data-anker": name, ...(d.attrs || {}), ...(d.wert != null ? { "data-wert": d.wert } : {}), ...(d.titel ? { title: d.titel } : {}) },
         klassen: d.klassen || [], text: d.text || "", sichtbar: d.sichtbar !== false, disabled: !!d.aus,
-        value: d.value, onClick: d.onClick || null,
+        value: d.value, onClick: d.onClick || null, stil: d.stil || {},
+        // LES ENFANTS, parce qu'une ancre de porte est souvent un CONTENEUR
+        // dont le geste est un enfant (`assistent.reiter` est un `nav`,
+        // AssistentFrage.jsx:600-603). Chaque enfant se décrit comme une
+        // ancre : { anker, tag, text, stil, attrs… }.
+        kinder: (d.kinder || []).map((k) => new Elt(k.tag || "button", {
+          attrs: { ...(k.anker ? { "data-anker": k.anker } : {}), ...(k.attrs || {}), ...(k.titel ? { title: k.titel } : {}) },
+          klassen: k.klassen || [], text: k.text || "", sichtbar: k.sichtbar !== false, disabled: !!k.aus,
+          onClick: k.onClick || null, stil: k.stil || {},
+        })),
       });
       body.anfuegen(el);
     }
@@ -203,6 +229,10 @@ export class FakePage {
       Date, Error, String, Number, Math, JSON, Object, Array, Set, Map, Promise, RegExp, Event, EventTarget, console,
       setInterval: () => 0, clearInterval: () => {}, setTimeout: () => 0,
       MutationObserver: class { observe() {} },
+      // Le curseur est le test fiable d'un geste quand la balise ne dit rien
+      // (une case du raster est un `div` à curseur pointeur) : la doublure le
+      // rend depuis `stil`, et « auto » par défaut.
+      getComputedStyle: (e) => ({ cursor: (e && e.stil && e.stil.cursor) || "auto" }),
       PopStateEvent: class extends Event { constructor(t, i) { super(t); this.state = i && i.state; } },
       localStorage: { get length() { return store.size; }, key: (i) => [...store.keys()][i] ?? null, getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) },
       sessionStorage: { getItem: (k) => (session.has(k) ? session.get(k) : null), setItem: (k, v) => session.set(k, String(v)) },

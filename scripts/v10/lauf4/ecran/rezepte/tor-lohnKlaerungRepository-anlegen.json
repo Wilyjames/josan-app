@@ -1,0 +1,17 @@
+{
+  "familie": "tor-lohnKlaerungRepository-anlegen",
+  "schirm": "lohnauto",
+  "braucht": ["monat", "name", "schicht", "grund", "frist"],
+  "toren": ["lohnKlaerungRepository.anlegen"],
+  "schritte": [
+    { "warte": ".klr-leiste" },
+    { "waehle": ".klr-leiste .jw-knopf", "wert": "$eingabe.monat" },
+    { "warte": ".klr-neu" },
+    { "waehle": ".klr-neu .jw-knopf", "wert": "$eingabe.name" },
+    { "fuelle": ".klr-neu input.inp", "wert": "$eingabe.schicht" },
+    { "fuelle": ".klr-neu input[type=date]", "wert": "$eingabe.frist" },
+    { "fuelle": ".klr-neu textarea.inp", "wert": "$eingabe.grund" },
+    { "klick": ".klr-neu button:has-text(\"Fall anlegen\")" }
+  ],
+  "anmerkung": "REPRISE après le renvoi de CET (relecture du 13.10) : `monat` vient de la JosanWahl du mois (KlaerungTab.jsx:179-182, dans .klr-leiste, défaut monthKey(new Date()) ligne 85) — le gabarit ne la réglait pas, donc le cas se créait sur le mois courant du test réel au lieu de eingabe.monat (ex. variante ohne-m2, geste du 04.12, eingabe.monat='2026-11' : sans ce pas, le cas s'ouvrirait en décembre). Ajouté en premier pas : {\"waehle\":\".klr-leiste .jw-knopf\",\"wert\":\"$eingabe.monat\"} — l'option porte value={m} (:180), la clé mois brute (\"2026-11\"), identique au format de eingabe.monat. .klr-leiste est le seul conteneur de cette classe sur l'écran et ne porte qu'une JosanWahl (vérifié par grep). braucht += 'monat'. Le reste inchangé : carte .klr-neu (\"Fall von Hand anlegen\", :220-252), JosanWahl Mitarbeiter (option value={m.name}), input.inp Schicht, input[type=date] Frist (DatumFeld, l'input interne sans classe), textarea.inp Grund, bouton .btn-mini \"Fall anlegen\" (:248-250) → anlegen() (:140-144) → lohnKlaerungRepository.anlegen({name,monat,schicht,grund,frist}, akteur)."
+}

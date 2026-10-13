@@ -1266,11 +1266,6 @@
    ],
    "nichtGetragen": [
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/master/1",
-     "texte": "T12 ① La LAGE est l'écran d'arrivée : l'Assistant PARLE LE PREMIER, son briefing est là avant la première question",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
      "ref": "DREHBUCH-14-TAGE.json#2026-11-27/master/0",
      "texte": "T12 ④ DIX questions dont la réponse est un NOMBRE : Lohn de B03, qui peut travailler demain, Tankbelege de plus de trois jours, LN ouverts, lits libres… ; chaque nombre égale celui de l'écran et celui de l'oracle",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
@@ -1278,21 +1273,6 @@
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-11-27/master/1",
      "texte": "T12 ⑤ La réponse se LIT bien (synthèse en tête, faits aérés, source et limite en petit) et s'ENTEND : le bouton de lecture à voix haute et la dictée ; si la voix manque, la réponse ÉCRITE reste et le dit",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/master/0",
-     "texte": "T12 ⑦ « Verbunden » : l'Assistant montre le lien entre deux faits de modules différents, et le dossier de décision s'ouvre depuis là",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/master/4",
-     "texte": "Couverture · les vues du menu de ce profil (1/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — datencenter, ueberwachung, monat, finanzen, rentab, defizit, plan, quartal",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
-     "texte": "T13 ③ Le Tutorial de chaque profil se joue SUR LA DÉMONSTRATION, halos comptés, ZÉRO écriture serveur ; ses données de démo expliquent chaque écran",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
@@ -1306,43 +1286,13 @@
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
-     "texte": "Couverture · les vues du menu de ce profil (2/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — material, unbest, lohnauto, lohn, loehne, projekte, stamm, bestaetigungen",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-30/master/1",
-     "texte": "T1 ⑪ Le Nachweis-Paket du Kasten se monte au Datencenter après ses signatures ; il n'est « vollständig » que sans lacune, et la lacune se NOMME",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-30/master/4",
-     "texte": "Couverture · les vues du menu de ce profil (3/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — kosten",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-02/master/1",
      "texte": "T14 ④ Deux navigateurs, session A écrit, session B périmée : aucun écrasement silencieux (Plan, Material, Fuel, Kosten, Unterkunft)",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/master/1",
-     "texte": "T8 ⑨ Le Master ROUVRE le mois de novembre avec son motif, puis le referme — le seul chemin qui rouvre un mois clos",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/master/2",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-09/master/1",
      "texte": "T12 ⑨ L'Assistant est interrogé sous CHAQUE profil, et la même valeur rend le même nombre sous les seize postes",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/master/2",
-     "texte": "T14 ⑥ Le Gate Sweep et le registre de couverture se LISENT À L'ÉCRAN sous le Master, une seule fois, sur le paquet servi ; le Verlauf et le Speicher se lisent aussi, et aucun protocole n'est effacé",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
@@ -2459,38 +2409,8 @@
    ],
    "nichtGetragen": [
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/gf/3",
-     "texte": "T11 ① Le Digest du matin et les vingt Ziele sont posés au Zahlen-Cockpit de la Geschäftsführung",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/gf/4",
-     "texte": "T11 ④ Le Schwarzes Brett publie un Aushang (cible, pièce jointe) ; « gelesen & verstanden » est demandé et se compte",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/gf/5",
-     "texte": "T5 ③ La Geschäftsführung DÉCIDE le Vorschuss (genehmigt), avec son motif",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-01/gf/6",
      "texte": "T14 ③ Un droit est RETIRÉ en session vivante : l'action refuse SANS rechargement ; le droit rendu, la même action passe",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/gf/0",
-     "texte": "T11 ⑤ La Notation et la Schuldfrage sont posées sur un fait du lauf, avec la Stellungnahme de l'intéressé",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/gf/12",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/gf/0",
-     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T10 4, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }
    ],
@@ -5195,22 +5115,66 @@
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16"
      ]
+    },
+    {
+     "id": "einsatzleiter:tag:nav-r2",
+     "takt": "tag",
+     "titel": "T13 ① L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est",
+     "beleg": "src/modules/navigation/NavFaden.jsx Seitenabdeckung:nav-r2",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/18"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:nav-r3",
+     "takt": "tag",
+     "titel": "T13 ② « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif",
+     "beleg": "src/modules/navigation/NavFaden.jsx Seitenabdeckung:nav-r3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/19"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:einsatzleiter-plan-baustelle-supprimer",
+     "takt": "tag",
+     "titel": "T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible",
+     "beleg": "Seitenabdeckung:einsatzleiter-plan-baustelle-supprimer Seitenabdeckung:einsatzleiter-plan-baustelle-supprimer",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/6"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:iv-r2",
+     "takt": "tag",
+     "titel": "T6 ⑤ Le plan REFUSE une cellule pour M06 et DIT pourquoi, en nommant le document et sa date",
+     "beleg": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx Seitenabdeckung:iv-r2",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/7"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:dokument-ansicht-r24",
+     "takt": "tag",
+     "titel": "T11 ⑧ La Dokument-Ansicht montre le PDF avant de partir, avec ses QUATRE sorties (télécharger, imprimer, WhatsApp, envoyer dans l'app) ; l'envoi est ouvert à tous, et c'est celui qui a signé ou reçu qui le rend au manage",
+     "beleg": "src/modules/dateien/components/DokumentAnsicht.jsx Seitenabdeckung:dokument-ansicht-r24",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/15"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:einsatzleiter-cockpit-ist-zeiten",
+     "takt": "tag",
+     "titel": "T1 ⑤ La Zeiterfassung rend le Soll, l'Ist et leur écart pour la même Schicht ; une Klärung s'ouvre sur l'écart et se nomme",
+     "beleg": "Seitenabdeckung:einsatzleiter-cockpit-ist-zeiten Seitenabdeckung:einsatzleiter-cockpit-ist-zeiten",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/26"
+     ]
     }
    ],
    "nichtGetragen": [
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/24",
      "texte": "T1 ① La Schicht de référence du lauf est posée dans le Wochenplan en lignes (B01, la ligne de la Baustelle, Früh et Tag sur la même ligne) ; son « abgerechnet als » est laissé VIDE, donc il vaut « wie gemeldet »",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/25",
-     "texte": "T1 ④ L'Einsatzleitung CONSTATE la Durchführung de la Schicht de référence à l'heure de fin",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/26",
-     "texte": "T1 ⑤ La Zeiterfassung rend le Soll, l'Ist et leur écart pour la même Schicht ; une Klärung s'ouvre sur l'écart et se nomme",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
@@ -5239,48 +5203,8 @@
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/einsatzleiter/20",
-     "texte": "T2 ④ Un Material du Kasten est MODIFIÉ (quantité, Box d'un ATWS) et reçoit plusieurs statuts le même jour (Aufbau et Vorhaltung)",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/einsatzleiter/21",
-     "texte": "T2 ⑤ Le Zusatz de la cellule (Art der Arbeit, Betra, SiPla, interne Nr.) est saisi dans le Schicht-Detail",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/einsatzleiter/22",
-     "texte": "T2 ⑦ La Baustellen-Checkliste est RECALCULÉE depuis le plan modifié — une seule par A-Nummer, sur tous ses jours, l'annexe Personal dans l'ordre du temps",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
      "ref": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/17",
      "texte": "T12 ⑥ Une DÉLÉGATION est confiée à l'Assistant (« schlage die Woche vor ») : il exécute, le Kasten existe après, et rien n'a été écrit sans un oui",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/18",
-     "texte": "T13 ① L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/19",
-     "texte": "T13 ② « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/21",
-     "texte": "T2 ⑩ Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223)",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/16",
-     "texte": "T13 ④ La loupe étendue, les favoris (groupe « Favoriten » en tête du menu) et le jeu court de raccourcis",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/einsatzleiter/11",
-     "texte": "T5 ⑤ L'Einsatzleitung DÉCIDE une Krankmeldung du 01.12. (la seule exception d'Anträge qu'elle tranche)",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
@@ -5289,33 +5213,8 @@
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/6",
-     "texte": "T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/7",
-     "texte": "T6 ⑤ Le plan REFUSE une cellule pour M06 et DIT pourquoi, en nommant le document et sa date",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/14",
      "texte": "T11 ⑦ Le Bautagebuch de l'Einsatzleitung porte les SEPT chantiers, la variante « für den Auftraggeber » sans données internes comprise",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/15",
-     "texte": "T11 ⑧ La Dokument-Ansicht montre le PDF avant de partir, avec ses QUATRE sorties (télécharger, imprimer, WhatsApp, envoyer dans l'app) ; l'envoi est ouvert à tous, et c'est celui qui a signé ou reçu qui le rend au manager",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/16",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/17",
-     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T6 4, T9 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }
    ],
@@ -6879,11 +6778,6 @@
      "titel": "Klärung adressée au profil responsable du fait source (Dokument chez la Verwaltung, Kraftstoff-Abzug chez le Kraftstoff, Tausch et Ausfall à l'Einsatzleitung)",
      "herkunft": "cahier §3 AH (Lohn ne corrige jamais silencieusement les sources, il sollicite le profil responsable)",
      "beweis": "Cherché dans src/modules/lohn/klaerung.js et KlaerungTab.jsx tous les destinataires de cloche: dispo:chefin (l.406), dispo:einsatzleiter (l.527 fragen, l.679), dispo:lohn (l.551, l.621). La question de la Klärung ne part qu'à l'Einsatzleitung, quel que soit le fait source; la Verwaltung, le Kraftstoff ou le Fuhrpark ne reçoivent rien. Le Prüfassistent nomme bien un responsable par cause (PRUEF_URSACHE.verantwortlich, pruefassistent.js:465-484), mais ce nom n'est qu'affiché: il n'adresse aucune question."
-    },
-    {
-     "titel": "Anomalies M09 (Tausch) et M10 (LN contre Schicht) repérées par le Lohn avant la paie",
-     "herkunft": "cahier §3 AH (tableau des quinze anomalies volontaires de Klärung)",
-     "beweis": "PRUEF_URSACHE (pruefassistent.js:465-484) porte quatorze causes: nicht_bestaetigt, stunden_ohne_durchfuehrung, abwesend_mit_stunden, doppelte_stunden, stunden_tag_hoch, zukunft_gezaehlt, zulage_falsch, zuschlag_ungewoehnlich, azk_abweichung, vertrag_ueberschritten, vorschuss_offen, kraftstoff_abzug_offen, kraftstoff_ueber_schaetzung, ohne_stundensatz. grep -i « leistungsnachweis|lnState|tausch|\\bln\\b » dans pruefassistent.js ne rend rien: aucune règle ne compare un LN à une Schicht ni ne regarde un Tausch. Le Pflichtdokument ne bloque qu'à la Freigabe (LohnBereich.jsx:663), pas dans le Prüfassistent. Le Lohn ne peut ouvrir un cas que lui-même, par « Klärung anlegen » (KlaerungTab.jsx:142)."
     }
    ],
    "zuErledigen": {
@@ -7927,48 +7821,8 @@
    ],
    "nichtGetragen": [
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/0",
-     "texte": "T6 ① Le radar des documents rend ses trois paliers J-60, J-30 et J-7 ; le document de M12 franchit le J-7 le 29.11. et celui de M06 expire le 02.12.",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/1",
-     "texte": "T6 ② Le Prüfungsschein se lit PAR FONCTION : la matrice dit quelle fonction chaque homme peut tenir, et laquelle il ne peut plus. La liste de TOUS les Mitarbeiter classés par fonction est tenue aux Stammdaten, proposée par le système et confirmée par l'Einsatzleitung ; un homme sans fonction confirmée se montre « nicht eingeordnet » et jamais classé au hasard",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/2",
-     "texte": "T6 ③ « Pflichten und Deckung » rend la couverture des obligations, et une lacune se NOMME au lieu de se taire",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/7",
-     "texte": "T6 ④ Le document de M06 EXPIRE pendant le lauf (02.12.) : la dokumentRegel le rend non planifiable, et la Lohnfreigabe se bloque",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-04/verwaltung/5",
-     "texte": "T6 ⑥ Le document de M06 est RENOUVELÉ : l'alerte de l'ancien se tait, la Deckung passe au vert le jour même, et M06 redevient planifiable",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-04/verwaltung/6",
      "texte": "T6 ⑦ L'Akte de M06 porte la pièce neuve ; « Personalakte trennen » sépare le médical du reste (DSGVO)",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/verwaltung/1",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/verwaltung/1",
-     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 1, T5 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/verwaltung/2",
-     "texte": "COMPTES · la Verwaltung INVITE un Mitarbeiter, et elle seule : `list`, `invite` et `reinvite` lui sont ouverts, `setRole`, `resetPassword`, `setActive` et `delete` lui sont REFUSÉS avec leur motif ; après un envoi groupé qui atteint la limite d'Auth, l'invitation redevient disponible au lieu de disparaître, et un bouton invite d'un coup tous les invitables. Si la fonction serveur admin-accounts n'est pas en ligne sur le staging (clause 409), le geste sort BLOCKED en la nommant",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }
    ],
@@ -15826,33 +15680,51 @@
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/18"
      ]
+    },
+    {
+     "id": "mitarbeiter:tag:ma-abw-r4",
+     "takt": "tag",
+     "titel": "Le Mitarbeiter dépose lui-même l'AU manquante d'une Krankmeldung (« TÉLÉVERSE son AU », le palier ERINNERT s'éteint, le dossier se ferme)",
+     "beleg": "src/modules/audit/components/MaAbweichungMelden.jsx Seitenabdeckung:ma-abw-r4",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/18"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:mitarbeiter-wecker",
+     "takt": "tag",
+     "titel": "Browser-Erinnerung (rappel local du navigateur) en plus du Wecker .ics",
+     "beleg": "Seitenabdeckung:mitarbeiter-wecker Seitenabdeckung:mitarbeiter-wecker",
+     "v3": []
+    },
+    {
+     "id": "mitarbeiter:tag:menue-r1",
+     "takt": "tag",
+     "titel": "Le menu en tiroir (☰) avec groupes repliés, ordre par l'usage et chiffres de la file, et la barre mobile à quatre entrées et « Mehr », pour le Mitarbeiter",
+     "beleg": "src/legacy/App.jsx Seitenabdeckung:menue-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/27",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/35",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:kontrolle-vorbereiten-r1",
+     "takt": "tag",
+     "titel": "Préparer la Baustellenkontrolle (bouton, une par chantier, la veille de l'Einsatzzeitraum) au nom du Mitarbeiter",
+     "beleg": "src/modules/projekte/components/KontrolleVorbereiten.jsx Seitenabdeckung:kontrolle-vorbereiten-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/26",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/21"
+     ]
     }
    ],
    "nichtGetragen": [
     {
-     "titel": "Le Mitarbeiter dépose lui-même l'AU manquante d'une Krankmeldung (« TÉLÉVERSE son AU », le palier ERINNERT s'éteint, le dossier se ferme)",
-     "herkunft": "cahier §AA (« jusqu'au dépôt par le Mitarbeiter ou la Verwaltung ») ; DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/18",
-     "beweis": "Cherché dans tout le rendu Mitarbeiter (src/legacy/App.jsx:19015-21250 : MaAntraege, MaProfil, AntragModal) : aucun champ fichier sur une Krankmeldung existante ; la liste de ses Anträge n'est pas cliquable (:20929-20944). Le seul dépôt a posteriori est AuFehlt « AU nachreichen » dans l'écran Dispo src/modules/abwesenheit/components/AbwesenheitenView.jsx:406 (porte mitAuNachgereicht src/modules/abwesenheit/logic.js:450), réservé aux profils qui voient `abwesenheiten`. L'app lui promet pourtant le contraire : « Die AU kannst du auch später nachreichen » (App.jsx:21431) et la cloche au_fehlt J+3/J+7/J+14 ouvre {tab:\"antr\"} (src/modules/abwesenheit/logic.js:383-389)."
-    },
-    {
-     "titel": "Browser-Erinnerung (rappel local du navigateur) en plus du Wecker .ics",
-     "herkunft": "cahier §AB point 18 ; fonction BE mitarbeiter-wecker « Wecker laden (.ics) & Browser-Erinnerung »",
-     "beweis": "Cherché `new Notification` dans src/ : zéro occurrence hors commentaire (src/legacy/App.jsx:20154). Le bouton a été remplacé par « Push aufs Handy » (askNotif App.jsx:20175, bouton :20267) qui passe par subscribeToPush (src/modules/notifications/push.js) : un abonnement serveur, pas un rappel local. Le Wecker .ics reste (App.jsx:20265)."
-    },
-    {
-     "titel": "Préparer la Baustellenkontrolle (bouton, une par chantier, la veille de l'Einsatzzeitraum) au nom du Mitarbeiter",
-     "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/19 (et la couverture DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/26, DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/21)",
-     "beweis": "Cherché `kontrolle` dans le rendu Mitarbeiter src/legacy/App.jsx:19015-21478 : deux occurrences, toutes deux des commentaires (:19970, :20365). Le geste vit dans src/modules/projekte/components/KontrolleVorbereiten.jsx monté par AkteAnsicht.jsx (écran Akte de la Disposition). Le v3 l'attribue au profil Mitarbeiter, l'app ne l'y porte pas."
-    },
-    {
      "titel": "L'alerte « Tankgeld sur plusieurs jours » (jours, euros de la semaine) signalée d'elle-même au demandeur",
      "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/20",
      "beweis": "Cherché `tankgeld` dans les cinq composants que le Mitarbeiter voit (KraftstoffAnfrage, MeineAnfragen, VerbrauchMeineWoche, KraftstoffBereich, TransaktionsChat dans src/modules/kraftstoff/components) : zéro occurrence. Le calcul vit dans src/modules/unterkunft/tankgeld.js (en-tête l.1-40 : « quelqu'un d'autre doit aussi pouvoir la faire ») et le bloc « Tankgeld oder Unterkunft prüfen » dans le Leitstand Kraftstoff, src/modules/kraftstoff/components/LeitstandAnfragen.jsx:275-302 ; la cloche de dépassement va au profil Kraftstoff (src/modules/kraftstoff/verbrauchSchaetzung.js:318-327). Le Mitarbeiter pose la demande (KraftstoffAnfrage.jsx:377) mais ne voit aucune alerte."
-    },
-    {
-     "titel": "Le menu en tiroir (☰) avec groupes repliés, ordre par l'usage et chiffres de la file, et la barre mobile à quatre entrées et « Mehr », pour le Mitarbeiter",
-     "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/27 et DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/35 ; DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18 pour le tiroir",
-     "beweis": "Le Mitarbeiter n'a pas de tiroir : src/legacy/App.jsx:19284-19285 le dit (« cet écran-ci n'a pas ce tiroir »). Il a la barre d'onglets fixe heute, plan, stunden, chat, material, antr, profil (:19417-19424, MA_ADRESS_TABS src/lib/navigation/adresse.js:216), sans groupes ni ordre par l'usage ; seules pastilles : chat (dispoUnread :19420) et material (maMatOffen :19421). NAVG (:3393) et mobbarAnsichten (:4196) ne servent que l'App Disposition."
     },
     {
      "titel": "Meine Aufgaben (mécanisme Todo transversal) pour le Mitarbeiter",
@@ -15961,6 +15833,14 @@
     ]
    },
    "fehlerDerApp": [
+    {
+     "datei": "src/modules/abwesenheit/repository.js:157-161",
+     "befund": "tore.json classe abwesenheitTor.erfassen « lecture sans garde », alors que seriellesRepository(ABWESENHEIT_KEY, kv, { nurLesen: [\"liste\"], wache: torWache(\"abwesenheit\") }) enveloppe erfassen (absent de nurLesen) dans ce même torWache : le Gate Sweep sous-compte une porte d'écriture (même écart que materialRepository.annahmeKorrigieren et datencenterRepository.dokumentSetzen/bearbStatusSetzen, déjà signalés)."
+    },
+    {
+     "datei": "src/modules/notifications/repository.js:1530",
+     "befund": "tore.json classe notificationsRepository.savePushSubscription « lecture sans garde », alors que mitWache(_notificationsRepositoryRoh, torWache(\"meldungen\"), { nurLesen: [\"list\", \"meldungenVomTyp\", \"hatPushSubscription\", \"istPushKetteBereit\"] }) l'enveloppe dans ce même torWache (absente de nurLesen) : même écart d'inventaire."
+    },
     {
      "datei": "src/modules/notifications/logic.js:292 ; src/modules/kraftstoff/repository.js:2084 ; src/legacy/App.jsx:19395",
      "befund": "La cloche tankbeleg_fehlt adressée au Mitarbeiter (ziel {tab:\"antr\"}) reçoit du registre l'action Dispo « Mitarbeiter erinnern » vers {view:\"fuel\"} ; handleAktion remplace son ziel par celui de l'action et l'onOpen du Mitarbeiter ne lit que z.tab : le bouton principal ne mène nulle part. Le type MA prévu (beleg_fehlt, « Tankbeleg hochladen », logic.js:281) n'est émis que par la démo (notifications/repository.js:154)."
@@ -16676,29 +16556,27 @@
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/0"
      ]
+    },
+    {
+     "id": "unterkunft:tag:ue-r2",
+     "takt": "tag",
+     "titel": "T9 ④ La décision prise, un VERTRAG est posé pour le reste du mois ; une Unterkunft déjà utilisée près du chantier est proposée en premier avec son prix connu et sa source",
+     "beleg": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx Seitenabdeckung:ue-r2",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/1"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:uh-r4",
+     "takt": "tag",
+     "titel": "T9 ⑤ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence",
+     "beleg": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx Seitenabdeckung:uh-r4",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/2"
+     ]
     }
    ],
    "nichtGetragen": [
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/unterkunft/0",
-     "texte": "T9 ① L'Unterkunft-Übersicht rend les quatre logements et leurs dix lits occupés au J0, avec leurs cartes",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/unterkunft/1",
-     "texte": "T9 ② « Entfernung berechnen » fait le relevé de distance, et le relevé S'ENREGISTRE (il ne vit plus dans l'état du composant)",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/1",
-     "texte": "T9 ④ La décision prise, un VERTRAG est posé pour le reste du mois ; une Unterkunft déjà utilisée près du chantier est proposée en premier avec son prix connu et sa source",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/2",
-     "texte": "T9 ⑤ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/3",
      "texte": "T9 ⑥ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter) : l'alerte est là sans que personne ait ouvert l'écran, et c'est le Wächter qui l'a posée, pas le rendu",
@@ -16707,26 +16585,6 @@
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-03/unterkunft/0",
      "texte": "T8 ⑥ La Monatssperre de l'Unterkunft est posée ; une Zahlung de novembre refuse avec son motif",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/0",
-     "texte": "T9 ⑧ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 »",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/1",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/unterkunft/1",
-     "texte": "T9 ⑨ La Zahlung du reste du mois est saisie : Teilzahlung, Restbetrag, correction et suppression ; le Leerstand se lit à part",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/unterkunft/0",
-     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 7) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }
    ],
@@ -17293,18 +17151,7 @@
      ]
     }
    ],
-   "nichtGetragen": [
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/fahrgemeinschaft/5",
-     "texte": "T9 ③ Le Startpunkt d'une Fahrgemeinschaft est l'UNTERKUNFT active quand un lit l'est ; après confirmation les adresses privées disparaissent et seul le Treffpunkt reste",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/fahrgemeinschaft/0",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    }
-   ],
+   "nichtGetragen": [],
    "zuErledigen": {
     "boitesVues": [
      "postfach",
@@ -18042,48 +17889,7 @@
      ]
     }
    ],
-   "nichtGetragen": [
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/8",
-     "texte": "T10 ③ Le Statistiker AFFECTE les mêmes Kfz-Kosten le jour même, dans une VAGUE SÉPARÉE (ils doivent exister avant d'être affectés, leçon §7.18 du LAUF 2)",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/1",
-     "texte": "T1 ⑬ La Statistik rend les mêmes heures et le même coût de main d'œuvre pour la même Baustelle",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/2",
-     "texte": "T10 ⑥ La Statistik rend 4 910 € par la source fuhrpark, chaque position sur SA Baustelle",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/3",
-     "texte": "T3 ⑪ La Statistik rend Σ Belege à 8 400 € par la source kraftstoff ; le Leitstand rend Σ LIBÉRÉ, un autre chiffre, et les deux se lisent",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/4",
-     "texte": "T4 ⑦ La Statistik rend 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/5",
-     "texte": "T8 ⑤ La Statistik et les Rechnungen de novembre se verrouillent ; une Kostenzuordnung de novembre refuse avec son motif",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/6",
-     "texte": "T9 ⑦ La Statistik rend 6 500 € par la source unterkunft, par chantier",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/statistiker/1",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    }
-   ],
+   "nichtGetragen": [],
    "zuErledigen": {
     "boitesVues": [
      "postfach",
@@ -18922,40 +18728,18 @@
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-12-08/lnb/4"
      ]
+    },
+    {
+     "id": "lnb:tag:lnw-vorbereitung-r2",
+     "takt": "tag",
+     "titel": "LNW-VORBEREITUNG, « BAUSTELLE WÄHLEN » · la liste s'ouvre et le chantier SE SÉLECTIONNE : le choix se pose, il se relit après, et la préparation suit. Un menu maison posé dans une section à débordement caché se coupe ([[",
+     "beleg": "src/modules/ln/components/LnwTab.jsx Seitenabdeckung:lnw-vorbereitung-r2",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/lnb/3"
+     ]
     }
    ],
-   "nichtGetragen": [
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/lnb/0",
-     "texte": "T1 ⑦ La LNW-Vorbereitung prend le DERNIER état modifié, dit sa source et sa date, et rend les mêmes heures",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/lnb/2",
-     "texte": "T2 ⑥ La Bemerkung du Leistungsnachweis SUIT la modification de matériel, sans une seule ressaisie",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/lnb/3",
-     "texte": "LNW-VORBEREITUNG, « BAUSTELLE WÄHLEN » · la liste s'ouvre et le chantier SE SÉLECTIONNE : le choix se pose, il se relit après, et la préparation suit. Un menu maison posé dans une section à débordement caché se coupe ([[une-feuille-absolue-dans-une-section-a-overflow-cache-se-coupe]]) : la mesure se fait par elementFromPoint sur l'option visée, jamais à l'œil sur une capture",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/lnb/0",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/lnb/3",
-     "texte": "T1 ⑭ La Rechnung de la Baustelle de référence porte le Leistungszeitraum qui contient la Schicht, et son montant se retrouve au DATEV",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/lnb/1",
-     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T1 9) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    }
-   ],
+   "nichtGetragen": [],
    "zuErledigen": {
     "boitesVues": [
      "postfach",
@@ -19488,18 +19272,7 @@
      ]
     }
    ],
-   "nichtGetragen": [
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/projektmanager/0",
-     "texte": "T2 ⑧ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/projektmanager/0",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    }
-   ],
+   "nichtGetragen": [],
    "zuErledigen": {
     "boitesVues": [
      "postfach",
@@ -20071,19 +19844,36 @@
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-12-09/qm/2"
      ]
+    },
+    {
+     "id": "qm:tag:qm-ue-r4",
+     "takt": "tag",
+     "titel": "QM-ÜBERSICHT, HAUTEUR BORNÉE ET DÉFILEMENT INTÉRIEUR · les six colonnes et la file d'attente de l'Übersicht prennent une hauteur BORNÉE, et chacune défile DANS son cadre, son en-tête hors du défilement : la hauteur ne su",
+     "beleg": "src/modules/audit/components/QmUebersicht.jsx Seitenabdeckung:qm-ue-r4",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-06/qm/3"
+     ]
+    },
+    {
+     "id": "qm:tag:nichtkonformitaetenrepository-massnahmehinzu",
+     "takt": "tag",
+     "titel": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
+     "beleg": "src/lib/audit/nichtkonformitaeten.js:548",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-02/qm/0"
+     ]
+    },
+    {
+     "id": "qm:tag:qmfreigaberepository-freigabeerteilen",
+     "takt": "tag",
+     "titel": "T7 ⑦ La Kontrolle jouée reçoit la QM-FREIGABE ; sans elle, rien ne se clôt",
+     "beleg": "src/modules/projekte/qmFreigabe.js:143",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-06/qm/1"
+     ]
     }
    ],
    "nichtGetragen": [
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/qm/0",
-     "texte": "T7 ③ Le Qualitätsmanager reçoit l'écart au registre des Abweichungen et Maßnahmen (R13) et ouvre son dossier ; son écran d'atterrissage est le Baustellen-Postfach",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/qm/0",
-     "texte": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-02/qm/1",
      "texte": "T7 ⑤ Une Maßnahme est posée, avec son responsable et sa Frist ; le QM PROPOSE, il n'ordonne pas",
@@ -20095,38 +19885,8 @@
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/qm/1",
-     "texte": "T7 ⑦ La Kontrolle jouée reçoit la QM-FREIGABE ; sans elle, rien ne se clôt",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/qm/2",
-     "texte": "T7 ⑧ La QM-Übersicht rend l'état des écarts, des mesures et des contrôles ; un registre qu'on n'a pas lu n'est PAS un registre vide, et l'écran le dit",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/qm/3",
-     "texte": "QM-ÜBERSICHT, HAUTEUR BORNÉE ET DÉFILEMENT INTÉRIEUR · les six colonnes et la file d'attente de l'Übersicht prennent une hauteur BORNÉE, et chacune défile DANS son cadre, son en-tête hors du défilement : la hauteur ne suit plus le nombre d'écarts. Mesuré sur l'écran plein de l'acte 3, après quatorze jours d'écarts, et jamais sur trois lignes",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-07/qm/0",
      "texte": "T7 ⑨ Le Qualitätsmanager LIT le Lohn (loehne, lohnauto) en lecture seule pour signaler ce qui manque, et n'écrit rien, ne valide rien, ne clôt rien",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/qm/0",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/qm/0",
-     "texte": "T7 ⑩ L'Audit-Mappe rend la dette NOMMÉE (ce qui est prouvé, ce qui ne l'est pas, et par quoi)",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/qm/1",
-     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }
    ],

@@ -470,6 +470,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -483,7 +484,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+    "motif": "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen."
    },
    "lesen": [
     {
@@ -505,6 +506,39 @@
      "teamleiter-verlauf-richtigstellen"
     ]
    }
+  },
+  {
+   "id": "2026-12-06|k10-einsatzleiter-nichtgetragen-nav-r3#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T11:12",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:nav-r3",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:U|navigation|nav-r3",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/19"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:nav-r3"
+   ],
+   "text": "Einsatzleitung fait : T13 ② « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif"
   },
   {
    "id": "2026-12-06|k10-qm-konto#deckung",
@@ -801,6 +835,36 @@
    ],
    "kontrollen": [],
    "text": "Materialwirtschaft ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-unterkunft-nichtgetragen-cloches#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T13:00",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/unterkunft/0",
+    "ansicht:lage",
+    "kette:T3"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft relit sur sa Lage les faits qu'un maillon de chaîne (T3) lui a adressés : chacun nomme son objet et s'ouvre sur lui."
   },
   {
    "id": "2026-12-06|k10-gf-finanzen#deckung",

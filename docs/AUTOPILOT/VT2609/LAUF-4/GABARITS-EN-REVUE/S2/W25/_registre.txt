@@ -1,0 +1,63 @@
+{
+  "dossierRepository.abgleichen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "grep -rn \"dossierRepository.abgleichen(\" src : seul appelant, src/modules/smart/hooks.js:86 (le hook useDossiers() qui l'EXPOSE) et src/lib/demo/smart.demodata.js (données de démo). Aucun composant JSX ne l'appelle — aucun clic ne la déclenche."
+  },
+  "dossierRepository.anlegen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Même constat : seul appelant hors hook/démo est src/lib/demo/smart.demodata.js. Un dossier se crée automatiquement depuis un fait (la Lage, « Dossier öffnen » sur une phrase, JosanBand.jsx:94-96, data-anker=\"josan-dossier\") OUVRE le drawer, mais l'écriture dossierRepository.anlegen elle-même n'est appelée nulle part dans src en dehors du hook et de la démo — probablement une réconciliation côté lecture (dossierFuer), pas un clic direct."
+  },
+  "dossierRepository.aufschieben": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Même famille que dossierRepository.wiederOeffnen/weitergeben (lot W24) : le geste UI est clair (DossierSchirm.jsx:208, [data-anker=\"dossier.geste\"][data-geste=\"aufschieben\"], champ date .ds-bestaetigung input[type=date] + textarea Grund, puis dossier.ja). VÉRIFIÉ DANS LE DREHBUCH RÉEL : eingabe.id vaut littéralement « <id du dossier du fait beleg_fehlt:VT2609-B04> » — une valeur de remplacement (règle 4), pas un id réel : ${eingabe.id} ne résoudrait jamais vers le data-dossier={z.id} de DossierListe.jsx ni vers un id réel de la bande Josan (josan-dossier). Cause (ii), pas un défaut d'ancre. Ses 6 variantes ne portent pas de piège RÜCKWEG (toutes nomment dossierRepository.aufschieben dans leur id).",
+    "recette": "{\"klick\":\"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"aufschieben\\\"]\"},{\"fuelle\":\".ds-bestaetigung input[type=date]\",\"wert\":\"$eingabe.bis\"},{\"fuelle\":\".ds-bestaetigung textarea\",\"wert\":\"$eingabe.grund\"},{\"klick\":\"dossier.ja\"}."
+  },
+  "dossierRepository.entscheiden": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Même obstacle (eingabe.id = valeur de remplacement, vérifié dans le Drehbuch réel, voir aufschieben). DossierSchirm.jsx:208 [data-geste=\"entscheiden\"], textarea (Wortlaut der Entscheidung) + case à cocher 'erledigen' (.ds-haken input), puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
+    "recette": "{\"klick\":\"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"entscheiden\\\"]\"},{\"fuelle\":\".ds-bestaetigung textarea\",\"wert\":\"$eingabe.text\"},{\"klick\":\"dossier.ja\"}."
+  },
+  "dossierRepository.ketteVermerken": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Même obstacle (eingabe.id = valeur de remplacement, vérifié dans le Drehbuch réel, voir aufschieben). DossierSchirm.jsx:208 [data-geste=\"kette\"] (« Kette öffnen » — args={} dans Gesten.ja(), aucun champ), puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
+    "recette": "{\"klick\":\"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"kette\\\"]\"},{\"klick\":\"dossier.ja\"}."
+  },
+  "dossierRepository.loesungBestaetigen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "Même obstacle (eingabe.id = valeur de remplacement, vérifié dans le Drehbuch réel, voir aufschieben). DossierSchirm.jsx:208 [data-geste=\"loesung\"], textarea Bemerkung optionnelle, puis dossier.ja. Aucun piège RÜCKWEG dans ses 6 variantes.",
+    "recette": "{\"klick\":\"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"loesung\\\"]\"},{\"klick\":\"dossier.ja\"}."
+  },
+  "lnPostfachRepository.prioritaetSetzen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/ln/components/LnPostfach.jsx:561-589 : bouton \"ln-postfach.prio\" PAR DOCUMENT (ligne du Zutun, filtrable par suche/modell/traeger/kontrolle/von/bis — la liste gefiltert), formulaire ln-postfach.prio-form, JosanWahl ln-postfach.prio-stufe (wert=$eingabe.stufe possible), input ln-postfach.prio-grund, bouton ln-postfach.prio-speichern. MAIS eingabe.aufgabeId est un id interne (forme <règle>:<clé>, cf exemplePassage) qu'aucun champ de suche ne permet de viser : la liste Zutun n'a pas de filtre par id de tâche, seulement par texte libre sur les dossiers, et aucune valeur de eingabe ne correspond au texte affiché.",
+    "recette": "une fois la bonne ligne trouvée : {\"klick\":\"ln-postfach.prio\"},{\"waehle\":\"ln-postfach.prio-stufe\",\"wert\":\"$eingabe.stufe\"},{\"fuelle\":\"ln-postfach.prio-grund\",\"wert\":\"$eingabe.grund\"},{\"klick\":\"ln-postfach.prio-speichern\"}."
+  },
+  "lnPostfachRepository.ausnahmeZuruecknehmen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "LnPostfach.jsx:1045-1049 (bouton ln-postfach.ausnahme-zuruecknehmen, dans la liste deck.erwartungen). eingabeKeysFrequence = {sid,von,grund} SEULEMENT (ni datum ni baustelleKey, à la différence de erwartungBestaetigen) : aucun champ de filtre disponible sur l'écran ln (von/bis filtrent par date, suche ne porte pas sur les erwartungen) ne permet de viser le sid visé ; premier élément visible non garanti.",
+    "recette": "une fois sur la bonne ligne : {\"fuelle\":\"ln-postfach.erw-grund\",\"wert\":\"$eingabe.grund\"},{\"klick\":\"ln-postfach.ausnahme-zuruecknehmen\"}."
+  },
+  "lnPostfachRepository.ausnahmeSetzen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Même obstacle que ausnahmeZuruecknehmen : eingabeKeysFrequence = {sid,von,grund} seulement, pas de datum/baustelleKey pour filtrer. LnPostfach.jsx:1040-1044 (bouton ln-postfach.ausnahme-setzen).",
+    "recette": "{\"fuelle\":\"ln-postfach.erw-grund\",\"wert\":\"$eingabe.grund\"},{\"klick\":\"ln-postfach.ausnahme-setzen\"}."
+  },
+  "lnPostfachRepository.erwartungBestaetigen": {
+    "etat": "ecrit",
+    "note": "RESSERRÉ sur demande de CET (relecture du 13.10) : braucht=[\"datum\",\"baustelleKey\",\"grund\"] ; la ligne visée se cible maintenant par .lnp-erwartung:has-text(\"${eingabe.baustelleKey}\") en plus du filtre de date (LnPostfach.jsx:1014, e.baustelle||e.baustelleKey est bien rendu tel quel, pas un id de remplacement). Doute restant : collision improbable si deux Baustellen portaient le même nom à la même date."
+  },
+  "lnPostfachRepository.kwSchliessen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "LnPostfach.jsx:382-390 : kwSchliessen() lit kw=kwDerAnsicht(), qui dérive la semaine du filtre 'von' (une DATE, lue par kwVonIso) — jamais de eingabe.kw directement. eingabe.kw est une chaîne ISO-semaine (« 2026-KW48 ») : aucune date littérale n'en dérive par simple substitution $eingabe (pas d'arithmétique, règle 4) pour remplir ln-postfach.filter-von. bouton ln-postfach.kw-schliessen (ligne 1081-1092) existe et est clair une fois la semaine choisie."
+  }
+}

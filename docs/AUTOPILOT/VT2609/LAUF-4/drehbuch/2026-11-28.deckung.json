@@ -116,6 +116,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/plan/verweigert",
    "tor": "lohnKlaerungRepository.anlegen",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -129,7 +130,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : saveIst src/legacy/App.jsx:19986 (la branche mois clos n'est jamais atteinte)"
+    "motif": "Der Grund ist Pflicht (décision de la coordination, 13.10 : le monde du rejeu n'ouvre jamais de dossier de clarification ni ne libère la paie dans la fenêtre — orakel.json#tagesJalon, lohnKlaerung.*/lohnFreigabe.* à zéro partout, un dessein du sol, pas un oubli ; l'absence est le bon résultat, mesuré par K3 — attendu corrigé vers l'état réel, pas une réparation du geste)"
    },
    "deckt": [
     "ma-tab:plan",
@@ -468,6 +469,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "lnRepository.einreichen",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -714,6 +716,35 @@
    ],
    "kontrollen": [],
    "text": "Materialwirtschaft ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-gf-nichtgetragen-experience#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T12:12",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-07/gf/12",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Geschäftsführung consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
   },
   {
    "id": "2026-11-28|k10-gf-lage#deckung",

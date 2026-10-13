@@ -1,49 +1,40 @@
 {
   "tag": "2026-12-10",
-  "kopf": "e3ae3658c",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-10T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-09.json",
-  "joubar": {
-    "gesamt": 125,
-    "spielbar": 105,
-    "ausgeschlossen": 2,
-    "fehlerhaft": 18,
+  "banc": {
+    "gesamt": 117,
+    "spielbar": 117,
+    "ausgeschlossen": 0,
     "ordnung": 0
   },
-  "gespielt": 105,
+  "schirm": {
+    "spielbar": 115,
+    "ausgeschlossen": 2,
+    "fehlerhaft": 0,
+    "ursachen": {}
+  },
+  "gespielt": 117,
   "summe": {
+    "MONDE": 28,
+    "PASS": 46,
     "FAIL": 40,
-    "MONDE": 33,
-    "NICHT_SPIELBAR": 3,
-    "PASS": 29
+    "NICHT_SPIELBAR": 3
   },
   "dauer": {
-    "aufbau_ms": 178,
-    "gesten_ms": 31259,
-    "gesamt_ms": 31436
+    "aufbau_ms": 580,
+    "gesten_ms": 120976,
+    "gesamt_ms": 121555
   },
   "klassen": {
+    "MONDE": 28,
     "FAIL": 40,
-    "MONDE": 33,
     "NICHT_SPIELBAR": 3
   },
   "ecarts": [
     {
-      "id": "2026-12-10|projektmanager|projekt-zeitraum-verlaengern|B03#woche3",
-      "tor": "projekteRepository.aendern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Projekt nicht gefunden"
-    },
-    {
-      "id": "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3",
-      "tor": "planungRepository.writeWeek",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
-    },
-    {
-      "id": "2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-abbau-M10#stoerung",
+      "id": "2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-1012-M10#stoerung",
       "tor": "planungRepository.writeWeek",
       "verdict": "MONDE",
       "klasse": null,
@@ -57,102 +48,74 @@
       "zitat": "aucune Schicht de Tobias Reim le 2026-12-10 au plan"
     },
     {
-      "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan"
-    },
-    {
-      "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
-      "tor": "bestaetigungRepository.antwort",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan"
-    },
-    {
-      "id": "2026-12-10|fahrgemeinschaft|fg-bestaetigen|B03-restabbau#woche3",
-      "tor": "fahrgemeinschaftenRepository.bestaetigen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : ma:profil (aucun Mitarbeiter désigné par le geste) ; ma:profil (aucun Mitarbeiter désigné par le geste) ; plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Fahrgemeinschaft sur la ligne B03 du 10.12 ») ; fzfahrten (0 ligne(s) au registre des protocoles, aucune ne porte « KA-VT 2603 · 10.12 · VT2609-B03 Karlsruhe »)"
-    },
-    {
-      "id": "2026-12-10|mitarbeiter|fg-ich-komme|B03-M08#woche3",
-      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "Fahrgemeinschaft : le geste ne nomme ni id ni chantier («  »)"
-    },
-    {
-      "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-abbau-M10#stoerung",
+      "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-1012-M10#stoerung",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan"
     },
     {
-      "id": "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-abbau-M10#stoerung",
+      "id": "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-1012-M10#stoerung",
       "tor": "bestaetigungRepository.zeileEntfernt",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
-      "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-abbau-M10#stoerung",
+      "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-1012-M10#stoerung",
       "tor": "bestaetigungRepository.zeileEntfernt",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)"
     },
     {
-      "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-abbau#stoerung",
+      "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-1012#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08 · M11 · bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucune Schicht le 10.12 »"
     },
     {
-      "id": "2026-12-10|material|ausgabe-funk-abbau|B03-M11#woche3",
-      "tor": "materialRepository.bewegungBuchen",
+      "id": "2026-12-10|teamleiter|abnahme-aufgaben|sieben#woche3",
+      "tor": "koordinationRepository.todoSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Titel ist Pflicht"
     },
     {
       "id": "2026-12-10|einsatzleiter|cockpit-lesen|heute#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv » ; 0 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv, 2 Personen »"
+      "zitat": "1 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv » (états vus : neu) ; 1 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv, 2 Personen » (états vus : neu)"
     },
     {
       "id": "2026-12-10|fuhrpark|tuev-radar|dezember#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "8 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 8 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)"
+      "zitat": "10 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 gesperrt » (états vus : verfuegbar) ; 10 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 · TÜV 31.01.2027 » (états vus : verfuegbar)"
     },
     {
       "id": "2026-12-10|gf|ziele-dezember|2026-12#woche3",
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
+      "zitat": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|gf|ziel-dezember|B08#woche3",
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
+      "zitat": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|gf|ziel-dezember|M16#woche3",
       "tor": "koordinationRepository.zielSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
+      "zitat": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
     },
     {
       "id": "2026-12-10|kraftstoff|leitstand-lesen|morgen#woche3",
@@ -166,14 +129,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Dezember partiel »"
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Dezember partiel »"
     },
     {
       "id": "2026-12-10|lnb|ln-postfach-lesen|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée »"
+      "zitat": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
     },
     {
       "id": "2026-12-10|verwaltung|radar-dokumente|dezember#woche3",
@@ -181,6 +144,13 @@
       "verdict": "MONDE",
       "klasse": null,
       "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « un document échu bloque la cellule et se nomme »"
+    },
+    {
+      "id": "2026-12-10|k10-projektmanager-refus-dateien#deckung",
+      "tor": "dateienRepository.baustelleArchivieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
       "id": "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3",
@@ -211,39 +181,39 @@
       "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3",
+      "id": "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "120 ligne(s) au données de base, aucune ne porte « VT2609 FSG GmbH Südwest · FSG 1.0 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 0 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde »"
+      "zitat": "120 ligne(s) au données de base, aucune ne porte « DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « iso_woche » (états vus : vollzeit_168, stamm, teilzeit_100) ; 0 ligne(s) au registre des projets, aucune ne porte « aucun projet pour ce Kunde »"
     },
     {
-      "id": "2026-12-10|projektmanager|katalog-preis|FSG-150#woche3",
+      "id": "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h »)"
+      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
     },
     {
-      "id": "2026-12-10|projektmanager|katalog-preis|FSG-175#woche3",
+      "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h »)"
+      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
     },
     {
-      "id": "2026-12-10|projektmanager|katalog-preis|FSG-200#woche3",
+      "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
       "tor": "projekteRepository.katalogSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h »)"
+      "zitat": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
     },
     {
       "id": "2026-12-10|projektmanager|projekt-anlegen|B08#woche3",
       "tor": "projekteRepository.anlegen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Heidelberg · 24 000,00 € » (états vus : offen)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))"
+      "zitat": "relecture en échec : projekte (1 ligne(s) au registre des projets, aucune ne porte « VT2609-B08 Ludwigshafen · 14 500,00 € » (états vus : offen)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « aucune Baustelle avant le Kasten du 11.12 » (états vus : offen)) ; projekte (1 ligne(s) au registre des projets, aucune ne porte « lecture seule » (états vus : offen))"
     },
     {
       "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
@@ -264,21 +234,28 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "1 ligne(s) au registre des projets, aucune ne porte « 24 000,00 € » (états vus : offen) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Gewinn)"
+      "zitat": "1 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)"
     },
     {
       "id": "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
       "tor": "sonstigeAntraegeRepository.antragStellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : beantragt))"
+      "zitat": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : beantragt))"
     },
     {
       "id": "2026-12-10|mitarbeiter|vorschuss-zweiter|M09#woche3",
       "tor": "sonstigeAntraegeRepository.antragStellen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « un Antrag de 250,00 € » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : beantragt))"
+      "zitat": "relecture en échec : ma:antr (statut lu « beantragt », attendu « un Antrag de 250,00 € ») ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : beantragt))"
+    },
+    {
+      "id": "2026-12-10|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschzurueck#deckung",
+      "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück (src/modules/antraege/repository.js:1000) ; dieser Antrag lässt sich nicht mehr zurückziehen, die Entscheidung läuft bereits (:1002) », obtenu « Antrag nicht gefunden »"
     },
     {
       "id": "2026-12-10|gf|nachtrag-nach-abschluss|M14-2026-11-30#woche3",
@@ -306,14 +283,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « novembre clos »"
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « novembre clos »"
     },
     {
       "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
       "tor": "zeitbefundRepository.abrechnungNachtragen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (500 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt, bestaetigt))"
+      "zitat": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (478 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
     },
     {
       "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
@@ -327,42 +304,21 @@
       "tor": "statistikRepository.zuordnungSetzen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucune position de coûts « Lohnkosten November · VT2609-B03 Karlsru » au registre (12 en tout)"
+      "zitat": "aucune position de coûts « Lohnkosten November · VT2609-B03 Karlsru » au registre (0 en tout)"
     },
     {
       "id": "2026-12-10|kraftstoff|kfz-kosten-versuch|KA-VT2603#woche3",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fzkosten (3 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur, sonstiges)) ; statkosten (12 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucune remontée nouvelle » (états vus : fremdleistung, steuern, psa_kleidung, verpflegung, ausbildung, leasing))"
-    },
-    {
-      "id": "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
-      "tor": "durchfuehrungRepository.setzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "Durchführung : aucun Mitarbeiter désigné"
-    },
-    {
-      "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3",
-      "tor": "zeitbefundRepository.istSetzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-12-10 au plan"
-    },
-    {
-      "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M11#woche3",
-      "tor": "zeitbefundRepository.istSetzen",
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-12-10 au plan"
+      "zitat": "relecture en échec : fzkosten (2 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur, sonstiges)) ; statkosten (0 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucune remontée nouvelle »)"
     },
     {
       "id": "2026-12-10|lohn|lohnmonat-lesen|M10-1012#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « M10 10.12 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « M10 10.12 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3",
@@ -376,7 +332,7 @@
       "tor": "stammdaten.neuerMitarbeiterMitSpur",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
-      "zitat": "« stammdaten.neuerMitarbeiterMitSpur » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+      "zitat": "« stammdaten.neuerMitarbeiterMitSpur » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
     },
     {
       "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
@@ -390,14 +346,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
-    },
-    {
-      "id": "2026-12-10|fahrgemeinschaft|fg-durchgefuehrt|B03-restabbau#woche3",
-      "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrgemeinschaft nicht gefunden."
+      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
     },
     {
       "id": "2026-12-10|verwaltung|pflichten-deckung|M16#woche3",
@@ -414,18 +363,18 @@
       "zitat": "aucune Rückgabe au registre (0 en tout)"
     },
     {
-      "id": "2026-12-10|material|bestand-radar|dezember#woche3",
-      "tor": null,
-      "verdict": "MONDE",
-      "klasse": null,
-      "zitat": "31 ligne(s) au inventaire du matériel, aucune ne porte « Funkgerät 16 » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)"
-    },
-    {
       "id": "2026-12-10|verwaltung|aufgabe-pruefen-versuch|M16#woche3",
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+    },
+    {
+      "id": "2026-12-10|k10-teamleiter-refus-lohn#deckung",
+      "tor": "lohnKlaerungRepository.anlegen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
     },
     {
       "id": "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
@@ -460,7 +409,7 @@
       "tor": "koordinationRepository.todoStatus",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : todosall (4 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : erledigt, offen))"
+      "zitat": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
     },
     {
       "id": "2026-12-10|qm|kontrolle-vorbereiten-versuch|B03#woche3",
@@ -488,14 +437,21 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "9 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
+      "zitat": "10 ligne(s) au profil de Léa Martin, aucune ne porte « beendet » (états vus : fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-10|statistiker|rentab-B03|B03#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (états vus : Gewinn) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « Schlussrechnung offen » (états vus : Gewinn)"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
+    },
+    {
+      "id": "2026-12-10|k10-einsatzleiter-refus-lohn#deckung",
+      "tor": "lohnKlaerungRepository.anlegen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
     },
     {
       "id": "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",
@@ -509,7 +465,7 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « débité ») ; abwesenheiten (20 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : beantragt, genehmigt))"
+      "zitat": "relecture en échec : abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « débité ») ; abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : beantragt, genehmigt))"
     },
     {
       "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-verwaltung#woche3",
@@ -524,6 +480,20 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nur wer die Aufgabe gegeben hat, kann sie prüfen"
+    },
+    {
+      "id": "2026-12-10|lohn|chat-antwort|M06#woche3",
+      "tor": "chatRepository.senden",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Chat : le geste ne nomme pas la conversation"
+    },
+    {
+      "id": "2026-12-10|fahrgemeinschaft|fg-aufloesen|B03#woche3",
+      "tor": "fahrgemeinschaftenRepository.statusSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannter Status."
     },
     {
       "id": "2026-12-10|mitarbeiter|lohnabrechnung-lesen|M03#woche3",
@@ -562,42 +532,16 @@
     }
   ],
   "injouables": {
-    "ausgeschlossen": 2,
-    "fehlerhaft": {
-      "essai interdit sans ancre": 18,
-      "basis fautif": 18,
-      "WRONG ACTOR sans basis": 18
-    },
-    "beispiele": [
-      {
-        "id": "2026-12-10|k10-kraftstoff-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      },
-      {
-        "id": "2026-12-10|k10-projektmanager-refus-dateien#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      },
-      {
-        "id": "2026-12-10|k10-fahrgemeinschaft-refus-qm-freigabe#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      },
-      {
-        "id": "2026-12-10|k10-verwaltung-refus-kette#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      },
-      {
-        "id": "2026-12-10|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschzurueck#deckung",
-        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
-      }
-    ]
+    "ausgeschlossen": 0,
+    "beispiele": []
   },
   "vergleich": {
     "PASS": 0,
-    "A": 50,
+    "A": 40,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 33,
-    "OFFEN": 42
+    "M": 28,
+    "OFFEN": 49
   }
 }

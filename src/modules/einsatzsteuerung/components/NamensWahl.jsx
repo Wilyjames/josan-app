@@ -78,6 +78,15 @@ export default function NamensWahl({
   allesZeigen = false,
   freieEingabe = false,
   onFokus = null,
+  // 13.10.2026 · K16 (renfort conversion) — CE QUI DISTINGUE CETTE LISTE DES
+  // AUTRES. L'ancre de ce composant est STABLE par construction (« k2-gemeldet »
+  // sur chaque ligne du Wochenplan, et c'est juste : une ancre ne porte ni
+  // indice ni valeur de donnée). Mais trente gestes du Drehbuch visaient UNE
+  // cellule et ne pouvaient pas la nommer : la même prise sur chaque ligne,
+  // chaque jour, chaque Kasten de la semaine. L'appelante passe donc ici les
+  // attributs de donnée qui désignent SA cellule ; ils se posent à côté de
+  // l'ancre, jamais dedans, et le joueur vise les deux ensemble.
+  kennung = null,
 }) {
   const extern = wert == null ? "" : String(wert);
   const [z, setZ] = useState({ ...WAHL_LEER, text: extern });
@@ -191,7 +200,7 @@ export default function NamensWahl({
 
   return (
     <span className={`nwahl${offen ? " offen" : ""}${refusText ? " abgelehnt" : ""}`}
-      data-anker={anker}>
+      data-anker={anker} {...(kennung || {})}>
       <span className="nwahl-feld">
         <input
           ref={feldRef}

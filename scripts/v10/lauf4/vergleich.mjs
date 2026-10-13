@@ -33,9 +33,11 @@
 //  Sortie 0 si aucun geste n'est en A, B, C, I ou M ; 1 sinon ; 2 si une
 //  entrée manque ou est illisible.
 // ============================================================
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { liesDrehbuch, RACINE, DREHBUCH_DIR } from "./geste-schema.mjs";
 
 export const LAUF4_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
@@ -83,6 +85,41 @@ export function wertGleich(a, b) {
   return norm(a) === norm(b);
 }
 
+// ------------------------------------------------------------
+//  UNE CITATION D'ORACLE NOMME SON DOCUMENT, PUIS SON CHEMIN (12.10.2026)
+// ------------------------------------------------------------
+//  Le Drehbuch cite une valeur attendue par « orakel.json#lohnJeMonat.2026-11 » :
+//  le DOCUMENT avant le `#`, le CHEMIN après. Le comparateur passait la
+//  citation entière à `pfadLesen`, qui découpe sur [./] : il cherchait donc
+//  `orakel.orakel` et ne trouvait rien, puis écrivait « l'oracle ne porte pas
+//  le chemin », une classe A qui accusait l'oracle d'un manque dont il
+//  n'était pas coupable. Mesure du 12.10 (K3 l'a vue ligne à ligne, et je l'ai
+//  refaite) : `pfadLesen(orakel, "orakel.json#lohnJeMonat.2026-11")` rend
+//  `{ gefunden: false }`, et `pfadLesen(orakel, "lohnJeMonat.2026-11")` rend
+//  `{ gefunden: true, wert: 43605.48 }`, le soll exact. Trente-deux lignes
+//  tombaient là.
+//
+//  LA PRUDENCE QUI MANQUE À UN SIMPLE « COUPE AVANT LE # » : sur les 65
+//  citations du Drehbuch, 64 nomment `orakel.json` mais UNE nomme
+//  `src/diagnose/gate-sweep.json`. Couper aveuglément ferait lire
+//  « summe.rot » DANS l'oracle, qui ne le porte pas, et l'accuserait de
+//  nouveau. On lit donc le document, et on ne cherche dans l'oracle que ce
+//  qui s'y réfère ; une citation vers un autre document laisse l'attendu à la
+//  valeur ÉCRITE du geste, et le dit.
+// ------------------------------------------------------------
+const ORAKEL_DOKUMENT = /(^|\/)orakel\.json$/;
+/** Le document et le chemin d'une citation ; `imOrakel` dit lequel. */
+export function zitatLesen(zitat) {
+  const t = String(zitat || "").trim();
+  if (!t) return { dokument: null, pfad: null, imOrakel: false };
+  const i = t.indexOf("#");
+  if (i < 0) return { dokument: null, pfad: t, imOrakel: true };
+  const dokument = t.slice(0, i).trim();
+  const pfad = t.slice(i + 1).trim();
+  return { dokument: dokument || null, pfad: pfad || null,
+    imOrakel: !dokument || ORAKEL_DOKUMENT.test(dokument) };
+}
+
 /** Lit `a.b.c` (ou `a/b/c`, ou `a[0]`) dans un objet ; rend { gefunden, wert }. */
 export function pfadLesen(obj, pfad) {
   const teile = String(pfad || "").replace(/\[(\d+)\]/g, ".$1").split(/[./]/).filter(Boolean);
@@ -123,8 +160,10 @@ function orakelWerte(geste, orakel) {
   const out = [];
   for (const w of (geste.erwartet && geste.erwartet.werte) || []) {
     const e = { was: w.was, wert: w.wert !== undefined ? w.wert : null, orakel: w.orakel || null };
-    if (w.orakel && orakel) {
-      const r = pfadLesen(orakel, w.orakel);
+    const z = zitatLesen(w.orakel);
+    e.orakelDokument = z.dokument;
+    if (z.pfad && orakel && z.imOrakel) {
+      const r = pfadLesen(orakel, z.pfad);
       e.orakelGefunden = r.gefunden;
       e.orakelWert = r.gefunden ? r.wert : null;
     }
@@ -137,7 +176,13 @@ function orakelWerte(geste, orakel) {
 
 const wertVon = (liste, was) => {
   const t = (liste || []).find((x) => x && norm(x.was) === norm(was));
-  return t ? { gefunden: true, wert: t.wert !== undefined ? t.wert : t.gelesen } : { gefunden: false, wert: undefined };
+  return t ? { gefunden: true, wert: t.wert !== undefined ? t.wert : t.gelesen,
+    // Le joueur marque `fuerEcran` une valeur qu'il n'a RIEN à chiffrer : le
+    // geste ne nomme pas l'écran qui la montre, ou cet écran n'a aucun
+    // magasin. Ce n'est pas une valeur lue et fausse, c'est une valeur PAS
+    // ENCORE MESURÉE, et la classe de ce qui attend un témoin est OFFEN.
+    fuerEcran: t.fuerEcran === true }
+    : { gefunden: false, wert: undefined, fuerEcran: false };
 };
 
 /** Le refus vu par l'écran : la base d'abord (l'essai qui tranche, §4.2), puis l'action. */
@@ -152,7 +197,7 @@ function ecranErgebnis(e) {
  * undefined), `orakel` l'objet d'oracle (ou null).
  * Rend { id, klasse | null, stand, motif, banc, ecran, orakel }.
  */
-export function vergleicheGeste(geste, banc, ecran, orakel) {
+export function vergleicheGeste(geste, banc, ecran, orakel, schirme = null) {
   const id = geste.id;
   const soll = (geste.erwartet && geste.erwartet.ergebnis) || null;
   const werte = orakelWerte(geste, orakel);
@@ -179,18 +224,49 @@ export function vergleicheGeste(geste, banc, ecran, orakel) {
   const bancIst = banc.ergebnis && banc.ergebnis.erhalten;
   if (soll && bancIst && soll !== bancIst)
     return r("A", `l'oracle attend « ${soll} », le banc obtient « ${bancIst} »${banc.ergebnis.motif ? ` (${banc.ergebnis.motif})` : ""}`);
+  // ============================================================
+  //  UNE VALEUR QUE LE BANC N'AVAIT RIEN À CHIFFRER N'EST PAS UN ÉCART
+  //  (12.10.2026, mesure de K3 sur les 28 VERGLEICH)
+  //
+  //  Mes deux outils se contredisaient. Le joueur écrit, sur la ligne de
+  //  preuve, `fuerEcran: true` quand le geste cite une valeur sans nommer
+  //  l'écran qui la montre (ou quand cet écran n'a aucun magasin) : il dit
+  //  « je n'ai rien à chiffrer ici, cette valeur se relit à l'écran », et le
+  //  geste reste PASS. Le comparateur, lui, lisait `wert: null` et prononçait
+  //  une classe A : « la logique, le banc diffère de l'oracle ». 1 307 lignes
+  //  des 28 jours accusaient ainsi une divergence là où AUCUNE valeur n'avait
+  //  été lue. K3 l'a établi en relisant les 28 fichiers : zéro ligne où
+  //  l'oracle et le banc portent tous DEUX une valeur, et différente.
+  //
+  //  La classe de ce qui attend un témoin est OFFEN, et c'est écrit dans ma
+  //  propre table (`KLASSEN`). Une valeur marquée `fuerEcran` laisse donc le
+  //  geste OUVERT jusqu'à ce que l'écran parle, et le motif nomme les valeurs
+  //  en attente pour que la phase F sache quoi mesurer.
+  // ============================================================
+  const fuerEcran = [];
   for (const w of werte) {
-    if (w.orakel && w.orakelGefunden === false) return r("A", `l'oracle ne porte pas le chemin « ${w.orakel} » cité par « ${w.was} »`);
+    if (w.orakel && w.orakelGefunden === false) return r("A", `l'oracle ne porte pas le chemin « ${zitatLesen(w.orakel).pfad} » cité par « ${w.was} » (${w.orakel})`);
     if (w.soll == null) continue;
     const b = wertVon(banc.werte, w.was);
+    if (b.gefunden && b.fuerEcran) { fuerEcran.push(w.was); continue; }
     if (!b.gefunden) return r("A", `le banc n'a pas lu « ${w.was} »`);
     if (!wertGleich(b.wert, w.soll)) return r("A", `« ${w.was} » : oracle ${JSON.stringify(w.soll)}, banc ${JSON.stringify(b.wert)}`);
   }
+  if (fuerEcran.length && banc.verdict === "PASS")
+    return r(null, `le banc n'a rien à chiffrer pour ${fuerEcran.map((x) => `« ${x} »`).join(", ")} : ces valeurs se relisent à l'écran`,
+      { fehlt: "ecran", fuerEcran });
   if (banc.verdict && banc.verdict !== "PASS")
     return r("A", `le banc juge le geste ${banc.verdict} : ${banc.motif || "sans motif"}`);
 
   // ③ L'ÉCRAN.
-  if (!ecran) return r(null, "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran", { fehlt: "ecran" });
+  if (!ecran) {
+    const b = schirmBeleg(geste, schirme);
+    if (b) return r(null, b.ankerFait
+      ? `l'écran « ${b.schirm} » est prouvé ouvert et son ancre « ${b.anker} » est jouée (${b.dossier}) : il manque la LECTURE de la valeur à cet écran`
+      : `l'écran « ${b.schirm} » est prouvé ouvert (${b.dossier}) : il manque la lecture de la valeur à cet écran`,
+    { fehlt: "ecran", schirmBeleg: b });
+    return r(null, "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran", { fehlt: "ecran" });
+  }
   const ursache = ecran.ursache ? String(ecran.ursache).toLowerCase() : null;
   if (ursache === "monde") return r("M", `l'écran ne trouve pas l'objet dans le monde : ${ecran.grund || ""}`.trim());
   if (ECRAN_OUTIL.has(ecran.statut) || (ursache && URSACHE_OUTIL.has(ursache)))
@@ -218,10 +294,88 @@ export function vergleicheGeste(geste, banc, ecran, orakel) {
 }
 
 /** Le jour entier : rend l'objet VERGLEICH (sans l'écrire). */
+// ------------------------------------------------------------
+//  LES DOSSIERS P3, SOURCE DE LA COLONNE ÉCRAN (13.10.2026)
+// ------------------------------------------------------------
+//  La coordination demande de brancher `DOSSIERS/P3-*.json` sur la colonne
+//  ÉCRAN, et de CHIFFRER ce que ça libère. Voici la mesure, faite avant
+//  d'écrire la plomberie, parce qu'elle décide de ce que la plomberie peut
+//  honnêtement faire.
+//
+//  CE QUE LES DOSSIERS PORTENT : 42 écrans sur trois dossiers
+//  (einsatzleiter 20, master 16, portail 6), dont 21 avec
+//  `ouverture.mesuree_a_l_ecran: true`. Chaque écran porte des PAS
+//  (`preuve[].pas[]`) avec `anker`, `present`, `balise`, `fait`, et parfois
+//  `hors_mesure`. 18 pas sont `fait: true`.
+//
+//  CE QU'ILS NE PORTENT PAS : aucune VALEUR relue. Pas un champ, dans aucun
+//  des 42 écrans, ne dit ce qu'on a lu à l'écran. `forme` vaut
+//  « OUVERT_PAR_LE_PAS », `nouvelles` nomme l'écran apparu. Ils prouvent la
+//  JOIGNABILITÉ d'un écran et la présence de ses ancres, pas la lecture d'un
+//  chiffre.
+//
+//  CE QUE ÇA LIBÈRE, MESURÉ : 35 des 42 noms d'écran sont aussi nommés par des
+//  gestes, et 96 gestes nomment dans leur `lesen` un écran prouvé OUVERT.
+//  Mais sur les 18 pas `fait: true`, ZÉRO porte une ancre qu'un geste nomme :
+//  leurs ancres sont celles du harnais (`phasec.voile`, `wochenplan.karte`),
+//  pas les ancres de valeur des gestes. Donc le branchement libère ZÉRO PASS,
+//  et c'est le chiffre demandé.
+//
+//  POURQUOI JE N'EN LIBÈRE PAS QUAND MÊME 96. Accorder PASS parce qu'un écran
+//  s'ouvre, sans que personne n'ait lu la valeur, fabriquerait exactement les
+//  verts que j'ai passé la nuit à retirer (587 lignes marquées `fuerEcran`, et
+//  22 gestes verts le 26.11 parce qu'un refus attendu tombait pour la mauvaise
+//  raison). Un écran joignable n'est pas une valeur relue.
+//
+//  CE QUE LA PLOMBERIE FAIT DONC, ET C'EST UTILE : elle rend l'OFFEN
+//  INSTRUCTIF. Pour ces 96 gestes, le motif ne dit plus « le geste n'a pas
+//  encore été joué à l'écran » mais nomme le dossier et l'écran prouvé ouvert,
+//  et dit ce qui manque encore : la lecture de la valeur à cet écran. Et le
+//  jour où un dossier portera un pas `fait` à l'ancre d'un geste, ou une
+//  valeur relue, le tuyau est déjà en place pour le voir.
+const DOSSIERS_DIR = join(LAUF4_DIR, "DOSSIERS");
+
+/** Les écrans que les dossiers P3 prouvent : id → { dossier, profil, ouvert,
+ *  ancres: Set des ancres dont un pas est `fait` }. */
+export function dossiersP3Lesen(dir = DOSSIERS_DIR) {
+  const out = new Map();
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => /^P3-.*\.json$/.test(x))) {
+    let d = null;
+    try { d = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch { continue; }
+    const profil = (d.porte_3 || {}).profil || null;
+    for (const s of d.schirme || []) {
+      if (!s || !s.id) continue;
+      const o = s.ouverture || {};
+      const ancres = new Set();
+      for (const pr of o.preuve || []) for (const pas of pr.pas || []) if (pas && pas.fait && pas.anker) ancres.add(pas.anker);
+      const schon = out.get(s.id);
+      // Un même écran peut être prouvé par deux dossiers : la preuve s'ajoute.
+      if (schon) { schon.ouvert = schon.ouvert || !!o.mesuree_a_l_ecran; for (const a of ancres) schon.ancres.add(a); }
+      else out.set(s.id, { dossier: f, profil, ouvert: !!o.mesuree_a_l_ecran, ancres });
+    }
+  }
+  return out;
+}
+
+/** Ce que les dossiers disent des relectures d'un geste : l'écran prouvé
+ *  ouvert, et l'ancre dont un pas est fait s'il y en a une. */
+function schirmBeleg(geste, schirme) {
+  if (!schirme || !schirme.size) return null;
+  for (const l of (geste && geste.lesen) || []) {
+    const e = l && l.schirm && schirme.get(l.schirm);
+    if (!e || !e.ouvert) continue;
+    return { schirm: l.schirm, anker: l.anker || null, dossier: e.dossier,
+      ankerFait: !!(l.anker && e.ancres.has(l.anker)) };
+  }
+  return null;
+}
+
 export function vergleicheTag({ tag, gesten, banc, ecran, orakel, quellen = {} }) {
   const eigene = gesten.filter((g) => g && g.tag === tag)
     .sort((a, b) => (a.uhr < b.uhr ? -1 : a.uhr > b.uhr ? 1 : 0));
-  const zeilen = eigene.map((g) => vergleicheGeste(g, banc.get(g.id), ecran.get(g.id), orakel));
+  const schirme = dossiersP3Lesen();
+  const zeilen = eigene.map((g) => vergleicheGeste(g, banc.get(g.id), ecran.get(g.id), orakel, schirme));
   const summe = { PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 };
   for (const z of zeilen) summe[z.stand] = (summe[z.stand] || 0) + 1;
   const ids = new Set(eigene.map((g) => g.id));
@@ -242,6 +396,65 @@ function argumente(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i++) if (argv[i].startsWith("--")) a[argv[i].slice(2)] = argv[i + 1], i++;
   return a;
+}
+
+// ------------------------------------------------------------
+//  PAR QUOI CE FICHIER A-T-IL ÉTÉ ÉCRIT ? (13.10.2026)
+// ------------------------------------------------------------
+//  Demande de la coordination, et elle ne coûte qu'une phrase, donc je la pose.
+//  Elle naît d'un vrai dégât : K3 a trouvé 24 des 28 comparaisons identiques à
+//  l'octet près à un comptage de plusieurs trains plus tôt, alors que le
+//  comparateur lui-même avait changé de 89 lignes. Elle a failli signer un
+//  classement rendu par une version ANTÉRIEURE du juge. Relire un rouge sur la
+//  tête du moment ne suffit donc pas : il faut savoir par quelle tête ce qu'on
+//  relit a été PRODUIT. Quatre fenêtres ont perdu une nuit sur cette question.
+//
+//  Le fichier porte donc sa provenance : la tête du dépôt au moment de
+//  l'écriture, l'empreinte du comparateur qui a jugé (son propre fichier, pour
+//  que deux juges différents sur la même tête se distinguent), et l'heure. Si
+//  git n'est pas là, le champ le DIT au lieu de mentir.
+//  CORRECTION DU 13.10, ET C'EST MON PROPRE CHAMP QUI ÉTAIT FAUTIF. K3 a LU
+//  cette provenance au lieu de la croire, et y a trouvé `sauber: false` : donc
+//  le commit seul ne reproduisait pas les vingt-huit fichiers. Le champ n'avait
+//  pas menti, mais il MESURAIT LA MAUVAISE CHOSE. Une chaîne de jours ÉCRIT ses
+//  preuves dans l'arbre de travail : au moment où le juge écrit son fichier,
+//  l'arbre porte forcément les preuves que la course vient de produire, donc
+//  `sauber` ne pouvait JAMAIS être vrai pendant une course, et un champ qui est
+//  toujours faux ne renseigne personne.
+//
+//  Ce qu'un relecteur veut savoir est : « puis-je reproduire ce fichier ? », et
+//  cela ne dépend pas des artefacts que la course écrit, mais des fichiers qui
+//  DÉTERMINENT le résultat : le juge, le banc, le code de l'app, le Drehbuch,
+//  l'oracle. La provenance distingue donc les deux, et NOMME ce qui n'était pas
+//  propre, parce qu'un booléen ne dit pas quoi aller committer.
+const ERZEUGT = /^docs\/AUTOPILOT\/VT2609\/LAUF-4\/(?:BEWEIS|SCHNAPPSCHUSS|VERGLEICH)-|^docs\/AUTOPILOT\/VT2609\/LAUF-4\/RAPPORTS\//;
+
+function herkunftStempel() {
+  const lauf = (c) => { try { return execFileSync("git", c, { cwd: RACINE, encoding: "utf8" }); } catch { return null; } };
+  const kopf = (lauf(["rev-parse", "HEAD"]) || "").trim() || null;
+  const stand = lauf(["status", "--porcelain"]);
+  let richter = null;
+  try { richter = createHash("sha256").update(readFileSync(fileURLToPath(import.meta.url))).digest("hex").slice(0, 12); }
+  catch { richter = null; }
+  // Les lignes de `git status --porcelain` : « XY chemin », le chemin après la
+  // troisième colonne (un renommage porte « ancien -> neuf », on garde le neuf).
+  const unrein = stand === null ? null : stand.split("\n").map((l) => l.slice(3).trim())
+    .filter(Boolean).map((x) => (x.includes(" -> ") ? x.split(" -> ")[1] : x)).map((x) => x.replace(/^"|"$/g, ""));
+  const quellenUnrein = unrein === null ? null : unrein.filter((f) => !ERZEUGT.test(f));
+  return {
+    kopf: kopf || "inconnu (git muet dans cet arbre)",
+    kopfKurz: kopf ? kopf.slice(0, 9) : null,
+    // CE QUI COMPTE : les fichiers qui déterminent le résultat sont-ils tous
+    // committés ? Les preuves que la course écrit ne comptent pas, par
+    // construction elles ne peuvent pas l'être encore.
+    quellenSauber: quellenUnrein === null ? null : quellenUnrein.length === 0,
+    quellenUnrein: quellenUnrein === null ? null : quellenUnrein.slice(0, 20),
+    // Et l'arbre entier, pour qui veut la mesure brute : pendant une course
+    // elle est fausse, et c'est normal.
+    arbeitsbaumSauber: unrein === null ? null : unrein.length === 0,
+    richter: richter ? `vergleich.mjs:${richter}` : "inconnu",
+    geschrieben: new Date().toISOString(),
+  };
 }
 
 export function vergleichLaufen(opt) {
@@ -269,7 +482,9 @@ export function vergleichLaufen(opt) {
   });
   mkdirSync(aus, { recursive: true });
   const datei = join(aus, `VERGLEICH-${tag}.json`);
-  writeFileSync(datei, JSON.stringify(v, null, 2) + "\n");
+  // La provenance en TÊTE du fichier : c'est la première chose qu'un relecteur
+  // doit pouvoir lire, avant de croire un seul de ses chiffres.
+  writeFileSync(datei, JSON.stringify({ herkunft: herkunftStempel(), ...v }, null, 2) + "\n");
   return { v, datei };
 }
 

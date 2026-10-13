@@ -1,0 +1,201 @@
+{
+ "tor": "dateienRepository.baustelleArchivieren",
+ "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:288)",
+ "gestenSansRecette": 11,
+ "eingabeKeysFrequence": {
+  "stuecke": 6,
+  "wer": 6,
+  "grund": 6,
+  "drole": 6,
+  "am": 4,
+  "_zweitesOnglet": 1,
+  "basis": 5
+ },
+ "schirmHints": [
+  "einsatzleiter: Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)",
+  "gf: Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)",
+  "statistiker: dokumentation",
+  "lnb: Cascade de la Baustelle supprimée (Wochenplan › Kasten › Baustelle entière supprimer)",
+  "qm: dokumentation",
+  "fahrgemeinschaft: dokumentation",
+  "projektmanager: dokumentation",
+  "unterkunft: dokumentation"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "stuecke": [
+    {
+     "id": "foto:foto-{fileId de la photo du Kasten}",
+     "dateiId": "{fileId de la photo du Kasten}",
+     "name": "Absperrung_montiert.jpg",
+     "kategorie": "foto",
+     "bezug": "VT2609-B03 Karlsruhe",
+     "datum": "2026-11-27T08:30:00.000Z",
+     "wer": "Marek Wolf",
+     "herkunft": {
+      "view": "postfach",
+      "key": "23.11-29.11.26|2"
+     },
+     "quellKey": "23.11-29.11.26|2",
+     "entfalleneBaustelle": "VT2609-B03 Karlsruhe"
+    }
+   ],
+   "wer": "Marek Wolf",
+   "grund": "LAUF 4, essai : Baustelle entière supprimée, pièces archivées",
+   "drole": "einsatzleiter",
+   "am": "2026-11-28T16:00:00.000Z"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : les pièces d'une Baustelle supprimée : une entrée dans state:dateien_archiv (pièce entière, origine, motif) et le statut archiviert dans state:dateien_status (dateienRepository.baustelleArchivieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-g0|dateienRepository.baustelleArchivieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "stuecke",
+    "wer",
+    "grund",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "stuecke",
+    "wer",
+    "grund",
+    "drole",
+    "am"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|dateienRepository.baustelleArchivieren#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "stuecke",
+    "wer",
+    "grund",
+    "drole",
+    "am"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|dateienRepository.baustelleArchivieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "stuecke",
+    "wer",
+    "grund",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|k10-statistiker-refus-dateien#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokumentation"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.baustelleArchivieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "stuecke",
+    "wer",
+    "grund",
+    "drole",
+    "am"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|dateienRepository.baustelleArchivieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "stuecke",
+    "wer",
+    "grund",
+    "drole",
+    "am"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-qm-refus-dateien#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokumentation"
+   ]
+  },
+  {
+   "id": "2026-12-09|k10-fahrgemeinschaft-refus-dateien#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokumentation"
+   ]
+  },
+  {
+   "id": "2026-12-10|k10-projektmanager-refus-dateien#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokumentation"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-unterkunft-refus-dateien#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokumentation"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

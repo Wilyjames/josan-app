@@ -96,11 +96,21 @@ function dateienUnterSrc() {
   DATEIEN = out;
   return out;
 }
+/** Un nom qui entre dans une expression régulière s'échappe : un geste peut
+ *  nommer n'importe quoi, et ce n'importe quoi n'est pas un motif.
+ *  13.10.2026 — mesuré : le geste `2026-11-29|mitarbeiter|ohne-s3|…` nomme sa
+ *  porte « logEreignis (src/lib/verlauf.js) », citation mal formée du
+ *  générateur des contrôles. Découpée sur le point, elle donne la méthode
+ *  « js) », dont la parenthèse CASSAIT mon expression régulière :
+ *  « Invalid regular expression: /export\s+…\s+js)\b/ ». Mon outil levait sur
+ *  le nom au lieu de dire que le nom n'est pas un nom de porte. */
+const alsMotif = (x) => String(x == null ? "" : x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 /** Les fichiers dont le nom est exactement ce préfixe (`global` → …/global.js). */
 const dateienMitNamen = (kopf) => dateienUnterSrc().filter((f) => f.endsWith(`/${kopf}.js`));
 /** Les fichiers qui exportent cette fonction sous ce nom. */
 function dateienMitExport(methode) {
-  const re = new RegExp(`export\\s+(?:async\\s+)?(?:function|const)\\s+${methode}\\b`);
+  const re = new RegExp(`export\\s+(?:async\\s+)?(?:function|const)\\s+${alsMotif(methode)}\\b`);
   return dateienUnterSrc().filter((f) => {
     try { return re.test(readFileSync(join(RACINE, f), "utf8")); } catch { return false; }
   });
@@ -108,7 +118,7 @@ function dateienMitExport(methode) {
 
 /** Les `.jsx` où cette fonction est DÉFINIE (une fonction de composant). */
 function dateienMitDefinition(methode) {
-  const re = new RegExp(`(?:^|[^\\w$])(?:const|let|function|async function)\\s+${methode}\\s*[=(]`, "m");
+  const re = new RegExp(`(?:^|[^\\w$])(?:const|let|function|async function)\\s+${alsMotif(methode)}\\s*[=(]`, "m");
   const out = [];
   const lauf = (rel) => {
     for (const e of readdirSync(join(RACINE, rel), { withFileTypes: true })) {
@@ -150,15 +160,58 @@ export async function torAufloesen(name, { torDatei = null } = {}) {
   // (« darfEingeplantWerden ») : le joueur la cherche par son nom.
   const repository = schwanz ? kopf : "";
   const methode = schwanz || kopf;
+  // Les deux morceaux d'un nom de porte sont des IDENTIFIANTS. « logEreignis
+  // (src/lib/verlauf.js) » passe le contrôle ci-dessus (un seul point utile)
+  // mais ne nomme aucune porte : le dire franchement vaut mieux que de
+  // chercher un fichier qui exporterait « js) ». Le geste est alors injouable
+  // au banc, avec son nom en motif, et c'est à son auteur de le corriger.
+  //  LE CONTRÔLE NE PORTE QUE SUR LA MÉTHODE, et c'est mesuré : sur les quatre
+  //  noms du Drehbuch qui ne sont pas faits d'identifiants, « admin-accounts
+  //  .invite » a un trait d'union dans son PRÉFIXE, ce qui est illégal pour un
+  //  objet JavaScript mais parfaitement légal pour un FICHIER
+  //  (`src/lib/admin-accounts.js`), et la recherche par convention cherche
+  //  justement un fichier de ce nom. L'écarter ici lui donnerait un mauvais
+  //  motif (« ce n'est pas un nom de porte ») au lieu du bon (« introuvable,
+  //  voici les fichiers cherchés »). Une MÉTHODE, en revanche, est toujours un
+  //  identifiant : « js) » n'en est pas un, et rien ne l'exportera jamais.
+  const IDENT = /^[A-Za-z_$][\w$]*$/;
+  if (!IDENT.test(methode)) {
+    const e = new Error(`« ${name} » n'est pas un nom de porte : un nom de porte est fait d'identifiants (<repository>.<méthode>), et celui-ci porte autre chose`);
+    e.schlechterName = true;
+    throw e;
+  }
   const zeile = torZeile(name);
   const datei = (zeile && zeile.datei) || torDatei;
+  // Un `.jsx` est un composant : la porte y est une fonction de l'écran, pas
+  // du magasin. On le DIT sans tenter de le charger (node ne lit pas le JSX).
+  if (datei && /\.jsx$/.test(datei)) {
+    const e = new Error(`« ${name} » est nommée dans un composant de l'app (${datei}), pas dans le magasin : ce geste se joue à l'écran`);
+    e.imSchirm = true;
+    throw e;
+  }
   if (datei) {
     const mod = await modulLaden(datei);
     const objekt = mod[repository] || (mod.default && mod.default[repository]) || null;
-    if (!objekt) throw new Error(`${datei} n'exporte pas ${repository}`);
-    const fn = objekt[methode];
-    if (typeof fn !== "function") throw new Error(`${repository}.${methode} n'est pas une fonction dans ${datei}`);
-    return { name, repository, methode, fn: (...a) => fn.apply(objekt, a), objekt, zeile, datei };
+    // 13.10.2026 — UNE MAISON QUI EXPORTE SES FONCTIONS SANS LES GROUPER.
+    //  `backendFlag.setzeReadFrom` nomme un préfixe que src/data/backendFlag.js
+    //  n'exporte PAS : le fichier exporte ses fonctions une à une, et le
+    //  préfixe n'est qu'un nom de famille donné par le geste. Cette branche
+    //  exigeait l'objet et levait ; la recherche par convention, plus bas,
+    //  acceptait depuis toujours la fonction nue (`mod[methode]`). Trois
+    //  gestes du 26.11 (backendFlag ×2, errorLog ×1) sont devenus des rouges
+    //  d'OUTIL le jour où j'ai commencé à écouter `torOrt`, parce que
+    //  l'adresse donnée menait enfin ici. On accepte donc les deux formes, et
+    //  si aucune ne répond on ne lève pas : on laisse la recherche continuer,
+    //  pour qu'une adresse imprécise ne coûte pas le geste.
+    const nu = typeof mod[methode] === "function" ? mod[methode] : null;
+    const fn = objekt && typeof objekt[methode] === "function" ? objekt[methode] : nu;
+    if (typeof fn === "function")
+      return { name, repository, methode, fn: objekt && objekt[methode] === fn ? (...a) => fn.apply(objekt, a) : fn,
+        objekt: objekt || mod, zeile, datei };
+    // Le registre, lui, affirme l'adresse : son échec reste une faute nommée.
+    if (zeile && zeile.datei) throw new Error(objekt
+      ? `${repository}.${methode} n'est pas une fonction dans ${datei}`
+      : `${datei} n'exporte pas ${repository}`);
   }
   // Le registre ne porte pas ce nom : une fonction de composant se nomme comme
   // telle, une fonction de lib se cherche par convention.

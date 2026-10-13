@@ -2,7 +2,7 @@
   "art": "F-DIRIGENT-PLAN",
   "quoi": "LAUF 4, lot F1 : le plan de conduite de la phase F en données — l'ordre des jours, les comptes, les pauses, le budget, les portes et les gardes. Le texte qui fait loi est F-DIRIGENT.md, même dossier ; chaque règle y cite sa source. Ce fichier appartient au lot F1 seul.",
   "ecrit_le": "2026-10-12",
-  "socle": "origin/v2-socle 9ca2f1ef2",
+  "socle": "tete mesuree 6bf40715e (train 23) — cette branche porte exactement le socle (fast-forward). 77f29813f (train 22) verifiee par fetch : reelle, mais deja depassee.",
   "ordre": "Wilfrid, 12.10.2026 : « le maximum d'agents, très vite »",
   "concept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §8 (phase F) et §8 bis",
   "modele_execution": {
@@ -192,11 +192,14 @@
         "lecteur_s": 2,
         "marge": 1.2
       },
-      "source_couts": "M3-PHASE-D §5 (18 s master, 14-30 s les autres) ; ~2 s par geste de lecture (chiffres de M3) ; écriture et marge : modèle F1, F-DIRIGENT.md §3.5",
+      "source_couts": "M3-PHASE-D §5 ; ecriture et marge : modele F1",
       "formule": "minutes_jour = (lectures*2 + ecritures*5 + lecteurs*2) * 1,2 / 60",
-      "total_12_10_min": 653,
-      "total_cible_7228_h": "≈ 20 h de jeu pur (cohérent avec concept §10 : environ cinq journées de jeu)",
-      "calibrage": "le jour 1 vérifie le modèle (concept §10) ; écart > 50 % → ce bloc se corrige avant le jour 2"
+      "total_minutes": 1196,
+      "total_heures": 19.9,
+      "jour_le_plus_lourd": "2026-11-26 : 983 gestes, environ 168 min (2 h 48), 30 etats de session avant",
+      "cinq_premiers_jours_min": 636,
+      "a_midi": "653 min sur 3 835 gestes — le volume a presque double",
+      "consequence": "un jour n est plus une seance : le 26.11 seul demande pres de trois heures de jeu continu, hors preparation et hors rouges ; la reprise par --fortsetzen est prevue et sans cout, a condition de rester sur le meme jour de test"
     }
   },
   "portes": [
@@ -305,25 +308,21 @@
   ],
   "jours": {
     "2026-11-26": {
-      "rang": 1,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 351,
-        "lectures_tor_null": 97,
-        "ecritures": 254,
-        "lecteurs": 737,
-        "refus_attendus": 8,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 59
-      },
+      "gesten": 983,
+      "lectures": 97,
+      "ecritures": 886,
+      "lecteurs": 1884,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 168,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
           "p-rolle-fahrgemeinschaft",
           "p-rolle-fuhrpark",
-          "p-rolle-gf",
           "p-rolle-kraftstoff",
           "p-rolle-lnb",
           "p-rolle-lohn",
@@ -351,67 +350,25 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 31,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-gf",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [
-          "p-rolle-gf"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-11-27": {
-      "rang": 2,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 293,
-        "lectures_tor_null": 83,
-        "ecritures": 210,
-        "lecteurs": 572,
-        "refus_attendus": 8,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 48
-      },
+      "gesten": 541,
+      "lectures": 84,
+      "ecritures": 457,
+      "lecteurs": 1026,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 91,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
           "p-rolle-fahrgemeinschaft",
           "p-rolle-fuhrpark",
-          "p-rolle-gf",
           "p-rolle-kraftstoff",
           "p-rolle-lnb",
           "p-rolle-lohn",
@@ -439,67 +396,25 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 31,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-gf",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [
-          "p-rolle-gf"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-11-28": {
-      "rang": 3,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 342,
-        "lectures_tor_null": 117,
-        "ecritures": 225,
-        "lecteurs": 702,
-        "refus_attendus": 8,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 56
-      },
+      "gesten": 816,
+      "lectures": 118,
+      "ecritures": 698,
+      "lecteurs": 1495,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 135,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
           "p-rolle-fahrgemeinschaft",
           "p-rolle-fuhrpark",
-          "p-rolle-gf",
           "p-rolle-kraftstoff",
           "p-rolle-lnb",
           "p-rolle-lohn",
@@ -520,72 +435,32 @@
           "p-vt2609-m07",
           "p-vt2609-m08",
           "p-vt2609-m09",
+          "p-vt2609-m10",
           "p-vt2609-m11",
           "p-vt2609-m12",
           "p-vt2609-m13",
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 30,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-gf",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [
-          "p-rolle-gf"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-11-29": {
-      "rang": 4,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 404,
-        "lectures_tor_null": 154,
-        "ecritures": 250,
-        "lecteurs": 842,
-        "refus_attendus": 10,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 65
-      },
+      "gesten": 818,
+      "lectures": 155,
+      "ecritures": 663,
+      "lecteurs": 1525,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 134,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
           "p-rolle-fahrgemeinschaft",
           "p-rolle-fuhrpark",
-          "p-rolle-gf",
           "p-rolle-kraftstoff",
           "p-rolle-lnb",
           "p-rolle-lohn",
@@ -613,67 +488,25 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 31,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-gf",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [
-          "p-rolle-gf"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-11-30": {
-      "rang": 5,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 321,
-        "lectures_tor_null": 86,
-        "ecritures": 235,
-        "lecteurs": 670,
-        "refus_attendus": 7,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 54
-      },
+      "gesten": 728,
+      "lectures": 87,
+      "ecritures": 641,
+      "lecteurs": 1250,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 118,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
           "p-rolle-fahrgemeinschaft",
           "p-rolle-fuhrpark",
-          "p-rolle-gf",
           "p-rolle-kraftstoff",
           "p-rolle-lnb",
           "p-rolle-lohn",
@@ -701,74 +534,31 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 31,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-gf",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [
-          "p-rolle-gf"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-01": {
-      "rang": 6,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 181,
-        "lectures_tor_null": 54,
-        "ecritures": 127,
-        "lecteurs": 343,
-        "refus_attendus": 11,
-        "profils_acteurs": 15,
-        "profils_acteurs_absents": [
-          "projektmanager"
-        ],
-        "minutes_jeu_estimees": 29
-      },
+      "gesten": 217,
+      "lectures": 55,
+      "ecritures": 162,
+      "lecteurs": 395,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 35,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
           "p-rolle-fahrgemeinschaft",
           "p-rolle-fuhrpark",
-          "p-rolle-gf",
           "p-rolle-kraftstoff",
           "p-rolle-lnb",
           "p-rolle-lohn",
           "p-rolle-master",
           "p-rolle-material",
+          "p-rolle-projektmanager",
           "p-rolle-qm",
           "p-rolle-statistiker",
           "p-rolle-teamleiter",
@@ -790,73 +580,31 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 30,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-gf",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [
-          "p-rolle-gf"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-02": {
-      "rang": 7,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 141,
-        "lectures_tor_null": 41,
-        "ecritures": 100,
-        "lecteurs": 243,
-        "refus_attendus": 18,
-        "profils_acteurs": 15,
-        "profils_acteurs_absents": [
-          "projektmanager"
-        ],
-        "minutes_jeu_estimees": 22
-      },
+      "gesten": 206,
+      "lectures": 42,
+      "ecritures": 164,
+      "lecteurs": 345,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 32,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
           "p-rolle-fahrgemeinschaft",
           "p-rolle-fuhrpark",
-          "p-rolle-gf",
           "p-rolle-kraftstoff",
           "p-rolle-lnb",
           "p-rolle-lohn",
           "p-rolle-master",
           "p-rolle-material",
+          "p-rolle-projektmanager",
           "p-rolle-qm",
           "p-rolle-statistiker",
           "p-rolle-teamleiter",
@@ -878,60 +626,20 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 30,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-gf",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [
-          "p-rolle-gf"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-03": {
-      "rang": 8,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 198,
-        "lectures_tor_null": 58,
-        "ecritures": 140,
-        "lecteurs": 518,
-        "refus_attendus": 14,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 38
-      },
+      "gesten": 444,
+      "lectures": 60,
+      "ecritures": 384,
+      "lecteurs": 797,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 73,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -964,58 +672,20 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 30,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-04": {
-      "rang": 9,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 124,
-        "lectures_tor_null": 55,
-        "ecritures": 69,
-        "lecteurs": 292,
-        "refus_attendus": 9,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 21
-      },
+      "gesten": 575,
+      "lectures": 57,
+      "ecritures": 518,
+      "lecteurs": 789,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 86,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1048,58 +718,20 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 30,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-05": {
-      "rang": 10,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 159,
-        "lectures_tor_null": 53,
-        "ecritures": 106,
-        "lecteurs": 401,
-        "refus_attendus": 8,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 29
-      },
+      "gesten": 210,
+      "lectures": 56,
+      "ecritures": 154,
+      "lecteurs": 467,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 37,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1132,58 +764,20 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 30,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-06": {
-      "rang": 11,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 174,
-        "lectures_tor_null": 57,
-        "ecritures": 117,
-        "lecteurs": 465,
-        "refus_attendus": 14,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 33
-      },
+      "gesten": 266,
+      "lectures": 59,
+      "ecritures": 207,
+      "lecteurs": 595,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 47,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1216,58 +810,20 @@
           "p-vt2609-m14",
           "p-vt2609-m15"
         ],
-        "nombre": 30,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m15"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-07": {
-      "rang": 12,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 111,
-        "lectures_tor_null": 45,
-        "ecritures": 66,
-        "lecteurs": 269,
-        "refus_attendus": 7,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 20
-      },
+      "gesten": 236,
+      "lectures": 47,
+      "ecritures": 189,
+      "lecteurs": 404,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 37,
       "comptes": {
+        "nombre": 30,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1297,59 +853,23 @@
           "p-vt2609-m11",
           "p-vt2609-m12",
           "p-vt2609-m13",
-          "p-vt2609-m14"
+          "p-vt2609-m14",
+          "p-vt2609-m15"
         ],
-        "nombre": 29,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-08": {
-      "rang": 13,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 148,
-        "lectures_tor_null": 57,
-        "ecritures": 91,
-        "lecteurs": 356,
-        "refus_attendus": 6,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 26
-      },
+      "gesten": 221,
+      "lectures": 59,
+      "ecritures": 162,
+      "lecteurs": 444,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 37,
       "comptes": {
+        "nombre": 29,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1381,57 +901,20 @@
           "p-vt2609-m13",
           "p-vt2609-m14"
         ],
-        "nombre": 29,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-09": {
-      "rang": 14,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 182,
-        "lectures_tor_null": 75,
-        "ecritures": 107,
-        "lecteurs": 456,
-        "refus_attendus": 11,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 32
-      },
+      "gesten": 235,
+      "lectures": 78,
+      "ecritures": 157,
+      "lecteurs": 527,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 40,
       "comptes": {
+        "nombre": 29,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1463,57 +946,20 @@
           "p-vt2609-m13",
           "p-vt2609-m14"
         ],
-        "nombre": 29,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-10": {
-      "rang": 15,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 111,
-        "lectures_tor_null": 52,
-        "ecritures": 59,
-        "lecteurs": 230,
-        "refus_attendus": 12,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 18
-      },
+      "gesten": 117,
+      "lectures": 54,
+      "ecritures": 63,
+      "lecteurs": 219,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 18,
       "comptes": {
+        "nombre": 24,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1540,52 +986,20 @@
           "p-vt2609-m11",
           "p-vt2609-m12"
         ],
-        "nombre": 24,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m06",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-11": {
-      "rang": 16,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 112,
-        "lectures_tor_null": 58,
-        "ecritures": 54,
-        "lecteurs": 240,
-        "refus_attendus": 13,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 18
-      },
+      "gesten": 129,
+      "lectures": 60,
+      "ecritures": 69,
+      "lecteurs": 263,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 20,
       "comptes": {
+        "nombre": 26,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1607,7 +1021,6 @@
           "p-vt2609-m04",
           "p-vt2609-m05",
           "p-vt2609-m06",
-          "p-vt2609-m08",
           "p-vt2609-m09",
           "p-vt2609-m10",
           "p-vt2609-m11",
@@ -1615,55 +1028,20 @@
           "p-vt2609-m13",
           "p-vt2609-m14"
         ],
-        "nombre": 27,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m04",
-          "p-vt2609-m05",
-          "p-vt2609-m06",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-12": {
-      "rang": 17,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 64,
-        "lectures_tor_null": 37,
-        "ecritures": 27,
-        "lecteurs": 133,
-        "refus_attendus": 6,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 10
-      },
+      "gesten": 80,
+      "lectures": 39,
+      "ecritures": 41,
+      "lecteurs": 159,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 13,
       "comptes": {
+        "nombre": 22,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1683,58 +1061,29 @@
           "p-vt2609-m01",
           "p-vt2609-m03",
           "p-vt2609-m04",
-          "p-vt2609-m08",
+          "p-vt2609-m06",
+          "p-vt2609-m09",
           "p-vt2609-m10",
           "p-vt2609-m11"
         ],
-        "nombre": 21,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m08",
-          "p-vt2609-m10",
-          "p-vt2609-m11"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-13": {
-      "rang": 18,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 57,
-        "lectures_tor_null": 37,
-        "ecritures": 20,
-        "lecteurs": 118,
-        "refus_attendus": 6,
-        "profils_acteurs": 15,
-        "profils_acteurs_absents": [
-          "fahrgemeinschaft"
-        ],
-        "minutes_jeu_estimees": 9
-      },
+      "gesten": 74,
+      "lectures": 40,
+      "ecritures": 34,
+      "lecteurs": 142,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 11,
       "comptes": {
+        "nombre": 21,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
+          "p-rolle-fahrgemeinschaft",
           "p-rolle-fuhrpark",
           "p-rolle-kraftstoff",
           "p-rolle-lnb",
@@ -1748,50 +1097,26 @@
           "p-rolle-unterkunft",
           "p-rolle-verwaltung",
           "p-vt2609-m01",
-          "p-vt2609-m08",
+          "p-vt2609-m04",
+          "p-vt2609-m06",
+          "p-vt2609-m09",
           "p-vt2609-m10",
           "p-vt2609-m11"
         ],
-        "nombre": 18,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m08",
-          "p-vt2609-m10",
-          "p-vt2609-m11"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-14": {
-      "rang": 19,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 114,
-        "lectures_tor_null": 67,
-        "ecritures": 47,
-        "lecteurs": 285,
-        "refus_attendus": 12,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 19
-      },
+      "gesten": 111,
+      "lectures": 69,
+      "ecritures": 42,
+      "lecteurs": 256,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 18,
       "comptes": {
+        "nombre": 29,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1823,59 +1148,22 @@
           "p-vt2609-m14",
           "p-vt2609-m16"
         ],
-        "nombre": 29,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m02",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m06",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m13",
-          "p-vt2609-m14",
-          "p-vt2609-m16"
-        ],
-        "lecteurs_nommes": [],
         "hors_registre": [
           "p-vt2609-m16"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        ]
       }
     },
     "2026-12-15": {
-      "rang": 20,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 108,
-        "lectures_tor_null": 54,
-        "ecritures": 54,
-        "lecteurs": 251,
-        "refus_attendus": 14,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 18
-      },
+      "gesten": 117,
+      "lectures": 56,
+      "ecritures": 61,
+      "lecteurs": 239,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 18,
       "comptes": {
+        "nombre": 26,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1893,67 +1181,33 @@
           "p-rolle-unterkunft",
           "p-rolle-verwaltung",
           "p-vt2609-m01",
+          "p-vt2609-m02",
           "p-vt2609-m03",
           "p-vt2609-m04",
+          "p-vt2609-m06",
           "p-vt2609-m07",
-          "p-vt2609-m08",
           "p-vt2609-m09",
-          "p-vt2609-m10",
           "p-vt2609-m11",
           "p-vt2609-m12",
           "p-vt2609-m14",
           "p-vt2609-m16"
         ],
-        "nombre": 26,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m03",
-          "p-vt2609-m04",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m12",
-          "p-vt2609-m14",
-          "p-vt2609-m16"
-        ],
-        "lecteurs_nommes": [],
         "hors_registre": [
           "p-vt2609-m16"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        ]
       }
     },
     "2026-12-16": {
-      "rang": 21,
       "art": "fenster",
-      "mesure_du_12_10": {
-        "gesten": 130,
-        "lectures_tor_null": 82,
-        "ecritures": 48,
-        "lecteurs": 333,
-        "refus_attendus": 11,
-        "profils_acteurs": 16,
-        "profils_acteurs_absents": [],
-        "minutes_jeu_estimees": 22
-      },
+      "gesten": 133,
+      "lectures": 81,
+      "ecritures": 52,
+      "lecteurs": 307,
+      "profils_acteurs": 16,
+      "profils_acteurs_absents": [],
+      "minutes_jeu_estimees": 21,
       "comptes": {
+        "nombre": 25,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-chefin",
           "p-rolle-einsatzleiter",
@@ -1972,6 +1226,7 @@
           "p-rolle-verwaltung",
           "p-vt2609-m01",
           "p-vt2609-m03",
+          "p-vt2609-m04",
           "p-vt2609-m07",
           "p-vt2609-m08",
           "p-vt2609-m09",
@@ -1980,337 +1235,249 @@
           "p-vt2609-m14",
           "p-vt2609-m16"
         ],
-        "nombre": 24,
-        "acteurs": [
-          "p-rolle-chefin",
-          "p-rolle-einsatzleiter",
-          "p-rolle-fahrgemeinschaft",
-          "p-rolle-fuhrpark",
-          "p-rolle-kraftstoff",
-          "p-rolle-lnb",
-          "p-rolle-lohn",
-          "p-rolle-master",
-          "p-rolle-material",
-          "p-rolle-projektmanager",
-          "p-rolle-qm",
-          "p-rolle-statistiker",
-          "p-rolle-teamleiter",
-          "p-rolle-unterkunft",
-          "p-rolle-verwaltung",
-          "p-vt2609-m01",
-          "p-vt2609-m03",
-          "p-vt2609-m07",
-          "p-vt2609-m08",
-          "p-vt2609-m09",
-          "p-vt2609-m10",
-          "p-vt2609-m11",
-          "p-vt2609-m14",
-          "p-vt2609-m16"
-        ],
-        "lecteurs_nommes": [],
         "hors_registre": [
           "p-vt2609-m16"
-        ],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        ]
       }
     },
     "2026-12-24": {
-      "rang": 22,
       "art": "wintertag",
-      "mesure_du_12_10": {
-        "gesten": 1,
-        "lectures_tor_null": 1,
-        "ecritures": 0,
-        "lecteurs": 2,
-        "refus_attendus": 0,
-        "profils_acteurs": 1,
-        "profils_acteurs_absents": [
-          "master",
-          "gf",
-          "teamleiter",
-          "lohn",
-          "verwaltung",
-          "material",
-          "fuhrpark",
-          "kraftstoff",
-          "unterkunft",
-          "fahrgemeinschaft",
-          "statistiker",
-          "lnb",
-          "projektmanager",
-          "qm",
-          "mitarbeiter"
-        ],
-        "minutes_jeu_estimees": 1
-      },
+      "gesten": 1,
+      "lectures": 1,
+      "ecritures": 0,
+      "lecteurs": 2,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "lohn",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
       "comptes": {
+        "nombre": 2,
         "etats_a_avoir_avant_ce_jour": [
-          "p-rolle-einsatzleiter"
+          "p-rolle-einsatzleiter",
+          "p-vt2609-m01"
         ],
-        "nombre": 1,
-        "acteurs": [
-          "p-rolle-einsatzleiter"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-25": {
-      "rang": 23,
       "art": "wintertag",
-      "mesure_du_12_10": {
-        "gesten": 1,
-        "lectures_tor_null": 1,
-        "ecritures": 0,
-        "lecteurs": 1,
-        "refus_attendus": 0,
-        "profils_acteurs": 1,
-        "profils_acteurs_absents": [
-          "master",
-          "gf",
-          "teamleiter",
-          "einsatzleiter",
-          "lohn",
-          "verwaltung",
-          "material",
-          "fuhrpark",
-          "kraftstoff",
-          "unterkunft",
-          "fahrgemeinschaft",
-          "statistiker",
-          "lnb",
-          "projektmanager",
-          "qm"
-        ],
-        "minutes_jeu_estimees": 1
-      },
+      "gesten": 1,
+      "lectures": 1,
+      "ecritures": 0,
+      "lecteurs": 1,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "lohn",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm"
+      ],
+      "minutes_jeu_estimees": 1,
       "comptes": {
+        "nombre": 1,
         "etats_a_avoir_avant_ce_jour": [
           "p-vt2609-m01"
         ],
-        "nombre": 1,
-        "acteurs": [
-          "p-vt2609-m01"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-26": {
-      "rang": 24,
       "art": "wintertag",
-      "mesure_du_12_10": {
-        "gesten": 1,
-        "lectures_tor_null": 1,
-        "ecritures": 0,
-        "lecteurs": 2,
-        "refus_attendus": 0,
-        "profils_acteurs": 1,
-        "profils_acteurs_absents": [
-          "master",
-          "gf",
-          "teamleiter",
-          "einsatzleiter",
-          "verwaltung",
-          "material",
-          "fuhrpark",
-          "kraftstoff",
-          "unterkunft",
-          "fahrgemeinschaft",
-          "statistiker",
-          "lnb",
-          "projektmanager",
-          "qm",
-          "mitarbeiter"
-        ],
-        "minutes_jeu_estimees": 1
-      },
+      "gesten": 1,
+      "lectures": 1,
+      "ecritures": 0,
+      "lecteurs": 2,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
       "comptes": {
+        "nombre": 2,
         "etats_a_avoir_avant_ce_jour": [
-          "p-rolle-lohn"
+          "p-rolle-lohn",
+          "p-vt2609-m01"
         ],
-        "nombre": 1,
-        "acteurs": [
-          "p-rolle-lohn"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2026-12-31": {
-      "rang": 25,
       "art": "wintertag",
-      "mesure_du_12_10": {
-        "gesten": 1,
-        "lectures_tor_null": 1,
-        "ecritures": 0,
-        "lecteurs": 2,
-        "refus_attendus": 0,
-        "profils_acteurs": 1,
-        "profils_acteurs_absents": [
-          "master",
-          "gf",
-          "teamleiter",
-          "lohn",
-          "verwaltung",
-          "material",
-          "fuhrpark",
-          "kraftstoff",
-          "unterkunft",
-          "fahrgemeinschaft",
-          "statistiker",
-          "lnb",
-          "projektmanager",
-          "qm",
-          "mitarbeiter"
-        ],
-        "minutes_jeu_estimees": 1
-      },
+      "gesten": 1,
+      "lectures": 1,
+      "ecritures": 0,
+      "lecteurs": 2,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "lohn",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
       "comptes": {
+        "nombre": 2,
         "etats_a_avoir_avant_ce_jour": [
-          "p-rolle-einsatzleiter"
+          "p-rolle-einsatzleiter",
+          "p-vt2609-m01"
         ],
-        "nombre": 1,
-        "acteurs": [
-          "p-rolle-einsatzleiter"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2027-01-04": {
-      "rang": 26,
       "art": "wintertag",
-      "mesure_du_12_10": {
-        "gesten": 2,
-        "lectures_tor_null": 1,
-        "ecritures": 1,
-        "lecteurs": 5,
-        "refus_attendus": 0,
-        "profils_acteurs": 2,
-        "profils_acteurs_absents": [
-          "master",
-          "gf",
-          "teamleiter",
-          "einsatzleiter",
-          "material",
-          "fuhrpark",
-          "kraftstoff",
-          "unterkunft",
-          "fahrgemeinschaft",
-          "statistiker",
-          "lnb",
-          "projektmanager",
-          "qm",
-          "mitarbeiter"
-        ],
-        "minutes_jeu_estimees": 1
-      },
+      "gesten": 2,
+      "lectures": 1,
+      "ecritures": 1,
+      "lecteurs": 5,
+      "profils_acteurs": 2,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
       "comptes": {
+        "nombre": 3,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-lohn",
-          "p-rolle-verwaltung"
+          "p-rolle-verwaltung",
+          "p-vt2609-m01"
         ],
-        "nombre": 2,
-        "acteurs": [
-          "p-rolle-lohn",
-          "p-rolle-verwaltung"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2027-01-06": {
-      "rang": 27,
       "art": "wintertag",
-      "mesure_du_12_10": {
-        "gesten": 3,
-        "lectures_tor_null": 1,
-        "ecritures": 2,
-        "lecteurs": 6,
-        "refus_attendus": 0,
-        "profils_acteurs": 1,
-        "profils_acteurs_absents": [
-          "master",
-          "gf",
-          "teamleiter",
-          "einsatzleiter",
-          "verwaltung",
-          "material",
-          "fuhrpark",
-          "kraftstoff",
-          "unterkunft",
-          "fahrgemeinschaft",
-          "statistiker",
-          "lnb",
-          "projektmanager",
-          "qm",
-          "mitarbeiter"
-        ],
-        "minutes_jeu_estimees": 1
-      },
+      "gesten": 3,
+      "lectures": 1,
+      "ecritures": 2,
+      "lecteurs": 6,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
       "comptes": {
+        "nombre": 2,
         "etats_a_avoir_avant_ce_jour": [
-          "p-rolle-lohn"
+          "p-rolle-lohn",
+          "p-vt2609-m01"
         ],
-        "nombre": 1,
-        "acteurs": [
-          "p-rolle-lohn"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     },
     "2027-01-07": {
-      "rang": 28,
       "art": "wintertag",
-      "mesure_du_12_10": {
-        "gesten": 1,
-        "lectures_tor_null": 0,
-        "ecritures": 1,
-        "lecteurs": 1,
-        "refus_attendus": 1,
-        "profils_acteurs": 1,
-        "profils_acteurs_absents": [
-          "master",
-          "gf",
-          "teamleiter",
-          "einsatzleiter",
-          "verwaltung",
-          "material",
-          "fuhrpark",
-          "kraftstoff",
-          "unterkunft",
-          "fahrgemeinschaft",
-          "statistiker",
-          "lnb",
-          "projektmanager",
-          "qm",
-          "mitarbeiter"
-        ],
-        "minutes_jeu_estimees": 1
-      },
+      "gesten": 1,
+      "lectures": 0,
+      "ecritures": 1,
+      "lecteurs": 1,
+      "profils_acteurs": 1,
+      "profils_acteurs_absents": [
+        "master",
+        "gf",
+        "teamleiter",
+        "einsatzleiter",
+        "verwaltung",
+        "material",
+        "fuhrpark",
+        "kraftstoff",
+        "unterkunft",
+        "fahrgemeinschaft",
+        "statistiker",
+        "lnb",
+        "projektmanager",
+        "qm",
+        "mitarbeiter"
+      ],
+      "minutes_jeu_estimees": 1,
       "comptes": {
+        "nombre": 1,
         "etats_a_avoir_avant_ce_jour": [
           "p-rolle-lohn"
         ],
-        "nombre": 1,
-        "acteurs": [
-          "p-rolle-lohn"
-        ],
-        "lecteurs_nommes": [],
-        "hors_registre": [],
-        "note": "les comptes que les gestes de ce jour nomment (akteur.konto et lesen[].konto) ; PROFIL-TAGE.json (K13) fait foi pour les profils, cette liste dit les ETATS de session a avoir"
+        "hors_registre": []
       }
     }
   },
-  "relu_le": "2026-10-12 (relecture adverse sous Opus 5, le modèle que la clause 548 prévoit pour ce lot ; les sections ont été écrites pendant que la session était servie par claude-fable-5, dit en tête de RAPPORTS/F1.md)",
+  "relu_le": "2026-10-13, train 16 : cinquieme releve (3 835, 7 236, 7 267, 7 278, 7 280 gestes). Aucune mesure d ecran.",
   "wintertage_balayage": {
     "constat": "imFenster (geste-schema.mjs:43) accepte les sept jours d hiver ; trois outils construisent leur liste de jours depuis FENSTER.von → bis seulement et ne les voient pas. Mesuré par F1 le 12.10.",
     "outils": [
@@ -2347,40 +1514,339 @@
     "regle_de_conduite": "les sept jours se jouent et se comparent ; ils se jugent par sept commandes nommées ; tant que les trois demandes ne sont pas faites, la conduite ne déclare pas un jour d hiver « fermé comme les autres » : elle dit ce qui l a jugé (comparateur) et ce qui ne l a pas vu (bilan, couverture)."
   },
   "exclusions_de_fait": {
-    "mesure": "F1, 12.10, sur liesDrehbuch : gestes dont ecran.spielbar === false, puis ceux dont banc.spielbar === false aussi, puis les éléments de deckt qu aucun geste vivant ne couvre plus",
-    "gestes_ecran_injouables": 343,
-    "dont_injouables_aussi_au_banc": 340,
-    "motifs_distincts": 233,
-    "motif_dominant": "« la porte X : champ Y sans valeur dans le Drehbuch v3 » — la phrase en prose ne portait pas la donnée qu il faut pour appeler la porte ; ce n est pas une décision de Wilfrid",
-    "par_source": {
-      "v3": 340,
-      "stoerung": 2,
-      "woche3": 1
-    },
+    "mesure": "F1 sur 54ddb85c2",
+    "gestes_ecran_injouables": 1455,
+    "morts_des_deux_cotes": 371,
     "elements_sans_aucun_geste_vivant": {
-      "total": 276,
-      "funktion": 187,
-      "tor": 87,
-      "klausel": 2
+      "total": 226,
+      "funktion": 190
     },
-    "deux_chemins_avant_le_j0": [
-      "les lots de conversion donnent à ces gestes la valeur qui manque, et les 276 éléments retrouvent une preuve",
-      "la coordination rassemble les 276 en une liste motivée et la remet à Wilfrid pour signature (concept §2 précision 3 : le motif « banc » n existe plus)"
-    ],
-    "regle": "le dirigeant ne lance pas la phase F sur une liste que personne n a vue"
+    "etat": "la liste signee existe (PORTE-6-AUSSCHLUSS-LISTE.json) ; ce qui manque est son application par le plan de couverture"
   },
   "dependances_entre_jours": {
-    "mesure": "F1, 12.10, sur les 3 835 gestes (champ nach)",
-    "liens_dans_le_meme_jour": 1750,
-    "liens_vers_un_jour_anterieur": 215,
+    "mesure": "F1, 12.10 au soir, sur les 7 236 gestes",
+    "liens_dans_le_meme_jour": 4153,
+    "liens_vers_un_jour_anterieur": 268,
     "liens_vers_un_geste_absent": 0,
     "jours_concernes": 20,
-    "les_plus_lies": {
-      "2026-12-14": 28,
-      "2026-12-15": 37,
-      "2026-12-16": 58
-    },
     "ce_que_l_outil_ne_garde_pas": "vorgaengerOffen (ecran/tagesplan.mjs) passe un nach qui sort du jour et ne bloque que sur un predecesseur du meme jour qui n est pas PASS : aucun outil n empechera de jouer le 16.12 alors que les gestes dont ses 58 liens dependent n ont jamais passe",
     "consequence": "l ordre des jours est la SEULE garde de ces 215 liens ; un jour saute, joue hors de son rang ou laisse rouge sans etre ferme empoisonne silencieusement les suivants, d autant plus qu on avance"
+  },
+  "check_list_du_top_depart": {
+    "ou": "F-DIRIGENT.md §6, chaque ligne avec son proprietaire",
+    "bloquants": [
+      {
+        "n": 1,
+        "quoi": "le banc n a pas joue les 28 jours, et ses 28 VERGLEICH sont perimes (7 280 entrees pour 7 267 gestes)",
+        "qui": "K2 ; les lots du Drehbuch pour les gestes refuses"
+      },
+      {
+        "n": 2,
+        "quoi": "les 955 A et 599 M non instruits, a re-classer apres le rejeu",
+        "qui": "Opus 5 classe ; K2 et K3 instruisent ; les lots du Drehbuch corrigent"
+      },
+      {
+        "n": 3,
+        "quoi": "3 121 gestes non jouables a l ecran",
+        "qui": "les lots du Drehbuch, juge de K9 en arbitre"
+      },
+      {
+        "n": 4,
+        "quoi": "la liste signee des 226 n est appliquee par aucun plan de couverture (190 des 402 trous de fonction)",
+        "qui": "K11, en LISANT la liste"
+      }
+    ],
+    "mesures_de_la_machine": [
+      {
+        "quoi": "les 30 etats de session vivants",
+        "qui": "la coordination"
+      },
+      {
+        "quoi": "la copie figee servie et verifiee, paquet egal sur les deux mondes",
+        "qui": "la coordination"
+      },
+      {
+        "quoi": "la phase E : staging egal a l instantane du banc au J0",
+        "qui": "la coordination"
+      }
+    ],
+    "a_ecrire": [
+      {
+        "quoi": "la decision datee de M16 (mot de passe au coffre avant le 14.12, etat cree entre le 11.12 10:30 et le 14.12 08:30)",
+        "qui": "Wilfrid"
+      },
+      {
+        "quoi": "le chemin d execution du J0",
+        "qui": "K9 ou la coordination"
+      }
+    ],
+    "tombees_dans_la_nuit": [
+      "PROFIL-TAGE.json regeneree sur 7 267 gestes",
+      "la facon de fermer un jour d hiver (decision 4 de la porte 5)"
+    ],
+    "top_depart": "le jeu d ecran s ouvre le jour ou le banc est vert sur les 28 jours de cette tete et ou le juge ne refuse plus un geste ; le reste se fait en parallele, sauf la decision de M16 qui a une echeance interne au test"
+  },
+  "hash_mesure": "6bf40715e",
+  "vergleich_perimes": {
+    "mandat": "mesure demandee par la coordination ; la regeneration des comparateurs ne m appartient pas et je ne l ai pas lancee",
+    "sur_54ddb85c2": {
+      "socle": "439002bca",
+      "quand": "12.10 vers 23 h",
+      "entrees": 7280,
+      "gestes": 7267,
+      "ecart_net_trompeur": 13,
+      "en_trop": 170,
+      "cause_unique": "id absent du Drehbuch (zero doublon, zero entree datee d un autre jour)",
+      "par_jour": {
+        "2026-12-10": 20,
+        "2026-12-11": 19,
+        "2026-12-12": 16,
+        "2026-12-13": 16,
+        "2026-12-14": 31,
+        "2026-12-15": 43,
+        "2026-12-16": 25
+      },
+      "par_source": {
+        "woche3": 145,
+        "stoerung": 25
+      },
+      "jamais_compares": 157,
+      "jamais_par_source": {
+        "woche3": 97,
+        "deckung": 31,
+        "stoerung": 23,
+        "kontrolle": 6
+      },
+      "depuis_quel_hash": {
+        "les_preuves": "BEWEIS-BANC, VERGLEICH et SCHNAPPSCHUSS-BANC portent tous le meme dernier commit : ae853e66d, 12.10 16:43 (K2, onze adaptateurs de plus)",
+        "les_retraits": [
+          {
+            "hash": "3bc80d23b",
+            "heure": "12.10 13:23",
+            "quoi": "K7 voie 3, etapes 2b et 2c : B08 prend la semaine, l equipe et le vehicule du sol",
+            "ids": "KW51-B08 et les B08-* de la semaine 51"
+          },
+          {
+            "hash": "0792128e3",
+            "heure": "12.10 13:37",
+            "quoi": "K7 voie 3, etape 2d : B03 finit le 09.12, ses Abnahmen remplacent le Restabbau",
+            "ids": "B03-abbau, B03-restabbau"
+          }
+        ],
+        "conclusion": "la course du banc de 16:43 a tourne sur un arbre qui n avait pas la reecriture de K7, faite trois heures plus tot : un arbre en retard, pas une course de vitesse"
+      },
+      "defaut_d_instrument": "le champ erzeugt de chaque VERGLEICH porte la DATE DU TEST (22:59 du jour joue), jamais la date reelle de production : un fichier ne dit pas de quel Drehbuch il vient. A qui veut le corriger : K2"
+    },
+    "sur_4a89e62de": {
+      "quand": "2026-10-13",
+      "gestes": 7278,
+      "entrees": 7236,
+      "en_trop": 0,
+      "jamais_compares": 42,
+      "verifie_deux_fois": "en natif sur cette tete, et par extraction de 4c83a3bef (la tete donnee d abord) : resultat identique",
+      "les_42": [
+        {
+          "famille": "deckung",
+          "nombre": 31,
+          "quoi": "gestes de couverture k10-<profil>-nichtgetragen-… , un a deux par jour du 27.11 au 16.12",
+          "qui": "K10 les a ecrits, K2 les comparera"
+        },
+        {
+          "famille": "kontrolle",
+          "nombre": 11,
+          "quoi": "tous le 07.01, passage-ecran-final|<porte> : backup.*, baustelleCascade.*, les six *.mitarbeiterEntfernt",
+          "qui": "K4/K16 les ont ecrits, K2 les comparera"
+        }
+      ],
+      "conclusion": "rien a supprimer, personne a reprendre : la prochaine course du banc les ramasse. La seule garde a tenir est de verifier que le nombre d entrees d un comparateur egale le nombre de gestes de son jour avant de relire ses classes"
+    }
+  },
+  "etat": {
+    "gestes": 7280,
+    "fautes": 0,
+    "juge": {
+      "jouables_pour_de_bon": 3382,
+      "a_blanc_seulement": 266,
+      "a_reprendre": 2510,
+      "sur": 7280,
+      "pourcentage": "46,5 %",
+      "accord": "egal au JOUBAR a l unite"
+    },
+    "banc": {
+      "A": 2445,
+      "M": 739,
+      "I": 156,
+      "OFFEN": 3927,
+      "offen_sans_banc": 1348,
+      "offen_sans_ecran": 2579,
+      "progres": "les classes I tombent de 575 a 156 et les M de 930 a 739 ; les A restent a environ 2 450"
+    },
+    "vergleich": {
+      "gestes": 7280,
+      "entrees": 7267,
+      "en_trop": 0,
+      "jamais_compares": 13,
+      "les_13": "tous du 07.01, source kontrolle, passage-ecran-final|<porte>"
+    },
+    "p5": {
+      "ouvertures": "42 sur 42",
+      "prouves_a_l_ecran": "21 sur 42, juges sans un divergent (releve de la coordination, non mesurable de cette fenetre)"
+    },
+    "comptes": {
+      "nommes": 31,
+      "registre": 30,
+      "hors_registre": "p-vt2609-m16 (28 gestes), legitimement",
+      "m16": "sa decision datee n existe toujours que dans ce plan"
+    },
+    "porte_6": "presque : a une re-application pres (voir verification_porte_6)"
+  },
+  "thermometre_officiel": {
+    "nom": "JOUBAR",
+    "valeur": "3 382 jouables sur 7 280 (46,5 %)",
+    "mon_releve_natif": "identique a l unite (pruefen.mjs sur 84acb413c : 3 382 pour de bon, 266 de plus a blanc, 2 510 a reprendre)",
+    "ecart_de_hier_clos": "les 106 que je signalais venaient de mon arbre en retard, pas d une definition ; ce plan cite desormais le JOUBAR et ne propose plus un second compte"
+  },
+  "verification_porte_6": {
+    "mandat": "controle independant apres l application par K11 ; je n ai pas reprus son compte, j ai compte moi-meme ; je ne touche ni la liste ni sa signature",
+    "hash": "6bf40715e",
+    "liste_signee": {
+      "elements": 207,
+      "sorten": {
+        "funktion": 187,
+        "kontrolle": 16,
+        "klausel": 2,
+        "tor": 2
+      },
+      "mesuree_sur": "7 279 gestes, 369 morts",
+      "maigrissement": "226 -> 222 -> 207 en deux lots (7bb780d16 a 02:09 apres le train 8, ec2b7feb2 a 02:50 apres le train 13) ; les 19 departs sont TOUS inscrits dans le journal sorties avec leur preuve — la condition de la delegation de Wilfrid est donc tenue",
+      "le_nombre_226_est_perime": "de 19 : la liste dit 207, et son journal dit pourquoi"
+    },
+    "plan": {
+      "angewendet": 221,
+      "nichtAngewendet": 1,
+      "nichtAngewendet_detail": "ansicht:navigation, grund « element inconnu »"
+    },
+    "ecart": {
+      "signes_non_appliques": 0,
+      "appliques_non_signes": 14,
+      "les_14": [
+        "klausel:294",
+        "klausel:305",
+        "klausel:357",
+        "klausel:360",
+        "klausel:361",
+        "klausel:363",
+        "klausel:364",
+        "klausel:373",
+        "klausel:407",
+        "klausel:417",
+        "klausel:476",
+        "klausel:494",
+        "klausel:507",
+        "schirm-p5:navigation"
+      ],
+      "cote": "appliques mais PLUS signes ; ce sont 14 des 19 elements sortis de la liste, tous presents dans les 226 signes du 12.10 (verifie en relisant la version du commit 0a8d30c99)",
+      "nature": "le plan a applique la liste de l ere 226, pas la liste courante a 207 : une entree perimee, le meme defaut que celui du paragraphe 7",
+      "pourquoi_ce_n_est_pas_comptable": "un element ne sort de la liste que parce qu un lot lui a donne un geste jouable ; l exclure quand meme CACHE un element couvert derriere une exclusion",
+      "second_effet": "chaque entree appliquee porte signiert {von Wilfrid, am 2026-10-12}, les 14 comprises : le tampon survit au registre qui le fondait, il devrait etre lu dans la liste au moment de l application"
+    },
+    "gain_reel": "les trous de fonction tombent de 372 a 83 (767 fonctions, 187 exclues, 497 prouvees des deux cotes) et les trous totaux de 3 398 a 3 236",
+    "reparations": [
+      {
+        "ecart": "14 appliques non signes",
+        "qui": "K11",
+        "comment": "relancer l application contre la liste courante (207), pas contre l instantane des 226"
+      },
+      {
+        "ecart": "le tampon recopie",
+        "qui": "K11",
+        "comment": "lire signiert dans la liste au moment de l application"
+      },
+      {
+        "ecart": "le nombre 226 qui circule",
+        "qui": "la coordination",
+        "comment": "la liste dit 207 et son journal dit pourquoi"
+      },
+      {
+        "ecart": "la liste elle-meme",
+        "qui": "Wilfrid seul",
+        "comment": "ni K11, ni la coordination, ni F1 ne la modifient"
+      }
+    ],
+    "se_referme_quand": "angewendet compte 207 et cite exactement les 207 de la liste du moment",
+    "condition_d_hier_tenue": "la liste porte summe.gesten 7 279 : elle a bien ete re-mesuree apres les gestes neufs",
+    "pas_1_recit_tranche": {
+      "question": "le registre a-t-il maigri pendant que le plan appliquait un etat anterieur, ou le plan a-t-il gagne des lignes que le registre n a jamais eues ?",
+      "reponse": "LE PREMIER, mesure et non deduit : la liste que l arbre portait au commit d application de K11 (018d88d47, 13.10 00:57) comptait 222 elements (gemessen 00:06) et LES 14 Y ETAIENT TOUS. La liste a ensuite maigri a 207 (gemessen 00:49, commitee a 02:50 par ec2b7feb2).",
+      "le_plan_n_a_rien_invente": true,
+      "histoire_du_registre": "226 (12.10 21:02 et 21:19, gemessen 18:59) -> 227 puis 226 (13.10 00:17 et 00:21) -> 222 (02:09, gemessen 00:06) -> 207 (02:50, gemessen 00:49)",
+      "article_de_k3_verifie": "les deux artefacts ont ete produits a 43 minutes d ecart (sources du plan 23:44, liste mesuree 00:49) et commites a 1 h 53 d ecart (00:57 et 02:50) : c est toute l explication des quatorze"
+    },
+    "pas_1_les_quatorze": {
+      "cote_commun": "toutes manquent du cote de la LISTE SIGNEE : appliquees par le plan, plus portees par le registre",
+      "toutes_dans_la_liste_lue_par_k11": "14 sur 14",
+      "raison_commune_de_sortie": "journal sorties du 13.10 : « couvert par un geste vivant », avec le geste cite",
+      "lignes": [
+        {
+          "ids": [
+            "klausel:294",
+            "klausel:305",
+            "klausel:363",
+            "klausel:364",
+            "klausel:476"
+          ],
+          "motif": "mise en page sous 430 px (pastilles, respiration, libelles) : seul l ecran la juge",
+          "geste": "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:357",
+            "klausel:360",
+            "klausel:361"
+          ],
+          "motif": "mise en page au telephone (375 px) : seul l ecran la juge",
+          "geste": "2026-11-29|master|tutorial-telefon|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:373"
+          ],
+          "motif": "la page d accueil du Tutorial est une feuille du navigateur",
+          "geste": "2026-11-29|master|tutorial-start|alle-profile#v3"
+        },
+        {
+          "ids": [
+            "klausel:407",
+            "klausel:417",
+            "schirm-p5:navigation"
+          ],
+          "motif": "le rechargement de la page et l adresse sont des gestes du navigateur",
+          "geste": "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
+        },
+        {
+          "ids": [
+            "klausel:494"
+          ],
+          "motif": "mise en page sous 430 px (barre du bas) : seul l ecran la juge",
+          "geste": "2026-11-29|mitarbeiter|mobbar|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:507"
+          ],
+          "motif": "le defilement du doigt et l overscroll sont des gestes du navigateur sur telephone",
+          "geste": "2026-11-27|mitarbeiter|telefon-scroll|M04#v3"
+        }
+      ],
+      "preuves_de_sortie_verifiees": "les six gestes cites existent tous dans le Drehbuch de cette tete et sont tous VIVANTS (jouables a l ecran, non jouables au banc — juste pour des clauses de mise en page et de navigateur)",
+      "arithmetique": "15 elements sortis entre 222 et 207 ; le plan en applique 14 ; le quinzieme, ansicht:navigation, etait deja refuse par K11 et figure dans nichtAngewendet avec le motif « element inconnu ». Rien n est inexplique."
+    },
+    "consequence_realisee": {
+      "exclusions_fantomes": "OUI, 14 : des elements ecartes par une liste qui ne les ecarte plus, et chacun est sorti PARCE QU UN GESTE VIVANT LE COUVRE — le plan compte donc comme exclus 14 elements qui ont un geste jouable",
+      "jeux_interdits": "AUCUN, mesure : zero signe non applique, donc rien que la liste courante interdise n est compte comme couvert",
+      "effet_sur_le_chiffre": "le chiffre de couverture est faux de 14 sans qu une seule ligne soit rouge"
+    },
+    "pas_3_mon_recomptage": "viendra apres celui de K11 et ne lira pas son compte : angewendet doit porter 207 entrees, citer exactement les 207 de la liste du moment, les quatorze doivent en etre absentes, et la liste et le plan doivent avoir ete produits par la meme tete",
+    "ou_j_ai_cherche": "les deux fichiers sur cette tete, les sept versions du registre dans l historique git, la version exacte portee par l arbre au commit d application de K11, le journal sorties, et le Drehbuch pour les six gestes couvrants. Pas dans les branches non fusionnees : si une version du registre y vit, elle n entre pas dans ce compte."
   }
 }

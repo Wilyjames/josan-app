@@ -40,7 +40,7 @@ import { kalenderSpielen } from "../../../../src/__tests__/vt2609/welt/kalender.
 import { liesDrehbuch, pruefeGeste, FENSTER, KONTROLLEN } from "../geste-schema.mjs";
 import { akteurAus, alsSitzung } from "./akteure.mjs";
 import { torAufloesen } from "./tore.mjs";
-import { motifPasst } from "./ergebnis.mjs";
+import { motifVergleich } from "./ergebnis.mjs";
 import { argumenteBauen } from "./aufrufer.mjs";
 import { zustandNehmen, zustandSetzen } from "./sandkasten.mjs";
 import { PRUEFER, VOR, NACH, rufen } from "./pruefer.mjs";
@@ -49,6 +49,16 @@ import { wertGleich } from "../vergleich.mjs";
 
 const D = (iso) => new Date(`${iso}T00:00:00`);
 const plusTage = (iso, n) => { const d = D(iso); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+/** « src/modules/antraege/repository.js:1600 » → le chemin seul. Le Drehbuch
+ *  écrit l'endroit de la porte avec son numéro de ligne ; un numéro appartient
+ *  à un arbre et vieillit, le chemin non. */
+export const ortDatei = (x) => {
+  const s = String(x || "").trim();
+  if (!s) return null;
+  const m = s.match(/^(.+?\.(?:js|jsx|mjs))(?::\d+)?$/);
+  return m ? m[1] : null;
+};
+
 export const veilleVon = (tag) => plusTage(tag, -1);
 export const beweisDatei = (aus, tag) => join(aus, `BEWEIS-BANC-${tag}.jsonl`);
 export const schnappschussDatei = (aus, tag) => join(aus, `SCHNAPPSCHUSS-BANC-${tag}.json`);
@@ -163,6 +173,44 @@ async function wertePruefen(geste, lesen, ctx) {
   return out;
 }
 
+// ------------------------------------------------------------
+//  UNE PREUVE DOIT POUVOIR DIRE SI ELLE EST PÉRIMÉE (13.10.2026)
+// ------------------------------------------------------------
+//  Né d'une question que cinq fenêtres attendaient et que personne ne pouvait
+//  trancher en lisant les preuves : « combien de mes lignes de banc sont
+//  périmées par rapport au Drehbuch d'aujourd'hui ? »
+//
+//  J'ai pu mesurer ce que mes preuves PORTENT : sur 6 783 lignes comparées au
+//  Drehbuch du train 28, aucun geste n'avait disparu, 29 avaient changé de
+//  PORTE, aucun d'ACTEUR ni d'HEURE, et 498 gestes n'avaient pas de ligne de
+//  banc, dont 497 que le Drehbuch déclare lui-même injouables au banc.
+//
+//  MAIS JE N'AI PAS PU MESURER L'`eingabe`, parce que la ligne de preuve ne la
+//  portait pas : elle garde `aufruf.objekt`, un résumé que l'adaptateur choisit,
+//  pas l'entrée du geste. Or `eingabe` est EXACTEMENT ce que le remède de K4
+//  change, et donc exactement la dimension sur laquelle la question se pose.
+//  Une preuve qui ne porte pas de quoi se dater sur sa propre entrée oblige à
+//  la deviner, et c'est ainsi qu'on finit par relire une sortie périmée sans le
+//  savoir, ce que le bloc `herkunft` du comparateur a fermé un cran plus haut.
+//
+//  La ligne porte donc l'empreinte de CE QUI A ÉTÉ JOUÉ : la porte, l'acteur,
+//  l'heure et l'entrée, chacune hachée à part pour qu'un relecteur voie LAQUELLE
+//  a bougé, et non seulement que quelque chose a bougé.
+const abdruck = (x) => createHash("sha256")
+  .update(x === undefined ? "undefined" : JSON.stringify(x, Object.keys(x && typeof x === "object" ? x : {}).sort()))
+  .digest("hex").slice(0, 12);
+
+/** L'empreinte de ce que le banc a joué, champ par champ. */
+export function gesteAbdruck(geste) {
+  const e = geste.eingabe;
+  return {
+    tor: geste.tor || null,
+    eingabe: e === undefined ? null : abdruck(e),
+    akteur: abdruck({ profil: geste.akteur && geste.akteur.profil, konto: geste.akteur && geste.akteur.konto }),
+    uhr: geste.uhr || null,
+  };
+}
+
 /** Joue un geste sur le monde courant ; rend sa ligne de preuve. */
 export async function gesteSpielen(geste, { tag } = {}) {
   const t0 = performance.now();
@@ -170,6 +218,9 @@ export async function gesteSpielen(geste, { tag } = {}) {
     id: geste.id, tag: geste.tag, uhr: geste.uhr, quelle: geste.quelle, tor: geste.tor,
     akteur: { profil: geste.akteur.profil, konto: geste.akteur.konto }, kette: geste.kette || null, glied: geste.glied || null,
     welt: "MEM", pfad: { planung: planungBackend(), meldungen: notificationsBackend() },
+    // Ce que le banc a joué, haché champ par champ : c'est ce qui permet de
+    // dire si cette preuve est périmée, sans avoir à le deviner.
+    gespielt: gesteAbdruck(geste),
   };
   const fertig = (verdict, motif, rest = {}) => ({ ...zeile, verdict, motif, ...rest, dauer_ms: Math.round(performance.now() - t0) });
   if (geste.banc && geste.banc.spielbar === false) return fertig("NICHT_SPIELBAR", geste.banc.motif);
@@ -195,7 +246,18 @@ export async function gesteSpielen(geste, { tag } = {}) {
 
   if (geste.tor) {
     let tor;
-    try { tor = await torAufloesen(geste.tor, { torDatei: geste.torDatei || null }); }
+    // 13.10.2026 — LE DREHBUCH DIT OÙ EST LA PORTE, ET JE NE L'ÉCOUTAIS PAS.
+    //  Je lisais `geste.torDatei`, qu'AUCUN geste ne porte : les 2 355 gestes
+    //  qui nomment l'endroit de leur porte l'écrivent sous `torOrt`, avec son
+    //  numéro de ligne (« src/modules/antraege/repository.js:1600 »). Le
+    //  joueur retombait donc toujours sur la recherche par convention, et
+    //  quand elle échouait il rendait « porte introuvable », un rouge d'outil
+    //  là où le geste avait pourtant donné l'adresse. Mesuré : 256 gestes
+    //  nomment `anwesenheit.fahrtStatusMelden`, qui n'existe nulle part sous
+    //  ce nom, et dont le `torOrt` pointe src/legacy/App.jsx, c'est-à-dire un
+    //  composant : ces gestes se jouent à l'écran, et le motif le dit
+    //  maintenant au lieu de prétendre que rien n'a été trouvé.
+    try { tor = await torAufloesen(geste.tor, { torDatei: geste.torDatei || ortDatei(geste.torOrt) }); }
     catch (e) {
       // UN GESTE D'ÉCRAN N'EST PAS UNE FAUTE DE CONVERSION. Quand le nom est
       // celui d'une fonction de composant, le geste se joue à l'écran et le
@@ -203,6 +265,14 @@ export async function gesteSpielen(geste, { tag } = {}) {
       // le Drehbuch déclare lui-même injouable ici. Le registre de couverture
       // y lira ce qui reste dû à l'écran, au lieu d'un rouge d'outil.
       if (e.imSchirm) return fertig("NICHT_SPIELBAR", e.message);
+      // UN NOM QUI NE PEUT NOMMER AUCUNE PORTE N'EST PAS NON PLUS UNE FAUTE DE
+      // MON OUTIL. « logEreignis (src/lib/verlauf.js) » (citation mal formée du
+      // générateur des contrôles, deux gestes des 29 et 30.11) donne la méthode
+      // « js) » : rien ne l'exportera jamais. Mon outil n'a pas échoué, il a
+      // reconnu que le GESTE ne nomme pas de porte, et FEHLER dirait le
+      // contraire. Le geste est injouable, avec son nom en motif, et c'est à
+      // son auteur de le corriger.
+      if (e.schlechterName) return fertig("NICHT_SPIELBAR", e.message);
       return fertig("FEHLER", e.message);
     }
     // La porte, dans le ctx : l'adaptateur par défaut y lit sa signature.
@@ -250,8 +320,17 @@ export async function gesteSpielen(geste, { tag } = {}) {
   const rest = { aufruf, ergebnis, kontrollen, lesen, werte };
   if (ergebnis && ergebnis.erhalten !== soll)
     return fertig("FAIL", `l'oracle attend « ${soll} », le banc obtient « ${ergebnis.erhalten} »${ergebnis.motif ? ` : ${ergebnis.motif}` : ""}`, rest);
-  if (ergebnis && soll === "refus" && !motifPasst(geste.erwartet.motif, ergebnis.motif))
-    return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
+  if (ergebnis && soll === "refus") {
+    // 13.10.2026 — CE QUI A AGI SUR LE VERDICT SE LIT DANS LE VERDICT. Une
+    // ligne qui passe du rouge au vert parce que la typographie a été
+    // normalisée, et non parce qu'un lot a corrigé quelque chose, doit SE
+    // VOIR : sinon on croira qu'un lot l'a fermée. Même idée que le bloc
+    // `herkunft` du comparateur.
+    const v = motifVergleich(geste.erwartet.motif, ergebnis.motif);
+    if (v.normalisiert.length) rest.motifNormalisiert = v.normalisiert;
+    if (!v.passt)
+      return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
+  }
   const kFehler = kontrollen.filter((x) => x.verdict === "FAIL");
   if (kFehler.length) return fertig("FAIL", `contrôle(s) en échec : ${kFehler.map((x) => `${x.kontrolle} (${x.motif})`).join(" ; ")}`, rest);
   const ohneLeser = [...lesen.filter((x) => x.fehlt === "leser"), ...werte.filter((w) => !w.quelle && !w.ok && !w.fuerEcran)];
