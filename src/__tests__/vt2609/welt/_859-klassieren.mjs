@@ -139,11 +139,29 @@ for (const t of gs.tore || []) {
     const g = geste.get(b.geste);
     const quelle = g ? (g.quelle || null) : null;
     const suffixe = String(b.geste || "").split("#")[1] || null;
-    const motif = String(b.grund || "");
-    const fam = FAMILLES.find((x) => x.re.test(motif));
+    const motifRegistre = String(b.grund || "");
     // L'ÉCRITURE MESURÉE, relue dans la preuve du banc et non dans le registre.
     const pr = beweisLesen(b.datei, b.zeile);
-    const ctl = pr ? (pr.kontrollen || []).find((c) => c.kontrolle === nom && c.verdict === "FAIL") : null;
+    // ============================================================
+    //  13.10.2026 · LE REGISTRE EST D'UNE AUTRE GÉNÉRATION QUE LES PREUVES, et il a fallu le
+    //  mesurer pour le savoir. Le pointeur `datei:zeile` est JUSTE (vérifié : sur les 859, l'`id`
+    //  de la ligne pointée est bien le geste que le registre nomme), mais le CONTENU de cette ligne
+    //  a changé depuis que le registre a été bâti : 155 lignes sur 859 portent dans le registre un
+    //  motif que la preuve ne dit plus, dont 19 où la preuve ne dit même plus FAIL.
+    //
+    //  CE CLASSEMENT LIT DONC LE MOTIF DE LA PREUVE, et non celui du registre. Le registre est
+    //  gardé à côté (`motifRegistre`) pour que l'écart se voie, et l'écart est COMPTÉ dans la
+    //  sortie. Classer sur le motif du registre, comme le faisait ce même instrument ce matin,
+    //  c'est ranger 155 lignes d'après un symptôme périmé.
+    // ============================================================
+    const ctlJe = pr ? (pr.kontrollen || []).find((c) => c.kontrolle === nom) : null;
+    const standPreuve = ctlJe ? ctlJe.verdict : (pr ? pr.verdict : null);
+    const motifPreuve = ctlJe ? String(ctlJe.motif || "") : (pr ? String(pr.motif || "") : "");
+    const ctl = ctlJe && ctlJe.verdict === "FAIL" ? ctlJe : null;
+    // Le motif qui CLASSE est celui de la preuve ; à défaut de preuve lisible, celui du registre.
+    const motif = pr ? motifPreuve : motifRegistre;
+    const fam = FAMILLES.find((x) => x.re.test(motif));
+    const famRegistre = FAMILLES.find((x) => x.re.test(motifRegistre));
     const mes = ctl ? ctl.mesure : undefined;
     const geschrieben = mes && Array.isArray(mes.geschrieben) ? mes.geschrieben : null;
     const schrift = !pr ? "preuve introuvable"
@@ -157,7 +175,10 @@ for (const t of gs.tore || []) {
       registreStand: k.stand, registreGrund: k.grund || null,
       geste: b.geste || null, beweisDatei: b.datei || null, beweisZeile: b.zeile || null,
       quelle, suffixeId: suffixe, quelleStimmt: quelle !== null ? quelle === suffixe : null,
-      motif, famille: fam ? fam.nom : "à nommer à la main" });
+      motif, famille: fam ? fam.nom : "à nommer à la main",
+      motifRegistre, familleSelonRegistre: famRegistre ? famRegistre.nom : "à nommer à la main",
+      standPreuve, registreStimmt: motifRegistre === motifPreuve,
+      istNochFAIL: standPreuve === "FAIL" });
   }
 }
 
@@ -198,6 +219,21 @@ const sortie = {
   //  n'est donc pas une mesure du contrôle qu'elle nomme : qui corrigerait « IDEMPOTENCE » sur une
   //  telle porte poursuivrait un contrôle que le banc n'a jamais joué sur elle.
   // ============================================================
+  // ============================================================
+  //  L'ÉCART DE GÉNÉRATION ENTRE LE REGISTRE ET LES PREUVES, chiffré. Ce n'est pas une remarque de
+  //  prudence : c'est la mesure de combien de lignes le registre décrit d'après un état périmé du
+  //  banc, et de combien d'entre elles ne sont même plus des échecs.
+  // ============================================================
+  registreGegenProbe: {
+    gleich: F.filter((x) => x.registreStimmt).length,
+    verschieden: F.filter((x) => !x.registreStimmt).length,
+    nichtMehrFAIL: F.filter((x) => x.standPreuve !== "FAIL").length,
+    standDerProbe: F.reduce((o, x) => { const v = x.standPreuve ?? "(sans)"; o[v] = (o[v] || 0) + 1; return o; }, {}),
+    familleGeaendert: F.filter((x) => x.famille !== x.familleSelonRegistre).length,
+    nichtMehrFAILje: F.filter((x) => x.standPreuve !== "FAIL").map((x) => ({ porte: x.porte,
+      controle: x.controle, standPreuve: x.standPreuve, geste: x.geste,
+      motifRegistre: x.motifRegistre, motifPreuve: x.motif })),
+  },
   gesteUndZeilen: (() => {
     const g = {};
     for (const x of F) (g[x.geste] = g[x.geste] || []).push(x);
@@ -238,3 +274,10 @@ const G = sortie.gesteUndZeilen;
 console.log("gestes distincts      :", G.gesten, "pour", G.zeilen, "lignes · répartition", JSON.stringify(G.verteilung));
 console.log("sans contrôle en preuve:", G.ohneKontrolleInDerProbe, "dont", G.davonAufDenGrossen,
   "sur les", G.diePaarGrossen.length, "gestes qui portent dix lignes ou plus");
+const R = sortie.registreGegenProbe;
+console.log("");
+console.log("ÉCART DE GÉNÉRATION registre contre preuve :");
+console.log("   motif identique       :", R.gleich);
+console.log("   motif DIFFÉRENT       :", R.verschieden);
+console.log("   la preuve ne dit plus FAIL :", R.nichtMehrFAIL, "·", JSON.stringify(R.standDerProbe));
+console.log("   familles qui CHANGENT si l'on classe sur la preuve :", R.familleGeaendert);
