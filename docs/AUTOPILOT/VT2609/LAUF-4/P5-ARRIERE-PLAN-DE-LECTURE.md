@@ -655,6 +655,13 @@ la relit avant de s'en servir. Un cas qui le dit bien : on avait nommé
 `c34193b4b` comme tête d'une branche, la vraie était `b605ece15`, six commits
 plus loin.
 
+**LES BANCS COMPARENT DÉJÀ DES QUANTITÉS DÉRIVÉES SEPT CENT VINGT-HUIT FOIS.**
+C'est la première chose à savoir avant de lire le reste de cette section :
+l'étage ① n'est pas une forme nouvelle qu'on impose, c'est la PRATIQUE DOMINANTE
+du dépôt, et les 149 compteurs en dur sont les endroits qui lui échappent. La
+consigne ne demande donc pas aux fenêtres d'apprendre une forme, elle leur
+demande d'ÉTENDRE la leur.
+
 **LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.**
 Balayage de `src/__tests__/lauf4/`, méthode dite : lignes portant `toBe(`,
 `toEqual(` ou `toHaveLength(` suivi d'un nombre, dans les `*.test.js`, sur la
@@ -787,6 +794,23 @@ sur sept, et pourtant il fallait le vérifier : une attribution plausible n'est
 pas une attribution sûre, et c'est une attribution fausse qui avait coûté trois
 trains de collisions sur un autre banc. Vérifier a coûté une minute par fichier
 et a transformé sept suppositions justes en sept faits.
+
+**UN EN-TÊTE SE CORRIGE PAR SON PROPRIÉTAIRE, DANS LE MÊME GESTE QU'AUTRE
+CHOSE.** Trois raisons, et la troisième décide. Un en-tête corrigé par quelqu'un
+qui ne touche pas au fichier est une main de plus dans un banc PARTAGÉ, ce qui
+est la collision qu'on cherche à éviter. Le geste est gratuit quand il s'ajoute à
+un travail déjà en cours et coûte un aller-retour quand il voyage seul. Et
+surtout : l'en-tête dit ce que l'AUTEUR a voulu annoncer, donc le propriétaire
+est le SEUL qui puisse l'écrire sans mentir une seconde fois. Un banc qui n'a
+rien d'autre à corriger reçoit sa ligne de son propriétaire, seule.
+
+**S'ARRÊTER AVANT LA FAUTE COÛTE UNE QUESTION, S'ARRÊTER APRÈS COÛTE UNE
+ANALYSE.** Quatre fenêtres l'ont fait dans la même nuit, et le cas le plus net :
+un rapport invoquait deux fois « le cas de référence » par analogie sans jamais
+le NOMMER, et deux listes pouvaient être la bonne. La fenêtre a refusé de
+deviner laquelle avant d'engager son analyse, et a demandé. Une question coûte
+un tour ; une analyse bâtie sur la mauvaise liste coûte l'analyse, plus le temps
+de découvrir qu'elle était fausse, plus la défiance de ceux qui l'avaient lue.
 
 **ET UN TITRE QUI MENT EST UN DÉFAUT, PAS UN DÉTAIL.** Vérifié :
 `gardien-cockpit-jour-semaine.test.js` s'intitule « le jour de semaine du Cockpit
