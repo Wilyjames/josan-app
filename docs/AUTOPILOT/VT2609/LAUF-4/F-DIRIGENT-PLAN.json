@@ -1848,5 +1848,32 @@
     },
     "pas_3_mon_recomptage": "viendra apres celui de K11 et ne lira pas son compte : angewendet doit porter 207 entrees, citer exactement les 207 de la liste du moment, les quatorze doivent en etre absentes, et la liste et le plan doivent avoir ete produits par la meme tete",
     "ou_j_ai_cherche": "les deux fichiers sur cette tete, les sept versions du registre dans l historique git, la version exacte portee par l arbre au commit d application de K11, le journal sorties, et le Drehbuch pour les six gestes couvrants. Pas dans les branches non fusionnees : si une version du registre y vit, elle n entre pas dans ce compte."
-  }
+  },
+  "methode_de_recompte_pre_enregistree": {
+    "ou": "F-DIRIGENT.md §9",
+    "ecrite_le": "2026-10-13",
+    "preuve_d_anteriorite": "commitee avant toute lecture de l etat posterieur a la re-application de K11 ; l ordre des commits de la branche en est la preuve",
+    "je_lis": {
+      "registre": "PORTE-6-AUSSCHLUSS-LISTE.json, elemente[], id lu dans element puis id",
+      "plan": "DECKUNG-PLAN-LAUF-4.json, ausschluesse.angewendet[] et nichtAngewendet[]",
+      "tete": "celle de la branche apres fetch et fusion ; le hash mesure ET le hash du socle sont nommes ; si la tete bouge pendant la mesure, je refais tout sur la neuve"
+    },
+    "je_compte": "|elemente| ; |angewendet| ; A moins S (appliques non signes) ; S moins A (signes non appliques) ; les doublons de A ; et la presence une par une des quatorze du paragraphe 8.2",
+    "test_de_provenance": "liste.gemessen contre plan.quellen.inventar.abdeckungErzeugt ; le commit qui a ecrit chaque fichier ; et surtout le registre tel que l arbre le portait AU COMMIT D APPLICATION (git show <commit du plan>:<registre>), compte et compare a angewendet",
+    "test_du_tampon": "pour chaque entree de angewendet, son signiert doit correspondre a ce que le registre portait au moment de l application ; une entree tamponnee dont l element n etait pas dans le registre lu est le defaut",
+    "verdicts": {
+      "ferme": "A = S exactement, zero doublon, les quatorze absentes, provenance concordante",
+      "ouvert_fantome": "A moins S non vide : chaque ligne nommee, avec sa presence dans le registre lu et son entree au journal sorties",
+      "ouvert_interdit": "S moins A non vide — le cas le plus grave, un element exclu par Wilfrid compte comme couvert",
+      "non_concluant": "provenance discordante : ni ferme ni ouvert, le couple n est pas comparable, les deux moments sont nommes"
+    },
+    "piege_que_je_m_interdis": "ne pas figer 207 comme cible : le registre peut legitimement maigrir encore (journal sorties). La cible est l egalite des ensembles au moment de la mesure ; 204 des deux cotes avec ensembles egaux = FERME, 207 des deux cotes avec ensembles differents = OUVERT",
+    "ce_que_je_ne_lirai_pas": "ni le compte de K11, ni son rapport, ni un message annoncant le resultat ; un chiffre recu est consigne comme annonce et confronte APRES ma mesure",
+    "ce_que_je_ne_ferai_pas": "modifier le registre, sa signature ou le plan ; re-appliquer. Si l ecart persiste, je le nomme et je rends",
+    "deux_quatorze_a_ne_pas_confondre": {
+      "miens": "les exclusions fantomes du paragraphe 8.2, appliquees mais plus signees",
+      "de_cet": "les portes « non jouable par dessein » (le seul chemin d ecran entrainerait une ecriture non demandee, ou clorait ou detruirait un etat partage), qui font passer le tableau a combler de 342 a 328 sur 387 — elles ne comptent PAS comme obstacles et n entrent pas dans A moins S"
+    }
+  },
+  "consigne_de_langage": "Le registre dit 207 et son journal dit pourquoi. L ancien nombre ne subsiste qu a un seul endroit, la chaine de provenance du paragraphe 8.1, ou il nomme un etat historique date dont la disparition a tranche le recit ; le retirer de la effacerait la mesure qui a ferme le pas 1. Partout ailleurs, la taille du registre est celle qu il porte au moment de la mesure."
 }
