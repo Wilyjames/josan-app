@@ -19553,7 +19553,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "berichte_lesen",
@@ -19767,7 +19767,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "berichte_lesen",
@@ -19820,7 +19820,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "bestaetigung",
@@ -20884,7 +20884,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "bestaetigung",
@@ -20947,7 +20947,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokument_archivieren",
@@ -21074,7 +21074,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokument_archivieren",
@@ -21127,7 +21127,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokument-senden",
@@ -21344,7 +21344,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "dokument-senden",
@@ -21397,7 +21397,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "durchfuehrung",
@@ -21955,7 +21955,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "durchfuehrung",
@@ -22012,7 +22012,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "einsatz_freigabe",
@@ -22223,7 +22223,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "einsatz_freigabe",
@@ -22276,7 +22276,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "lesequittung",
@@ -22486,7 +22486,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "lesequittung",
@@ -22539,7 +22539,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ln_anforderung",
@@ -22755,7 +22755,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ln_anforderung",
@@ -22808,7 +22808,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "tankbeleg_zuordnung",
@@ -22940,7 +22940,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "tankbeleg_zuordnung",

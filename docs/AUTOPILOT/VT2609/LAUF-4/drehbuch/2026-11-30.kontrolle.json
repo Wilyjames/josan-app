@@ -4319,7 +4319,7 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-artikel-modifier",
+     "anker": "material",
      "ort": "Material › Bestand & Radar (édition rapide d'un champ)"
     },
     {
@@ -4419,14 +4419,8 @@
    "text": "Tim Reuter : un champ de la fiche d'article (bestand, mindest ou preis) posé par l'édition rapide de la table (materialRepository.inventarFeld), passage du geste",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
-     "material-artikel-modifier"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) » ; ancre non trouvée dans le code : « material-artikel-modifier » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ]
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) »"
+   }
   },
   {
    "id": "2026-11-30|qm|falscher-akteur|materialRepository.inventarFeld#kontrolle",
@@ -4461,7 +4455,7 @@
     {
      "profil": "qm",
      "schirm": "material",
-     "anker": "material-artikel-modifier",
+     "anker": "material",
      "ort": "Material › Bestand & Radar (édition rapide d'un champ)"
     }
    ],
@@ -4495,14 +4489,8 @@
    "text": "Qualitätsmanagement (sans le droit) tente materialRepository.inventarFeld : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
-     "material-artikel-modifier"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) » ; ancre non trouvée dans le code : « material-artikel-modifier » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) »"
    },
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle"
    ]
@@ -4544,13 +4532,13 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-artikel-modifier",
+     "anker": "material",
      "ort": "Material › Bestand & Radar (édition rapide d'un champ)"
     },
     {
      "profil": "gf",
      "schirm": "material",
-     "anker": "material-artikel-modifier",
+     "anker": "material",
      "ort": "Material › Bestand & Radar (édition rapide d'un champ)"
     }
    ],
@@ -4586,14 +4574,8 @@
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.inventarFeld depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
-     "material-artikel-modifier"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) » ; ancre non trouvée dans le code : « material-artikel-modifier » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) »"
    },
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle"
    ]
@@ -12314,7 +12296,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "antraege",
@@ -13375,7 +13357,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "antraege",
@@ -13439,7 +13421,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "fahrgemeinschaft",
@@ -15707,7 +15689,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "fahrgemeinschaft",
@@ -15785,7 +15767,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "fuhrpark",
@@ -17618,7 +17600,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "fuhrpark",
@@ -17691,7 +17673,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "kosten",
@@ -19242,7 +19224,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "kosten",
@@ -19312,7 +19294,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ln",
@@ -21278,7 +21260,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ln",
@@ -21351,7 +21333,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "lohn_abzuege",
@@ -21638,7 +21620,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "lohn_abzuege",
@@ -21692,7 +21674,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "material",
@@ -22334,7 +22316,7 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-artikel-modifier",
+     "anker": "material",
      "ort": "Material › Bestand & Radar (édition rapide d'un champ)"
     }
    ],
@@ -22368,14 +22350,8 @@
    "text": "Tim Reuter, droit retiré dans la même session, tente materialRepository.inventarFeld : refus",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
-     "material-artikel-modifier"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) » ; ancre non trouvée dans le code : « material-artikel-modifier » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) »"
    },
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ],
    "nach": [
     "2026-11-30|master|rechte-entzug|material|material#kontrolle"
    ]
@@ -23693,7 +23669,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "material",
@@ -23768,7 +23744,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "meldungen",
@@ -24524,7 +24500,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "meldungen",
@@ -24584,7 +24560,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "verlauf",
@@ -24716,7 +24692,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "verlauf",
@@ -33771,7 +33747,7 @@
     {
      "profil": "material",
      "schirm": "material",
-     "anker": "material-artikel-modifier",
+     "anker": "material",
      "ort": "Material › Bestand & Radar (édition rapide d'un champ)"
     }
    ],
@@ -33802,14 +33778,8 @@
    "text": "RÜCKWEG (R2) de materialRepository.inventarFeld : R2 : poser mindest 5, puis reposer l'ancienne valeur (1) par la même porte et relire : la table montre mindest 1 (eingabe = l'ancienne valeur)",
    "rezept": {
     "schirm": "material",
-    "ankerVorschlag": [
-     "material-artikel-modifier"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) » ; ancre non trouvée dans le code : « material-artikel-modifier » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.inventarFeld : ansicht « material », chemin « Material › Bestand & Radar (édition rapide d'un champ) »"
    },
-   "funktion": [
-    "BE|material|material-artikel-modifier"
-   ],
    "nach": [
     "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle"
    ]

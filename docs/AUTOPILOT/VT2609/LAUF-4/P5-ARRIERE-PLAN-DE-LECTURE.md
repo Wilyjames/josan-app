@@ -139,6 +139,30 @@ une. Les briefs CITENT cette section, ils ne la recopient pas.
 Aucune de ces règles n'est un principe : toutes sont nées d'un faux vert ou
 d'un faux rouge qu'une fenêtre a payé.
 
+## À LIRE AVANT TOUT LE RESTE
+
+Cette nuit, chaque fois qu'un chiffre divergeait entre deux fenêtres, nous avons
+cherché laquelle des deux s'était trompée. SIX FOIS SUR DIX, LA RÉPONSE ÉTAIT
+« AUCUNE ». Un arbre non nommé, un périmètre non dit, une méthode non écrite,
+une définition absente : deux mesures justes et un désaccord réel.
+
+**ET UNE RÈGLE SUR LA FAÇON D'ÉCRIRE LES AUTRES**, qui est la seule de ce genre
+et qui a sa place ici : UNE RÈGLE SE SOUMET À CELUI QUI DEVRA LA SUIVRE AVANT
+D'ÊTRE GRAVÉE. Mesuré trois fois en une heure : le motif de la forme, le crible
+qui rate et la distinction du gardien ont tous les trois été corrigés par la
+fenêtre qui APPLIQUAIT la règle, jamais par celles qui l'avaient écrite. Ce n'est
+pas une remarque de politesse, c'est une mécanique : la fenêtre qui applique est
+la SEULE à mesurer le coût d'une règle, et le coût fait partie de la règle. Un
+dossier qui ne dit pas comment il a été corrigé invite le lecteur suivant à
+refaire le même ordre, écrire, graver, puis découvrir.
+
+Les quinze sections qui suivent se lisent donc comme une liste de CAUSES et non
+comme une liste de FAUTES. Chaque règle existe parce qu'il manquait quelque
+chose à un énoncé, presque jamais parce que quelqu'un avait mal mesuré. C'est la
+différence entre un dossier qui sert et un dossier qui accuse, et c'est aussi
+pourquoi les règles sont écrites avec ce qu'elles ont coûté plutôt qu'avec qui
+l'a payé.
+
 ## A. Prouver QUEL arbre répond : trois barres
 
 Le contrôle par marqueur de la section « Deux pièges » ci dessus reste JUSTE
@@ -379,8 +403,17 @@ bloqué, pas sur un compte nul.
 **PRÉSENTE MAIS MASQUÉE**, le quatrième état, et il ne se range ni sous ABSENTE
 ni sous COUVERTE. Vérifié par moi dans le code : la densité du Wochenplan
 (`uebersicht`, `normal`, `detail`, défaut `detail`) ne conditionne AUCUN rendu.
-Sur dix-neuf occurrences dans `src/` hors bancs, une seule est en JSX,
-`App.jsx:6701`, et elle ne décide qu'une classe,
+Le mot vit à 23 LIGNES de `src/` hors TOUS les répertoires de bancs, soit 43
+OCCURRENCES puisque `styles.js` en porte plusieurs par ligne : App.jsx 6,
+`geraete-schluessel.js` 1, `sammler.js` 2, `styles.js` 14. Le chiffre est donné
+avec sa méthode parce qu'il en dépend entièrement : un premier relevé en avait
+compté 19, en n'excluant que `src/__tests__/` et en laissant passer deux fichiers
+de banc sous `src/lib/__tests__/`. Ni 19, ni 23, ni 43 ne sont faux, et aucun
+n'est vrai sans sa méthode. UN CHIFFRE SE DONNE AVEC SON COMPTE ET SON
+PÉRIMÈTRE, sinon deux mesures justes se disputent pour rien.
+
+Une seule de ces occurrences est en JSX, `App.jsx:6701`, et elle ne décide
+qu'une classe,
 `className={"wm wm-dichte-"+dichte}`. Ce qu'elle cache, elle le cache en CSS :
 `styles.js:14905` porte `display:none` sur `.wm-dichte-uebersicht .wm-crew`,
 `.wm-dichte-uebersicht .wm-mat`, `.wm-dichte-uebersicht .wm-luecken>span` et
@@ -536,6 +569,81 @@ exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de 
 SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
 « lots repris ailleurs ».
 
+**QUAND DEUX MESURES HONNÊTES DIVERGENT SUR LA MÊME OBSERVATION, CE N'EST PAS
+UNE ERREUR DE MESURE, C'EST UNE DÉFINITION QUI MANQUE.** Le cas qui l'a révélée :
+sur `datencenter-fiche`, un vérificateur avait corrigé la forme en « un PAS, non
+une navigation », et l'instrument officiel la classait `OUVERT_PAR_NAVIGATION`.
+Les DEUX lectures étaient vraies en même temps, le geste EST un clic et l'adresse
+CHANGE. Personne ne s'était trompé : la doctrine ne disait pas ce que la forme
+comptait. Avant de chercher lequel des deux a mal mesuré, chercher si la
+définition existe.
+
+**LA FORME COMPTE LE GESTE, JAMAIS SON EFFET**, et c'est la définition qui
+manquait. Le motif, et il faut le dire en entier parce que la première version
+était vraie sans dire POURQUOI : une forme qui compte l'EFFET dépend de
+l'implémentation du ROUTAGE, qu'un refactor peut changer sans que la porte bouge
+d'un pouce ; une forme qui compte le GESTE décrit ce que la personne FAIT, et
+elle ne bouge que si la porte bouge. La règle choisit donc l'INVARIANT contre le
+détail d'implémentation, et c'est pour cela qu'elle tient. Donc un
+clic qui change l'adresse est `OUVERT_PAR_LE_PAS`, avec un attribut
+`adresse_changee` porté sur la ligne pour que l'effet soit dit sans être compté ;
+et `OUVERT_PAR_NAVIGATION` est RÉSERVÉ aux portes dont le GESTE est lui même un
+acte de navigation, entrée de menu, onglet, adresse tapée.
+
+**UN CRIBLE QUI RATE DOIT RENDRE UNE LIGNE CORRIGIBLE, JAMAIS UNE VALEUR QU'ON
+CROIRA.** Mise en œuvre à citer : le crible d'onglets est EXPLICITE (`.blick.`,
+`.seg-`, `.reiter`, `ln-volet-`), et s'il rencontre un onglet nommé autrement, il
+rend un PAS avec l'attribut `adresse_changee`, donc une ligne lisible et
+corrigible, et jamais une forme inventée. C'est l'exact contraire des faux de
+cette nuit, qui tous AFFIRMAIENT quelque chose que la mesure n'autorisait pas. Un
+outil doit savoir de quoi son zéro est le zéro, et un crible doit savoir ce qu'il
+n'a pas su classer.
+
+**UNE RÈGLE NOUVELLE NE FORCE PAS TOUJOURS À REJOUER.** Distinguer ce qui change
+l'OBSERVATION de ce qui change sa CLASSIFICATION. La règle de forme ci dessus a
+été appliquée SANS remesurer, au motif que l'observation ne bouge pas et que
+seule l'ÉTIQUETTE change : une seule ligne reclassée sur trois dossiers,
+vérifiée dans la SOURCE geste par geste et non d'après les noms, et le juge
+officiel a accepté le dossier reclassé à l'identique, zéro divergent et zéro non
+vérifiable. Rejouer aurait coûté une séance pour rien.
+
+**TENIR UN BANC VERT ENTRE DEUX TRAINS, C'EST EN ÊTRE LE GARDIEN MÉCANIQUE ET
+NON LE PROPRIÉTAIRE.** La distinction manquait à la carte des bancs et elle
+explique un cas : `ecran-schirmnamen` a été recalibré DEUX fois par une fenêtre
+qui n'avait pas à le convertir. Recalibrer un compteur pour garder un banc vert
+est un geste mécanique ; CONVERTIR une assertion demande de connaître
+l'INTENTION de ce qu'elle garde, donc d'être le propriétaire. Une carte de bancs
+porte deux colonnes : qui le tient vert, et qui en connaît l'intention.
+
+**UN TRAIN PASSÉ AVANT LE DÉPART SE CORRIGE, UN TRAIN PASSÉ PENDANT LA COURSE SE
+DATE.** Le premier se répare en changeant de hash avant de lancer ; le second ne
+se rattrape pas, il s'écrit. Appliqué : une mesure lancée sur un hash donné a été
+vérifiée avant le départ, 41 commits d'écart trouvés, et la mesure refaite sur la
+tête du moment après contrôle que le train attendu y était contenu. Le hash a été
+corrigé sans demander, et c'était la bonne conduite.
+
+**UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
+`src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,
+pour 766 valeurs DISTINCTES, dont la chaîne vide qui compte pour une. Donc 765
+fonctions NOMMÉES plus 2 lignes sans identifiant, les deux étant sur
+`bericht-eingang`, ancres `be-r1` et `be-r2`. Le 766 qui circulait comptait la
+chaîne vide comme si c'était une fonction, et le mot « fonctions » ne disait pas
+que deux lignes n'en étaient pas. La parade n'est pas de corriger le nombre mais
+de changer la forme : un COUPLE, ici couvertes contre sans geste, à la place de
+tout compte de lignes. Un couple ne peut pas mentir sur ce qu'il compte, parce
+qu'il nomme les deux côtés.
+
+**ON NE DÉPÊCHE PAS UN ROUGE SANS SON HASH, ET ON NE L'ANNULE PAS SANS SA
+CAUSE.** La première moitié était déjà une règle, la seconde a été payée après :
+un rouge de `kontrollen` ① avait été ANNULÉ parce qu'il était vert à un train
+donné, et il est revenu avec une cause NEUVE, mesurée dans un arbre séparé. La
+cause : `2026-11-26.kontrolle.json`, qui est ENGENDRÉ, porte des chemins Windows
+à antislash là où son générateur rend des slashes. Un rouge annulé sur un vert
+d'un autre train n'est pas un rouge résolu, c'est un rouge non expliqué, et il
+revient. Même famille que le script qui réécrit un fichier et lui perd ses
+antislashs : dès qu'un fichier engendré traverse Windows, la séparation de
+chemins est un suspect.
+
 **ON NE TRAVAILLE PAS SUR UN HASH QU'ON N'A PAS VÉRIFIÉ SOI MÊME.** Un hash
 qu'on vous donne vieillit en minutes. Trois fois en une journée, et chaque fois
 ça a coûté quelque chose : un lot a rejoué sur une tête vieille de huit trains ;
@@ -547,11 +655,20 @@ la relit avant de s'en servir. Un cas qui le dit bien : on avait nommé
 `c34193b4b` comme tête d'une branche, la vraie était `b605ece15`, six commits
 plus loin.
 
-**LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.** Le
-balayage de src/__tests__/lauf4 en a mesuré QUATRE-VINGT-CINQ dans VINGT-HUIT
-fichiers, dont six dans le seul banc qui s'est disputé trois fois en une nuit
-(`ecran-schirmnamen`), six dans `kontrollen`, `bilan` et `banc-vergleich`, cinq
-dans `liens`, `befunde-01` et `banc-spielen`. L'ordre de préférence : ① partout
+**LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.**
+Balayage de `src/__tests__/lauf4/`, méthode dite : lignes portant `toBe(`,
+`toEqual(` ou `toHaveLength(` suivi d'un nombre, dans les `*.test.js`, sur la
+tête 877cbd7c1. Le chiffre brut est de 276, et il ne faut PAS le traiter en bloc,
+parce qu'il mélange trois choses que les trois étages distinguent justement :
+QUATRE-VINGT-DIX assertions portent un nombre de dix ou plus, CINQUANTE-NEUF un
+nombre de deux à neuf, et CENT VINGT-SEPT un `0` ou un `1`. Ces cent vingt-sept
+sont presque toutes des LOIS, zéro faute ou exactement un résultat, et les trois
+étages les laissent où elles sont : les convertir serait du travail pur. La
+famille à traiter est donc de 149 et non de 276, et un compte brut aurait envoyé
+cent vingt-sept assertions dans une conversion dont elles n'ont pas besoin.
+
+Un relevé antérieur annonçait 85 sur 28 fichiers avec un seuil à deux chiffres,
+ce qui était un PLANCHER et le disait. L'ordre de préférence : ① partout
 où c'est possible, comparer un ENSEMBLE et non un compte, ce qui est plus strict
 ET ne périme jamais, puisqu'un ensemble ne change que quand la chose change ;
 ② là où le nombre EST la chose mesurée, le lire dans un fichier de mesure posé
@@ -595,7 +712,25 @@ question qu'on cesse de pouvoir poser n'est pas une question résolue. C'est la
 jumelle de la loi de la section F sur les faux négatifs : les deux disent qu'un
 dossier doit porter ce qu'il ne sait pas.
 
-## I. Chiffres de cadrage
+## I. La carte des instruments
+
+Tout relevé dit par quel INSTRUMENT il a été obtenu, et dans lequel des trois
+états : MESURÉ PAR MOI, LU SANS JOUER, PAS JOUÉ. Un « lu sans jouer » reste une
+lecture honnête, mais il ne se compte pas comme une mesure, et un « pas joué » ne
+se compte pas du tout.
+
+ET DEUX COLONNES QUI ONT DÉJÀ ÉVITÉ DEUX FAUX, à porter pour chaque instrument :
+① l'instrument ÉCRIT-il quand on le joue ; ② son code de sortie veut-il dire ce
+qu'on croit. Mesuré : DEUX instruments de mesure sur TROIS salissent l'arbre
+qu'ils mesurent, et AUCUN ne le dit dans sa documentation. Un instrument qui
+écrit en mesurant n'est pas disqualifié, mais il doit être joué dans un arbre
+séparé et le relevé doit le dire.
+
+Le thermomètre a quatre éléments et pas un de moins : l'instrument NOMMÉ, le
+DÉNOMINATEUR, le HASH, et un rejoueur INDÉPENDANT de celui qui tient l'outil,
+dans un arbre séparé, puisque l'outil écrit sa propre table.
+
+## J. Chiffres de cadrage
 
 Sur les 2 160 ancres du dépôt, **1 444 sont des CONSTATS et non des gestes** :
 deux sur trois se prouvent par leur seule présence, gratuitement. C'est la voie
