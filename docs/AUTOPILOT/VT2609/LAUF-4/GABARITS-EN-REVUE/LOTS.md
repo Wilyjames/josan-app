@@ -13,7 +13,8 @@
 | W28 | S2 | branche lauf4-cet-gabarits-s2 06143ccc ; 1 posé par CET au paquet 13 | FAIT, relu ; 1 posé (kettenRepository.vorbereiten), 1 renvoyé (rueckRepository.erinnern) |
 | W29 | S2 | branche lauf4-cet-gabarits-s2 ed3c06689 ; 2 posés par CET au paquet 14 | FAIT, relu ; 2 posés, 1 renvoyé (entscheidungFesthalten) |
 | W30 | S2 | branche lauf4-cet-gabarits-s2 1f62eb8d | FAIT, relu : 0 gabarit, les 12 portes bloquées (causes vérifiées par CET) |
-| W31, W32 | S2 (décision de la coordination du 13.10, sur demande de CET) | — | EN MAIN |
+| W31 | S2 | branche lauf4-cet-gabarits-s2 38339e935 ; 6 posés par CET au paquet 16 | FAIT, relu : 6 gabarits (famille auditMappe), 6 portes bloquées (dokumentregisterZeiger) |
+| W32 | S2 (décision de la coordination du 13.10, sur demande de CET) | — | EN MAIN |
 | Les reprises de W27, W28, W29 | S2 | branche lauf4-cet-gabarits-s2 e9ad9df15, cd604c604 ; 2 posés par CET au paquet 15 | FAITES : senden et erinnern posés ; archivMitBelegen et entscheidungFesthalten retirés par S2 et actés au registre (causes ii et i) |
 | W33 à W38, R1, R2, FAM | — | — | NON ATTRIBUÉS ; les six autres fenêtres attendent toujours Wilfrid |
 
