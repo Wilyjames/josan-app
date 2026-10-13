@@ -144,7 +144,7 @@ export function bereichVon(b) {
   if (!def) return null;
   return { bereich: b, label: def.label, standard: def.standard.map(profilVon), unentziehbar: ROLLEN.unentziehbar(b).map(profilVon) };
 }
-const sieht = (p, ansicht) => !!ansicht && (ROLLEN.DISPO_ALLOW[drole(p)] || []).includes(ansicht);
+export const sieht = (p, ansicht) => !!ansicht && (ROLLEN.DISPO_ALLOW[drole(p)] || []).includes(ansicht);
 
 // ------------------------------------------------------------
 //  12.10.2026, K7 — L'ÉCRAN D'UNE PORTE : SON ADRESSE, PAS SA PROSE
