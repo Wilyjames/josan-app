@@ -13,6 +13,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/heute/verweigert",
    "tor": "dokumentAblage.korrigieren",
+   "torOrt": "src/lib/dokument/ablage.js:635",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -370,6 +371,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:780",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -781,6 +783,7 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/datencenter/verweigert",
    "tor": "datencenterRepository.bearbStatusSetzen",
+   "torOrt": "src/modules/datencenter/repository.js:284",
    "eingabe": {
     "basis": {
      "art": "rest",

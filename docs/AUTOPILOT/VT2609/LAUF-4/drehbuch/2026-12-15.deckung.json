@@ -220,6 +220,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
+   "torOrt": "src/modules/verlauf/repository.js:140",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -233,7 +234,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+    "motif": "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen."
    },
    "lesen": [
     {
@@ -1055,6 +1056,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/projekte",
    "tor": "aktenRepository.setzen",
+   "torOrt": "src/modules/projekte/repository.js:116",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -1068,7 +1070,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+    "motif": "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle)"
    },
    "lesen": [
     {

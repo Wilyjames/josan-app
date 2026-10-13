@@ -116,6 +116,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/plan/verweigert",
    "tor": "zeitbefundRepository.melden",
+   "torOrt": "src/modules/zeitbefund/repository.js:249",
    "eingabe": {
     "basis": {
      "art": "rest",
