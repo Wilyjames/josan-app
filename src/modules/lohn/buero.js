@@ -229,7 +229,13 @@ const _roh = {
     // forme exacte qu'elle avait hier, et le magasin ne porte pas un « on ne
     // sait pas » déguisé en valeur.
     if (quelle != null) ein.quelle = quelle;
-    const alt = await _roh.liste();
+    // LE PAPIERKORB BÜRO, ET LE DÉFAUT D'APP QUI L'EFFAÇAIT (nommé par CET le
+    // 13.10, déjà décrit sans être corrigé par scripts/v10/schirm/proben/be/
+    // lohn-3.mjs) : `_roh.liste()` exclut les lignes `geloescht`, et réécrire
+    // `state:buero` à partir de cette liste amputée effaçait la corbeille
+    // POUR DE BON à la première saisie suivante — sans toast, sans ligne de
+    // Verlauf. `alle()` porte la corbeille, `eintragen` n'a qu'à AJOUTER.
+    const alt = await _roh.alle();
     await sSet(BUERO_KEY, [...alt, ein]);
     await logEreignis({ domaene: "lohn", aktion: "buero_erfasst", akteur: ein.akteur,
       ref: `${maId}|${datum}`, details: { stunden: net, notiz } });
@@ -371,8 +377,12 @@ const _roh = {
   // ---------- Bloc 15 : « saisir, corriger, VALIDER les heures » ----------
   /** La validation du Lohn-Managers — seules les heures VALIDÉES font foi. */
   async pruefen(id, akteur) {
-    const alt = await _roh.liste();
-    const e = alt.find((x) => x.id === id);
+    // Même défaut, même réparation que `eintragen` : lire `alle()` pour que
+    // la corbeille traverse l'écriture, et garder EXPLICITEMENT la question
+    // que `liste()` posait en silence (une ligne jetée ne se valide pas) —
+    // le même garde-fou que `bearbeiten` porte déjà (`!x.geloescht`).
+    const alt = await _roh.alle();
+    const e = alt.find((x) => x.id === id && !x.geloescht);
     if (!e) throw new Error("Eintrag nicht gefunden");
     await wennOffen(String(e.datum).slice(0, 7));
     const neu = { ...e, geprueft: { von: akteur || "Lohnbüro", ts: new Date().toISOString() } };
@@ -403,13 +413,17 @@ const _roh = {
   /** Tout le mois d'un coup — chaque écriture non validée reçoit son haken. */
   async monatPruefen(monat, akteur) {
     await wennOffen(monat);
-    const alt = await _roh.liste();
+    // Même défaut, même réparation : `alle()` porte la corbeille jusqu'à la
+    // réécriture ; le `if` ci-dessous ajoute `e.geloescht ||` pour garder
+    // EXPLICITE ce que `liste()` excluait en silence (une ligne jetée ne se
+    // valide pas en lot plus qu'à l'unité).
+    const alt = await _roh.alle();
     const wer = akteur || "Lohnbüro";
     let n = 0;
     // Les heures validées PAR HOMME, pour lui dire ce qui compte désormais.
     const je = {};
     const neu = alt.map((e) => {
-      if (String(e.datum || "").slice(0, 7) !== monat || e.geprueft) return e;
+      if (e.geloescht || String(e.datum || "").slice(0, 7) !== monat || e.geprueft) return e;
       n++;
       if (e.maId) je[e.maId] = Math.round(((je[e.maId] || 0) + (+e.stunden || 0)) * 100) / 100;
       return { ...e, geprueft: { von: wer, ts: new Date().toISOString() } };
@@ -465,8 +479,11 @@ const _roh = {
     if (!darfSchreiben("buero", rolle, schreibRechte))
       throw new Error(`${tt("Nur")} ${schreibRollen("buero", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("dürfen Büro-Stunden erfassen")}`);
     if (!grund || !String(grund).trim()) throw new Error(tt("Grund ist Pflicht"));
-    const alt = await _roh.liste();
-    const e = alt.find((x) => x.id === id);
+    // Même défaut, même réparation : `alle()` porte la corbeille jusqu'à la
+    // réécriture, et `!x.geloescht` garde EXPLICITE ce que `liste()` excluait
+    // en silence — une ligne jetée n'a pas de validation à reprendre.
+    const alt = await _roh.alle();
+    const e = alt.find((x) => x.id === id && !x.geloescht);
     if (!e) throw new Error("Eintrag nicht gefunden");
     if (!e.geprueft) throw new Error(tt("Dieser Eintrag ist nicht geprüft"));
     await wennOffen(String(e.datum).slice(0, 7));

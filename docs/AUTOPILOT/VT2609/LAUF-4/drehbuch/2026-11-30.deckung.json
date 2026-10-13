@@ -719,7 +719,7 @@
    ],
    "deckt": [
     "ansicht:durchfuehrung",
-    "funktion:einsatzleiter-cockpit-ist-zeiten",
+    "funktion:BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
     "lien:DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/26"
    ],
    "kontrollen": [],

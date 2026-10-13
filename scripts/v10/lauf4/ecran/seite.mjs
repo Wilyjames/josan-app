@@ -354,6 +354,10 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
   if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
   const versucht = [];
   for (const anker of kandidaten) {
+    // UN VERBE QUI AGIT NE S'OUVRE PAS : le registre de l'app donne les ancres
+    // du volet, et l'une d'elles peut être un bouton d'exécution. On ne paie
+    // pas une ouverture avec un acte dans les données (garde de M3).
+    if (istAktAnker(anker)) { versucht.push(`${anker} non cliqué : verbe qui agit`); continue; }
     const k = await klicken(page, anker, { timeoutMs: Math.min(timeoutMs, 4000) });
     versucht.push(`${anker} ${k.ok ? "cliqué" : k.grund}`);
     if (!k.ok) continue;
@@ -398,11 +402,64 @@ export async function aktionLesen(page, anker, { timeoutMs = 8000 } = {}) {
   return { da: true, sichtbar: true, ...z };
 }
 
+/**
+ * LES VERBES QUI AGISSENT, que M3 refuse au clic. Une ancre dont le dernier
+ * segment est l'un d'eux déclenche un acte dans les données : on ne la clique
+ * pas pour OUVRIR quelque chose ni pour prouver qu'elle existe. Liste
+ * déclarée, jamais devinée (transmise par la coordination le 13.10).
+ */
+export const AKT_VERBEN = Object.freeze([
+  "ja", "nein", "ausfuehren", "senden", "speichern", "anlegen", "loeschen", "bestaetigen", "abrechnen",
+  "melden", "freigeben", "buchen", "absenden", "starten", "uebertragen", "zuordnen", "erfassen", "abschliessen",
+]);
+
+/** Le dernier segment d'une ancre est-il un verbe qui agit ? */
+export function istAktAnker(anker) {
+  const letzte = String(anker || "").split(/[.\-_/]/).pop().toLowerCase();
+  return AKT_VERBEN.includes(letzte);
+}
+
+/**
+ * CE QU'EST UNE ANCRE, AVANT DE LA CLIQUER.
+ *
+ * Mesuré par M3 le 13.10 : `plan.import-vorschau` EST le `div.modal-bg`
+ * (`App.jsx:3185`), et son `onClick` FERME quand on touche le fond. Cliquer
+ * cette ancre referme le panneau qu'on voulait ouvrir, et l'exécuteur conclut
+ * « rien ne s'est ouvert ». Pire pour ce lot : cette ancre est listée comme
+ * ancre de volet dans le registre de l'app (`schirme-nach-abbildung.json`),
+ * c'est-à-dire dans la table que `voletOeffnen` clique.
+ *
+ * La règle qui en sort : une ancre qui EST le panneau n'est pas le geste. Sa
+ * seule présence vaut constat, et on ne la clique pas.
+ */
+export function panneauInDerSeite(sel) {
+  const el = document.querySelector(sel);
+  if (!el) return { da: false };
+  const tag = el.tagName.toLowerCase();
+  const interaktiv = ["button", "a", "input", "select", "textarea", "summary", "label", "option"].includes(tag)
+    || el.getAttribute("role") === "button" || el.getAttribute("role") === "option" || el.hasAttribute("tabindex");
+  return {
+    da: true, tag, interaktiv,
+    hintergrund: el.classList.contains("modal-bg") || el.classList.contains("jw-blatt"),
+    titel: ((el.querySelector(".modal-h b") || {}).textContent || "").trim().slice(0, 60),
+  };
+}
+
 export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000 } = {}) {
   const el = await sichtbaresElement(page, anker, timeoutMs);
   if (!el) return { ok: false, art: "absent", grund: `ancre ${anker} absente ou invisible` };
-  const z = await el.evaluate((e) => ({ aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "" }));
+  const z = await el.evaluate((e) => ({
+    aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "",
+    hintergrund: e.classList.contains("modal-bg"),
+    tag: e.tagName.toLowerCase(),
+  }));
   if (z.aus) return { ok: false, art: "deaktiviert", grund: z.titel || "action désactivée" };
+  // UNE ANCRE QUI EST LE PANNEAU N'EST PAS LE GESTE : le fond d'un modal
+  // referme en se faisant cliquer (`plan.import-vorschau` EST le
+  // `div.modal-bg`, App.jsx:3185). Sa présence vaut constat.
+  if (z.hintergrund) {
+    return { ok: false, art: "panneau", grund: `l'ancre ${anker} EST le panneau (${z.tag}.modal-bg, qui se referme en se faisant cliquer) : sa présence vaut constat, on ne la clique pas` };
+  }
   if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
   return { ok: true, art: doppelt ? "doppelklick" : "klick" };
 }
@@ -642,14 +699,60 @@ export function geheInDerSeite(pfad) {
  * l'adresse après 1,5 s (App.jsx:4636-4665). On attend donc 2 s que
  * l'adresse TIENNE avant de dire l'écran ouvert. Rend { ok, grund }.
  */
+/**
+ * CE QUI EST OUVERT PAR-DESSUS L'ÉCRAN MANGE LES CLICS, et il faut le refermer
+ * avant d'enchaîner.
+ *
+ * Mesuré au navigateur par la fenêtre de la porte 3 le 13.10 : la fiche du
+ * Datencenter s'ouvre en MODAL dont le fond `.modal-bg` intercepte TOUS les
+ * clics, le menu devient inatteignable, et c'est ce qui a arrêté sa première
+ * passe. Sans cette fermeture, tous les pas suivants échouent sur un sol muet
+ * et on lit ça comme des ancres absentes.
+ *
+ * On referme par le `×` de la maison (`.m-x`, vingt occurrences dans `src/`),
+ * qui est un pur fermer : pour la fiche du Datencenter il appelle
+ * `setAnsicht(null)` (`DatencenterView.jsx:740`) et n'écrit rien.
+ *
+ * UNE EXCEPTION, ET ELLE COMPTE : une BOÎTE DE QUESTION (`.frage-box`) ne se
+ * referme jamais ainsi, parce que son `×` ANNULE la demande. Une question
+ * ouverte se RÉPOND par le pas `bestaetige`, elle ne se ferme pas. Rend
+ * { geschlossen, grund }.
+ */
+export async function fensterSchliessen(page, { timeoutMs = 4000 } = {}) {
+  const lage = await page.evaluate(() => {
+    const sichtbar = (e) => !!(e && (e.offsetParent || e.getClientRects().length));
+    const modale = Array.from(document.querySelectorAll(".modal-bg")).filter(sichtbar);
+    if (!modale.length) return { offen: false };
+    const m = modale[modale.length - 1];
+    const frage = !!m.querySelector(".frage-box");
+    const x = m.querySelector("button.m-x");
+    const titel = ((m.querySelector(".modal-h b") || {}).textContent || "").trim().slice(0, 60);
+    return { offen: true, frage, hatX: !!x && sichtbar(x), titel, anzahl: modale.length };
+  });
+  if (!lage.offen) return { geschlossen: false, grund: "rien par-dessus l'écran" };
+  if (lage.frage) return { geschlossen: false, grund: `une boîte de question est ouverte (« ${lage.titel} ») : elle se répond par « bestaetige », elle ne se ferme pas` };
+  if (!lage.hatX) return { geschlossen: false, grund: `une fenêtre est ouverte par-dessus l'écran (« ${lage.titel} ») et ne porte pas de « × » : elle ne se referme pas d'elle-même` };
+  // « .m-x » et non « button.m-x » : le second n'est pas reconnu comme un
+  // sélecteur par la maison (`istSelektor`) et serait cherché comme une ancre.
+  const k = await klicken(page, ".m-x", { timeoutMs });
+  if (!k.ok) return { geschlossen: false, grund: `le « × » de « ${lage.titel} » ne s'est pas cliqué : ${k.grund}` };
+  const reste = await page.evaluate(() => Array.from(document.querySelectorAll(".modal-bg")).filter((e) => !!(e.offsetParent || e.getClientRects().length)).length);
+  return { geschlossen: reste < lage.anzahl, grund: reste < lage.anzahl ? `fenêtre « ${lage.titel} » refermée par son « × »` : `le « × » de « ${lage.titel} » a été cliqué, la fenêtre est toujours là` };
+}
+
 export async function navigieren(page, pfad, { haltenMs = 2000, warten = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  // Ce qui est ouvert par-dessus l'écran mange les clics : on le referme avant
+  // de demander une adresse, sinon le menu est inatteignable (fensterSchliessen).
+  const zu = await fensterSchliessen(page).catch(() => ({ geschlossen: false, grund: "fermeture non tentée" }));
   const art = await page.evaluate(geheInDerSeite, pfad);
-  if (art === "schon") return { ok: true, grund: `déjà sur ${pfad}` };
+  const vorher = zu.geschlossen ? `${zu.grund} ; ` : "";
+  if (art === "schon") return { ok: true, grund: `${vorher}déjà sur ${pfad}` };
   await warten(haltenMs);
   const jetzt = await page.evaluate(() => location.pathname);
-  if (jetzt === pfad || jetzt.startsWith(pfad + "/")) return { ok: true, grund: `écran ${pfad}` };
+  if (jetzt === pfad || jetzt.startsWith(pfad + "/")) return { ok: true, grund: `${vorher}écran ${pfad}` };
   const refus = await refusGelesen(page);
-  return { ok: false, ursache: "schirm", grund: `l'adresse ${pfad} n'a pas tenu (l'app est sur ${jetzt})${refus ? ` : « ${refus} »` : ""}` };
+  return { ok: false, ursache: "schirm", grund: `${vorher}l'adresse ${pfad} n'a pas tenu (l'app est sur ${jetzt})${refus ? ` : « ${refus} »` : ""}`
+    + (!zu.geschlossen && /par-dessus l'écran/.test(zu.grund) ? ` — ${zu.grund}` : "") };
 }
 
 /** Autonome : ce profil voit-il cette entrée de menu ? (les entrées sont toujours dans le DOM, repliées ou non) */

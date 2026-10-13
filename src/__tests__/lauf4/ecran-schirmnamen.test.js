@@ -112,9 +112,9 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // 13.10 · train 3 (33caaf404, dix-sept branches, +11 gestes au Drehbuch) :
     // 14 622 noms, recompte indépendant au train — les lots ne recalibrent pas
     // ce compteur dans leurs branches, il se recalibre à la pose.
-    expect(namen.length).toBe(14622);
-    expect(ok).toBe(13898);
-    expect(refus).toBe(724);
+    expect(namen.length).toBe(14625);
+    expect(ok).toBe(13900);
+    expect(refus).toBe(725);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.

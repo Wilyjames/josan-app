@@ -59,6 +59,13 @@ const SEULEMENT = (arg("--seulement", "") || "").split(",").filter(Boolean);
 // `preview_start` par NOM, qui lit le launch.json du checkout principal.
 const SERVEUR = arg("--serveur", "kopie.mjs servieren sur la copie figee du J0 (lauf4-dist-B5qs7fIN), empreintes relues avant de servir ; aucun preview_start, aucun Vite");
 const QUAND_MEME = arg("--quand-meme", null);
+// L ENTREE ATTENDUE prouve l IDENTITE du paquet servi, la ou les marqueurs ne
+// disent que la lignee : deux branches nees du meme socle portent les memes
+// litteraux. Une fenetre qui sert son PROPRE build frais la nomme (le nom du
+// morceau d entree porte l empreinte de son contenu) et le serveur ne peut plus
+// lui glisser un autre paquet.
+const ATTENDU_ENTREE = arg("--attendu-entree", null);
+const REFERENCE = arg("--reference", "C:/Users/wilfr/josan-app");
 const ECRIRE = process.argv.includes("--ecrire");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
 const ETATS = "C:/Users/wilfr/JosanV10/lauf4-state";
@@ -103,7 +110,7 @@ console.log(`### PROUVER L OUVERTURE · ${aVerifier.length} P5 · profil ${PROFI
 //  `preview_start` par NOM : il lit le launch.json du checkout principal.
 // ------------------------------------------------------------
 const { datierLeServi } = await import("./paquet-servi.mjs");
-const paquet = await datierLeServi(BASE);
+const paquet = await datierLeServi(BASE, { reference: REFERENCE, attenduEntree: ATTENDU_ENTREE });
 console.log(`-- le paquet servi, relevé AVANT de mesurer --`);
 if (paquet.grund) { console.error("  ✗ " + paquet.grund); process.exit(1); }
 console.log(`   entree ${paquet.entree} · ${paquet.fichiers.length} fichiers lus, ${Math.round(paquet.octets / 1024)} Ko`);
@@ -122,6 +129,48 @@ const siennes = (page, liste) => page.evaluate((l) => {
   const toutes = new Set([...document.querySelectorAll("[data-anker]")].map((e) => e.getAttribute("data-anker")));
   return l.filter((a) => toutes.has(a));
 }, liste);
+
+/**
+ * LES NOMS QUI DISENT UN ACTE. Une porte s'ouvre, elle n'exécute pas. Un nom de
+ * cette famille est refusé au clic, et le refus porte son motif.
+ */
+const EXECUTION = /(^|[.\-])(ja|nein|ausfuehren|senden|speichern|anlegen|loeschen|bestaetigen|abrechnen|melden|freigeben|buchen|absenden|starten|uebertragen|zuordnen|erfassen|abschliessen)($|[.\-])/i;
+
+/**
+ * UN VOILE MODAL MANGE LES CLICS. `.modal-bg` couvre la page et intercepte
+ * tout : le menu devient inatteignable tant qu'il est ouvert. Une ancre lue
+ * « absente » sous un voile n'est pas absente, elle est couverte — et c'est ce
+ * qui a tué la première passe de la fenêtre des lectures.
+ */
+const voileOuvert = (page) => page.evaluate(() => {
+  const v = [...document.querySelectorAll(".modal-bg, .phc-voile")].filter((e) => e.getClientRects().length > 0);
+  if (!v.length) return { ouvert: false, quoi: null };
+  const e = v[0];
+  return { ouvert: true, quoi: `${e.className || e.tagName} · ${v.length} voile(s)`, aUnX: !!e.querySelector(".m-x") || !!document.querySelector(".modal .m-x") };
+});
+
+/**
+ * Le refermer par SON « × » — `setAnsicht(null)` côté app, un pur fermer qui
+ * n'écrit rien (DatencenterView.jsx:740) — et jamais en cliquant le fond : sur
+ * certains modals le fond ferme, sur d'autres il ne fait rien, et un geste qui
+ * marche parfois n'est pas un geste. Échap en second recours, et on VÉRIFIE
+ * que le voile est parti au lieu de le supposer.
+ */
+const fermerLeVoile = async (page) => {
+  let v = await voileOuvert(page);
+  if (!v.ouvert) return { ferme: true, comment: "aucun voile" };
+  const x = page.locator(".modal .m-x, .modal-bg .m-x").first();
+  if (await x.count().catch(() => 0)) {
+    await x.click({ timeout: 3000 }).catch(() => {});
+    await page.waitForTimeout(700);
+    v = await voileOuvert(page);
+    if (!v.ouvert) return { ferme: true, comment: "par son « × » (un pur fermer, il n ecrit rien)" };
+  }
+  await page.keyboard.press("Escape").catch(() => {});
+  await page.waitForTimeout(700);
+  v = await voileOuvert(page);
+  return { ferme: !v.ouvert, comment: v.ouvert ? `IL RESTE OUVERT (${v.quoi}) : les pas suivants seraient mesures sous un voile, donc faux` : "par Echap" };
+};
 
 /** De quoi dire si l hote a rendu quelque chose, ou s il est vide. */
 const etatDeLHote = (page) => page.evaluate(() => ({
@@ -172,9 +221,15 @@ try {
         journal.push({ porte: i + 1, hote, echec: `l hote n est pas au menu de ${PROFIL}` });
         continue;
       }
+      // AVANT D'ARRIVER : refermer ce qu'un essai précédent a pu laisser
+      // ouvert. Un voile survit à une tentative de navigation — il intercepte
+      // jusqu'au clic du menu — et le relevé « avant » se ferait alors sous
+      // lui, donc faux dès la première mesure.
+      const voileAvant = await fermerLeVoile(page);
       await seite.navigieren(page, adr.pfad).catch(() => {});
       await page.waitForTimeout(2200);
       await page.evaluate(() => { for (const x of document.querySelectorAll("details:not([open])")) x.open = true; });
+      const voileALArrivee = await voileOuvert(page);
       const avant = await etatDeLHote(page);
       const avantSiennes = propres.length ? await siennes(page, propres) : [];
 
@@ -200,12 +255,52 @@ try {
       // LA CHAÎNE : les ancres de la porte, dans l ordre, chacune si elle est la.
       const pas = [];
       for (const a of porte.anker || []) {
+        // UN BOUTON D'EXÉCUTION N'EST PAS UNE PORTE. Le cliquer écrirait dans
+        // le monde, et la preuve deviendrait un ACTE. Relevé de la fenêtre des
+        // lectures : sur `assistent.befehl` l'ordre sort COMPLET, donc
+        // `assistent.befehl.ja` est né et ACTIF, à portée de clic. Aucune de
+        // mes 52 ancres de porte ne porte un tel nom aujourd'hui — la garde
+        // existe pour que cela reste vrai demain, et parce qu'un garde doit
+        // être écrit comme s'il était le processus.
+        if (EXECUTION.test(a)) {
+          pas.push({ anker: a, fait: false, pourquoi: "REFUS : ce nom est celui d un bouton d EXECUTION, pas d une porte. Le cliquer ecrirait dans le monde." });
+          continue;
+        }
+        const voile = await voileOuvert(page);
         const loc = page.locator(seite.ankerSelektor(a));
         const n = await loc.count().catch(() => 0);
-        if (!n) { pas.push({ anker: a, fait: false, pourquoi: "absente de l hote" }); continue; }
+        if (!n) {
+          // LA CAUSE SE DISTINGUE : un voile modal (`.modal-bg`) intercepte
+          // TOUS les clics et rend le menu inatteignable. Lire cela comme une
+          // ancre absente serait un faux — c'est ce qui a tué la première
+          // passe de la fenêtre des lectures.
+          pas.push({ anker: a, fait: false, pourquoi: voile.ouvert ? `absente, MAIS un voile modal est ouvert (${voile.quoi}) : il mange les clics, et le menu est inatteignable. La cause est le voile, pas l ancre.` : "absente de l hote" });
+          continue;
+        }
+        // CE QU'EST L'ANCRE DÉCIDE S'ON LA CLIQUE. `plan.import-vorschau` est
+        // porté par le `div.modal-bg` lui-même (App.jsx:3185), et son onClick
+        // FERME quand on touche le fond : cliquer là refermerait le panneau
+        // qu'on veut ouvrir. Une ancre qui n'est pas un contrôle est le
+        // panneau, pas le geste — sa seule présence vaut constat.
+        const quoi = await loc.first().evaluate((e) => ({
+          balise: e.tagName.toLowerCase(),
+          role: e.getAttribute("role") || null,
+          classes: e.className || "",
+          controle: !!e.closest("button,a,[role=button],summary,input,select,label") || ["button", "a", "summary", "input", "select"].includes(e.tagName.toLowerCase()),
+          voile: /\bmodal-bg\b/.test(e.className || ""),
+        })).catch(() => null);
+        if (quoi && !quoi.controle) {
+          pas.push({ anker: a, fait: false, quoi, pourquoi: quoi.voile
+            ? `NON CLIQUEE a dessein : l ancre est portee par le FOND du modal (.modal-bg), dont le onClick FERME le panneau quand on touche le fond. Sa presence dit que le panneau est la ; la cliquer le refermerait.`
+            : `NON CLIQUEE a dessein : <${quoi.balise}> n est pas un controle (ni bouton, ni lien, ni champ). C est le panneau, pas le geste — sa presence vaut constat.` });
+          continue;
+        }
         const ok = await loc.first().click({ timeout: 4000 }).then(() => true).catch(() => false);
         await page.waitForTimeout(1200);
-        pas.push({ anker: a, fait: ok, pourquoi: ok ? "cliquee" : "presente mais le clic n a pas pris" });
+        const voileApres = ok ? { ouvert: false } : await voileOuvert(page);
+        pas.push({ anker: a, fait: ok, quoi, pourquoi: ok ? "cliquee"
+          : voileApres.ouvert ? `le clic n a pas pris, et un voile modal est ouvert (${voileApres.quoi}) : il intercepte les clics`
+          : "presente mais le clic n a pas pris" });
       }
       const apres = await etatDeLHote(page);
       const apresSiennes = propres.length ? await siennes(page, propres) : [];
@@ -230,6 +325,7 @@ try {
         hote_rendu: { elements: avant.elements, ancres: avant.ancres, texte: avant.texte, lignes_du_plan: avant.lignesDuPlan, wird_geladen: avant.wirdGeladen },
         ancres_propres_avant: avantSiennes, ancres_propres_apres: apresSiennes, nouvelles,
         adresse: aNavigue ? `${avant.chemin} → ${apres.chemin}` : avant.chemin,
+        voile: { avant_d_arriver: voileAvant, a_l_arrivee: voileALArrivee.ouvert ? voileALArrivee.quoi : null },
         critere: propres.length ? "une ancre PROPRE du panneau (nommee par le registre) apparait" : "AUCUNE ancre propre au registre : critere faible, le DOM grandit",
         forme,
         verdict: forme === "OUVERT_PAR_NAVIGATION" ? `OUVERT par NAVIGATION : ${avant.chemin} → ${apres.chemin}, et l arrivee porte ${nouvelles.join(", ")}`
@@ -259,6 +355,8 @@ try {
     compte[cle] = (compte[cle] || 0) + 1;
     console.log(`  ${gagne != null ? "✔" : "✗"} ${s.id.padEnd(28)} ${gagne != null ? String(dernier.forme).padEnd(22) + " porte " + gagne + " : " + (dernier.nouvelles.length ? dernier.nouvelles : dernier.ancres_propres_avant).join(", ") : String(s.ouverture.cause_si_echec).slice(0, 84)}`);
 
+    // On referme AVANT de repartir : une navigation ne traverse pas un voile.
+    s.ouverture.voile_a_la_sortie = await fermerLeVoile(page);
     await seite.navigieren(page, "/").catch(() => {});
     await page.waitForTimeout(800);
   }
@@ -273,8 +371,10 @@ try {
     profil_du_verificateur: PROFIL, semaine_du_verificateur: TAG, horloge_du_verificateur: UHR,
     paquet_servi: paquet ? {
       serveur_lance_comment: SERVEUR,
-      entree: paquet.entree,
-      marqueurs_releves_avant_la_mesure: { vus: paquet.vus, sur: paquet.marqueurs.length, manquants: paquet.manquants },
+      entree: paquet.entree, entree_servie: paquet.entree_servie, entree_attendue: ATTENDU_ENTREE,
+      identite: paquet.identite, identite_ok: paquet.identite_ok,
+      arbre_de_reference: paquet.reference,
+      marqueurs_releves_avant_la_mesure: { vus: paquet.vus, sur: paquet.marqueurs.length, manquants: paquet.manquants, utilisables: paquet.marqueurs_utilisables },
       fichiers_lus: paquet.fichiers.length, octets_lus: paquet.octets,
       verdict: paquet.verdict, releve_le: paquet.releve_le,
       mesure_quand_meme: QUAND_MEME || null,

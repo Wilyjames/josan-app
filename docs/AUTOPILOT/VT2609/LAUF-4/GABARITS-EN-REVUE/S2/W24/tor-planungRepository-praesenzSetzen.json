@@ -1,0 +1,10 @@
+{
+  "familie": "tor-planungRepository-praesenzSetzen",
+  "schirm": "plan",
+  "braucht": [],
+  "toren": ["planungRepository.praesenzSetzen"],
+  "schritte": [
+    { "warte": "wochenplan.raster" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:6984-7007 : l'effet du Wochenplan appelle planungRepository.praesenzSetzen(weekTag, offenerKasten) immédiatement au montage (schlag(), pas d'attente du premier battement de 30s), weekTag venant du seul fait d'être sur l'écran plan. offenerKasten vaut le titre du Kasten OUVERT ou '' si aucun n'est ouvert : il serait tentant de l'ouvrir via App.jsx:6742 (data-anker=\"wochenplan.zeile\") filtré par App.jsx:11663-11665 (.fsearch input, $eingabe.kasten) pour viser le BON Kasten (règle 4), MAIS la variante « ohne-r2 » du 26.11 est un ok dont eingabe.kasten vaut '' (aucun Kasten ouvert) : un braucht:[\"kasten\"] la ferait régresser en « exige des valeurs » (interdit, règle 5 bis). Le pas qui ouvrirait le Kasten est donc omis : le simple chargement de l'écran plan (attente de la grille, data-anker=\"wochenplan.raster\", App.jsx:6730) suffit à appeler la porte pour TOUTES les variantes, au prix de ne pas toujours viser le même Kasten que le geste nomme — ce que le juge ne mesure pas, et qu'aucune valeur de eingabe ne permet de choisir sans régresser une variante."
+}

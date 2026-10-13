@@ -172,9 +172,24 @@ const _lax = {
     throw new Error("Essai : dieser Rückweg ist nicht vorgesehen");
   },
 
-  /** GOOD ACTOR : elle refuse même celui qui a le droit. */
+  /** GOOD ACTOR : elle refuse même celui qui a le droit, ET elle le refuse
+   *  SUR SON DROIT. La nuance est entrée le 13.10.2026, mesurée : sur les
+   *  jours rejoués, 498 échecs GOOD ACTOR sur 498 portaient sur un refus, et
+   *  la quasi-totalité de ces refus ne parlaient pas de droits (« Titel ist
+   *  Pflicht », « Belegung nicht gefunden », « Büro-Monat ist geschlossen »).
+   *  Un refus de champ ou de règle ne dit RIEN du rôle : l'exécuteur se
+   *  déclare donc sans objet et nomme le refus. Pour qu'il reste capable de
+   *  dire NON quand c'est le DROIT qui est nié à qui l'a, cette porte-ci
+   *  refuse dans la langue de la garde. */
   async immerRefus() {
-    throw new Error("Essai : la porte refuse tout le monde");
+    throw new Error("Keine Berechtigung: Rolle „lohn“ darf im Bereich „lauf4-essai“ nicht schreiben");
+  },
+
+  /** GOOD ACTOR, l'autre côté : un refus de CHAMP, qui ne juge pas le rôle.
+   *  L'exécuteur doit se taire ici, et nommer la raison pour qu'on remonte à
+   *  l'entrée du geste et non à la matrice de l'app. */
+  async refusChamp() {
+    throw new Error("Titel ist Pflicht");
   },
 };
 export const laxRepository = seriellesRepository(ESSAI_KEY, _lax, { wache: torWache(ESSAI_BEREICH) });
