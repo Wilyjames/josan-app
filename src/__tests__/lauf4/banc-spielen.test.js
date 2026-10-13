@@ -86,18 +86,55 @@ afterAll(() => {
 const zeile = (r, id) => r.zeilen.find((z) => z.id === id);
 const fehlKontrollen = (z) => (z.kontrollen || []).filter((k) => k.verdict === "FAIL").map((k) => k.kontrolle).sort();
 
+// ------------------------------------------------------------
+//  LES GESTES D'ESSAI, NOMMÉS UN PAR UN (13.10.2026)
+// ------------------------------------------------------------
+//  Écrits ici comme ENSEMBLE et non comptés : un « 14 » périme dès qu'un geste
+//  d'essai s'ajoute, et son rouge ne dit pas lequel manque. Un ensemble ne
+//  change que quand la chose change, et il nomme ce qui a bougé. C'est la
+//  forme du banc de K1 (`liens.test.js`), reprise ici pour mes deux bancs.
+const ESSAIS_26 = [
+  "2026-11-26|einsatzleiter|durchfuehrung|M01",
+  "2026-11-26|einsatzleiter|schicht-setzen|M01-B05",
+  "2026-11-26|einsatzleiter|schicht-setzen|M02-B05",
+  "2026-11-26|einsatzleiter|schicht-setzen|M03-B01",
+  "2026-11-26|gf|vorschuss-genehmigen|M01",
+  "2026-11-26|lohn|buero-eintragen|M01",
+  "2026-11-26|lohn|buero-pruefen|M01",
+  "2026-11-26|lohn|schicht-setzen-refus|M05-B02",
+  "2026-11-26|lohn|stunden-relesen|M01",
+  "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01",
+  "2026-11-26|mitarbeiter|schicht-bestaetigen-refus|M03-fuer-M01",
+  "2026-11-26|mitarbeiter|schicht-bestaetigen|M02",
+  "2026-11-26|mitarbeiter|vorschuss-beantragen|M01",
+  "2026-11-26|statistiker|buero-eintragen-refus|M05",
+];
+const ESSAIS_27 = [
+  "2026-11-27|einsatzleiter|bestaetigung-zuruecknehmen|M01",
+  "2026-11-27|einsatzleiter|schicht-setzen|M01-B01",
+  "2026-11-27|lohn|vortag-relesen|M01",
+  "2026-11-27|mitarbeiter|schicht-bestaetigen|M01",
+];
+
 describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
-  it("① les gestes d'essai respectent le schéma : 14 le 26.11, 4 le 27.11, quatre profils au moins", () => {
+  it("① les gestes d'essai respectent le schéma : l'ensemble des deux jours, quatre profils au moins", () => {
     const { gesten, fehler } = gestenLaden([FIXTURES]);
     expect(fehler).toEqual([]);
-    expect(gesten.filter((g) => g.tag === "2026-11-26")).toHaveLength(14);
-    expect(gesten.filter((g) => g.tag === "2026-11-27")).toHaveLength(4);
+    // 13.10.2026 — L'ENSEMBLE DES IDS, ET NON LEUR NOMBRE. Un « 14 » périme
+    // dès qu'un geste d'essai s'ajoute, et son rouge ne dit pas lequel ; un
+    // ensemble ne change que quand la chose change, et il NOMME ce qui a
+    // bougé. C'est la forme du banc de K1 (liens.test.js), reprise ici.
+    expect(gesten.filter((g) => g.tag === "2026-11-26").map((g) => g.id).sort())
+      .toEqual(ESSAIS_26.slice().sort());
+    expect(gesten.filter((g) => g.tag === "2026-11-27").map((g) => g.id).sort())
+      .toEqual(ESSAIS_27.slice().sort());
     const profile = new Set(gesten.map((g) => g.akteur.profil));
     for (const p of ["einsatzleiter", "mitarbeiter", "lohn", "gf", "statistiker"]) expect(profile.has(p), p).toBe(true);
   });
 
   it("② chaque geste a sa ligne de preuve, et chaque verdict est celui qui a été mesuré", () => {
-    expect(TAG1.zeilen).toHaveLength(14);
+    // Chaque geste d'essai du jour a SA ligne, nommée : l'ensemble, pas le compte.
+    expect(TAG1.zeilen.map((z) => z.id).sort()).toEqual(ESSAIS_26.slice().sort());
     for (const z of TAG1.zeilen) {
       const bekannt = BEFUNDE[z.id];
       if (bekannt) {
@@ -207,7 +244,7 @@ describe("LAUF 4 · banc · l'instantané et le jour suivant", () => {
     expect(j0.schluessel).toContain("app:stammdaten");
     const s26 = schnappschussLesen(schnappschussDatei(AUS, "2026-11-26"));
     expect(s26.schluessel).toEqual(expect.arrayContaining(["plan:index", "state:conf2", "state:buero", "state:sonstige_antraege", "state:durchfuehrung"]));
-    expect(s26.gesten).toBe(14);
+    expect(s26.gesten).toBe(ESSAIS_26.length);
     expect(Object.keys(s26.fingerabdruck)).toEqual(s26.schluessel);
   });
 

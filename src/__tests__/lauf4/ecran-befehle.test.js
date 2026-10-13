@@ -167,7 +167,7 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
       }
       if (bl.versucht) versucht++;
     }
-    expect(gesten.length).toBe(7279);
+    expect(gesten.length).toBe(7280);
     expect(spielt).toBe(7);                 // tous sur `aufgabe-panel-pruefen`
     expect(versucht).toBe(2);               // les deux essais interdits de la porte todoStatus
     // CE QUE LA LOI TROUVE AUJOURD'HUI : rien. Elle garde, elle ne corrige pas.
@@ -197,18 +197,18 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     const phrase = (z) => z != null && !ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()) && /\s/.test(String(z).trim());
     const { gesten } = liesDrehbuch();
     const tous = gesten.flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter((z) => z !== undefined && z !== null);
-    expect(tous).toHaveLength(2667);
+    expect(tous).toHaveLength(2668); // 13.10 train 14
     expect(tous.filter((z) => ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()))).toHaveLength(0);
-    expect(tous.filter(phrase)).toHaveLength(1143);
+    expect(tous.filter(phrase)).toHaveLength(1144); // 13.10 train 14
 
-    // le juge en compte 934 : les 209 autres sont sur des gestes déjà écartés
+    // le juge en compte 934 : les 210 autres sont sur des gestes déjà écartés
     // avec leur motif (`ecran.spielbar === false`), aucun n'est hors fenêtre
     const ecarte = gesten.filter((g) => g.ecran && g.ecran.spielbar === false)
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
-    expect(ecarte).toHaveLength(209); // 13.10 train 11, au recompte
+    expect(ecarte).toHaveLength(210); // 13.10 train 14, au recompte
     const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
     expect(r.zustandPhrasen).toBe(934); // 13.10 train 11 : K9 resout 21 phrases de plus en etats structures
-    expect(1143 - 209).toBe(934);
+    expect(1144 - 210).toBe(934);
 
     // le cas qui a lancé la mesure, dans le Drehbuch, tel quel
     const g = gesten.find((x) => x.id === "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3");
