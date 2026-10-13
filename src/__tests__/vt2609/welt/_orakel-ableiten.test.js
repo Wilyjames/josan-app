@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen, winterJalonMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,72 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 13.10.2026 · LAUF 4 — LE JALON DES SEPT JOURS D'HIVER, dérivé d'avance pour K13 et K11.
+    o.winterJalon = await winterJalonMessen();
+    const wj = o.winterJalon;
+    expect(Object.keys(wj.tage).length, "les sept jours d'hiver et le dernier jour du lauf").toBe(8);
+    // ① Les quatre jours de décembre ne bougent RIEN : le calendrier ne joue rien après le 16.12.
+    expect(wj.unveraendert, "les quatre jours de décembre sont identiques au dernier jour du lauf")
+      .toEqual(["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31"]);
+    // ② LES TROIS JOURS DE JANVIER BOUGENT, et d'un seul compteur : les Schichten PLANIFIÉES de
+    //    2027 entrent dans le compte à mesure que leurs dates passent. Un bilan qui lirait 162 au
+    //    04.01 se tromperait, et c'est exactement ce que K13 et K11 ont besoin de savoir.
+    expect(wj.veraendert, "les trois jours de janvier bougent").toEqual(["2027-01-04", "2027-01-06", "2027-01-07"]);
+    for (const iso of wj.veraendert)
+      expect(wj.bewegt[iso].map((d) => d.zaehler), `${iso} : un seul compteur bouge, celui des Schichten`)
+        .toEqual(["schichten"]);
+    expect(wj.veraendert.map((iso) => wj.bewegt[iso][0].anDiesemTag),
+      "quatre Schichten de plus par jour ouvré de la semaine de 2027").toEqual([166, 174, 178]);
+    // ③ L'argent ne bouge sur aucun des sept jours : rien n'est joué après le 16.12.
+    expect(wj.geldUnberuehrt, "aucun compteur d'argent ne bouge sur les sept jours").toBe(true);
+    // ④ Et la paire qui compte : le planifié croît, le CONSTATÉ ne bouge pas.
+    for (const [iso, x] of Object.entries(wj.geplantGegenDurchgefuehrt))
+      expect(x.durchgefuehrt, `${iso} : aucune Schicht de 2027 n'est constatée`)
+        .toBe(o.jalons[DATENSATZ.periode.bis].welt.schichtenDurchgefuehrt);
+
+    // 13.10.2026 · LAUF 4 — LES QUATRE GESTES DÉCRITS MAIS NON JOUÉS (étage 2). Monde JETABLE :
+    // les Abnahmen, la relecture du Leistungszeitraum et l'Austritt écrivent. Le sol affirmait
+    // « aucun euro » ; ce n'est plus une affirmation, c'est une mesure, relue après les gestes.
+    const WB2 = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.beschriebeneGesten = await beschriebeneGestenMessen(WB2);
+    const bg = o.beschriebeneGesten;
+    // ① Les sept Abnahmen passent par l'Endabnahme d'une Aufgabe et atteignent « geprueft ».
+    expect(bg.pforten.abnahmen.anzahl, "une Abnahme par chantier du cahier").toBe(7);
+    expect(bg.pforten.abnahmen.alleGeprueft, "et chacune atteint geprueft").toBe(true);
+    // ② LA RELECTURE DU LEISTUNGSZEITRAUM EST REFUSÉE POUR SEPT FACTURES SUR HUIT, et mon sol ne le
+    //    disait pas. Leur période COMMENCE le 26.11, dans novembre clos depuis le 03.12, et le
+    //    verrou de la Statistik mord sur ce début. Seule la facture dont la période commence le
+    //    01.12 passe. Le geste décrit n'est donc pas jouable tel quel le 15.12 : il faudrait
+    //    rouvrir novembre d'abord, exactement comme le geste d'octobre qui manque à K7.
+    const sr = bg.pforten.schlussrechnung;
+    expect(sr.wortImCode, "l'app ne connaît ni Schluss- ni Abschlagsrechnung : le mot n'est pas dans son code").toBe(0);
+    expect(sr.je.filter((x) => x.ergebnis === "refusé").length, "sept relectures sur huit refusent").toBe(7);
+    expect(sr.je.filter((x) => x.ergebnis === "accepté").map((x) => x.nr),
+      "la seule qui passe est celle dont la période commence en décembre").toEqual(["RE-VT2609-9003-N1"]);
+    for (const x of sr.je.filter((y) => y.ergebnis === "refusé"))
+      expect(x.motif, `${x.nr} : le refus nomme le mois clos`).toMatch(/2026-11/);
+    // ③ L'Austritt est DEUX gestes, et le premier ne retire personne de Stammdaten.
+    const au = bg.pforten.austritt;
+    expect(au.imStammVorher, "la fiche d'essai est bien au staging").toBe(true);
+    expect(au.kaskade.ergebnis, "la cascade accepte").toBe("accepté");
+    expect(au.stammdatenNachKaskade, "et elle ne retire personne de Stammdaten").toBe(au.stammdatenVorher);
+    expect(au.register.ergebnis, "le registre des sorties accepte").toBe("accepté");
+    expect(au.stammdatenNachher, "et lui retire la fiche").toBe(au.stammdatenVorher - 1);
+    expect(au.nochImStamm, "elle n'y est plus").toBe(false);
+    expect(au.dieFuenfzehnUnberuehrt, "et aucun des quinze du cahier n'est touché (concept §12 décision 4)").toBe(true);
+    // ④ L'embauche n'a AUCUNE porte : le banc ne peut pas la jouer, et c'est une limite du banc.
+    expect(bg.pforten.einstellung.exporte, "`neuerMitarbeiterMitSpur` n'est exporté nulle part").toBe(0);
+    expect(bg.pforten.einstellung.vorkommen, "elle n'existe que dans l'écran").toBeGreaterThan(0);
+    expect(bg.pforten.einstellung.spielbarAmBanc).toBe(false);
+    // ⑤ ET L'EURO : aucun des quatre gestes n'en bouge un seul, mesuré avant et après.
+    // Aucun euro, aucune facture, aucune ligne de Rentabilität. Stammdaten, lui, BOUGE d'une fiche :
+    // c'est l'Austritt, et c'est le seul effet des quatre gestes sur le monde. Le premier relevé
+    // disait « rien n'a bougé » parce qu'il lisait le `W.sd` en cache au lieu du dépôt.
+    expect(bg.euroBewegt, "aucun euro ne bouge ; la seule chose qui bouge est la fiche sortie")
+      .toEqual({ brutto: false, rechnungen: false, rechnungenSumme: false,
+        zeilenDerRentabilitaet: false, stammdaten: true });
+    expect([bg.vorher.stammdaten, bg.nachher.stammdaten], "cent vingt fiches, puis cent dix-neuf").toEqual([120, 119]);
 
     // 13.10.2026 · LAUF 4 — LE JALON QUOTIDIEN COMPLET : les dix-neuf compteurs du monde à chacun
     // des vingt et un jours, un monde neuf par jour. L'oracle ne les mesurait qu'à quatre dates, et

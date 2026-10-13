@@ -1,0 +1,314 @@
+{
+ "tor": "lohnRepository.freigeben",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigeben (src/modules/lohn/repository.js:542)",
+ "gestenSansRecette": 10,
+ "eingabeKeysFrequence": {
+  "monat": 10,
+  "mitarbeiterId": 5,
+  "name": 5,
+  "akteur": 5,
+  "drole": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "maId": 4,
+  "klaerung": 1
+ },
+ "schirmHints": [
+  "lohn: lohnauto",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "qm: lohnauto",
+  "gf: lohnauto",
+  "lohn: lohnmonat › Lohn-Monat (détail)",
+  "verwaltung: dokumente",
+  "lohn: lohnauto › Klärung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lohn|passage|lohnRepository.freigeben#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "monat": "2026-11",
+   "mitarbeiterId": "m01",
+   "name": "Jonas Weber",
+   "akteur": "Sabine Krug",
+   "drole": "lohn",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnfreigabe"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la Freigabe du Lohn d'un homme sur un mois (state:lohnfreigabe, clé mois|homme) : le verrou des heures et du taux se pose (lohnRepository.freigeben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lohn|passage|lohnRepository.freigeben#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-freigeben"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|lohnRepository.freigeben#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-freigeben"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|lohnRepository.freigeben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "lohn-freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.freigeben#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "akteur",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|lohnRepository.freigeben#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "akteur",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "lohn-freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|lohn-freigeben-gesperrt|M06#v3",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "monat"
+   ],
+   "rezeptAnker": [
+    ".lohn-zeile-freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|lohn-freigeben-klaerung|2026-11#v3",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "klaerung"
+   ],
+   "rezeptAnker": [
+    ".lohn-zeile-freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|lohn-freigeben-doppelt|M01#v3",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "monat"
+   ],
+   "rezeptAnker": [
+    ".lohn-zeile-freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|lohn-freigeben-erneut|M06#v3",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "monat"
+   ],
+   "rezeptAnker": [
+    ".lohn-zeile-freigeben"
+   ]
+  },
+  {
+   "id": "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "monat"
+   ],
+   "rezeptAnker": [
+    "verlauf.liste"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lohn|funktion|lohn-freigeben#v3",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-freigeben"
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "mitarbeiterId": "m01",
+    "name": "Jonas Weber",
+    "akteur": "p-rolle-lohn",
+    "drole": "lohn"
+   }
+  },
+  {
+   "id": "2026-11-28|gf|funktion|chefin-lohn-freigeben#v3",
+   "rezept": {
+    "familie": "be/gf-3.mjs",
+    "anker": [
+     "chefin-lohn-freigeben"
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "mitarbeiterId": "m05",
+    "name": "Lukas Brandt",
+    "akteur": "p-rolle-chefin",
+    "drole": "chefin"
+   }
+  },
+  {
+   "id": "2026-12-03|lohn|lohn-freigeben|M01#v3",
+   "rezept": {
+    "schirm": "lohnmonat",
+    "schritte": [
+     {
+      "geh": "lohnmonat"
+     },
+     {
+      "klick": ".lohn-zeile-freigeben"
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m01",
+    "monat": "2026-11"
+   }
+  },
+  {
+   "id": "2026-12-06|lohn|t8-8-freigeben|M01#v3",
+   "rezept": {
+    "anker": [
+     "tr.lm-det"
+    ],
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": ".lohn-bar .seg2 button:nth-of-type(1)",
+      "nav": true
+     },
+     {
+      "klick": ".lohn-zeile-freigeben",
+      "nav": true
+     },
+     {
+      "bestaetige": true
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m01",
+    "monat": "2026-11"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Lohn (automatisch) › Lohn freigeben",
+   "input": "Écran Lohn (automatisch) ( lohnauto ) → ligne du Mitarbeiter → « 💶 Lohn freigeben ». frage({titel:\"Lohn für X freigeben?\", details:\"Nach der Freigabe…",
+   "anker": "chefin-lohn-freigeben",
+   "szenario": "BE|gf|chefin-lohn-freigeben"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Lohn-Monat › Lohn freigeben (par salarié)",
+   "input": "Ligne du Mitarbeiter, colonne d'action → bouton 💶 Lohn freigeben (LohnBereich.jsx:741-743). Si un cadenas documentaire existe, l'écran refuse SANS po…",
+   "anker": "lohn-freigeben",
+   "szenario": "BE|lohn|lohn-freigeben"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Lohn-Monat › Prüfassistent (le panneau des anomalies)",
+   "input": "lohnZeilenAus({res, vorschuesse, kraftstoff, statusMap, sd}) adapte le calcul de paie au vocabulaire du contrôle (pruefassistent.js:54-117). lohnAnom…",
+   "anker": "lohn-pruefassistent",
+   "szenario": "BE|lohn|lohn-pruefassistent"
+  },
+  {
+   "profil": "lohn",
+   "funktion": "Klärung › Fall anlegen (« Klärung erforderlich »)",
+   "input": "Onglet Klärung — soit formulaire « Fall anlegen » (nom, mois, Schicht, motif), soit un clic sur un candidat de la liste klaerungsKandidaten(einsaetze…",
+   "anker": "lohn-klaerung-anlegen",
+   "szenario": "BE|lohn|lohn-klaerung-anlegen"
+  }
+ ]
+}

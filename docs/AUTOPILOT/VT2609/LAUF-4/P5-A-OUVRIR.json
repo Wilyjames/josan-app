@@ -474,6 +474,18 @@
      "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
      "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
      "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
+    },
+    "second_pas": {
+     "d_ou": "relevé du rejeu : cinq ancres valent encore zéro APRÈS l ouverture de la case",
+     "decide_par": "coordination",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "ma chaine etait [\"phasec.anr-wahl\",\"phasec.anr-waehlen\"], et elle ne MONTE pas la Checkliste.",
+     "mesure": "checkliste.schirm existe DEUX fois dans Checkliste.jsx — :198 (la branche vide, « ni groupe ni brouillon ») et :222 (la branche normale) — donc l ancre parait des que le composant est monte, dans les deux cas. Son zero ne veut donc pas dire « panneau vide » : il veut dire COMPOSANT NON MONTE.",
+     "le_gate": "PhaseCSchirme.jsx:877 — {checklistenGruppe && <Checkliste …>}, et checklistenGruppe = gruppe && gewaehlteAnr ? {…} : null (:172-174). DEUX choses doivent tenir.",
+     "et_ma_chaine_en_tient_deja_une": "`phasec.anr-wahl` › `phasec.anr-waehlen` est exactement le geste qui pose `gewaehlteAnr`. Ce n est donc PAS un geste qui manque a cette chaine.",
+     "ce_qui_manque_est_une_condition": "`gruppe` — le groupe de Baustellen, qui vient de l arrivee et non d un clic. Sans lui, choisir une A-Nummer ne monte rien, et l ancre vaut zero sans que la chaine soit fausse.",
+     "donc": "son zero est de la MEME famille que wochenplan-material : une condition d arrivee, pas une marche manquante. Avant de le compter comme un echec, dire si l ecran a ete atteint AVEC un groupe."
     }
    },
    "mon_hypothese_12_10": {
@@ -948,9 +960,9 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "plan",
-    "anker": "plan.schicht-detail",
+    "anker": "wochenplan.karte",
     "anker_alle": [
-     "plan.schicht-detail",
+     "wochenplan.karte",
      "wochenplan.zelle.zusatz.detail"
     ],
     "chemin": "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details »",
@@ -967,9 +979,9 @@
     "portes": [
      {
       "sicht": "plan",
-      "weg": "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details »",
+      "weg": "PLANUNG > Wochenplan > une case > « Schicht-Details »",
       "anker": [
-       "plan.schicht-detail",
+       "wochenplan.karte",
        "wochenplan.zelle.zusatz.detail"
       ]
      }
@@ -1079,6 +1091,15 @@
      "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
      "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
      "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
+    },
+    "second_pas": {
+     "d_ou": "relevé du rejeu : cinq ancres valent encore zéro APRÈS l ouverture de la case",
+     "decide_par": "coordination",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "ma chaine etait [\"plan.schicht-detail\",\"wochenplan.zelle.zusatz.detail\"] : le bon geste y etait, mais DANS LE MAUVAIS ORDRE. « plan.schicht-detail » est le modal qui RESULTE, pas le geste.",
+     "le_geste": "wochenplan.zelle.zusatz.detail — un button.linkbtn « Schicht-Details » dont le onClick pose zDetail (App.jsx:10095-10097), a l interieur de la bande Zusatz de la case ouverte",
+     "et_le_modal": "« plan.schicht-detail » est un div.modal-bg (App.jsx:11897) dont le onClick FERME quand on touche le fond : il se CONSTATE et ne se clique pas. C est l une des six ancres-panneaux."
     }
    },
    "mon_hypothese_12_10": {
@@ -1102,9 +1123,10 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "plan",
-    "anker": "sd-nachweis",
+    "anker": "wochenplan.karte",
     "anker_alle": [
-     "sd-nachweis"
+     "wochenplan.karte",
+     "wochenplan.zelle.zusatz.detail"
     ],
     "chemin": "Schicht-Detail > section « Nachweis dieser Schicht »",
     "wirt": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
@@ -1120,9 +1142,10 @@
     "portes": [
      {
       "sicht": "plan",
-      "weg": "Schicht-Detail > section « Nachweis dieser Schicht »",
+      "weg": "PLANUNG > Wochenplan > une case > « Schicht-Details » > section « Nachweis dieser Schicht »",
       "anker": [
-       "sd-nachweis"
+       "wochenplan.karte",
+       "wochenplan.zelle.zusatz.detail"
       ]
      }
     ],
@@ -1229,6 +1252,15 @@
      "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
      "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
      "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
+    },
+    "second_pas": {
+     "d_ou": "relevé du rejeu : cinq ancres valent encore zéro APRÈS l ouverture de la case",
+     "decide_par": "coordination",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "ma chaine etait [\"sd-nachweis\"] : elle commencait DANS le panneau, deux marches apres la porte.",
+     "le_geste": "wochenplan.karte puis wochenplan.zelle.zusatz.detail : le panneau vit dans SchichtDetail (sd-nachweis, SchichtDetail.jsx:639), qui monte NachweisPanel (:641) ou vit l ancre « nw » (NachweisPanel.jsx:249).",
+     "et_une_condition_de_donnees": "sd-nachweis est derriere {personen !== null} (SchichtDetail.jsx:638) : le detail doit avoir CHARGE ses personnes. Un zero avant ce chargement n est pas une absence, c est un « pas encore ne »."
     }
    },
    "mon_hypothese_12_10": {
@@ -1348,9 +1380,9 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "plan",
-    "anker": "wochenplan.material",
+    "anker": "wochenplan.karte",
     "anker_alle": [
-     "wochenplan.material"
+     "wochenplan.karte"
     ],
     "chemin": "PLANUNG > Wochenplan > une cellule de jour > section « Material »",
     "wirt": "src/legacy/App.jsx",
@@ -1366,9 +1398,9 @@
     "portes": [
      {
       "sicht": "plan",
-      "weg": "PLANUNG > Wochenplan > une cellule de jour > section « Material »",
+      "weg": "PLANUNG > Wochenplan > une case > bande « Material »",
       "anker": [
-       "wochenplan.material"
+       "wochenplan.karte"
       ]
      }
     ],
@@ -1465,6 +1497,15 @@
      "quoi": "la chaine du registre COMMENCE A L INTERIEUR du detail du Kasten, qui n est pas ouvert a l arrivee. Ce prealable n etait nomme nulle part, et c est la cause DOMINANTE des 20 non prouves : une chaine qui commence dans quelque chose de ferme ne peut pas aboutir.",
      "pourquoi_wochenplan_karte_est_une_porte": "c est un DIV a curseur pointeur avec un gestionnaire, et c est lui qui ouvre le detail du Kasten. C est le cas qui a prouve que la BALISE ne suffit pas a reconnaitre un geste : le refuser au clic fermait cinq ecrans pour rien.",
      "ancre_du_prealable": "wochenplan.karte existe ; K16 pose par ailleurs l ancre du geste qui ouvre une case la ou elle manque. La chaine doit le nommer MEME AVANT que cette ancre existe."
+    },
+    "second_pas": {
+     "d_ou": "relevé du rejeu : cinq ancres valent encore zéro APRÈS l ouverture de la case",
+     "decide_par": "coordination",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "AUCUN second geste ne manque ici : wochenplan.material est rendu des que la case est ouverte, mais SEULEMENT si la journee porte du materiel — `rows.length ?` (App.jsx:10749), ou rows filtre b.mat sur le jour.",
+     "donc": "son zero est un zero de DONNEE, pas de chaine. Avant de le compter comme un echec, il faut dire si la journee jouee portait du materiel. Un outil qui prend l absence de la donnee pour l absence de la chose se tromperait ici.",
+     "ce_qui_le_prouverait": "une journee avec au moins une ligne de materiel ; alors wochenplan.material.zeile nait avec la case."
     }
    },
    "mon_hypothese_12_10": {
@@ -3368,9 +3409,9 @@
     "portes": [
      {
       "sicht": "datencenter",
-      "weg": "DATEN > Datencenter > « Dokumente »",
+      "weg": "DATEN > Datencenter > « Hausbegriffe und Text »",
       "anker": [
-       "datencenter.blick.dokumente"
+       "datencenter.suche.volltext"
       ]
      }
     ],
@@ -3470,7 +3511,15 @@
      "le": "2026-10-13",
      "quoi": "la chaine du registre (datencenter.blick.dokumente) est un ONGLET de selection de regard : il change de vue, il n ouvre pas la recherche. La chaine juste est : arriver sur datencenter, cliquer datencenter.suche.volltext (DatencenterView.jsx:466, un pur bascule setVolltext((v)=>!v), qui n ecrit rien), et datencenter.suche.stand apparait (:484, derriere {volltext && …}).",
      "et_les_ancres_de_preuve": "datencenter.blicke est le role=tablist qui PORTE les onglets (:400), donc presente des l arrivee, et datencenter.suche.volltext est le bouton lui-meme : les deux rendraient un OUVERTE_A_L_ARRIVEE creux. Les ancres qui NAISSENT du geste sont suche.stand, suche.gruende, suche.text-lesen.",
-     "note": "le juge l avait signale A_LIRE comme hors registre : le registre etait en retard sur une correction deja mesuree, et c est le registre qu il faut rattraper, pas la mesure."
+     "note": "le juge l avait signale A_LIRE comme hors registre : le registre etait en retard sur une correction deja mesuree, et c est le registre qu il faut rattraper, pas la mesure.",
+     "corrigee_aux_deux_endroits": {
+      "d_ou": "relevé du registre au train 15 par la coordination",
+      "decide_par": "coordination",
+      "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+      "le": "2026-10-13",
+      "quoi": "portes[].anker gardait [[\"datencenter.blick.dokumente\"]] alors que anker portait deja la chaine corrigee",
+      "pourquoi_c_est_grave": "mon PROPRE verificateur lit portes[] d abord (essais = s.ouverture.portes…) : il aurait rejoue l ANCIENNE chaine en croyant jouer la corrigee, et le critere de la fenetre lisait portes[] aussi. Une correction posee a un seul des deux endroits est une correction a demi, et celui qui lit l autre endroit mesure l ancien monde."
+     }
     }
    },
    "mon_hypothese_12_10": {
@@ -4633,13 +4682,14 @@
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
     },
     "profil_pourquoi": {
-     "d_ou": "releve des voies sures de la fenetre des trois passes",
-     "decide_par": "coordination, fonte au train 15",
+     "d_ou": "relevé du registre au train 15 par la coordination",
+     "decide_par": "coordination",
      "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
      "le": "2026-10-13",
      "de": "einsatzleiter",
      "vers": "master",
-     "motif": "decision de la coordination : « erfahrung-karte SE MESURE SOUS MASTER ». La regle « LN seul » reste une regle de CONTENU — la preuve vit a la preparation LN — et elle porte desormais son exception de PROFIL."
+     "motif": "decision de la coordination : « erfahrung-karte SE MESURE SOUS MASTER ». La regle « LN seul » reste une regle de CONTENU — la preuve vit a la preparation LN — et elle porte desormais son exception de PROFIL.",
+     "lu_comme_non_porte_au_train_15": "le relevé a lu « hote = ln » et en a conclu que la correction manquait. L hote « ln » est JUSTE : la preuve vit a la preparation LN, et la regle « LN seul » est une regle de CONTENU. Ce qui change est le PROFIL, et il est porte : master, parce que einsatzleiter n a PAS « ln » dans ses 35 vues (ansichtenVon, execute)."
     }
    },
    "mon_hypothese_12_10": {
@@ -5062,7 +5112,7 @@
       "sicht": "lage",
       "weg": "SMART > Lage > Was hat Josan verhindert ?",
       "anker": [
-       "bilanz.tor"
+       "lage.bilanz-tor"
       ]
      }
     ],
@@ -5077,7 +5127,11 @@
      "forme_attendue": "OUVERTE_A_L_ARRIVEE : bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole) (App.jsx:4552) — aucun pas a jouer, le panneau est monte des l arrivee sur la Lage.",
      "profil_exige": "BILANZ_PROFILE = master, chefin, teamleiter, qm (src/modules/smart/bilanzRepository.js:29). Sous einsatzleiter il ne se montera PAS, et l echec serait du au profil, pas a l ancre.",
      "a_verifier_a_l_ecran": "le registre nomme BilanzSchirm.jsx et ses ancres (bilanz, bilanz-liste, bilanz-zahl …) alors que la Lage monte BilanzWoche : si aucune de ces ancres n apparait, c est ce desaccord du registre qu il faudra dire, pas une porte cassee.",
-     "decide_par": "coordination, decision de protocole du 13.10"
+     "decide_par": "coordination, decision de protocole du 13.10",
+     "corrigee_aux_deux_endroits": {
+      "le": "2026-10-13",
+      "quoi": "portes[].anker gardait [[\"bilanz.tor\"]] — c est-a-dire bilanz.tor, la section DU PANNEAU, que j avais moi-meme mesuree comme incapable d etre le geste qui ouvre. Trouve par la garde p5-accord-des-chaines.mjs a sa premiere execution : le second cas de la meme faute, et le second etait aussi de moi."
+     }
     },
     "profil_conseille": "master",
     "profils_du_registre": [
@@ -5670,6 +5724,16 @@
      "quoi": "la porte de cet ecran est une PHRASE, pas la chaine « assistent.faden » que le registre donne — assistent.faden est un CONTENEUR",
      "pourquoi_c_est_instructif": "l ecran EST prouve (train 4, dossier beweis, forme OUVERT_PAR_LE_PAS, ancre assistent.befehl) mais il n est PAS prouve par la chaine du registre. La conclusion n est donc pas « l ecran ne s ouvre pas », c est « la chaine ne decrit pas sa porte ». Un echec de chaine et un ecran casse ne sont pas la meme chose, et les confondre condamnerait un ecran qui marche.",
      "a_porter_au_registre": "la porte d assistent-befehl se dit en mots : une phrase posee dans la conversation de l assistent fait naitre la carte d ordre. Tant que le registre donne un conteneur, sa chaine restera injouable."
+    },
+    "porte_non_mecanisable": {
+     "d_ou": "relevé du registre au train 15 par la coordination",
+     "decide_par": "coordination",
+     "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+     "le": "2026-10-13",
+     "quoi": "la porte de cet ecran est une PHRASE posee dans la conversation de l assistent : elle fait naitre la carte d ordre. Ce n est pas une ancre, donc aucune chaine d ancres ne peut la jouer.",
+     "ce_que_la_chaine_vaut": "la chaine du registre (assistent.faden) est le CONTENEUR de la conversation : l atteindre ne prouve rien de la carte. Je la laisse en place comme hote du geste, mais elle n est pas la porte.",
+     "ce_que_le_verificateur_doit_faire": "S ABSTENIR et le DIRE, comme pour kontrolle-vorbereiten : une abstention nommee vaut mieux qu un echec qui accuse une ancre innocente. L ecran EST prouve par ailleurs (train 4, dossier beweis, forme OUVERT_PAR_LE_PAS, ancre assistent.befehl) — il n a donc rien a rejouer.",
+     "deja_prouve": true
     }
    },
    "mon_hypothese_12_10": {
@@ -5996,6 +6060,37 @@
     "ln-postfach : einsatzleiter → master (« ln / dateien » n est PAS au menu de einsatzleiter (35 vues, mesurees par ansichtenVon))",
     "erfahrung-karte : einsatzleiter → master (decision de la coordination : « erfahrung-karte SE MESURE SOUS MASTER ». La regle « LN seu)"
    ]
+  },
+  "accord_des_deux_endroits": {
+   "d_ou": "relevé du registre au train 15 par la coordination",
+   "decide_par": "coordination",
+   "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+   "le": "2026-10-13",
+   "regle": "une correction de chaine a DEUX lieux ici : ouverture.anker (+ anker_alle) et ouverture.portes[].anker. Les deux doivent s accorder, sinon le lecteur de l un mesure l ancien monde. Verifie par scripts/v10/lauf4/harmonie/p5-accord-des-chaines.mjs.",
+   "desaccords_restants": [],
+   "verifie_le": "2026-10-13"
+  },
+  "second_pas_interieur": {
+   "d_ou": "relevé du rejeu : cinq ancres valent encore zéro APRÈS l ouverture de la case",
+   "decide_par": "coordination",
+   "pose_par": "M3 (lot de P5-A-OUVRIR, phase H)",
+   "le": "2026-10-13",
+   "constat": "le prealable etait la PREMIERE marche, pas la seule. Il ouvre bien la case ; cinq chaines s arretaient une marche trop tot. Mais les cinq ne demandent PAS la meme chose, et les confondre ferait chercher un geste la ou il manque une donnee.",
+   "trois_causes_distinctes": {
+    "un_geste_non_nomme": [
+     "schicht-detail",
+     "nachweis-panel (nw, nw-kasten)"
+    ],
+    "une_condition_d_arrivee_ou_de_donnees": [
+     "wochenplan-material (du materiel ce jour-la)",
+     "baustellen-checkliste (un `gruppe`)",
+     "nachweis-panel (personen !== null)"
+    ],
+    "deja_juste_dans_ma_chaine": [
+     "baustellen-checkliste : `phasec.anr-waehlen` pose bien `gewaehlteAnr` — ce geste ne manquait pas"
+    ]
+   },
+   "ce_qui_n_a_PAS_besoin_de_K16": "aucun des cinq seconds pas n est un geste SANS ancre. Le geste qui manquait (« Schicht-Details ») porte deja `wochenplan.zelle.zusatz.detail` (App.jsx:10095). Contrairement au premier prealable, il n y a donc RIEN a poser dans l app pour ces cinq : la correction est entierement au registre."
   }
  }
 }

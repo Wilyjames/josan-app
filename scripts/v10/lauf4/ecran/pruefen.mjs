@@ -134,7 +134,13 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
   const schritte = gefunden && !gefunden.fehlt.length ? gefunden.schritte : schritteVon(g);
   const schirm = (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm);
   if (schirm) pruefeSchirm(schirm, "écran de départ");
-  if (schritte) for (const x of pruefeSchritte(schritte)) nenne(x);
+  // `eingabe` EST PASSÉ, et ce n'était pas le cas : le juge appelait
+  // `pruefeSchritte(schritte)` sans elle, donc la vérification des chemins
+  // cités ne tournait PAS du tout de son côté, pendant que le joueur
+  // (spielen.mjs) la faisait. Le juge disait vert, le jeu levait « valeur
+  // introuvable ». C'est la moitié invisible du défaut que CET a trouvé sur
+  // la forme d'interpolation.
+  if (schritte) for (const x of pruefeSchritte(schritte, g.eingabe || {})) nenne(x);
   for (const s of schritte || []) if (s.geh) pruefeSchirm(s.geh, "pas « geh »");
 
   // LA LOI POSITIVE DES COMMANDES SANS QUESTION (befehle.mjs). L'app déclare

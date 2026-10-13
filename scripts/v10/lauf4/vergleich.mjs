@@ -33,7 +33,7 @@
 //  Sortie 0 si aucun geste n'est en A, B, C, I ou M ; 1 sinon ; 2 si une
 //  entrée manque ou est illisible.
 // ============================================================
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, RACINE, DREHBUCH_DIR } from "./geste-schema.mjs";
@@ -195,7 +195,7 @@ function ecranErgebnis(e) {
  * undefined), `orakel` l'objet d'oracle (ou null).
  * Rend { id, klasse | null, stand, motif, banc, ecran, orakel }.
  */
-export function vergleicheGeste(geste, banc, ecran, orakel) {
+export function vergleicheGeste(geste, banc, ecran, orakel, schirme = null) {
   const id = geste.id;
   const soll = (geste.erwartet && geste.erwartet.ergebnis) || null;
   const werte = orakelWerte(geste, orakel);
@@ -257,7 +257,14 @@ export function vergleicheGeste(geste, banc, ecran, orakel) {
     return r("A", `le banc juge le geste ${banc.verdict} : ${banc.motif || "sans motif"}`);
 
   // ③ L'ÉCRAN.
-  if (!ecran) return r(null, "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran", { fehlt: "ecran" });
+  if (!ecran) {
+    const b = schirmBeleg(geste, schirme);
+    if (b) return r(null, b.ankerFait
+      ? `l'écran « ${b.schirm} » est prouvé ouvert et son ancre « ${b.anker} » est jouée (${b.dossier}) : il manque la LECTURE de la valeur à cet écran`
+      : `l'écran « ${b.schirm} » est prouvé ouvert (${b.dossier}) : il manque la lecture de la valeur à cet écran`,
+    { fehlt: "ecran", schirmBeleg: b });
+    return r(null, "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran", { fehlt: "ecran" });
+  }
   const ursache = ecran.ursache ? String(ecran.ursache).toLowerCase() : null;
   if (ursache === "monde") return r("M", `l'écran ne trouve pas l'objet dans le monde : ${ecran.grund || ""}`.trim());
   if (ECRAN_OUTIL.has(ecran.statut) || (ursache && URSACHE_OUTIL.has(ursache)))
@@ -285,10 +292,88 @@ export function vergleicheGeste(geste, banc, ecran, orakel) {
 }
 
 /** Le jour entier : rend l'objet VERGLEICH (sans l'écrire). */
+// ------------------------------------------------------------
+//  LES DOSSIERS P3, SOURCE DE LA COLONNE ÉCRAN (13.10.2026)
+// ------------------------------------------------------------
+//  La coordination demande de brancher `DOSSIERS/P3-*.json` sur la colonne
+//  ÉCRAN, et de CHIFFRER ce que ça libère. Voici la mesure, faite avant
+//  d'écrire la plomberie, parce qu'elle décide de ce que la plomberie peut
+//  honnêtement faire.
+//
+//  CE QUE LES DOSSIERS PORTENT : 42 écrans sur trois dossiers
+//  (einsatzleiter 20, master 16, portail 6), dont 21 avec
+//  `ouverture.mesuree_a_l_ecran: true`. Chaque écran porte des PAS
+//  (`preuve[].pas[]`) avec `anker`, `present`, `balise`, `fait`, et parfois
+//  `hors_mesure`. 18 pas sont `fait: true`.
+//
+//  CE QU'ILS NE PORTENT PAS : aucune VALEUR relue. Pas un champ, dans aucun
+//  des 42 écrans, ne dit ce qu'on a lu à l'écran. `forme` vaut
+//  « OUVERT_PAR_LE_PAS », `nouvelles` nomme l'écran apparu. Ils prouvent la
+//  JOIGNABILITÉ d'un écran et la présence de ses ancres, pas la lecture d'un
+//  chiffre.
+//
+//  CE QUE ÇA LIBÈRE, MESURÉ : 35 des 42 noms d'écran sont aussi nommés par des
+//  gestes, et 96 gestes nomment dans leur `lesen` un écran prouvé OUVERT.
+//  Mais sur les 18 pas `fait: true`, ZÉRO porte une ancre qu'un geste nomme :
+//  leurs ancres sont celles du harnais (`phasec.voile`, `wochenplan.karte`),
+//  pas les ancres de valeur des gestes. Donc le branchement libère ZÉRO PASS,
+//  et c'est le chiffre demandé.
+//
+//  POURQUOI JE N'EN LIBÈRE PAS QUAND MÊME 96. Accorder PASS parce qu'un écran
+//  s'ouvre, sans que personne n'ait lu la valeur, fabriquerait exactement les
+//  verts que j'ai passé la nuit à retirer (587 lignes marquées `fuerEcran`, et
+//  22 gestes verts le 26.11 parce qu'un refus attendu tombait pour la mauvaise
+//  raison). Un écran joignable n'est pas une valeur relue.
+//
+//  CE QUE LA PLOMBERIE FAIT DONC, ET C'EST UTILE : elle rend l'OFFEN
+//  INSTRUCTIF. Pour ces 96 gestes, le motif ne dit plus « le geste n'a pas
+//  encore été joué à l'écran » mais nomme le dossier et l'écran prouvé ouvert,
+//  et dit ce qui manque encore : la lecture de la valeur à cet écran. Et le
+//  jour où un dossier portera un pas `fait` à l'ancre d'un geste, ou une
+//  valeur relue, le tuyau est déjà en place pour le voir.
+const DOSSIERS_DIR = join(LAUF4_DIR, "DOSSIERS");
+
+/** Les écrans que les dossiers P3 prouvent : id → { dossier, profil, ouvert,
+ *  ancres: Set des ancres dont un pas est `fait` }. */
+export function dossiersP3Lesen(dir = DOSSIERS_DIR) {
+  const out = new Map();
+  if (!existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => /^P3-.*\.json$/.test(x))) {
+    let d = null;
+    try { d = JSON.parse(readFileSync(join(dir, f), "utf8")); } catch { continue; }
+    const profil = (d.porte_3 || {}).profil || null;
+    for (const s of d.schirme || []) {
+      if (!s || !s.id) continue;
+      const o = s.ouverture || {};
+      const ancres = new Set();
+      for (const pr of o.preuve || []) for (const pas of pr.pas || []) if (pas && pas.fait && pas.anker) ancres.add(pas.anker);
+      const schon = out.get(s.id);
+      // Un même écran peut être prouvé par deux dossiers : la preuve s'ajoute.
+      if (schon) { schon.ouvert = schon.ouvert || !!o.mesuree_a_l_ecran; for (const a of ancres) schon.ancres.add(a); }
+      else out.set(s.id, { dossier: f, profil, ouvert: !!o.mesuree_a_l_ecran, ancres });
+    }
+  }
+  return out;
+}
+
+/** Ce que les dossiers disent des relectures d'un geste : l'écran prouvé
+ *  ouvert, et l'ancre dont un pas est fait s'il y en a une. */
+function schirmBeleg(geste, schirme) {
+  if (!schirme || !schirme.size) return null;
+  for (const l of (geste && geste.lesen) || []) {
+    const e = l && l.schirm && schirme.get(l.schirm);
+    if (!e || !e.ouvert) continue;
+    return { schirm: l.schirm, anker: l.anker || null, dossier: e.dossier,
+      ankerFait: !!(l.anker && e.ancres.has(l.anker)) };
+  }
+  return null;
+}
+
 export function vergleicheTag({ tag, gesten, banc, ecran, orakel, quellen = {} }) {
   const eigene = gesten.filter((g) => g && g.tag === tag)
     .sort((a, b) => (a.uhr < b.uhr ? -1 : a.uhr > b.uhr ? 1 : 0));
-  const zeilen = eigene.map((g) => vergleicheGeste(g, banc.get(g.id), ecran.get(g.id), orakel));
+  const schirme = dossiersP3Lesen();
+  const zeilen = eigene.map((g) => vergleicheGeste(g, banc.get(g.id), ecran.get(g.id), orakel, schirme));
   const summe = { PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 };
   for (const z of zeilen) summe[z.stand] = (summe[z.stand] || 0) + 1;
   const ids = new Set(eigene.map((g) => g.id));

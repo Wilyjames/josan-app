@@ -13,14 +13,16 @@
 //       verdicts (jouable, écarté, fautif) s'additionnent au total, et chaque
 //       geste fautif porte au moins une cause nommée ;
 //    ③ la synthèse est la somme des jours, et sa ligne dit jouables/total ;
-//    ④ le fichier écrit est le relevé du jour (comme liens.test ⑦ et ⑨ pour
-//       son registre) : un tableau en retard sur le Drehbuch ou sur le code
-//       se voit ici, pas dans la main de la coordination.
+//    ④ le fichier écrit est le relevé du jour, comparé par structure
+//       (isDeepStrictEqual, pas une égalité de texte, comme liens.test
+//       pour son registre) : un tableau en retard sur le Drehbuch ou sur
+//       le code se voit ici, pas dans la main de la coordination.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import { joubarBerechnen, ursacheVon, ligneEtat, MESSTAGE, ZIEL_REL } from "../../../scripts/v10/lauf4/joubar.mjs";
 import { QUELLEN, WINTERTAGE, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { fensterTage } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
@@ -78,12 +80,15 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
 
   it("④ le fichier écrit est le relevé du jour (le tableau se régénère, il ne se fige pas)", () => {
     expect(tabelle, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/joubar.mjs`).not.toBeNull();
-    // Si ça rougit un jour, le message nomme le champ qui diffère au lieu
-    // d'un binaire : un lecteur qui croise ce rouge sait d'emblée si c'est
-    // l'arbre qui a bougé (tage différents) ou juste un regain de code
-    // (synthese ou rezepte), plutôt que de chercher un défaut absent.
+    // Comparaison structurelle (isDeepStrictEqual), pas une égalité de texte :
+    // un même relevé sérialisé dans un autre ordre de clefs ne doit pas
+    // rougir le banc, seul un geste, un jour ou une cause qui diffère doit.
+    // Si ça rougit, le message nomme le champ qui diffère au lieu d'un
+    // binaire : un lecteur qui croise ce rouge sait d'emblée si c'est l'arbre
+    // qui a bougé (tage différents) ou juste un regain de code (synthese ou
+    // rezepte), plutôt que de chercher un défaut absent.
     const clefs = ["tage", "synthese", "rezepte", "schemaSonstige"];
-    const diff = clefs.filter((k) => JSON.stringify(tabelle[k]) !== JSON.stringify(erste[k]));
+    const diff = clefs.filter((k) => !isDeepStrictEqual(tabelle[k], erste[k]));
     expect(diff, `tableau en retard sur le Drehbuch ou sur le code (champ(s) différent(s) : ${diff.join(", ")}) : relancer node scripts/v10/lauf4/joubar.mjs`).toEqual([]);
     expect(tabelle.gemessenAm).toBeTruthy();
     expect(tabelle.befehl).toBe("node scripts/v10/lauf4/joubar.mjs");

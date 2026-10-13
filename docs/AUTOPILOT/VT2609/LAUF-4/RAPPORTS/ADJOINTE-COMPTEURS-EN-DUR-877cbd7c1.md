@@ -77,3 +77,32 @@ BASE 877cbd7c1
 0    0    1     gardien-cockpit-jour-semaine.test.js
 0    0    1     befunde-04-fahrtstatus-als-praesenz.test.js
 ```
+
+---
+
+## Second balayage, les formes que le premier ne voyait pas (base 53b6784a1)
+
+Le premier balayage ne relevait qu'un nombre LITTÉRAL directement dans `toBe(`,
+`toEqual(` ou `toHaveLength(`. Il était donc aveugle à trois formes, et le second
+les CLASSE au lieu de les compter, parce qu'un total aurait alarmé pour rien.
+
+**A, bornes littérales** (`toBeGreaterThan`, `toBeLessThan` et leurs variantes) :
+**133**. Ce sont DÉJÀ des planchers ou des plafonds, c'est à dire l'étage ③.
+Rien à faire.
+
+**B, attendu VARIABLE** (`toBe(autreChose)`, `toEqual(derive)`) : **728**. Ce sont
+DÉJÀ des comparaisons d'une quantité contre une autre, c'est à dire l'étage ①.
+Rien à faire, et c'est la forme que la doctrine recommande.
+
+**C, littéral caché dans une expression** : **21**, dont 20 dans
+`heritage.test.js` et 1 dans `profil-tage.test.js`.
+
+ET LES VINGT ET UN SONT TOUS DES LOIS, lus un par un : `length > 0`, `> 5`,
+`> 10`, `> 20`, `> 40` sur des champs de texte (« le motif est écrit », « un
+défaut présent nomme sa gravité », « korrektur.was dit ce qui a été fait »), et
+un `akteur === 0`. Aucun n'est une mesure qui monte. **Le second balayage ajoute**
+**donc ZÉRO conversion : la liste reste à 149.**
+
+La leçon est que la FORME désigne où regarder et que seule la LECTURE tranche :
+annoncer « 149 devenus 170 » aurait envoyé onze fenêtres corriger des assertions
+qui sont justes.
