@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -549,6 +549,18 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
   });
+
+  it("les quatre gestes décrits du sol rendent ce que l'oracle dit, et ne bougent aucun euro", async () => {
+    // 13.10.2026 · LAUF 4 — ce cas ÉCRIT (Abnahmen, relecture, Austritt) : le monde est rebâti après.
+    const b = await beschriebeneGestenMessen(W);
+    expect(b).toEqual(ORAKEL.beschriebeneGesten);
+    // Les trois faits que K5 à K7 doivent savoir avant d'écrire le 15 et le 16.12.
+    expect(b.pforten.schlussrechnung.je.filter((x) => x.ergebnis === "refusé").length,
+      "la relecture du Leistungszeitraum refuse pour sept factures sur huit : leur période commence dans novembre clos").toBe(7);
+    expect(b.pforten.einstellung.spielbarAmBanc, "l'embauche n'a aucune porte : le banc ne peut pas la jouer").toBe(false);
+    expect(b.pforten.austritt.dieFuenfzehnUnberuehrt, "et aucun des quinze n'est touché par l'Austritt").toBe(true);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 600000);
 
   it("le jalon quotidien complet retombe sur les quatre jalons, et aucun compteur ne décroît", async () => {
     // 13.10.2026 · LAUF 4 — ce cas rebâtit VINGT ET UN mondes (une quarantaine de secondes) : c'est
