@@ -817,6 +817,42 @@ toucher à aucune branche, sur l'arbre que rend `git merge-tree --write-tree` :
 zéro marqueur, `node --check` passe, et le diff contre le côté de la branche fait
 exactement trois lignes.
 
+**ET QUAND UN FICHIER A UN PROPRIÉTAIRE UNIQUE, LE TRAVAIL D'UN AUTRE Y ENTRE PAR
+UN PATCH, PAS PAR UNE FONTE** — régime décidé par la coordination le 13.10 pour
+`kontrollen.mjs`, après le piège ci dessus, et le fichier est dès lors résolu
+`--ours` au train, donc la version ENTIÈRE du socle. Une branche qui garde ses
+édits sur un tel fichier reste en conflit à chaque train sans jamais rien
+changer au socle. **Un patch se vérifie en l'APPLIQUANT sur une copie de la
+version visée**, `cp cible.mjs essai.mjs ; patch -p0 essai.mjs < p.patch ; diff
+essai.mjs attendu.mjs`, et c'est le `diff` final qui prouve. `git apply --check`
+ne sert PAS à cela : il contrôle le patch contre L'ARBRE DE TRAVAIL, et refuse
+un patch juste construit contre le fichier d'un autre commit — refus qui ne dit
+rien du patch. Mesuré le jour même : patch refusé par `git apply`, appliqué par
+`patch -p0`, résultat identique octet pour octet à la version attendue.
+
+**UN CONFLIT SE JUGE PAR LA SÉMANTIQUE, PAS PAR SES MARQUEURS, ET « PLUS DE
+MARQUEURS » N'EST PAS UNE VÉRIFICATION.** Le même fichier, le lendemain du même
+train, a donné la version dangereuse de la leçon. Git marquait TROIS hunks, et
+les résoudre tous les trois du bon côté laissait le fichier CASSÉ : la fusion
+avait avalé, **sans aucun marqueur**, les cinq lignes où la branche déclare
+`kb`, `kClef`, `kMotif` et `istGabarit`, parce que le socle avait restauré un
+`const c = f.cas;` au même endroit et que git a pris ce bloc comme non
+conflictuel — alors que les hunks marqués, eux, UTILISENT ces variables.
+Mesuré : **huit identifiants non définis**, `kMotif` deux fois, `kClef` deux
+fois, `kb` quatre fois, et zéro après restauration. Et dans le même mouvement,
+le bloc `KOLLISION` reprenait hors conflit le `motif: "Kollision: {key}"` inline
+du socle : le gabarit que la branche avait retiré revenait par la petite porte.
+
+**ET `node --check` PASSE SUR LES DEUX VERSIONS**, parce qu'il vérifie la
+SYNTAXE et ne voit pas une portée. La faute n'aurait rougi qu'à l'exécution du
+générateur, sur une seule famille de gestes, donc APRÈS la pose. La
+vérification minimale d'une résolution tient donc en trois gestes et pas un de
+moins : plus de marqueurs ; `node --check` ; **et un lint `no-undef`**. Avec la
+précaution habituelle, qui a servi dès le premier essai : le premier lint a rendu
+« 0 erreur » parce qu'eslint IGNORAIT le fichier, hors de sa base, et le vrai
+chiffre n'est apparu qu'après avoir fait MORDRE un témoin connu faux. Un outil de
+vérification se prouve sur un cas qu'il doit refuser avant de servir de preuve.
+
 ET SON COROLLAIRE, APPRIS EN SE TROMPANT DANS LE MÊME GESTE : **UNE RÉSOLUTION DE
 CONFLIT NE S'ÉLARGIT PAS SANS LE DIRE.** Le premier essai recalait les numéros par
 un remplacement global, et balayait au passage une citation en prose de la table
