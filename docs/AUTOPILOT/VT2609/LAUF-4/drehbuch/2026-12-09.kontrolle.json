@@ -256,7 +256,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -291,7 +291,7 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "les deux Mappen sont dans state:auditmappen (AM-20261209-0001 et AM-20261209-0002) : la seconde, rejouée sur l'état frais, prend le rang suivant et s'ajoute après la première"
@@ -625,7 +625,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -662,7 +662,7 @@
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "la Mappe porte la seule écriture du premier onglet (version 3) ; la seconde, qui avait lu la version 2, est refusée « veraltet » : rien n'est écrasé en silence, l'écran recharge"
@@ -960,7 +960,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -997,7 +997,7 @@
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "la Mappe porte la seule fiche du premier onglet (version 4) ; la seconde, qui avait lu la version 3, est refusée « veraltet » : rien n'est écrasé en silence"
@@ -1346,7 +1346,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -1383,7 +1383,7 @@
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "la Mappe porte le seul périmètre du premier onglet (version 2) ; le second, qui avait lu la version 1, est refusé « veraltet » : rien n'est écrasé en silence"
@@ -1423,7 +1423,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "audit_mappe",
@@ -1938,7 +1938,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "audit_mappe",
@@ -2724,7 +2724,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -2761,7 +2761,7 @@
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "la Mappe est retirée une seule fois (version 5, le motif du premier onglet) ; le second onglet, qui avait lu la version 4, est refusé « veraltet »"
@@ -3036,7 +3036,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -3073,7 +3073,7 @@
      "quelle": "src/data/repositories/auditMappe.js:130",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "la Mappe est rétablie une seule fois (version 6, zurueckgezogen vide) ; le second onglet, qui avait lu la version 5, est refusé « veraltet »"
