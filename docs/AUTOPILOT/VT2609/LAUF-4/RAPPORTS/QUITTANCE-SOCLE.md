@@ -1195,11 +1195,16 @@ vitest (`--reporter=json`) agrégé par chemin. Sur `src/__tests__/lauf4` : 634 
 - `scripts/v10/lauf4/joubar.mjs` — nommé par son propre banc comme le remède de `joubar` ④
   (« relancer »), régénère `JOUBAR-TABELLE.json`. Non joué : je ne pose pas.
 - `scripts/v10/lauf4/liens.mjs` — nommé de même par `liens` à la §16. Non joué.
-- **Le thermomètre publié « 3 360 sur 7 279 »** : je ne l'ai pas mesuré, et **aucun de mes deux
-  instruments ne rend 3 360**. Ce n'est ni le JOUABLE des gestes (5 590), ni le JOUABLE des
-  éléments (7 510), ni les JOUÉS au banc (8 201), ni les trous (3 416). Je l'ai cherché dans ma
-  sortie du plan et dans les tableaux du socle : absent. **Qui publie ce chiffre doit nommer son
-  instrument** — c'est exactement ce que la carte ne peut pas faire à sa place.
+- **Le thermomètre « 3 360 sur 7 279 »** : son instrument est **`joubar.mjs`**, et sa phrase de
+  sortie porte le hash — « jouables 3360/7279, socle `02f4b52a9` ». Aucun de mes deux instruments
+  ne rend cette valeur (ni 5 590, ni 7 510, ni 8 201, ni 3 416), parce que `joubar` n'en fait pas
+  partie : je l'ai classé « pas joué », l'outil écrivant sa table et moi ne posant pas.
+  **Correction d'une formulation trop large de ma part** : « non rejoué par la vérification »
+  n'est pas « sans instrument ». Ce chiffre a un instrument, un dénominateur et un hash ; ce qui
+  lui manquait est un **rejeu par un non-poseur**, dépêché à F2 dans un arbre séparé. Et j'ai
+  depuis mesuré une deuxième valeur du même instrument, citée par `2363c56cb` : « 3153/7279,
+  socle `b0dacaaae` ». Le thermomètre de `joubar` monte donc de 3 153 à 3 360 entre ces deux
+  têtes : deux valeurs datées, pas une contradiction.
 
 ### D. Les trois numérateurs qui portent le même nom
 
@@ -1207,9 +1212,73 @@ vitest (`--reporter=json`) agrégé par chemin. Sur `src/__tests__/lauf4` : 634 
 | --- | --- | --- | --- |
 | **5 590** | 7 279 gestes | `deckung-plan.mjs`, mesuré par moi sur `b0dacaaae` | gestes **JOUABLES** : au banc ET à l'écran |
 | **2 732** | — (sa fenêtre) | `TABLEAU/CET.md`, lu | gestes rendus jouables **par les gabarits de CET** |
-| **3 360** | 7 279 | **inconnu de moi** | **indéterminé : aucun de mes instruments ne le rend** |
+| **3 360** | 7 279 | `joubar.mjs`, **non rejoué par moi** (il écrit sa table) | gestes **JOUABLES** selon `joubar`, sur `02f4b52a9` ; 3 153 sur `b0dacaaae` |
 
-La consigne de nommer l'instrument dans la phrase du thermomètre, comme on nomme un hash, est
-donc applicable pour les deux premières lignes et **nécessaire pour la troisième** : tant que son
-instrument n'est pas nommé, ce chiffre n'est pas vérifiable, et un chiffre non vérifiable dans un
-rapport de Vollunternehmenstest vaut moins qu'une case vide.
+Les trois lignes ont donc un instrument, et la consigne de le nommer **dans la phrase** du
+thermomètre, comme on nomme un hash, suffit à lever la confusion : trois instruments comptent
+trois choses différentes sous le même mot. Ce qui reste à faire pour la troisième n'est pas de la
+nommer mais de la **rejouer hors du poseur**, parce qu'un chiffre publié par qui le produit n'a
+pas la même valeur qu'un chiffre vérifié par qui ne le produit pas.
+
+**Un fait de méthode qui vaut pour toute cette carte** : un instrument qui modifie ce qu'il
+mesure n'est pas neutre. Deux de mes trois instruments salissent l'arbre qu'ils mesurent —
+`vitest` par ses six instantanés, `deckung-plan` par sa table même sans `--rapport` — et aucun
+des deux ne le dit dans sa documentation. C'est la raison profonde de la règle de l'arbre
+vérifié à zéro modification, et non une précaution de confort.
+
+## 32. Quittance 14 — tête `d4f38cb86` (train 12) : quatre fermetures, trois natures
+
+**La tête nommée au signal n'était plus la tête.** `02f4b52a9` (train 11) avait 41 commits
+derrière lui quand j'ai vérifié ; j'ai donc mesuré `d4f38cb86` (train 12, 02:34:20), vérifié tête
+exacte (`rev-list --count` → 0) et contenant le train 11
+(`merge-base --is-ancestor 02f4b52a9 HEAD`). Un train passé **avant** le départ se corrige en
+changeant de hash ; un train passé **pendant** la course se date et ne se rattrape pas.
+
+`EXIT_CI=0`, `EXIT_BUILD=0` lus sur la commande sans tube. Arbre à 0 modif. Départ 02:36:49,
+795,92 s.
+
+| Mesure | Train 9 | Train 12 |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 9 | **6** |
+| Essais rouges | 13 | **11** |
+| Essais verts | 31 575 | **31 607** (9 sautés, 31 627 au total) |
+| `src/__tests__/lauf4` | 890 essais, 10 rouges | **908 essais** (83 fichiers), 10 rouges |
+
+### Quatre éteints — et la nature de chaque fermeture, parce qu'elles ne valent pas pareil
+
+| Rouge éteint | Comment | Ce que ça garantit |
+| --- | --- | --- |
+| `zweitfunktion` ⑪ et `w5-die-zelle` ① | `d8f50c603` — « K16 : les deux bancs rougis par ma pose, **réancrés au composant** » | **Fermeture structurelle.** Ces deux bancs sortent de la famille : ils ne rougiront plus à chaque pose d'ancres, exactement le remède recommandé |
+| `heritage` ⑤ | `39f43e249` a touché `BEFUNDE.jsonl` | **Fermeture par le registre** : les constats manquants y sont. Le banc, lui, compare toujours un nombre |
+| `joubar` ④ | banc aligné par `2363c56cb` (vocabulaire jouable/joué) **et** table régénérée aux trains 10, 11 et 12 | **Fermeture fragile.** Ce n'est **pas** la conversion aux ensembles : la table est régénérée à chaque train, donc le rouge revient si un train l'oublie |
+
+C'est la distinction promise : trois fermetures, trois valeurs. Seule la première met son banc
+définitivement hors d'atteinte.
+
+### Le rouge nouveau est un gardien qui a fait son office — et c'est une décision, pas un défaut
+
+`lauf4/gardien-cockpit-jour-semaine.test.js`, deux essais : « forme non reconnue » et
+« `expected 'function Cockpit({data,…' not to match /berlinTag/` ».
+
+- **Motif** : le gardien ④ énonce la loi d'**une** ligne de `src/legacy/App.jsx` (l. 6196) —
+  `now − revDate(week.monday)`, sans plancher, divisé par un jour — et interdit `berlinTag` dans
+  cette fonction. La ligne vaut aujourd'hui `berlinTageDiff(week.monday, now)`.
+- **Reproduction** : 2 rouges sur 8, joué seul, arbre vérifié propre.
+- **Introducteur mesuré** : `069a8fb63` — « Lot 10 : la semaine du jour en jours de Berlin, et le
+  magasin qu'on ne remplace plus ». Le gardien rend **8/8 vert sur `069a8fb63^`** (= `cfb3b3788`)
+  et **2 rouges sur `069a8fb63`**.
+- **Lecture** : le changement est une **amélioration** — compter les jours en fuseau de Berlin
+  plutôt que soustraire deux horodatages, ce qui est précisément la famille de défauts que ce test
+  a chassée toute la nuit (S29, R17). Le gardien n'a pas trouvé une régression : il a trouvé que
+  sa propre loi est périmée. La question appartient donc à qui a posé le gardien (M5) et au lot 10 :
+  **mettre à jour la loi du gardien, ou rendre la ligne**. Je ne tranche pas, comme pour le geste
+  d'argent de K7 : ce n'est pas une mesure, c'est une décision.
+- Note qui a coûté une vérification : le gardien s'intitule « App.jsx » et lit en réalité
+  `src/legacy/App.jsx` — le fichier a déménagé et le banc a suivi, mais son titre ne le dit pas.
+
+### Les cinq qui tiennent
+
+`gate-sweep` (**quatrième tête**), `ecran-p5` ①, `kontrollen` ①, `konversion-8-14` ② sur les
+jours 03, 04, 06, 07 et 08.12, `woche3` ⑨. Les trois dernières sont la famille « artefact en
+retard » dont les propriétaires sont dépêchés sur le traitement par ensembles.
