@@ -1,0 +1,127 @@
+{
+ "tor": "auditMappeRepository.zurueckziehen",
+ "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "basis": 6,
+  "grund": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "qm: auditmappe",
+  "qm: verlauf",
+  "qm: glocke",
+  "statistiker: auditmappe",
+  "gf: auditmappe"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
+  "akteur": {
+   "profil": "qm",
+   "konto": "p-rolle-qm"
+  },
+  "eingabe": {
+   "id": "AM-20261209-0001",
+   "basis": 4,
+   "grund": "LAUF 4, essai : tirage à refaire, la Mappe est retirée"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Qualitätsmanagement : le retrait d'une Audit-Mappe ouverte avec son motif (zurueckgezogen : am, von, grund) ; la Mappe reste lisible, garde ses versions et n'accepte plus d'écriture (auditMappeRepository.zurueckziehen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.zurueckziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "auditmappe.zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.zurueckziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "auditmappe.zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-grund|auditMappeRepository.zurueckziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "auditmappe.zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "auditmappe.zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.zurueckziehen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "auditmappe.zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "grund",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "auditmappe.zurueckziehen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -1,0 +1,110 @@
+{
+ "tor": "befundRepository.aufgabeVerknuepfen",
+ "herkunft": "src/diagnose/gate-sweep.json#befundRepository.aufgabeVerknuepfen (src/modules/statistik/befunde.js:262)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "akteur": 5,
+  "basis": 2,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: defizit",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "qm: defizit",
+  "gf: defizit"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "id": "{id du Befund posé par befundAnlegen}",
+   "akteur": "Jonas Reuter"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : le Befund lié à une tâche de Koordination (todoSpeichern, clé vorschlagKey), statut in_arbeit (state:statistik_befunde) (befundRepository.aufgabeVerknuepfen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|statistiker|passage|befundRepository.aufgabeVerknuepfen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.aufgabe"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|befundRepository.aufgabeVerknuepfen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.aufgabe"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|befundRepository.aufgabeVerknuepfen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.aufgabe"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.aufgabeVerknuepfen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.aufgabe"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|monat-zu|befundRepository.aufgabeVerknuepfen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "wirtschaft.befund.aufgabe"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

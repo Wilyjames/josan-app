@@ -1,5 +1,150 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — mesure par le COMPORTEMENT (pas le mot) : méthode calibrée sur `KontrolleVorbereiten`, puis cas confié par CET mesuré avec PREUVE D'ÉCRITURE
+
+Fusion à `24c579ff1` (train 36), vérifiée par `fetch` avant de fusionner —
+propre, aucun conflit sur mes fichiers.
+
+### Calibration : la méthode retrouve-t-elle mon cas connu vrai ?
+
+Avant d'appliquer « faire tourner plutôt que lire » à quoi que ce soit de
+nouveau, je l'ai éprouvée sur un cas dont je connais déjà la réponse :
+`KontrolleVorbereiten` écrit au montage (verdict ATTENDU déjà rendu). Banc
+jetable, jamais commité (créé, exécuté, supprimé — `git status --short`
+vide avant et après) : j'ai exécuté la VRAIE séquence du `useEffect`
+(`nachfuehrEntscheid` puis `dokumentAblage.nachfuehren`, les fonctions
+réelles de `src/lib/dokument/nachfuehrung.js` et `src/lib/dokument/ablage.js`)
+sur un monde construit (un document déjà vivant + un plan plus récent),
+**sans jamais simuler un clic**. Résultat mesuré : avant 1 document
+(version 1), après 2 documents, `art: "neue_version"`. La porte écrit
+réellement, sans clic — la méthode retrouve le cas connu vrai. Elle est
+prête pour autre chose.
+
+### Le cas confié par CET : `unterkunftEntscheidungRepository.entscheidungFesthalten`, variante `monat-zu`
+
+**La reproduction** : geste
+`2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle`,
+acteur Rita Falk (profil unterkunft). `eingabe.daten` : Lukas Brandt (m05),
+VT2609-B07 Kaiserslautern, `von:"2026-11-30"`, `bis:"2026-12-05"` (période à
+cheval sur la clôture de novembre). `erwartet.ergebnis: "refus"`, motif
+« Monat {m} ist geschlossen ».
+
+**Les deux côtés de la méthode de K3** :
+- **Ce que le producteur JOUE réellement** : ce geste n'a PAS de
+  `rezept.schritte` inline, seulement `rezept.anker:
+  ["unterkunft-entscheidung.fall.festhalten"]` — il se joue par le gabarit
+  `tor-unterkunftEntscheidungRepository-entscheidungFesthalten.json`, dont
+  les pas réels (clic, remplissage, clic « festhalten ») passent TOUJOURS
+  par l'écran. La porte UI réelle,
+  `UnterkunftEntscheidung.jsx:358-376` (`10c27cc95`, fonction `festhalten(d)`),
+  appelle `unterkunftEntscheidungRepository.entscheidungFesthalten({ …,
+  von: d.tageInFolge.von, bis: d.tageInFolge.bis, … })` — **`von`/`bis`
+  viennent de `d.tageInFolge`, JAMAIS de `eingabe.daten.von`/`bis`**.
+  `tageInFolge` (`src/modules/unterkunft/entscheidung.js:321-343`,
+  `870a84c3a`) ne dépend QUE des jours réels du plan de Lukas Brandt sur ce
+  chantier, au moment où l'écran s'ouvre — zéro lien avec le Drehbuch.
+- **Ce que le juge LIT** : `erwartet.ergebnis: "refus"`, `motifOrt:
+  repository.js:65`. La porte réelle, `entscheidungFesthalten(daten, akteur)`
+  (`repository.js:1738-1744`, `fffb270f0`), appelle `monatSperrePruefen(
+  entscheidungMonat(daten), …)`, et `entscheidungMonat = (d) =>
+  clean(d.von).slice(0,7)` (`entscheidung.js:1157`) — **lit exactement le
+  `.von` qu'on lui donne**. La porte, EN ELLE-MÊME, n'est pas fautive.
+
+**Le départage, mesuré par exécution réelle (banc jetable, créé/exécuté/
+supprimé, jamais commité)** :
+- **A) Appel direct avec `eingabe.daten` tel qu'écrit dans le Drehbuch**
+  (ce qu'un banc qui invoquerait la porte directement verrait) : REFUS,
+  **0 écriture** (avant/après : 0/0). Conforme à `erwartet`.
+- **B) Même porte, même employé, même chantier, mais `von`/`bis` POSÉS
+  COMME L'ÉCRAN RÉEL LES CONSTRUIT** (`d.tageInFolge`, donc DÉCONNECTÉS de
+  `eingabe.daten` par construction) — simulé avec une période plausible
+  après glissement du plan (`von:"2026-12-03"`, un mois ouvert, sur 21+
+  jours de campagne où l'affectation de Lukas Brandt a pu bouger) :
+  **ACCEPTÉ ET ÉCRIT** (avant/après : 0/1, une ligne réelle posée dans
+  `state:unterkunft_entscheidungen`, id et `von` confirmés dans la sortie
+  du banc).
+
+**Le défaut, nommé précisément** : ce n'est PAS que la porte lise un état
+au lieu de l'argument — elle lit bien son argument. C'est que **le seul
+chemin par lequel ce geste se joue réellement (l'écran, via son gabarit)
+ne permet JAMAIS à `eingabe.daten.von`/`bis` de déterminer ce qui est
+soumis** : la variante « monat-zu » ne contrôle pas la variable qu'elle
+prétend tester. Le `von:"2026-11-30"` enregistré dans le Drehbuch est une
+PHOTOGRAPHIE de ce que `d.tageInFolge` valait au moment où le gabarit a été
+capturé, pas un levier que le rejeu actionne. Si, au jour où ce geste
+rejoue réellement, l'affectation vivante de Lukas Brandt sur ce chantier a
+glissé hors de novembre, le refus que « monat-zu » promet NE PEUT PAS se
+produire — et rien ne le signale, puisque le Drehbuch continue d'afficher
+`von:"2026-11-30"` sans que ce soit ce qui est réellement soumis.
+
+**Verdict : défaut d'instrument confirmé par exécution (le mécanisme de
+vérification de cette variante ne peut structurellement pas garantir ce
+qu'elle prétend garantir) ; l'occurrence réelle en production reste
+INDÉCIDABLE avec ce qui manque** : je n'ai ni rejoué la campagne réelle ni
+authentifié la valeur vivante de `d.tageInFolge` pour Lukas Brandt /
+VT2609-B07 Kaiserslautern au 2026-12-03 19:57 (cela demande soit de
+rejouer le navigateur réel, soit de retracer chaque geste de plan touchant
+cet homme et ce chantier depuis le début de la campagne — ni l'un ni
+l'autre n'est fait ici). Ce qui est établi avec preuve d'écriture, et qui
+ne dépend pas de cette inconnue : la MÊME porte, sollicitée exactement
+comme l'écran la sollicite, écrit sans refus dès que la période vivante
+n'est plus dans le mois clos — donc la variante « monat-zu » peut verdir
+sans avoir jamais réellement mis le verrou à l'épreuve, et aucun mécanisme
+ne le dirait.
+
+Rien n'a été corrigé ni dans `src/` ni dans le Drehbuch — mesure seulement,
+remontée à la coordination comme demandé.
+
+## 2026-10-13 (suite) — gisement : le filtrage par mot-clé est épuisé sur les ~150 fichiers restants hors `be/`, à dire clairement plutôt qu'à continuer en silence
+
+Fusion à `981c50234` (fusion propre, aucun conflit sur mes fichiers).
+Reprise du balayage sur instruction directe (« continue le balayage »).
+
+**Trois passes indépendantes, zéro nouveau défaut d'application trouvé** :
+
+1. Les deux motifs « usage sans confirmation au clic » et « écriture au
+   montage » (les deux formes signalées par la coordination), cherchés sur
+   la totalité des fichiers hors `be/` déjà triés : les accroches trouvées
+   sont soit des sondes « Clause 310 · U-sondes » (groupe dédié,
+   01.10.2026, qui mesurent PRÉCISÉMENT ce risque et documentent le résultat
+   SANS écriture — ex. `u-buero-kalender.schirm.mjs` : « ce qui se clique
+   ici ne s'enregistre pas », `u-lnw-vorbereitung.schirm.mjs` : « lecture
+   seule »), soit des faux positifs du grep.
+2. **Corroboration indépendante utile, pas un nouveau cas** :
+   `u-kontrolle-vorbereiten.schirm.mjs:12-16` (Clause 310, 01.10.2026,
+   écrite avant ma propre mesure du 9e cas) confirme de façon indépendante
+   que `dokumentAblage.nachfuehren` est une vraie écriture et que cette
+   sonde la traite avec précaution (BLOCKED par défaut, jamais jouée sans
+   le dire) — cohérent avec mon verdict ATTENDU déjà rendu et poussé.
+3. Le marqueur le plus précis trouvé jusqu'ici (« DEFAUTS DE L
+   APPLICATION », « TOUJOURS PRESENT », « A REPARER », etc.) a été recherché
+   sur la totalité des fichiers restants : 13 nouveaux fichiers matchaient
+   et n'avaient pas encore été lus (`_a9-daumen.mjs`,
+   `_s100v3-confirm-gemeinsam.mjs`, `_s75-77-89-voie5-terrain-gemeinsam.mjs`,
+   `_s76-80-pilotage-gemeinsam.mjs`, `anmeldung-formular.schirm.mjs`,
+   `k041-051-konf2-voie3.schirm.mjs`, `s100-voie1-confirmation-lot.schirm.mjs`,
+   `s100v2-confirm-admin.schirm.mjs`, `s39-confirm-voie4.schirm.mjs`,
+   `s69-70-71-konf2-voie4.schirm.mjs`, `s73-75-77-konf2-voie5.schirm.mjs`,
+   `s75-konf2-voie5.schirm.mjs`, `s77-voie5-terrain.schirm.mjs`) : tous les
+   13 sont soit des assertions de nettoyage de sonde (« TOUJOURS PRESENT » =
+   le témoin de la sonde n'est pas parti, pas un fait sur l'app), soit des
+   défauts d'INSTRUMENT déjà réparés et explicitement nommés comme tels
+   (`s75-konf2-voie5.schirm.mjs:162` : « defaut d'instrument nomme
+   ci-dessus, pas de l'app »).
+
+**Constat honnête, pour que la coordination décide où porter l'effort** : le
+filtrage par mot-clé (« defaut », marqueurs de section, motifs de
+nettoyage) est maintenant épuisé sur ce lot de fichiers — toutes les pistes
+à haut signal ont été lues et fermées sans trouver de défaut d'application
+non corrigé. Ce qui reste des ~150 fichiers n'a été vu qu'en en-tête
+(`be/*.mjs` encore ouverts : fuhrpark-2, gf-2, material-4,
+mitarbeiter-3/4/5, statistiker-1/3, verwaltung-3) ou pas du tout (la
+majorité des `sXX-*.schirm.mjs`/`k0XX-*.schirm.mjs`). Trouver quoi que ce
+soit de plus demande maintenant une lecture complète ligne à ligne, pas un
+grep — un coût par fichier nettement plus élevé pour un rendement qui,
+jusqu'ici, n'a rien donné à mot-clé. Je continue dans cette voie (lecture
+complète, write-gates d'abord) sauf avis contraire de la coordination.
+
 ## 2026-10-13 (suite) — vérifié moi-même avec `jugeable.mjs`, sans croire l'Adjointe : mes 5 confirmées `ok`, l'homonyme de K6A confirmé `NON`
 
 Fusion à `d65053a32` (train 27), vérifiée par `fetch` avant de fusionner —

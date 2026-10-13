@@ -1,0 +1,137 @@
+{
+ "tor": "anschlaegeRepository.lesungZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:227)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "leserId": 6,
+  "grund": 6,
+  "von": 6,
+  "vonRolle": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: ma:chat",
+  "mitarbeiter: ma:chat",
+  "master: verlauf",
+  "mitarbeiter: glocke"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m03"
+  },
+  "eingabe": {
+   "id": "<id de l'Aushang rendu par erstellen>",
+   "leserId": "m03",
+   "grund": "LAUF 4, essai : par erreur bestätigt",
+   "von": "Camille Perrin",
+   "vonRolle": "mitarbeiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:anschlag_lesungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : le retrait d'une Lesebestätigung posée par erreur (la ligne de Verlauf garde qui l'avait posée, quand, et pourquoi elle tombe) (anschlaegeRepository.lesungZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|statistiker|recht-entzogen|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "grund",
+    "von",
+    "vonRolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|ohne-grund|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "grund",
+    "von",
+    "vonRolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|passage|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "grund",
+    "von",
+    "vonRolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|falscher-akteur|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "grund",
+    "von",
+    "vonRolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|veraltet|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "grund",
+    "von",
+    "vonRolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|anschlaegeRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "leserId",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

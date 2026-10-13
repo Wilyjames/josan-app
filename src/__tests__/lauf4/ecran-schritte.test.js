@@ -245,9 +245,24 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
 
   it("⑨ le README ne nomme aucune option que le code n'a pas, et n'oublie aucune option du joueur", () => {
     const readme = readFileSync(join(ECRAN, "README.md"), "utf8");
-    // tous les outils dont le README fait taper la ligne de commande
-    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs", "pruefen.mjs", "leseplan.mjs"].map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
+    // TOUS LES OUTILS DONT LE README FAIT TAPER LA LIGNE DE COMMANDE, Y COMPRIS
+    // CEUX D'UN AUTRE LOT. Le README documente aussi l'appel au comparateur
+    // (`vergleich.mjs`, étape 3 bis), et ses options sont les siennes : exiger
+    // qu'elles existent dans MES modules ferait rougir ce banc parce que le
+    // README est devenu plus utile. La loi reste la même, la liste des outils
+    // s'allonge, et le mauvais côté de la faute n'a pas changé : une option
+    // nommée dans le README doit exister QUELQUE PART dans le code qu'on fait
+    // taper.
+    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs", "pruefen.mjs", "leseplan.mjs"]
+      .map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
     const imCode = new Set([...code.matchAll(/"(--[a-z][a-z-]+)"/g)].map((m) => m[1]));
+    // LE COMPARATEUR LIT SES OPTIONS AUTREMENT, et le banc doit le lire comme
+    // il est : son analyseur est GÉNÉRIQUE (`a[argv[i].slice(2)] = …`,
+    // vergleich.mjs:397), donc aucune option n'y apparaît entre guillemets.
+    // On exige donc la preuve qu'il la LIT (`opt.<nom>`), ce qui est plus fort
+    // que de la trouver citée dans son en-tête d'usage.
+    const vergleich = readFileSync(join(ECRAN, "..", "vergleich.mjs"), "utf8");
+    for (const m of vergleich.matchAll(/\bopt(?:ionen)?\.([a-z][a-z-]*)\b/g)) imCode.add(`--${m[1]}`);
     const imReadme = new Set([...readme.matchAll(/--[a-z][a-z-]+/g)].map((m) => m[0]));
     expect([...imReadme].filter((o) => !imCode.has(o))).toEqual([]);
     const spielen = readFileSync(join(ECRAN, "spielen.mjs"), "utf8");

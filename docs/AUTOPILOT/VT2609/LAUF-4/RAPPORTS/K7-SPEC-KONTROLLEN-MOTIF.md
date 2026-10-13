@@ -84,6 +84,16 @@ kollision: { ...KOLLISION, motif: kMotif, ...(kClef ? { clefQuelle: kb.basis.que
 
 `basisFuer` s'importe de `./basis-tabelle.mjs`, deja present au socle.
 
+**ET LE MORCEAU ① N'EST PAS UNE COMMODITE D'ECRITURE : C'EST UNE SURFACE PUBLIQUE.** `kollisionMotif` et `KOLLISION_GABARIT` doivent etre poses **exportes, sous ces deux noms exacts**, et le rester. Dit explicitement, puisque c'est la seule chose que le rendu demande de garantir : **ces deux exports sont la surface publique dont le banc `kontrollen-motif.test.js` depend.** Le banc ne recopie pas la regle, il interroge le module (`typeof GEN.kollisionMotif === "function" && typeof GEN.KOLLISION_GABARIT === "string"`), et c'est cette lecture qui decide si ses tests ②, ③ et ⑤ s'executent ou se declarent sautes. Trois consequences, dans l'ordre ou elles mordent :
+
+| si | alors |
+|---|---|
+| les deux exports sont poses sous ces noms | le banc passe a 5 sur 5 et garde la regle vivante, chez K4 comme au socle |
+| la regle est posee mais les deux noms changent, ou cessent d'etre exportes | le banc rougit **sans que la regle soit en faute**, et personne ne saura pourquoi : il lit l'absence des noms comme l'absence de la regle |
+| la regle n'est pas posee du tout | le banc se tait proprement, 2 passes et 3 sautes, et c'est l'etat voulu avant integration |
+
+Une regle interne ferait la meme chose dans le fichier et laisserait le banc aveugle. **Le nom exporte EST le contrat** : c'est le seul point de ce rendu qui ne se deduit pas de la lecture du patch.
+
 ## 5. Le banc
 
 `src/__tests__/lauf4/kontrollen-motif.test.js`, cinq tests, de cette main et livre avec la spec. Il importe le VRAI `motifPasst` et mesure ce que ce juge-la fait des accolades, puis affirme ce qui est vrai des deux cotes :
@@ -144,7 +154,7 @@ Le banc ④ compte l'invariant sur la sortie EN MEMOIRE, donc il mord meme sans 
 
 Le 13.10, la coordination fait de K4 le proprietaire unique de `scripts/v10/lauf4/kontrollen.mjs`, garde cote socle et resolu au train par `checkout --ours`. Un edit de ce lot sur ce fichier ne serait donc jamais pose, et entretiendrait un conflit a chaque train sans rien changer au socle.
 
-**Ce lot a donc RETIRE ses edits de generateur de sa branche**, en remettant le fichier a l'etat de sa base `931630055` : sa branche ne porte plus aucune modification de cette main sur ce fichier, la fusion prend le cote du socle sans rien resoudre, et c'est mesure (`git merge-tree --write-tree` rend un arbre et sort a zero contre `5ff2ca364`). La regle voyage par cette spec et par le patch.
+**Ce lot a donc RETIRE ses edits de generateur de sa branche.** Rectification d'une mesure fausse de ma main, parce qu'elle a coute une fusion : j'ai d'abord remis le fichier a `931630055`, que j'avais pris pour ma base. Ce n'etait pas la base : le socle avait entre temps fusionne cette branche, et la vraie base de fusion etait `fd4addea6`. Remettre `931630055` ne retirait donc pas mes edits, cela **regressait le contenu du socle**, et le conflit revenait au train suivant. Ce qui est pose aujourd'hui, et verifie : ma branche porte la version du socle **telle quelle**, octet pour octet, sans rien de cette main. La fusion de `origin/v2-socle` passe alors sans conflit. La regle voyage par cette spec et par le patch, pas par ce fichier.
 
 **Le banc voyage avec la spec, et il le dit.** `src/__tests__/lauf4/kontrollen-motif.test.js` LIT le generateur au lieu de l'exiger : ses tests ②, ③ et ⑤, qui portent sur la regle, s'executent la ou la regle est posee et se declarent SAUTES la ou elle ne l'est pas. Ses tests ① (un attendu vide accepte tout) et ④ (l'invariant sur la sortie en memoire) valent des deux cotes et restent actifs. Chez le livreur, aujourd'hui : 2 passes, 3 sautes. Chez K4, apres le patch : 5 sur 5. Un banc qui rougirait chez son livreur serait un banc qu'on desactive ; un banc qui se tait chez son destinataire serait un banc inutile.
 
@@ -162,3 +172,23 @@ Demandee deux fois par la coordination adjointe. Faite par LECTURE DES CORPS et 
 
 **La restauration du train 27 n'a donc defait que la phrase de collision.** Rien d'autre de ce travail n'a ete perdu, et les deux ameliorations du socle sur mes modules ont ete reprises dans ma branche pour qu'une fusion de ma main ne les annule pas.
 
+
+## 10. Le rayon d'un revert, et pourquoi ce banc ne rougit plus
+
+La coordination adjointe a signale que ce banc rougissait au socle, le revert ayant enleve les deux exports. **La mesure, faite a 08:05 sur la tete du socle `2863314ce` dans un arbre de travail detache : 1 fichier passe, 2 tests passes, 3 tests sautes. Le banc est VERT au socle.** Les deux exports y sont bien absents (zero occurrence dans `scripts/v10/lauf4/kontrollen.mjs`, et le message du train 33 le dit : « K7 (generateur garde) »), et c'est precisement le garde qui tient : `REGEL_DA` interroge le module, les tests ②, ③ et ⑤ se declarent sautes, les tests ① et ④ passent.
+
+Le signalement n'etait pas faux, il est devenu caduc, et la fenetre se date :
+
+| tete du banc | garde | ce que donne le socle sans les exports |
+|---|---|---|
+| `7b532149c` (13.10, livraison de la spec) | **absent** | **rouge** : les trois tests de la regle exigeaient les exports |
+| `7bcb747e3` (13.10 07:55, retrait du generateur) | present, 3 occurrences | vert, 2 passes et 3 sautes |
+
+Les deux commits sont dans `2863314ce`. **Le rouge a donc existe, entre 7b532149c et 7bcb747e3, et il est ferme depuis 07:55.** Je ne le porte pas comme un « rouge d'attente » a ne pas supprimer : il n'y a plus rien a attendre cote banc, c'est au patch d'arriver.
+
+**La lecon, qui vaut au dela de ce fichier : le rayon d'un revert n'est pas le fichier qu'il touche.** Un revert defait un apport, mais il casse aussi ce qui a SURVECU et qui dependait de l'apport defait. Ici le revert portait sur `kontrollen.mjs` et la victime etait dans `src/__tests__/`, un fichier d'une autre main que le reverteur ne regardait pas. Deux consequences qu'on peut poser en regle :
+
+1. **qui annule un apport doit chercher ses dependants avant, pas apres** : un `grep` du symbole annule sur tout l'arbre, pas seulement sur le lot ;
+2. **un banc livre a quelqu'un d'autre se garde lui-meme** : il interroge la surface au lieu de l'exiger, et il dit ce qu'il saute. C'est ce qui a transforme ici un rouge en silence, sans que personne desactive quoi que ce soit. Un banc qu'on desactive pour cause de revert ne revient jamais ; un banc qui saute revient tout seul le jour ou le patch est pose.
+
+C'est aussi la raison du paragraphe du morceau ① : le garde rend le banc robuste a l'ABSENCE de la regle, il ne le rend pas robuste a un RENOMMAGE. Poser la regle en changeant les deux noms, c'est le seul geste qui ferait rougir ce banc sans que rien ne soit en faute.

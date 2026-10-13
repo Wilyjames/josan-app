@@ -252,9 +252,38 @@ export function vergleicheGeste(geste, banc, ecran, orakel, schirme = null) {
     if (!b.gefunden) return r("A", `le banc n'a pas lu « ${w.was} »`);
     if (!wertGleich(b.wert, w.soll)) return r("A", `« ${w.was} » : oracle ${JSON.stringify(w.soll)}, banc ${JSON.stringify(b.wert)}`);
   }
-  if (fuerEcran.length && banc.verdict === "PASS")
-    return r(null, `le banc n'a rien à chiffrer pour ${fuerEcran.map((x) => `« ${x} »`).join(", ")} : ces valeurs se relisent à l'écran`,
-      { fehlt: "ecran", fuerEcran });
+  // ------------------------------------------------------------
+  //  ON CONSULTE L'ÉCRAN AVANT DE CONCLURE (13.10.2026)
+  // ------------------------------------------------------------
+  //  Défaut de MON fichier, mesuré par K9 en donnant une vraie ligne de banc au
+  //  vrai comparateur : ce retour-ci précédait l'étape ③, donc une valeur
+  //  marquée `fuerEcran` rendait OFFEN **avant** de regarder la colonne écran.
+  //  Trois colonnes différentes — vide, `fuerEcran`, et portant une VALEUR LUE
+  //  — donnaient toutes les trois OFFEN. 2 551 gestes portent une valeur
+  //  `fuerEcran`, dont 705 où le banc est PASS : ces 705 seraient restés OFFEN
+  //  quelle que soit la preuve d'écran produite, et personne n'aurait su si
+  //  c'était la preuve qui manquait ou le juge qui ne la lisait pas.
+  //
+  //  C'est la même faute que je corrigeais ailleurs toute la nuit : DÉCIDER
+  //  AVANT DE REGARDER. La règle « ce qui attend un témoin est OFFEN » reste
+  //  juste ; ce qui était faux, c'est de ne pas voir que le témoin était là.
+  //
+  //  Ce que l'écran rapporte est donc jugé, et seul ce qu'il ne rapporte PAS
+  //  laisse le geste ouvert. Rien n'est accordé sans lecture : une valeur que
+  //  l'écran montre et que l'oracle démentirait est un écart d'AFFICHAGE (B),
+  //  parce que le banc n'avait rien à chiffrer et que c'est bien l'écran qui a
+  //  lu.
+  const nochOffen = [];
+  for (const was of fuerEcran) {
+    const s = wertVon(ecran && ecran.werte, was);
+    if (!s.gefunden) { nochOffen.push(was); continue; }
+    const w = werte.find((x) => norm(x.was) === norm(was));
+    if (w && w.soll != null && !wertGleich(s.wert, w.soll))
+      return r("B", `« ${was} » : l'écran montre ${JSON.stringify(s.wert)}, l'oracle attend ${JSON.stringify(w.soll)} (le banc n'avait rien à chiffrer)`);
+  }
+  if (nochOffen.length && banc.verdict === "PASS")
+    return r(null, `le banc n'a rien à chiffrer pour ${nochOffen.map((x) => `« ${x} »`).join(", ")} : ces valeurs se relisent à l'écran`,
+      { fehlt: "ecran", fuerEcran: nochOffen });
   if (banc.verdict && banc.verdict !== "PASS")
     return r("A", `le banc juge le geste ${banc.verdict} : ${banc.motif || "sans motif"}`);
 

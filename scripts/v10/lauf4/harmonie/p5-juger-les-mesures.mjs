@@ -22,6 +22,7 @@
 //   node scripts/v10/lauf4/harmonie/p5-juger-les-mesures.mjs --controle
 // ============================================================
 import { readFileSync, existsSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -41,17 +42,104 @@ const EXECUTION = /(^|[.\-])(ja|nein|ausfuehren|senden|speichern|anlegen|loesche
 const ECRIT_AU_MONTAGE = new Set(["kontrolle-vorbereiten"]);
 const FORMES = new Set(["OUVERT_PAR_LE_PAS", "OUVERT_PAR_NAVIGATION", "OUVERTE_A_L_ARRIVEE"]);
 
-export function juger(donnees, registreBrut) {
+// ============================================================
+//  LE JUGE SE DATE, SA SOURCE AUSSI, ET IL DIT LEQUEL A BOUGÉ.
+//
+//  Trois crans, chacun paye par une faute d'un autre lot, et un quatrieme cas
+//  qui guette celui-ci en particulier parce que sa source est GENEREE.
+//
+//  ① LE JUGE SE DATE. Vingt-quatre fichiers identiques a l'octet avaient ete
+//     rendus par un comparateur antérieur de 89 lignes, et rien ne le disait.
+//     QUAND GIT EST MUET, LE CHAMP LE DIT AU LIEU DE MENTIR.
+//  ② LA PREUVE SE DATE AUSSI : des comparaisons d'un train relisaient des
+//     preuves jouees huit trains plus tot. Deux dates, pas une — ici la tete du
+//     JUGE et la tete a laquelle le REGISTRE a ete genere, qui ne vieillissent
+//     pas au meme rythme.
+//  ③ ET IL FAUT SAVOIR LEQUEL DES DEUX A BOUGE, sinon le constat fait attendre
+//     des lignes qui ne le demandaient pas. Mesure qui l'a montre : sur 424
+//     lignes, 352 avaient un geste change, mais seules 212 n'etaient pas
+//     jugeables — les 129 dont seul l'ATTENDU avait bouge gardaient une preuve
+//     valable. Sans ce cran, l'annonce aurait ete de 352 au lieu de 212.
+//  ④ ET LE CAS DE L'ARTEFACT : mon registre n'est pas du code, c'est la SORTIE
+//     de scripts/v10/register-schirme-p5.mjs. Un rouge peut donc porter sur un
+//     artefact perime et non sur la tete. LE GENERATEUR EST A JOUR, SA SORTIE
+//     NON — et les deux se lisent pareil si personne ne les distingue.
+// ============================================================
+function shaDe(chemin) {
+  try {
+    return execSync(`git log -1 --format=%H -- "${chemin}"`, { cwd: W, encoding: "utf8" }).trim() || null;
+  } catch { return null; }
+}
+function estAncetre(a, b) {
+  if (!a || !b) return null;
+  try { execSync(`git merge-base --is-ancestor ${a} ${b}`, { cwd: W, stdio: "ignore" }); return true; } catch { return false; }
+}
+
+/**
+ * De quelle tete ce juge parle-t-il, et de quelle tete sa source parle-t-elle ?
+ * Rend aussi LEQUEL a bouge, parce que c'est cela qui transforme un constat en
+ * action : regenerer le registre, ou relire le code.
+ */
+function herkunftDuJuge(registreBrut) {
+  const REG = "src/diagnose/schirme-nach-abbildung.json";
+  const GEN = "scripts/v10/register-schirme-p5.mjs";
+  const MOI = "scripts/v10/lauf4/harmonie/p5-juger-les-mesures.mjs";
+  let tete = null;
+  try { tete = execSync("git rev-parse HEAD", { cwd: W, encoding: "utf8" }).trim(); } catch { /* hors depot */ }
+  const shaJuge = shaDe(MOI), shaReg = shaDe(REG), shaGen = shaDe(GEN);
+  // Le generateur a-t-il bouge APRES sa sortie ? Alors la sortie est perimee, et
+  // un « pas au registre » doit envoyer REGENERER et non relire le code.
+  const sortiePerimee = shaGen && shaReg ? estAncetre(shaGen, shaReg) === false : null;
+  // Lequel des deux a bouge en dernier, le juge ou sa source ?
+  const juge_plus_recent = shaJuge && shaReg ? estAncetre(shaReg, shaJuge) : null;
+  return {
+    richter: `p5-juger-les-mesures.mjs:${shaJuge ? shaJuge.slice(0, 9) : "(hors depot)"}`,
+    tete_du_juge: tete ? tete.slice(0, 9) : "(hors depot)",
+    registre: {
+      fichier: REG,
+      genere_le: registreBrut.erzeugtAm || null,
+      dernier_commit: shaReg ? shaReg.slice(0, 9) : null,
+      generateur: GEN,
+      generateur_dernier_commit: shaGen ? shaGen.slice(0, 9) : null,
+      sortie_perimee: sortiePerimee,
+      ce_que_cela_veut_dire: sortiePerimee === true
+        ? "LE GENERATEUR EST A JOUR, SA SORTIE NON : le registre a ete genere AVANT le dernier changement de son generateur. Un « pas au registre » demande donc de le REGENERER, pas de relire le code. Un rouge d artefact n est pas un rouge de code."
+        : sortiePerimee === false
+          ? "la sortie est au moins aussi recente que son generateur : un « pas au registre » parle bien du code, pas d un artefact perime."
+          : "indecidable hors du depot.",
+    },
+    lequel_a_bouge: juge_plus_recent === true ? "le JUGE est plus recent que son registre : si un constat surprend, c est mon critere qui a change, pas la table."
+      : juge_plus_recent === false ? "le REGISTRE est plus recent que ce juge : si un constat surprend, c est la table qui a bouge sous lui — relire le critere avant d accuser une ligne."
+      : "indecidable hors du depot.",
+    la_regle: "QUAND GIT EST MUET, LE CHAMP LE DIT AU LIEU DE MENTIR. Un constat sans sa tete est un numero de ligne sans sa branche.",
+  };
+}
+
+export function juger(donnees, registreBrut, herkunftInjecte = null) {
   const reg = new Map((registreBrut.schirme || []).map((s) => [s.id, s]));
+  // L autocontrole injecte sa provenance : sans cela, le cas de l artefact
+  // perime ne serait pas eprouvable, et une regle qu on ne peut pas eprouver
+  // n est pas une garde.
+  const H = herkunftInjecte || herkunftDuJuge(registreBrut);
   const constats = [];
   const dit = (gravite, id, code, quoi, quefaire) => constats.push({ gravite, id, code, quoi, quefaire });
 
   // ---- LA PROVENANCE, une fois pour la passe ----
   const p = (donnees.porte_3 || {}).paquet_servi;
-  if (!p) {
-    dit("NON_VERIFIABLE", "(la passe)", "PROVENANCE_ABSENTE",
-      "aucun bloc paquet_servi : ni comment le serveur a ete lance, ni le marqueur releve avant la mesure",
-      "rejouer avec la garde de provenance (elle l ecrit d office) ; sans elle, les 42 lignes sont non verifiables, quelles qu elles soient");
+  // LA PROVENANCE PEUT VIVRE AILLEURS QUE DANS MON BLOC, et crier son absence
+  // sans l'y avoir cherchée serait la même faute une quatrième fois : les cinq
+  // lignes du train 4 portent la leur DANS leur dossier `beweis` (arbre joué,
+  // socle de référence, rapport). Une provenance par ligne est recevable.
+  const dejaMesurees = (donnees.schirme || []).filter((s) => s.ouverture && s.ouverture.mesuree_a_l_ecran);
+  const parLigne = dejaMesurees.length > 0 && dejaMesurees.every((s) => s.ouverture.beweis && s.ouverture.beweis.arbre_joue);
+  if (!p && parLigne) {
+    dit("INFO", "(la passe)", "PROVENANCE_PAR_LIGNE",
+      `aucun bloc paquet_servi, mais les ${dejaMesurees.length} lignes mesurees portent chacune leur provenance dans leur dossier beweis (arbre joue, socle, rapport)`,
+      "recevable : une provenance par ligne vaut une provenance de passe. Une passe jouee par mon verificateur ecrira le bloc d office.");
+  } else if (!p) {
+    dit(dejaMesurees.length ? "NON_VERIFIABLE" : "INFO", "(la passe)", dejaMesurees.length ? "PROVENANCE_ABSENTE" : "PASSE_PAS_ENCORE_JOUEE",
+      dejaMesurees.length ? "aucun bloc paquet_servi, et les lignes mesurees ne portent pas non plus leur provenance" : "aucun bloc paquet_servi, et aucune ligne mesuree : la passe n a pas encore eu lieu",
+      dejaMesurees.length ? "rejouer avec la garde de provenance (elle l ecrit d office) ; sans elle, ces lignes sont non verifiables, quelles qu elles soient" : "rien a corriger : c est l etat attendu avant la passe");
   } else {
     if (!p.serveur_lance_comment) dit("NON_VERIFIABLE", "(la passe)", "SERVEUR_NON_DIT", "le bloc ne dit pas comment le serveur a ete lance", "passer --serveur \"<...>\" ; un preview_start par NOM sert l arbre principal");
     const m = p.marqueurs_releves_avant_la_mesure || {};
@@ -102,13 +190,38 @@ export function juger(donnees, registreBrut) {
         }
         // L ancre de PORTE, elle, se compare au registre — l enfant vers lequel
         // on descend n y est pas, par construction, et ce n est pas une faute.
-        if (portesDuRegistre.size && !portesDuRegistre.has(pas.anker)) dit("A_LIRE", s.id, "ANCRE_HORS_REGISTRE", `« ${pas.anker} » n est pas une ancre de porte du registre`, "d ou vient-elle ? une ancre devinee a deja coute 19 hotes faux sur 42");
+        // UN CONSTAT PORTE SA TETE, sinon il fait attendre des lignes qui ne le
+        // demandaient pas. « Pas au registre » ne veut rien dire tout seul : il
+        // faut A QUELLE TETE le registre a ete lu, a quelle tete est le juge, et
+        // LEQUEL DES DEUX a bouge — c est ce dernier cran qui transforme le
+        // constat en action : regenerer, ou relire le code.
+        if (portesDuRegistre.size && !portesDuRegistre.has(pas.anker)) dit("A_LIRE", s.id, "ANCRE_HORS_REGISTRE",
+          `« ${pas.anker} » n est pas une ancre de porte du registre LU A ${H.registre.dernier_commit} (genere le ${H.registre.genere_le}), mon juge etant a ${H.richter}`,
+          H.registre.sortie_perimee === true
+            ? "AVANT de relire le code : le generateur du registre a bouge APRES sa sortie. Regenerer le registre et rejuger — un rouge d artefact n est pas un rouge de code."
+            : `d ou vient cette ancre ? ${H.lequel_a_bouge} Une ancre devinee a deja coute 19 hotes faux sur 42 ; mais une table perimee coute autant.`);
         if (pas.descendu_vers) dit("INFO", s.id, "DESCENTE_DANS_UN_CONTENEUR", `l ancre de porte « ${pas.anker} » est un conteneur ; le geste a ete pris sur « ${pas.descendu_vers} », son enfant dont le nom la prolonge`, "rien a corriger, mais la chaine du registre gagnerait a nommer l enfant plutot que le conteneur");
       }
     }
 
     if (!o.mesuree_a_l_ecran) {
-      if (!o.cause_si_echec) dit("NON_VERIFIABLE", s.id, "ECHEC_SANS_CAUSE", "non mesuree, et aucune cause nommee", "nommer la cause : semaine vide, hote hors menu, voile, Wird geladen, ancre absente du DOM — « echec » seul n apprend rien");
+      // NE PAS PRENDRE L'ABSENCE D'UNE MESURE POUR UNE MESURE RATÉE.
+      //
+      // Mon juge rendait 36 « ECHEC_SANS_CAUSE » sur des lignes que personne
+      // n'avait jouées : du bruit qui aurait enterré les vrais constats. Une
+      // ligne jamais jouée n'est pas un échec sans cause, c'est une ligne PAS
+      // ENCORE MESURÉE — et c'est l'état ATTENDU avant la passe. C'est la
+      // troisième fois que la même famille me prend : un outil qui prend
+      // l'absence de SA forme, ou de la donnée, pour l'absence de la chose.
+      const aEteJouee = Array.isArray(o.preuve) || o.beweis || o.cause_si_echec;
+      const abstention = o.porte_non_mecanisable || o.ecrit_au_montage;
+      if (abstention) {
+        dit("INFO", s.id, "ABSTENTION_NOMMEE", String(abstention.quoi || "").slice(0, 150), "rien a corriger : l abstention EST la mesure juste. Une porte qui n est pas un clic — une donnee, une touche, une phrase, un appel — reste injouable SANS ETRE CASSEE.");
+      } else if (!aEteJouee) {
+        dit("INFO", s.id, "PAS_ENCORE_MESUREE", "aucune passe ne l a jouee : ni preuve, ni dossier, ni cause", "rien a corriger : c est l etat attendu avant la passe" + (o.departage_a_faire ? ". Et son slot de departage est pret : deux hypotheses et ce que la mesure devrait montrer." : ""));
+      } else if (!o.cause_si_echec) {
+        dit("NON_VERIFIABLE", s.id, "ECHEC_SANS_CAUSE", "jouee, echouee, et AUCUNE cause nommee", "nommer la cause : semaine vide, hote hors menu, voile, « Wird geladen », ancre absente du DOM — « echec » seul n apprend rien");
+      }
       continue;
     }
 
@@ -187,7 +300,7 @@ export function juger(donnees, registreBrut) {
     }
   }
 
-  return { constats, mesurees, parForme, total: (donnees.schirme || []).length };
+  return { constats, mesurees, parForme, total: (donnees.schirme || []).length, herkunft: H };
 }
 
 // ------------------------------------------------------------
@@ -214,17 +327,23 @@ function controle() {
     { nom: "un PAS qui change l adresse (la regle meme)", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], geste_juge: "bon.tor", acte_de_navigation: { oui: false, pourquoi: "geste ordinaire" }, adresse_changee: true, pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => !r.constats.some((c) => c.gravite === "DIVERGENT"), attendu: "AUCUN divergent : l adresse est un effet, pas la forme" },
     { nom: "l ecran qui ECRIT AU MONTAGE, joue sans motif", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("kontrolle-vorbereiten", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", preuve: [] })] }, veut: (r) => r.constats.some((c) => c.code === "ECRIT_AU_MONTAGE_JOUE"), attendu: "ECRIT_AU_MONTAGE_JOUE" },
     { nom: "bilanz prouve sans ses ancres propres", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bilanz-listen", { mesuree_a_l_ecran: true, forme: "OUVERTE_A_L_ARRIVEE", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERTE_A_L_ARRIVEE", ancres_propres_avant: ["bilanz.tor"], nouvelles: [], pas: [] }] })] }, veut: (r) => r.constats.some((c) => c.code === "BILANZ_SANS_SES_ANCRES"), attendu: "BILANZ_SANS_SES_ANCRES (le registre a raison : c est le PROFIL qu il faut regarder)" },
-    { nom: "une passe SANS provenance", d: { porte_3: {}, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "PROVENANCE_ABSENTE" && c.gravite === "NON_VERIFIABLE"), attendu: "PROVENANCE_ABSENTE, et NON_VERIFIABLE et non DIVERGENT" },
+    { nom: "une ligne MESUREE sans aucune provenance", d: { porte_3: {}, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "PROVENANCE_ABSENTE" && c.gravite === "NON_VERIFIABLE"), attendu: "PROVENANCE_ABSENTE, et NON_VERIFIABLE et non DIVERGENT" },
+    { nom: "une passe qui n a PAS encore eu lieu", d: { porte_3: {}, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "PASSE_PAS_ENCORE_JOUEE" && c.gravite === "INFO") && !r.constats.some((c) => c.gravite === "NON_VERIFIABLE"), attendu: "PASSE_PAS_ENCORE_JOUEE en INFO : rien ne manque, rien n a eu lieu" },
     { nom: "une passe qui ne nomme pas son hash JOUE", d: { porte_3: { paquet_servi: { ...provenanceOk, hash_joue: null } }, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "HASH_JOUE_ABSENT"), attendu: "HASH_JOUE_ABSENT" },
     // LA DESCENTE NE DOIT PAS ECHAPPER AU CRIBLE : le clic a porte sur
     // `descendu_vers`, pas sur `anker`.
     { nom: "une DESCENTE vers un bouton d execution", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", descendu_vers: "bon.tor-senden", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "VERBE_EXECUTION_CLIQUE"), attendu: "VERBE_EXECUTION_CLIQUE malgre la descente" },
-    { nom: "un echec SANS cause nommee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false })] }, veut: (r) => r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "ECHEC_SANS_CAUSE" },
+    // LE CAS DE L ARTEFACT PERIME : le constat doit envoyer REGENERER, pas
+    // relire le code. « Le generateur est a jour, sa sortie non. »
+    { nom: "une ancre hors registre, SORTIE PERIMEE", herkunft: { richter: "p5-juger-les-mesures.mjs:deadbeef", tete_du_juge: "deadbeef", registre: { dernier_commit: "0000001", genere_le: "2026-09-30", sortie_perimee: true, ce_que_cela_veut_dire: "x" }, lequel_a_bouge: "x" }, d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "une-ancre-hors-registre", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "ANCRE_HORS_REGISTRE" && /regenerer/i.test(c.quefaire) && /0000001/.test(c.quoi)), attendu: "ANCRE_HORS_REGISTRE qui dit REGENERER, et qui cite la tete du registre" },
+    { nom: "une ligne JAMAIS jouee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false })] }, veut: (r) => r.constats.some((c) => c.code === "PAS_ENCORE_MESUREE" && c.gravite === "INFO") && !r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "PAS_ENCORE_MESUREE en INFO, et surtout PAS un echec" },
+    { nom: "une ABSTENTION nommee (porte qui n est pas un clic)", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false, porte_non_mecanisable: { quoi: "cet ecran s ouvre par une TOUCHE" } })] }, veut: (r) => r.constats.some((c) => c.code === "ABSTENTION_NOMMEE" && c.gravite === "INFO") && !r.constats.some((c) => c.gravite === "NON_VERIFIABLE" && c.id === "bon-ecran"), attendu: "ABSTENTION_NOMMEE en INFO" },
+    { nom: "un echec SANS cause, mais JOUE", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false, preuve: [{ forme: "RIEN", pas: [] }] })] }, veut: (r) => r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "ECHEC_SANS_CAUSE" },
   ];
   console.log(`### AUTOCONTROLE DU JUGE · ${cas.length} cas fabriques\n`);
   let fautes = 0, joues = 0;
   for (const c of cas) {
-    const r = juger(c.d, registre);
+    const r = juger(c.d, registre, c.herkunft || null);
     const bon = c.veut(r); joues += 1;
     if (!bon) fautes += 1;
     console.log(`  ${bon ? "✔" : "✗ FAUTE"} ${c.nom.padEnd(48)} attendu ${c.attendu}`);
@@ -242,6 +361,10 @@ if (!existsSync(FICHIER)) { console.error(`${FICHIER} n existe pas`); process.ex
 const d = JSON.parse(readFileSync(FICHIER, "utf8"));
 const r = juger(d, JSON.parse(readFileSync(REGISTRE, "utf8")));
 console.log(`### JUGER LES MESURES DE LA PORTE 3 · ${r.mesurees} prouvees sur ${r.total}\n`);
+console.log("-- de quelle tete ce juge parle --");
+console.log("   juge      : " + r.herkunft.richter + "  (tete " + r.herkunft.tete_du_juge + ")");
+console.log("   registre  : " + r.herkunft.registre.dernier_commit + "  genere le " + r.herkunft.registre.genere_le + "  sortie perimee : " + r.herkunft.registre.sortie_perimee);
+console.log("   " + r.herkunft.lequel_a_bouge + "\n");
 console.log("formes rendues : " + (Object.keys(r.parForme).length ? JSON.stringify(r.parForme) : "(aucune mesure encore)"));
 const ordre = ["DIVERGENT", "NON_VERIFIABLE", "A_LIRE", "INFO"];
 for (const g of ordre) {

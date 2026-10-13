@@ -1,0 +1,12 @@
+{
+  "familie": "tor-backup-adminProtokolleLoeschen",
+  "schirm": "diagnose",
+  "braucht": ["grund"],
+  "toren": ["backup.adminProtokolleLoeschen"],
+  "schritte": [
+    { "klick": ".mat-admin-danger button.btn-mini.red:has-text(\"Nur Protokolle leeren\")" },
+    { "fuelle": ".frage-box textarea.frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Chemin Diagnose › ADMINISTRATOR — DASHBOARDS ZURÜCKSETZEN › Nur Protokolle leeren (schirmHint master). Vue « diagnose » (System-Health, master seul, APP-STRUKTUR-LAUF-4.json). (1) Le bouton n'a pas d'ancre : src/modules/diagnose/components/DiagnoseView.jsx:1399 (div.mat-admin-danger) et :1403 (button.btn-mini.red, tt(\"Nur Protokolle leeren\"), libellé allemand source) ; la maison le vise par son rang 2 dans .mat-admin-danger (scripts/v10/schirm/proben/be/master-2.mjs:213, :2967). Le clic n'écrit rien : il ouvre la boîte (protokolleLeeren, DiagnoseView.jsx:838-855 : frage avec eingabe { label « Grund (Pflicht) », pflicht, mehrzeilig }, okLabel « Endgültig leeren », wort « LÖSCHEN »). (2) Le motif obligatoire : src/components/Bestaetigen.jsx:78 (.modal.frage-box) et :111 (textarea.inp.frage-voll, mehrzeilig) ; le champ du mot est un input.frage-voll (:126-130), donc textarea ne vise que le motif ; bouton fermé tant que le motif est vide (:46-47, :151). La maison remplit le même champ (be/master-2.mjs:534-552 frageFeldSetzen). (3) bestaetige : tape « LÖSCHEN » lu dans .frage-lbl b (Bestaetigen.jsx:124) dans l'input placeholder=mot (:130), clique .m-actions button.btn-prim (:149-157) — scripts/v10/lauf4/ecran/spielen.mjs:258-272 ; ce clic appelle adminProtokolleLoeschen({ wer: adminName(), grund }) (DiagnoseView.jsx:859). Pas de rechargement : la liste d'audit est relue (:869)."
+}

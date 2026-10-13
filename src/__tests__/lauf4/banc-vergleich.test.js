@@ -1272,3 +1272,61 @@ describe("LAUF 4 · banc · la typographie d'un libellé et la sévérité d'un 
     expect(motifVergleich("Titel ist Pflicht", "Grund ist Pflicht").normalisiert).toEqual([]);
   });
 });
+
+// ------------------------------------------------------------
+//  DÉCIDER APRÈS AVOIR REGARDÉ (13.10.2026)
+// ------------------------------------------------------------
+//  Défaut de ce fichier, mesuré par K9 en donnant une vraie ligne de banc au
+//  vrai comparateur : le retour « le banc n'a rien à chiffrer » précédait
+//  l'étape de l'écran, donc une valeur marquée `fuerEcran` rendait OFFEN avant
+//  qu'on regarde la colonne écran. Trois colonnes — vide, `fuerEcran`, et
+//  portant une VALEUR LUE — donnaient toutes OFFEN. 705 gestes où le banc est
+//  PASS seraient restés OFFEN quelle que soit la preuve d'écran produite.
+//
+//  Ces témoins reproduisent les trois colonnes de K9 et exigent trois réponses
+//  DIFFÉRENTES, parce que trois situations différentes ne peuvent pas avoir le
+//  même verdict.
+describe("LAUF 4 · comparateur · une valeur fuerEcran et la colonne écran", () => {
+  const geste = () => ({ id: ID, tag: TAG, uhr: `${TAG}T08:00`,
+    erwartet: { ergebnis: "ok", werte: [{ was: "présence M01", wert: "anwesend" }] } });
+  const bancFuerEcran = { verdict: "PASS", statut: "PASS", ergebnis: { erhalten: "ok" },
+    werte: [{ was: "présence M01", wert: null, fuerEcran: true, ok: true }] };
+
+  it("① colonne écran VIDE : OFFEN, et le motif nomme la valeur en attente", () => {
+    const z = vergleicheGeste(geste(), bancFuerEcran, undefined, null);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.fehlt).toBe("ecran");
+    expect(z.fuerEcran).toEqual(["présence M01"]);
+  });
+
+  it("② colonne écran qui ne rapporte PAS cette valeur : OFFEN encore", () => {
+    const ecran = { statut: "PASS", ergebnis: "ok", werte: [{ was: "autre chose", wert: 7 }] };
+    const z = vergleicheGeste(geste(), bancFuerEcran, ecran, null);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.fuerEcran).toEqual(["présence M01"]);
+  });
+
+  it("③ colonne écran portant la VALEUR LUE et juste : le geste est JUGÉ, et vert", () => {
+    const ecran = { statut: "PASS", ergebnis: "ok", werte: [{ was: "présence M01", wert: "anwesend" }] };
+    const z = vergleicheGeste(geste(), bancFuerEcran, ecran, null);
+    expect(z.stand).toBe("PASS");
+    expect(z.klasse).toBe("PASS");
+    expect(z.fehlt).toBeUndefined();
+  });
+
+  it("④ colonne écran portant une valeur qui DÉMENT l'oracle : un écart d'affichage", () => {
+    const ecran = { statut: "PASS", ergebnis: "ok", werte: [{ was: "présence M01", wert: "abwesend" }] };
+    const z = vergleicheGeste(geste(), bancFuerEcran, ecran, null);
+    expect(z.klasse).toBe("B");
+    expect(z.motif).toMatch(/l'écran montre "abwesend", l'oracle attend "anwesend"/);
+    expect(z.motif).toMatch(/le banc n'avait rien à chiffrer/);
+  });
+
+  it("⑤ une valeur fuerEcran sur un geste que le banc ne juge PAS vert ne masque toujours rien", () => {
+    const banc = { ...bancFuerEcran, verdict: "FAIL", motif: "contrôle(s) en échec : AUDIT" };
+    const ecran = { statut: "PASS", ergebnis: "ok", werte: [{ was: "présence M01", wert: "anwesend" }] };
+    const z = vergleicheGeste(geste(), banc, ecran, null);
+    expect(z.klasse).toBe("A");
+    expect(z.motif).toMatch(/le banc juge le geste FAIL/);
+  });
+});

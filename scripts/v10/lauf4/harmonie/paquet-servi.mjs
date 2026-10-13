@@ -104,6 +104,45 @@ export function marqueursCalcules(reference = AUTRE_ARBRE) {
   return { marqueurs, reference, utilisable: true, pourquoi: null };
 }
 
+/**
+ * UN RELEVÉ SE DATE AU JOUR, ET LE JOUR SE CALCULE UNE SEULE FOIS.
+ *
+ * `new Date().toISOString()` rend un instant **UTC**. MESURÉ heure par heure sur
+ * cette machine plutôt qu'affirmé — ma première version de ce commentaire disait
+ * « entre 22 h et minuit », ce qui est la fenêtre d'un fuseau EN RETARD sur UTC,
+ * et celui-ci est en AVANCE : à UTC+2, le jour UTC diffère du jour vécu à **0 h
+ * et 1 h locales**, donc au DÉBUT de la journée. La largeur de cette fenêtre
+ * change entre janvier (UTC+1) et juillet (UTC+2), mais elle reste au début.
+ *
+ * Et ce jour faux VOYAGEAIT : `p5-verifier-ouverture.mjs` recopie `releve_le`
+ * dans le dossier de preuve, que le vérificateur d'avant-fonte lit. Un
+ * enregistrement qui se trompe d'un jour ne produit AUCUN diff : personne ne le
+ * voit. C'est la même famille que « une heure de Berlin écrite en dur est fausse
+ * six mois sur douze ».
+ *
+ * LA PARADE EST CELLE DE K3, qui l'a payée sur son oracle : NORMALISER AU JOUR,
+ * et JAMAIS RE-DÉRIVER. Le jour est calculé ici, une fois, en heure locale, et
+ * stocké tel quel ; un lecteur le compare sans le recalculer, donc sans que son
+ * fuseau entre en jeu. L'instant complet reste — la minute a de la valeur pour
+ * une provenance — mais il porte SON DÉCALAGE, pour que personne n'ait à
+ * deviner le fuseau d'un `Z` qui n'est pas le sien.
+ *
+ * Le symptôme à reconnaître, et c'est lui qui a mis K3 sur la piste : UN BANC
+ * ROUGE SANS DIFF DE CODE.
+ */
+export function horodatage(d = new Date()) {
+  const deux = (n) => String(n).padStart(2, "0");
+  const jour = `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
+  const min = -d.getTimezoneOffset();
+  const signe = min >= 0 ? "+" : "-";
+  const decalage = `${signe}${deux(Math.floor(Math.abs(min) / 60))}:${deux(Math.abs(min) % 60)}`;
+  return {
+    releve_le: jour,
+    releve_a: `${jour}T${deux(d.getHours())}:${deux(d.getMinutes())}:${deux(d.getSeconds())}${decalage}`,
+    releve_en_utc: d.toISOString(),
+  };
+}
+
 // `fetch` JETTE quand la connexion est refusée : sans catch, la garde meurt
 // par une trace de pile au lieu de REFUSER avec son motif, et un refus sans
 // motif n'apprend rien à qui le reçoit.
@@ -285,7 +324,7 @@ export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_
     fouille, zero_fiable: zeroFiable,
     preuve_de: "LIGNEE (le paquet est bati d une source qui porte ou non ce que cet arbre a ajoute)" + (identite.ok === true ? " et IDENTITE (entree concordante)" : ", PAS l identite — deux branches nees du meme socle portent les memes litteraux"),
     identite: identite.dit, identite_ok: identite.ok,
-    verdict: verdict + " " + identite.dit, base: racine, releve_le: new Date().toISOString(),
+    verdict: verdict + " " + identite.dit, base: racine, ...horodatage(),
   };
 }
 
