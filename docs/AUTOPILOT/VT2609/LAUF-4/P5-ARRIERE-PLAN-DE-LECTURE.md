@@ -379,8 +379,17 @@ bloqué, pas sur un compte nul.
 **PRÉSENTE MAIS MASQUÉE**, le quatrième état, et il ne se range ni sous ABSENTE
 ni sous COUVERTE. Vérifié par moi dans le code : la densité du Wochenplan
 (`uebersicht`, `normal`, `detail`, défaut `detail`) ne conditionne AUCUN rendu.
-Sur dix-neuf occurrences dans `src/` hors bancs, une seule est en JSX,
-`App.jsx:6701`, et elle ne décide qu'une classe,
+Le mot vit à 23 LIGNES de `src/` hors TOUS les répertoires de bancs, soit 43
+OCCURRENCES puisque `styles.js` en porte plusieurs par ligne : App.jsx 6,
+`geraete-schluessel.js` 1, `sammler.js` 2, `styles.js` 14. Le chiffre est donné
+avec sa méthode parce qu'il en dépend entièrement : un premier relevé en avait
+compté 19, en n'excluant que `src/__tests__/` et en laissant passer deux fichiers
+de banc sous `src/lib/__tests__/`. Ni 19, ni 23, ni 43 ne sont faux, et aucun
+n'est vrai sans sa méthode. UN CHIFFRE SE DONNE AVEC SON COMPTE ET SON
+PÉRIMÈTRE, sinon deux mesures justes se disputent pour rien.
+
+Une seule de ces occurrences est en JSX, `App.jsx:6701`, et elle ne décide
+qu'une classe,
 `className={"wm wm-dichte-"+dichte}`. Ce qu'elle cache, elle le cache en CSS :
 `styles.js:14905` porte `display:none` sur `.wm-dichte-uebersicht .wm-crew`,
 `.wm-dichte-uebersicht .wm-mat`, `.wm-dichte-uebersicht .wm-luecken>span` et
@@ -535,6 +544,17 @@ question que les six ont posée, elle la laisse sans réponse. D'où la forme
 exigée à l'archivage : deux colonnes DISTINCTES, l'état du LOT et l'état de la
 SESSION, la seconde disant « jamais confirmées par l'utilisateur » et jamais
 « lots repris ailleurs ».
+
+**UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
+`src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,
+pour 766 valeurs DISTINCTES, dont la chaîne vide qui compte pour une. Donc 765
+fonctions NOMMÉES plus 2 lignes sans identifiant, les deux étant sur
+`bericht-eingang`, ancres `be-r1` et `be-r2`. Le 766 qui circulait comptait la
+chaîne vide comme si c'était une fonction, et le mot « fonctions » ne disait pas
+que deux lignes n'en étaient pas. La parade n'est pas de corriger le nombre mais
+de changer la forme : un COUPLE, ici couvertes contre sans geste, à la place de
+tout compte de lignes. Un couple ne peut pas mentir sur ce qu'il compte, parce
+qu'il nomme les deux côtés.
 
 **ON NE TRAVAILLE PAS SUR UN HASH QU'ON N'A PAS VÉRIFIÉ SOI MÊME.** Un hash
 qu'on vous donne vieillit en minutes. Trois fois en une journée, et chaque fois
