@@ -24,10 +24,16 @@ Ma premiere version de cette regle mettait le motif a `null` quand la clef ne se
 
 ## 2. Les deux semantiques, mesurees, parce qu'elles expliquent tout le va-et-vient
 
-| `motifPasst("Kollision: {key}", "Kollision: state:material")` | ou |
-|---|---|
-| `false` | `banc/ergebnis.mjs:96` sur l'arbre de ce lot : un simple `includes` |
-| `true` | `banc/ergebnis.mjs:135-147` au socle : l'accolade devient un joker `[\s\S]*?` |
+**LA TETE DE CHAQUE MESURE EST NOMMEE, parce que la reponse en depend.** K4 integrera cette regle sur un arbre ou le gabarit PASSE : s'il lit « impossible » sans la tete, il croira a un defaut qui n'existe pas chez lui.
+
+| `motifPasst("Kollision: {key}", "Kollision: state:material")` | tete | ou |
+|---|---|---|
+| **false** | `lauf4-k7-woche3` a `0f3701767` | `banc/ergebnis.mjs:96` : un simple `includes`, sans joker |
+| **true** | `v2-socle` a `ab3ce97d6` | l'accolade devient un joker `[\s\S]*?` |
+
+La coordination a repris la mesure sur quatre branches en EXECUTANT la fonction : le gabarit passe au socle, chez K4 et chez K11, et ne passe QUE chez ce lot. **Donc « 474 attendus impossibles » etait vrai ici et faux ailleurs**, et la regle vaut comme resserrement partout.
+
+**ET IL NE FAUT PAS LIRE CETTE FONCTION, IL FAUT L'APPELER.** Au socle, `motifPasst` ne fait plus que TROIS lignes (`banc/ergebnis.mjs:186-188`) et DELEGUE a `motifVergleich` (`:207`) : la semantique a demenage derriere un appel, et un grep de son corps ne voit plus rien. Une garde derriere un alias est invisible, et c'est ce qui a fait circuler puis rectifier deux fois la meme question en une matinee. C'est pourquoi le banc livre avec cette spec IMPORTE la fonction reelle et l'interroge au lieu de recopier sa regle.
 
 Au socle, le gabarit est donc **satisfiable ET discriminant** (il refuse « Zugriff verweigert »). Nommer la clef mesuree n'est pas la reparation d'un attendu casse : c'est un **RESSERREMENT**, du joker au strict, qui prouve en plus que la porte ecrit la bonne clef. Le banc livre avec cette spec INTERROGE le juge au lieu de recopier sa regle, pour qu'il ne rougisse pas le jour ou la maison change de semantique.
 
