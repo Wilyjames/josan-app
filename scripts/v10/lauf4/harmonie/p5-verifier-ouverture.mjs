@@ -32,6 +32,21 @@
 //   node scripts/v10/lauf4/harmonie/p5-verifier-ouverture.mjs \
 //        --base http://lauf4.staging.localhost:4609 --profil einsatzleiter \
 //        [--tag 2026-11-26] [--uhr 2026-11-26] [--seulement id1,id2] [--ecrire]
+//        [--navigateur <chemin>] [--etats <dossier>] [--reference <arbre>]
+//        [--attendu-entree index-XXXX.js] [--serveur "<comment lance>"]
+//
+//  HORS DE CE POSTE, trois choses ne se devinent pas et le refus les nomme :
+//    --navigateur   le canal « chrome » cherche le Chrome du POSTE ; dans un
+//                   conteneur il n'y est pas. On essaie, dans l'ordre :
+//                   --navigateur, puis le canal, puis le Chromium GROUPE de
+//                   Playwright — et JAMAIS un telechargement.
+//    --etats        le dossier des `storageState`, LOCAL a la machine qui
+//                   mesure. Ils portent des jetons d'authentification et ne
+//                   voyagent pas : sans eux, le refus nomme la route du mode
+//                   harnais au lieu de jeter.
+//    --reference    l'arbre auquel comparer les litteraux. Pas de defaut :
+//                   « git worktree add <dossier> 4fb68befc » en materialise un
+//                   depuis l'histoire du depot, sans qu'on en prete aucun.
 // ============================================================
 import { chromium } from "@playwright/test";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -66,27 +81,60 @@ const QUAND_MEME = arg("--quand-meme", null);
 // lui glisser un autre paquet.
 const ATTENDU_ENTREE = arg("--attendu-entree", null);
 const MALGRE_LE_MONTAGE = arg("--malgre-le-montage", null);
-const REFERENCE = arg("--reference", "C:/Users/wilfr/josan-app");
+// L'ARBRE DE RÉFÉRENCE N'A PAS DE DÉFAUT RAISONNABLE HORS DE CE POSTE.
+//
+// Mon défaut était `C:/Users/wilfr/josan-app`, le checkout principal de Wilfrid.
+// Ailleurs, la garde répondait « l'arbre de référence n'a pas de src/ », et une
+// fenêtre pouvait croire que son SOL était mauvais alors que c'était l'option
+// qui l'était. Un refus doit nommer sa VRAIE cause. Donc : pas de défaut muet,
+// et le refus dit où trouver un arbre de référence sans qu'on lui en prête un.
+const REFERENCE = arg("--reference", null);
+// LA TROUVAILLE DE LA FENÊTRE DES LECTURES, à garder : une fenêtre cloud n'a pas
+// besoin qu'on lui PRÊTE un arbre, l'histoire du dépôt en contient un. Elle a
+// matérialisé `4fb68befc` — le checkout principal du piège lui-même — par
+// `git worktree add`, et il porte 9 littéraux `josan:` contre 14 à la tête, donc
+// cinq marqueurs discriminants. C'est le bon arbre : c'est celui dont on veut
+// prouver qu'on ne le mesure PAS.
+const COMMENT_AVOIR_UNE_REFERENCE = "git worktree add <dossier> 4fb68befc — l histoire du depot contient l arbre du piege, et c est le bon : c est celui dont on veut prouver qu on ne le mesure pas. Aucun pret d arbre n est necessaire.";
+const NAVIGATEUR = arg("--navigateur", null);
 const ECRIRE = process.argv.includes("--ecrire");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
-const ETATS = "C:/Users/wilfr/JosanV10/lauf4-state";
+const ETATS = arg("--etats", "C:/Users/wilfr/JosanV10/lauf4-state");
 /**
- * L ÉTAT DE SESSION SE NOMME DE DEUX FAÇONS, et les écrans [mitarbeiter] en
+ * L'ÉTAT DE SESSION SE NOMME DE DEUX FAÇONS, et les écrans [mitarbeiter] en
  * dépendent. Les quinze rôles du bureau sont `p-rolle-<x>.json`, les quinze
  * salariés de la campagne `p-vt2609-m01.json` … `m15`. Trois P5 —
  * `ln-unterwegs`, `ma-dokument`, `ma-abweichung` — vivent dans le portail du
  * Mitarbeiter et ne se prouvent JAMAIS sous un rôle du bureau : leur hôte
- * n'est pas au menu de la coque. On y va donc avec une VRAIE session de
- * salarié (`--profil p-vt2609-m01`), ce qui vaut mieux que le commutateur
- * `?dev=ma&mid=<id>` : le portail est alors celui d un salarié qui existe,
- * avec ses données, et non une vue forcée.
+ * n'est pas au menu de la coque. Une VRAIE session de salarié vaut mieux que le
+ * commutateur `?dev=ma&mid=<id>` : le portail est alors celui d'un salarié qui
+ * existe, avec ses données, et non une vue forcée.
+ *
+ * MAIS CES ÉTATS NE VOYAGENT PAS, et c'est une limite, pas un oubli. Un
+ * `storageState` porte des JETONS D'AUTHENTIFICATION : ce sont les identifiants
+ * de Wilfrid, pas une ressource de test. Une fenêtre à qui on en prêterait un
+ * agirait sous son identité, sur une base réelle, hors de sa propre
+ * autorisation. Le dossier du cloud a refusé qu'on lui en prête, et ce refus
+ * était juste. Ce script NE PRÉVOIT DONC AUCUN TRANSPORT d'état : `--etats`
+ * nomme un dossier LOCAL à la machine qui mesure, et rien d'autre.
+ *
+ * Quand il n'y en a pas, le refus est EXPLICITE et nomme la route de
+ * remplacement, au lieu de jeter une trace de pile : le mode harnais
+ * (`?dev=dispo` puis la tuile du profil pour les deux profils de bureau,
+ * `?dev=ma&mid=<id>` pour le salarié). L'écart entre les deux routes doit être
+ * PESÉ et ÉCRIT — une vraie session et un commutateur ne montrent pas la même
+ * chose — et c'est une décision de la coordination, pas une pièce qu'on comble
+ * avec un secret qui voyage.
  */
 const etatDatei = (p) => {
+  if (!existsSync(ETATS)) {
+    return { fehlt: `le dossier d etats « ${ETATS} » n existe pas sur cette machine. CE N EST PAS un defaut de ton sol : les etats de session sont LOCAUX et ne voyagent pas (ils portent des jetons d authentification). Route de remplacement, a peser et a ecrire : le mode harnais — ?dev=dispo puis la tuile du profil pour un profil de bureau, ?dev=ma&mid=<id> pour un salarie. Ou passe --etats <dossier> si tu en as un ici.` };
+  }
   for (const c of [`p-rolle-${p}.json`, `${p}.json`, p]) {
     const f = join(ETATS, c);
-    if (existsSync(f)) return f;
+    if (existsSync(f)) return { datei: f };
   }
-  throw new Error(`aucun etat de session pour « ${p} » dans ${ETATS} (essaye p-rolle-${p}.json et ${p}.json)`);
+  return { fehlt: `aucun etat de session pour « ${p} » dans ${ETATS} : ni p-rolle-${p}.json ni ${p}.json. Les quinze roles du bureau sont p-rolle-<role>.json, les quinze salaries p-vt2609-m01 … m15.` };
 };
 // Les trois P5 de la coque portent sicht « * » : ils sont sur CHAQUE écran, donc
 // n'importe quel hôte fait l'affaire. On en nomme un, et on le dit.
@@ -224,8 +272,33 @@ const etatDeLHote = (page) => page.evaluate(() => ({
 let nav = null;
 const compte = {};
 try {
-  nav = await chromium.launch({ channel: "chrome", headless: true });
-  const ctx = await nav.newContext({ storageState: etatDatei(PROFIL), viewport: { width: 1600, height: 1000 }, locale: "de-DE" });
+  // LE NAVIGATEUR N'EST PAS CELUI DE CETTE MACHINE PARTOUT.
+  //
+  // `channel: "chrome"` cherche le Chrome du poste (/opt/google/chrome/chrome
+  // dans un conteneur) et la passe mourait là : « Chromium distribution
+  // 'chrome' is not found ». Trois voies, dans cet ordre, et la voie prise se
+  // DIT — un lancement silencieux laisserait croire qu'on a mesuré avec le
+  // navigateur qu'on croyait.
+  //
+  // ET SURTOUT : ON NE TELECHARGE RIEN. Un navigateur telecharge au vol n'est
+  // ni celui du poste ni celui du conteneur, et personne ne saurait lequel a
+  // mesure. Le Chromium groupe de Playwright (/opt/pw-browsers/chromium dans le
+  // cloud) est celui qui est deja la : c'est le repli, pas un pis-aller.
+  const voies = [
+    NAVIGATEUR ? { quoi: `executablePath ${NAVIGATEUR} (--navigateur)`, opts: { executablePath: NAVIGATEUR, headless: true } } : null,
+    { quoi: "channel chrome (le Chrome du poste)", opts: { channel: "chrome", headless: true } },
+    { quoi: "le Chromium GROUPE de Playwright (aucun telechargement)", opts: { headless: true } },
+  ].filter(Boolean);
+  let prise = null, refus = [];
+  for (const v of voies) {
+    try { nav = await chromium.launch(v.opts); prise = v.quoi; break; }
+    catch (e) { refus.push(`${v.quoi} : ${String(e.message).split("\n")[0]}`); }
+  }
+  if (!nav) throw new Error("aucun navigateur ne se lance :\n  " + refus.join("\n  ") + "\n  (passe --navigateur <chemin> ; on ne telecharge rien)");
+  console.log(`-- navigateur : ${prise}${refus.length ? ` (apres ${refus.length} refus : ${refus.join(" | ")})` : ""} --`);
+  const etat = etatDatei(PROFIL);
+  if (etat.fehlt) throw new Error("REFUS, et la cause est nommee : " + etat.fehlt);
+  const ctx = await nav.newContext({ storageState: etat.datei, viewport: { width: 1600, height: 1000 }, locale: "de-DE" });
   // JAMAIS page.clock : il fausse Date pour supabase-js aussi, et la session
   // part en boucle de rafraichissement (vecu le 10.09).
   await ctx.addInitScript(uhrQuelle(versatzFuer(UHR + "T05:40")));
