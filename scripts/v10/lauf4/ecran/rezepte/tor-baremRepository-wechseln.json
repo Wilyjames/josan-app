@@ -1,0 +1,10 @@
+{
+  "familie": "tor-baremRepository-wechseln",
+  "schirm": "plan",
+  "braucht": ["nach"],
+  "toren": ["baremRepository.wechseln"],
+  "schritte": [
+    { "waehle": "button[title=\"Ändert nur die Reihenfolge der Vorschläge — nie die Sperren\"]", "wert": "$eingabe.nach.strategie" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:11124-11133 : JosanWahl (classe k2-in, sans data-anker propre mais {...reste} pose son `title` sur le bouton lui-même — ciblé par ce titre réel, stable) ; options réelles = STRATEGIE_REIHENFOLGE (dont \"freiwillige\"). onChange → strategieWaehlen(v) : pour toute stratégie HORS « Personnalisiert » (BENUTZERDEFINIERT, qui ouvre un éditeur sans rien écrire), appelle directement baremRepository.wechseln({nach:{strategie:v, gewichte:gewichteFuer(v)}, wer:drole, abIso:isoDay(new Date())}, drole). gewichte est calculé par gewichteFuer(v), jamais saisi (eingabe.nach.gewichte=null, cohérent). clientRequestId est généré par la porte elle-même. Pas de RÜCKWEG avec l'autre appel (App.jsx:11149, mode BENUTZERDEFINIERT) : ce chemin écrit une forme différente (gewichte non-null) non représentée par cette mesure. Catalogue vérifié sans doublon."
+}
