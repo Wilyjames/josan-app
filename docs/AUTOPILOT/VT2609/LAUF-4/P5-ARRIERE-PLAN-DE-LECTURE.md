@@ -733,17 +733,39 @@ Séparation parfaite, zéro croisement. Un geste qui attend un SUCCÈS n'a pas d
 motif de refus à comparer, et le vrai rend donc raison. C'était du BRUIT, et
 l'avoir lu plutôt que signalé a coûté deux commandes.
 
-**ET LA FAUSSE CAUSE A VOYAGÉ AVANT SA CORRECTION : LA PREUVE QUE CETTE LOI SE
-PAIE EN AVAL, ET PAS SEULEMENT CHEZ CELUI QUI SE TROMPE.** Une heure avant que
-la cause soit corrigée, un lot avait lancé le garde, lu la phrase, et bâti un
-commit dessus : « 474 attendus impossibles réparées ». Son rapport reprend la
-phrase comme un fait, « l'accolade n'est jamais interpolée, et l'attendu ne peut
-être satisfait quoi que fasse la porte ». Mesure faite ensuite EN EXÉCUTANT, et
-non en lisant : `motifPasst("Kollision: {key}", "Kollision: state:material")`
-rend **true**, et `motifPasst("Kollision: {key}", "Zugriff verweigert")` rend
-**false**. L'attendu était satisfiable ET discriminant. La chaîne est prouvée
-bout à bout, pas supposée : `kontrollen.mjs:397` met `f.cas.motif` dans
-`erwartet.motif`, et `spieler.mjs:282` juge ce champ par `motifPasst`.
+**ET VOICI LA LOI QUE CETTE AFFAIRE A VRAIMENT ÉCRITE, UNE FOIS LA DERNIÈRE
+MESURE FAITE : UNE RÈGLE D'INSTRUMENT APPARTIENT À UNE TÊTE, EXACTEMENT COMME UN
+NUMÉRO DE LIGNE.** Deux fenêtres ont joué LE MÊME COUPLE sur LE MÊME
+comparateur et ont obtenu des réponses OPPOSÉES, toutes deux justes. Au socle,
+`motifPasst("Kollision: {key}", "Kollision: state:material")` rend **true**, et
+`motifPasst("Kollision: {key}", "Zugriff verweigert")` rend **false** :
+satisfiable ET discriminant. Sur la branche du lot, le même `motifPasst`
+(`ergebnis.mjs:96`) ne fait qu'un `includes` sans joker, et le même couple rend
+**false** : l'attendu y est bel et bien impossible. Les deux chiffres sont ici
+parce qu'ils ont été JOUÉS, l'un sur le socle, l'autre sur le fichier de la
+branche extrait à part. La chaîne jugée, elle, est la même des deux côtés :
+`kontrollen.mjs:397` met `f.cas.motif` dans `erwartet.motif`, et
+`spieler.mjs:282` juge ce champ par `motifPasst`.
+
+CE QUI S'EN DÉDUIT, ET QUI VAUT POUR TOUT LE CHANTIER : **un verdict sur un
+attendu nomme la tête DU JUGE, pas seulement celle des données.** Un lot qui lit
+le comparateur DU SOCLE pour juger SES attendus se trompe dans un sens ; un lot
+qui lit le sien et croit parler du test se trompe dans l'autre. Les deux
+réponses sont nécessaires : celle de son arbre, qui dit ce que SON banc rougit
+aujourd'hui, et celle du socle, qui dit ce que la POSE jugera. La question
+d'office devant un chiffre confirmé deux fois n'est donc pas seulement « et qui
+juge ce champ », mais « et qui juge ce champ, À QUELLE TÊTE ».
+
+ET L'ERREUR QUE J'AI FAITE EN CHEMIN, qui est l'autre moitié de la leçon. Ma
+troisième cause de garde disait à tort qu'un montage ne suffirait pas ; corrigée,
+mais une heure trop tard : un lot l'avait lancée et avait bâti son commit
+dessus, « 474 attendus impossibles réparées ». Je lui ai alors annoncé que sa
+prémisse était FAUSSE, en citant ma mesure au socle. **Elle était vraie chez
+lui**, et c'est lui qui me l'a montré, en nommant la ligne de son propre
+`ergebnis.mjs` ; je l'ai vérifiée en extrayant son fichier et en le JOUANT, au
+lieu de le croire ou de le contredire. Corriger quelqu'un avec une mesure juste
+PRISE AILLEURS QUE CHEZ LUI, c'est refaire au second degré l'erreur qu'on vient
+de corriger au premier.
 
 ET LE SECOND CHEMIN N'ÉTAIT PAS IMPOSSIBLE NON PLUS, ce qui est le plus contre
 intuitif de l'affaire. La même phrase vivait aussi dans `erwartet.werte`, où le
@@ -758,19 +780,29 @@ CHACUN jusqu'à son juge pour voir que ni l'un ni l'autre ne rougissait. Compter
 les accolades n'y menait pas.
 
 **UN ATTENDU ABSENT PASSE TOUT : RETIRER UN ATTENDU N'EST JAMAIS UNE
-RÉPARATION.** C'est le dommage réel qu'a produit la fausse cause, et il est de
-l'espèce que personne ne voit rougir. Le correctif du lot interpole la clef
-mesurée quand elle se lit, et quand elle ne se lit pas il **ne met rien**, au
-motif qu'un attendu impossible serait pire qu'un attendu absent. Or
+RÉPARATION.** C'est le dommage que la fausse cause pouvait produire, et il est
+de l'espèce que personne ne voit rougir. Le correctif du lot interpole la clef
+mesurée quand elle se lit, et quand elle ne se lisait pas il **ne mettait rien**,
+au motif qu'un attendu impossible serait pire qu'un attendu absent. Or
 `ergebnis.mjs:136` dit `if (!erwartet) return true` : un motif nul accepte
 n'importe quel refus, y compris un « Zugriff verweigert » qui n'a rien à voir.
-Ces gestes passent donc de DISCRIMINANT à AVEUGLE, alors que le gabarit, lui,
-refusait encore un faux motif. Taille possible, prise dans le compte du lot
-lui même : 996 occurrences tombées à 0, dont 752 reprennent la clef, donc **244
-sans aucune phrase**. La part de ces 244 qui vit sur le chemin du motif n'a pas
-été mesurée ici et le relevé le dit ; elle se compte chez le lot, sur son arbre
-régénéré. Le remède, quand la valeur ne se lit pas, est de **garder le gabarit**,
-exactement l'inverse de ce que la fausse cause suggérait.
+Ces gestes passeraient de DISCRIMINANT à AVEUGLE, là où le gabarit refusait
+encore un faux motif. La taille POSSIBLE se prenait dans le compte du lot lui
+même : 996 occurrences tombées à 0, dont 752 reprennent la clef, donc **244 sans
+aucune phrase** — une taille possible, pas un défaut, et le relevé l'a dit ainsi
+parce que la part de ces 244 vivant sur le chemin du motif n'avait pas été
+mesurée.
+
+ET LE TROU ÉTAIT VIDE, mesuré par le lot qui avait le compte sous la main : la
+famille `veraltet` porte 493 gestes, dont 4 ont un motif de refus, et aucun
+n'avait reçu un motif nul. **Le signalement restait juste et la garde a changé
+quand même** : `kollisionMotif` rend désormais `KOLLISION_GABARIT` au lieu de
+`null`, et le chemin est fermé pour de bon. C'est la bonne façon de solder ce
+genre d'alerte, et elle tient en trois gestes : dire ce qu'on a mesuré ET ce
+qu'on n'a pas mesuré ; laisser le compte à celui qui l'a sous la main ; poser la
+garde MÊME quand le compte est zéro, parce qu'une porte fermée vaut mieux qu'une
+porte qui n'a simplement pas encore servi. Le remède, quand la valeur ne se lit
+pas, est de **garder le gabarit**.
 
 **ET UNE RÈGLE DE RÉSOLUTION, née du même fichier le même jour : QUAND LA CAUSE
 D'UN CONFLIT EST UN NUMÉRO DE LIGNE, C'EST LA SOURCE QUI TRANCHE, PAS UNE DES
