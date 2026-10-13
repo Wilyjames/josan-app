@@ -1,0 +1,24 @@
+{
+  "familie": "tor-bueroRepository-monatPruefen",
+  "schirm": "lohnauto",
+  "braucht": [
+    "monat"
+  ],
+  "toren": [
+    "bueroRepository.monatPruefen"
+  ],
+  "schritte": [
+    {
+      "klick": ".lohn-bar .seg2 button:has-text(\"Büro\")",
+      "nav": true
+    },
+    {
+      "fuelle": ".kf-lt .sec-h input[type=\"month\"]",
+      "wert": "$eingabe.monat"
+    },
+    {
+      "klick": ".rowbtns.no-print button.btn-mini:has-text(\"Alle Einträge des Monats validieren\")"
+    }
+  ],
+  "anmerkung": "Chemin Lohn (automatisch) › Büro › « ✓ Alle Einträge des Monats validieren » (schirmHints lohn/qm/gf). Vue « lohnauto » = LohnBereich (src/legacy/App.jsx:5856 ; profils einsatzleiter, gf, lohn, master, qm : docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json). (1) Onglet Büro sans ancre : src/modules/lohn/components/LohnBereich.jsx:2303-2304 (div.lohn-bar > div.seg2), bouton tt(\"Büro\") l.2310, rendu pour tous les profils (NUR_SUIVI einsatzleiter/qm compris, src/modules/lohn/rechte.js:91, LohnBereich.jsx:2186) → BueroTab l.2327. (2) Le mois : BueroTab.jsx:61 le pose au mois de l'horloge (celle du geste), l'action porte sur le mois AFFICHÉ ; il se choisit par le seul input[type=month] de l'en-tête, BueroTab.jsx:478 (div.kf-lt l.432 > section.sec > div.sec-h l.434 ; la maison le vise de même, scripts/v10/schirm/proben/be/lohn-3.mjs:318-329 bueroMonatSetzen), rempli par eingabe.monat (« 2026-10 », « 2026-11 » : forme AAAA-MM de l'input). (3) La barre « prüfen & schließen » : div.rowbtns.no-print BueroTab.jsx:828 (rendue si darfBuchen && !geschlossen && le mois affiché porte des écritures, l.827 ; seule .rowbtns.no-print de l'onglet : la carte du mois clos l.803, la corbeille l.751 et la reprise l.632 n'ont pas no-print), premier bouton button.btn-mini tt(\"Alle Einträge des Monats validieren\") l.829-833 → bueroRepository.monatPruefen(monat, wer) l.830, sans question. Pas d'objet à choisir : la porte valide toutes les écritures ouvertes du mois affiché. La maison vise le même bouton (premier de la barre .rowbtns.no-print, lohn-3.mjs:506-524 monatPruefenKlick). Variantes : qm (falscher-akteur), lohn recht-entzogen → barre absente (darfBuchen faux) ; monat-zu (03.12, monat 2026-11 clos) → barre absente (!geschlossen), refus d'écran. DESTRUCTEUR : action de masse (pose le haken sur CHAQUE écriture ouverte du mois, celles du monde comprises, buero.js:404-418) et, par défaut d'app, réécrit state:buero depuis _roh.liste() sans les lignes geloescht (buero.js:406, 418) : vide la corbeille du Büro (lohn-3.mjs:30-38 et 50-60)."
+}
