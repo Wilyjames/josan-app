@@ -709,6 +709,25 @@ lignes plus haut. Et l'étage ③ posé dans le même mouvement : un plafond sur
 VRAI registre, qui ne rougit que si la liste REMONTE, posé à 222 et déjà recalé à
 207 dans le commit qui retirait quinze éléments devenus couverts.
 
+**LA FRONTIÈRE DE MA PROPRE MÉTHODE, nommée parce qu'elle a failli faire croire
+à un trou de répertoire.** Un banc manquait à la carte des compteurs et l'on a
+cherché s'il vivait hors du répertoire balayé. Mesuré : il est DEDANS,
+`src/__tests__/lauf4/heritage.test.js`, 305 lignes, et il porte ZÉRO assertion
+des trois formes relevées. Sa frontière n'est pas le répertoire mais la FORME :
+le balayage ne voit qu'un nombre LITTÉRAL directement dans `toBe(`, `toEqual(` ou
+`toHaveLength(`. Ce banc compare ses quantités autrement,
+`expect(zeilen.length).toBeGreaterThan(0)`, `expect(parId.size).toBe(zeilen.length)`,
+et plusieurs `expect(<expression booléenne avec .length > n>).toBe(true)`. Donc le
+balayage est aveugle à `toBeGreaterThan`, à un `toBe` dont l'attendu est une
+VARIABLE, et à un nombre caché dans une expression. C'est la loi des faux négatifs
+appliquée à l'instrument de cette doctrine même, et la seule parade est de dire la
+forme à côté du chiffre.
+
+Et une conséquence qui va dans le bon sens : `expect(parId.size).toBe(zeilen.length)`
+est DÉJÀ une comparaison d'une quantité dérivée contre une autre, c'est à dire
+l'étage ① bien fait. Un banc absent de la carte peut être absent parce qu'il n'a
+rien à convertir.
+
 **LES TROIS NATURES D'UNE FERMETURE, et un tableau de verts qui ne les distingue
 pas donne une sécurité qu'il n'a pas.** STRUCTURELLE quand le banc est réancré au
 composant, donc il suivra le code. PAR LE REGISTRE quand la donnée revient mais
@@ -716,6 +735,30 @@ que le banc compare toujours un nombre, donc il tiendra jusqu'au prochain
 mouvement. FRAGILE quand le vert dépend d'une régénération que quelqu'un doit
 refaire à chaque train, donc il tombera dès que ce quelqu'un oubliera. Les trois
 se disent, elles ne se comptent pas ensemble.
+
+LE CRITÈRE QUI LES SÉPARE, et il est opératoire : regarder si le GÉNÉRATEUR a
+changé, ou seulement sa SORTIE. Générateur changé, la fermeture est structurelle ;
+sortie seule, elle est fragile ou par le registre.
+
+ET LA CONSÉQUENCE QUI AGRANDIT LA LISTE AU LIEU DE LA RÉDUIRE : **UN VERT FRAGILE
+EST DU TRAVAIL RESTANT.** Deux cas gardés sur la liste de conversion pour cette
+raison : un banc vert PAR LE REGISTRE, dont les constats manquants sont revenus
+mais qui compare toujours un nombre ; et un banc vert PAR LA RÉGÉNÉRATION à trois
+trains de suite, dont le rouge reviendra au premier train qui l'oublie. Deux
+verts qui ne garantissent rien pour demain, à côté de deux autres réancrés au
+COMPOSANT qui garantissent pour toujours et sortent de la liste. La distinction
+doit donc vivre DANS la carte des bancs et pas seulement dans cette doctrine :
+une colonne qui mélange les quatre annonce une sécurité qu'elle n'a pas.
+
+**ET LE PENDANT POSITIF DE « UN BANC QUI N'A JAMAIS ÉCHOUÉ NE PROUVE RIEN » :
+UN GARDIEN QUI ROUGIT PARCE QUE L'APP A PROGRESSÉ A FAIT SON OFFICE DEUX FOIS.**
+Une fois en chassant le défaut qu'il surveillait, une fois en signalant que sa
+propre loi avait vieilli. Le cas : `gardien-cockpit-jour-semaine` rougit parce
+qu'un lot a remplacé une arithmétique de dates par des jours de Berlin, c'est à
+dire exactement l'amélioration que ce gardien appelait. On met alors la LOI à
+jour chez son propriétaire, on ne rend pas la ligne. Avec le motif qui vaut
+au delà du cas : une loi écrite en arithmétique dérive, une loi écrite en jours
+de Berlin ne dérive plus.
 
 **ET UN TITRE QUI MENT EST UN DÉFAUT, PAS UN DÉTAIL.** Vérifié :
 `gardien-cockpit-jour-semaine.test.js` s'intitule « le jour de semaine du Cockpit
