@@ -1,0 +1,52 @@
+S2 · W28 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot, sauf une vérification factuelle qui
+confirme une note déjà posée par l'outil _dossiers (kettenRepository.schrittWiederholen, détail
+ci-dessous). Aucune porte destructrice/irréversible de masse — pas de sous-dossier destructeur/.
+
+NOTE OUTIL : _outils/dossier.mjs sous-compte les gestes « sans recette » pour les portes dont
+eingabe.schritte porte un champ MÉTIER (ex. kettenRepository.freigeben : eingabe.schritte=["bestaetigung_anfordern"],
+un code d'étape de chaîne, pas des pas DSL) — son filtre `ohne` ne vérifie pas que chaque entrée est
+un vrai pas (`istSchritt`), contrairement au juge réel (schritteVon, schritte.mjs). kettenRepository.freigeben
+est ressorti dossier vide alors que pruefen.mjs le dit bien « aucune recette d'écran » — vérifié
+directement contre le juge avant de classer.
+
+ancres.mjs : « texte introuvable » signalé pour les deux citations ${eingabe.kontext.…} de
+kettenRepository.vorbereiten — limite déjà connue de l'outil (ne résout pas l'interpolation K9),
+vérifiée à la main (pruefen.mjs ne signale aucune faute pour cette porte).
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W28) :
+jouables 3001 -> 3011 ; devenus jouables 10 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+2 gabarits écrits (12 portes au registre, _registre.txt) :
+- rueckRepository.erinnern — bouton groupé "⏰ Alle erinnern (N)" (écran unbest) : envoie à TOUS les
+  non-confirmés joignables courants, namen n'est pas un champ d'écran (calculé par l'app), braucht vide.
+- kettenRepository.vorbereiten — cellule du plan ciblée par Baustelle (attribut data-baustelle, propre)
+  + nom affiché de l'absent (eingabe.kontext.abwesender), puis le candidat choisi par son nom affiché
+  (préfixe d'ancre ^= car le rang est inconnu de l'eingabe).
+
+10 portes non écrites, avec cause (détail et citations ligne-à-ligne dans _registre.txt) :
+- rueckRepository.fallErledigt, validieren, zuruecknehmen — (iv) même écran "unbest"
+  (UnbestaetigtBoard.jsx) : la carte/ligne à cliquer affiche un nom lisible, mais ce nom n'est dans
+  AUCUN champ de l'eingabe de ces trois portes (seulement un id opaque sans ancre DOM).
+- rueckRepository.abwesenheitAbgleichen — (v) effet automatique d'un useEffect au chargement du plan,
+  aucun bouton, aucun pas d'action possible (schreibt() exige un klick/fuelle/waehle/…).
+- kettenRepository.starten, freigeben, schrittAusfuehren — (i) le bouton d'action est trouvé et
+  praticable UNE FOIS le dossier de chaîne ouvert, mais l'ouverture (même cellule du plan que
+  vorbereiten) exige Baustelle+personne en clair — que ces trois portes ne portent pas, seulement un
+  ketteId composite ("abwesenheit:2026-W49_0_2_0:jonas weber") qu'aucune primitive du DSL ne sait
+  décomposer.
+- kettenRepository.schrittZurueckziehen — (i) même obstacle d'ouverture QUE PLUS le motif (grund) est
+  un littéral fixe côté hôte (ErsatzKetteHost.jsx:112, tt("Zurückgezogen")) qui ne peut écrire ni le
+  texte métier des variantes ok ni le grund vide de la variante refus "ohne-grund".
+- kettenRepository.schrittWiederholen — (v) vérifié dans la source : le bouton affiché "Wiederholen"
+  appelle en réalité kettenRepository.schrittAusfuehren (ErsatzVorbereiten.jsx:249-253) ; aucun
+  appelant réel de schrittWiederholen dans tout src/.
+- kettenRepository.abbrechen — (v) recherche exhaustive : aucun appelant hors du squelette de balayage.
+
+Doute signalé (dans le gabarit même) :
+- kettenRepository.vorbereiten : le ciblage de la cellule (Baustelle + nom affiché + présence du
+  bouton) resterait ambigu si la même personne apparaissait absente deux jours de la même Baustelle
+  dans un monde VT2609 plus chargé — non vérifiable au-delà des 5 variantes mesurées, où une seule
+  absence existe.
