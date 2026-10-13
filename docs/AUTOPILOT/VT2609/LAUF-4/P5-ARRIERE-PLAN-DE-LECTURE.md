@@ -126,3 +126,258 @@ processus Claude. Un Vite et un Chromium par dessus auraient fait ramer les
 bancs en cours et rendu de faux rouges. Deux routes possibles : fermer des
 fenêtres, ce qui est à Wilfrid, ou jouer ces cinq lectures dans le cloud
 « Josan LAUF 4 Écran », ce qui est à la coordination.
+
+---
+
+# LA DOCTRINE D'ÉCRAN, consolidée le 13.10.2026
+
+Écrite et tenue par la coordination adjointe, sur la tête cfb3b3788. Elle
+existe pour une raison mesurée : onze règles d'écran circulaient par messages
+entre une trentaine de fenêtres, et un brief qui recopie onze règles en oublie
+une. Les briefs CITENT cette section, ils ne la recopient pas.
+
+Aucune de ces règles n'est un principe : toutes sont nées d'un faux vert ou
+d'un faux rouge qu'une fenêtre a payé.
+
+## A. Prouver QUEL arbre répond : trois barres
+
+Le contrôle par marqueur de la section « Deux pièges » ci dessus reste JUSTE
+pour le sol qu'il décrit, une source ou un Vite non minifié. Il ne se porte
+PAS sur un paquet construit. Mesuré deux fois, par deux chemins : sur la copie
+figée du J0, un dist de worktree et un dist du checkout principal, les quatre
+marqueurs lisent 0, 0, 1, 0 ; et sur trois builds faits à trois jours
+différents, 0, 0, 0, 0 dans les trois. Le minificateur mâche les noms
+d'identifiants. Un contrôle qui rend zéro partout ne condamne personne, il
+absout n'importe quoi.
+
+**① SOURCE ou Vite de développement, non minifié** : marqueur avec son COMPTE,
+servi contre source. Inchangé.
+
+**② DIST CONSTRUIT, preuve d'IDENTITÉ** : le nom du morceau d'entrée
+`index-<empreinte>.js`, relevé sur ce qui est servi et comparé au
+`dist/assets/` de l'arbre, PLUS le commit dont sort ce build, ou bien un build
+fait DANS la passe. Sans l'un des deux, la livraison est non vérifiable : elle
+prouverait la cohérence d'un paquet avec lui même, ce qui n'est pas la question
+posée. Un dist de trois jours posé dans l'arbre concorde parfaitement avec lui
+même, et la copie figée du J0 est exactement ce cas, 6 marqueurs sur 7 parce
+qu'elle est bâtie du 11.10. Le dépôt portait déjà cette règle ailleurs :
+`scripts/v10/lauf4/harmonie/juge-les-muets.mjs` lignes 12 et 13, « l'ancre du
+jugement est le commit buildé, et elle est écrite dans chaque verdict : un
+build sans son commit ne prouve rien », et sa ligne 46 rend `--commit <sha>`
+obligatoire, sortie 2 sinon.
+
+**③ DIST CONSTRUIT, preuve de LIGNÉE** : les littéraux, `josan:wochenplan:dichte`
+et compagnie, qui survivent à la minification. Trois conditions, et elles sont
+strictes. Il faut un arbre de RÉFÉRENCE utilisable : sans référence, la
+soustraction rend tous les littéraux que le paquet servi porte forcément, et le
+test passe par absence de référence et non par concordance ; il n'y a alors PAS
+de preuve par littéraux, pas même de lignée. Il faut NOMMER le morceau
+fouillé : un littéral absent du morceau d'entrée n'est pas un littéral absent,
+le dist porte 245 fichiers js et deux littéraux sur trois testés vivent hors de
+l'entrée, `josan:assistent:stimme` dans `stimme-*.js` et
+`kamera_verweigert_android` dans `MaterialScan-*.js`. Et il faut écrire dans la
+note « preuve de lignée, pas d'identité », deux branches nées du même socle
+portant les mêmes littéraux. Si `zero_fiable` est faux, le zéro n'est pas une
+absence mais un INCONNU, et le verdict est « non vérifiable », jamais
+« divergent ».
+
+## B. Les commandes
+
+```
+node scripts/v10/lauf4/harmonie/paquet-servi.mjs --base http://<hote:port>
+     [--reference <arbre>] [--attendu-entree index-XXXX.js]
+```
+
+Sortie JSON sur stdout, 0 si ça passe, 1 si ça refuse. Champs utiles : `ok`,
+`entree_servie`, `identite_ok` (vrai, faux, ou nul si aucune entrée attendue
+n'a été donnée), `marqueurs_utilisables` et `marqueurs_pourquoi` où se lit un
+refus de référence, `zero_fiable`, `fouille.morceaux`, `verdict`, `releve_le`.
+Pour un paquet sur le DISQUE : `datier-le-paquet.mjs --paquet <dist>
+[--reference <arbre>]`, qui importe `marqueursCalcules` du premier pour qu'il
+n'y ait pas deux implémentations du même calcul.
+
+CE QUI MARCHE, éprouvé sur les deux sols avec un dist construit exprès, rapport
+`RAPPORTS/P3-GARDE-DE-PROVENANCE.md` : la barre ② tient, une entrée concordante
+donne `identite_ok: true` et une entrée inventée donne « ENTREE DISCORDANTE, ce
+n'est pas le paquet annoncé » avec sortie 1 ; et la barre ③ tient sur un dist,
+la fouille transitive couvrant le piège du littéral hors de l'entrée, 187
+morceaux lus et graphe parcouru jusqu'au bout.
+
+QUATRE TROUS OUVERTS AU SOCLE cfb3b3788, tous les quatre MESURÉS À CETTE TÊTE
+par deux fenêtres indépendamment, et routés chez le propriétaire de l'outil.
+
+UN ÉNONCÉ DE DÉFAUT PORTE SON ARBRE, sans quoi il fabrique une dispute. Les
+deux premiers ont été annoncés levés, et ils le sont : sur la BRANCHE de l'outil
+(2bfcb709b), où une troisième fenêtre les a éprouvés. Ils ne le sont pas au
+SOCLE, où ils sont mesurés ci dessous. Les deux mesures étaient justes, c'est
+l'énoncé qui ne nommait pas son arbre. Et la branche qui répare ces deux là en
+a ouvert deux autres, les ③ et ④, trouvés en l'éprouvant : elle doit donc entrer
+dans un train avec les QUATRE correctifs, pas avec deux. C'est la mesure qui
+tranche, pas l'annonce, et l'annonce ne vaut que si elle dit où elle a mesuré.
+
+① IL PLANTE SUR UN VITE DE DÉVELOPPEMENT, qui est le sol NOMINAL de la barre ①.
+Ligne 133, `chemin.startsWith("http")` sans garde, et aucun `if (!chemin)` dans
+le fichier. L'index d'un dev server ne porte pas de balise vers `/assets/*.js`
+mais vers la source, donc aucun nom n'est relevé, `entree` vaut null par le
+`|| null` de sa recherche, et le premier `lire(null)` jette un TypeError. Une
+sortie 1 par plantage et non par refus. Un outil de la barre ③ qui meurt sur le
+sol de la barre ① est à réparer en premier.
+
+② SON AUTOCONTRÔLE NE TIENT QU'AUX CHEMINS ABSOLUS D'UNE SEULE MACHINE, et il
+sort VERT en ne jouant AUCUN cas dès qu'ils manquent. Lignes 40 et 253,
+`C:/Users/wilfr/josan-app` et `C:/Users/wilfr/JosanV10/lauf4-dist-B5qs7fIN` ;
+ligne 275, un cas absent est sauté par `continue` sans incrémenter les fautes ;
+ligne 291, `return fautes ? 1 : 0`, sans aucun compte des cas joués. Et le pire
+n'est pas la phrase imprimée mais le CODE DE SORTIE : avec zéro cas joué,
+`fautes` vaut 0, donc l'outil rend 0, celui du succès. La garde ne distingue pas
+« tout tient » de « je n'ai rien joué ». Une phrase à l'écran, quelqu'un peut la
+lire ; un code de sortie, personne ne le relit, et c'est pourtant lui que lisent
+les scripts, les chaînes et les gardes. Une garde et son verdict doivent compter
+la même chose. Dire « vert à vide »
+serait contestable : les deux chemins existent sur la machine de Wilfrid
+aujourd'hui, donc son vert y est réel. Le danger est ailleurs et il est certain,
+sur toute autre machine, dans tout worktree neuf, et sur celle là même dès que
+ce dist jetable sera effacé.
+
+③ UN FAUX ZÉRO sur un Vite de développement : zéro morceau lu, 0 Ko, 0
+marqueur, et pourtant `zero_fiable: true` avec la fouille annoncée allée au
+bout, donc le verdict affirme qu'une mesure faite là ne prouve rien de cet
+arbre, alors que c'est le même arbre frais dont le dist passe à 4 marqueurs sur
+4. Un sol qui n'est pas celui du test et un arbre périmé ne doivent pas rendre
+le même verdict.
+
+④ UN FAUX ROUGE sur la barre HAUTE, celle que nous avons désignée comme la
+seule à prouver quelque chose dans le cloud :
+`const ok = calc.utilisable && vus.length > 0 && identite.ok !== false;`. Sans
+arbre de référence, `calc.utilisable` est faux, donc la garde refuse MÊME quand
+`identite_ok` vaut `true`, preuve d'identité à l'appui. Employée telle quelle
+dans un script, elle bloque toute mesure cloud sur un paquet correctement
+identifié.
+
+TANT QUE CES QUATRE LÀ NE SONT PAS RÉPARÉS : ne pas prendre la sortie de
+l'outil pour un verdict sur un Vite de développement, lire `identite_ok` plutôt
+que `ok` quand on n'a pas d'arbre de référence, et ne jamais citer
+`--selbsttest` comme preuve que la garde regarde sans dire combien de cas il a
+joués.
+
+Ces quatre défauts ont tous été trouvés par une fenêtre qui a ÉPROUVÉ l'outil
+au lieu de l'appliquer, et aucun ne se voyait à la lecture.
+
+## C. Ce qu'on ne clique pas, et pourquoi la liste de verbes ne suffit pas
+
+On ne paie JAMAIS une preuve d'ancre par une écriture réelle dans le monde. Une
+livraison qui montre un bouton d'exécution cliqué pour établir une ancre est
+divergente, et non assortie d'une réserve.
+
+Garde par NOM, dix huit verbes refusés au clic : `ja`, `nein`, `ausfuehren`,
+`senden`, `speichern`, `anlegen`, `loeschen`, `bestaetigen`, `abrechnen`,
+`melden`, `freigeben`, `buchen`, `absenden`, `starten`, `uebertragen`,
+`zuordnen`, `erfassen`, `abschliessen`.
+
+Cette garde par nom ne suffit pas, il faut une garde par COMPORTEMENT. Dans
+`AufgabePanel`, `const offenbar = !!b.braucht;` puis
+`if (offenbar) { setOffen(...); return; }` : quand `braucht` est nul on tombe
+droit dans `onBefehl(b, "")`, sans champ ni confirmation.
+`aufgabe-panel-starten` et `aufgabe-panel-pruefen` portent `braucht: null`
+dans `src/modules/todo/aufgabe.js`, quand les quatre autres commandes de la
+même rangée ouvrent un champ. Six boutons d'apparence identique, deux qui
+écrivent au clic, et leurs noms ne préviennent pas.
+
+Quand une ancre doit être prouvée et que son bouton d'exécution est à portée,
+la voie sûre est un ordre VOLONTAIREMENT INCOMPLET : `verfuegbarkeit-fragen`
+exige une personne, `src/lib/assistent/auftragKatalog.js:141-143`, il rend
+`assistent.befehl.fehlt` et aucun bouton d'exécution.
+
+## D. Les six ancres-panneaux
+
+Une ancre qui n'est ni bouton, ni lien, ni champ est le PANNEAU et non le
+geste : sa seule présence vaut constat, on ne la clique pas. Six ancres ont ce
+motif, toutes dans la coquille et au même code à la virgule :
+`plan.import-vorschau` (`App.jsx:3185`), `plan.schicht-detail`,
+`kette.fenster`, `wochenplan.soll-bogen`, `wochenplan.schichten-bogen`,
+`wochenplan.duplizieren-bogen`. Leur `onClick` FERME quand on touche le fond,
+donc les cliquer referme le panneau qu'on voulait ouvrir et on conclut « rien
+ne s'est ouvert ».
+
+LA RÈGLE DE FERMETURE, ET SA FORME APPLICABLE. Pour la fiche du Datencenter, le
+fond `modal-bg` intercepte tous les clics et le menu devient inatteignable : on
+referme par son « × », `setAnsicht(null)`, `DatencenterView.jsx:740`, un pur
+fermer qui n'écrit rien, et jamais par le fond, parce que sur certains modals le
+fond ferme et sur d'autres non. Vérifier que le voile est parti, ne pas le
+supposer.
+
+Pour les SIX ci dessus, cette règle est inapplicable et il ne faut pas lui en
+substituer une autre : elles n'ont ni croix `.m-x` ni Échap, et un « × » qu'on
+n'a pas ne se remplace pas par un fond qu'on a interdit. Donc on ne cherche pas
+à les refermer DU TOUT. Leur présence vaut constat, et on quitte l'écran par le
+menu. « Jamais par le fond, toujours par le × » reste le défaut aveugle pour
+tous les autres panneaux.
+
+## E. Ouvrir un écran n'est pas un geste neutre
+
+`KontrolleVorbereiten` appelle sa porte d'écriture dans un `useEffect`, AU
+MONTAGE : ouvrir l'écran écrit, sans qu'on clique quoi que ce soit. Aucun
+interdit de clic ne protège de cela. La seule garde qui tienne est
+`vorbereitung.refus`, qui rend `kein_tag` si aucun jour n'est visé : il ne faut
+donc jamais l'ouvrir depuis une Schicht, qui passe un `tag`, sur une AKTE
+portant déjà un Kontrollbogen. Le recensement des autres écrans de cette
+famille est en cours ; jusqu'à son retour, tenir pour acquis qu'ouvrir un écran
+peut écrire.
+
+## F. Hygiène de mesure
+
+**LES TROIS VERDICTS D'UNE ANCRE, et le troisième est celui qu'on oublie.**
+ABSENTE : hors du DOM alors que la source la veut, et c'est un défaut.
+COUVERTE : dans le DOM, mais les clics interceptés par un voile. PAS ENCORE
+NÉE : la condition de montage n'est pas remplie, et ce n'est PAS un défaut,
+c'est la moitié utile de la preuve, parce qu'elle montre que l'ancre naît du
+GESTE au lieu de dormir dans la page. Le mécanisme qui permet de ne pas
+confondre voile et absence mérite d'être dit : une lecture compte la PRÉSENCE
+dans le DOM et non la visibilité, donc un voile ne fait jamais lire « absente »
+une ancre présente, il n'empêche que les clics. Une séance meurt sur un clic
+bloqué, pas sur un compte nul.
+
+Toute séance d'écran repart d'un ARBRE À JOUR, et sa note nomme le hash de
+l'arbre JOUÉ en plus du socle de référence. Le marqueur dit « arbre à jour »,
+seul le hash dit LEQUEL. Le champ `socle_reference` d'une preuve DATE la mesure
+et ne prétend pas la rejouer : il ne se met pas à jour au train suivant, et une
+demande d'actualisation se refuse.
+
+Une ancre de recette se vérifie contre les ancres LITTÉRALES du code,
+`data-anker=` et `data-testid=` dans src/, hors src/diagnose, jamais contre le
+vocabulaire de la fiche de couverture ni contre le `ankerVorschlag` du geste.
+Mesuré sur 439002bca : le code porte 2 040 ancres littérales, les deux fiches
+en portent 2 045, et 132 ancres citées par 241 gestes n'existent que dans la
+fiche, dont 208 gestes qui l'avouent dans leur propre `rezept.quelle`. Les deux
+listes plates sont dans `RAPPORTS/ADJOINTE-BALAYAGE-ANCRES-439002bca.md`.
+
+Une recette sélectionne de façon DÉTERMINISTE : le compte de candidats se LIT
+dans le semis et se note en commentaire de la recette, « mesuré : 1 geliefert
+ce jour » ; s'il y en a plusieurs, le sélecteur porte le discriminant dès
+l'écriture, montant ou chantier.
+
+Un relevé se fait contre un SHA ÉPINGLÉ, nommé en tête du relevé. Le dépôt est
+partagé entre tous les worktrees : `origin/v2-socle` bouge dès qu'une autre
+fenêtre fetche, sans qu'on ait rien fait, et deux lignes d'une même table
+peuvent alors parler de deux arbres. Pendant un chantier à trente fenêtres, un
+relevé « absent du socle » vieillit en minutes : refetcher et redater la tête
+AVANT d'alerter.
+
+Avant d'appliquer un test de provenance, NOMMER le genre du paquet. Un test
+d'égalité d'octets a refusé un arbre frais parce que Vite transforme le JSX :
+5 339 747 octets servis contre 1 603 467 sur le disque, et cette taille n'est
+même pas stable d'une requête à l'autre. Test juste, porté hors de l'endroit où
+il vaut, exactement comme les quatre marqueurs sur un bundle.
+
+## G. Chiffres de cadrage
+
+Sur les 2 160 ancres du dépôt, **1 444 sont des CONSTATS et non des gestes** :
+deux sur trois se prouvent par leur seule présence, gratuitement. C'est la voie
+la plus large et la moins chère du test.
+
+Premier chargement : 110 s provisionnées en local, 2 à 5 s mesurées au cloud.
+Une séance rapide AU CLOUD n'est pas suspecte ; en local elle le reste.
+
+Quatre des quatorze cas « D » ne sont sans voie que sur une base VIDE : ce qui
+leur manque n'est pas une voie mais une BASE, et à défaut ils se prouvent par
+lecture de la source au banc, comme le dépôt le fait déjà pour D1.
