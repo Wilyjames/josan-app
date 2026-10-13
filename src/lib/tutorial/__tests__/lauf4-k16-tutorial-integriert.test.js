@@ -10,7 +10,7 @@
 //     LAUF 4 en dérive avec le code est APP-STRUKTUR-LAUF-4.json (arten
 //     « ansicht » et « ma-tab »). Le banc relit DONC LES DEUX CÔTÉS : le
 //     vivant (la matrice src/lib/roles.js, la barre du Mitarbeiter dans
-//     App.jsx) et l'inventaire dérivé, pour qu'un document en retard ne
+//     `src/legacy/App.jsx`) et l'inventaire dérivé, pour qu'un document en retard ne
 //     fasse pas un faux vert, ni un faux rouge ;
 //   ② aucun chapitre orphelin : le registre dérivé vue → chapitres couvre
 //     les 82, et le registre module → chapitres aussi ;
@@ -53,7 +53,7 @@ function speicher({ verweigert = false, inhalt = {} } = {}) {
   };
 }
 
-/** La barre du Mitarbeiter, mesurée dans App.jsx comme l'inventaire la mesure. */
+/** La barre du Mitarbeiter, mesurée dans `src/legacy/App.jsx` comme l'inventaire la mesure. */
 function maTabsAusQuelle() {
   const app = lesen("src/legacy/App.jsx");
   const i = app.indexOf('data-anker={"ma-tab-"+id}');
@@ -169,7 +169,7 @@ describe("K16 ④ · drapeau fermé, rendu inchangé ; ouvert, l'amorce rend son
     const druck = styles.match(/@media print\{[^}]*\.tut-anstoss[^}]*\}/);
     expect(druck, "l'amorce n'est pas cachée à l'impression").toBeTruthy();
   });
-  it("les deux points de montage existent dans App.jsx (le bureau et l'app Mitarbeiter), sous le même composant", () => {
+  it("les deux points de montage existent dans src/legacy/App.jsx (le bureau et l'app Mitarbeiter), sous le même composant", () => {
     const app = lesen("src/legacy/App.jsx");
     const montagen = [...app.matchAll(/<TutorialAnstoss /g)];
     expect(montagen.length).toBe(2);
