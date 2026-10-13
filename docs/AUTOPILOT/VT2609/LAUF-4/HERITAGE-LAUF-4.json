@@ -106,7 +106,7 @@
       "datei": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "art": "defaut",
       "jsonl": true,
-      "elemente": 115
+      "elemente": 116
     },
     {
       "id": "docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl",
@@ -28207,6 +28207,34 @@
         "am": "2026-10-13",
         "verdict": "corrige",
         "explication": "M7 (13.10.2026), défaut mesuré par la fenêtre des 42 en balayant les écritures : geo.js écrit geo:/route: par sGet/sSet sans jamais consulter GLOBAL_DEMO, donc une estimation de trajet calculée en démo globale (Kraftstoff-Anfrage → distanceKm) atterrissait dans le magasin réel. Vérifié d'abord que le partage n'était pas voulu (aucun commentaire, aucun banc, aucune exclusion documentée de cette famille — contrairement à app:demoglobal, le seul cas déjà exclu et justifié). Corrigé en ajoutant geo:/route: à la regex inDemoWelt (storage.js:235) ; route: couvert dans le même geste (même producteur, cacheSchluessel)."
+      }
+    },
+    {
+      "id": "DEF:VT2609#116",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 116",
+      "titel": "KOORDINATIONWAECHTER EFFACAIT DES ESCALADES DE TACHES REELLES SUR UNE SIMPLE ERREUR DE LECTURE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|teamleiter|teamleiter-eskalation-aufgabe-fallige",
+      "tag": "2026-11-26",
+      "profil": "teamleiter",
+      "pruefen": "Au banc : src/modules/koordination/__tests__/n-koordination-waechter-garde-sur-la-source-vide.test.js — ancre sur le texte réel (composant non exportable) puis rejeu des deux gardes (laedt/gelesen), mot pour mot, à travers les vraies fonctions d'escalade et le vrai notificationsRepository. Avant : une lecture en erreur (laedt=false, todos=[]) efface une escalade déjà posée — raeumeAuf({sollIds:[]}) part quand même. Après : gelesen=false arrête l'effet avant toute écriture.",
+      "code": [
+        "src/modules/koordination/components/KoordinationWaechter.jsx:56",
+        "src/modules/koordination/hooks.js:45",
+        "src/modules/koordination/hooks.js:53"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+          "symbol": "ko.gelesen"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-13",
+        "verdict": "corrige",
+        "explication": "M7 (13.10.2026), défaut mesuré par Quittance (B.2 de RAPPORTS/P3-ECRITURES-SANS-GESTE.md) : la sentinelle montée dans la coque gardait son nettoyage d'escalades sur q.isLoading (ko.laedt) au lieu de q.data!==undefined (ko.gelesen) — une lecture en erreur effaçait des escalades réelles. Corrigé en une ligne, le champ gelesen existait déjà dans le hook pour exactement cet usage. Les quatre soeurs (Material/Fuhrpark/Kraftstoff/Abwesenheit) n'ont pas ce défaut. Preuve rouge/parent puis vert/correctif par échange littéral du fichier source et rejeu, diff vérifié nul avant le dernier passage."
       }
     }
   ],
