@@ -443,3 +443,43 @@ Le hasard a donné le même nombre à deux ensembles qui n'ont rien à voir, et 
 ### 9.8 Sur le nombre qui ne doit plus circuler
 
 Consigne reçue et tenue : **le registre dit 207, et son journal dit pourquoi.** Dans mes documents, l'ancien nombre n'apparaît plus comme la taille du registre — il ne subsiste qu'à un seul endroit et pour une seule raison : la **chaîne de provenance du §8.1**, où il nomme un état historique daté (`gemessen: 2026-10-12T18:59`) dont la disparition est précisément ce qui a tranché le récit. Le retirer de là effacerait la mesure qui a fermé le pas ① ; le garder ailleurs ferait circuler un chiffre faux. Partout ailleurs dans ce plan, la taille du registre est **celle que le registre porte au moment de la mesure**, et le §9.5 dit pourquoi je n'en fige aucune.
+
+## 10. Le recompte exécuté : FERMÉ
+
+Exécution de la méthode du §9, dans son ordre, **sans avoir lu le compte de K11 ni son rapport**. La méthode a été commitée en `31a6763a6` ; ce recompte vient après, et l'ordre des commits de cette branche le prouve.
+
+**Tête mesurée : `13e0d5c48`**, socle `d3e1828ec` (train 35). L'application de K11 est le commit `ddf79b160` (13.10 à 05:08, « plan ré-appliqué à la tête réelle »).
+
+### 10.1 Ce que j'ai compté (§9.2)
+
+| Ce que la méthode demandait | Ce que je mesure |
+|---|---|
+| `|elemente|` du registre | **207** |
+| `|angewendet|` du plan | **207** |
+| `A ∖ S` (appliqués non signés) | **0** |
+| `S ∖ A` (signés non appliqués) | **0** |
+| Doublons dans A | **0** |
+| `nichtAngewendet` | **0** (il portait `ansicht:navigation` avant ; cet élément a quitté le registre, il n'est donc plus ni appliqué ni refusé) |
+| Les quatorze du §8.2, présentes dans A | **0 sur 14** — toutes tombées, une par une |
+
+### 10.2 Le test de provenance (§9.3), et la lecture décisive
+
+Le registre **tel que l'arbre le portait au commit d'application** (`git show ddf79b160:…`) comptait **207 éléments, `gemessen: 2026-10-13T00:49`** — le même état qu'aujourd'hui, et il était déjà commité (02:50) quand l'application a tourné (05:08). Ensemble pour ensemble : `A ∖ (registre lu)` = **0** et `(registre lu) ∖ A` = **0**. **L'application a donc lu l'état courant, et non un état antérieur** : c'est exactement la lecture qui avait tranché le pas ①, et elle dit l'inverse cette fois.
+
+**Le tampon, le piège que j'avais désigné** : les 207 entrées appliquées portent toutes leur `signiert`, et il n'y a **qu'un seul tampon distinct**, `{ von: "Wilfrid", am: "2026-10-12" }` — désormais posé sur des lignes que le registre porte vraiment. Le défaut nommé au §8.3 est corrigé à sa racine.
+
+### 10.3 Le verdict, tel qu'il était écrit d'avance
+
+`A = S` exactement, zéro doublon, les quatorze absentes, provenance concordante : mon §9.4 appelle cela **FERMÉ**, et c'est ce que je rends. **La vérification de la porte 6 est refermée du côté qui m'était confié : le plan de couverture applique le registre signé, ensemble pour ensemble, et rien d'autre.** Le gain mesuré tient : 767 fonctions, **187 exclues**, 497 prouvées des deux côtés, **83 trous de fonction**.
+
+Et le garde-fou du §9.5 a servi : je n'avais pas figé 207 comme cible, mais l'égalité des ensembles au moment de la mesure. Le registre n'ayant pas maigri depuis, le nombre et l'égalité disent la même chose — c'eût été vrai aussi s'il avait maigri.
+
+### 10.4 Ce qui ne concorde pas, et que je ne range pas dans mon verdict
+
+Une des trois lectures de provenance du §9.3 ne concorde pas, et je la nomme au lieu de la taire ou de l'absorber : **`plan.quellen.inventar.abdeckungErzeugt` vaut `2026-10-12T23:44`, soit 5 h 24 avant l'application de 05:08.** L'inventaire que le plan a pris en entrée est donc plus vieux que la course du plan.
+
+Cela **ne touche pas mon mandat** : les exclusions ne viennent pas de l'inventaire mais du registre, et la lecture décisive du §10.2 prouve directement l'égalité des ensembles. Mais cela touche **les autres nombres du même fichier** — les 767 fonctions, les 3 254 trous, les familles — qui sont comptés contre un inventaire de la veille au soir. Ce n'est pas à moi d'en juger : **c'est à K11 et à F2**, qui mesurent l'écart du plan de couverture par catégorie. Je le signale comme une observation datée, pas comme un défaut mesuré, parce que je n'ai pas mesuré ce que l'inventaire a changé entre-temps.
+
+### 10.5 Où j'ai cherché
+
+Les deux fichiers sur la tête `13e0d5c48` ; le registre tel que l'arbre le portait au commit d'application `ddf79b160` ; les commits qui ont écrit chacun des deux fichiers ; les tampons des 207 entrées appliquées, un par un ; et les quatorze identifiants du §8.2, cherchés nommément dans `angewendet`. **Je n'ai pas lu** le rapport de K11, ni son compte, ni aucune annonce de résultat. **Je n'ai pas cherché** dans les branches non fusionnées : si une version du registre ou du plan y vit, elle n'entre pas dans ce compte.
