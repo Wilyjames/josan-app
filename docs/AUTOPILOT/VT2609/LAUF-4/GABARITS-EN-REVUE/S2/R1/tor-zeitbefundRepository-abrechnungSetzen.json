@@ -1,0 +1,16 @@
+{
+  "familie": "tor-zeitbefundRepository-abrechnungSetzen",
+  "schirm": "lohnmonat",
+  "braucht": ["person", "ort", "minuten", "kategorie", "text"],
+  "toren": ["zeitbefundRepository.abrechnungSetzen"],
+  "schritte": [
+    { "klick": "[data-anker=\"lm-volet-zeit\"]", "nav": true },
+    { "waehle": "[data-anker=\"ze-filter-person\"]", "text": "$eingabe.person.name" },
+    { "klick": "[data-anker=\"ze-kasten\"]:has(.ze-kasten-tag:has-text(\"${eingabe.ort.d}\")) [data-anker=\"ze-zeile\"]:has(.ze-name:text-is(\"${eingabe.person.name}\")) [data-anker=\"ze-abr-oeffnen\"]", "nav": true },
+    { "fuelle": "[data-anker=\"ze-abr-eingabe-minuten\"]", "wert": "$eingabe.minuten" },
+    { "waehle": "[data-anker=\"ze-abr-eingabe-kategorie\"]", "wert": "$eingabe.kategorie" },
+    { "fuelle": "[data-anker=\"ze-abr-eingabe-text\"]", "wert": "$eingabe.text" },
+    { "klick": "[data-anker=\"ze-abr-speichern\"]" }
+  ],
+  "anmerkung": "App.jsx:16361 (lm-volet-zeit, écran lohnmonat) → Zeiterfassung.jsx:787 ze-filter-person (JosanWahl par nom en clair) réduit à la personne mais laisse tous ses jours (:779-800, pas de filtre par jour) → chaque jour est un .ze-kasten (:848, data-anker=ze-kasten) avec span.ze-kasten-tag=berlinDatum(k.tag) (:850, « 26.11.2026 » ⊃ eingabe.ort.d=« 26.11 », has-text en sous-chaîne) → l'intérieur porte les lignes data-anker=ze-zeile (:996) avec span.ze-name title=z.person.name (:998, text-is pour l'exactitude, plusieurs personnes pouvant partager un segment de nom) → bouton ze-abr-oeffnen (:1492) ouvre le formulaire inline (:1419-1489, ze-abr-form) : GeduldigesFeld ankerName=ze-abr-eingabe-minuten (:1432, rend data-anker sur son input, même convention que mat-menge/kasten-*), JosanWahl data-anker=ze-abr-eingabe-kategorie (:1442), GeduldigesFeld ankerName=ze-abr-eingabe-text (:1451) → bouton ze-abr-speichern (:1482, disabled si formFehler). Catalogue vérifié sans doublon."
+}
