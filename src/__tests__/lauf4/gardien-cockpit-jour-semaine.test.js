@@ -1,34 +1,34 @@
 // ============================================================
 //  LAUF 4 · GARDIEN ④ (LESER-DES-PLANS.jsonl) — LE JOUR DE SEMAINE DU
-//  COCKPIT N'A AUCUN GARDIEN : CE BANC EN EST UN, SELON LE MODÈLE DE K14
-//  (src/__tests__/lauf4/befunde-07-morgenfenster-der-woche.test.js), qui
-//  nomme déjà cette porte dans son propre en-tête (§ « CE QUE LE CORRECTIF
-//  NE TOUCHE PAS ») sans la prouver : ce banc le fait.
+//  COCKPIT (src/legacy/App.jsx, fonction Cockpit).
 //
-//  LA MÉCANIQUE (src/legacy/App.jsx, fonction Cockpit) :
-//    const now = today0();
-//    const tag = week ? Math.floor((now - revDate(week.monday)) / 86400000) : null;
-//  `tag` décide quelle colonne (0=lundi…6=dimanche) le Cockpit montre comme
-//  « aujourd'hui ». Le lot K12 (8a812b0ef) a corrigé `weekIndexForDate`
-//  (QUELLE semaine), jamais cette ligne (QUEL jour DANS la semaine) : les
-//  deux portes lisent le même `week.monday`, par deux calculs différents.
+//  13.10.2026 — LOI MISE À JOUR (Quittance a mesuré ce gardien rouge sur sa
+//  propre loi périmée, pas sur une régression de l'app). Le lot 10
+//  (069a8fb63, « la semaine du jour en jours de Berlin », annexe n°101
+//  paire 3) a remplacé la ligne que ce gardien surveillait :
+//    AVANT : const tag = week ? Math.floor((now - revDate(week.monday)) / 86400000) : null;
+//    APRÈS : const tag = week ? berlinTageDiff(week.monday, now) : null;
+//  Ce n'est pas une régression à chasser : c'est le MÊME défaut que ce
+//  gardien nommait (le décalage qui se retranche au lieu de s'absorber,
+//  LESER-DES-PLANS.jsonl) corrigé par le bon moyen. Une loi écrite en
+//  arithmétique de dates dérive ; une loi écrite en jours calendaires de
+//  Berlin (berlinTageDiff, src/lib/dates.js:219, lit un fuseau FIXE par
+//  Intl.DateTimeFormat, jamais l'horloge ou le fuseau du poste qui joue le
+//  banc) ne dérive plus. Ce gardien surveille donc désormais la forme
+//  CORRIGÉE, et PROUVE qu'elle tient dans les deux cas qui faisaient
+//  rougir l'ancienne (week.monday en instant, et en date seule) — sans
+//  plus dépendre du décalage du poste qui joue ce banc.
 //
-//  LE DÉFAUT, DÉRIVÉ DE LA SOURCE, PAS SUPPOSÉ. Quand `week.monday` est une
-//  date SEULE (forme des gabarits et des semis, jamais de `packWeek`), elle
-//  se lit en UTC (`revDate("2026-11-23")` vaut minuit UTC) alors que `now`
-//  vaut minuit LOCAL : au décalage du poste près, `now − revDate(monday)`
-//  est NÉGATIF le lundi matin. `Math.floor` d'un négatif va vers moins
-//  l'infini, pas vers zéro : le lundi rend tag=-1, et ce -1 ne se rattrape
-//  JAMAIS — chaque jour suivant n'avance que d'un jour plein, donc toute la
-//  semaine reste décalée d'UN jour EN RETARD (mardi croit être lundi, etc).
-//  C'est « le décalage qui se retranche au lieu de s'absorber dans un
-//  plancher » (LESER-DES-PLANS.jsonl).
+//  TITRE CORRIGÉ DANS LE MÊME GESTE : le fichier a déménagé vers
+//  `src/legacy/App.jsx` depuis la racine ; ce banc a toujours lu le bon
+//  chemin (ligne du SRC ci-dessous), mais son titre disait le nom court
+//  « App.jsx » — Quittance a d'abord cru lire un fichier disparu. Un titre
+//  dit ce que le banc LIT.
 //
 //  CE QUE CE BANC NE JUGE PAS À L'AVEUGLE. Il lit la forme VRAIE de la
-//  ligne dans App.jsx et énonce la loi de CETTE forme ; si elle change
-//  (par exemple un `Math.max(tag,0)` ajouté), la dernière clause fait
-//  tomber le banc. Aucune heure de Berlin en dur : le décalage du poste
-//  est lu depuis `getTimezoneOffset()`, jamais écrit en clair.
+//  ligne dans src/legacy/App.jsx et énonce la loi de CETTE forme ; si elle
+//  change encore, la première clause fait tomber le banc au lieu de
+//  mesurer en silence un code qu'il ne reconnaît plus.
 //
 //  Pur JS (la formule isolée, pas le composant React), aucune base.
 // ============================================================
@@ -36,7 +36,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { isoDay, revDate } from "../../lib/dates.js";
+import { isoDay, berlinTageDiff } from "../../lib/dates.js";
 
 const SRC = fs.readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 const LIGNE = (() => {
@@ -44,14 +44,13 @@ const LIGNE = (() => {
   const j = SRC.indexOf("const E=week?weekEinsaetze", i);
   return SRC.slice(i, j > i ? j : undefined);
 })();
-const GESTALT = /Math\.floor\(\s*\(\s*now\s*-\s*revDate\(\s*week\.monday\s*\)\s*\)\s*\/\s*86400000\s*\)/.test(LIGNE)
-  ? "soustraction_sans_plancher" : "inconnu";
+const GESTALT = /berlinTageDiff\(\s*week\.monday\s*,\s*now\s*\)/.test(LIGNE)
+  ? "berlin_tage_diff" : "inconnu";
 
 /** La formule isolée de la ligne mesurée, exécutée telle quelle — on ne la
  *  recopie pas à côté, on en prouve le résultat réel sur les deux formes de
  *  `week.monday`. */
-const tagDuCockpit = (now, monday) => Math.floor((now - revDate(monday)) / 86400000);
-const versatzMinuten = (d) => -d.getTimezoneOffset();
+const tagDuCockpit = (now, monday) => berlinTageDiff(monday, now);
 
 const LUNDIS = [
   ["un lundi d'été", [2026, 9, 19]],   // mois 0-indexé : octobre
@@ -59,42 +58,32 @@ const LUNDIS = [
 ];
 const lokal = (j, m, t, h = 0, min = 0) => new Date(j, m, t, h, min, 0, 0);
 
-describe("LAUF 4 · gardien ④ · le jour de semaine du Cockpit (App.jsx, non touché par 8a812b0ef)", () => {
-  it("forme connue : now − revDate(week.monday), sans plancher, divisé par un jour", () => {
-    expect(GESTALT, `forme non reconnue :\n${LIGNE.slice(0, 500)}`).toBe("soustraction_sans_plancher");
+describe("LAUF 4 · gardien ④ · le jour de semaine du Cockpit (src/legacy/App.jsx, corrigé par le lot 10, 069a8fb63)", () => {
+  it("forme connue : berlinTageDiff(week.monday, now), jours calendaires de Berlin", () => {
+    expect(GESTALT, `forme non reconnue :\n${LIGNE.slice(0, 500)}`).toBe("berlin_tage_diff");
   });
 
   for (const [nom, [j, m, t]] of LUNDIS) {
-    it(`${nom} : week.monday en INSTANT (packWeek) — le lundi rend bien tag=0`, () => {
+    it(`${nom} : week.monday en INSTANT (packWeek) — le lundi rend tag=0`, () => {
       const mondayInstant = lokal(j, m, t).toISOString();
       const now = lokal(j, m, t); // minuit local, le lundi même
       expect(tagDuCockpit(now, mondayInstant)).toBe(0);
     });
 
-    it(`${nom} : week.monday en DATE SEULE (gabarits/semis) — le lundi rend tag=-1, jamais 0`, () => {
+    it(`${nom} : week.monday en DATE SEULE (gabarits/semis) — LE DÉFAUT NOMMÉ NE REVIENT PLUS : le lundi rend tag=0, jamais -1`, () => {
       const mondayDateSeule = isoDay(lokal(j, m, t));
       const now = lokal(j, m, t);
-      const versatz = versatzMinuten(now);
-      // UTC minuit − local minuit = le décalage du poste, en avance : la
-      // soustraction est donc négative dès que ce poste est à l'est de
-      // Greenwich (le cas de Berlin, été comme hiver).
-      expect(tagDuCockpit(now, mondayDateSeule)).toBe(versatz > 0 ? -1 : 0);
+      // L'ancienne loi dépendait du décalage du poste qui joue ce banc
+      // (getTimezoneOffset()) ; berlinTageDiff lit un fuseau FIXE, donc ce
+      // test tient quel que soit le fuseau de la machine qui l'exécute.
+      expect(tagDuCockpit(now, mondayDateSeule)).toBe(0);
     });
 
-    it(`${nom} : week.monday en DATE SEULE — LE DÉFAUT NOMMÉ : toute la semaine reste en retard d'un jour, jamais rattrapé`, () => {
+    it(`${nom} : week.monday en DATE SEULE — toute la semaine porte le bon jour, plus aucun retard`, () => {
       const mondayDateSeule = isoDay(lokal(j, m, t));
-      const versatz = versatzMinuten(lokal(j, m, t));
-      if (versatz <= 0) return; // le banc ne juge que le cas mesuré (poste à l'est de Greenwich)
-      const attendu = [-1, 0, 1, 2, 3, 4, 5]; // lundi..dimanche, tous en retard d'UN jour
+      const attendu = [0, 1, 2, 3, 4, 5, 6]; // lundi..dimanche, tous au bon jour
       const obtenu = [0, 1, 2, 3, 4, 5, 6].map((d) => tagDuCockpit(lokal(j, m, t + d), mondayDateSeule));
-      expect(obtenu, "le décalage se retranche une seule fois puis ne bouge plus : il ne s'aggrave pas, mais ne se corrige jamais").toEqual(attendu);
+      expect(obtenu, "le défaut du 12.10 (la semaine en retard d'un jour) ne se reproduit plus").toEqual(attendu);
     });
   }
-
-  it("ce que le lot K12 (8a812b0ef) corrige est une AUTRE porte : weekIndexForDate, jamais cette ligne", () => {
-    // Nommé pour mémoire, pas mesuré ici (constat ⑦ le mesure déjà) : cette
-    // ligne lit `week.monday` DANS la semaine que weekIndexForDate a déjà
-    // choisie, par un calcul qui ne partage aucun code avec lui.
-    expect(LIGNE).not.toMatch(/berlinTag/);
-  });
 });
