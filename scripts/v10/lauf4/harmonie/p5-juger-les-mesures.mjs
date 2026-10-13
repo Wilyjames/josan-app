@@ -48,10 +48,20 @@ export function juger(donnees, registreBrut) {
 
   // ---- LA PROVENANCE, une fois pour la passe ----
   const p = (donnees.porte_3 || {}).paquet_servi;
-  if (!p) {
-    dit("NON_VERIFIABLE", "(la passe)", "PROVENANCE_ABSENTE",
-      "aucun bloc paquet_servi : ni comment le serveur a ete lance, ni le marqueur releve avant la mesure",
-      "rejouer avec la garde de provenance (elle l ecrit d office) ; sans elle, les 42 lignes sont non verifiables, quelles qu elles soient");
+  // LA PROVENANCE PEUT VIVRE AILLEURS QUE DANS MON BLOC, et crier son absence
+  // sans l'y avoir cherchée serait la même faute une quatrième fois : les cinq
+  // lignes du train 4 portent la leur DANS leur dossier `beweis` (arbre joué,
+  // socle de référence, rapport). Une provenance par ligne est recevable.
+  const dejaMesurees = (donnees.schirme || []).filter((s) => s.ouverture && s.ouverture.mesuree_a_l_ecran);
+  const parLigne = dejaMesurees.length > 0 && dejaMesurees.every((s) => s.ouverture.beweis && s.ouverture.beweis.arbre_joue);
+  if (!p && parLigne) {
+    dit("INFO", "(la passe)", "PROVENANCE_PAR_LIGNE",
+      `aucun bloc paquet_servi, mais les ${dejaMesurees.length} lignes mesurees portent chacune leur provenance dans leur dossier beweis (arbre joue, socle, rapport)`,
+      "recevable : une provenance par ligne vaut une provenance de passe. Une passe jouee par mon verificateur ecrira le bloc d office.");
+  } else if (!p) {
+    dit(dejaMesurees.length ? "NON_VERIFIABLE" : "INFO", "(la passe)", dejaMesurees.length ? "PROVENANCE_ABSENTE" : "PASSE_PAS_ENCORE_JOUEE",
+      dejaMesurees.length ? "aucun bloc paquet_servi, et les lignes mesurees ne portent pas non plus leur provenance" : "aucun bloc paquet_servi, et aucune ligne mesuree : la passe n a pas encore eu lieu",
+      dejaMesurees.length ? "rejouer avec la garde de provenance (elle l ecrit d office) ; sans elle, ces lignes sont non verifiables, quelles qu elles soient" : "rien a corriger : c est l etat attendu avant la passe");
   } else {
     if (!p.serveur_lance_comment) dit("NON_VERIFIABLE", "(la passe)", "SERVEUR_NON_DIT", "le bloc ne dit pas comment le serveur a ete lance", "passer --serveur \"<...>\" ; un preview_start par NOM sert l arbre principal");
     const m = p.marqueurs_releves_avant_la_mesure || {};
@@ -108,7 +118,23 @@ export function juger(donnees, registreBrut) {
     }
 
     if (!o.mesuree_a_l_ecran) {
-      if (!o.cause_si_echec) dit("NON_VERIFIABLE", s.id, "ECHEC_SANS_CAUSE", "non mesuree, et aucune cause nommee", "nommer la cause : semaine vide, hote hors menu, voile, Wird geladen, ancre absente du DOM — « echec » seul n apprend rien");
+      // NE PAS PRENDRE L'ABSENCE D'UNE MESURE POUR UNE MESURE RATÉE.
+      //
+      // Mon juge rendait 36 « ECHEC_SANS_CAUSE » sur des lignes que personne
+      // n'avait jouées : du bruit qui aurait enterré les vrais constats. Une
+      // ligne jamais jouée n'est pas un échec sans cause, c'est une ligne PAS
+      // ENCORE MESURÉE — et c'est l'état ATTENDU avant la passe. C'est la
+      // troisième fois que la même famille me prend : un outil qui prend
+      // l'absence de SA forme, ou de la donnée, pour l'absence de la chose.
+      const aEteJouee = Array.isArray(o.preuve) || o.beweis || o.cause_si_echec;
+      const abstention = o.porte_non_mecanisable || o.ecrit_au_montage;
+      if (abstention) {
+        dit("INFO", s.id, "ABSTENTION_NOMMEE", String(abstention.quoi || "").slice(0, 150), "rien a corriger : l abstention EST la mesure juste. Une porte qui n est pas un clic — une donnee, une touche, une phrase, un appel — reste injouable SANS ETRE CASSEE.");
+      } else if (!aEteJouee) {
+        dit("INFO", s.id, "PAS_ENCORE_MESUREE", "aucune passe ne l a jouee : ni preuve, ni dossier, ni cause", "rien a corriger : c est l etat attendu avant la passe" + (o.departage_a_faire ? ". Et son slot de departage est pret : deux hypotheses et ce que la mesure devrait montrer." : ""));
+      } else if (!o.cause_si_echec) {
+        dit("NON_VERIFIABLE", s.id, "ECHEC_SANS_CAUSE", "jouee, echouee, et AUCUNE cause nommee", "nommer la cause : semaine vide, hote hors menu, voile, « Wird geladen », ancre absente du DOM — « echec » seul n apprend rien");
+      }
       continue;
     }
 
@@ -214,12 +240,15 @@ function controle() {
     { nom: "un PAS qui change l adresse (la regle meme)", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], geste_juge: "bon.tor", acte_de_navigation: { oui: false, pourquoi: "geste ordinaire" }, adresse_changee: true, pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => !r.constats.some((c) => c.gravite === "DIVERGENT"), attendu: "AUCUN divergent : l adresse est un effet, pas la forme" },
     { nom: "l ecran qui ECRIT AU MONTAGE, joue sans motif", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("kontrolle-vorbereiten", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", preuve: [] })] }, veut: (r) => r.constats.some((c) => c.code === "ECRIT_AU_MONTAGE_JOUE"), attendu: "ECRIT_AU_MONTAGE_JOUE" },
     { nom: "bilanz prouve sans ses ancres propres", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bilanz-listen", { mesuree_a_l_ecran: true, forme: "OUVERTE_A_L_ARRIVEE", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERTE_A_L_ARRIVEE", ancres_propres_avant: ["bilanz.tor"], nouvelles: [], pas: [] }] })] }, veut: (r) => r.constats.some((c) => c.code === "BILANZ_SANS_SES_ANCRES"), attendu: "BILANZ_SANS_SES_ANCRES (le registre a raison : c est le PROFIL qu il faut regarder)" },
-    { nom: "une passe SANS provenance", d: { porte_3: {}, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "PROVENANCE_ABSENTE" && c.gravite === "NON_VERIFIABLE"), attendu: "PROVENANCE_ABSENTE, et NON_VERIFIABLE et non DIVERGENT" },
+    { nom: "une ligne MESUREE sans aucune provenance", d: { porte_3: {}, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "PROVENANCE_ABSENTE" && c.gravite === "NON_VERIFIABLE"), attendu: "PROVENANCE_ABSENTE, et NON_VERIFIABLE et non DIVERGENT" },
+    { nom: "une passe qui n a PAS encore eu lieu", d: { porte_3: {}, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "PASSE_PAS_ENCORE_JOUEE" && c.gravite === "INFO") && !r.constats.some((c) => c.gravite === "NON_VERIFIABLE"), attendu: "PASSE_PAS_ENCORE_JOUEE en INFO : rien ne manque, rien n a eu lieu" },
     { nom: "une passe qui ne nomme pas son hash JOUE", d: { porte_3: { paquet_servi: { ...provenanceOk, hash_joue: null } }, schirme: [] }, veut: (r) => r.constats.some((c) => c.code === "HASH_JOUE_ABSENT"), attendu: "HASH_JOUE_ABSENT" },
     // LA DESCENTE NE DOIT PAS ECHAPPER AU CRIBLE : le clic a porte sur
     // `descendu_vers`, pas sur `anker`.
     { nom: "une DESCENTE vers un bouton d execution", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: true, forme: "OUVERT_PAR_LE_PAS", porte_qui_ouvre: 1, preuve: [{ forme: "OUVERT_PAR_LE_PAS", nouvelles: ["bon.panneau"], pas: [{ anker: "bon.tor", descendu_vers: "bon.tor-senden", fait: true }] }] })] }, veut: (r) => r.constats.some((c) => c.code === "VERBE_EXECUTION_CLIQUE"), attendu: "VERBE_EXECUTION_CLIQUE malgre la descente" },
-    { nom: "un echec SANS cause nommee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false })] }, veut: (r) => r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "ECHEC_SANS_CAUSE" },
+    { nom: "une ligne JAMAIS jouee", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false })] }, veut: (r) => r.constats.some((c) => c.code === "PAS_ENCORE_MESUREE" && c.gravite === "INFO") && !r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "PAS_ENCORE_MESUREE en INFO, et surtout PAS un echec" },
+    { nom: "une ABSTENTION nommee (porte qui n est pas un clic)", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false, porte_non_mecanisable: { quoi: "cet ecran s ouvre par une TOUCHE" } })] }, veut: (r) => r.constats.some((c) => c.code === "ABSTENTION_NOMMEE" && c.gravite === "INFO") && !r.constats.some((c) => c.gravite === "NON_VERIFIABLE" && c.id === "bon-ecran"), attendu: "ABSTENTION_NOMMEE en INFO" },
+    { nom: "un echec SANS cause, mais JOUE", d: { porte_3: { paquet_servi: provenanceOk }, schirme: [ligne("bon-ecran", { mesuree_a_l_ecran: false, preuve: [{ forme: "RIEN", pas: [] }] })] }, veut: (r) => r.constats.some((c) => c.code === "ECHEC_SANS_CAUSE"), attendu: "ECHEC_SANS_CAUSE" },
   ];
   console.log(`### AUTOCONTROLE DU JUGE · ${cas.length} cas fabriques\n`);
   let fautes = 0, joues = 0;
