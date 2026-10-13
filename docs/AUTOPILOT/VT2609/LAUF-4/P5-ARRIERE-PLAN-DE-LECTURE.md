@@ -1251,6 +1251,31 @@ question qu'on cesse de pouvoir poser n'est pas une question résolue. C'est la
 jumelle de la loi de la section F sur les faux négatifs : les deux disent qu'un
 dossier doit porter ce qu'il ne sait pas.
 
+**UNE MESURE QUI TOMBE DANS UN SLOT PRÉPARÉ CONCLUT ; UNE MESURE QU'ON INTERPRÈTE
+APRÈS COUP SE DISCUTE.** Pratique d'une fenêtre voisine, reprise ici parce
+qu'elle est la parade la moins chère à toutes les lois de cette section. Avant de
+lancer une mesure dont le résultat doit TRANCHER, on écrit les DEUX hypothèses
+et **ce que la mesure devrait montrer dans chacune**. Sa forme, sur cinq cas où
+le code ne départageait pas : « au moins une ancre propre à l'arrivée nue → la
+chaîne est juste, l'écran s'ouvre, l'échec vient d'ailleurs ; aucune → il manque
+un pas, à chercher dans le code », avec l'hôte, le profil et les ancres à relever
+nommés d'avance. Un relevé écrit APRÈS la mesure se plie à ce qu'on espérait ; un
+relevé écrit AVANT force le chiffre à dire oui ou non. C'est aussi ce qui rend un
+« je ne sais pas » publiable : le slot vide se voit.
+
+**ET LE MÊME RÉFLEXE DANS UN BANC : UN BANC DE CONTRAT IMPORTE LE JUGE AU LIEU DE
+RECOPIER SA RÈGLE.** Conséquence directe de la loi des deux têtes. Un banc qui
+écrit « le gabarit passe » en dur devient faux dès qu'une branche change de
+sémantique ; un banc qui calcule
+`const GABARIT_EST_JOKER = motifPasst("Kollision: {key}", "Kollision: state:material")`
+à l'exécution, puis affirme ce qui est vrai des DEUX côtés, LIT la maison au lieu
+de la présumer. Sa variante pour une règle qui voyage en patch : importer le
+module en bloc, garder un drapeau « la règle est-elle présente ici », et se
+déclarer SAUTÉ là où elle ne l'est pas, au lieu de rougir chez son livreur ou de
+se taire chez son destinataire. Deux fenêtres ont écrit ce banc le même jour, au
+préambule identique à l'octet, l'une défensive et l'autre directe : la directe
+gagne une fois la règle posée, et le garde défensif n'a plus d'objet.
+
 ## I. La carte des instruments
 
 Tout relevé dit par quel INSTRUMENT il a été obtenu, et dans lequel des trois
