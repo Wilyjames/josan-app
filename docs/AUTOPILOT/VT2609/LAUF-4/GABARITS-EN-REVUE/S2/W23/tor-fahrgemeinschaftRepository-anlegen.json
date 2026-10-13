@@ -1,0 +1,18 @@
+{
+  "familie": "tor-fahrgemeinschaftRepository-anlegen",
+  "schirm": "fahrgemeinschaft",
+  "braucht": ["baustelle", "fahrerId", "fahrzeugId", "plaetze", "abfahrtZeit", "abfahrtOrt", "zielOrt"],
+  "toren": ["fahrgemeinschaftRepository.anlegen"],
+  "schritte": [
+    { "warte": ".uk-karte:has-text(\"Neue Fahrt\")" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") input[list=\"fg-baustellen\"]", "wert": "$eingabe.baustelle" },
+    { "waehle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Fahrer\") .jw-knopf", "wert": "$eingabe.fahrerId" },
+    { "waehle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Fahrzeug\") .jw-knopf", "wert": "$eingabe.fahrzeugId" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Plätze\") input", "wert": "$eingabe.plaetze" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Abfahrt\") input", "wert": "$eingabe.abfahrtZeit" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") label:text-is(\"Abfahrtsort\") input", "wert": "$eingabe.abfahrtOrt" },
+    { "fuelle": ".uk-karte:has-text(\"Neue Fahrt\") label:has-text(\"Ziel-Adresse\") input", "wert": "$eingabe.zielOrt" },
+    { "klick": ".uk-karte:has-text(\"Neue Fahrt\") button:has-text(\"Anlegen\")" }
+  ],
+  "anmerkung": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:512-571 : carte .uk-karte dont l'en-tête dit « + Neue Fahrt · {datum} » (:513) — aucun data-anker sur les champs (vérifié par grep), d'où des sélecteurs scopés par le texte de la carte puis par le libellé EXACT de chaque label (:text-is, supporté par _outils/ancres.mjs et par la règle 1 pour distinguer « Abfahrt » (:552-553) de « Abfahrtsort » (:555-556), deux labels dont l'un est préfixe littéral de l'autre). input[list=\"fg-baustellen\"] (:518-519, attribut unique). JosanWahl Fahrer (:521-525) et Fahrzeug (:526-544) sans ancre, visées par .jw-knopf scopé au label exact. Bouton :570 (.btn-prim.fp-einst-btn, texte « Anlegen ») → anlegen() (:213-247) → fahrgemeinschaftRepository.anlegen({...form, datum, fahrerName:maName(form.fahrerId), fahrzeuge, fuehrerscheine, ...recht}, akteur). `datum` vient d'un état d'écran séparé (affiché dans l'en-tête de la carte), jamais d'un champ du formulaire — aucun pas ne le lit, braucht n'en porte donc pas. `fahrerName`, `fahrzeuge`, `fuehrerscheine` sont calculés par l'écran, pas lus de eingabe. DOUTE : je n'ai pas vérifié que form.fahrerId (un id) doive matcher value={m.id} de la JosanWahl Fahrer via wert plutôt que text=m.name ; j'ai choisi wert=$eingabe.fahrerId car l'option a value={m.id}."
+}
