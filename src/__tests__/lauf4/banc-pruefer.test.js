@@ -243,6 +243,30 @@ describe("LAUF 4 · exécuteurs · les portes fautives", () => {
   //  Ces trois témoins tiennent le SILENCE, et les trois d'avant (④, ⑤, ⑩)
   //  tiennent la PAROLE : un contrôle qui ne sait que se taire ne vaut pas
   //  mieux qu'un contrôle qui ne sait que crier.
+  // ------------------------------------------------------------
+  //  LA PORTE S'APPELLE À L'HORLOGE DU GESTE (13.10.2026)
+  // ------------------------------------------------------------
+  //  Faux verdicts de MON banc : j'avançais l'horloge au mois suivant pour
+  //  pouvoir ÉCRIRE la clôture, puis j'appelais la porte sans l'avoir
+  //  restaurée. Une porte qui lit l'horloge AMBIANTE était donc interrogée sur
+  //  un mois JAMAIS CLOS, et répondait honnêtement — le lecteur de verrou
+  //  n'avait jamais menti. Avancer l'horloge sert à écrire la clôture, pas à
+  //  jouer le geste.
+  //
+  //  Ce témoin tient la correction par la porte d'essai `nachUmgebungsUhr`,
+  //  qui lit l'horloge ambiante comme les portes réelles et qui est JUSTE :
+  //  elle refuse quand le mois courant est clos. Si le banc l'appelait encore
+  //  à l'horloge avancée, elle écrirait, et le contrôle rendrait un faux
+  //  verdict « le mois clos laisse écrire ».
+  it("⑥b CLOSED MONTH : une porte qui lit l'horloge ambiante est appelée à l'heure du GESTE", async () => {
+    const { k } = await essai("uhr", "laxRepository.nachUmgebungsUhr", "CLOSED MONTH");
+    // La porte refuse pour le mois du geste : le verrou est éprouvé, donc vert.
+    expect(k.verdict, k.motif).toBe("PASS");
+    expect(k.motif).toMatch(/refus/);
+    expect(k.motif).toMatch(/abgeschlossen/);
+    expect(k.mesure.monat).toBe("2026-11");
+  }, 60000);
+
   it("⑦b STALE VERSION/CAS : sans première écriture, il n'y a pas de collision à éprouver", async () => {
     const { k } = await essai("stale-refus", "laxRepository.refusChamp", "STALE VERSION/CAS");
     expect(k.verdict).toBe("NICHT_SPIELBAR");
