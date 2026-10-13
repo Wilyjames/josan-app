@@ -344,3 +344,54 @@ Diffusés le 13.10 par la coordinatrice adjointe, mesurés sur `lauf4-p5-arriere
 1. **Le marqueur de ce qui est servi.** `manifestPruefen` vérifiait la copie sur le disque, et rien ne vérifiait ce que le serveur répond : un Vite oublié sur le port, une copie d'avant ou un serveur lancé depuis un autre arbre auraient été mesurés sans un mot. `serviertePruefen` confronte le **sha256 du morceau d'entrée tel qu'il est servi** au manifeste, et le joueur le fait **avant d'ouvrir un navigateur** ; sinon il refuse de démarrer, en nommant les deux empreintes. Comme la copie est figée, ce marqueur est plus fort que des occurrences de mots : il ne laisse passer aucun octet d'écart. Banc : `ecran-kopie` ⑦, six cas (le bon, un autre arbre, un 404, un refus de connexion, un manifeste sans entrée, un manifeste sans sha).
 2. **Le premier chargement se paie avant la montre.** 90 s était un pari écrit comme tel dans le code ; la fenêtre Plugin a mesuré **110 s**. Son terrain n'est pas le mien — un Vite à froid compile à la demande, un build servi depuis le disque non — mais le coût d'un budget trop large n'est qu'un échec plus lent, celui d'un budget trop court un rouge qui ne parle de rien. Le budget du premier chargement est donc à part (`--erste-ms`, 180 000 par défaut).
 
+
+## 10. La loi des commandes sans question : calculée, pas apprise
+
+Demandée par la coordination le 13.10, dans ces termes : « une recette qui JOUE une commande dont `braucht` est nul doit DÉCLARER l'écriture attendue, parce que c'est un geste et non un constat », et « la coordination a donc adopté une liste noire par COMPORTEMENT à côté de celle par verbe, et c'est `braucht` nul qui la définit. Ton juge peut la calculer, il n'a pas à l'apprendre par cœur. »
+
+**Le mécanisme, relu à la source avant d'écrire une ligne.** `src/modules/todo/aufgabe.js:390-397` déclare six commandes, chacune avec son `anker` et son `braucht`. `src/modules/todo/components/AufgabePanel.jsx:248-260` en tire tout :
+
+```js
+const offenbar = !!b.braucht;
+const gesperrt = !offenbar && !!grund;
+...
+if (offenbar) { setOffen(offen === b.id ? "" : b.id); setEingabe(""); return; }
+onBefehl(b, "");
+```
+
+Avec `braucht` nul, le premier clic appelle la porte : pas de champ, pas de « Bestätigen », rien à annuler. Les deux concernées sont `starten` (`in_arbeit`) et `pruefen` (`geprueft`), et rien à l'écran ne les distingue de leurs quatre sœurs.
+
+**Le trou que la liste par verbe laissait, mesuré.** `istAktAnker("aufgabe-panel-starten")` rend **vrai** (`starten` est l'un des dix-huit), `istAktAnker("aufgabe-panel-pruefen")` rend **faux**. Et `pruefen` n'a rien à faire dans une liste de verbes qui agissent : « prüfen » veut dire constater dans la moitié de la maison. C'est bien le comportement qui décide, pas le mot.
+
+**Ce qui est posé** (`scripts/v10/lauf4/ecran/befehle.mjs`, banc `ecran-befehle`, dix épreuves) :
+
+1. **la loi négative** : `voletOeffnen` refuse de cliquer une telle ancre, au même rang qu'un verbe qui agit, et le refus nomme le motif. Aucune ancre de volet du registre de l'app n'en est une aujourd'hui (mesuré : 0 sur `schirme-nach-abbildung.json`), donc la garde ne change rien aujourd'hui et couvre demain ;
+2. **la loi positive** : un geste qui joue une telle commande sans nommer sa porte (`tor` nul) est refusé par le juge, avec la phrase qui dit quoi écrire ;
+3. **le `nav` menteur**, qui est le cas le plus grave et que personne n'avait nommé : `schreibt()` tient un clic marqué `nav` pour une navigation, donc le **jeu à blanc le joue**. Sur une commande sans question, ce serait une écriture pendant une répétition qui ne doit rien toucher. Deux défenses : `schreibt()` tient désormais ce clic pour une écriture (la base est protégée même si un geste passe), et le juge refuse le geste (le Drehbuch se fait corriger au lieu d'être rattrapé en silence) ;
+4. **la déclaration au BEWEIS** pour l'essai interdit qui VISE une telle commande. Celui-là est légitime, c'est tout le sujet de l'essai, mais il n'est pas annulable : si l'app laisse passer, l'écriture part au premier clic. Le BEWEIS le dit.
+
+**La liste se calcule.** `befehle.mjs` lit la table que l'app exporte, pas une copie : une septième commande à `braucht` nul y entrerait le jour de son commit, sans qu'on touche à mon code. Deux relevés tiennent la ligne : `mechanismusMessen` relit les trois lignes de l'écran qui fondent la loi (si l'app ouvrait désormais une confirmation, un banc rougit et le dit, au lieu de laisser la loi s'appliquer à une app qui ne la porte plus) ; `tabellenMessen` relève dans `src/` toute table de la forme `{ anker, braucht }`, aujourd'hui **une seule**, six lignes, toutes dans `aufgabe.js`.
+
+**Ce que la loi trouve aujourd'hui : rien.** Sur les 7 279 gestes du Drehbuch, **7** jouent une commande sans question, tous `aufgabe-panel-pruefen`, tous avec `tor: "koordinationRepository.todoStatus"`, aucun marqué `nav`, aucun sans porte. **2** essais interdits la visent (`aufgabe-pruefen-versuch` du 10.12, `aufgabe-pruefen-refus` du 15.12). Le juge ne gagne ni ne perd un geste : 7 279, 2 751 jouables, 0 à blanc seulement, 3 121 à reprendre, 0 faute de schéma, comme avant. La loi garde, elle ne corrige pas.
+
+**Et un fait rassurant, mesuré en chemin** : `gesperrt = !offenbar && !!grund` ne grise QUE les commandes sans question. Pour elles, l'app refuse donc **avant** le clic : `urteil` appelle `aufgabeStatusFehler`, qui rend « Nur wer die Aufgabe gegeben hat, kann sie prüfen » dès que la rôle est connue et n'a pas le droit (`src/modules/todo/aufgabe.js:259-264`), et un `grund` non vide grise le bouton. Les deux essais interdits ci-dessus doivent donc voir un bouton grisé, c'est-à-dire un refus sans un seul octet envoyé, et c'est exactement le verdict que `verbotSpielen` rend sans cliquer. Les quatre sœurs, elles, ne sont jamais grisées : leur refus tombe sur « Bestätigen ». Les deux moitiés de l'écran sont cohérentes entre elles.
+
+Ce qui reste vrai malgré ce fait, et pourquoi la déclaration au BEWEIS n'est pas décorative : si cette garde de rôle **manquait** (c'est précisément ce que l'essai interdit cherche), le bouton serait actif, `verbotSpielen` le cliquerait, et l'écriture partirait au premier clic sans dialogue à annuler. Sur une des quatre sœurs, la même fuite s'arrêterait au champ ouvert. C'est la seule différence, et elle se joue sur un clic.
+
+## 11. Un état écrit en phrase : 955 lecteurs que je compte sans les juger
+
+Trouvé en mesurant le § 10, et ce n'est pas une petite affaire.
+
+Les trois lecteurs de `aufgabe-panel-pruefen` attendent l'état « erledigt, zu prüfen ». Hors du vocabulaire déclaré des états (quatorze mots : `disabled`, `deaktiviert`, `enabled`, `aktiv`, `selected`, `checked`, `pressed`, `expanded`, leurs quatre négations, `sichtbar`, `visible`), `zustandPasst` retombe sur son dernier barreau : il faut que la valeur attendue soit **contenue** dans le `status`, une classe, le libellé ou le `title` de l'élément. Un mot y arrive (« geprüft » est dans la pastille `aufgabe-panel-status`) ; une phrase presque jamais, et ce bouton-là porte « Prüfen » pour libellé, `btn-ghost` pour classe, et un `title` vide quand il n'est pas grisé. L'app n'écrit « erledigt » que dans la pastille, sous une **autre** ancre (vérifié : `statusInfo("erledigt").label` vaut `erledigt`, et la chaîne « erledigt, zu prüfen » n'existe nulle part dans l'app).
+
+**La mesure, sur tout le Drehbuch** : 2 667 `zustand` déclarés, dont **0** du vocabulaire, **1 524** d'un seul mot, **1 143** de plusieurs mots. Sur ces 1 143, 188 sont portés par des gestes déjà écartés avec leur motif (`ecran.spielbar: false`) et aucun n'est hors fenêtre : le juge en marche donc **955**, et 1 143 − 188 = 955 se vérifie dans le banc.
+
+**Ce que je fais, et ce que je ne fais pas.** Je ne peux pas savoir sans écran si la phrase se trouve quelque part dans la page, et réécrire 955 lecteurs dans les fichiers d'autres lots n'est pas ma décision. Le juge les **compte** donc, à côté des gestes dont les ancres ne sont pas confrontées, et ne les déclare ni verts ni rouges :
+
+```
+955 lecteur(s) dont le zustand est une PHRASE : hors du vocabulaire déclaré,
+l'état attendu doit être contenu dans le status, une classe, le libellé ou le
+title de l'élément ; cela se mesure à l'écran, pas ici
+```
+
+Trois issues possibles, et c'est à la coordination de choisir : (a) `zustandPasst` cherche aussi la phrase dans le **texte visible** de l'élément et de ses enfants, ce qui en sauverait une partie et se mesure en une soirée sur la copie figée ; (b) ce qui est une valeur attendue passe dans `wert`, qui est déjà fait pour ça, et `zustand` redevient un état ; (c) on laisse tel quel, et on accepte que ces lectures tombent à l'écran avec « ancre présente, état non conforme ». Je ne câble aucune des trois sans un mot écrit : la première change la sémantique d'un relevé, les deux autres touchent 955 lignes qui ne sont pas de mon lot.

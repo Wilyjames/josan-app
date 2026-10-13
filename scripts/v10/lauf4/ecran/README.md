@@ -202,6 +202,27 @@ Mesuré par M3 le 13.10 : `plan.import-vorschau` **est** le `div.modal-bg` (`App
 
 **Et un verbe qui agit n'ouvre rien.** Le registre donne les ancres d'un volet, et l'une d'elles peut être un bouton d'exécution : `voletOeffnen` refuse de cliquer une ancre dont le dernier segment est l'un des dix-huit verbes que M3 refuse au clic (`AKT_VERBEN` : `ja`, `nein`, `ausfuehren`, `senden`, `speichern`, `anlegen`, `loeschen`, `bestaetigen`, `abrechnen`, `melden`, `freigeben`, `buchen`, `absenden`, `starten`, `uebertragen`, `zuordnen`, `erfassen`, `abschliessen`). La liste est **déclarée, jamais devinée**, et le refus est dit. On ne paie pas une ouverture avec un acte dans les données.
 
+### La liste noire par comportement, à côté de celle par verbe
+
+La liste par verbe laisse passer `aufgabe-panel-pruefen`, et c'est mesuré : `istAktAnker("aufgabe-panel-starten")` rend vrai parce que `starten` est dans les dix-huit, `istAktAnker("aufgabe-panel-pruefen")` rend faux parce que `pruefen` n'y est pas, et ne devrait pas y être (« prüfen » veut dire constater dans la moitié de la maison). Les deux boutons écrivent pourtant au premier clic.
+
+Ce qui décide n'est donc pas le mot, c'est le **comportement**, et l'app le déclare elle-même. Les six commandes du panneau des Aufgaben portent un champ `braucht` qui dit ce que la commande demande **avant** d'agir (`src/modules/todo/aufgabe.js:390-397`), et l'écran en tire tout (`AufgabePanel.jsx:248-260`) : `const offenbar = !!b.braucht;` puis `if (offenbar) { setOffen(…); return; } onBefehl(b, "");`. Avec `braucht` nul, le premier clic appelle la porte. Pas de champ, pas de « Bestätigen », rien à annuler. Avec `braucht` non nul, le clic n'ouvre qu'un champ. Rien à l'écran ne distingue les deux : même rangée, même classe, même libellé court.
+
+Deux lois en sortent, et `befehle.mjs` les tient :
+
+1. **la loi négative** : une ancre de commande sans question ne se clique jamais pour ouvrir un volet ni pour prouver qu'elle existe, au même rang qu'un verbe qui agit. `voletOeffnen` la refuse en nommant le motif ;
+2. **la loi positive** : une recette qui **joue** une telle commande doit déclarer son écriture, c'est-à-dire nommer sa porte. Un geste qui clique `aufgabe-panel-pruefen` avec `tor` nul se dit lecture et écrit : le juge le refuse. Et un clic marqué `nav` sur une telle ancre est refusé **toujours**, parce que le jeu à blanc joue les clics de navigation : ce serait une écriture pendant une répétition qui ne doit rien toucher. `schreibt()` le tient aussi du côté de l'exécuteur, pour que la base soit protégée même si un geste passe.
+
+**Et la liste se calcule, elle ne s'apprend pas.** `befehle.mjs` lit la table que l'app exporte, pas une copie : une septième commande à `braucht` nul serait dans la liste noire le jour de son commit. `mechanismusMessen` relit les deux lignes de l'écran qui fondent la loi, et `tabellenMessen` relève dans `src/` toute table de la même forme `{ anker, braucht }` : aujourd'hui une seule, les six commandes du panneau. Le jour où l'app en déclare une seconde, un banc rougit et la nomme.
+
+Mesuré sur le Drehbuch du 13.10, sur 7 279 gestes : **7** jouent une commande sans question (tous `aufgabe-panel-pruefen`), **tous** nomment leur porte, **aucun** ne triche avec `nav`, et **2** essais interdits la visent. Ces deux-là sont légitimes, c'est tout le sujet de l'essai, et le BEWEIS les **déclare** : si l'app laisse passer, l'écriture part au premier clic, sans dialogue à annuler. La loi ne corrige donc rien aujourd'hui ; elle garde.
+
+### Un état écrit en phrase ne se tranche pas sans écran
+
+Trouvé en mesurant la loi ci-dessus. Les trois lecteurs de `aufgabe-panel-pruefen` attendent l'état « erledigt, zu prüfen ». Hors du vocabulaire déclaré (`ZUSTAND_WOERTER`, quatorze mots), `zustandPasst` retombe sur son dernier barreau : il faut que la valeur attendue soit **contenue** dans le `status`, une classe, le libellé ou le `title` de l'élément. Un mot y arrive (« geprüft » est dans la pastille) ; une phrase presque jamais, et ce bouton-là porte « Prüfen » pour libellé, `btn-ghost` pour classe, et un `title` vide quand il n'est pas grisé.
+
+Sur les 2 667 `zustand` déclarés : **aucun** du vocabulaire, **1 524** d'un seul mot, **1 143** de plusieurs, dont 188 sur des gestes déjà écartés avec leur motif. Le juge en compte donc **955** et ne les déclare ni verts ni rouges : savoir si la phrase se trouve quelque part dans la page se mesure à l'écran, et réécrire 955 lecteurs n'est pas la décision de ce lot. Le compte est reproductible (`node scripts/v10/lauf4/ecran/pruefen.mjs --still`), c'est tout ce qu'il peut offrir d'ici.
+
 ### Une preuve d'ancre n'écrit jamais dans le monde
 
 Règle de la porte 3, devenue opposable le 13.10 : une livraison qui montre un bouton d'exécution cliqué pour prouver une ancre est refusée. Elle avait trouvé `assistent.befehl.ja` né et actif à l'écran, l'a compté, et ne l'a jamais cliqué.

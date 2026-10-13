@@ -23,6 +23,7 @@
 //  Ce module est pur : il vérifie les pas, résout les valeurs, et dit ce que
 //  le jeu à blanc a le droit de toucher. Le jeu lui-même est dans spielen.mjs.
 // ============================================================
+import { blinderBefehl } from "./befehle.mjs";
 
 export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
 
@@ -117,8 +118,37 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
 /** Un pas qui agit sur l'app (et ne se joue donc jamais à blanc). */
 export function schreibt(s) {
   const art = artVon(s);
+  // UNE COMMANDE SANS QUESTION ÉCRIT, MÊME MARQUÉE `nav`. C'est l'app qui dit
+  // ce qu'un clic fait (`braucht` nul : `onBefehl` au premier clic,
+  // befehle.mjs), pas l'étiquette du pas. Sans cette ligne, un `nav: true`
+  // posé par mégarde ferait écrire le jeu à blanc, qui ne doit RIEN toucher.
+  // Le juge nomme la même faute du côté du Drehbuch (pruefen.mjs) : ici on
+  // protège la base, là-bas on fait corriger le geste.
+  if ((art === "klick" || art === "doppelklick") && blinderBefehl(s[art])) return true;
   if (art === "klick") return !s.nav;
   return ["doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige"].includes(art);
+}
+
+/**
+ * LES PAS QUI JOUENT UNE COMMANDE SANS QUESTION. L'app déclare que `braucht`
+ * nul écrit au premier clic, sans champ ni « Bestätigen » (befehle.mjs) : un
+ * tel pas est un GESTE, jamais un constat, et le geste qui le porte doit
+ * nommer sa porte. Calculé depuis la table de l'app, pas appris par cœur.
+ * `nav` EST GARDÉ, et c'est le cas le plus grave : `schreibt` tient un clic
+ * marqué `nav` pour une navigation, donc le JEU À BLANC le joue. Un `nav`
+ * sur une commande sans question ferait écrire une répétition qui ne doit
+ * rien toucher. Le pas est rendu avec son `nav`, et le juge le nomme à part.
+ * Rend [{ i, art, anker, nav, befehl }]. PURE.
+ */
+export function blindeSchritte(schritte) {
+  const treffer = [];
+  (schritte || []).forEach((s, i) => {
+    const art = artVon(s);
+    if (art !== "klick" && art !== "doppelklick") return;
+    const b = blinderBefehl(s[art]);
+    if (b) treffer.push({ i, art, anker: String(s[art]), nav: !!s.nav, befehl: b });
+  });
+  return treffer;
 }
 
 /** « $eingabe.a.b » → la valeur dans `eingabe` ; toute autre valeur telle quelle. */
@@ -284,6 +314,32 @@ export function nurTrockenSpielbar(g, katalog = null, suche = null) {
   if (g.erwartet && g.erwartet.ergebnis === "refus") return false;
   if (schritteFuer(g, katalog, suche)) return false;
   return !!trockenSchritte(g);
+}
+
+/**
+ * CE QU'UN GESTE FAIT D'UNE COMMANDE SANS QUESTION, en deux comptes séparés,
+ * parce qu'ils ne se corrigent pas de la même façon :
+ *   · `gespielt` : les pas qui la cliquent pour de bon. Le geste doit nommer
+ *     sa porte, et le juge le lui dit (pruefen.mjs) ;
+ *   · `versucht` : l'essai interdit qui la VISE. Celui-là est légitime, c'est
+ *     tout le sujet de l'essai, mais il se déclare : si l'app laisse passer,
+ *     le clic écrit SANS confirmation à annuler, et l'app ne grise le bouton
+ *     que pour une commande sans question (`gesperrt = !offenbar && !!grund`,
+ *     AufgabePanel.jsx:249). Le BEWEIS le dit au lieu de le taire.
+ * PURE.
+ */
+export function blindeLast(g, katalog = null, suche = null) {
+  const gefunden = schritteFuer(g, katalog, suche);
+  const schritte = gefunden && !gefunden.fehlt.length ? gefunden.schritte : schritteVon(g);
+  const gespielt = blindeSchritte(schritte || []);
+  let versucht = null;
+  if (g && g.erwartet && g.erwartet.ergebnis === "refus") {
+    let anker = null;
+    try { anker = aktionsAnker(g, katalog, suche); } catch { anker = null; }
+    const b = blinderBefehl(anker);
+    if (b) versucht = { anker: String(anker), befehl: b };
+  }
+  return { gespielt, versucht };
 }
 
 /**
