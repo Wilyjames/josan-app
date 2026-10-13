@@ -1,0 +1,161 @@
+{
+ "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1714)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "schritt": 7,
+  "grund": 7,
+  "akteur": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt>",
+   "schritt": "gebucht",
+   "grund": "",
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_entscheidungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : l'étape d'une décision de logement (bedarf_bestaetigt, angebot_gefunden, gewaehlt, gebucht, beendet), datée ; reculer exige un motif (unterkunftEntscheidungRepository.schrittSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "schritt",
+    "grund",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.schritt.weiter"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "schritt",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.schritt.weiter"
+   ]
+  },
+  {
+   "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "schritt",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.schritt.weiter"
+   ]
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "schritt",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.schritt.weiter"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|ohne-r2|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "schritt",
+    "grund",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.schritt.weiter"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "schritt",
+    "grund",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.schritt.weiter"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "schritt",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.schritt.weiter"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

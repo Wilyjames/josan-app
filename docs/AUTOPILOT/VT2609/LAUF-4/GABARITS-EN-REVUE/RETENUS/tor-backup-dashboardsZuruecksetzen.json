@@ -1,0 +1,12 @@
+{
+  "familie": "tor-backup-dashboardsZuruecksetzen",
+  "schirm": "diagnose",
+  "braucht": ["grund"],
+  "toren": ["backup.dashboardsZuruecksetzen"],
+  "schritte": [
+    { "klick": ".mat-admin-danger button.btn-mini.red:has-text(\"Alle Dashboards zurücksetzen\")" },
+    { "fuelle": ".frage-box textarea.frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Chemin Diagnose › ADMINISTRATOR — DASHBOARDS ZURÜCKSETZEN › Alle Dashboards zurücksetzen (schirmHint master). Vue « diagnose » (System-Health, master seul, APP-STRUKTUR-LAUF-4.json). (1) Le bouton n'a pas d'ancre : src/modules/diagnose/components/DiagnoseView.jsx:1399 (div.mat-admin-danger) et :1401 (button.btn-mini.red, tt(\"Alle Dashboards zurücksetzen\"), libellé allemand source) ; la maison le vise par ce libellé (scripts/v10/schirm/proben/s95-knopf-tabellen-reset.schirm.mjs:82-93) ou par son rang 0 dans .mat-admin-danger (scripts/v10/schirm/proben/be/master-2.mjs:213, :2603). Le clic n'écrit rien : il ouvre la boîte (alleDashboardsLeeren, DiagnoseView.jsx:733-743 : frage avec eingabe { label « Grund für die globale Zurücksetzung (Pflicht) », pflicht, mehrzeilig } et wort « ZURÜCKSETZEN »). (2) Le motif obligatoire : src/components/Bestaetigen.jsx:78 (.modal.frage-box) et :111 (textarea.inp.frage-voll, rendu parce que mehrzeilig) ; le champ du mot est un input.frage-voll (:126-130), donc textarea ne vise que le motif ; le bouton reste fermé tant que le motif est vide (:46-47, :151). La maison remplit ce même champ (s95-knopf-tabellen-reset.schirm.mjs:108, « .modal-bg[role=dialog] textarea.inp » ; be/master-2.mjs:534-552 frageFeldSetzen, le .frage-voll qui n'est pas le champ du mot). (3) bestaetige : tape le mot lu dans .frage-lbl b (Bestaetigen.jsx:124) dans l'input placeholder=mot (:130) et clique .m-actions button.btn-prim (:149-157) — scripts/v10/lauf4/ecran/spielen.mjs:258-272 ; c'est ce clic qui appelle dashboardsZuruecksetzen({ wer, grund }) (DiagnoseView.jsx:751), puis la page se recharge (:755)."
+}

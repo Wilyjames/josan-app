@@ -1,0 +1,142 @@
+{
+ "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:1853)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "grund": 6,
+  "akteur": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "verwaltung: glocke",
+  "einsatzleiter: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "<id de la décision tenue par entscheidungFesthalten>",
+   "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_entscheidungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : une décision de logement reprise (zurueckgenommen true, motif, auteur) ; le contrat reste, coût et urgence se recalculent (unterkunftEntscheidungRepository.entscheidungZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|unterkunft|ohne-grund|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.zuruecknehmen"
+   ]
+  },
+  {
+   "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.zuruecknehmen"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.zuruecknehmen"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.zuruecknehmen"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.zuruecknehmen"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.zuruecknehmen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
