@@ -1,0 +1,162 @@
+{
+ "tor": "unterkunftVertragRepository.anlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1207)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "daten": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "daten": {
+    "unterkunftId": "vt2609-uk-03",
+    "partner": "Hausverwaltung Saar",
+    "von": "2026-11-30",
+    "bis": "2026-12-31",
+    "betrag": 700,
+    "nebenkosten": 0,
+    "kaution": 0,
+    "zyklus": "monatlich",
+    "kuendigungsfristTage": 14
+   },
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_vertraege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : un contrat de location (partenaire, période, loyer, charges, caution) dans state:unterkunft_vertraege (unterkunftVertragRepository.anlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.anlegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.anlegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.anlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.anlegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.anlegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-anlegen#v3",
+   "rezept": {
+    "familie": "be/unterkunft-2.mjs",
+    "anker": [
+     "unterkunft-vertrag-anlegen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M10",
+    "monat": "2026-11",
+    "text": "VT2609 · Verträge › + Vertrag anlegen"
+   }
+  },
+  {
+   "id": "2026-11-30|verwaltung|funktion|verwaltung-unterkunft-vertrag#v3",
+   "rezept": {
+    "familie": "be/verwaltung-4.mjs",
+    "anker": [
+     "verwaltung-unterkunft-vertrag"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M10",
+    "monat": "2026-11",
+    "text": "VT2609 · Unterkunft › contrats & paiements — co-écriture"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "verwaltung",
+   "funktion": "Unterkunft › contrats & paiements — co-écriture",
+   "input": "Écran Unterkunft (vue unterkunft ) → portes du module : anlegen (créer un logement), belegen / belegungAendern (affecter un lit), zahlungErfassen (en…",
+   "anker": "verwaltung-unterkunft-vertrag",
+   "szenario": "BE|verwaltung|verwaltung-unterkunft-vertrag"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Verträge › + Vertrag anlegen",
+   "input": "Écran Verträge, formulaire (partenaire, von/bis, betrag, nebenkosten, kaution, zyklus, Kündigungsfrist). Porte unterkunftVertragRepository.anlegen(da…",
+   "anker": "unterkunft-vertrag-anlegen",
+   "szenario": "BE|unterkunft|unterkunft-vertrag-anlegen"
+  }
+ ]
+}
