@@ -294,7 +294,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
    "tor": "materialRepository.uebergabeBestaetigen",
-   "torOrt": "src/modules/material/repository.js:2288",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -777,7 +777,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
-   "torOrt": "src/modules/verlauf/repository.js:140",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -1035,7 +1035,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
-   "torOrt": "src/modules/verlauf/repository.js:140",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",
