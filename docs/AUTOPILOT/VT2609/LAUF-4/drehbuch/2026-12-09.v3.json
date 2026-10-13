@@ -5482,7 +5482,10 @@
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Jonas Weber\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Jonas Weber\"):has-text(\"300,00 €\") button.btn-prim.sm"
+          },
+          {
+            "bestaetige": true
           }
         ]
       },
@@ -5563,7 +5566,10 @@
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Oliver Grant\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Oliver Grant\"):has-text(\"200,00 €\") button.btn-prim.sm"
+          },
+          {
+            "bestaetige": true
           }
         ]
       },
@@ -5726,7 +5732,10 @@
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Kamil Nowak\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Kamil Nowak\"):has-text(\"250,00 €\") button.btn-prim.sm"
+          },
+          {
+            "bestaetige": true
           }
         ]
       },
@@ -5807,7 +5816,10 @@
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Ioana Dumitru\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Ioana Dumitru\"):has-text(\"150,00 €\") button.btn-prim.sm"
+          },
+          {
+            "bestaetige": true
           }
         ]
       },
@@ -5888,7 +5900,10 @@
             "nav": true
           },
           {
-            "klick": "tr:has-text(\"Stefan Huber\") button.btn-prim.sm"
+            "klick": "tr:has-text(\"Stefan Huber\"):has-text(\"400,00 €\") button.btn-prim.sm"
+          },
+          {
+            "bestaetige": true
           }
         ]
       },
