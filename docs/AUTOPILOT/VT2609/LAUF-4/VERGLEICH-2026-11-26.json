@@ -1,6 +1,15 @@
 {
+  "herkunft": {
+    "kopf": "41a9a40bc021d1b75c0cbb5e8b261921a8f3349f",
+    "kopfKurz": "41a9a40bc",
+    "quellenSauber": true,
+    "quellenUnrein": [],
+    "arbeitsbaumSauber": false,
+    "richter": "vergleich.mjs:cc4a17b523ed",
+    "geschrieben": "2026-10-13T05:03:17.652Z"
+  },
   "tag": "2026-11-26",
-  "erzeugt": "2026-10-13T04:31:43.375Z",
+  "erzeugt": "2026-10-13T05:03:17.608Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-11-26.jsonl",
@@ -17,14 +26,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 297,
+    "A": 290,
     "B": 0,
     "C": 0,
-    "I": 3,
+    "I": 1,
     "M": 56,
-    "OFFEN": 627
+    "OFFEN": 636
   },
-  "offen": 356,
+  "offen": 347,
   "ohneGeste": [],
   "gesten": [
     {
@@ -11154,13 +11163,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Büro-Monat 2026-10 ist bereits geschlossen.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Büro-Monat 2026-10 ist bereits geschlossen.)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -11181,7 +11190,12 @@
             "soll": "le mois est clos une seule fois, avec la photo du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà clos"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
@@ -12583,13 +12597,13 @@
     },
     {
       "id": "2026-11-26|master|veraltet|bilanzRepository.wochenbildVormerken#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Für diese Woche gibt es schon eine Momentaufnahme; sie bleibt, wie sie ist. · schon_da)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Für diese Woche gibt es schon eine Momentaufnahme; sie bleibt, wie sie ist. · schon_da)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -12610,7 +12624,12 @@
             "soll": "la première photo de la semaine gagne : le magasin garde celle du premier onglet (anzahl 1) ; le second, rejoué sur la liste fraîche relue après la collision, est refusé"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|master|ohne-i0|bilanzRepository.wochenbildVormerken#kontrolle",
@@ -17207,13 +17226,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|lnDossierRepository.phaseZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Auf diesem Nachweis liegt keine Phase — es gibt nichts zurückzunehmen)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Auf diesem Nachweis liegt keine Phase — es gibt nichts zurückzunehmen)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -17234,7 +17253,12 @@
             "soll": "la phase est retirée une seule fois, une seule ligne ln_phase_zurueck ; la seconde écriture, rejouée sur l'état frais après la collision, voit un rec sans phase"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|lnb|ohne-grund|rechnungRepository.ablehnen#kontrolle",
@@ -17883,13 +17907,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|lohnRepository.freigabeZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Dieser Lohn ist nicht freigegeben)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Dieser Lohn ist nicht freigegeben)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -17910,7 +17934,12 @@
             "soll": "la Freigabe est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la ligne déjà reprise"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle",
@@ -19052,13 +19081,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Regeln stehen bereits auf dem Haus-Standard.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Regeln stehen bereits auf dem Haus-Standard.)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -19079,7 +19108,12 @@
             "soll": "le standard est restauré une seule fois ; la seconde mutation, rejouée par sSeriell sur l'état frais après la collision, trouve la clé déjà vide et refuse"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|statistiker|ohne-i0|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
@@ -19579,13 +19613,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaLieferungStornieren#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Nicht geliefert — nichts zurückzunehmen)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Nicht geliefert — nichts zurückzunehmen)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -19606,7 +19640,12 @@
             "soll": "la livraison est défaite une seule fois, le stock n'est repris qu'une fois ; la seconde écriture, rejouée sur l'état frais, voit la Bestellung à bestellt et est refusée par le contrôle d'état de la porte"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
@@ -20592,13 +20631,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : PSA-Artikel nicht im Papierkorb)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : PSA-Artikel nicht im Papierkorb)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -20619,7 +20658,12 @@
             "soll": "l'article est revenu une seule fois ; la seconde écriture, rejouée sur l'état frais, ne le trouve plus au Papierkorb et est refusée par le contrôle d'état de la porte"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|verwaltung|ohne-g0|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
@@ -20687,13 +20731,13 @@
     },
     {
       "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Bestellung nicht im Papierkorb)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « collision du magasin », « état final » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "refus",
-        "motif": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Bestellung nicht im Papierkorb)"
+        "motif": "vert ; contrôles non jouables au banc : STALE VERSION/CAS"
       },
       "ecran": null,
       "orakel": {
@@ -20714,7 +20758,12 @@
             "soll": "la Bestellung est revenue une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus au Papierkorb et est refusée par le contrôle d'état de la porte"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "collision du magasin",
+        "état final"
+      ]
     },
     {
       "id": "2026-11-26|projektmanager|ohne-r2|anschlaegeRepository.aendern#kontrolle",
@@ -21553,29 +21602,30 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : RÜCKWEG (kraftstoffRepository.tuevAbweisen ne remet pas l'état d'avant : state:fuelreq.anfragen : [{\"anr\":\"A9001001\",\"bearbeiter\":\"VT2609 Kraftstoff · Hakan Öz\",\"bearbeitungNotiz → [{\"anr\":\"A9001001\",\"bearbeiter\":\"VT2609 Kraftstoff · Hakan Öz\",\"bearbeitungNotiz)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : RÜCKWEG (kraftstoffRepository.tuevAbweisen ne remet pas l'état d'avant : state:fuelreq.anfragen : [{\"anr\":\"A9001001\",\"bearbeiter\":\"VT2609 Kraftstoff · Hakan Öz\",\"bearbeitungNotiz → [{\"anr\":\"A9001001\",\"bearbeiter\":\"VT2609 Kraftstoff · Hakan Öz\",\"bearbeitungNotiz)"
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Unbekannte Phase — diese Fassung schreibt sie nicht: —)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Auf diesem Nachweis liegt keine Phase — es gibt nichts zurückzunehmen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Phase — diese Fassung schreibt sie nicht: —"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Auf diesem Nachweis liegt keine Phase — es gibt nichts zurückzunehmen"
       },
       "ecran": null,
       "orakel": {
@@ -21585,29 +21635,30 @@
     },
     {
       "id": "2026-11-26|master|ohne-r0|verwaltungRepository.personalakteTrennen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Mitarbeiter wählen)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert ; contrôles non jouables au banc : RÜCKWEG"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelLoeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Bezeichnung ist Pflicht)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Bezeichnung ist Pflicht"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -21619,11 +21670,11 @@
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungLoeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Artikel wählen oder benennen)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Artikel wählen oder benennen"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
       },
       "ecran": null,
       "orakel": {
@@ -21635,11 +21686,11 @@
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaLieferungStornieren#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Bestellung nicht gefunden)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Nicht geliefert — nichts zurückzunehmen)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht gefunden"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Nicht geliefert — nichts zurückzunehmen"
       },
       "ecran": null,
       "orakel": {
@@ -21649,20 +21700,19 @@
     },
     {
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Für dieses Jahr ist kein Verfall gebucht)",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "ok",
-        "motif": "vert"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Für dieses Jahr ist kein Verfall gebucht"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      },
-      "fehlt": "ecran"
+      }
     },
     {
       "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
@@ -21684,11 +21734,11 @@
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (PSA-Artikel nicht im Papierkorb)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : PSA-Artikel nicht im Papierkorb"
       },
       "ecran": null,
       "orakel": {
@@ -21700,11 +21750,11 @@
       "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Grund ist Pflicht)",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Bestellung nicht im Papierkorb)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht im Papierkorb"
       },
       "ecran": null,
       "orakel": {
@@ -21714,13 +21764,13 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|rueckweg|bestaetigungRepository.antwort#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:plan (statut lu « offen », attendu « l'état d'avant le passage »)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen »"
+        "motif": "relecture en échec : ma:plan (statut lu « offen », attendu « l'état d'avant le passage »)"
       },
       "ecran": null,
       "orakel": {
@@ -21794,13 +21844,13 @@
     },
     {
       "id": "2026-11-26|material|rueckweg|materialRepository.verlustBuchen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : matverfolgung (9 ligne(s) au journal du suivi QR, aucune ne porte « l'état d'avant le passage » (états vus : ausgabe, verlust, schaden))",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+        "motif": "relecture en échec : matverfolgung (9 ligne(s) au journal du suivi QR, aucune ne porte « l'état d'avant le passage » (états vus : ausgabe, verlust, schaden))"
       },
       "ecran": null,
       "orakel": {

@@ -1543,10 +1543,24 @@ Relevé.prototype.domaeneVon = function (f) {
  *  et `an: "ma:" + …` écrits dans son corps. Rend des noms de profils. */
 Relevé.prototype.empfaengerVon = function (t) {
   const raus = new Set();
+  // Le rôle calculé (`an: `dispo:${rolle}``) ne nomme pas un profil, mais il
+  // nomme la FAMILLE : la cloche part à la Disposition et non au Mitarbeiter.
+  // Garder toute la Disposition est encore une borne haute, mais elle écarte
+  // les écrans du Mitarbeiter, ce que « aucun destinataire » ne faisait pas.
+  const DISPO_TOUS = PROFIL_ORDNUNG.filter((x) => x !== "mitarbeiter");
   const lies = (txt) => {
     for (const m of String(txt).matchAll(/\ban\s*:\s*(?:["'`])(dispo|ma):([\w-]*)/g)) {
       if (m[1] === "ma") raus.add("mitarbeiter");
       else if (m[2]) raus.add(PROFIL_NAME(m[2]));
+      else for (const p of DISPO_TOUS) raus.add(p);          // `dispo:${…}` : la famille, pas le rôle
+    }
+    // LA FORME ABRÉGÉE. Le code écrit le plus souvent `sende({ an, typ, … })`,
+    // et `an` est une variable posée plus haut dans la même unité. Mesuré le
+    // 13.10 sur le train 16 : des 294 liens de cloche sans destinataire, 46
+    // portent une famille littérale que cette forme cachait, 40 en `dispo:` et
+    // 6 en `ma:`. On résout donc `const an = …` avant de lire.
+    if (/(^|[\s{,])an\s*(,|$)/m.test(String(txt))) {
+      for (const m of String(txt).matchAll(/\b(?:const|let|var)\s+an\s*=\s*([^;\n]+)/g)) lies("an: " + m[1]);
     }
   };
   for (const z of t.korpus) {
@@ -5951,6 +5965,18 @@ export async function liensBerechnen(racine = RACINE) {
   const q0 = quelleLesen(racine);
   const erg = erheben(racine, { karte, server, roles: { schreibRollen: roles.schreibRollen, wachen: wachenAlle(q0) } });
   erg.lienParId = new Map(erg.liens.map((l) => [l.id, l]));
+  // Les radiations signées s'appliquent AVANT tout compte, pour qu'aucun chiffre
+  // du registre ne porte un lien rayé : il sort de `liens`, de `lienParId` et
+  // des listes des portes, et il est rendu dans `rayesSignes` avec sa décision.
+  const rayesSignes = [];
+  for (const r of RAYES_SIGNES) {
+    const lien = erg.lienParId.get(r.id);
+    if (!lien) { rayesSignes.push({ ...r, etat: "déjà absent du relevé : la rayure n'a plus d'objet, et la décision reste citée" }); continue; }
+    erg.liens = erg.liens.filter((l) => l.id !== r.id);
+    erg.lienParId.delete(r.id);
+    for (const p of Object.values(erg.portes)) if (p.liens) p.liens = p.liens.filter((x) => x !== r.id);
+    rayesSignes.push({ ...r, etat: "rayé du registre", fait: lien.fait, porte: lien.ecrivain.porte, lecteursQuIlAvait: lien.lecteurs.map((x) => x.datei + ":" + x.zeile) });
+  }
   const funktionsOrte = FONCTIONS.funktionsOrte(racine);
   const fonctions = fonctionsVon(erg, { racine, karte, funktionsOrte });
   const karten = CARTES.kartenEintraege(racine);
@@ -6099,6 +6125,7 @@ export async function liensBerechnen(racine = RACINE) {
     sites: erg.sites.length,
     sitesNonResolus: offen.length,
     ecrituresHorsPortes: ecrituresHorsPortes.length,
+    rayesSignes: rayesSignes.filter((r) => r.etat === "rayé du registre").length,
     liensSansEcran: liensSansEcran.length,
     liensSansEcranParHypothese: Object.fromEntries([...new Set(liensSansEcran.map((x) => x.hypothese.split(" :")[0]))].sort()
       .map((h) => [h, liensSansEcran.filter((x) => x.hypothese.startsWith(h)).length])),
@@ -6144,6 +6171,7 @@ export async function liensBerechnen(racine = RACINE) {
     rayes: dok.rayes,
     horsDesLiens: dok.ohneLien,
     liensSansEcran,
+    rayesSignes,
     ecrituresHorsPortes,
     sitesNonResolus: offen.map((x) => ({ art: x.art, modus: x.modus, datei: x.datei, zeile: x.zeile, ausdruck: x.ausdruck })),
   };
@@ -6419,6 +6447,26 @@ Relevé.prototype.propLeser = function (name) {
 
 export const PLAN_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json";
 export const SIGNES_REL = "docs/AUTOPILOT/VT2609/LAUF-4/TORE-AUSSER-REGISTER.json";
+
+/** LES RADIATIONS SIGNÉES PAR LA COORDINATION. Un lien ne se raye pas sur une
+ *  impression : il se raye sur une décision, qui cite la mesure. Le LIEN est
+ *  rayé du registre ; le code, lui, ne se touche pas, sa suppression étant du
+ *  nettoyage d'app qui rejoint la liste groupée d'après-test (règle 3 du lot).
+ *  Chaque entrée porte sa décision, son motif complet et sa preuve, pour que
+ *  la rayure se relise sans revenir demander pourquoi. */
+export const RAYES_SIGNES = [
+  {
+    id: "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
+    decision: "coordination du LAUF 4, 13.10.2026 : radiation signée, sur ma mesure du train 16 (84acb413c), revérifiée à la relecture",
+    motif: "code mort : le lecteur de ce lien est leseSyncFehler (src/data/repositories/planung.js:110), dont le nom n'a qu'UNE occurrence dans tout le dépôt, sa propre définition ; aucun appelant par son nom, ni par un nom calculé, ni par une chaîne de caractères, ni dans src/, ni dans scripts/ ; et aucun composant ne charge son module d'une façon qui provoque la lecture",
+    preuve: [
+      "src/data/repositories/planung.js:110 : « export function leseSyncFehler() », seule occurrence du nom dans le dépôt",
+      "grep du nom dans src/ et scripts/ : 1 occurrence, la définition elle-même",
+      "appelants relevés par la carte des références : 0, dont 0 composant",
+    ],
+    note: "le lien est rayé, la fonction ne se touche pas : sa suppression est du nettoyage d'app et rejoint la liste groupée d'après-test",
+  },
+];
 export const DREHBUCH_REL = "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch";
 
 /** Les jours écrits du Drehbuch : [{ datei, tag, quelle, gesten }]. */

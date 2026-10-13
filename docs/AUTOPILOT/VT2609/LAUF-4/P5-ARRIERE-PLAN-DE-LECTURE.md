@@ -619,9 +619,18 @@ plus de 600 lignes, dont une de 5 129 lignes portant 54 ancres. Dans une unité 
 cette taille, 54 ancres ne prouvent rien d'un lien en particulier, et la borne
 par unité y vaut la borne par vue, c'est à dire rien.
 
-Celui qui l'a mesurée ne l'a donc PAS posée au registre comme une preuve d'aval :
-il a rendu la mesure, la distinction d'échelle, et la liste des 23 unités où elle
-ne vaut pas. C'est l'échec annoncé d'avance, et ce qu'il enseigne est précis : la
+ET LA TROISIÈME VOIE EST LA BONNE, celle que ni le mesureur ni moi n'avions vue :
+UNE RÈGLE HORS DOMAINE NE SE POSE PAS ET NE SE REFUSE PAS, ELLE SE POSE AVEC SON
+DOMAINE. Le mesureur avait refusé de poser, ce qui était le bon réflexe ; la
+coordination l'a posée AVEC ses bornes, utilisable pour les 533 liens à preuve
+nette, les 1 071 hors domaine NOMMÉS hors domaine, et la liste des 23 unités
+géantes jointe. Les deux erreurs possibles sont chiffrées, et c'est ce qui rend
+la décision démontrable : posée sans son domaine, elle aurait fabriqué 1 071
+fausses preuves ; refusée en bloc, elle aurait perdu 533 preuves vraies. Le choix
+n'était donc pas entre poser et refuser.
+
+Celui qui l'a mesurée n'avait PAS posé au registre de lui même : il a rendu la
+mesure, la distinction d'échelle, et la liste des 23 unités où elle ne vaut pas. C'est l'échec annoncé d'avance, et ce qu'il enseigne est précis : la
 lecture statique s'arrête à la TAILLE de l'unité, et le reste se mesurera en
 jouant. UNE RÈGLE QU'ON REND AVEC SON DOMAINE DE VALIDITÉ EST UTILISABLE ; LA
 MÊME RÈGLE POSÉE SANS LUI AURAIT FABRIQUÉ MILLE SOIXANTE-ONZE FAUSSES PREUVES.
@@ -668,6 +677,134 @@ deux mauvaises choses, rien ou quelque chose d'inventé. UN DESTINATAIRE SE NOMM
 PAR CE QUE TOUT LE MONDE PEUT RÉSOUDRE, pas par le raccourci de celui qui écrit.
 Même famille que le nom qui ne dit pas ce que la valeur est : le mot existait, il
 ne désignait pas ce qu'on croyait.
+
+**LE JUGE SE DATE, LA PREUVE SE DATE, ET IL FAUT SAVOIR LEQUEL DES DEUX A BOUGÉ.**
+Trois crans d'un même article, chacun payé par une mesure.
+① LE JUGE SE DATE : vingt-quatre fichiers identiques à l'octet près avaient été
+rendus par un comparateur antérieur de 89 lignes, et rien ne le disait. Le remède
+est un bloc `herkunft` portant `richter: vergleich.mjs:<sha>`, avec sa formule :
+QUAND GIT EST MUET, LE CHAMP LE DIT AU LIEU DE MENTIR.
+② LA PREUVE SE DATE AUSSI : des comparaisons rendues par le juge d'un train
+relisaient des preuves de banc jouées huit trains plus tôt. Deux dates, pas une.
+③ ET IL FAUT SAVOIR SI LE CHANGEMENT TOUCHE CE QUE LE PRODUCTEUR JOUE OU CE QUE
+LE JUGE LIT. Mesuré : le banc joue `tor`, `akteur`, `eingabe` ; le juge lit
+`erwartet`, `kontrollen`, `lesen`. Sur 424 lignes, 352 ont un geste qui a changé,
+mais seules 212 ne sont PAS jugeables : les 129 dont seul l'ATTENDU a bougé
+gardent une preuve valable. Sans ce cran, l'annonce aurait été de 352 et aurait
+fait attendre 140 lignes qui ne le demandaient pas.
+④ LE QUATRIÈME CAS COMPLÈTE LE TABLEAU : un banc qui ne lit pas le CODE mais un
+ARTEFACT. Des rouges portaient sur des artefacts produits par deux commits
+antérieurs, pas sur la tête. La formule à retenir : LE GÉNÉRATEUR EST À JOUR, SA
+SORTIE NON. Un rouge d'artefact n'est pas un rouge de code, et les deux se lisent
+pareil.
+
+**CELUI QUI AGIT LIT LA TÊTE ; CELUI QUI DÉPÊCHE NOMME CE QU'IL VEUT, JAMAIS OÙ
+ÇA SE TROUVE.** C'est la règle qui remplace « relire plus souvent », après qu'un
+quatrième hash périmé a montré que même la granularité du MESSAGE est trop
+grossière : une tête lue à l'instant peut bouger avant que le destinataire ne
+lise. Donc un hash ne se donne plus comme un FAIT mais comme une INDICATION À
+VÉRIFIER, et la vérification appartient à celui qui agit. Les fenêtres qui le
+faisaient déjà avaient raison contre les dépêches qu'elles recevaient.
+
+**UNE PRÉCONDITION N'EST PAS UNE CAUSE, ET UNE LISTE À QUATRE ENTRÉES SE CÂBLE À
+QUATRE.** Cas mesuré sur la conception de ce dossier même : un garde de
+jugeabilité avait été spécifié avec QUATRE causes, dont « le banc n'a pas rejoué,
+la preuve porte une tête antérieure ». Prise pour une cause, elle est vraie de
+352 lignes sur 424, et le garde en aurait déclaré 352 non jugeables là où il n'y
+en a que 212 — les 129 autres n'ayant bougé que sur l'ATTENDU gardent une preuve
+valable. La tête antérieure est le DÉCLENCHEUR du test, pas son verdict. Les
+causes réelles sont donc TROIS : l'entrée a bougé, la sortie n'est pas
+régénérée, l'attendu porte une accolade non interpolée. Une entrée de liste qui
+n'est pas une cause se câble quand même, parce qu'une liste à quatre entrées se
+câble à quatre.
+
+**UN HASH SE RELIT ENTRE DEUX MESSAGES DU MÊME TOUR, PAS SEULEMENT AVANT CHAQUE
+DÉPÊCHE.** Quatrième hash périmé d'une même nuit, et son autrice le requalifie
+elle même de faute de méthode et non d'accident : elle lisait `origin` avant
+chaque dépêche, mais pas entre deux MESSAGES du même tour, et une tête donnée à
+six fenêtres était périmée de 32 commits. La granularité de la relecture est le
+MESSAGE, pas le tour.
+
+**LE FICHIER ET LE SUFFIXE NE COÏNCIDENT QUE LÀ OÙ UN FICHIER A UN PROPRIÉTAIRE.**
+Précision qui sauve le routage : router par le dernier écrivain du FICHIER donne
+le bon propriétaire pour les corpus à un fichier par jour et un propriétaire par
+fichier, et le MAUVAIS pour les corpus ENGENDRÉS, où le dernier écrivain est le
+générateur et non le propriétaire du jour. Le suffixe de l'identifiant, lui, vaut
+dans les deux cas.
+
+**QUAND UN INSTRUMENT S'EST TROMPÉ TROIS FOIS SUR LE MÊME CHAMP, SON QUATRIÈME
+SILENCE EST UN SILENCE D'INSTRUMENT.** La plus utile des règles de ce dossier, et
+elle a été tenue par celui qui aurait eu le plus à gagner à l'ignorer. Trois
+sondes fausses sur un même champ de destinataire : la première le cherchait dans
+le corps de la porte, où il n'est pas ; la deuxième au premier maillon de la
+délégation, qui n'est pas celui qui nomme la cloche ; la troisième ne connaissait
+que la forme longue `an:` et manquait la forme ABRÉGÉE `sende({ an, typ, … })`,
+de loin la plus fréquente, où `an` est une variable posée plus haut. Restaient
+208 liens où le champ n'est pas trouvé. Conclure « l'app n'écrit pas de
+destinataire » aurait été la QUATRIÈME erreur de la même famille, et la plus
+coûteuse, puisqu'elle aurait accusé l'app d'un défaut qui était celui de
+l'instrument. Le reste est donc nommé LIMITE D'INSTRUMENT, avec la suite à faire
+(suivre `an` quand c'est un paramètre de fonction).
+
+**UNE BORNE QUI RÉTRÉCIT SANS RÉSOUDRE EST UN PROGRÈS, À CONDITION DE DIRE CE
+QU'ELLE ÉCARTE.** Même cas : un rôle calculé, `` an: `dispo:${rolle}` ``, ne dit
+pas QUEL rôle, mais il dit que la cloche part à la Disposition et non au
+Mitarbeiter. Garder toute la Disposition reste une borne haute, et pourtant elle
+écarte les écrans du Mitarbeiter, ce que « aucun destinataire » ne faisait pas.
+Résultat mesuré : destinataire relevé 250 vers 336 sur 544, sans destinataire 294
+vers 208, borne haute de ces derniers 1 949 vers 1 368 lecteurs.
+
+**UNE RADIATION CRÉE DEUX SILENCES POSSIBLES, ET IL FAUT UNE GARDE POUR CHACUN.**
+Premier : la radiation doit porter sa DÉCISION, son MOTIF et sa PREUVE, et
+l'identifiant rayé doit avoir QUITTÉ la liste — sinon rouge. Second, plus
+discret : la table POSÉE, qui précède la rayure, nomme encore le lien rayé. Ce
+n'est pas un lien inconnu, c'est un CONSTAT pour les lots qui ont écrit ces
+gestes, donc le banc le compte à part et l'IMPRIME au lieu de rougir. Un silence
+qui vient d'une décision prise doit se lire comme une décision, pas comme un
+trou.
+
+**UN CHAMP QUI DIT « OÙ » DOIT DIRE OÙ LA DÉCISION SE PREND.** Vérifié au socle :
+un rapport donnait une garde à `src/modules/chat/repository.js:782`, et cette
+ligne est un COMMENTAIRE. La décision vit à `src/modules/chat/logic.js:867`,
+`return { ok: false, grund: "fensterAbgelaufen" };`. La fenêtre qui avait lu
+`logic.js` avait donc raison CONTRE le rapport. Un `torOrt` peut nommer
+l'APPELANT au lieu de la GARDE, et la différence n'est pas cosmétique : qui
+corrige à l'adresse du rapport corrige un fichier où il n'y a rien à corriger.
+Avant de suivre un champ d'adresse, lire la ligne qu'il désigne.
+
+**LE PROPRIÉTAIRE D'UNE LIGNE SE LIT DANS LE SUFFIXE DE SON ID, PAS DANS SON
+JOUR.** Mesuré sur 407 lignes de refus : le suffixe après le `#` donne
+`#kontrolle` 332, `#deckung` 35, `#v3` 22, `#stoerung` 10, `#woche3` 7,
+`#regression` 1. Quatre chemins indépendants le confirment. Le coût de l'autre
+lecture est chiffré : cinq fenêtres de conversion tenues pour 266 lignes en
+possèdent 29. Un jour est partagé par toutes les sources ; un suffixe nomme la
+source, donc le producteur, donc le propriétaire.
+
+**IL Y A DES CAS QUI DEMANDENT LES DEUX CORRECTIFS, ET QUI N'EN FAIT QU'UN CROIRA
+SON CORRECTIF FAUX.** Le couple : on n'éteint pas un rouge en réécrivant
+l'ATTENDU, le geste doit porter son objet et ses champs ; MAIS sur 59 lignes dont
+l'attendu porte une accolade NON INTERPOLÉE (`{monat}` 27, `{was}` 23, `{m}` 21,
+`{Rolle}` 4), un montage juste NE SUFFIT PAS, et 43 de ces 59 sont dans la
+famille « entrée ». Celui qui ne fait que le montage verra la ligne RESTER ROUGE
+et en conclura que son correctif était faux, alors qu'il était juste et
+incomplet. LA DIFFÉRENCE NE SE DEVINE PAS, ELLE SE LIT : ouvrir l'attendu et
+regarder s'il porte une accolade non interpolée.
+
+**UNE LOI JUSTE PEUT DÉBORDER DE SON DOMAINE, ET C'EST LA MÊME FAUTE QUE DE LA
+REFUSER.** Cas rattrapé en minutes avant toute action : l'interdiction de
+toucher l'attendu d'une ligne, qui est juste, avait été étendue à quatre fenêtres
+dont les lignes de paie sont dans un autre cas — pour celles là l'état manquant
+est un DESSEIN du monde et non un champ oublié, donc l'attendu n'est pas à
+corriger du tout. Le pendant exact de la règle du domaine : une règle se pose
+avec ses bornes, et une règle JUSTE appliquée hors des siennes fabrique autant de
+faux qu'une règle fausse.
+
+**NÉCESSAIRE N'EST PAS SUFFISANT, ET LE DIRE ÉVITE DE CHERCHER DEUX FOIS.** Cas :
+un PASS resté à zéro était attribué à une plomberie absente ; la plomberie a été
+branchée et le PASS est TOUJOURS à zéro, la vraie cause étant qu'aucune preuve
+d'écran n'existe PAR GESTE. La plomberie était nécessaire et pas suffisante.
+Quand on lève une cause et que le symptôme reste, la cause levée était une
+condition, pas LA cause.
 
 **UN NUMÉRO DE LIGNE S'ENLÈVE PLUTÔT QUE DE SE CORRIGER.** Une ancre se retrouve
 par son NOM, un numéro se périme à chaque train, et il y en a eu dix-neuf en une

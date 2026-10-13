@@ -75,6 +75,37 @@ pas », ce qui est la bonne question.
 sur `877cbd7c1`. Rien, dans le fichier, ne signale ce mouvement. C'est le
 sujet de la partie suivante.
 
+## III bis. Ce que `vues` cache de plus qu'un périmètre : une NATURE
+
+Ajouté le 13.10 après un article payé par deux fenêtres : un nom qui ne dit
+pas ce que la valeur EST fabrique des faux verdicts dans les deux sens. La
+partie III ci-dessus disait que `summe.vues` compte autre chose. Elle ne
+disait pas le plus important, et le voici.
+
+**Les trois nombres ne sont pas de la même nature.** `ansicht` (76) et
+`ansichtMenu` (68) sont des faits d'INVENTAIRE : ils décrivent ce que l'app
+contient, et ils ne bougent que si l'app gagne ou perd une vue. `summe.vues`
+(67) est le RÉSULTAT D'UNE MESURE : il décrit ce qu'un balayage a trouvé dans
+le code, et il bouge dès qu'une ancre `data-anker` littérale est ajoutée,
+retirée ou rendue interpolée, **sans que l'app ait gagné ni perdu une seule
+vue**.
+
+C'est ce qui s'est produit sous mes yeux pendant l'audit : le champ valait 66
+le 12.10 et 67 le 13.10, alors qu'aucune vue n'est née dans l'intervalle. Un
+lecteur qui tient les trois pour des inventaires lit ce mouvement comme
+« l'app a gagné une vue », ce qui est faux dans les deux sens : il croit un
+changement qui n'a pas eu lieu, et il manque celui qui a eu lieu, dans le
+code.
+
+**Ce que la définition doit donc porter**, en plus du périmètre : un
+inventaire se compare à un autre inventaire ; un résultat de mesure ne se
+compare qu'à lui-même, pris par le même instrument. Opposer 67 à 68 n'est pas
+une erreur d'arithmétique, c'est une faute de catégorie. Le nom
+`vuesAvecAncre` proposé plus haut la rend plus difficile ; la phrase qui
+l'accompagne doit dire la nature, et pas seulement le contenu : « RÉSULTAT DE
+MESURE : les vues et écrans P5 où le balayage a trouvé au moins une ancre
+littérale ; bouge avec le code, pas avec l'inventaire ».
+
 ## IV. La forme proposée pour le champ de provenance
 
 Une date dit QUAND, pas D'OÙ. C'est ce manque qui a laissé passer les 42

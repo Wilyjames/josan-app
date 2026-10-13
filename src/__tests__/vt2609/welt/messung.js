@@ -334,6 +334,10 @@ export async function jalonMessen(W, bis) {
 export async function weltZaehlerMessen(W, bis) {
   const fr = await sGet("state:fuelreq", {});
   const mat = await sGet("state:material", {});
+  // Les deux clés de la paie : la libération par homme et par mois, et les dossiers de
+  // clarification. Lues au dépôt comme les dix-sept autres, donc valables sur ce jour-là seulement.
+  const freigaben = Object.values(await sGet("state:lohnfreigabe", {}) || {});
+  const klaerung = (await sGet("state:lohnklaerung", [])) || [];
   const bew = mat.bewegungen || [];
   const lohnabzuege = (fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt");
   const vorschuesse = (W.sonstige || []).filter((a) => a.typ === "vorschuss");
@@ -354,6 +358,16 @@ export async function weltZaehlerMessen(W, bis) {
     kfzKosten: W.kostenPositionen.filter((k) => k.quelle === "fuhrpark_kosten").length,
     rechnungen: (W.fin.rechnungen || []).length,
     rechnungenSumme: E2((W.fin.rechnungen || []).reduce((t, r) => t + (+r.betrag || 0), 0)),
+    // 13.10.2026 · LAUF 4 — L'ÉTAT DE LA FREIGABE ET LES DOSSIERS DE CLARIFICATION, ajoutés sur
+    // l'accord de la coordination. Le jalon portait les MONTANTS de la paie et pas l'état de sa
+    // libération : une ligne qui attendait « Der Lohn ist bereits freigegeben » et obtenait
+    // « Lohn-Freigabe wartet auf Klärung » ne pouvait donc pas être tranchée par l'oracle, alors
+    // que c'est de l'argent et que c'est son domaine. Les compteurs passent de dix-neuf à
+    // vingt-trois, et tous leurs lecteurs sont repris dans le même geste.
+    lohnFreigabe: { freigegeben: freigaben.filter((r) => r && r.freigegeben !== false && r.freigabeTs).length,
+      zurueckgenommen: freigaben.filter((r) => r && r.freigabeZurueckTs).length },
+    lohnKlaerung: { faelle: klaerung.length,
+      offen: klaerung.filter((f) => !["geklärt", "für Lohn freigegeben"].includes(String((f || {}).status || ""))).length },
   };
 }
 
