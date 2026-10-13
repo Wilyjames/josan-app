@@ -11,7 +11,10 @@
 //    ① le relevé est déterministe : deux courses, le même résultat ;
 //    ② chaque lien cite des lignes qui existent, et la ligne citée porte
 //       bien l'écriture ou la lecture qu'on lui prête ;
-//    ③ chacune des 765 fonctions de la Seitenabdeckung a sa ligne dans
+//    ③ chacune des fonctions de la Seitenabdeckung a sa ligne dans
+//       `fonctions`, et le COUPLE « couvertes par un geste » et « sans geste »
+//       est rendu plutôt qu'un compte de lignes, parce que le champ `szenario`
+//       nomme les gestes qui couvrent la ligne et non une clef :
 //       `fonctions`, même vide, et alors avec son motif ;
 //    ④ aucune porte d'écriture de src/diagnose/gate-sweep.json n'est oubliée.
 //  Il relit aussi le registre écrit : un registre en retard sur le code se
@@ -28,7 +31,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liensBerechnen, planBerechnen, planEcart, drehbuchLesen, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL = join(RACINE, ZIEL_REL);
@@ -101,31 +104,65 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
 
   it("② chaque lien cite une écriture et des lectures dont les lignes existent et portent le geste", () => {
     expect(pruefeLiens(erste).slice(0, 20)).toEqual([]);
+    // AUCUN LIEN SANS ÉCRAN NE RESTE MUET (pièce « c » du 13.10) : il est nommé
+    // dans `liensSansEcran`, avec son lecteur, l'unité qui lit, le nombre
+    // d'appelants, le motif et l'hypothèse que la mesure soutient. Sans cela,
+    // une fenêtre qui joue les liens dépense son temps sur des impossibles
+    // sans savoir que c'était impossible.
+    const sansEcran = new Set((erste.liensSansEcran || []).map((x) => x.id));
+    const muets = erste.liens.filter((l) => !l.lecteurs.some((r) => r.ecran) && !sansEcran.has(l.id)).map((l) => l.id);
+    expect(muets.slice(0, 10), "des liens qu'aucun écran ne lit ne sont pas rendus dans liensSansEcran").toEqual([]);
+    const sansMotif = (erste.liensSansEcran || []).filter((x) => !x.motif || !x.hypothese || !x.lecteurs.length).map((x) => x.id);
+    expect(sansMotif.slice(0, 10), "un lien sans écran doit porter son lecteur, son motif et son hypothèse").toEqual([]);
+    expect(erste.summe.liensSansEcran).toBe((erste.liensSansEcran || []).length);
+    console.log(`② liens qu'aucun écran ne lit : ${erste.summe.liensSansEcran} sur ${erste.liens.length}, par hypothèse ${Object.entries(erste.summe.liensSansEcranParHypothese || {}).map(([h, n]) => `${h} ${n}`).join(" ; ")}.`);
   });
 
-  it("③ chacune des 767 fonctions de la Seitenabdeckung a sa ligne, et un motif quand elle est vide", () => {
+  it("③ chacune des fonctions de la Seitenabdeckung a sa ligne, et un motif quand elle est vide", () => {
     const abdeckung = lies("src/diagnose/seiten-abdeckung.json");
-    expect(abdeckung.zeilen.length).toBe(767); // 13.10 train 8 : +2, les déclarantes apprennent des écrans
+    // L'ATTENDU SE LIT DANS LA SOURCE, et c'est l'ensemble des identifiants,
+    // pas leur nombre. Un littéral écrit un soir (765) rougit au train
+    // suivant sans rien prouver de plus ; l'égalité d'ensembles ci-dessous
+    // est plus stricte qu'un compte, et elle suit le socle. Une ligne sans
+    // `szenario` ne nomme aucune fonction : elle est écartée ici comme dans
+    // le relevé, et rendue dans `quellen.seitenAbdeckung.lignesSansId`.
+    const szenarien = new Set(abdeckung.zeilen.map((z) => z.szenario).filter(Boolean));
+    // LE COUPLE, ET NON UN COMPTE (demande de la coordination du 13.10). Le
+    // champ `szenario` nomme les gestes qui couvrent la ligne, et il est vide
+    // quand aucun geste ne cite l'ancre : un compte de lignes dit donc autre
+    // chose à chaque train sans que personne n'ait rien cassé, alors que le
+    // couple garde son sens, une déclaration d'écran déplaçant un nombre
+    // d'une colonne à l'autre. Ce que le banc exige est la cohérence du
+    // couple, et non un chiffre figé.
+    const couple = abdeckungCouple(RACINE);
+    expect(couple.couvertesParUnGeste + couple.sansGeste).toBe(couple.lignes);
+    expect(couple.couvertesParUnGeste).toBe(szenarien.size);
+    for (const [src, c] of Object.entries(couple.parSource)) {
+      expect(c.couvertes + c.sansGeste, `${src} : le couple ne somme pas aux lignes de cette source`).toBe(c.lignes);
+    }
     const ids = new Set(erste.liens.map((l) => l.id));
     const fehler = [];
     for (const z of abdeckung.zeilen) {
+      if (!z.szenario) continue;
       const f = erste.fonctions[z.szenario];
       if (!f) { fehler.push(`${z.szenario} : absente`); continue; }
       if (!Array.isArray(f.amont) || !Array.isArray(f.aval)) fehler.push(`${z.szenario} : amont ou aval manquant`);
       if ((!f.amont.length || !f.aval.length) && !f.motif) fehler.push(`${z.szenario} : vide sans motif`);
       for (const id of [...f.amont, ...f.aval]) if (!ids.has(id)) fehler.push(`${z.szenario} : lien inconnu ${id}`);
     }
-    expect(Object.keys(erste.fonctions).length).toBe(766); // 13.10 train 8, au recompte
+    expect(new Set(Object.keys(erste.fonctions))).toEqual(szenarien);
     expect(fehler.slice(0, 20)).toEqual([]);
+    console.log(`③ Seitenabdeckung, le couple : ${couple.couvertesParUnGeste} lignes couvertes par au moins un geste, ${couple.sansGeste} sans geste, sur ${couple.lignes} ; par source ${Object.entries(couple.parSource).map(([q, c]) => `${q} ${c.couvertes}/${c.sansGeste}`).join(" ; ")} ; ${couple.aGestesJoints} lignes dont le champ nomme plusieurs gestes joints, comptées à part puisqu'elles se lisent mal quand on prend ce champ pour une clef.`);
   });
 
   it("④ aucune porte d'écriture du Gate Sweep n'est oubliée", () => {
     const gs = lies("src/diagnose/gate-sweep.json");
     const schreibend = gs.tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
-    // 12.10 soir : 513 — la 513e est verwaltungRepository.dokumentAnfordern (n483)
-    // au registre (661 a 670 portes). Le compte est un garde-fou : la ligne
-    // suivante est la vraie regle, la carte couvre EXACTEMENT les portes.
-    expect(schreibend.length).toBe(513);
+    // 12.10 soir : 513 portes d'écriture, la 513e étant
+    // verwaltungRepository.dokumentAnfordern (n483) au registre. Le compte ne
+    // s'écrit pas en dur, il croît à chaque train : la ligne suivante est la
+    // vraie règle, la carte couvre EXACTEMENT les portes du Gate Sweep.
+    expect(schreibend.length).toBeGreaterThanOrEqual(513);
     expect(Object.keys(erste.portes).sort()).toEqual(schreibend);
     const fehler = [];
     for (const p of schreibend) {
@@ -153,32 +190,55 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     }
     const c = erste.quellen.documents;
     expect(c.eintraege).toBe(c.bestaetigt + c.gestrichen + c.ohneLien);
+    // UNE RADIATION SIGNÉE PORTE SA DÉCISION. Un lien rayé sort du registre,
+    // mais sa décision, son motif et sa preuve restent lisibles : sans quoi la
+    // rayure se relirait comme un oubli, et quelqu'un redemanderait pourquoi.
+    const ids = new Set(erste.liens.map((l) => l.id));
+    for (const r of erste.rayesSignes || []) {
+      expect(r.decision, `${r.id} : radiation sans décision citée`).toBeTruthy();
+      expect(r.motif, `${r.id} : radiation sans motif`).toBeTruthy();
+      expect(r.preuve && r.preuve.length, `${r.id} : radiation sans preuve`).toBeGreaterThan(0);
+      if (r.etat === "rayé du registre") expect(ids.has(r.id), `${r.id} : rayé mais encore dans liens`).toBe(false);
+    }
+    expect(erste.summe.rayesSignes).toBe((erste.rayesSignes || []).filter((r) => r.etat === "rayé du registre").length);
   });
 
   it("⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent", () => {
     expect(plan, "le registre doit être écrit avant la table").not.toBeNull();
     const ids = new Set(erste.liens.map((l) => l.id));
+    // UN LIEN RAYÉ N'EST PAS UN LIEN INCONNU. La table posée nomme encore le
+    // lien que la coordination a signé rayé, puisqu'elle précède la rayure :
+    // c'est un constat pour les lots qui ont écrit ces gestes, pas une table
+    // qui invente. On les compte à part et on les nomme, au lieu de rougir.
+    const rayes = new Set((erste.rayesSignes || []).filter((r) => r.etat === "rayé du registre").map((r) => r.id));
+    const surRaye = new Set();
+    const connu = (x) => ids.has(x) || (rayes.has(x) && (surRaye.add(x), true));
     const gestenIds = new Set(drehbuchLesen(RACINE).flatMap((t) => t.gesten.map((g) => g && g.id)));
     const fehler = [];
     const geoeffnet = new Set();
+    const gestesSurRaye = new Set();
     for (const [tag, j] of Object.entries(plan.parJour)) {
       for (const g of j.gesten) {
         if (!gestenIds.has(g.id)) fehler.push(`${tag} : geste inconnu ${g.id}`);
         if (!g.id.startsWith(tag + "|")) fehler.push(`${tag} : le geste ${g.id} n'est pas de ce jour`);
         for (const d of [...(g.deckt || []), ...(g.relit || [])]) {
           if (!d.startsWith("lien:")) fehler.push(`${g.id} : « ${d} » n'est pas au format lien:<id>`);
-          else if (!ids.has(d.slice(5))) fehler.push(`${g.id} : lien inconnu ${d}`);
+          else if (!connu(d.slice(5))) fehler.push(`${g.id} : lien inconnu ${d}`);
+          else if (rayes.has(d.slice(5))) gestesSurRaye.add(g.id);
         }
         for (const d of g.deckt || []) geoeffnet.add(d.slice(5));
       }
-      for (const id of j.liens) if (!ids.has(id)) fehler.push(`${tag} : lien inconnu ${id}`);
+      for (const id of j.liens) if (!connu(id)) fehler.push(`${tag} : lien inconnu ${id}`);
     }
+    if (surRaye.size) console.log(`⑧ la table posée nomme ${surRaye.size} lien(s) rayé(s) par décision signée, cité(s) par ${gestesSurRaye.size} geste(s) : ${[...surRaye].join(", ")}. À reprendre par les lots qui ont écrit ces gestes ; la table se refera à la prochaine course de la chaîne.`);
     // chaque lien du registre est ouvert par un geste, ou rendu dans sansGeste avec sa porte
     const offen = new Set(plan.sansGeste.flatMap((p) => p.liens));
     for (const l of erste.liens) if (!geoeffnet.has(l.id) && !offen.has(l.id)) fehler.push(`${l.id} : ni ouvert par un geste ni rendu dans sansGeste`);
+    // la table posée compte les liens du registre POSÉ, rayures comprises : on
+    // la mesure contre lui et non contre mon relevé d'ici
+    expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(registre.liens.length);
     for (const p of plan.sansGeste) if (!erste.portes[p.porte]) fehler.push(`sansGeste : porte inconnue ${p.porte}`);
     expect(fehler.slice(0, 20)).toEqual([]);
-    expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(erste.liens.length);
   });
 
   it("⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch", () => {
@@ -204,9 +264,20 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // recalcul, sans quoi la garde ne garderait plus rien. Mesuré le 13.10 sur
     // le socle 1f287c523, relevé et fichiers du socle : l'identité y est
     // verte, donc cette exemption ne relâche rien là où la chaîne tourne.
-    for (const k of ["summe", "parJour", "parChaine", "sansGeste"]) {
+    // Les champs de DIAGNOSTIC, seuls excusables : les deux dictionnaires que
+    // la coordination a nommés, et leurs compteurs dans `summe`. Le compteur
+    // d'un champ de diagnostic est lui-même du diagnostic ; tout le reste de
+    // `summe` porte la couverture et doit être identique, champ par champ et
+    // non en bloc, pour qu'un écart dise lequel.
+    const DIAGNOSTIC = new Set(["ancresIntrouvables", "portesCiteesInconnues"]);
+    for (const k of ["parJour", "parChaine", "sansGeste"]) {
       expect(JSON.stringify(planGeschrieben[k]) === JSON.stringify(plan[k]),
         `⑨ la table posée et le recalcul diffèrent sur « ${k} », qui porte la couverture : un relevé plus récent n'excuse qu'un écart de diagnostic (quellen, portesCiteesInconnues, ancresIntrouvables). Relancer la chaîne chez le poseur.`).toBe(true);
+    }
+    for (const k of new Set([...Object.keys(planGeschrieben.summe), ...Object.keys(plan.summe)])) {
+      if (DIAGNOSTIC.has(k)) continue;
+      expect(JSON.stringify(planGeschrieben.summe[k]) === JSON.stringify(plan.summe[k]),
+        `⑨ summe.${k} diffère : ${JSON.stringify(planGeschrieben.summe[k])} posé contre ${JSON.stringify(plan.summe[k])} ici, et ce champ porte la couverture. Relancer la chaîne chez le poseur.`).toBe(true);
     }
     // Reste exigible : sa cohérence avec le registre qu'elle accompagne, et
     // l'écart se mesure au lieu de se taire.
@@ -225,13 +296,28 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     for (const p of planGeschrieben.sansGeste) if (!registre.portes[p.porte]) fehler.push(`sansGeste : porte inconnue ${p.porte}`);
     expect(fehler.slice(0, 20)).toEqual([]);
     expect(planGeschrieben.summe.liensOuverts + planGeschrieben.summe.liensSansGeste).toBe(registre.liens.length);
-    console.log(`⑨ même arbre (${ecart.drehbuchAujourdhui && ecart.drehbuchAujourdhui.gestes} gestes), table posée par un autre relevé (empreinte ${ecart.releveEcrit || "absente, la table précède cette mesure"} contre ${ecart.releveAujourdhui} ici) : chiffres qui bougent ${ecart.champsDifferents.join(" ; ") || "aucun"} ; cohérente avec son registre. La chaîne se relance chez le poseur.`);
+    // Le vert du cas 3 NOMME ce qu'il a excusé, à chaque fois : sans cela il
+    // se citerait plus tard comme une identité (condition de la coordination
+    // du 13.10). Et il ne vaut que dans une branche : `--plan --controle`,
+    // contrôle obligatoire avant chaque push de train, rend 1 ici.
+    console.log(`⑨ VERT PAR EXCEPTION, et voici ce qu'il excuse. Même arbre (${ecart.drehbuchAujourdhui && ecart.drehbuchAujourdhui.gestes} gestes), table posée par un autre relevé (empreinte ${ecart.releveEcrit || "absente, la table précède cette mesure"} contre ${ecart.releveAujourdhui} ici). Champs excusés : ${ecart.champsEnEcartTexte}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. Couverture identique (summe, parJour, parChaine, sansGeste), cohérence avec le registre vérifiée. Ce vert ne vaut que dans une branche : à la pose, --plan --controle rend 1 tant que la chaîne n'a pas tourné.`);
   });
 
   it("⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui", () => {
     expect(registre, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/liens.mjs`).not.toBeNull();
-    expect(Object.keys(registre.portes).length).toBe(513);   // 12.10 soir : 513, avec dokumentAnfordern (n483)
-    expect(Object.keys(registre.fonctions).length).toBe(766); // 13.10 train 8, au recompte
+    // Les deux attendus se lisent dans leurs sources, pour que le banc suive le
+    // socle sans qu'on le retouche à chaque train. Le registre POSÉ peut venir
+    // d'un relevé plus ancien que celui d'ici : on exige donc qu'il COUVRE
+    // chaque porte d'écriture et chaque fonction nommée, sans lui interdire de
+    // porter en plus une entrée qu'un relevé plus ancien fabriquait (l'entrée
+    // de clef vide des deux lignes sans `szenario`).
+    const gsSchreibend = lies("src/diagnose/gate-sweep.json").tore.filter((t) => t.schreibend).map((t) => t.porte);
+    const szenarien = lies("src/diagnose/seiten-abdeckung.json").zeilen.map((z) => z.szenario).filter(Boolean);
+    const manque = [
+      ...gsSchreibend.filter((p) => !registre.portes[p]).map((p) => `porte ${p} absente du registre posé`),
+      ...[...new Set(szenarien)].filter((z) => !registre.fonctions[z]).map((z) => `fonction ${z} absente du registre posé`),
+    ];
+    expect(manque.slice(0, 20)).toEqual([]);
     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
   });
 });

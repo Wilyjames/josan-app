@@ -25,7 +25,8 @@
 // ============================================================
 import { describe, it, expect, afterAll } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, statSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
@@ -741,10 +742,17 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const { gesten, banc, ecran } = jour();
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
     expect(v.summe).toEqual({ PASS: 2, A: 1, B: 1, C: 1, I: 1, M: 1, OFFEN: 3 });
-    expect(v.offen).toBe(5);
+    // L'ENSEMBLE des états attendus, écrit UNE fois, et tous les comptes en
+    // découlent : un ensemble ne périme que quand la chose change, là où un
+    // littéral « 5 » périme dès que la fixture grandit, et il NOMME ce qui a
+    // bougé au lieu de dire « 5 attendu, 6 obtenu ».
+    const STAENDE = ["PASS", "PASS", "A", "B", "C", "I", "M", "OFFEN", "OFFEN", "OFFEN"];
+    expect(v.gesten.map((z) => z.stand)).toEqual(STAENDE);
+    const klassiert = STAENDE.filter((x) => x !== "PASS" && x !== OFFEN);
+    expect(v.offen).toBe(klassiert.length);
     expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(Object.values(v.summe).reduce((a, b) => a + b, 0)).toBe(v.gesten.length);
-    expect(v.gesten.map((z) => z.stand)).toEqual(["PASS", "PASS", "A", "B", "C", "I", "M", "OFFEN", "OFFEN", "OFFEN"]);
+    expect(v.gesten.length).toBe(STAENDE.length);
     for (const z of v.gesten) expect(z.motif.length, z.id).toBeGreaterThan(0);
     expect(v.tag).toBe(TAG);
     expect(v.klassen).toEqual(KLASSEN);
@@ -757,7 +765,9 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const ecran = new Map([[gid(1), ecranOk(1)]]);
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
     expect(v.summe).toEqual({ PASS: 1, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 2 });
-    expect(v.offen).toBe(0);
+    // `offen` se DÉDUIT de la somme déjà comparée ci-dessus : le littéral était
+    // en double, et deux littéraux pour une seule vérité en périment deux.
+    expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.ohneGeste).toEqual([]);
     const vide = vergleicheTag({ tag: TAG, gesten: [], banc: new Map(), ecran: new Map(), orakel: null });
     expect(vide.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
@@ -768,9 +778,10 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const autre = { ...kurz(1), id: "2026-11-27|lohn|essai|01", tag: "2026-11-27", uhr: "2026-11-27T09:00" };
     const { gesten, banc, ecran } = jour();
     const v = vergleicheTag({ tag: TAG, gesten: [autre, ...gesten, null], banc, ecran, orakel: null });
-    expect(v.gesten).toHaveLength(10);
+    // L'ensemble exact des gestes du jour, et non leur nombre.
+    expect(v.gesten.map((z) => z.id)).toEqual(gesten.map((g) => g.id));
     expect(v.gesten.map((z) => z.id)).not.toContain(autre.id);
-    expect(v.summe.A + v.summe.PASS + v.summe.OFFEN + v.summe.B + v.summe.C + v.summe.I + v.summe.M).toBe(10);
+    expect(Object.values(v.summe).reduce((a, b) => a + b, 0)).toBe(v.gesten.length);
     // Témoin contraire : le même appel pour le 27.11 ne classe que le geste du 27.11.
     const v27 = vergleicheTag({ tag: "2026-11-27", gesten: [autre, ...gesten], banc, ecran, orakel: null });
     expect(v27.gesten.map((z) => z.id)).toEqual([autre.id]);
@@ -789,8 +800,12 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
     expect(v.ohneGeste).toEqual([fremd2, fremd1]);
     // Ces lignes ne comptent dans aucune classe.
-    expect(v.gesten).toHaveLength(10);
-    expect(v.summe.PASS).toBe(2);
+    // Les lignes étrangères ne changent NI l'ensemble des gestes classés, ni
+    // celui des verts : c'est ce qu'on dit, et non deux nombres. Les deux
+    // premiers gestes de la fixture sont les verts, par construction.
+    expect(v.gesten.map((z) => z.id)).toEqual(gesten.map((g) => g.id));
+    expect(v.gesten.filter((z) => z.stand === "PASS").map((z) => z.id))
+      .toEqual(gesten.slice(0, 2).map((g) => g.id));
     // Témoin contraire : sans ligne étrangère, rien.
     const j = jour();
     expect(vergleicheTag({ tag: TAG, gesten: j.gesten, banc: j.banc, ecran: j.ecran, orakel: null }).ohneGeste).toEqual([]);
@@ -808,7 +823,7 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
       ecran: new Map([[ID, ecranZeile()]]), orakel: ORAKEL, quellen });
     expect(v.quellen).toEqual(quellen);
     expect(v.gesten[0].stand).toBe("A");
-    expect(v.offen).toBe(1);
+    expect(v.gesten.filter((z) => z.klasse).map((z) => z.id)).toEqual([ID]);
   });
 });
 
@@ -827,14 +842,15 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
   it("① un fichier absent rend fehlt true, sans erreur ni ligne (un fichier vide n'est pas absent)", () => {
     const absent = liesJsonl(join(TMP, "jsonl", "nulle-part.jsonl"));
     expect(absent.fehlt).toBe(true);
-    expect(absent.zeilen.size).toBe(0);
+    // Les CLEFS lues, et non leur nombre : si une ligne fuit, le rouge la nomme.
+    expect([...absent.zeilen.keys()]).toEqual([]);
     expect(absent.fehler).toEqual([]);
     expect(liesJsonl(undefined).fehlt).toBe(true);
     expect(liesJsonl("").fehlt).toBe(true);
     // Témoin contraire.
     const vide = liesJsonl(jsonlDatei("leer.jsonl", ""));
     expect(vide.fehlt).toBe(false);
-    expect(vide.zeilen.size).toBe(0);
+    expect([...vide.zeilen.keys()]).toEqual([]);
     expect(vide.fehler).toEqual([]);
   });
 
@@ -847,19 +863,20 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
     ].join("\n"));
     const r = liesJsonl(datei);
     expect(r.fehlt).toBe(false);
-    expect(r.fehler).toHaveLength(1);
-    expect(r.fehler[0]).toContain(`${datei}:3`);
+    // La liste des fautes, membre par membre : elle dit LAQUELLE, et un rouge
+    // nomme la faute en trop au lieu de dire « 1 attendu, 2 obtenu ».
+    expect(r.fehler).toEqual([expect.stringContaining(`${datei}:3`)]);
     expect(r.fehler[0]).toMatch(/JSON illisible/);
     expect([...r.zeilen.keys()]).toEqual(["a", "b"]);
     // Une ligne JSON valide mais sans id est une faute aussi.
     const sansId = liesJsonl(jsonlDatei("ohne-id.jsonl", `${JSON.stringify({ statut: "PASS" })}\n${JSON.stringify({ id: "c" })}\n`));
-    expect(sansId.fehler).toHaveLength(1);
-    expect(sansId.fehler[0]).toMatch(/:1 : ligne sans id/);
-    expect(sansId.zeilen.size).toBe(1);
+    expect(sansId.fehler).toEqual([expect.stringMatching(/:1 : ligne sans id/)]);
+    // La ligne qui SURVIT est nommée : c'est « c », celle qui portait un id.
+    expect([...sansId.zeilen.keys()]).toEqual(["c"]);
     // Témoin contraire : un fichier sain n'a aucune faute (fins de ligne Windows comprises).
     const sain = liesJsonl(jsonlDatei("sain.jsonl", `${JSON.stringify({ id: "a" })}\r\n${JSON.stringify({ id: "b" })}\r\n`));
     expect(sain.fehler).toEqual([]);
-    expect(sain.zeilen.size).toBe(2);
+    expect([...sain.zeilen.keys()]).toEqual(["a", "b"]);
   });
 
   it("③ la dernière ligne d'un même id gagne (un jour rejoué réécrit son geste), les autres ids restent", () => {
@@ -869,7 +886,7 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
       JSON.stringify({ id: "a", statut: "PASS", grund: "" }),
     ].join("\n") + "\n");
     const r = liesJsonl(datei);
-    expect(r.zeilen.size).toBe(2);
+    expect([...r.zeilen.keys()]).toEqual(["a", "b"]);
     expect(r.zeilen.get("a")).toMatchObject({ statut: "PASS", grund: "" });
     expect(r.zeilen.get("b").statut).toBe("PASS");
     // L'ordre de lecture est celui de la première apparition de l'id.
@@ -926,7 +943,7 @@ describe("LAUF 4 · comparateur · la ligne de commande", () => {
     const v = lies(s.vergleich);
     expect(v.tag).toBe(TAG);
     expect(v.summe).toEqual({ PASS: 3, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
-    expect(v.offen).toBe(0);
+    expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.gesten.map((z) => z.stand)).toEqual(["PASS", "PASS", "PASS"]);
     expect(v.gesten.map((z) => z.id)).toEqual([ID, ID_R, ID_L]);
     expect(v.ohneGeste).toEqual([]);
@@ -945,7 +962,7 @@ describe("LAUF 4 · comparateur · la ligne de commande", () => {
     expect(r.stdout).toContain(`  A  ${ID} : `);
     const v = lies(s.vergleich);
     expect(v.summe).toEqual({ PASS: 2, A: 1, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
-    expect(v.offen).toBe(1);
+    expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(v.gesten.find((z) => z.id === ID)).toMatchObject({ klasse: "A", stand: "A" });
   });
 
@@ -960,7 +977,14 @@ describe("LAUF 4 · comparateur · la ligne de commande", () => {
       const s = szenario(`klasse-${klasse}`, { ecranZeilen });
       const r = lauf(s.argv);
       expect(r.status, `${klasse} : ${r.stderr}`).toBe(1);
-      expect(lies(s.vergleich).summe[klasse], klasse).toBe(1);
+      // L'ENSEMBLE des classes qui portent quelque chose, et non le compte
+      // d'une seule : un rouge dit alors QUELLE classe a bougé. Le scénario
+      // porte trois gestes, celui de la classe visée et deux verts.
+      const sm = lies(s.vergleich).summe;
+      expect(Object.entries(sm).filter(([, n]) => n > 0).map(([k]) => k).sort(), klasse)
+        .toEqual([...new Set([klasse, "PASS"])].sort());
+      expect(Object.values(sm).reduce((a, b) => a + b, 0), klasse)
+        .toBe(lies(s.vergleich).gesten.length);
     }
     // Témoin contraire : sans la ligne d'écran du premier geste, un OFFEN : rien n'est en faute, sortie 0, mais pas de PASS.
     const offen = szenario("offen", { ecranZeilen: [ecranRefus(), ecranLesen()] });
@@ -1083,16 +1107,168 @@ describe("LAUF 4 · comparateur · les fichiers de preuve absents", () => {
     expect(v.quellen.banc).toMatch(/BEWEIS-BANC-2026-11-26\.jsonl$/);
     expect(v.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 3 });
     expect(v.gesten.every((z) => z.fehlt === "ecran")).toBe(true);
-    // Témoin contraire : avec le fichier d'écran, PASS.
-    expect(vergleichLaufen(s.optionen).v.summe.PASS).toBe(3);
+    // Témoin contraire : avec le fichier d'écran, les MÊMES gestes passent au
+    // vert, et on dit lesquels : un compte « 3 » ne dirait pas si c'est bien
+    // ceux-là.
+    const avec = vergleichLaufen(s.optionen).v;
+    expect(avec.gesten.filter((z) => z.stand === "PASS").map((z) => z.id))
+      .toEqual(v.gesten.map((z) => z.id));
   });
 
   it("② sans fichier de banc, chaque geste reste OFFEN côté banc, même si l'écran est PASS", () => {
     const s = szenario("sans-banc");
     const { v } = vergleichLaufen({ ...s.optionen, banc: join(s.wurzel, "pas-de-banc.jsonl") });
     expect(v.quellen.banc).toBeNull();
-    expect(v.summe.OFFEN).toBe(3);
+    expect(v.gesten.filter((z) => z.stand === OFFEN).map((z) => z.id))
+      .toEqual(v.gesten.map((z) => z.id));
     expect(v.summe.PASS).toBe(0);
     expect(v.gesten.every((z) => z.fehlt === "banc")).toBe(true);
+  });
+});
+
+// ------------------------------------------------------------
+//  LES DOSSIERS P3 : UN ÉCRAN JOIGNABLE N'EST PAS UNE VALEUR RELUE (13.10.2026)
+// ------------------------------------------------------------
+//  La coordination demande de brancher `DOSSIERS/P3-*.json` sur la colonne
+//  ÉCRAN et de chiffrer ce que ça libère. Mesuré sur les trois dossiers du
+//  socle avant d'écrire : 42 écrans, 21 avec `mesuree_a_l_ecran: true`, 18 pas
+//  `fait: true`, 35 des 42 noms d'écran aussi nommés par des gestes, et 96
+//  gestes nommant dans leur `lesen` un écran prouvé ouvert. Mais ZÉRO des 18
+//  pas faits ne porte une ancre qu'un geste nomme : leurs ancres sont celles du
+//  harnais. Et aucun champ, dans aucun des 42 écrans, ne porte une VALEUR
+//  relue : `forme` dit « OUVERT_PAR_LE_PAS », rien ne dit ce qu'on a lu.
+//
+//  Le branchement libère donc ZÉRO PASS, et c'est le chiffre demandé. Accorder
+//  PASS parce qu'un écran s'ouvre fabriquerait exactement les verts que ce banc
+//  a servi à retirer. Ce que la plomberie fait, et qui est utile : elle rend
+//  l'OFFEN instructif en nommant le dossier et l'écran prouvé ouvert, et elle
+//  est prête pour le jour où un dossier portera une valeur.
+describe("LAUF 4 · comparateur · les dossiers P3 de l'écran", () => {
+  const DOSSIERS = join(dirname(fileURLToPath(import.meta.url)), "fixtures", "dossiers");
+
+  it("① il lit les écrans prouvés ouverts et les ancres dont un pas est fait", async () => {
+    const { dossiersP3Lesen } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const t = dossiersP3Lesen(DOSSIERS);
+    expect([...t.keys()].sort()).toEqual(["essai-ecran-non-prouve", "essai-ecran-prouve"]);
+    const prouve = t.get("essai-ecran-prouve");
+    expect(prouve.ouvert).toBe(true);
+    expect(prouve.dossier).toBe("P3-essai.json");
+    // Seules les ancres dont le PAS est fait comptent : « pas-nee » n'y est pas.
+    expect([...prouve.ancres]).toEqual(["essai.ancre-jouee"]);
+    expect(t.get("essai-ecran-non-prouve").ouvert).toBe(false);
+    // Un dossier absent ne fait pas tomber le comparateur.
+    expect([...dossiersP3Lesen(join(DOSSIERS, "nulle-part")).keys()]).toEqual([]);
+  });
+
+  it("② un écran prouvé ouvert rend l'OFFEN instructif, et n'accorde AUCUN vert", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-prouve", anker: "essai.ancre-jouee" }] };
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] };
+    const z = vergleicheGeste(g, banc, undefined, null, schirme);
+    // LE POINT : toujours OFFEN, jamais PASS. L'écran s'ouvre, personne n'a lu.
+    expect(z.stand).toBe(OFFEN);
+    expect(z.klasse).toBe(null);
+    expect(z.fehlt).toBe("ecran");
+    expect(z.motif).toMatch(/prouvé ouvert/);
+    expect(z.motif).toMatch(/P3-essai\.json/);
+    expect(z.motif).toMatch(/il manque la LECTURE de la valeur/);
+    expect(z.schirmBeleg).toMatchObject({ schirm: "essai-ecran-prouve", ankerFait: true });
+  });
+
+  it("③ un écran NON prouvé laisse le motif d'avant : rien n'est inventé", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-non-prouve", anker: "essai.ancre-jouee" }] };
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] };
+    const z = vergleicheGeste(g, banc, undefined, null, schirme);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.motif).toMatch(/pas de ligne à l'écran/);
+    expect(z.schirmBeleg).toBeUndefined();
+  });
+
+  it("④ une ancre PRÉSENTE mais non jouée se distingue d'une ancre jouée", async () => {
+    const { dossiersP3Lesen, vergleicheGeste } = await import("../../../scripts/v10/lauf4/vergleich.mjs");
+    const schirme = dossiersP3Lesen(DOSSIERS);
+    const g = { id: "g1", tag: TAG, erwartet: { ergebnis: "ok" },
+      lesen: [{ profil: "einsatzleiter", schirm: "essai-ecran-prouve", anker: "essai.ancre-pas-nee" }] };
+    const z = vergleicheGeste(g, { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] }, undefined, null, schirme);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.motif).toMatch(/prouvé ouvert/);
+    expect(z.motif).not.toMatch(/son ancre/);
+    expect(z.schirmBeleg.ankerFait).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  LA TYPOGRAPHIE SE NORMALISE, LE CODE DE REFUS NON (13.10.2026)
+// ------------------------------------------------------------
+//  Décision de la coordination, mesurée par K3 : neuf lignes sur 424 sont
+//  rouges pour UN CARACTÈRE, un trait d'union de clavier contre un cadratin
+//  dans « Grund ist Pflicht — … ». La frontière est de K3 : un juge qui
+//  normalise un LIBELLÉ n'a pas à normaliser `fensterAbgelaufen`, parce que la
+//  typographie n'est pas un fait de l'app et que le code de refus l'est.
+//
+//  Ces témoins tiennent les DEUX côtés, et le second est le plus important :
+//  une normalisation qui avale une vraie différence est pire que neuf rouges
+//  de ponctuation.
+describe("LAUF 4 · banc · la typographie d'un libellé et la sévérité d'un code", () => {
+  it("① le cadratin, l'espace insécable et les guillemets ne font plus un rouge", async () => {
+    const { motifPasst, typografieNorm } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Le cas mesuré par K3, dans les deux sens.
+    expect(motifPasst("Grund ist Pflicht - warum wird das zurückgenommen?",
+      "Grund ist Pflicht — warum wird das zurückgenommen?")).toBe(true);
+    expect(motifPasst("Büro-Monat 2026-11 ist bereits geschlossen.",
+      "Büro‑Monat 2026‑2011 ist bereits geschlossen.")).toBe(false);
+    // L'espace insécable et l'espace fine valent une espace.
+    expect(motifPasst("Monat 2026-11 ist abgeschlossen",
+      "Monat 2026-11 ist abgeschlossen")).toBe(true);
+    // Les guillemets de toute famille valent le guillemet droit.
+    expect(motifPasst('Rolle „lohn" darf nicht schreiben',
+      "Rolle «lohn» darf nicht schreiben")).toBe(true);
+    // Et une référence de source collée au message ne compte pas dans le message.
+    expect(motifPasst("Ein Zeiger braucht ein Ziel",
+      "Ein Zeiger braucht ein Ziel (src/modules/ln/repository.js:412)")).toBe(true);
+    expect(typografieNorm("A — B C (planung.js:845)")).toBe("a - b c");
+  });
+
+  it("② un CODE de refus reste jugé AU CARACTÈRE", async () => {
+    const { motifPasst } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Le libellé passe à la normalisation, le code doit se retrouver tel quel.
+    expect(motifPasst("Dieses Dokument gibt es nicht · unbekanntes_dokument",
+      "Dieses Dokument gibt es nicht — · unbekanntes_dokument")).toBe(true);
+    // Un code voisin d'une lettre n'est PAS le même code.
+    expect(motifPasst("Dieses Dokument gibt es nicht · unbekanntes_dokument",
+      "Dieses Dokument gibt es nicht · unbekanntes_dokumente")).toBe(false);
+    // Un code en chameau non plus : la casse y est un fait.
+    expect(motifPasst("Fenster zu · fensterAbgelaufen", "Fenster zu · fensterabgelaufen")).toBe(false);
+    expect(motifPasst("Fenster zu · fensterAbgelaufen", "Fenster zu — · fensterAbgelaufen")).toBe(true);
+  });
+
+  it("③ la normalisation n'avale PAS une vraie différence de message", async () => {
+    const { motifPasst } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // Deux phrases différentes restent différentes : rien dans la normalisation
+    // ne touche aux MOTS, seulement aux tirets, espaces, guillemets et sources.
+    expect(motifPasst("Grund ist Pflicht", "Titel ist Pflicht")).toBe(false);
+    expect(motifPasst("Monat ist abgeschlossen", "Monat ist offen")).toBe(false);
+    // Une négation ne se perd pas.
+    expect(motifPasst("darf nicht schreiben", "darf schreiben")).toBe(false);
+    // Un nombre ne se perd pas : « 2026-11 » et « 2026-12 » ne sont pas la même chose.
+    expect(motifPasst("Monat 2026-11 ist zu", "Monat 2026-12 ist zu")).toBe(false);
+  });
+
+  it("④ ce qui a agi sur le verdict est NOMMÉ, et seulement quand il a agi", async () => {
+    const { motifVergleich } = await import("../../../scripts/v10/lauf4/banc/ergebnis.mjs");
+    // La règle d'avant suffit : rien n'a été normalisé, le verdict se tait.
+    expect(motifVergleich("Grund ist Pflicht", "Grund ist Pflicht — warum?"))
+      .toEqual({ passt: true, normalisiert: [] });
+    // La typographie a agi : elle est nommée.
+    const v = motifVergleich("Grund ist Pflicht - warum?", "Grund ist Pflicht — warum?");
+    expect(v.passt).toBe(true);
+    expect(v.normalisiert).toEqual(["Grund ist Pflicht - warum?"]);
+    // Un rouge ne nomme rien : il n'y a pas eu de rapprochement.
+    expect(motifVergleich("Titel ist Pflicht", "Grund ist Pflicht").normalisiert).toEqual([]);
   });
 });

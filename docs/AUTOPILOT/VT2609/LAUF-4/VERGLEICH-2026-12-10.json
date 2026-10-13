@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:27.343Z"
+  },
   "tag": "2026-12-10",
-  "erzeugt": "2026-12-10T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:27.274Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-10.jsonl",
@@ -17,12 +24,12 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 41,
+    "A": 40,
     "B": 0,
     "C": 0,
-    "I": 5,
-    "M": 22,
-    "OFFEN": 47
+    "I": 0,
+    "M": 28,
+    "OFFEN": 49
   },
   "offen": 68,
   "ohneGeste": [],
@@ -61,11 +68,11 @@
       "id": "2026-12-10|mitarbeiter|glocke-lesen|neue-schicht-B03-M10#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim le 2026-12-10 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Tobias Reim le 2026-12-10 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -85,10 +92,10 @@
       "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-1012-M10#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan",
       "banc": {
         "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-12-10 (06:00-12:00) au plan"
       },
       "ecran": null,
       "orakel": {
@@ -191,11 +198,11 @@
       "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-1012#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08 · M11 · bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucune Schicht le 10.12 »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08 · M11 · bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucune Schicht le 10.12 »"
       },
       "ecran": null,
       "orakel": {
@@ -289,11 +296,11 @@
       "id": "2026-12-10|einsatzleiter|cockpit-lesen|heute#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 8 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv » (états vus : neu, offen) ; 12 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv, 2 Personen » (états vus : neu, offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv » (états vus : neu) ; 1 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv, 2 Personen » (états vus : neu)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "8 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv » (états vus : neu, offen) ; 12 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv, 2 Personen » (états vus : neu, offen)"
+        "motif": "1 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv » (états vus : neu) ; 1 ligne(s) au cockpit de la GF, aucune ne porte « 1 Baustelle aktiv, 2 Personen » (états vus : neu)"
       },
       "ecran": null,
       "orakel": {
@@ -394,11 +401,11 @@
       "id": "2026-12-10|gf|ziele-dezember|2026-12#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
+        "motif": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -425,11 +432,11 @@
       "id": "2026-12-10|gf|ziel-dezember|B08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
+        "motif": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -456,11 +463,11 @@
       "id": "2026-12-10|gf|ziel-dezember|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todos (5 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
+        "motif": "relecture en échec : todos (1 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -540,13 +547,13 @@
     },
     {
       "id": "2026-12-10|lohn|buero-kalender-lesen|2026-12#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Dezember partiel »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « Dezember partiel »"
       },
       "ecran": null,
       "orakel": {
@@ -573,11 +580,11 @@
       "id": "2026-12-10|lnb|ln-postfach-lesen|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)",
+      "motif": "le monde ne porte pas l'objet du geste : 6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
+        "motif": "6 ligne(s) au registre des Leistungsnachweise, aucune ne porte « lacune 01.12 au 10.12 nommée » (états vus : offen)"
       },
       "ecran": null,
       "orakel": {
@@ -604,11 +611,11 @@
       "id": "2026-12-10|verwaltung|radar-dokumente|dezember#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « un document échu bloque la cellule et se nomme »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "motif": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « un document échu bloque la cellule et se nomme »"
       },
       "ecran": null,
       "orakel": {
@@ -876,11 +883,11 @@
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h »)"
+        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 150 SA 58 €/h » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -907,11 +914,11 @@
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h »)"
+        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 175 SA W 60 €/h » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -938,11 +945,11 @@
       "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h ») ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h »)"
+        "motif": "relecture en échec : projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes)) ; projekte (0 ligne(s) au registre des projets, aucune ne porte « 200 ARB 52 €/h » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -1072,11 +1079,11 @@
       "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : antr (5 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : genehmigt, beantragt)) ; antr (5 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : genehmigt, beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (5 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : genehmigt, beantragt)) ; antr (5 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : genehmigt, beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)"
+        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « eingereicht » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « visible, sans bouton de décision » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « solde inchangé avant décision »)"
       },
       "ecran": null,
       "orakel": {
@@ -1173,13 +1180,13 @@
     },
     {
       "id": "2026-12-10|statistiker|projekte-lesen|B08#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "1 ligne(s) au registre des projets, aucune ne porte « 14 500,00 € » (aucun montant sur ces lignes) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 sans Ist » (états vus : Defizit)"
       },
       "ecran": null,
       "orakel": {
@@ -1216,11 +1223,11 @@
       "id": "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : genehmigt, beantragt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : beantragt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : antr (3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : genehmigt, beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : genehmigt, beantragt))"
+        "motif": "relecture en échec : antr (2 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {
@@ -1247,11 +1254,11 @@
       "id": "2026-12-10|mitarbeiter|vorschuss-zweiter|M09#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « un Antrag de 250,00 € » (états vus : genehmigt, beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : genehmigt, beantragt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:antr (statut lu « beantragt », attendu « un Antrag de 250,00 € ») ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : beantragt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : ma:antr (3 ligne(s) au écran des Anträge, aucune ne porte « un Antrag de 250,00 € » (états vus : genehmigt, beantragt)) ; antr (3 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : genehmigt, beantragt))"
+        "motif": "relecture en échec : ma:antr (statut lu « beantragt », attendu « un Antrag de 250,00 € ») ; antr (2 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : beantragt))"
       },
       "ecran": null,
       "orakel": {
@@ -1474,13 +1481,13 @@
     },
     {
       "id": "2026-12-10|lohn|nachtrag-lesen|M14-2026-11#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « novembre clos »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « novembre clos »"
       },
       "ecran": null,
       "orakel": {
@@ -1514,11 +1521,11 @@
       "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (478 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (482 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
+        "motif": "relecture en échec : durchfuehrung › zeiterfassung (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (478 ligne(s) au journal, aucune ne porte « aucune ligne zeitbefund_nachtrag nouvelle » (états vus : zugriff_verweigert, antrag_gestellt, projekt_angelegt, katalog_preis, aufgabe_angelegt, ziel_angelegt))"
       },
       "ecran": null,
       "orakel": {
@@ -1586,10 +1593,10 @@
       "id": "2026-12-10|statistiker|zuordnung-november|B03#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune position de coûts « Lohnkosten November · VT2609-B03 Karlsru » au registre (14 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune position de coûts « Lohnkosten November · VT2609-B03 Karlsru » au registre (0 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune position de coûts « Lohnkosten November · VT2609-B03 Karlsru » au registre (14 en tout)"
+        "motif": "aucune position de coûts « Lohnkosten November · VT2609-B03 Karlsru » au registre (0 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1647,14 +1654,31 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-10|k10-mitarbeiter-nichtgetragen-ma-abw-r4#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-10|kraftstoff|kfz-kosten-versuch|KA-VT2603#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fzkosten (25 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)) ; statkosten (14 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucune remontée nouvelle » (états vus : fremdleistung, steuern, psa_kleidung, verpflegung, ausbildung, leasing))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fzkosten (2 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur, sonstiges)) ; statkosten (0 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucune remontée nouvelle »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : fzkosten (25 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)) ; statkosten (14 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucune remontée nouvelle » (états vus : fremdleistung, steuern, psa_kleidung, verpflegung, ausbildung, leasing))"
+        "motif": "relecture en échec : fzkosten (2 ligne(s) au registre des coûts du parc, aucune ne porte « aucune ligne nouvelle » (états vus : reparatur, sonstiges)) ; statkosten (0 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucune remontée nouvelle »)"
       },
       "ecran": null,
       "orakel": {
@@ -1742,13 +1766,13 @@
     },
     {
       "id": "2026-12-10|lohn|lohnmonat-lesen|M10-1012#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « M10 10.12 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « lohnmonat » a levé : (index || []) is not iterable"
+        "motif": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « M10 10.12 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -1823,10 +1847,10 @@
       "id": "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.neuerMitarbeiterMitSpur » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : « stammdaten.neuerMitarbeiterMitSpur » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran",
       "banc": {
         "verdict": "NICHT_SPIELBAR",
-        "motif": "« stammdaten.neuerMitarbeiterMitSpur » est définie dans un composant de l'app (src/modules/datencenter/components/DatencenterView.jsx), pas dans le magasin : ce geste se joue à l'écran"
+        "motif": "« stammdaten.neuerMitarbeiterMitSpur » est nommée dans un composant de l'app (src/legacy/App.jsx), pas dans le magasin : ce geste se joue à l'écran"
       },
       "ecran": null,
       "orakel": {
@@ -1926,11 +1950,11 @@
       "id": "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (9 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todosall (9 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+        "motif": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
       },
       "ecran": null,
       "orakel": {
@@ -1995,14 +2019,30 @@
       "fehlt": "ecran"
     },
     {
-      "id": "2026-12-10|material|rueckgabe-entscheiden|B03-funk#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:material (35 ligne(s) au inventaire du matériel, aucune ne porte « zurückgegeben » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)) ; matverfolgung (11 ligne(s) au journal du suivi QR, aucune ne porte « B03 : 0 dehors » (états vus : ausgabe, verlust, schaden, rueckgabe)) ; material (35 ligne(s) au inventaire du matériel, aucune ne porte « Funkgerät 16 im Lager » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)) ; statkosten (14 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucun coût Material nouveau pour B03 » (états vus : fremdleistung, steuern, psa_kleidung, verpflegung, ausbildung, leasing))",
+      "id": "2026-12-10|k10-lnb-nichtgetragen-cloches#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FAIL",
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:material (35 ligne(s) au inventaire du matériel, aucune ne porte « zurückgegeben » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)) ; matverfolgung (11 ligne(s) au journal du suivi QR, aucune ne porte « B03 : 0 dehors » (états vus : ausgabe, verlust, schaden, rueckgabe)) ; material (35 ligne(s) au inventaire du matériel, aucune ne porte « Funkgerät 16 im Lager » (états vus : technik, absperrung, signal, werkzeug, funk, verbrauch)) ; statkosten (14 ligne(s) au positions de coûts du Statistiker, aucune ne porte « aucun coût Material nouveau pour B03 » (états vus : fremdleistung, steuern, psa_kleidung, verpflegung, ausbildung, leasing))"
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-10|material|rueckgabe-entscheiden|B03-funk#woche3",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Rückgabe au registre (0 en tout)",
+      "banc": {
+        "verdict": "MONDE",
+        "motif": "aucune Rückgabe au registre (0 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -2114,11 +2154,11 @@
       "id": "2026-12-10|verwaltung|aufgabe-pruefen-versuch|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (9 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : todosall (9 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+        "motif": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
       },
       "ecran": null,
       "orakel": {
@@ -2370,11 +2410,11 @@
       "id": "2026-12-10|lohn|aufgabe-erledigt|M16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (9 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : todosall (9 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
+        "motif": "relecture en échec : todosall (5 ligne(s) au boîte « zu erledigen », aucune ne porte « erledigt, zu prüfen » (états vus : offen, erledigt))"
       },
       "ecran": null,
       "orakel": {
@@ -2659,13 +2699,13 @@
     },
     {
       "id": "2026-12-10|statistiker|rentab-B03|B03#woche3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable ; le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « 30 600,00 € » (montants vus : -2103,00 €, 0,00 €, 2103,00 €, 2,00 €, -1863,00 €, 1863,00 €) ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « vollständig, zwei Rechnungen » (états vus : Defizit)"
       },
       "ecran": null,
       "orakel": {
@@ -2817,11 +2857,11 @@
       "id": "2026-12-10|gf|urlaub-entscheiden|M02#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : abwesenheiten (38 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : genehmigt, beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « débité ») ; abwesenheiten (38 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : genehmigt, beantragt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « débité ») ; abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : beantragt, genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : abwesenheiten (38 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : genehmigt, beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « débité ») ; abwesenheiten (38 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : genehmigt, beantragt))"
+        "motif": "relecture en échec : abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « M02 abwesend 21.12 au 31.12 » (états vus : beantragt, genehmigt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « débité ») ; abwesenheiten (16 ligne(s) au écran des absences, aucune ne porte « Urlaub payé en décembre » (états vus : beantragt, genehmigt))"
       },
       "ecran": null,
       "orakel": {
@@ -3065,11 +3105,11 @@
       "id": "2026-12-10|mitarbeiter|ln-anfrage-lesen|M11#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au écran des Anträge, aucune ne porte « angefordert » (états vus : genehmigt, beantragt)",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au écran des Anträge, aucune ne porte « angefordert » (états vus : beantragt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au écran des Anträge, aucune ne porte « angefordert » (états vus : genehmigt, beantragt)"
+        "motif": "1 ligne(s) au écran des Anträge, aucune ne porte « angefordert » (états vus : beantragt)"
       },
       "ecran": null,
       "orakel": {

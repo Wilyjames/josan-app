@@ -7,26 +7,27 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-13T00:13:49.560Z",
- "kopf": "371921fe88a16db40c49e81698dbd05c9206d3e6",
- "sockel": "b0dacaaaea0bfef76f8d7e7bf8e7ae55018d8054",
+ "gemessenAm": "2026-10-13T06:09:57.816Z",
+ "kopf": "c56863d2815a80629f4943137ebf36a91de500b3",
+ "sockel": "2863314ce611fcefe51aa3ba3712042cd2e07339",
+ "ligneEtat": "3396 des 7281 gestes jouables, 46,6 %, socle 2863314ce611fcefe51aa3ba3712042cd2e07339",
  "synthese": {
-  "text": "jouables 3169/7279 (43,5 %), à blanc 274 de plus (recette à écrire), écartés 1569, fautifs 2541, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
-  "gesamt": 7279,
-  "spielbar": 3169,
-  "prozent": 43.5,
-  "nurTrocken": 274,
-  "ausgeschlossen": 1569,
-  "fehlerhaft": 2541,
+  "text": "jouables 3396/7281 (46,6 %), à blanc 266 de plus (recette à écrire), écartés 1389, fautifs 2496, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
+  "gesamt": 7281,
+  "spielbar": 3396,
+  "prozent": 46.6,
+  "nurTrocken": 266,
+  "ausgeschlossen": 1389,
+  "fehlerhaft": 2496,
   "schema": 0,
   "ordnung": 0,
   "tageGesamt": 28,
   "tageFertig": 13,
   "tageLeer": 0,
-  "gestenGelesen": 7279,
+  "gestenGelesen": 7281,
   "ursachen": {
-   "aucune recette": 1476,
-   "essai interdit sans ancre": 1038,
+   "aucune recette": 1446,
+   "essai interdit sans ancre": 1021,
    "basis fautif": 62,
    "WRONG ACTOR sans basis": 46,
    "schirm hors inventaire": 3,
@@ -37,12 +38,12 @@
    {
     "cause": "aucune recette",
     "jours": 15,
-    "fautifs": 1476
+    "fautifs": 1446
    },
    {
     "cause": "essai interdit sans ancre",
     "jours": 13,
-    "fautifs": 1038
+    "fautifs": 1021
    },
    {
     "cause": "basis fautif",
@@ -53,17 +54,17 @@
   "quellen": {
    "v3": {
     "gesamt": 2675,
-    "spielbar": 1339,
-    "ausgeschlossen": 1336,
+    "spielbar": 1521,
+    "ausgeschlossen": 1154,
     "fehlerhaft": 0,
     "nurTrocken": 0,
     "schema": 0,
     "ursachen": {}
    },
    "woche3": {
-    "gesamt": 423,
+    "gesamt": 424,
     "spielbar": 415,
-    "ausgeschlossen": 8,
+    "ausgeschlossen": 9,
     "fehlerhaft": 0,
     "nurTrocken": 0,
     "schema": 0,
@@ -79,15 +80,15 @@
     "ursachen": {}
    },
    "kontrolle": {
-    "gesamt": 3172,
-    "spielbar": 420,
-    "ausgeschlossen": 211,
-    "fehlerhaft": 2541,
-    "nurTrocken": 274,
+    "gesamt": 3173,
+    "spielbar": 465,
+    "ausgeschlossen": 212,
+    "fehlerhaft": 2496,
+    "nurTrocken": 266,
     "schema": 0,
     "ursachen": {
-     "aucune recette": 1476,
-     "essai interdit sans ancre": 1038,
+     "aucune recette": 1446,
+     "essai interdit sans ancre": 1021,
      "basis fautif": 62,
      "WRONG ACTOR sans basis": 46,
      "schirm hors inventaire": 3,
@@ -129,7 +130,11 @@
    "tor-bueroRepository-monatOeffnen",
    "tor-bueroRepository-monatPruefen",
    "tor-bueroRepository-monatSchliessen",
+   "tor-chatRepository-abteilungPosteingang",
    "tor-dokumentAblage-nachfuehren",
+   "tor-dokumentationRepository-postfachArchiv",
+   "tor-dokumentationRepository-regelnSpeichern",
+   "tor-fahrgemeinschaftRepository-anlegen",
    "tor-fahrgemeinschaftenRepository-aktualitaetPruefen",
    "tor-fuhrparkRepository-einstellungenSpeichern",
    "tor-fuhrparkRepository-ereignisSpeichern",
@@ -139,10 +144,15 @@
    "tor-koordinationRepository-berichtSpeichern",
    "tor-koordinationRepository-zielSpeichern",
    "tor-kraftstoffRepository-verbrauchRegelnSpeichern",
+   "tor-lnPostfachRepository-erwartungBestaetigen",
+   "tor-lohnKlaerungRepository-anlegen",
+   "tor-lohnRepository-nachweisErzeugt",
    "tor-materialRepository-inventarSpeichern",
+   "tor-notificationsRepository-letzteLesemarkierungZuruecknehmen",
    "tor-notificationsRepository-markAlleGelesen",
    "tor-planungRepository-planKonfliktWahlSetzen",
    "tor-planungRepository-praesenzSetzen",
+   "tor-planungRepository-praesenzVerlassen",
    "tor-projekteRepository-anlegen",
    "tor-sonstigeAntraegeRepository-antragStellen",
    "tor-unterkunft-problemMelden",
@@ -150,7 +160,10 @@
    "tor-verwaltungRepository-funktionenSetzen",
    "tor-verwaltungRepository-kostenSpeichern",
    "tor-verwaltungRepository-uebertragVerfallAufheben",
-   "tor-verwaltungRepository-urlaubVorlageEntfernen"
+   "tor-verwaltungRepository-urlaubVorlageEntfernen",
+   "tor-zeitbefundRepository-abrechnungNachtragen",
+   "tor-zeitbefundRepository-abwesenheitEintragen",
+   "tor-zeitbefundRepository-melden"
   ],
   "fehler": []
  },
@@ -158,14 +171,14 @@
   {
    "tag": "2026-11-26",
    "gesamt": 983,
-   "spielbar": 212,
-   "ausgeschlossen": 284,
-   "fehlerhaft": 487,
-   "nurTrocken": 34,
+   "spielbar": 242,
+   "ausgeschlossen": 259,
+   "fehlerhaft": 482,
+   "nurTrocken": 31,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 307,
+    "aucune recette": 302,
     "essai interdit sans ancre": 176,
     "WRONG ACTOR sans basis": 9,
     "basis fautif": 9
@@ -173,8 +186,8 @@
    "quellen": {
     "v3": {
      "gesamt": 317,
-     "spielbar": 84,
-     "ausgeschlossen": 233,
+     "spielbar": 109,
+     "ausgeschlossen": 208,
      "fehlerhaft": 0,
      "nurTrocken": 0,
      "schema": 0,
@@ -191,13 +204,13 @@
     },
     "kontrolle": {
      "gesamt": 619,
-     "spielbar": 81,
+     "spielbar": 86,
      "ausgeschlossen": 51,
-     "fehlerhaft": 487,
-     "nurTrocken": 34,
+     "fehlerhaft": 482,
+     "nurTrocken": 31,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 307,
+      "aucune recette": 302,
       "essai interdit sans ancre": 176,
       "WRONG ACTOR sans basis": 9,
       "basis fautif": 9
@@ -217,8 +230,8 @@
   {
    "tag": "2026-11-27",
    "gesamt": 541,
-   "spielbar": 143,
-   "ausgeschlossen": 235,
+   "spielbar": 176,
+   "ausgeschlossen": 202,
    "fehlerhaft": 163,
    "nurTrocken": 24,
    "schema": 0,
@@ -233,8 +246,8 @@
    "quellen": {
     "v3": {
      "gesamt": 260,
-     "spielbar": 55,
-     "ausgeschlossen": 205,
+     "spielbar": 88,
+     "ausgeschlossen": 172,
      "fehlerhaft": 0,
      "nurTrocken": 0,
      "schema": 0,
@@ -278,23 +291,23 @@
   {
    "tag": "2026-11-28",
    "gesamt": 816,
-   "spielbar": 167,
-   "ausgeschlossen": 271,
-   "fehlerhaft": 378,
+   "spielbar": 227,
+   "ausgeschlossen": 216,
+   "fehlerhaft": 373,
    "nurTrocken": 41,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 228,
-    "essai interdit sans ancre": 149,
+    "aucune recette": 225,
+    "essai interdit sans ancre": 147,
     "WRONG ACTOR sans basis": 5,
     "basis fautif": 5
    },
    "quellen": {
     "v3": {
      "gesamt": 306,
-     "spielbar": 66,
-     "ausgeschlossen": 240,
+     "spielbar": 122,
+     "ausgeschlossen": 184,
      "fehlerhaft": 0,
      "nurTrocken": 0,
      "schema": 0,
@@ -311,14 +324,14 @@
     },
     "kontrolle": {
      "gesamt": 459,
-     "spielbar": 50,
-     "ausgeschlossen": 31,
-     "fehlerhaft": 378,
+     "spielbar": 54,
+     "ausgeschlossen": 32,
+     "fehlerhaft": 373,
      "nurTrocken": 41,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 228,
-      "essai interdit sans ancre": 149,
+      "aucune recette": 225,
+      "essai interdit sans ancre": 147,
       "WRONG ACTOR sans basis": 5,
       "basis fautif": 5
      }
@@ -337,23 +350,23 @@
   {
    "tag": "2026-11-29",
    "gesamt": 818,
-   "spielbar": 165,
-   "ausgeschlossen": 290,
-   "fehlerhaft": 363,
+   "spielbar": 240,
+   "ausgeschlossen": 222,
+   "fehlerhaft": 356,
    "nurTrocken": 36,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 227,
-    "essai interdit sans ancre": 136,
+    "aucune recette": 224,
+    "essai interdit sans ancre": 132,
     "WRONG ACTOR sans basis": 14,
     "basis fautif": 14
    },
    "quellen": {
     "v3": {
      "gesamt": 370,
-     "spielbar": 92,
-     "ausgeschlossen": 278,
+     "spielbar": 160,
+     "ausgeschlossen": 210,
      "fehlerhaft": 0,
      "nurTrocken": 0,
      "schema": 0,
@@ -370,14 +383,14 @@
     },
     "kontrolle": {
      "gesamt": 399,
-     "spielbar": 25,
+     "spielbar": 32,
      "ausgeschlossen": 11,
-     "fehlerhaft": 363,
+     "fehlerhaft": 356,
      "nurTrocken": 36,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 227,
-      "essai interdit sans ancre": 136,
+      "aucune recette": 224,
+      "essai interdit sans ancre": 132,
       "WRONG ACTOR sans basis": 14,
       "basis fautif": 14
      }
@@ -396,15 +409,15 @@
   {
    "tag": "2026-11-30",
    "gesamt": 728,
-   "spielbar": 176,
+   "spielbar": 179,
    "ausgeschlossen": 223,
-   "fehlerhaft": 329,
+   "fehlerhaft": 326,
    "nurTrocken": 16,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "essai interdit sans ancre": 190,
-    "aucune recette": 137,
+    "essai interdit sans ancre": 188,
+    "aucune recette": 135,
     "WRONG ACTOR sans basis": 4,
     "basis fautif": 4,
     "gabarit sans valeurs": 1
@@ -430,14 +443,14 @@
     },
     "kontrolle": {
      "gesamt": 392,
-     "spielbar": 38,
+     "spielbar": 41,
      "ausgeschlossen": 25,
-     "fehlerhaft": 329,
+     "fehlerhaft": 326,
      "nurTrocken": 16,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 190,
-      "aucune recette": 137,
+      "essai interdit sans ancre": 188,
+      "aucune recette": 135,
       "WRONG ACTOR sans basis": 4,
       "basis fautif": 4,
       "gabarit sans valeurs": 1
@@ -457,14 +470,14 @@
   {
    "tag": "2026-12-01",
    "gesamt": 217,
-   "spielbar": 99,
+   "spielbar": 101,
    "ausgeschlossen": 101,
-   "fehlerhaft": 17,
-   "nurTrocken": 12,
+   "fehlerhaft": 15,
+   "nurTrocken": 10,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 13,
+    "aucune recette": 11,
     "essai interdit sans ancre": 3,
     "WRONG ACTOR sans basis": 1,
     "basis fautif": 1
@@ -490,13 +503,13 @@
     },
     "kontrolle": {
      "gesamt": 21,
-     "spielbar": 4,
+     "spielbar": 6,
      "ausgeschlossen": 0,
-     "fehlerhaft": 17,
-     "nurTrocken": 12,
+     "fehlerhaft": 15,
+     "nurTrocken": 10,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 13,
+      "aucune recette": 11,
       "essai interdit sans ancre": 3,
       "WRONG ACTOR sans basis": 1,
       "basis fautif": 1
@@ -571,14 +584,14 @@
   {
    "tag": "2026-12-03",
    "gesamt": 444,
-   "spielbar": 273,
+   "spielbar": 276,
    "ausgeschlossen": 9,
-   "fehlerhaft": 162,
+   "fehlerhaft": 159,
    "nurTrocken": 4,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "essai interdit sans ancre": 148,
+    "essai interdit sans ancre": 145,
     "aucune recette": 14,
     "WRONG ACTOR sans basis": 1,
     "basis fautif": 1
@@ -604,13 +617,13 @@
     },
     "kontrolle": {
      "gesamt": 230,
-     "spielbar": 59,
+     "spielbar": 62,
      "ausgeschlossen": 9,
-     "fehlerhaft": 162,
+     "fehlerhaft": 159,
      "nurTrocken": 4,
      "schema": 0,
      "ursachen": {
-      "essai interdit sans ancre": 148,
+      "essai interdit sans ancre": 145,
       "aucune recette": 14,
       "WRONG ACTOR sans basis": 1,
       "basis fautif": 1
@@ -630,15 +643,15 @@
   {
    "tag": "2026-12-04",
    "gesamt": 575,
-   "spielbar": 210,
+   "spielbar": 218,
    "ausgeschlossen": 23,
-   "fehlerhaft": 342,
-   "nurTrocken": 69,
+   "fehlerhaft": 334,
+   "nurTrocken": 66,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 306,
-    "essai interdit sans ancre": 36
+    "aucune recette": 299,
+    "essai interdit sans ancre": 35
    },
    "quellen": {
     "v3": {
@@ -661,14 +674,14 @@
     },
     "kontrolle": {
      "gesamt": 435,
-     "spielbar": 72,
+     "spielbar": 80,
      "ausgeschlossen": 21,
-     "fehlerhaft": 342,
-     "nurTrocken": 69,
+     "fehlerhaft": 334,
+     "nurTrocken": 66,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 306,
-      "essai interdit sans ancre": 36
+      "aucune recette": 299,
+      "essai interdit sans ancre": 35
      }
     },
     "deckung": {
@@ -685,15 +698,15 @@
   {
    "tag": "2026-12-05",
    "gesamt": 210,
-   "spielbar": 174,
+   "spielbar": 177,
    "ausgeschlossen": 2,
-   "fehlerhaft": 34,
+   "fehlerhaft": 31,
    "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
     "essai interdit sans ancre": 18,
-    "aucune recette": 16
+    "aucune recette": 13
    },
    "quellen": {
     "v3": {
@@ -716,14 +729,14 @@
     },
     "kontrolle": {
      "gesamt": 34,
-     "spielbar": 0,
+     "spielbar": 3,
      "ausgeschlossen": 0,
-     "fehlerhaft": 34,
+     "fehlerhaft": 31,
      "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
       "essai interdit sans ancre": 18,
-      "aucune recette": 16
+      "aucune recette": 13
      }
     },
     "deckung": {
@@ -740,15 +753,15 @@
   {
    "tag": "2026-12-06",
    "gesamt": 266,
-   "spielbar": 199,
+   "spielbar": 209,
    "ausgeschlossen": 3,
-   "fehlerhaft": 64,
+   "fehlerhaft": 54,
    "nurTrocken": 6,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 40,
-    "essai interdit sans ancre": 23,
+    "aucune recette": 34,
+    "essai interdit sans ancre": 18,
     "WRONG ACTOR sans basis": 5,
     "basis fautif": 5
    },
@@ -773,14 +786,14 @@
     },
     "kontrolle": {
      "gesamt": 76,
-     "spielbar": 12,
+     "spielbar": 22,
      "ausgeschlossen": 0,
-     "fehlerhaft": 64,
+     "fehlerhaft": 54,
      "nurTrocken": 6,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 40,
-      "essai interdit sans ancre": 23,
+      "aucune recette": 34,
+      "essai interdit sans ancre": 18,
       "WRONG ACTOR sans basis": 5,
       "basis fautif": 5
      }
@@ -1123,9 +1136,9 @@
   },
   {
    "tag": "2026-12-14",
-   "gesamt": 111,
+   "gesamt": 112,
    "spielbar": 111,
-   "ausgeschlossen": 0,
+   "ausgeschlossen": 1,
    "fehlerhaft": 0,
    "nurTrocken": 0,
    "schema": 0,
@@ -1133,9 +1146,9 @@
    "ursachen": {},
    "quellen": {
     "woche3": {
-     "gesamt": 63,
+     "gesamt": 64,
      "spielbar": 63,
-     "ausgeschlossen": 0,
+     "ausgeschlossen": 1,
      "fehlerhaft": 0,
      "nurTrocken": 0,
      "schema": 0,
@@ -1384,27 +1397,27 @@
   },
   {
    "tag": "2027-01-07",
-   "gesamt": 13,
+   "gesamt": 14,
    "spielbar": 1,
    "ausgeschlossen": 0,
-   "fehlerhaft": 12,
+   "fehlerhaft": 13,
    "nurTrocken": 0,
    "schema": 0,
    "ordnung": 0,
    "ursachen": {
-    "aucune recette": 12,
+    "aucune recette": 13,
     "schirm hors inventaire": 3
    },
    "quellen": {
     "kontrolle": {
-     "gesamt": 12,
+     "gesamt": 13,
      "spielbar": 0,
      "ausgeschlossen": 0,
-     "fehlerhaft": 12,
+     "fehlerhaft": 13,
      "nurTrocken": 0,
      "schema": 0,
      "ursachen": {
-      "aucune recette": 12,
+      "aucune recette": 13,
       "schirm hors inventaire": 3
      }
     },

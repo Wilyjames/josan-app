@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-26",
-  "kopf": "72fb3858a",
+  "kopf": "cb9901ea5",
   "gemessenAm": "2026-11-26T22:59:00.000Z",
   "herkunft": "J0 : weltBauen + kalenderSpielen(2026-11-25)",
   "banc": {
@@ -10,36 +10,34 @@
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 139,
-    "ausgeschlossen": 236,
-    "fehlerhaft": 608,
+    "spielbar": 242,
+    "ausgeschlossen": 259,
+    "fehlerhaft": 482,
     "ursachen": {
-      "essai interdit sans ancre": 246,
-      "aucune recette": 360,
-      "basis fautif": 138,
-      "WRONG ACTOR sans basis": 138,
-      "autre": 152,
-      "gabarit sans valeurs": 1
+      "essai interdit sans ancre": 176,
+      "aucune recette": 302,
+      "basis fautif": 9,
+      "WRONG ACTOR sans basis": 9
     }
   },
   "gespielt": 900,
   "summe": {
-    "PASS": 376,
-    "FAIL": 297,
-    "NICHT_SPIELBAR": 168,
+    "PASS": 384,
+    "FAIL": 290,
+    "NICHT_SPIELBAR": 169,
     "MONDE": 56,
-    "FEHLER": 3
+    "FEHLER": 1
   },
   "dauer": {
-    "aufbau_ms": 80,
-    "gesten_ms": 64402,
-    "gesamt_ms": 64482
+    "aufbau_ms": 121,
+    "gesten_ms": 72586,
+    "gesamt_ms": 72707
   },
   "klassen": {
-    "FAIL": 297,
-    "NICHT_SPIELBAR": 168,
+    "FAIL": 290,
+    "NICHT_SPIELBAR": 169,
     "MONDE": 56,
-    "FEHLER": 3
+    "FEHLER": 1
   },
   "ecarts": [
     {
@@ -561,6 +559,13 @@
       "zitat": "l'oracle attend « refus », le banc obtient « ok »"
     },
     {
+      "id": "2026-11-26|k10-lohn-refus-quartal-planungrepository-writeindex#deckung",
+      "tor": "planungRepository.writeIndex",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le geste ne nomme pas la liste des semaines (attendu « tags »), et l'index du plan ne s'invente pas : basis"
+    },
+    {
       "id": "2026-11-26|mitarbeiter|anwesenheit-feierabend|M04-B01-0600#v3",
       "tor": "anwesenheit.fahrtStatusMelden",
       "verdict": "NICHT_SPIELBAR",
@@ -901,7 +906,7 @@
       "tor": "anschlaegeRepository.migriereVomLegacy",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (425 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, bericht_erstellt, buero_monat_geschlossen, demo_global_aus, demo_global_an, lohnklaerung_angelegt)) ; glocke (99 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (424 ligne(s) au journal, aucune ne porte « legacy_migriert » (états vus : zugriff_verweigert, bericht_erstellt, buero_monat_geschlossen, demo_global_aus, demo_global_an, lohnklaerung_angelegt)) ; glocke (99 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-26|mitarbeiter|anwesenheit-lesen|M02#v3",
@@ -1013,14 +1018,14 @@
       "tor": "rueckRepository.abwesenheitAbgleichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (435 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (434 ligne(s) au journal, aucune ne porte « abwesenheit_abgeglichen » (états vus : durchfuehrung_durchgefuehrt, schicht_bestaetigt, zugriff_verweigert, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « abwesenheit_konflikt » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-26|mitarbeiter|passage|chatRepository.alsGelesen#kontrolle",
       "tor": "chatRepository.alsGelesen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (444 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
+      "zitat": "relecture en échec : verlauf (443 ligne(s) au journal, aucune ne porte « aucune ligne de ce geste » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (7 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen))"
     },
     {
       "id": "2026-11-26|mitarbeiter|passage|chatRepository.nachrichtBearbeiten#kontrolle",
@@ -1062,7 +1067,7 @@
       "tor": "planungRepository.planKonfliktWahlSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : verlauf (444 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+      "zitat": "relecture en échec : verlauf (443 ligne(s) au journal, aucune ne porte « plan_konflikt_geloest » (états vus : durchfuehrung_durchgefuehrt, zugriff_verweigert, schicht_bestaetigt, notenvorschlag_erstellt, checkin_gebucht, antrag_gestellt)) ; glocke (45 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
     },
     {
       "id": "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle",
@@ -1681,13 +1686,6 @@
       "zitat": "relecture en échec : verlauf (454 ligne(s) au journal, aucune ne porte « buero_monat_geprueft » (états vus : zugriff_verweigert, rechnung_zeitraum_zugeordnet, rechnung_zugeordnet, ln_phase_gesetzt, klaerung_gefragt, durchfuehrung_durchgefuehrt)) ; glocke (3 ligne(s) au cloche, aucune ne porte « buero_geprueft » (états vus : ungelesen)) ; glocke (3 ligne(s) au cloche, aucune ne porte « buero_geprueft » (états vus : ungelesen))"
     },
     {
-      "id": "2026-11-26|gf|veraltet|bueroRepository.monatSchliessen#kontrolle",
-      "tor": "bueroRepository.monatSchliessen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Büro-Monat 2026-10 ist bereits geschlossen.)"
-    },
-    {
       "id": "2026-11-26|lohn|passage|bueroRepository.pruefen#kontrolle",
       "tor": "bueroRepository.pruefen",
       "verdict": "NICHT_SPIELBAR",
@@ -1924,13 +1922,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Master · Wilfrid Nya » (vus : Wilfrid Nya))"
-    },
-    {
-      "id": "2026-11-26|master|veraltet|bilanzRepository.wochenbildVormerken#kontrolle",
-      "tor": "bilanzRepository.wochenbildVormerken",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Für diese Woche gibt es schon eine Momentaufnahme; sie bleibt, wie sie ist. · schon_da)"
     },
     {
       "id": "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle",
@@ -2724,13 +2715,6 @@
       "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 LN-Management · Carla Ihde » (vus : Carla Ihde)) ; NOTIFICATION (aucun avis n'est parti)"
     },
     {
-      "id": "2026-11-26|gf|veraltet|lnDossierRepository.phaseZuruecknehmen#kontrolle",
-      "tor": "lnDossierRepository.phaseZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Auf diesem Nachweis liegt keine Phase — es gibt nichts zurückzunehmen)"
-    },
-    {
       "id": "2026-11-26|lnb|passage|rechnungRepository.ablehnen#kontrolle",
       "tor": "rechnungRepository.ablehnen",
       "verdict": "FAIL",
@@ -2848,13 +2832,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dieser Lohn ist nicht freigegeben"
-    },
-    {
-      "id": "2026-11-26|gf|veraltet|lohnRepository.freigabeZuruecknehmen#kontrolle",
-      "tor": "lohnRepository.freigabeZuruecknehmen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Dieser Lohn ist nicht freigegeben)"
     },
     {
       "id": "2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle",
@@ -3067,13 +3044,6 @@
       "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au nom de « VT2609 Statistik · Jonas Reuter » (vus : Jonas Reuter))"
     },
     {
-      "id": "2026-11-26|gf|veraltet|wirtschaftRegelnRepository.zuruecksetzen#kontrolle",
-      "tor": "wirtschaftRegelnRepository.zuruecksetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Die Regeln stehen bereits auf dem Haus-Standard.)"
-    },
-    {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.dokumentLoeschen#kontrolle",
       "tor": "verwaltungRepository.dokumentLoeschen",
       "verdict": "FAIL",
@@ -3149,13 +3119,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nicht geliefert — nichts zurückzunehmen"
-    },
-    {
-      "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaLieferungStornieren#kontrolle",
-      "tor": "verwaltungRepository.psaLieferungStornieren",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Nicht geliefert — nichts zurückzunehmen)"
     },
     {
       "id": "2026-11-26|verwaltung|passage|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
@@ -3368,13 +3331,6 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : PSA-Artikel nicht im Papierkorb"
     },
     {
-      "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.psaArtikelWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : PSA-Artikel nicht im Papierkorb)"
-    },
-    {
       "id": "2026-11-26|verwaltung|ohne-g0|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
       "tor": "verwaltungRepository.psaBestellungWiederherstellen",
       "verdict": "FAIL",
@@ -3387,13 +3343,6 @@
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht im Papierkorb"
-    },
-    {
-      "id": "2026-11-26|gf|veraltet|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
-      "tor": "verwaltungRepository.psaBestellungWiederherstellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : STALE VERSION/CAS (la première écriture est refusée : Bestellung nicht im Papierkorb)"
     },
     {
       "id": "2026-11-26|projektmanager|ohne-r2|anschlaegeRepository.aendern#kontrolle",
@@ -3565,94 +3514,87 @@
     },
     {
       "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.ablehnen#kontrolle",
-      "tor": "kraftstoffRepository.einreichen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
-    },
-    {
-      "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
-      "tor": "kraftstoffRepository.belegverlustErfassen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}"
-    },
-    {
-      "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.freigabeKorrigieren#kontrolle",
-      "tor": "kraftstoffRepository.annehmen",
-      "verdict": "NICHT_SPIELBAR",
-      "klasse": null,
-      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
-    },
-    {
-      "id": "2026-11-26|mitarbeiter|ohne-r0|kraftstoffRepository.tuevAbweisen#kontrolle",
-      "tor": "kraftstoffRepository.einreichen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "contrôle(s) en échec : RÜCKWEG (kraftstoffRepository.tuevAbweisen ne remet pas l'état d'avant : state:fuelreq.anfragen : [{\"anr\":\"A9001001\",\"bearbeiter\":\"VT2609 Kraftstoff · Hakan Öz\",\"bearbeitungNotiz → [{\"anr\":\"A9001001\",\"bearbeiter\":\"VT2609 Kraftstoff · Hakan Öz\",\"bearbeitungNotiz)"
-    },
-    {
-      "id": "2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle",
-      "tor": "lnDossierRepository.phaseSetzen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Phase — diese Fassung schreibt sie nicht: —"
-    },
-    {
-      "id": "2026-11-26|master|ohne-r0|verwaltungRepository.personalakteTrennen#kontrolle",
-      "tor": "verwaltungRepository.dokumentSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
-    },
-    {
-      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelLoeschen#kontrolle",
-      "tor": "verwaltungRepository.psaArtikelSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bezeichnung ist Pflicht"
-    },
-    {
-      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungLoeschen#kontrolle",
-      "tor": "verwaltungRepository.psaBestellungSpeichern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Artikel wählen oder benennen"
-    },
-    {
-      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaLieferungStornieren#kontrolle",
-      "tor": "verwaltungRepository.psaBestellungLiefern",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht gefunden"
-    },
-    {
-      "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
       "tor": "kraftstoffRepository.ablehnen",
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
     },
     {
-      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+      "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
+      "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : verlustId = {verlustId}"
+    },
+    {
+      "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.freigabeKorrigieren#kontrolle",
+      "tor": "kraftstoffRepository.freigabeKorrigieren",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+    },
+    {
+      "id": "2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+      "tor": "lnDossierRepository.phaseZuruecknehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Auf diesem Nachweis liegt keine Phase — es gibt nichts zurückzunehmen"
+    },
+    {
+      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelLoeschen#kontrolle",
       "tor": "verwaltungRepository.psaArtikelLoeschen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
-      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
+      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungLoeschen#kontrolle",
       "tor": "verwaltungRepository.psaBestellungLoeschen",
       "verdict": "FAIL",
       "klasse": null,
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Grund ist Pflicht"
     },
     {
+      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaLieferungStornieren#kontrolle",
+      "tor": "verwaltungRepository.psaLieferungStornieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Nicht geliefert — nichts zurückzunehmen"
+    },
+    {
+      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
+      "tor": "verwaltungRepository.uebertragVerfallAufheben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Für dieses Jahr ist kein Verfall gebucht"
+    },
+    {
+      "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
+      "tor": "kraftstoffRepository.anfrageWiederOeffnen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : anfrageId = {anfrageId}"
+    },
+    {
+      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+      "tor": "verwaltungRepository.psaArtikelWiederherstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : PSA-Artikel nicht im Papierkorb"
+    },
+    {
+      "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
+      "tor": "verwaltungRepository.psaBestellungWiederherstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Bestellung nicht im Papierkorb"
+    },
+    {
       "id": "2026-11-26|mitarbeiter|rueckweg|bestaetigungRepository.antwort#kontrolle",
       "tor": "bestaetigungRepository.zuruecknehmen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « Mitarbeiter › Plan › Schicht bestätigen / unsicher / ablehnen »"
+      "zitat": "relecture en échec : ma:plan (statut lu « offen », attendu « l'état d'avant le passage »)"
     },
     {
       "id": "2026-11-26|mitarbeiter|rueckweg|fgProblemRepository.melden#kontrolle",
@@ -3685,9 +3627,9 @@
     {
       "id": "2026-11-26|material|rueckweg|materialRepository.verlustBuchen#kontrolle",
       "tor": "materialRepository.bewegungLoeschen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden »"
+      "zitat": "relecture en échec : matverfolgung (9 ligne(s) au journal du suivi QR, aucune ne porte « l'état d'avant le passage » (états vus : ausgabe, verlust, schaden))"
     },
     {
       "id": "2026-11-26|projektmanager|rueckweg|projekteRepository.nachtragErfassen#kontrolle",
@@ -3743,11 +3685,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 297,
+    "A": 290,
     "B": 0,
     "C": 0,
-    "I": 3,
+    "I": 1,
     "M": 56,
-    "OFFEN": 627
+    "OFFEN": 636
   }
 }

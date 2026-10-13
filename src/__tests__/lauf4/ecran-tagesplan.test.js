@@ -14,6 +14,10 @@ import { tmpdir } from "node:os";
 import { ordneTag, tagesplan, fensterTage, testTage, agendaNachProfil, vorgaengerOffen, ohneJ0Fensterfehler } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
 import { FENSTER, WINTERTAGE, imFenster } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
+/** Les jours de « von » à « bis », bornes comprises : la longueur de la
+ *  fenêtre se DÉDUIT de ses bornes, elle ne se recopie pas. */
+const tageZwischen = (von, bis) => Math.round((Date.parse(`${bis}T12:00:00Z`) - Date.parse(`${von}T12:00:00Z`)) / 86400000) + 1;
+
 const g = (id, uhr, extra = {}) => ({
   id: `2026-11-26|${id}`, tag: "2026-11-26", uhr: `2026-11-26T${uhr}`, quelle: "v3",
   akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, tor: "x.y",
@@ -50,8 +54,12 @@ describe("LAUF 4 · K9 · l'ordre d'un jour", () => {
 
   it("④ les trois semaines sont les 21 premiers jours balayés ; la journée de chaque profil se lit d'un bloc", () => {
     const t = fensterTage();
-    expect(t.slice(0, 21)).toHaveLength(21);                 // les sept jours d'hiver suivent (épreuve ⑥)
-    expect([t[0], t[5], t[20]]).toEqual(["2026-11-26", "2026-12-01", "2026-12-16"]);
+    // LES BORNES SONT LA CHOSE, PAS LA LONGUEUR : la fenêtre est déclarée par
+    // `FENSTER.von` et `FENSTER.bis`, et la longueur s'en DÉDUIT. Un littéral
+    // ici rougirait le jour où la fenêtre change, en doublon des deux
+    // assertions de bornes de l'épreuve ⑥, qui sont le vrai contrat.
+    expect(t).toHaveLength(tageZwischen(FENSTER.von, FENSTER.bis));
+    expect([t[0], t[5], t[t.length - 1]]).toEqual(["2026-11-26", "2026-12-01", "2026-12-16"]);
     const m = agendaNachProfil([g("a", "06:00"), g("b", "07:00", { akteur: { profil: "lohn", konto: "p-rolle-lohn" } }), g("c", "08:00")]);
     expect([...m.keys()]).toEqual(["einsatzleiter", "lohn"]);
     expect(m.get("einsatzleiter").map((x) => x.id)).toEqual(["2026-11-26|a", "2026-11-26|c"]);
@@ -80,14 +88,20 @@ describe("LAUF 4 · K9 · l'ordre d'un jour", () => {
     // `fensterTage()` garde ses 21 jours, et ce n'est pas un oubli :
     // `joubar.mjs:40` compose `[...fensterTage(), ...WINTERTAGE]`, donc les y
     // ajouter les lui compterait deux fois (mesuré : 35 entrées pour 28 jours).
-    expect(fensterTage()).toHaveLength(21);
+    const fenster = fensterTage();
+    expect(fenster).toHaveLength(tageZwischen(FENSTER.von, FENSTER.bis));
     const t = testTage();
-    expect(t).toHaveLength(28);
+    // LES IDENTITÉS, et non les nombres : les jours du test sont la fenêtre
+    // PUIS les jours d'hiver, bout à bout, sans doublon. 21 + 7 = 28 au train
+    // 11 ; si la fenêtre bouge, ce sont les bornes qui le disent, ici et au
+    // concept, pas un littéral recopié dans un banc.
+    expect(t).toHaveLength(fenster.length + WINTERTAGE.length);
+    expect(t.slice(0, fenster.length)).toEqual(fenster);
     expect(t[0]).toBe(FENSTER.von);
-    expect(t[20]).toBe(FENSTER.bis);
-    expect(t.slice(21)).toEqual([...WINTERTAGE]);
+    expect(t[fenster.length - 1]).toBe(FENSTER.bis);
+    expect(t.slice(fenster.length)).toEqual([...WINTERTAGE]);
     // aucun doublon, et chaque jour balayé est bien un jour du test
-    expect(new Set(t).size).toBe(28);
+    expect(new Set(t).size).toBe(t.length);
     for (const x of t) expect(imFenster(x), x).toBe(true);
     // le J0 n'en fait pas partie : il précède la fenêtre et se joue par son dossier
     expect(t).not.toContain(FENSTER.j0);

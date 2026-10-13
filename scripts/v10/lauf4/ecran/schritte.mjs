@@ -23,6 +23,7 @@
 //  Ce module est pur : il vérifie les pas, résout les valeurs, et dit ce que
 //  le jeu à blanc a le droit de toucher. Le jeu lui-même est dans spielen.mjs.
 // ============================================================
+import { blinderBefehl } from "./befehle.mjs";
 
 export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
 
@@ -98,11 +99,14 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
     // ne se lit pas ne devient jamais du vide, et la faute se dit AVANT le
     // premier clic plutôt qu'en levant au milieu du geste.
     if (eingabe !== undefined) {
-      for (const k of [art, "wert", "text", "zustand"]) {
-        for (const pfad of zitiertePfade(s[k])) {
-          try { wertAufloesen(`\${eingabe.${pfad}}`, eingabe); }
-          catch { f.push(`pas ${i} : ${k} cite \${eingabe.${pfad}}, que le geste ne porte pas`); }
-        }
+      for (const k of [art, "wert", "text", "zustand", "name", "typ"]) {
+        if (!zitiertePfade(s[k]).length) continue;
+        // ON RÉSOUT LA VALEUR TELLE QU'ELLE EST ÉCRITE, et non une forme
+        // reconstruite : c'est exactement ce que le joueur fera, donc le juge
+        // ne peut plus dire vert là où le jeu lèvera. Les deux formes passent
+        // par ici, celle-ci et l'accoladée.
+        try { wertAufloesen(s[k], eingabe); }
+        catch (e) { f.push(`pas ${i} : ${k} cite ${String(e.message).replace(/^valeur introuvable : /, "")}, que le geste ne porte pas`); }
       }
     }
     if (["klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "warte", "lies"].includes(art) && !String(s[art] || "").trim()) f.push(`pas ${i} : ${art} sans ancre`);
@@ -117,8 +121,37 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
 /** Un pas qui agit sur l'app (et ne se joue donc jamais à blanc). */
 export function schreibt(s) {
   const art = artVon(s);
+  // UNE COMMANDE SANS QUESTION ÉCRIT, MÊME MARQUÉE `nav`. C'est l'app qui dit
+  // ce qu'un clic fait (`braucht` nul : `onBefehl` au premier clic,
+  // befehle.mjs), pas l'étiquette du pas. Sans cette ligne, un `nav: true`
+  // posé par mégarde ferait écrire le jeu à blanc, qui ne doit RIEN toucher.
+  // Le juge nomme la même faute du côté du Drehbuch (pruefen.mjs) : ici on
+  // protège la base, là-bas on fait corriger le geste.
+  if ((art === "klick" || art === "doppelklick") && blinderBefehl(s[art])) return true;
   if (art === "klick") return !s.nav;
   return ["doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige"].includes(art);
+}
+
+/**
+ * LES PAS QUI JOUENT UNE COMMANDE SANS QUESTION. L'app déclare que `braucht`
+ * nul écrit au premier clic, sans champ ni « Bestätigen » (befehle.mjs) : un
+ * tel pas est un GESTE, jamais un constat, et le geste qui le porte doit
+ * nommer sa porte. Calculé depuis la table de l'app, pas appris par cœur.
+ * `nav` EST GARDÉ, et c'est le cas le plus grave : `schreibt` tient un clic
+ * marqué `nav` pour une navigation, donc le JEU À BLANC le joue. Un `nav`
+ * sur une commande sans question ferait écrire une répétition qui ne doit
+ * rien toucher. Le pas est rendu avec son `nav`, et le juge le nomme à part.
+ * Rend [{ i, art, anker, nav, befehl }]. PURE.
+ */
+export function blindeSchritte(schritte) {
+  const treffer = [];
+  (schritte || []).forEach((s, i) => {
+    const art = artVon(s);
+    if (art !== "klick" && art !== "doppelklick") return;
+    const b = blinderBefehl(s[art]);
+    if (b) treffer.push({ i, art, anker: String(s[art]), nav: !!s.nav, befehl: b });
+  });
+  return treffer;
 }
 
 /** « $eingabe.a.b » → la valeur dans `eingabe` ; toute autre valeur telle quelle. */
@@ -138,8 +171,27 @@ function pfadLesen(pfad, eingabe, ganz) {
   return x;
 }
 
-/** Les chemins que `${eingabe.…}` cite dans une chaîne, dans l'ordre. */
-export const zitiertePfade = (v) => (typeof v !== "string" ? [] : [...v.matchAll(INTERPOL_ALLE)].map((m) => m[1]));
+/**
+ * Les chemins qu'une valeur CITE, dans l'ordre, et pour LES DEUX FORMES.
+ *
+ * DÉFAUT MESURÉ PAR CET LE 13.10, et c'était le pire genre : cette fonction
+ * ne connaissait que la forme accoladée `${eingabe.x}`. La forme ENTIÈRE
+ * `$eingabe.x`, que `wertAufloesen` résout vingt lignes plus bas dans ce même
+ * fichier, n'était donc citée par personne. Conséquence : `pruefeSchritte` et
+ * `fehlendeWerte` (rezepte.mjs) prenaient la présence d'une forme qu'ils ne
+ * connaissaient pas pour l'absence de problème, et un geste dont la variante
+ * ne porte pas la clef était compté JOUABLE puis levait « valeur introuvable »
+ * au jeu. Un faux vert est pire qu'un rouge : personne ne va vérifier un vert.
+ *
+ * Le périmètre, et non la ligne : les deux appelants de cette fonction
+ * (`pruefeSchritte` ici, `fehlendeWerte` dans rezepte.mjs) sont réparés par
+ * cette seule définition, parce que tous deux passaient par elle.
+ */
+export const zitiertePfade = (v) => {
+  if (typeof v !== "string") return [];
+  if (v.startsWith("$eingabe.") && !INTERPOL.test(v)) return [v.slice("$eingabe.".length)];
+  return [...v.matchAll(INTERPOL_ALLE)].map((m) => m[1]);
+};
 
 /**
  * Une valeur du DSL, résolue dans `eingabe`. DEUX FORMES, et la seconde a été
@@ -284,6 +336,32 @@ export function nurTrockenSpielbar(g, katalog = null, suche = null) {
   if (g.erwartet && g.erwartet.ergebnis === "refus") return false;
   if (schritteFuer(g, katalog, suche)) return false;
   return !!trockenSchritte(g);
+}
+
+/**
+ * CE QU'UN GESTE FAIT D'UNE COMMANDE SANS QUESTION, en deux comptes séparés,
+ * parce qu'ils ne se corrigent pas de la même façon :
+ *   · `gespielt` : les pas qui la cliquent pour de bon. Le geste doit nommer
+ *     sa porte, et le juge le lui dit (pruefen.mjs) ;
+ *   · `versucht` : l'essai interdit qui la VISE. Celui-là est légitime, c'est
+ *     tout le sujet de l'essai, mais il se déclare : si l'app laisse passer,
+ *     le clic écrit SANS confirmation à annuler, et l'app ne grise le bouton
+ *     que pour une commande sans question (`gesperrt = !offenbar && !!grund`,
+ *     AufgabePanel.jsx:249). Le BEWEIS le dit au lieu de le taire.
+ * PURE.
+ */
+export function blindeLast(g, katalog = null, suche = null) {
+  const gefunden = schritteFuer(g, katalog, suche);
+  const schritte = gefunden && !gefunden.fehlt.length ? gefunden.schritte : schritteVon(g);
+  const gespielt = blindeSchritte(schritte || []);
+  let versucht = null;
+  if (g && g.erwartet && g.erwartet.ergebnis === "refus") {
+    let anker = null;
+    try { anker = aktionsAnker(g, katalog, suche); } catch { anker = null; }
+    const b = blinderBefehl(anker);
+    if (b) versucht = { anker: String(anker), befehl: b };
+  }
+  return { gespielt, versucht };
 }
 
 /**

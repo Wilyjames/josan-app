@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:26.454Z"
+  },
   "tag": "2026-12-07",
-  "erzeugt": "2026-12-07T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:26.385Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-07.jsonl",
@@ -17,14 +24,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 111,
+    "A": 101,
     "B": 0,
     "C": 0,
-    "I": 5,
-    "M": 26,
-    "OFFEN": 92
+    "I": 0,
+    "M": 24,
+    "OFFEN": 111
   },
-  "offen": 142,
+  "offen": 125,
   "ohneGeste": [],
   "gesten": [
     {
@@ -57,12 +64,13 @@
     },
     {
       "id": "2026-12-07|einsatzleiter|schicht-planen|M05#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : index.includes is not a function",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "l'eingabe ne se construit pas : index.includes is not a function"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -192,12 +200,13 @@
     },
     {
       "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M05#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1039 → 1040 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1039 → 1040 avis)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1039 → 1040 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1039 → 1040 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -243,12 +252,13 @@
     },
     {
       "id": "2026-12-07|einsatzleiter|schicht-planen|M03#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : index.includes is not a function",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "l'eingabe ne se construit pas : index.includes is not a function"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -434,12 +444,13 @@
     },
     {
       "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M03#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1040 → 1041 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1040 → 1041 avis)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1040 → 1041 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1040 → 1041 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -514,11 +525,11 @@
       "id": "2026-12-07|mitarbeiter|check-in|M05#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 774 → 775 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 774 → 775 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1041 → 1042 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1041 → 1042 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 774 → 775 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 774 → 775 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1041 → 1042 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1041 → 1042 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -538,10 +549,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Jonas Weber au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Jonas Weber au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Jonas Weber au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Jonas Weber au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -559,13 +570,12 @@
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M02-urlaub#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : plan (Kasten) (la semaine 07.12-13.12.26 n'existe pas au plan)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Emre Kaya au registre des absences (12 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : plan (Kasten) (la semaine 07.12-13.12.26 n'existe pas au plan)"
+        "verdict": "MONDE",
+        "motif": "aucune demande « urlaub » de Emre Kaya au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -617,10 +627,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M04-krank#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Oliver Grant au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « krank » de Oliver Grant au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « krank » de Oliver Grant au registre des absences (34 en tout)"
+        "motif": "aucune demande « krank » de Oliver Grant au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -640,10 +650,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M06-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Andrei Popescu au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Andrei Popescu au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Andrei Popescu au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Andrei Popescu au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -680,10 +690,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M07-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Kamil Nowak au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Kamil Nowak au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Kamil Nowak au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Kamil Nowak au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -703,10 +713,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M08-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Léa Martin au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Léa Martin au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Léa Martin au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Léa Martin au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -726,10 +736,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M09-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Mehmet Yıldız au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Mehmet Yıldız au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Mehmet Yıldız au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Mehmet Yıldız au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -749,10 +759,10 @@
       "id": "2026-12-07|mitarbeiter|tankbeleg-hochladen|nr12#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 12 » de Sarah Collins au monde (3 au Leitstand)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Anfrage « nr 12 » de Sarah Collins au monde (1 au Leitstand)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Anfrage « nr 12 » de Sarah Collins au monde (3 au Leitstand)"
+        "motif": "aucune Anfrage « nr 12 » de Sarah Collins au monde (1 au Leitstand)"
       },
       "ecran": null,
       "orakel": {
@@ -796,10 +806,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M10-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Tobias Reim au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Tobias Reim au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Tobias Reim au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Tobias Reim au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -853,10 +863,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M11-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Sarah Collins au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Sarah Collins au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Sarah Collins au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Sarah Collins au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -876,10 +886,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M12-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Ioana Dumitru au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Ioana Dumitru au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Ioana Dumitru au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Ioana Dumitru au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -899,10 +909,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M13-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Piotr Zieliński au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Piotr Zieliński au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Piotr Zieliński au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Piotr Zieliński au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -946,10 +956,10 @@
       "id": "2026-12-07|gf|antrag-entscheiden|M14-urlaub#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Stefan Huber au registre des absences (34 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande « urlaub » de Stefan Huber au registre des absences (12 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune demande « urlaub » de Stefan Huber au registre des absences (34 en tout)"
+        "motif": "aucune demande « urlaub » de Stefan Huber au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -969,11 +979,11 @@
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » (états vus : abgelehnt) ; 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel » (états vus : abgelehnt)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » (aucun montant sur ces lignes) ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » (états vus : abgelehnt) ; 1 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel » (états vus : abgelehnt)"
+        "motif": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » (aucun montant sur ces lignes) ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel »"
       },
       "ecran": null,
       "orakel": {
@@ -993,11 +1003,11 @@
       "id": "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12 → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12 → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb → [{\"art\":\"leasing\",\"betrag\":300,\"bezeichnung\":\"LAUF 4, essai : Leasingrate Dezemb)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12 → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12 → [{\"art\":\"reparatur\",\"betrag\":250,\"bezeichnung\":\"Bremsen hinten\",\"datum\":\"2026-12)"
       },
       "ecran": null,
       "orakel": {
@@ -1076,11 +1086,11 @@
       "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fzkosten (24 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fzkosten (1 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (montants vus : 250,00 €))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : fzkosten (24 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges))"
+        "motif": "relecture en échec : fzkosten (1 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (montants vus : 250,00 €))"
       },
       "ecran": null,
       "orakel": {
@@ -1098,13 +1108,13 @@
     },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel Winterreifen · B05 » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B05 fuhrpark inchangé » (états vus : Defizit, Gewinn)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel Winterreifen · B05 » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B05 fuhrpark inchangé » (états vus : Defizit, Gewinn)"
       },
       "ecran": null,
       "orakel": {
@@ -1251,10 +1261,10 @@
       "id": "2026-12-07|statistiker|kosten-zuordnen|bremsen-hinten#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune position de coûts « Bremsen hinten » au registre (14 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune position de coûts « Bremsen hinten » au registre (0 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune position de coûts « Bremsen hinten » au registre (14 en tout)"
+        "motif": "aucune position de coûts « Bremsen hinten » au registre (0 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1686,6 +1696,23 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-07|k10-einsatzleiter-nichtgetragen-einsatzleiter-plan-baustelle-supprimer#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-07|k10-qm-showroom#deckung",
       "klasse": null,
       "stand": "OFFEN",
@@ -1781,11 +1808,11 @@
       "id": "2026-12-07|lohn|buero-pruefen|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto › Büro (2 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto › Büro (0 ligne(s) au registre des Abzüge, aucune ne porte « geprüft »)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : lohnauto › Büro (2 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff))"
+        "motif": "relecture en échec : lohnauto › Büro (0 ligne(s) au registre des Abzüge, aucune ne porte « geprüft »)"
       },
       "ecran": null,
       "orakel": {
@@ -1839,11 +1866,11 @@
       "id": "2026-12-07|mitarbeiter|check-in|M03#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 776 → 777 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 776 → 777 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1043 → 1044 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1043 → 1044 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 776 → 777 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 776 → 777 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B05 Darmstadt\",\"begruendung\":null,\"delta\":-5 ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul → [{\"am\":\"<zeit>\",\"baustelle\":null,\"minuten\":0,\"mitarbeiterId\":null,\"startIso\":nul)"
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 1043 → 1044 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 1043 → 1044 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"minuten\":0,\"mitarbeiterId\":\"m01\",\"startIso\":n)"
       },
       "ecran": null,
       "orakel": {
@@ -1917,6 +1944,23 @@
     },
     {
       "id": "2026-12-07|k10-material-tache-material-tag-glocke-zu-erledigen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-fahrgemeinschaft-nichtgetragen-experience#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -2481,11 +2525,11 @@
       "id": "2026-12-07|teamleiter|verlauf-lesen|reifenwechsel#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 468 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)",
+      "motif": "le monde ne porte pas l'objet du geste : 407 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "468 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
+        "motif": "407 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
       },
       "ecran": null,
       "orakel": {
@@ -2520,13 +2564,13 @@
     },
     {
       "id": "2026-12-07|statistiker|fuhrpark-quelle-lesen|B05#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Statistik source fuhrpark B05 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : le lecteur « rentab » a levé : (index || []) is not iterable"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -2540,7 +2584,11 @@
             "soll": "Leasing 300 € + Reifenwechsel 150 € + Steuern et assurances inchangés"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Statistik source fuhrpark B05"
+      ]
     },
     {
       "id": "2026-12-07|gf|erfahrung-dunkel|gf#v3",
@@ -2828,10 +2876,10 @@
       "id": "2026-12-07|material|rueckgabe-annehmen|M03-funkgeraet#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Rückgabe de « VT2609 Funkgerät » de Camille Perrin au registre (3 en tout)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Rückgabe de « VT2609 Funkgerät » de Camille Perrin au registre (0 en tout)",
       "banc": {
         "verdict": "MONDE",
-        "motif": "aucune Rückgabe de « VT2609 Funkgerät » de Camille Perrin au registre (3 en tout)"
+        "motif": "aucune Rückgabe de « VT2609 Funkgerät » de Camille Perrin au registre (0 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -2849,29 +2897,28 @@
     },
     {
       "id": "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « „Nicht wieder“ braucht einen Grund. », obtenu « Entscheidung nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « „Nicht wieder“ braucht einen Grund. », obtenu « Entscheidung nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Entscheidung nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Entscheidung nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
       },
       "ecran": null,
       "orakel": {
@@ -2892,34 +2939,33 @@
             "soll": 1
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|qm|falscher-akteur|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>",
       "banc": {
-        "verdict": "PASS",
-        "ergebnis": "refus",
-        "motif": "vert"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|gf|veraltet|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Entscheidung nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Entscheidung nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
       },
       "ecran": null,
       "orakel": {
@@ -2940,7 +2986,8 @@
             "soll": "dernier écrit gagne : la seconde relit la décision fraîche et remplace le rueckblick par le sien (nicht wieder, 560 €) ; les deux lignes restent au Verlauf avec leur vorher chaîné"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|verwaltung|ohne-grund|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -3051,11 +3098,11 @@
       "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Dieses Dossier ist bereits geschlossen. · schon_geschlossen »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Dieses Dossier ist bereits geschlossen. · schon_geschlossen »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
       },
       "ecran": null,
       "orakel": {
@@ -3067,11 +3114,11 @@
       "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben », obtenu « Diese Nichtkonformität steht nicht im Register. · unbekannt »"
       },
       "ecran": null,
       "orakel": {
@@ -3145,35 +3192,35 @@
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la décision tenue par entscheidungFesthalten>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Kandidat nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du candidat posé par kandidatHinzufuegen>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Kandidat nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du candidat posé par kandidatHinzufuegen>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
@@ -3193,35 +3240,35 @@
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt gewaehlt>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Entscheidung nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt gewaehlt>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRegelnRepository.setzen#kontrolle",
@@ -3429,35 +3476,35 @@
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungLoeschen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : zahlungId = <id de la Zahlung de 350 € posée par zahlungErfassen>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : zahlungId = <id de la Zahlung de 350 € posée par zahlungErfassen>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.aendern#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.anlegen#kontrolle",
@@ -3477,35 +3524,35 @@
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id du contrat de vt2609-uk-03 clos par beenden>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.erfassen#kontrolle",
@@ -3589,19 +3636,19 @@
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planErzeugen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben », obtenu « Vertrag nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : vertragId = <id du contrat de vt2609-uk-03>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.aendern#kontrolle",
@@ -3653,12 +3700,13 @@
     },
     {
       "id": "2026-12-07|einsatzleiter|durchfuehrung|M05#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M05 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -3672,7 +3720,11 @@
             "soll": "durchgeführt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M05"
+      ]
     },
     {
       "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
@@ -3779,12 +3831,13 @@
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : src/modules/verwaltung/repository.js n'exporte pas verwaltung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Unbekannte Sperrregel — die Planung kennt nur zwei »",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "src/modules/verwaltung/repository.js n'exporte pas verwaltung"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Unbekannte Sperrregel — die Planung kennt nur zwei »"
       },
       "ecran": null,
       "orakel": {
@@ -3812,11 +3865,11 @@
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte »"
       },
       "ecran": null,
       "orakel": {
@@ -3844,11 +3897,11 @@
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentPruefen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »"
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -3984,11 +4037,11 @@
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentWiederherstellen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument ist nicht entfernt — nichts wiederherzustellen »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument ist nicht entfernt — nichts wiederherzustellen »"
       },
       "ecran": null,
       "orakel": {
@@ -4064,11 +4117,11 @@
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.medizinischOeffnen#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument ist nicht medizinisch — normaler Zugriff »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument nicht gefunden »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Dokument ist nicht medizinisch — normaler Zugriff »"
       },
       "ecran": null,
       "orakel": {
@@ -4208,11 +4261,11 @@
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaLieferungStornieren#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Nicht geliefert — nichts zurückzunehmen »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Bestellung nicht gefunden »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Nicht geliefert — nichts zurückzunehmen »"
+        "motif": "refus attendu pour « Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben », obtenu « Bestellung nicht gefunden »"
       },
       "ecran": null,
       "orakel": {
@@ -4238,12 +4291,13 @@
     },
     {
       "id": "2026-12-07|einsatzleiter|durchfuehrung|M03#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 07.12-13.12.26 n'existe pas au plan",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Durchführung M03 » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 07.12-13.12.26 n'existe pas au plan"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -4257,7 +4311,11 @@
             "soll": "durchgeführt"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Durchführung M03"
+      ]
     },
     {
       "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungSpeichern#kontrolle",
@@ -4485,19 +4543,19 @@
     },
     {
       "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Entscheidung nicht gefunden. »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une Entscheidung au schritt beendet dont le von tombe en novembre>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "refus attendu pour « Monat {m} ist geschlossen — {was} nicht mehr möglich. Erst den Monatsabschluss öffnen. », obtenu « Entscheidung nicht gefunden. »"
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id d'une Entscheidung au schritt beendet dont le von tombe en novembre>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-07|verwaltung|ohne-m2|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
@@ -4836,19 +4894,19 @@
     },
     {
       "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Entscheidung nicht gefunden.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Entscheidung nicht gefunden."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "l'entrée du geste décrit sa donnée au lieu de la porter, et le magasin de la porte ne la rend pas : id = <id de la Entscheidung wahl unterkunft au schritt beendet>"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "banc"
     }
   ]
 }

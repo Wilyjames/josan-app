@@ -1,16 +1,16 @@
 {
- "erzeugtAm": "2026-10-13T00:08:29.298Z",
+ "erzeugtAm": "2026-10-13T06:09:36.958Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "c36525537f3d"
+   "empreinte": "9cb7d72c9b03"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7279
+   "gestes": 7281
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,20 +24,20 @@
   ]
  },
  "summe": {
-  "liens": 1670,
+  "liens": 1669,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7279,
-  "gestesPorteurs": 5378,
-  "liensOuverts": 1670,
+  "gestes": 7281,
+  "gestesPorteurs": 5380,
+  "liensOuverts": 1669,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13584,
-  "ancresIntrouvables": 779
+  "lectures": 13590,
+  "ancresIntrouvables": 762
  },
  "parJour": {
   "2026-11-26": {
@@ -9474,7 +9474,6 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -10489,7 +10488,6 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -10564,7 +10562,6 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -10708,7 +10705,6 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -13008,7 +13004,6 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -14203,7 +14198,6 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-    "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -46224,7 +46218,6 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -48939,7 +48932,6 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-    "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -63209,6 +63201,24 @@
      ]
     },
     {
+     "id": "2026-12-14|verwaltung|austritt-kaskade|U310-B#woche3",
+     "tor": "verwaltungRepository.mitarbeiterEntfernt",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:eventlog",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaften",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:material",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:notifv2",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:unterkunft",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung",
+      "lien:verwaltungRepository.mitarbeiterEntfernt>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-14|verwaltung|unterweisung|M16#woche3",
      "tor": "verwaltungRepository.schulungSpeichern",
      "akteur": "verwaltung",
@@ -63309,6 +63319,16 @@
     "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung",
     "verwaltungRepository.einsatzFreigabeEntscheiden>tabelle:notifications",
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:eventlog",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaften",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:material",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:notifv2",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:unterkunft",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung",
+    "verwaltungRepository.mitarbeiterEntfernt>tabelle:notifications",
     "verwaltungRepository.schulungSpeichern>kv:state:eventlog",
     "verwaltungRepository.schulungSpeichern>kv:state:notifv2",
     "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
@@ -64897,6 +64917,16 @@
    "quelle": "kontrolle",
    "gesten": [
     {
+     "id": "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle",
+     "tor": "dateienRepository.baustelleArchivieren",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dateienRepository.baustelleArchivieren>kv:state:dateien_archiv",
+      "lien:dateienRepository.baustelleArchivieren>kv:state:dateien_status",
+      "lien:dateienRepository.baustelleArchivieren>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
      "tor": "materialRepository.bewegungenLeeren",
      "akteur": "gf",
@@ -65016,7 +65046,6 @@
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -65184,7 +65213,6 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:eventlog",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:fileindex",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
-    "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:konversationen",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:notifications",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_bloecke",
@@ -65193,6 +65221,9 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schichten",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:tankbelege",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen",
+    "dateienRepository.baustelleArchivieren>kv:state:dateien_archiv",
+    "dateienRepository.baustelleArchivieren>kv:state:dateien_status",
+    "dateienRepository.baustelleArchivieren>kv:state:eventlog",
     "fahrgemeinschaftRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "fahrgemeinschaftRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>kv:state:eventlog",
@@ -66376,7 +66407,7 @@
    },
    "resoluParSonEcrivainSigne": "App.savePassword",
    "definiEn": [
-    "src/legacy/App.jsx:21321"
+    "src/legacy/App.jsx:21328"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.savePassword), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66627,10 +66658,10 @@
     "kv:foto:d:*"
    ],
    "orte": [
-    "src/legacy/App.jsx:17451",
-    "src/legacy/App.jsx:17452",
-    "src/legacy/App.jsx:21312",
-    "src/legacy/App.jsx:21315"
+    "src/legacy/App.jsx:17458",
+    "src/legacy/App.jsx:17459",
+    "src/legacy/App.jsx:21319",
+    "src/legacy/App.jsx:21322"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.upFoto), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
@@ -66780,8 +66811,8 @@
    },
    "resoluParSonEcrivainSigne": "Stammdaten.schreibListe",
    "definiEn": [
-    "src/legacy/App.jsx:18734",
-    "src/legacy/App.jsx:18781"
+    "src/legacy/App.jsx:18741",
+    "src/legacy/App.jsx:18788"
    ],
    "parCeQuElleAppelle": [
     "mitarbeiterAlphabetisch",
@@ -66881,7 +66912,7 @@
     "schreiber": "App.mutiereStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18247"
+    "src/legacy/App.jsx:18254"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -66911,7 +66942,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18163"
+    "src/legacy/App.jsx:18170"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66943,7 +66974,7 @@
     "schreiber": "App.setStammdaten"
    },
    "definiEn": [
-    "src/legacy/App.jsx:18166"
+    "src/legacy/App.jsx:18173"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66974,7 +67005,7 @@
    },
    "resoluParSonEcrivainSigne": "storage.sSet",
    "definiEn": [
-    "src/lib/storage.js:666"
+    "src/lib/storage.js:676"
    ],
    "parCeQuElleAppelle": [
     "DEMO_GESCHRIEBEN.add",
@@ -68714,12 +68745,6 @@
   "jg-root": [
    "2026-11-26|mitarbeiter|anmeldung-lesen|M01#v3"
   ],
-  "k2-gemeldet": [
-   "2026-12-15|einsatzleiter|nicht-planbar|U310-B#woche3",
-   "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
-   "2026-12-15|gf|urlaub-entscheiden|M12#woche3",
-   "2026-12-15|verwaltung|radar|nicht-planbar#woche3"
-  ],
   "kette.kandidat-1": [
    "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
    "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.vorbereiten#kontrolle",
@@ -69752,14 +69777,6 @@
    "2026-12-12|gf|digest|morgen#woche3",
    "2026-12-12|master|diagnose|tagespruefung#woche3"
   ],
-  "mat.inventar": [
-   "2026-12-03|material|ausgabe-qr|M02-absperrmaterial#v3",
-   "2026-12-03|material|ausgabe-qr|M14-warnmittel#v3",
-   "2026-12-03|material|rueckgabe-annehmen|M06-be-set#v3",
-   "2026-12-03|material|rueckgabe-annehmen|M11-atws-set#v3",
-   "2026-12-03|material|verlust|M13-funkgeraet#v3",
-   "2026-12-03|material|verlust|M14-werkzeugkoffer#v3"
-  ],
   "material-annahme-korrigieren": [
    "2026-11-26|material|funktion|material-annahme-korrigieren#v3",
    "2026-11-28|mitarbeiter|funktion|material-ma-uebergabe-bestaetigen#v3"
@@ -69771,14 +69788,6 @@
    "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle",
    "2026-11-30|material|recht-entzogen|materialRepository.inventarSpeichern#kontrolle",
    "2026-11-30|qm|falscher-akteur|materialRepository.inventarSpeichern#kontrolle"
-  ],
-  "material-artikel-modifier": [
-   "2026-11-30|gf|veraltet|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|gf|veraltet|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|material|ohne-r2|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|material|recht-entzogen|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|qm|falscher-akteur|materialRepository.inventarFeld#kontrolle"
   ],
   "material-artikel-supprimer": [
    "2026-11-30|gf|veraltet|materialRepository.inventarLoeschen#kontrolle",
@@ -70334,102 +70343,6 @@
   "nk-r5": [
    "2026-12-01|master|funktion|nk-r5#v3"
   ],
-  "nk.geste.bewerten": [
-   "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.bewerten#kontrolle",
-   "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.bewerten#kontrolle",
-   "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.bewerten#kontrolle",
-   "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle",
-   "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.bewerten#kontrolle",
-   "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.bewerten#kontrolle"
-  ],
-  "nk.geste.erfassen": [
-   "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle",
-   "2026-12-02|einsatzleiter|rueckweg|nichtkonformitaetenRepository.erfassen#kontrolle",
-   "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.erfassen#kontrolle",
-   "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.erfassen#kontrolle",
-   "2026-12-02|mitarbeiter|falscher-akteur|nichtkonformitaetenRepository.erfassen#kontrolle",
-   "2026-12-04|einsatzleiter|recht-entzogen|nichtkonformitaetenRepository.erfassen#kontrolle"
-  ],
-  "nk.geste.erklaerung": [
-   "2026-12-03|gf|veraltet|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
-   "2026-12-03|gf|veraltet|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
-   "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
-   "2026-12-03|statistiker|falscher-akteur|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
-   "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle",
-   "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
-  ],
-  "nk.geste.erklaerung-zurueck": [
-   "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-   "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-   "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-   "2026-12-04|qm|ohne-grund|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-   "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle",
-   "2026-12-04|statistiker|falscher-akteur|nichtkonformitaetenRepository.erklaerungZurueckziehen#kontrolle"
-  ],
-  "nk.geste.korrektur": [
-   "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-   "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-   "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-   "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-   "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
-   "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle"
-  ],
-  "nk.geste.massnahme": [
-   "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-   "2026-12-04|gf|veraltet|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-   "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-   "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-   "2026-12-04|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle",
-   "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.massnahmeHinzufuegen#kontrolle"
-  ],
-  "nk.geste.schliessen": [
-   "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "2026-12-06|teamleiter|ohne-m2|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "2026-12-06|teamleiter|ohne-r2|nichtkonformitaetenRepository.schliessen#kontrolle",
-   "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.schliessen#kontrolle"
-  ],
-  "nk.geste.sofort": [
-   "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-   "2026-12-02|gf|veraltet|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-   "2026-12-02|qm|ohne-r2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-   "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-   "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
-   "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
-  ],
-  "nk.geste.ursache": [
-   "2026-12-03|gf|veraltet|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
-   "2026-12-03|gf|veraltet|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
-   "2026-12-03|qm|ohne-r2|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
-   "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
-   "2026-12-03|statistiker|falscher-akteur|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle",
-   "2026-12-04|qm|ohne-m2|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
-  ],
-  "nk.geste.wiedereroeffnen": [
-   "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-   "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-   "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-   "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-   "2026-12-07|teamleiter|ohne-g0|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
-   "2026-12-07|teamleiter|ohne-m2|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
-  ],
-  "nk.geste.wirksamkeit": [
-   "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
-   "2026-12-06|gf|veraltet|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
-   "2026-12-06|qm|ohne-m2|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
-   "2026-12-06|qm|passage|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
-   "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle",
-   "2026-12-06|statistiker|falscher-akteur|nichtkonformitaetenRepository.wirksamkeitPruefen#kontrolle"
-  ],
-  "nk.geste.zuruecknehmen": [
-   "2026-12-04|qm|passage|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-   "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-   "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-   "2026-12-05|qm|ohne-grund|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-   "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle",
-   "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.massnahmeZurueckziehen#kontrolle"
-  ],
   "notation": [
    "2026-11-27|k10-einsatzleiter-notation#deckung",
    "2026-11-28|gf|ohne-g0|notationRepository.bewertungHinzufuegen#kontrolle",
@@ -70653,20 +70566,6 @@
   "speicher": [
    "2026-11-29|k10-lnb-speicher#deckung",
    "2026-12-07|k10-gf-speicher#deckung"
-  ],
-  "stammdaten.funktionen": [
-   "2026-11-27|gf|veraltet|funktionenRepository.funktionenBestaetigen#kontrolle",
-   "2026-11-27|gf|veraltet|funktionenRepository.funktionenBestaetigen#kontrolle",
-   "2026-11-27|teamleiter|falscher-akteur|funktionenRepository.funktionenBestaetigen#kontrolle",
-   "2026-11-27|verwaltung|ohne-g0|funktionenRepository.funktionenBestaetigen#kontrolle",
-   "2026-11-27|verwaltung|ohne-grund|funktionenRepository.funktionenZuruecknehmen#kontrolle",
-   "2026-11-27|verwaltung|passage|funktionenRepository.funktionenBestaetigen#kontrolle"
-  ],
-  "stammdaten.schreibrechte": [
-   "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung",
-   "2026-12-05|master|schreibrecht-standard|kraftstoff#stoerung",
-   "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung",
-   "2026-12-16|master|schreibrecht-standard|kosten#stoerung"
   ],
   "statistiker-alarme": [
    "2026-11-26|statistiker|funktion|statistiker-alarme#v3",

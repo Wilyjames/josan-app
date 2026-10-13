@@ -131,10 +131,8 @@ code à la virgule : `plan.import-vorschau`, **`plan.schicht-detail`**,
 `kette.fenster`, `wochenplan.soll-bogen`, `wochenplan.schichten-bogen`,
 `wochenplan.duplizieren-bogen`. Chacune est portée par le `div.modal-bg`
 lui-même (le motif de `App.jsx:3185`), dont le `onClick` **ferme** quand on
-touche le fond : la cliquer refermerait le panneau qu'on veut ouvrir. Avant de
-cliquer, regarder **ce qu'est** l'ancre : ce qui n'est pas un contrôle (ni
-bouton, ni lien, ni champ) est le **panneau** et non le geste, et sa seule
-présence vaut constat.
+touche le fond : la cliquer refermerait le panneau qu'on veut ouvrir. Avant de cliquer, regarder **ce qu'est** l'ancre — mais **la balise ne suffit pas**
+(voir juste en dessous).
 
 **Et pour ces six, on ne cherche PAS à les refermer.** Aucune des six ne porte
 de croix `.m-x` ni ne répond à Échap, donc le clic sur le **fond** serait leur
@@ -433,3 +431,131 @@ node scripts/v10/lauf4/harmonie/paquet-servi.mjs --selbsttest
 S'il n'annonce pas **onze cas** et qu'il ne les joue pas tous, l'outil n'est pas
 celui de ce brief : la version complète est sur `claude/lauf4-m3-phase-d-d97f3c`
 à `641174e1a`.
+
+---
+
+## 13. Hors de ce poste : trois options, et une limite qui ne se comble pas
+
+Trois chemins de la machine de Wilfrid étaient codés en dur et empêchaient la
+passe de démarrer ailleurs. Deux sont devenus des options ; la troisième est une
+limite, et elle doit être **pesée et écrite**, pas comblée.
+
+| option | pourquoi | défaut |
+|---|---|---|
+| `--navigateur <chemin>` | `channel: "chrome"` cherche le Chrome du **poste** ; dans un conteneur il n'y est pas | essaie `--navigateur`, puis le canal, puis le **Chromium groupé** de Playwright — et **jamais** un téléchargement |
+| `--etats <dossier>` | les `storageState` vivent où la mesure se fait | le dossier local du poste ; **ils ne voyagent pas** (voir plus bas) |
+| `--reference <arbre>` | l'arbre auquel comparer les littéraux | **aucun** : un défaut muet faisait croire à une fenêtre que son **sol** était mauvais alors que c'était l'option |
+
+**Un navigateur ne se télécharge pas.** Celui qu'on téléchargerait au vol n'est
+ni celui du poste ni celui du conteneur, et personne ne saurait lequel a mesuré.
+Le Chromium groupé (`/opt/pw-browsers/chromium` au cloud) est **déjà là** : c'est
+le repli, pas un pis-aller. La voie prise est **dite** au démarrage.
+
+**Et on n'a pas besoin qu'on nous prête un arbre de référence** — trouvaille de
+la fenêtre des lectures, et elle est élégante : **l'histoire du dépôt en contient
+un**.
+
+```bash
+git worktree add <dossier> 4fb68befc
+```
+
+C'est le checkout principal **du piège lui-même**, et c'est le bon : c'est celui
+dont on veut prouver qu'on ne le mesure **pas**. Il porte 9 littéraux `josan:`
+contre 14 à la tête, donc **cinq marqueurs discriminants**. Sans référence,
+l'ensemble des marqueurs est **vide** : rien à soustraire, rien à chercher, et le
+test « passerait » par absence de référence. Le refus de la garde nomme
+désormais cette commande.
+
+### Les états de session ne voyagent pas, et c'est une limite assumée
+
+Un `storageState` porte des **jetons d'authentification**. Ce sont les
+identifiants de Wilfrid, **pas une ressource de test** : une fenêtre à qui on en
+prêterait un agirait sous son identité, sur une base réelle, hors de sa propre
+autorisation. **Le dossier du cloud a refusé qu'on lui en prête, et ce refus
+était juste.** Ce brief ne prévoit donc **aucun transport d'état**, et
+`--etats` ne nomme qu'un dossier **local à la machine qui mesure**.
+
+La route de remplacement est le **mode harnais**, et c'est une décision de la
+coordination : `?dev=dispo` puis la tuile du profil pour les deux profils de
+bureau, `?dev=ma&mid=<id>` pour le salarié.
+
+**Mais l'écart entre les deux routes doit être écrit, pas oublié** : une vraie
+session de salarié et un commutateur de développement ne montrent pas la même
+chose — le portail d'un salarié qui existe, avec ses données, contre une vue
+forcée. Le §6 préfère la vraie session pour cette raison. Si la passe se fait au
+harnais, chaque ligne des six écrans du portail doit porter **par quelle route** 
+elle a été mesurée. Une preuve obtenue au harnais reste une preuve ; elle ne dit
+simplement pas tout à fait la même chose, et le lecteur a le droit de le savoir.
+
+---
+
+## 14. Trois règles corrigées en JOUANT, et la route du harnais
+
+### La balise ne suffit pas à reconnaître un geste
+
+« Ni bouton, ni lien, ni champ, donc constat » est un bon **premier tri** — il
+attrape les six ancres-panneaux, qui sont des `div` sans curseur. Mais sondée
+dans le raster, la case est `div.wm-card[data-anker="wochenplan.karte"]` : un
+`div`, **avec** un curseur pointeur et un gestionnaire, et c'est **elle** qui
+ouvre le détail du Kasten. **La refuser au clic fermait cinq écrans pour rien.**
+
+**Le test qui décide est le GESTIONNAIRE ou le CURSEUR**, pas la balise. React
+18 ne pose pas `onclick` sur le nœud — il délègue — mais il y laisse ses props
+sous une clef `__reactProps$…`, et c'est là qu'un `onClick` se lit. Le
+vérificateur relève les trois (gestionnaire, curseur, balise) et **dit lequel a
+parlé**.
+
+### Une ancre de porte est souvent un conteneur
+
+`assistent.reiter` est un `nav` dont les enfants sont
+`assistent.reiter-heute`, `-auftraege`, `-gespraech`. **On descend donc vers
+l'enfant dont le nom PROLONGE celui du conteneur** — c'est ce lien de nom qui
+dit qu'il appartient à cette porte et pas à un voisin. Le vérificateur le fait,
+écrit `descendu_vers`, et le juge crible **les deux** ancres : sans cela, une
+descente vers un bouton d'exécution échapperait au crible (défaut trouvé en me
+posant la question, et c'est la deuxième fois que « mon outil ne connaît qu'une
+forme » me prend).
+
+### Et la chaîne du registre omet parfois son PRÉALABLE
+
+La famille des cases exige **d'ouvrir une case**, et ce geste ne porte **aucun**
+`data-anker`. Quand l'ancre de porte est un conteneur dont des enfants
+prolongent le nom mais qu'**aucun ne porte de geste**, le vérificateur le dit
+ainsi : la chaîne omet son préalable. C'est une ancre à poser, donc **une ligne
+pour K16**, pas un échec de la passe.
+
+### La route du harnais, implémentée — et ce qu'elle change
+
+`--route harnais` **ne demande aucun état** : c'est tout son intérêt, et c'est
+pourquoi il n'y a **aucun jeton à transporter**. Lu chez son producteur
+(`src/lib/dev-harnisch.js`, `harnischKonto`) :
+
+| | |
+|---|---|
+| `?dev=dispo` | compte **sans session**, `drole: "master"` et `droles` = les **quinze** (`HARNISCH_PROFILE`). Depuis la **clause 301** le compte porte les quinze, donc **une tuile choisie tient** — avant, quatorze portes sur quinze rebondissaient sur Administrator, et une passe aurait mesuré le menu du Master en croyant mesurer un autre profil |
+| `?dev=ma&mid=<id>` | compte Mitarbeiter ; **`--mid` est obligatoire**, sans id l'app sort sur « Kein Mitarbeiter-Datensatz » |
+| `if (!istEntwicklung) return null` | **le harnais n'existe qu'en développement** |
+
+**Les deux routes ne sont donc pas interchangeables** : états de session sur la
+copie figée (un build de **production**, où le harnais n'a aucune porte), harnais
+sur un **Vite de développement**. Et ce n'est pas un hasard : le défaut n°155
+était précisément « un paramètre d'URL accorde un rôle », mesuré **en production**
+le 15.08 — `?demo=dispo` ouvrait le cockpit complet en `master`, sans mot de
+passe. La garde qui ferme cette porte est la même qui rend le harnais
+inutilisable sur la copie figée.
+
+**Et voici l'écart, écrit comme je l'avais demandé — il est plus grand que
+« vue forcée contre vrai portail ».** Le compte du harnais porte
+`__devDemo: true`, donc l'app passe en **mode démo**, et ses données viennent de
+`demoData.js` : « rien n'est lu/écrit vers Supabase » (`App.jsx:1087`).
+**Une mesure au harnais ne mesure pas le même monde.**
+
+- Pour ce que la porte 3 demande — cette ancre ouvre-t-elle ce panneau —
+  la structure est la même et **la mesure vaut**.
+- Mais tout ce qui dépend des **données** est jugé contre la démo : les quatre
+  écrans du §4 de la préparation, et tout ce qui exige une semaine peuplée. Une
+  mesure faite dans la démo peut **inventer un défaut**.
+
+**Donc chaque ligne porte sa route** (`ouverture.route_de_mesure`), et pas
+seulement les six du portail : c'est un monde contre un autre, pas une nuance de
+profil. Une ligne dont on ignore la route ne se juge pas.

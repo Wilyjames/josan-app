@@ -106,7 +106,7 @@
       "datei": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "art": "defaut",
       "jsonl": true,
-      "elemente": 112
+      "elemente": 116
     },
     {
       "id": "docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl",
@@ -28121,6 +28121,120 @@
         "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test.",
         "gravite": "moyenne : latent aujourd hui (aucun ecrivain de l app ne pose un lundi en date seule), mord des qu un outil, un import a la main ou un magasin ecrit hors chemin pose un jour sans heure — et c est deja arrive aux instruments.",
         "lire_a_l_ecran": "Cockpit HEUTE IM EINSATZ : sur un lundi en date seule, la colonne designee est celle de la VEILLE toute la semaine (App.jsx:6173) ; au portail Mitarbeiter, la semaine chargee peut etre la precedente, sans un mot."
+      }
+    },
+    {
+      "id": "DEF:VT2609#113",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 113",
+      "titel": "LE PAPIERKORB BUERO ETAIT EFFACE POUR DE BON PAR N IMPORTE LAQUELLE DE QUATRE ECRITURES SUIVANTES.",
+      "entscheidung": "element",
+      "rattache": "tor:bueroRepository.pruefungAufheben",
+      "tag": "2026-11-26",
+      "profil": "lohn",
+      "pruefen": "Au banc : src/modules/lohn/__tests__/n-buero-papierkorb-efface-par-ecriture-suivante.test.js — jeter une ligne, en saisir/valider une AUTRE, restaurer la jetée. Avant le correctif : « Eintrag nicht gefunden » (la ligne jetée avait disparu de state:buero à l'écriture intermédiaire). Après : elle revient.",
+      "code": [
+        "src/modules/lohn/buero.js:238",
+        "src/modules/lohn/buero.js:384",
+        "src/modules/lohn/buero.js:420",
+        "src/modules/lohn/buero.js:485"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/lohn/buero.js",
+          "symbol": "pruefungAufheben"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-13",
+        "verdict": "corrige",
+        "explication": "M7 (13.10.2026) : eintragen/pruefen/monatPruefen/pruefungAufheben relisaient _roh.liste() (exclut geloescht) puis réécrivaient state:buero en entier — une pièce jetée disparaissait pour de bon à l'écriture suivante. Corrigé en _roh.alle(), avec !x.geloescht posé explicitement où le correctif en a besoin. Preuve rouge/parent puis vert/correctif par échange littéral du fichier source et rejeu, diff vérifié nul avant le dernier passage."
+      }
+    },
+    {
+      "id": "DEF:VT2609#114",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 114",
+      "titel": "LA PROPAGATION D UNE RECHNUNG CONFIRMEE AUX CHANTIERS FRERES ETAIT INERTE DEPUIS L ECRITURE DE LA PORTE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|lnb|lnb-rechnung-abgleich",
+      "tag": "2026-11-26",
+      "profil": "lnb",
+      "pruefen": "Au banc : src/modules/ln/__tests__/n-rechnung-propagation-aux-chantiers-freres.test.js — rejoue baustellenDerWoche et boxenGleicherBaustelle (les deux vraies fonctions pures dont reAufGleicheBaustellen dépend) avec les expressions avant/après recopiées mot pour mot et ANCREES au texte réel de hooks.js par une assertion dédiée (reAufGleicheBaustellen vit dans une fermeture non exportée, donc pas d'import ni de swap-fichier direct). Avant : l'A-Nummer extraite tombe à '' PARCE QUE e.anr n'existe pas (le champ réel est e.anrs, au pluriel) ET que e.tage est une liste d'indices numériques sans propriété .anr — pas parce qu'une liste serait vide pour une autre cause. boxenGleicherBaustelle([...], {titel, anr:''}) rend [] par sa propre garde (anr vide). Après : l'A-Nummer réelle est extraite, le frère est trouvé sur l'autre semaine.",
+      "code": [
+        "src/modules/ln/hooks.js:970",
+        "src/modules/ln/rechnung.js",
+        "src/modules/ln/management.js:1007"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/ln/hooks.js",
+          "symbol": "reAufGleicheBaustellen"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-13",
+        "verdict": "corrige",
+        "explication": "M7 (13.10.2026), défaut mesuré par K6B champ par champ : reAufGleicheBaustellen lisait e.anr (inexistant) avec un repli sur e.tage (des indices numériques, jamais d'objets) — clean(undefined) rendait toujours '', la propagation RE aux chantiers frères n'a jamais eu lieu depuis l'écriture de la porte, pour aucun des deux appelants (rechnungBestaetigen, rechnungManuellZuordnen). Corrigé en une ligne : lecture directe de (e.anrs||[])[0]."
+      }
+    },
+    {
+      "id": "DEF:VT2609#115",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 115",
+      "titel": "LE CACHE DE GEOCODAGE GEO: / ROUTE: N ETAIT PAS ISOLE DE LA DEMO GLOBALE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage",
+      "tag": "2026-11-26",
+      "profil": "mitarbeiter",
+      "pruefen": "Au banc : src/lib/__tests__/n-geo-cache-pas-isole-de-la-demo-globale.test.js — écrit geo:/route: en démo globale (activée/désactivée via globalDemoAktivieren/Deaktivieren), vérifie que le réel n'a ni été remplacé ni reçu de clé neuve. Avant le correctif : le réel était remplacé/recevait la clé — rouge sur les 3 cas. Après : isolé.",
+      "code": [
+        "src/lib/storage.js:235",
+        "src/lib/geo.js:61",
+        "src/lib/geo.js:99",
+        "src/lib/geo.js:146"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/storage.js",
+          "symbol": "inDemoWelt"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-13",
+        "verdict": "corrige",
+        "explication": "M7 (13.10.2026), défaut mesuré par la fenêtre des 42 en balayant les écritures : geo.js écrit geo:/route: par sGet/sSet sans jamais consulter GLOBAL_DEMO, donc une estimation de trajet calculée en démo globale (Kraftstoff-Anfrage → distanceKm) atterrissait dans le magasin réel. Vérifié d'abord que le partage n'était pas voulu (aucun commentaire, aucun banc, aucune exclusion documentée de cette famille — contrairement à app:demoglobal, le seul cas déjà exclu et justifié). Corrigé en ajoutant geo:/route: à la regex inDemoWelt (storage.js:235) ; route: couvert dans le même geste (même producteur, cacheSchluessel)."
+      }
+    },
+    {
+      "id": "DEF:VT2609#116",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 116",
+      "titel": "KOORDINATIONWAECHTER EFFACAIT DES ESCALADES DE TACHES REELLES SUR UNE SIMPLE ERREUR DE LECTURE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|teamleiter|teamleiter-eskalation-aufgabe-fallige",
+      "tag": "2026-11-26",
+      "profil": "teamleiter",
+      "pruefen": "Au banc : src/modules/koordination/__tests__/n-koordination-waechter-garde-sur-la-source-vide.test.js — ancre sur le texte réel (composant non exportable) puis rejeu des deux gardes (laedt/gelesen), mot pour mot, à travers les vraies fonctions d'escalade et le vrai notificationsRepository. Avant : une lecture en erreur (laedt=false, todos=[]) efface une escalade déjà posée — raeumeAuf({sollIds:[]}) part quand même. Après : gelesen=false arrête l'effet avant toute écriture.",
+      "code": [
+        "src/modules/koordination/components/KoordinationWaechter.jsx:56",
+        "src/modules/koordination/hooks.js:45",
+        "src/modules/koordination/hooks.js:53"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+          "symbol": "ko.gelesen"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-13",
+        "verdict": "corrige",
+        "explication": "M7 (13.10.2026), défaut mesuré par Quittance (B.2 de RAPPORTS/P3-ECRITURES-SANS-GESTE.md) : la sentinelle montée dans la coque gardait son nettoyage d'escalades sur q.isLoading (ko.laedt) au lieu de q.data!==undefined (ko.gelesen) — une lecture en erreur effaçait des escalades réelles. Corrigé en une ligne, le champ gelesen existait déjà dans le hook pour exactement cet usage. Les quatre soeurs (Material/Fuhrpark/Kraftstoff/Abwesenheit) n'ont pas ce défaut. Preuve rouge/parent puis vert/correctif par échange littéral du fichier source et rejeu, diff vérifié nul avant le dernier passage."
       }
     }
   ],

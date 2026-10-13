@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1031)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1031",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -171,6 +172,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1031)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1031",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -258,6 +260,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1031)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1031",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -286,7 +289,7 @@
      },
      {
       "was": "état final",
-      "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1505) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+      "wert": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1515) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
      }
     ]
    },
@@ -318,9 +321,9 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
-     "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1505) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
+     "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1515) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
     }
    ],
    "deckt": [
@@ -353,6 +356,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.archivMitBelegen",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -509,6 +513,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.archivMitBelegen",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -589,6 +594,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.archivMitBelegen",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -663,6 +669,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.erstellen",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -790,6 +797,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.erstellen",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -858,6 +866,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -922,6 +931,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1104)",
    "tor": "dokumentationRepository.monatArchivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1104",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",
@@ -1064,6 +1074,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1104)",
    "tor": "dokumentationRepository.monatArchivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1104",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",
@@ -1130,6 +1141,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1104)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1104",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",
@@ -1191,6 +1203,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1329)",
    "tor": "dokumentationRepository.postfachArchiv",
+   "torOrt": "src/modules/dokumentation/repository.js:1329",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1344,6 +1357,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1329)",
    "tor": "dokumentationRepository.postfachArchiv",
+   "torOrt": "src/modules/dokumentation/repository.js:1329",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1421,6 +1435,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1329)",
    "tor": "dokumentationRepository.postfachArchiv",
+   "torOrt": "src/modules/dokumentation/repository.js:1329",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -1492,6 +1507,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:913)",
    "tor": "dokumentationRepository.regelnSpeichern",
+   "torOrt": "src/modules/dokumentation/repository.js:913",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -1638,6 +1654,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:913)",
    "tor": "dokumentationRepository.regelnSpeichern",
+   "torOrt": "src/modules/dokumentation/repository.js:913",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -1713,6 +1730,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:913)",
    "tor": "dokumentationRepository.regelnSpeichern",
+   "torOrt": "src/modules/dokumentation/repository.js:913",
    "eingabe": {
     "schwellen": {
      "lnTage": 14
@@ -1726,7 +1744,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
-    "quelle": "src/lib/storage.js:319",
+    "quelle": "src/lib/storage.js:329",
     "werte": [
      {
       "was": "collision du magasin",
@@ -1765,11 +1783,11 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
-     "quelle": "src/lib/storage.js:319",
+     "quelle": "src/lib/storage.js:329",
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "regelnSpeichern écrit par un sSet() NU, sans la file sSeriell qu'archivieren emploie pour state:dokumentationen : une collision sur state:dokumentation_regeln REJETTE directement la promesse du second onglet (aucune reprise automatique sur l'état frais) ; seuls les seuils du premier onglet (lnTage:10) restent enregistrés, et le second doit relire puis réessayer lui-même pour que lnTage:14 soit pris en compte"
     }
@@ -1804,6 +1822,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1185)",
    "tor": "dokumentationRepository.senden",
+   "torOrt": "src/modules/dokumentation/repository.js:1185",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -1956,6 +1975,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1185)",
    "tor": "dokumentationRepository.senden",
+   "torOrt": "src/modules/dokumentation/repository.js:1185",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -2035,6 +2055,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1185)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1185",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -2110,6 +2131,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:807)",
    "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
@@ -2281,6 +2303,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:807)",
    "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
@@ -2360,6 +2383,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:807)",
    "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "second onglet, même clôture",
@@ -2416,7 +2440,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le dossier n'est fermé qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà posé et refuse"
     }
@@ -2454,6 +2478,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:673)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:673",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -2622,6 +2647,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:673)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:673",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -2703,6 +2729,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:673)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:673",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": false,
@@ -2757,7 +2784,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "sSeriell rejoue l'écriture du second onglet sur le registre relu ; sans garde propre, le second onglet REMPLACE le verdict du premier (nicht wirksam au lieu de wirksam), la dernière écriture gagne, y compris sur un verdict inversé"
     }
@@ -2795,6 +2822,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -2938,7 +2966,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    }
   },
   {
@@ -2952,6 +2980,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -3012,7 +3041,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -3029,6 +3058,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -3080,7 +3110,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la porte relit les libérations après la collision, y trouve celle du premier onglet et rend « unveraendert » : une seule libération (celle du QM), une seule ligne, un seul jeu de cloches"
     }
@@ -3101,7 +3131,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -3116,8 +3146,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "dokumentation",
     "rolle": "einsatzleiter",
@@ -3167,6 +3198,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1031)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1031",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -3253,6 +3285,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.archivMitBelegen",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -3332,6 +3365,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.erstellen",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -3400,6 +3434,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1104)",
    "tor": "dokumentationRepository.monatArchivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1104",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Marek Wolf",
@@ -3465,6 +3500,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1329)",
    "tor": "dokumentationRepository.postfachArchiv",
+   "torOrt": "src/modules/dokumentation/repository.js:1329",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -3541,6 +3577,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:913)",
    "tor": "dokumentationRepository.regelnSpeichern",
+   "torOrt": "src/modules/dokumentation/repository.js:913",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -3616,6 +3653,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1185)",
    "tor": "dokumentationRepository.senden",
+   "torOrt": "src/modules/dokumentation/repository.js:1185",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -3693,8 +3731,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "dokumentation",
     "rolle": "einsatzleiter",
@@ -3751,8 +3790,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "nichtkonformitaet",
     "rolle": "qm",
@@ -3802,6 +3842,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:498)",
    "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:498",
    "eingabe": {
     "id": "NK-20261202-0001",
     "schwere": "mittel",
@@ -3883,6 +3924,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:716)",
    "tor": "nichtkonformitaetenRepository.erklaerungAnfordern",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:716",
    "eingabe": {
     "id": "NK-20261202-0001",
     "maId": "p-vt2609-m03",
@@ -3964,6 +4006,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:755)",
    "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:755",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E02",
@@ -4044,6 +4087,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
    "tor": "nichtkonformitaetenRepository.korrekturMelden",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:625",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M01",
@@ -4124,6 +4168,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:548)",
    "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:548",
    "eingabe": {
     "id": "NK-20261202-0001",
     "art": "korrektur",
@@ -4207,6 +4252,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -4287,6 +4333,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:518)",
    "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:518",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
@@ -4366,6 +4413,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:531)",
    "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:531",
    "eingabe": {
     "id": "NK-20261202-0001",
     "warum": [
@@ -4452,6 +4500,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:673)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:673",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -4531,8 +4580,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "nichtkonformitaet",
     "rolle": "qm",
@@ -4591,8 +4641,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "qm_freigabe",
     "rolle": "qm",
@@ -4642,6 +4693,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -4702,7 +4754,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
@@ -4719,6 +4771,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -4779,7 +4832,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|master|rechte-entzug|qm_freigabe|qm#kontrolle"
@@ -4794,8 +4847,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "qm_freigabe",
     "rolle": "qm",
@@ -4849,6 +4903,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1031)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1031",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -4930,6 +4985,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivMitBelegen (src/modules/dokumentation/repository.js:1286)",
    "tor": "dokumentationRepository.archivMitBelegen",
+   "torOrt": "src/modules/dokumentation/repository.js:1286",
    "eingabe": {
     "dok": {
      "titel": "Materialwirtschaft — Woche KW49 2026",
@@ -5004,6 +5060,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.erstellen",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "monat",
@@ -5066,6 +5123,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1104)",
    "tor": "dokumentationRepository.monatArchivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1104",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Wilfrid Nya",
@@ -5126,6 +5184,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1329)",
    "tor": "dokumentationRepository.postfachArchiv",
+   "torOrt": "src/modules/dokumentation/repository.js:1329",
    "eingabe": {
     "art": "baustelle",
     "titel": "VT2609-B01 Frankfurt",
@@ -5197,6 +5256,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:913)",
    "tor": "dokumentationRepository.regelnSpeichern",
+   "torOrt": "src/modules/dokumentation/repository.js:913",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -5267,6 +5327,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1185)",
    "tor": "dokumentationRepository.senden",
+   "torOrt": "src/modules/dokumentation/repository.js:1185",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -5341,6 +5402,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:807)",
    "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
@@ -5415,6 +5477,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:673)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:673",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,
@@ -5491,6 +5554,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeErteilen (src/modules/projekte/qmFreigabe.js:143)",
    "tor": "qmFreigabeRepository.freigabeErteilen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:143",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
@@ -5546,7 +5610,7 @@
     "anker": [
      "kontrolle.freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:326 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeErteilen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › ✓ Vorlage freigeben »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle"
@@ -5563,6 +5627,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -5618,7 +5683,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    }
   },
   {
@@ -5632,6 +5697,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:822)",
    "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:822",
    "eingabe": {
     "id": "NK-20261202-0001",
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
@@ -5806,6 +5872,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "",
@@ -5864,7 +5931,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    }
   },
   {
@@ -5878,6 +5945,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -6031,7 +6099,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeErteilen#kontrolle",
@@ -6049,6 +6117,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
@@ -6109,7 +6178,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -6126,6 +6195,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+   "torOrt": "src/modules/projekte/qmFreigabe.js:174",
    "eingabe": {
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "second onglet, même retrait",
@@ -6177,7 +6247,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la porte relit les libérations après la collision, n'y trouve plus rien et rend « unveraendert » : la libération est retirée une seule fois, avec le motif du premier onglet"
     }
@@ -6198,7 +6268,7 @@
     "anker": [
      "kontrolle.freigabe-zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\projekte\\components\\KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/projekte/components/KontrolleVorbereiten.jsx:332 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche qmFreigabeRepository.freigabeZurueckziehen : ansicht « plan », chemin « Plan › Akte › Kontrolle vorbereiten › Freigabe zurückziehen »"
    },
    "nach": [
     "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle"
@@ -6215,6 +6285,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.archivieren (src/modules/dokumentation/repository.js:1031)",
    "tor": "dokumentationRepository.archivieren",
+   "torOrt": "src/modules/dokumentation/repository.js:1031",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "spanne": {
@@ -6296,6 +6367,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.erstellen (src/modules/dokumentation/repository.js:1135)",
    "tor": "dokumentationRepository.erstellen",
+   "torOrt": "src/modules/dokumentation/repository.js:1135",
    "eingabe": {
     "abteilungId": "einsatzleitung",
     "art": "woche",
@@ -6359,6 +6431,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.regelnSpeichern (src/modules/dokumentation/repository.js:913)",
    "tor": "dokumentationRepository.regelnSpeichern",
+   "torOrt": "src/modules/dokumentation/repository.js:913",
    "eingabe": {
     "schwellen": {
      "lnTage": 10
@@ -6429,6 +6502,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.senden (src/modules/dokumentation/repository.js:1185)",
    "tor": "dokumentationRepository.senden",
+   "torOrt": "src/modules/dokumentation/repository.js:1185",
    "eingabe": {
     "abteilungId": "kraftstoff",
     "spanne": {
@@ -6503,6 +6577,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:807)",
    "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
@@ -6581,6 +6656,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:673)",
    "tor": "nichtkonformitaetenRepository.wirksamkeitPruefen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:673",
    "eingabe": {
     "id": "NK-20261202-0001",
     "wirksam": true,

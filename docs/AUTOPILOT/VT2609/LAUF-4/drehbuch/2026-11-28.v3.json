@@ -5785,7 +5785,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "délai de 30 minutes dépassé : la modification est refusée et le dit"
+    "motif": "fensterAbgelaufen"
    },
    "lesen": [
     {
@@ -6194,8 +6194,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "text": "T2 ⑧ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif"
   },
@@ -6646,8 +6645,7 @@
     "motif": "le rechargement de la page et l'adresse sont des gestes du navigateur"
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "text": "T13 ① L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est"
   },
@@ -6689,8 +6687,7 @@
     "motif": "le presse-papiers est un geste du navigateur"
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "text": "T13 ② « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif"
   },
@@ -6887,8 +6884,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "text": "Import-Vorschau du classeur des règles 463 à 466, en lecture seule"
   },
@@ -7251,8 +7247,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lohn|funktion|U-BK-01#v3",
    "uhr": "2026-11-28T13:00",
@@ -7271,7 +7266,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-01"
     },
     {
@@ -7711,8 +7706,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|projektmanager|funktion|mb-r1#v3",
    "uhr": "2026-11-28T13:00",
@@ -7759,8 +7753,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|master|funktion|tiroir-r1#v3",
    "uhr": "2026-11-28T13:01",
@@ -7982,8 +7975,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lohn|funktion|U-BK-02#v3",
    "uhr": "2026-11-28T13:01",
@@ -8002,7 +7994,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-02"
     },
     {
@@ -8030,8 +8022,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r1#v3",
    "uhr": "2026-11-28T13:01",
@@ -8434,8 +8425,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|projektmanager|funktion|mb-r2#v3",
    "uhr": "2026-11-28T13:01",
@@ -8482,8 +8472,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|master|funktion|tiroir-r2#v3",
    "uhr": "2026-11-28T13:02",
@@ -8698,8 +8687,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lohn|funktion|U-BK-03#v3",
    "uhr": "2026-11-28T13:02",
@@ -8718,12 +8706,12 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-03"
     },
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-04"
     }
    ],
@@ -8746,8 +8734,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r2#v3",
    "uhr": "2026-11-28T13:02",
@@ -9399,8 +9386,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|fav-r2#v3",
    "uhr": "2026-11-28T13:03",
@@ -9508,8 +9494,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r3#v3",
    "uhr": "2026-11-28T13:03",
@@ -9871,8 +9856,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|tasten-r1#v3",
    "uhr": "2026-11-28T13:04",
@@ -9912,8 +9896,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lohn|funktion|U-BK-05#v3",
    "uhr": "2026-11-28T13:04",
@@ -9932,7 +9915,7 @@
    "lesen": [
     {
      "profil": "lohn",
-     "schirm": "buero-kalender",
+     "schirm": "lohnauto › buero-kalender",
      "anker": "U-BK-05"
     },
     {
@@ -9961,8 +9944,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r4#v3",
    "uhr": "2026-11-28T13:04",
@@ -10324,8 +10306,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|tasten-r2#v3",
    "uhr": "2026-11-28T13:05",
@@ -10435,8 +10416,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r5#v3",
    "uhr": "2026-11-28T13:05",
@@ -10803,8 +10783,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|sd-r1#v3",
    "uhr": "2026-11-28T13:06",
@@ -11272,8 +11251,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r7#v3",
    "uhr": "2026-11-28T13:07",
@@ -11628,8 +11606,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|sd-r3#v3",
    "uhr": "2026-11-28T13:08",
@@ -12044,8 +12021,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|sd-r4#v3",
    "uhr": "2026-11-28T13:09",
@@ -12288,8 +12264,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lnb|funktion|lnp-r2#v3",
    "uhr": "2026-11-28T13:09",
@@ -13133,8 +13108,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lnb|funktion|lnp-r5#v3",
    "uhr": "2026-11-28T13:12",
@@ -13298,8 +13272,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lnb|funktion|lnp-r6#v3",
    "uhr": "2026-11-28T13:13",
@@ -13759,8 +13732,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r1#v3",
    "uhr": "2026-11-28T13:16",
@@ -13862,8 +13834,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r2#v3",
    "uhr": "2026-11-28T13:17",
@@ -13971,8 +13942,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r3#v3",
    "uhr": "2026-11-28T13:18",
@@ -14013,8 +13983,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|ma-r1#v3",
    "uhr": "2026-11-28T13:19",
@@ -14056,8 +14025,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r4#v3",
    "uhr": "2026-11-28T13:19",
@@ -14104,8 +14072,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-09#v3",
    "uhr": "2026-11-28T13:20",
@@ -14157,8 +14124,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r5#v3",
    "uhr": "2026-11-28T13:20",
@@ -14199,8 +14165,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-10#v3",
    "uhr": "2026-11-28T13:21",
@@ -14247,8 +14212,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-11#v3",
    "uhr": "2026-11-28T13:22",
@@ -14295,8 +14259,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-12#v3",
    "uhr": "2026-11-28T13:23",
@@ -17625,8 +17588,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
    "uhr": "2026-11-28T20:37",
@@ -17713,8 +17675,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|sm-r1#v3",
    "uhr": "2026-11-28T20:39",
@@ -17761,8 +17722,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|sm-r2#v3",
    "uhr": "2026-11-28T20:40",
@@ -17809,8 +17769,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|sm-r3#v3",
    "uhr": "2026-11-28T20:41",
@@ -17857,8 +17816,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|sm-r4#v3",
    "uhr": "2026-11-28T20:42",
@@ -17905,8 +17863,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-material#v3",
    "uhr": "2026-11-28T20:43",
@@ -17945,8 +17902,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-matverfolgung#v3",
    "uhr": "2026-11-28T20:44",
@@ -17985,8 +17941,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-ln#v3",
    "uhr": "2026-11-28T20:45",
@@ -18025,8 +17980,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-notation#v3",
    "uhr": "2026-11-28T20:46",
@@ -18065,8 +18019,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-wa#v3",
    "uhr": "2026-11-28T20:47",
@@ -18105,8 +18058,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-unbest#v3",
    "uhr": "2026-11-28T20:48",
@@ -18145,8 +18097,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-durchfuehrung#v3",
    "uhr": "2026-11-28T20:49",
@@ -18185,8 +18136,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-msgs#v3",
    "uhr": "2026-11-28T20:50",
@@ -18225,8 +18175,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-auditmappe#v3",
    "uhr": "2026-11-28T20:51",
@@ -18265,8 +18214,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-dokumentation#v3",
    "uhr": "2026-11-28T20:52",
@@ -18305,8 +18253,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-verlauf#v3",
    "uhr": "2026-11-28T20:53",
@@ -18345,8 +18292,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-diagnose#v3",
    "uhr": "2026-11-28T20:54",
@@ -18385,8 +18331,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-konto#v3",
    "uhr": "2026-11-28T20:55",
@@ -18425,8 +18370,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
+    "spielbar": true
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-showroom#v3",
    "uhr": "2026-11-28T20:56",

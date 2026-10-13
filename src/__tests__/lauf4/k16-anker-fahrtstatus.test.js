@@ -6,11 +6,19 @@
 //  étaient écartés de l'écran au motif, mesuré dans le code : « écrite par un
 //  setter d'état brut sans data-anker ; aucun pas ne peut s'y poser sans en
 //  inventer un ». Le bouton du Mitarbeiter existait pourtant : il n'avait pas
-//  de prise. Les ancres sont posées (App.jsx, les trois boutons du statut de
+//  de prise. Les ancres sont posées dans `src/legacy/App.jsx` (les trois boutons du statut de
 //  trajet) ; ce banc les garde.
 //
+//  CE QU'IL LIT, NOMMÉ EN ENTIER : `src/legacy/App.jsx` et
+//  `src/modules/einsatzsteuerung/components/NamensWahl.jsx`. Un titre qui
+//  abrège un chemin ne fait jamais rougir, donc rien ne le signale, et il
+//  coûte une vérification à chaque lecteur ; celui-ci abrégeait le chemin en
+//  ne nommant que le fichier, et il est corrigé le 13.10 sur signalement de la
+//  coordination. La forme abrégée n'est PAS recopiée ici : un instrument qui
+//  cherche l'abréviation la retrouverait dans son propre acte de réparation.
+//
 //  IL LIT LA SOURCE, et il le dit : la maison n'a pas de DOM au banc (ni jsdom
-//  ni happy-dom dans les dépendances), et la fonction `MA` d'App.jsx ne se rend
+//  ni happy-dom dans les dépendances), et la fonction `MA` de `src/legacy/App.jsx` ne se rend
 //  pas sans la moitié de l'état de l'app. Ce qui se mesure ici est donc ce que
 //  l'écran ÉMET dans sa source, pas sa géométrie : les trois ancres, leur forme,
 //  l'attribut d'identité à côté, et le lien à l'énumération du code.
@@ -32,7 +40,7 @@ const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "
 
 describe("K16 · l'ancre du statut de trajet du Mitarbeiter", () => {
   it("témoin : la source est bien lue, et elle porte encore les boutons du statut", () => {
-    expect(APP.length, "App.jsx n'a pas été lu").toBeGreaterThan(100000);
+    expect(APP.length, "src/legacy/App.jsx n'a pas été lu").toBeGreaterThan(100000);
     expect(APP.includes('className="anw-btns"'), "les boutons du statut de trajet ont disparu").toBe(true);
   });
 
@@ -102,8 +110,12 @@ describe("K16 · la prise du choix de fonction dans la grille du Wochenplan", ()
     // Kasten : le premier élément visible viserait une autre cellule.
     const i = APP.indexOf('data-anker="k2-funktion"');
     expect(i).toBeGreaterThan(0);
-    const balise = APP.slice(i, i + 260);
-    for (const attr of ["data-tag={dd}", "data-ma={", "data-baustelle={"]) {
+    const balise = APP.slice(i, i + 360);
+    // JOUR + CHAMP + LIGNE est le schéma exigé pour la grille, et les trois
+    // premiers attributs le portent. L'homme et le chantier ne suffisent PAS :
+    // deux lignes VIDES du même Kasten, le même jour, n'ont ni l'un ni l'autre,
+    // et poser une Schicht commence précisément sur une ligne vide.
+    for (const attr of ["data-tag={dd}", "data-kasten={bi}", "data-zeile={pi}", "data-ma={", "data-baustelle={"]) {
       expect(balise.includes(attr), `${attr} manque à côté de l'ancre du choix de fonction`).toBe(true);
     }
   });
@@ -119,10 +131,26 @@ describe("K16 · les deux colonnes de noms de la grille savent dire QUELLE cellu
       expect(i, `la colonne ${col} a disparu`).toBeGreaterThan(0);
       const balise = APP.slice(i, i + 300);
       expect(balise.includes("kennung={{"), `la colonne ${col} ne dit pas quelle cellule elle est`).toBe(true);
-      for (const attr of ['"data-tag"', '"data-ma"', '"data-baustelle"']) {
+      for (const attr of ['"data-tag"', '"data-kasten"', '"data-zeile"', '"data-ma"', '"data-baustelle"']) {
         expect(balise.includes(attr), `${attr} manque à la colonne ${col}`).toBe(true);
       }
     }
+  });
+
+  it("deux lignes VIDES du même Kasten se distinguent encore : la ligne est dans l'identité", () => {
+    // Le défaut que cet essai garde : l'homme et le chantier ne distinguent pas
+    // deux lignes vides du même Kasten le même jour, et c'est là que commence le
+    // geste « poser une Schicht ». Seule la paire Kasten + ligne les sépare.
+    for (const col of ["gemeldet", "abgerechnet"]) {
+      const i = APP.indexOf(`anker="k2-${col}"`);
+      const balise = APP.slice(i, i + 300);
+      expect(/"data-kasten":\s*bi/.test(balise), `la colonne ${col} ne dit pas son Kasten`).toBe(true);
+      expect(/"data-zeile":\s*pi/.test(balise), `la colonne ${col} ne dit pas sa ligne`).toBe(true);
+    }
+    const f = APP.indexOf('data-anker="k2-funktion"');
+    const bf = APP.slice(f, f + 360);
+    expect(bf.includes("data-kasten={bi}") && bf.includes("data-zeile={pi}"),
+      "le choix de fonction ne dit pas sa cellule").toBe(true);
   });
 
   it("et le composant partagé pose cette kennung À CÔTÉ de son ancre, jamais dedans", () => {

@@ -2,7 +2,7 @@
   "art": "F-DIRIGENT-PLAN",
   "quoi": "LAUF 4, lot F1 : le plan de conduite de la phase F en données — l'ordre des jours, les comptes, les pauses, le budget, les portes et les gardes. Le texte qui fait loi est F-DIRIGENT.md, même dossier ; chaque règle y cite sa source. Ce fichier appartient au lot F1 seul.",
   "ecrit_le": "2026-10-12",
-  "socle": "tete mesuree 4a89e62de (train 4) — cette branche porte exactement le socle : la fusion a ete un fast-forward",
+  "socle": "tete mesuree 6bf40715e (train 23) — cette branche porte exactement le socle (fast-forward). 77f29813f (train 22) verifiee par fetch : reelle, mais deja depassee.",
   "ordre": "Wilfrid, 12.10.2026 : « le maximum d'agents, très vite »",
   "concept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §8 (phase F) et §8 bis",
   "modele_execution": {
@@ -1477,7 +1477,7 @@
       }
     }
   },
-  "relu_le": "2026-10-13 : quatrieme releve en deux jours (3 835, 7 236, 7 267, 7 278 gestes). Aucune mesure d ecran : F1 n ouvre pas de navigateur.",
+  "relu_le": "2026-10-13, train 16 : cinquieme releve (3 835, 7 236, 7 267, 7 278, 7 280 gestes). Aucune mesure d ecran.",
   "wintertage_balayage": {
     "constat": "imFenster (geste-schema.mjs:43) accepte les sept jours d hiver ; trois outils construisent leur liste de jours depuis FENSTER.von → bis seulement et ne les voient pas. Mesuré par F1 le 12.10.",
     "outils": [
@@ -1586,7 +1586,7 @@
     ],
     "top_depart": "le jeu d ecran s ouvre le jour ou le banc est vert sur les 28 jours de cette tete et ou le juge ne refuse plus un geste ; le reste se fait en parallele, sauf la decision de M16 qui a une echeance interne au test"
   },
-  "hash_mesure": "4a89e62de",
+  "hash_mesure": "6bf40715e",
   "vergleich_perimes": {
     "mandat": "mesure demandee par la coordination ; la regeneration des comparateurs ne m appartient pas et je ne l ai pas lancee",
     "sur_54ddb85c2": {
@@ -1662,44 +1662,191 @@
     }
   },
   "etat": {
-    "gestes": 7278,
-    "cible": 7228,
+    "gestes": 7280,
     "fautes": 0,
     "juge": {
-      "jouables_pour_de_bon": 2751,
-      "a_reprendre": 3121,
-      "sur": 7278,
-      "pourcentage": "37,8 %",
-      "ecart_de_definition": "la coordination annonce 2 857 (39,3 %) sur la meme tete, 106 de plus que mon releve natif : signale pour qu une seule definition serve, pas conteste"
+      "jouables_pour_de_bon": 3382,
+      "a_blanc_seulement": 266,
+      "a_reprendre": 2510,
+      "sur": 7280,
+      "pourcentage": "46,5 %",
+      "accord": "egal au JOUBAR a l unite"
     },
     "banc": {
-      "joues": 6553,
-      "sans_ligne": 683,
-      "A": 2488,
-      "M": 930,
-      "I": 575,
-      "OFFEN": 3243,
-      "offen_sans_ecran": 2560,
-      "lecture": "le banc a quadruple son avance (683 gestes sans ligne contre 5 179 hier) et ses ecarts classes ont quadruple aussi : 3 993 ouverts ; les 575 classes I visent l outil du banc, pas l app"
+      "A": 2445,
+      "M": 739,
+      "I": 156,
+      "OFFEN": 3927,
+      "offen_sans_banc": 1348,
+      "offen_sans_ecran": 2579,
+      "progres": "les classes I tombent de 575 a 156 et les M de 930 a 739 ; les A restent a environ 2 450"
     },
-    "porte_3": {
+    "vergleich": {
+      "gestes": 7280,
+      "entrees": 7267,
+      "en_trop": 0,
+      "jamais_compares": 13,
+      "les_13": "tous du 07.01, source kontrolle, passage-ecran-final|<porte>"
+    },
+    "p5": {
       "ouvertures": "42 sur 42",
-      "source": "lues dans src/diagnose/schirme-nach-abbildung.json, non devinees (RAPPORTS/M3-PORTE-3.md)",
-      "cinq_lectures": "25, 27, 29, 30, 41 jouees en fenetre cloud le 13.10 : les cinq ancres trouvees, aucune absence (RAPPORTS/P3-LECTURES-25-27-29-30-41.md)",
-      "nuance": "aucune entree du registre ne porte de champ de preuve : la preuve vit dans les deux rapports"
-    },
-    "porte_6": {
-      "liste": 226,
-      "angewendet": 0,
-      "trous": 3398,
-      "trous_fonction": "372, en baisse depuis 402",
-      "condition_de_ma_verification": "la liste a ete mesuree sur 7 236 gestes (summe.gesten), donc avant les 42 gestes neufs ; porte6-maigrir.mjs (M7) existe pour la faire maigrir. La liste doit etre RE-MESUREE sur 7 278 avant d etre appliquee, sinon on exclut des elements que les gestes neufs couvrent peut-etre"
+      "prouves_a_l_ecran": "21 sur 42, juges sans un divergent (releve de la coordination, non mesurable de cette fenetre)"
     },
     "comptes": {
       "nommes": 31,
       "registre": 30,
       "hors_registre": "p-vt2609-m16 (28 gestes), legitimement",
-      "m16": "sa decision datee n existe toujours que dans ce plan, re-cherchee sur cette tete"
-    }
+      "m16": "sa decision datee n existe toujours que dans ce plan"
+    },
+    "porte_6": "presque : a une re-application pres (voir verification_porte_6)"
+  },
+  "thermometre_officiel": {
+    "nom": "JOUBAR",
+    "valeur": "3 382 jouables sur 7 280 (46,5 %)",
+    "mon_releve_natif": "identique a l unite (pruefen.mjs sur 84acb413c : 3 382 pour de bon, 266 de plus a blanc, 2 510 a reprendre)",
+    "ecart_de_hier_clos": "les 106 que je signalais venaient de mon arbre en retard, pas d une definition ; ce plan cite desormais le JOUBAR et ne propose plus un second compte"
+  },
+  "verification_porte_6": {
+    "mandat": "controle independant apres l application par K11 ; je n ai pas reprus son compte, j ai compte moi-meme ; je ne touche ni la liste ni sa signature",
+    "hash": "6bf40715e",
+    "liste_signee": {
+      "elements": 207,
+      "sorten": {
+        "funktion": 187,
+        "kontrolle": 16,
+        "klausel": 2,
+        "tor": 2
+      },
+      "mesuree_sur": "7 279 gestes, 369 morts",
+      "maigrissement": "226 -> 222 -> 207 en deux lots (7bb780d16 a 02:09 apres le train 8, ec2b7feb2 a 02:50 apres le train 13) ; les 19 departs sont TOUS inscrits dans le journal sorties avec leur preuve — la condition de la delegation de Wilfrid est donc tenue",
+      "le_nombre_226_est_perime": "de 19 : la liste dit 207, et son journal dit pourquoi"
+    },
+    "plan": {
+      "angewendet": 221,
+      "nichtAngewendet": 1,
+      "nichtAngewendet_detail": "ansicht:navigation, grund « element inconnu »"
+    },
+    "ecart": {
+      "signes_non_appliques": 0,
+      "appliques_non_signes": 14,
+      "les_14": [
+        "klausel:294",
+        "klausel:305",
+        "klausel:357",
+        "klausel:360",
+        "klausel:361",
+        "klausel:363",
+        "klausel:364",
+        "klausel:373",
+        "klausel:407",
+        "klausel:417",
+        "klausel:476",
+        "klausel:494",
+        "klausel:507",
+        "schirm-p5:navigation"
+      ],
+      "cote": "appliques mais PLUS signes ; ce sont 14 des 19 elements sortis de la liste, tous presents dans les 226 signes du 12.10 (verifie en relisant la version du commit 0a8d30c99)",
+      "nature": "le plan a applique la liste de l ere 226, pas la liste courante a 207 : une entree perimee, le meme defaut que celui du paragraphe 7",
+      "pourquoi_ce_n_est_pas_comptable": "un element ne sort de la liste que parce qu un lot lui a donne un geste jouable ; l exclure quand meme CACHE un element couvert derriere une exclusion",
+      "second_effet": "chaque entree appliquee porte signiert {von Wilfrid, am 2026-10-12}, les 14 comprises : le tampon survit au registre qui le fondait, il devrait etre lu dans la liste au moment de l application"
+    },
+    "gain_reel": "les trous de fonction tombent de 372 a 83 (767 fonctions, 187 exclues, 497 prouvees des deux cotes) et les trous totaux de 3 398 a 3 236",
+    "reparations": [
+      {
+        "ecart": "14 appliques non signes",
+        "qui": "K11",
+        "comment": "relancer l application contre la liste courante (207), pas contre l instantane des 226"
+      },
+      {
+        "ecart": "le tampon recopie",
+        "qui": "K11",
+        "comment": "lire signiert dans la liste au moment de l application"
+      },
+      {
+        "ecart": "le nombre 226 qui circule",
+        "qui": "la coordination",
+        "comment": "la liste dit 207 et son journal dit pourquoi"
+      },
+      {
+        "ecart": "la liste elle-meme",
+        "qui": "Wilfrid seul",
+        "comment": "ni K11, ni la coordination, ni F1 ne la modifient"
+      }
+    ],
+    "se_referme_quand": "angewendet compte 207 et cite exactement les 207 de la liste du moment",
+    "condition_d_hier_tenue": "la liste porte summe.gesten 7 279 : elle a bien ete re-mesuree apres les gestes neufs",
+    "pas_1_recit_tranche": {
+      "question": "le registre a-t-il maigri pendant que le plan appliquait un etat anterieur, ou le plan a-t-il gagne des lignes que le registre n a jamais eues ?",
+      "reponse": "LE PREMIER, mesure et non deduit : la liste que l arbre portait au commit d application de K11 (018d88d47, 13.10 00:57) comptait 222 elements (gemessen 00:06) et LES 14 Y ETAIENT TOUS. La liste a ensuite maigri a 207 (gemessen 00:49, commitee a 02:50 par ec2b7feb2).",
+      "le_plan_n_a_rien_invente": true,
+      "histoire_du_registre": "226 (12.10 21:02 et 21:19, gemessen 18:59) -> 227 puis 226 (13.10 00:17 et 00:21) -> 222 (02:09, gemessen 00:06) -> 207 (02:50, gemessen 00:49)",
+      "article_de_k3_verifie": "les deux artefacts ont ete produits a 43 minutes d ecart (sources du plan 23:44, liste mesuree 00:49) et commites a 1 h 53 d ecart (00:57 et 02:50) : c est toute l explication des quatorze"
+    },
+    "pas_1_les_quatorze": {
+      "cote_commun": "toutes manquent du cote de la LISTE SIGNEE : appliquees par le plan, plus portees par le registre",
+      "toutes_dans_la_liste_lue_par_k11": "14 sur 14",
+      "raison_commune_de_sortie": "journal sorties du 13.10 : « couvert par un geste vivant », avec le geste cite",
+      "lignes": [
+        {
+          "ids": [
+            "klausel:294",
+            "klausel:305",
+            "klausel:363",
+            "klausel:364",
+            "klausel:476"
+          ],
+          "motif": "mise en page sous 430 px (pastilles, respiration, libelles) : seul l ecran la juge",
+          "geste": "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:357",
+            "klausel:360",
+            "klausel:361"
+          ],
+          "motif": "mise en page au telephone (375 px) : seul l ecran la juge",
+          "geste": "2026-11-29|master|tutorial-telefon|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:373"
+          ],
+          "motif": "la page d accueil du Tutorial est une feuille du navigateur",
+          "geste": "2026-11-29|master|tutorial-start|alle-profile#v3"
+        },
+        {
+          "ids": [
+            "klausel:407",
+            "klausel:417",
+            "schirm-p5:navigation"
+          ],
+          "motif": "le rechargement de la page et l adresse sont des gestes du navigateur",
+          "geste": "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
+        },
+        {
+          "ids": [
+            "klausel:494"
+          ],
+          "motif": "mise en page sous 430 px (barre du bas) : seul l ecran la juge",
+          "geste": "2026-11-29|mitarbeiter|mobbar|375px#v3"
+        },
+        {
+          "ids": [
+            "klausel:507"
+          ],
+          "motif": "le defilement du doigt et l overscroll sont des gestes du navigateur sur telephone",
+          "geste": "2026-11-27|mitarbeiter|telefon-scroll|M04#v3"
+        }
+      ],
+      "preuves_de_sortie_verifiees": "les six gestes cites existent tous dans le Drehbuch de cette tete et sont tous VIVANTS (jouables a l ecran, non jouables au banc — juste pour des clauses de mise en page et de navigateur)",
+      "arithmetique": "15 elements sortis entre 222 et 207 ; le plan en applique 14 ; le quinzieme, ansicht:navigation, etait deja refuse par K11 et figure dans nichtAngewendet avec le motif « element inconnu ». Rien n est inexplique."
+    },
+    "consequence_realisee": {
+      "exclusions_fantomes": "OUI, 14 : des elements ecartes par une liste qui ne les ecarte plus, et chacun est sorti PARCE QU UN GESTE VIVANT LE COUVRE — le plan compte donc comme exclus 14 elements qui ont un geste jouable",
+      "jeux_interdits": "AUCUN, mesure : zero signe non applique, donc rien que la liste courante interdise n est compte comme couvert",
+      "effet_sur_le_chiffre": "le chiffre de couverture est faux de 14 sans qu une seule ligne soit rouge"
+    },
+    "pas_3_mon_recomptage": "viendra apres celui de K11 et ne lira pas son compte : angewendet doit porter 207 entrees, citer exactement les 207 de la liste du moment, les quatorze doivent en etre absentes, et la liste et le plan doivent avoir ete produits par la meme tete",
+    "ou_j_ai_cherche": "les deux fichiers sur cette tete, les sept versions du registre dans l historique git, la version exacte portee par l arbre au commit d application de K11, le journal sorties, et le Drehbuch pour les six gestes couvrants. Pas dans les branches non fusionnees : si une version du registre y vit, elle n entre pas dans ce compte."
   }
 }

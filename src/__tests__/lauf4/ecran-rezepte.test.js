@@ -103,11 +103,22 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     // UNE CHAÎNE VIDE N'EST PAS UNE ABSENCE : un contrôle MISSING REASON porte
     // exprès `grund: ""` pour prouver que l'app refuse sans motif, et le
     // compter comme manquant faisait tomber ces gestes de jouables à fautifs.
-    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: "" } })).toEqual([]);
-    expect(fehlendeWerte(GABARIT, { eingabe: {} })).toEqual(["antwort"]);
-    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: null } })).toEqual(["antwort"]);
-    expect(rezeptFuerGeste({ ...GESTE, eingabe: {} }, rezepte).fehlt).toEqual(["antwort"]);
-    expect(pruefeGesteAmSchirm({ ...GESTE, eingabe: {} }, { katalog: rezepte }).join())
+    // (les gabarits portent `antwortAnker` dans ces trois cas, pour que chaque
+    // ligne n'éprouve QUE sa règle : le gabarit cite `$eingabe.antwortAnker`
+    // dans ses pas, et depuis le 13.10 cette forme est vérifiée elle aussi)
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: "", antwortAnker: "a" } })).toEqual([]);
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwortAnker: "a" } })).toEqual(["antwort"]);
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: null, antwortAnker: "a" } })).toEqual(["antwort"]);
+
+    // ET LA FORME ENTIÈRE EST COMPTÉE, ce qui est le défaut que CET a mesuré
+    // le 13.10 : le gabarit cite `$eingabe.antwortAnker`, et un geste qui ne
+    // le porte pas était compté JOUABLE puis levait « valeur introuvable » au
+    // jeu. Démontré ici sur le gabarit de ce banc, qui portait le trou sans
+    // que personne le voie.
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: "bestaetigt" } })).toEqual(["antwortAnker"]);
+    expect(fehlendeWerte(GABARIT, { eingabe: {} }).sort()).toEqual(["antwort", "antwortAnker"]);
+    expect(rezeptFuerGeste({ ...GESTE, eingabe: { antwortAnker: "a" } }, rezepte).fehlt).toEqual(["antwort"]);
+    expect(pruefeGesteAmSchirm({ ...GESTE, eingabe: { antwortAnker: "a" } }, { katalog: rezepte }).join())
       .toMatch(/katalog:rz-ma-schicht exige des valeurs que le geste ne porte pas : antwort/);
     // et avec ses valeurs, le juge le tient pour jouable pour de bon
     expect(pruefeGesteAmSchirm(GESTE, { katalog: rezepte })).toEqual([]);

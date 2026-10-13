@@ -13,15 +13,17 @@
 //       verdicts (jouable, écarté, fautif) s'additionnent au total, et chaque
 //       geste fautif porte au moins une cause nommée ;
 //    ③ la synthèse est la somme des jours, et sa ligne dit jouables/total ;
-//    ④ le fichier écrit est le relevé du jour (comme liens.test ⑦ et ⑨ pour
-//       son registre) : un tableau en retard sur le Drehbuch ou sur le code
-//       se voit ici, pas dans la main de la coordination.
+//    ④ le fichier écrit est le relevé du jour, comparé par structure
+//       (isDeepStrictEqual, pas une égalité de texte, comme liens.test
+//       pour son registre) : un tableau en retard sur le Drehbuch ou sur
+//       le code se voit ici, pas dans la main de la coordination.
 // ============================================================
 import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { joubarBerechnen, ursacheVon, MESSTAGE, ZIEL_REL } from "../../../scripts/v10/lauf4/joubar.mjs";
+import { isDeepStrictEqual } from "node:util";
+import { joubarBerechnen, ursacheVon, ligneEtat, MESSTAGE, ZIEL_REL } from "../../../scripts/v10/lauf4/joubar.mjs";
 import { QUELLEN, WINTERTAGE, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { fensterTage } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
 
@@ -78,8 +80,16 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
 
   it("④ le fichier écrit est le relevé du jour (le tableau se régénère, il ne se fige pas)", () => {
     expect(tabelle, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/joubar.mjs`).not.toBeNull();
-    const fest = (x) => JSON.stringify({ tage: x.tage, synthese: x.synthese, rezepte: x.rezepte, schemaSonstige: x.schemaSonstige });
-    expect(fest(tabelle) === fest(erste), "tableau en retard sur le Drehbuch ou sur le code : relancer node scripts/v10/lauf4/joubar.mjs").toBe(true);
+    // Comparaison structurelle (isDeepStrictEqual), pas une égalité de texte :
+    // un même relevé sérialisé dans un autre ordre de clefs ne doit pas
+    // rougir le banc, seul un geste, un jour ou une cause qui diffère doit.
+    // Si ça rougit, le message nomme le champ qui diffère au lieu d'un
+    // binaire : un lecteur qui croise ce rouge sait d'emblée si c'est l'arbre
+    // qui a bougé (tage différents) ou juste un regain de code (synthese ou
+    // rezepte), plutôt que de chercher un défaut absent.
+    const clefs = ["tage", "synthese", "rezepte", "schemaSonstige"];
+    const diff = clefs.filter((k) => !isDeepStrictEqual(tabelle[k], erste[k]));
+    expect(diff, `tableau en retard sur le Drehbuch ou sur le code (champ(s) différent(s) : ${diff.join(", ")}) : relancer node scripts/v10/lauf4/joubar.mjs`).toEqual([]);
     expect(tabelle.gemessenAm).toBeTruthy();
     expect(tabelle.befehl).toBe("node scripts/v10/lauf4/joubar.mjs");
   });
@@ -103,5 +113,15 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
       expect(o.jours).toBe(erste.tage.filter((t) => t.ursachen[o.cause] > 0).length);
     }
     for (let i = 1; i < top.length; i++) expect(top[i - 1].fautifs).toBeGreaterThanOrEqual(top[i].fautifs);
+  });
+
+  it("⑦ la ligne d'état porte le mot « jouables » (jamais « joué », qui est K13), son dénominateur et le socle", () => {
+    expect(tabelle.sockel || tabelle.kopf, "aucune tête mesurée").toBeTruthy();
+    const hash = tabelle.sockel || tabelle.kopf;
+    expect(tabelle.ligneEtat).toBe(ligneEtat(tabelle.synthese, hash));
+    expect(tabelle.ligneEtat).toMatch(/^\d+ des \d+ gestes jouables, [\d,]+ %, socle \S+$/);
+    expect(tabelle.ligneEtat).toContain(`${tabelle.synthese.spielbar} des ${tabelle.synthese.gesamt} gestes jouables`);
+    expect(tabelle.ligneEtat).toContain(hash);
+    expect(tabelle.ligneEtat).not.toContain("joué,");
   });
 });

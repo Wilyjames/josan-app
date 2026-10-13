@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -150,7 +151,7 @@
     "anker": [
      "auditmappe.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -167,6 +168,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -224,7 +226,7 @@
     "anker": [
      "auditmappe.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -244,6 +246,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Dezember 2026 (second onglet)",
     "_zweitesOnglet": {
@@ -292,7 +295,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux Mappen sont dans state:auditmappen (AM-20261209-0001 et AM-20261209-0002) : la seconde, rejouée sur l'état frais, prend le rang suivant et s'ajoute après la première"
     }
@@ -313,7 +316,7 @@
     "anker": [
      "auditmappe.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -333,6 +336,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -382,7 +386,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    }
   },
   {
@@ -396,6 +400,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -518,7 +523,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle"
@@ -535,6 +540,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -589,7 +595,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -606,6 +612,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -663,7 +670,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la Mappe porte la seule écriture du premier onglet (version 3) ; la seconde, qui avait lu la version 2, est refusée « veraltet » : rien n'est écrasé en silence, l'écran recharge"
     }
@@ -684,7 +691,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -701,6 +708,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -844,7 +852,7 @@
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    }
   },
   {
@@ -858,6 +866,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -922,7 +931,7 @@
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
@@ -939,6 +948,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -998,7 +1008,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la Mappe porte la seule fiche du premier onglet (version 4) ; la seconde, qui avait lu la version 3, est refusée « veraltet » : rien n'est écrasé en silence"
     }
@@ -1019,7 +1029,7 @@
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
@@ -1036,6 +1046,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1197,7 +1208,7 @@
     "anker": [
      "auditmappe.ziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -1214,6 +1225,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1296,7 +1308,7 @@
     "anker": [
      "auditmappe.ziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -1316,6 +1328,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1384,7 +1397,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la Mappe porte le seul périmètre du premier onglet (version 2) ; le second, qui avait lu la version 1, est refusé « veraltet » : rien n'est écrasé en silence"
     }
@@ -1405,7 +1418,7 @@
     "anker": [
      "auditmappe.ziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -1423,8 +1436,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "audit_mappe",
     "rolle": "qm",
@@ -1474,6 +1488,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -1531,7 +1546,7 @@
     "anker": [
      "auditmappe.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -1551,6 +1566,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -1605,7 +1621,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -1622,6 +1638,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -1686,7 +1703,7 @@
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -1703,6 +1720,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1785,7 +1803,7 @@
     "anker": [
      "auditmappe.ziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -1805,6 +1823,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -1855,7 +1874,7 @@
     "anker": [
      "auditmappe.wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -1872,6 +1891,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -1923,7 +1943,7 @@
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle"
@@ -1938,8 +1958,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "audit_mappe",
     "rolle": "qm",
@@ -1997,6 +2018,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Dezember 2026"
    },
@@ -2041,7 +2063,7 @@
     "anker": [
      "auditmappe.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:306 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.anlegen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Neue Mappe anlegen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -2061,6 +2083,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -2110,7 +2133,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -2127,6 +2150,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -2186,7 +2210,7 @@
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
@@ -2203,6 +2227,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -2280,7 +2305,7 @@
     "anker": [
      "auditmappe.ziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"
@@ -2300,6 +2325,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2346,7 +2372,7 @@
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    }
   },
   {
@@ -2360,6 +2386,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -2405,7 +2432,7 @@
     "anker": [
      "auditmappe.wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
    }
   },
   {
@@ -2419,6 +2446,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2468,7 +2496,7 @@
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    }
   },
   {
@@ -2482,6 +2510,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2622,7 +2651,7 @@
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
@@ -2640,6 +2669,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2691,7 +2721,7 @@
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle"
@@ -2708,6 +2738,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2762,7 +2793,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la Mappe est retirée une seule fois (version 5, le motif du premier onglet) ; le second onglet, qui avait lu la version 4, est refusé « veraltet »"
     }
@@ -2783,7 +2814,7 @@
     "anker": [
      "auditmappe.zurueckziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.zurueckziehen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückziehen (avec motif) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle"
@@ -2800,6 +2831,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -2940,7 +2972,7 @@
     "anker": [
      "auditmappe.wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
    }
   },
   {
@@ -2954,6 +2986,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -3004,7 +3037,7 @@
     "anker": [
      "auditmappe.wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle"
@@ -3021,6 +3054,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5,
@@ -3074,7 +3108,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la Mappe est rétablie une seule fois (version 6, zurueckgezogen vide) ; le second onglet, qui avait lu la version 5, est refusé « veraltet »"
     }
@@ -3095,7 +3129,7 @@
     "anker": [
      "auditmappe.wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.wiederherstellen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Mappe zurückgezogen › Wiederherstellen »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle"
@@ -3112,6 +3146,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -3161,7 +3196,7 @@
     "anker": [
      "auditmappe.glied.setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:422 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.befundSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › maillon › état (von Hand) »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle"
@@ -3178,6 +3213,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -3229,7 +3265,7 @@
     "anker": [
      "auditmappe.gleis.speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.gleisSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › chantier › Gleissicherung › Speichern »"
    },
    "nach": [
     "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle"
@@ -3246,6 +3282,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -3320,7 +3357,7 @@
     "anker": [
      "auditmappe.ziehen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\audit\\components\\AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
+    "quelle": "ancre relevée dans le code : src/modules/audit/components/AuditMappe.jsx:384 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche auditMappeRepository.umfangSetzen : ansicht « auditmappe », chemin « Qualität › Audit-Mappe › Umfang › Stichprobe ziehen »"
    },
    "funktion": [
     "U|audit-mappe|amp-r2"

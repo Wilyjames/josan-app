@@ -32,6 +32,7 @@ import { adresseBauen, maAdresseBauen, MA_ADRESS_TABS } from "../../../../src/li
 import { kopfAufloesen } from "./schirmnamen.mjs";
 import { RACINE } from "../geste-schema.mjs";
 import { istP5, p5Tuer } from "./p5.mjs";
+import { istBlinderAnker, blindGrund } from "./befehle.mjs";
 
 // ------------------------------------------------------------
 //  L'ANCRE ET SA RÉSOLUTION
@@ -305,6 +306,20 @@ export function wertPasst(el, wert) {
   return kandidaten.some((k) => norm(k) === norm(wert));
 }
 
+/**
+ * LE VOCABULAIRE DÉCLARÉ DES ÉTATS. En dehors de ces mots, `zustandPasst`
+ * retombe sur le dernier barreau : il faut que la valeur attendue soit
+ * CONTENUE dans le `status`, une classe, le libellé ou le `title` de
+ * l'élément. Un mot y arrive (« geprüft » est dans la pastille) ; une phrase
+ * presque jamais. Mesuré le 13.10 sur le Drehbuch : 2 667 `zustand` déclarés,
+ * aucun du vocabulaire, 1 524 d'un seul mot, 1 143 de plusieurs. Le compte est
+ * rendu par le juge (`zustandPhrasen`), la décision n'est pas de ce lot.
+ */
+export const ZUSTAND_WOERTER = Object.freeze([
+  "disabled", "deaktiviert", "enabled", "aktiv", "selected", "checked", "pressed", "expanded",
+  "unselected", "unchecked", "unpressed", "unexpanded", "sichtbar", "visible",
+]);
+
 /** L'état attendu (« bestätigt », « disabled », « selected »…) se lit dans les attributs, jamais dans un mot seul. */
 export function zustandPasst(el, zustand) {
   if (zustand === undefined) return true;
@@ -350,7 +365,12 @@ export async function wiederholtPruefen(pruefung, { timeoutMs = 15000, taktMs = 
 export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker = null } = {}) {
   const kandidaten = [...new Set([].concat((leser && leser.voletAnker) || [], voletAnker || []).filter(Boolean))];
   if (!kandidaten.length) return { ok: true, grund: "aucun volet nommé" };
-  const schon = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs: 1200 });
+  // UN LECTEUR D'ABSENCE NE SE SONDE PAS PAR SON ANCRE : elle est justement
+  // censée manquer, et on conclurait « le volet ne s'est pas ouvert » pour une
+  // absence réussie. C'est le TÉMOIN qui dit que le sol est là.
+  const sonde = leser && leser.ohne !== undefined ? (leser.zeuge || null) : leser.anker;
+  if (!sonde) return { ok: true, grund: "lecture d'absence sans témoin : rien à ouvrir" };
+  const schon = await lesenPruefen(page, { anker: sonde }, { timeoutMs: 1200 });
   if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
   const versucht = [];
   for (const anker of kandidaten) {
@@ -358,16 +378,22 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
     // du volet, et l'une d'elles peut être un bouton d'exécution. On ne paie
     // pas une ouverture avec un acte dans les données (garde de M3).
     if (istAktAnker(anker)) { versucht.push(`${anker} non cliqué : verbe qui agit`); continue; }
+    // ET UNE COMMANDE SANS QUESTION NON PLUS : le verbe ne la trahit pas
+    // (« pruefen » n'est pas dans les dix-huit), mais l'app déclare que son
+    // premier clic écrit, sans champ ni confirmation (befehle.mjs). La liste
+    // noire par COMPORTEMENT se calcule depuis la table de l'app.
+    if (istBlinderAnker(anker)) { versucht.push(`${anker} non cliqué : ${blindGrund(anker)}`); continue; }
     const k = await klicken(page, anker, { timeoutMs: Math.min(timeoutMs, 4000) });
     versucht.push(`${anker} ${k.ok ? "cliqué" : k.grund}`);
     if (!k.ok) continue;
-    const danach = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs });
+    const danach = await lesenPruefen(page, { anker: sonde }, { timeoutMs });
     if (danach.ok) return { ok: true, grund: `volet ouvert par ${anker}` };
   }
-  return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${leser.anker} reste absent` };
+  return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${sonde} reste absent` };
 }
 
 export async function lesenPruefen(page, leser, opts = {}) {
+  if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
   return wiederholtPruefen(async () => {
     const r = await ankerLesen(page, leser.anker);
     const vis = r.elemente.filter((e) => e.sichtbar);
@@ -376,6 +402,63 @@ export async function lesenPruefen(page, leser, opts = {}) {
       ok: passend.length > 0, sel: r.sel, anzahl: r.anzahl, sichtbar: vis.length,
       gelesen: (passend[0] || vis[0] || r.elemente[0] || null),
     };
+  }, opts);
+}
+
+/**
+ * L'ABSENCE, LUE SANS SE MENTIR (mesure du 13.10 : sur les 955 lecteurs dont
+ * l'état attendu est une phrase, 362 demandent en réalité une ABSENCE, dont
+ * 275 fois « aucun avis de ce geste » sur la cloche). `lesenPruefen` exige
+ * au contraire qu'un élément COLLE : ces 362 lectures ne pouvaient pas
+ * passer, quoi qu'on fasse du vocabulaire des états. Ce n'était pas une
+ * question de mots, c'était une capacité qui manquait à cet exécuteur.
+ *
+ * TROIS FORMES, et la troisième est la seule qui serve vraiment :
+ *   { anker, ohne: true }                 l'ancre ne montre AUCUN élément visible
+ *   { anker, ohne: "<texte>" }            l'ancre est là, et aucun de ses
+ *   { anker, ohne: { enthaelt: "…" } }    éléments visibles ne porte ce texte
+ *
+ * ET LE PIÈGE, QUI EST TOUT LE SUJET : une absence est vraie sur une page
+ * vide, sur une page qui n'a pas chargé, sur un écran où l'on n'est jamais
+ * arrivé. Un vert ne vaut donc rien sans un TÉMOIN que le sol est là. Pour
+ * les deux formes avec un texte, le témoin est l'ancre elle-même : si elle
+ * est absente, la lecture est rendue NON CONCLUANTE (`ok: null`), jamais
+ * verte. Pour `ohne: true`, le témoin est nommé par le lecteur
+ * (`zeuge: "<ancre>"`) ; sans lui, c'est l'arrivée à l'écran qui sert de
+ * témoin, et la lecture le DIT, pour qu'on ne lise pas un vert plus fort
+ * qu'il n'est.
+ */
+export async function ohnePruefen(page, leser, opts = {}) {
+  const zeuge = leser.zeuge || null;
+  return wiederholtPruefen(async () => {
+    if (zeuge) {
+      const z = await ankerLesen(page, zeuge);
+      if (!z.elemente.some((e) => e.sichtbar)) {
+        return { ok: null, sel: z.sel, anzahl: 0, sichtbar: 0, gelesen: null,
+          grund: `témoin absent : ${zeuge} ne se voit pas, une absence sur un écran vide ne prouve rien` };
+      }
+    }
+    const r = await ankerLesen(page, leser.anker);
+    const vis = r.elemente.filter((e) => e.sichtbar);
+    const gemein = { sel: r.sel, anzahl: r.anzahl, sichtbar: vis.length };
+    if (leser.ohne === true) {
+      return { ...gemein, ok: vis.length === 0, gelesen: vis[0] || null,
+        grund: vis.length === 0
+          ? `aucun élément visible sous ${leser.anker} (témoin : ${zeuge || "l'arrivée à l'écran"})`
+          : `${vis.length} élément(s) visible(s) sous ${leser.anker}, alors que le lecteur en attend aucun` };
+    }
+    // UNE ABSENCE DANS QUELQUE CHOSE : il faut d'abord que ce quelque chose
+    // soit là. Sinon on rend non concluant, parce qu'un sol manquant est une
+    // autre faute que celle qu'on cherchait.
+    if (!vis.length) {
+      return { ...gemein, ok: null, gelesen: null,
+        grund: `${leser.anker} ne se voit pas : l'absence attendue ne se prouve pas sur un sol manquant` };
+    }
+    const traeger = vis.filter((e) => wertPasst(e, leser.ohne));
+    return { ...gemein, ok: traeger.length === 0, gelesen: traeger[0] || vis[0],
+      grund: traeger.length === 0
+        ? `${leser.anker} est là (${vis.length} élément(s) visible(s)) et aucun ne porte ${JSON.stringify(leser.ohne)}`
+        : `${leser.anker} porte ${JSON.stringify(leser.ohne)}, alors que le lecteur l'attend absent` };
   }, opts);
 }
 
@@ -445,14 +528,44 @@ export function panneauInDerSeite(sel) {
   };
 }
 
-export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000 } = {}) {
+export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000, tiefe = 0 } = {}) {
   const el = await sichtbaresElement(page, anker, timeoutMs);
   if (!el) return { ok: false, art: "absent", grund: `ancre ${anker} absente ou invisible` };
-  const z = await el.evaluate((e) => ({
-    aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "",
-    hintergrund: e.classList.contains("modal-bg"),
-    tag: e.tagName.toLowerCase(),
-  }));
+  const z = await el.evaluate((e) => {
+    const nom = (x) => x.getAttribute("data-anker") || x.getAttribute("data-testid") || x.id || "";
+    const mien = nom(e);
+    // CE QUI FAIT UN GESTE N'EST PAS LA BALISE (mesure de la coordination, le
+    // 13.10 au soir) : une case du raster est un `div` à curseur pointeur qui
+    // ouvre le détail du Kasten, et la refuser au clic fermait cinq écrans
+    // pour rien. Le test fiable est le GESTIONNAIRE ou le CURSEUR.
+    const interaktiv = ["button", "a", "input", "select", "textarea", "label", "summary"].includes(e.tagName.toLowerCase())
+      || e.getAttribute("role") === "button" || e.hasAttribute("tabindex") || typeof e.onclick === "function";
+    let zeiger = false;
+    try { zeiger = String((getComputedStyle(e) || {}).cursor || "") === "pointer"; } catch { zeiger = false; }
+    // ET UNE ANCRE DE PORTE EST SOUVENT UN CONTENEUR dont le geste est un
+    // enfant : `assistent.reiter` est le `nav` (AssistentFrage.jsx:600), et
+    // ses onglets sont `assistent.reiter-<id>` avec le `onClick`
+    // (AssistentFrage.jsx:603). Cliquer le `nav` ne fait rien, et l'exécuteur
+    // dirait « cliqué ». On descend donc vers l'enfant dont le nom PROLONGE
+    // celui du conteneur, et seulement celui-là : une RESSEMBLANCE ne compte
+    // pas, il faut un séparateur après le nom du conteneur.
+    let kind = "";
+    if (mien) {
+      for (const k of e.querySelectorAll("[data-anker],[data-testid],[id]")) {
+        const x = nom(k);
+        if (!x || x === mien || x.indexOf(mien) !== 0) continue;
+        if (!/^[.\-_/]/.test(x.slice(mien.length))) continue;
+        const r = k.getBoundingClientRect ? k.getBoundingClientRect() : { width: 1, height: 1 };
+        if (!(r.width > 0 && r.height > 0)) continue;
+        if (!kind || x.length < kind.length) kind = x;
+      }
+    }
+    return {
+      aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "",
+      hintergrund: e.classList.contains("modal-bg"),
+      tag: e.tagName.toLowerCase(), interaktiv, zeiger, kind,
+    };
+  });
   if (z.aus) return { ok: false, art: "deaktiviert", grund: z.titel || "action désactivée" };
   // UNE ANCRE QUI EST LE PANNEAU N'EST PAS LE GESTE : le fond d'un modal
   // referme en se faisant cliquer (`plan.import-vorschau` EST le
@@ -460,8 +573,21 @@ export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000 }
   if (z.hintergrund) {
     return { ok: false, art: "panneau", grund: `l'ancre ${anker} EST le panneau (${z.tag}.modal-bg, qui se referme en se faisant cliquer) : sa présence vaut constat, on ne la clique pas` };
   }
+  // LE CONTENEUR SANS GESTE PROPRE : on descend d'UN cran, et on dit lequel.
+  // Un seul cran : au delà, ce ne serait plus une descente, ce serait une
+  // recherche, et une recherche devine.
+  if (!z.interaktiv && !z.zeiger && z.kind && tiefe < 1) {
+    const k = await klicken(page, z.kind, { doppelt, timeoutMs, tiefe: tiefe + 1 });
+    if (!k.ok) return { ...k, grund: `${anker} est un conteneur (${z.tag}) et son enfant ${z.kind} ne se clique pas : ${k.grund}` };
+    return { ...k, statt: z.kind, grund: `${anker} est un conteneur (${z.tag} sans geste propre ni curseur) : cliqué son enfant ${z.kind}, dont le nom le prolonge` };
+  }
   if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
-  return { ok: true, art: doppelt ? "doppelklick" : "klick" };
+  const art = doppelt ? "doppelklick" : "klick";
+  // Ni balise interactive, ni curseur, ni enfant : on clique quand même,
+  // parce que React attache ses gestionnaires hors du DOM et qu'un refus
+  // fermerait des écrans pour rien. Mais le BEWEIS le DIT.
+  if (!z.interaktiv && !z.zeiger) return { ok: true, art, hinweis: `${anker} est un ${z.tag} sans balise interactive, sans curseur pointeur et sans enfant qui prolonge son nom : cliqué quand même` };
+  return { ok: true, art };
 }
 
 /**
