@@ -9,7 +9,8 @@
 | W24, W25, W26 | S2 (claude-sonnet-5) | branche lauf4-cet-gabarits-s2 1f82f9f1 / 97566d5a ; posés par CET c5a22c16e, f316c34cc, 3b837d66d | FAITS, relus, posés |
 | W21, W22, W23 | S2 (réattribués le 13.10 à 02:15 par la coordination) | branche lauf4-cet-gabarits-s2 a5ad9fe9 / 3bdece24 / 347e0ab1 ; 4 posés par CET au paquet 10 | FAITS, relus ; 4 posés, 3 renvoyés |
 | Les 3 renvoyés de W21 à W23 : `zeitbefundRepository.abrechnungNachtragen`, `fahrgemeinschaftRepository.anlegen`, `lohnKlaerungRepository.anlegen` | S2 | branche lauf4-cet-gabarits-s2 29f7631e9 ; posés par CET au paquet 11 | FAITS, relus, posés |
-| W27, W28, W29 | S2 (suivants de la file, décision de la coordination) | — | EN MAIN |
+| W27 | S2 | branche lauf4-cet-gabarits-s2 8bf12e501 ; 3 posés par CET au paquet 12 | FAIT, relu ; 3 posés, 2 renvoyés (senden, archivMitBelegen), 1 écarté (monatArchivieren) |
+| W28, W29 | S2 (suivants de la file, décision de la coordination) | — | EN MAIN |
 | W30 à W38, R1, R2, FAM | — | — | NON COMMENCÉS (attribués à S4 à S7, voir l'état des sessions) |
 
 ## État des SESSIONS
