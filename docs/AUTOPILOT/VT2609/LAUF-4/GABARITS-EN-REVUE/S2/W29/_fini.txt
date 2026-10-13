@@ -1,0 +1,39 @@
+S2 · W29 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse — pas de sous-dossier destructeur/.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W29) :
+jouables 3001 -> 3011 ; devenus jouables 10 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+ancres.mjs : signale « texte/attribut introuvable » pour les citations ${eingabe.daten.…} de
+entscheidungFesthalten — limite déjà connue de l'outil (n'interpole pas), vérifiée à la main
+(pruefen.mjs ne signale aucune faute pour cette porte).
+
+3 gabarits écrits (12 portes au registre, _registre.txt) :
+- anschlaegeRepository.erstellen — formulaire direct (Titel/Text/Zielgruppe/Gültig bis) de l'écran
+  "Schwarzes Brett" (msgs), aucun id à retrouver (création).
+- unterkunftEntscheidungRepository.kandidatHinzufuegen — formulaire "Kandidat von Hand eintragen"
+  (<details> fermé par défaut) de l'écran unterkunft › Entscheidung, aucun id (création).
+- unterkunftEntscheidungRepository.entscheidungFesthalten — fiche ciblée par mitarbeiterName +
+  baustelle (affichés en clair dans l'en-tête de la carte), bouton de choix (wahl.unterkunft/fahrt)
+  interpolé, champs Angebot/Quelle/Preis gesamt remplis SANS arithmétique côté gabarit (gesamt÷nuits
+  est calculé par l'écran lui-même, pas par moi).
+
+9 portes non écrites, avec cause (détail et citations ligne-à-ligne dans _registre.txt) :
+- anschlaegeRepository.aendern/loeschen/lesungZuruecknehmen/alsGelesen — (ii) eingabe.id = valeur de
+  remplacement entre < > dans les quatre cas ; pour aendern, confirmé en plus de façon indépendante
+  par le drehbuch lui-même (une scène v3 porte banc.spielbar=false / ecran.spielbar=false avec
+  exactement ce motif).
+- anschlaegeRepository.migriereVomLegacy — (v) migration au démarrage de l'app, sans écran.
+- unterkunftEntscheidungRepository.kandidatEntfernen, entscheidungZuruecknehmen, rueckblickSetzen,
+  schrittSetzen — (ii) même motif : chacune appelle sa porte avec un id réel résolu par l'écran via
+  la fiche (mitarbeiterName/baustelle/von), mais AUCUNE des quatre ne porte ces champs dans son
+  eingabe — seulement un id de remplacement entre < >.
+
+Doute signalé (dans le gabarit même) :
+- unterkunftEntscheidungRepository.entscheidungFesthalten : seule la variante "wahl":"unterkunft" est
+  mesurée dans le dossier (1 seule occurrence du champ wahl sur 5 gestes) ; le chemin "fahrt" n'a pas
+  été vérifié.
+
+Avec ce lot, les trois lots W27, W28, W29 de la file (S2 « suivants de la file ») sont rendus.

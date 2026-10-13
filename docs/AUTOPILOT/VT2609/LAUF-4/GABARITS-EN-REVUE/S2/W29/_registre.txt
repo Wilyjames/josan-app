@@ -1,0 +1,56 @@
+{
+  "anschlaegeRepository.erstellen": {
+    "etat": "ecrit"
+  },
+  "anschlaegeRepository.aendern": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement (règle 4). Confirmé indépendamment par le drehbuch lui-même : la scène v3 « pm-aushang-suivi » porte banc.spielbar=false ET ecran.spielbar=false avec le motif exact « reference a un objet existant (id) non disponible depuis le contexte seul »."
+  },
+  "anschlaegeRepository.loeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement. Même obstacle qu'aendern."
+  },
+  "anschlaegeRepository.lesungZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement."
+  },
+  "anschlaegeRepository.alsGelesen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de l'Aushang rendu par erstellen> » — valeur de remplacement."
+  },
+  "anschlaegeRepository.migriereVomLegacy": {
+    "etat": "non",
+    "cause": "v",
+    "note": "schirmHints du dossier : « Démarrage de l'app (legacy/App.jsx:1573), sans écran ». Migration ponctuelle au chargement, jamais un geste UI — eingabe vide ({}) dans tous les exemples."
+  },
+  "unterkunftEntscheidungRepository.kandidatHinzufuegen": {
+    "etat": "ecrit"
+  },
+  "unterkunftEntscheidungRepository.kandidatEntfernen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id du candidat posé par kandidatHinzufuegen> » — valeur de remplacement. src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:408-416 (kandidatEntfernen(d)) appelle la porte avec d.manuell.id — un id réel résolu par l'écran via la fiche `d` (scopée par mitarbeiterName/baustelle), mais CETTE porte ne porte ni mitarbeiterName ni baustelle dans son eingabe, seulement l'id fusionné : rien pour retrouver la bonne fiche."
+  },
+  "unterkunftEntscheidungRepository.entscheidungFesthalten": {
+    "etat": "ecrit"
+  },
+  "unterkunftEntscheidungRepository.entscheidungZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de la décision tenue par entscheidungFesthalten> » — valeur de remplacement. UnterkunftEntscheidung.jsx:446 (entscheidungZuruecknehmen) appelle avec eintrag.id, résolu par l'écran via festgehaltenFuer(d) (mitarbeiterName/baustelle/von) — mêmes champs absents de cette porte."
+  },
+  "unterkunftEntscheidungRepository.rueckblickSetzen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de la Entscheidung wahl unterkunft au schritt beendet> » — valeur de remplacement. UnterkunftEntscheidung.jsx:434 (rueckblickSetzen) appelle avec eintrag.id, même obstacle."
+  },
+  "unterkunftEntscheidungRepository.schrittSetzen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id de la Entscheidung wahl unterkunft au schritt gewaehlt> » — valeur de remplacement. UnterkunftEntscheidung.jsx:422 (schritt, appelé schrittSetzen) appelle avec eintrag.id, même obstacle."
+  }
+}

@@ -524,3 +524,51 @@ describe("LAUF 4 · banc · l'empreinte de ce qui a été joué", () => {
     expect(gesteAbdruck(g).eingabe).toBeNull();
   });
 });
+
+// ------------------------------------------------------------
+//  L'HOMME SOUS TOUTES SES ÉCRITURES (13.10.2026)
+// ------------------------------------------------------------
+//  Né d'une décomposition, et c'est la décomposition qui donne le sens. Sur les
+//  1 114 valeurs attendues que le banc ne rapporte pas, 937 sont portées par un
+//  geste que le banc n'a pas pu JOUER, et 329 de celles-là tombent sur un MONDE
+//  dont le motif dit « aucun Mitarbeiter désigné ». Une valeur manque parce que
+//  le geste n'a pas été joué, et le geste n'a pas été joué parce que mon
+//  adaptateur ne reconnaissait pas l'homme sous l'écriture employée.
+//  `maDes` ne lisait que `eingabe.maId` ; ces témoins tiennent les formes que
+//  le Drehbuch emploie réellement, et le dernier tient la frontière.
+describe("LAUF 4 · banc · l'homme que le geste désigne", () => {
+  const ctx = () => ({ tag: "2026-11-26", akteur: { profil: "gf", konto: "p-rolle-gf", name: "VT2609 GF", drole: "chefin" } });
+
+  const essai = async (eingabe) => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    return argumenteBauen("sonstigeAntraegeRepository.antragStellen", { typ: "vorschuss", betrag: 100, ...eingabe }, ctx());
+  };
+
+  it("① les écritures que le Drehbuch emploie sont toutes reconnues", async () => {
+    // Le nom de champ de la maison, et non le mien.
+    expect((await essai({ mitarbeiterId: "m02" })).monde).toBeUndefined();
+    // Le code et le nom, ensemble ou séparés.
+    expect((await essai({ mitarbeiter: "M10 Tobias Reim" })).monde).toBeUndefined();
+    expect((await essai({ name: "Camille Perrin" })).monde).toBeUndefined();
+    // Le COMPTE là où la porte attend la personne.
+    expect((await essai({ maId: "p-vt2609-m03" })).monde).toBeUndefined();
+    // Et l'homme incrusté dans l'identifiant de l'enregistrement visé.
+    expect((await essai({ id: "vt2609-av-m01-vorschuss" })).monde).toBeUndefined();
+  });
+
+  it("② chaque écriture désigne LE BON homme, et pas n'importe lequel", async () => {
+    const un = await essai({ mitarbeiterId: "m02" });
+    const autre = await essai({ maId: "p-vt2609-m03" });
+    expect(un.objekt.maId).toBe("m02");
+    expect(autre.objekt.maId).toBe("m03");
+    expect((await essai({ id: "vt2609-av-m01-vorschuss" })).objekt.maId).toBe("m01");
+  });
+
+  it("③ un geste qui ne désigne personne rend MONDE : l'acteur ne se substitue pas", async () => {
+    // L'acteur de la session est la GF, qui n'est pas un Mitarbeiter : un geste
+    // qui ne nomme personne ne doit pas se faire jouer « sur la GF » faute de
+    // mieux. Inventer l'homme serait pire que refuser le geste.
+    const r = await essai({ basis: { art: "rest", tabelle: "app_state" } });
+    expect(r.monde).toMatch(/aucun Mitarbeiter désigné/);
+  });
+});
