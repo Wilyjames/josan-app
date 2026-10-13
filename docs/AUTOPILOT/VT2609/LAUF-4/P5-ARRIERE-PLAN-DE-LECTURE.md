@@ -657,6 +657,21 @@ nuit. Quand une citation porte un numéro devenu faux, le réflexe n'est pas de 
 rafraîchir mais de le supprimer et de citer l'ancre seule. Ce qui doit garder un
 numéro le garde AVEC son hash.
 
+**UN DÉNOMINATEUR QUI DIT SA MARGE VAUT MIEUX QU'UN DÉNOMINATEUR RETENU.** Cas
+mesuré : la publication d'un dénominateur était conditionnée à DEUX mesures, et
+une seule a été rendue. Le réflexe serait de retenir le chiffre jusqu'à la
+seconde ; la meilleure conduite est de le publier AVEC sa marge écrite en toutes
+lettres, « jusqu'à 14 liens peuvent y rentrer si un appelant à nom calculé leur
+est trouvé ; non radiés ». Un chiffre retenu laisse chacun travailler sur son
+estimation privée ; un chiffre qui dit sa marge est utilisable tout de suite et
+ne mentira pas quand la marge se refermera.
+
+ET LA MOITIÉ DE LA RÈGLE QU'ON OUBLIE : UNE CONDITION QUI PORTE DEUX MESURES
+N'EST PAS SATISFAITE PAR UNE. Celui qui a posé la condition est le seul à savoir
+qu'elle en portait deux, et celui qui rend la première croit de bonne foi avoir
+fini. Donc une condition s'énonce avec le COMPTE de ce qu'elle exige, et celui
+qui l'a posée vérifie le compte avant d'acter.
+
 **UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
 `src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,
 pour 766 valeurs DISTINCTES, dont la chaîne vide qui compte pour une. Donc 765
