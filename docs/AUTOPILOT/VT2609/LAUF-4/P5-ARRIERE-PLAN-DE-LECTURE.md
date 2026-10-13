@@ -632,6 +632,23 @@ vérifiée avant le départ, 41 commits d'écart trouvés, et la mesure refaite 
 tête du moment après contrôle que le train attendu y était contenu. Le hash a été
 corrigé sans demander, et c'était la bonne conduite.
 
+**UNE CONSIGNE QUI NOMME UN ALIAS QU'UNE SEULE FENÊTRE CONNAÎT N'EST PAS UNE
+CONSIGNE.** Cas mesuré et arrêté avant d'atteindre cinq briefs : une consigne
+disait d'écrire les signaux « à PLAN_TAG ». Or `PLAN_TAG` ne désigne qu'une chose
+dans tout le dépôt, une constante de recette ; c'était en réalité le raccourci
+interne d'une seule fenêtre pour désigner une autre fenêtre, par son titre. Cinq
+destinataires auraient reçu une consigne inexécutable et auraient fait l'une des
+deux mauvaises choses, rien ou quelque chose d'inventé. UN DESTINATAIRE SE NOMME
+PAR CE QUE TOUT LE MONDE PEUT RÉSOUDRE, pas par le raccourci de celui qui écrit.
+Même famille que le nom qui ne dit pas ce que la valeur est : le mot existait, il
+ne désignait pas ce qu'on croyait.
+
+**UN NUMÉRO DE LIGNE S'ENLÈVE PLUTÔT QUE DE SE CORRIGER.** Une ancre se retrouve
+par son NOM, un numéro se périme à chaque train, et il y en a eu dix-neuf en une
+nuit. Quand une citation porte un numéro devenu faux, le réflexe n'est pas de le
+rafraîchir mais de le supprimer et de citer l'ancre seule. Ce qui doit garder un
+numéro le garde AVEC son hash.
+
 **UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
 `src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,
 pour 766 valeurs DISTINCTES, dont la chaîne vide qui compte pour une. Donc 765
