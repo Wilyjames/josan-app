@@ -155,7 +155,14 @@ export const IDIOM = {
   // portent tous sur l'ÉCRITURE, et accuser une lecture de ne pas tracer
   // serait un rouge d'outil. On exige donc la marque : un magasin touché,
   // une trace, une cloche ou un appel serveur, quelque part dans le corps.
-  schreibMarke: /\bsSet\s*\(|\.setItem\s*\(|\bdualSchreiben\s*\(|\.rpc\s*\(|\.from\s*\([^)]*\)\s*\.\s*(?:insert|update|upsert|delete)|\blogEreignis\s*\(|\bmelde\s*\(|\bsende\s*\(|\bschreibungVormerken\s*\(/,
+  // 13.10.2026 (Wortlaut 541) — ET L'ÉCRIVAIN REÇU EN PARAMÈTRE. La porte du
+  // blob de la paie (`lohnsaetze.stammdatenSchreiben`) dépose par
+  // `await schreiben(LOHNSAETZE_KEY, neu)` : un magasin TOUCHÉ, exactement ce
+  // que cette marque demande, mais sous un nom que l'appelant injecte. Sans
+  // cette alternative, le crible la disait « Nur Lesen » et ses onze contrôles
+  // tombaient d'un coup en « ohne » : un mensonge sur la porte qui dépose les
+  // salaires. Registre entier remesuré avant et après cette ligne.
+  schreibMarke: /\bsSet\s*\(|\.setItem\s*\(|\bdualSchreiben\s*\(|\.rpc\s*\(|\.from\s*\([^)]*\)\s*\.\s*(?:insert|update|upsert|delete)|\blogEreignis\s*\(|\bmelde\s*\(|\bsende\s*\(|\bschreibungVormerken\s*\(|\bschreiben\s*\(/,
   // La relecture de l'état, puis le refus, avant d'écrire.
   // LA RELECTURE DE L'ÉTAT, telle que la maison l'écrit vraiment. Le premier
   // jeu ne connaissait que `sGet`, `kv.`, `this.` et `xRepository.` — or la
