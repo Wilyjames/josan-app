@@ -316,6 +316,43 @@ pas interchangeables, et joindre l'un à l'autre, ce que fait cet instrument, m�
 générations : il faut donc dire laquelle on lit. Ce rapport lit le registre pour SÉLECTIONNER les
 lignes et les preuves pour les JUGER, et c'est dit ici plutôt que laissé à deviner.
 
+## 4 quater. SEULS QUATRE DES ONZE CONTRÔLES RELÈVENT L'ÉCRITURE
+
+Limite du registre, mesurée, et elle borne la doctrine même que ce rapport applique. « Une garde se
+regarde à son geste » suppose que l'instrument RELÈVE le geste. Sur ce registre, la plupart des
+contrôles ne le relèvent pas.
+
+| Contrôle | Lignes FAIL | Relève l'écriture ? | Détail du relevé |
+|---|---|---|---|
+| CLOSED MONTH | 234 | oui | 208 rien écrit, 5 écriture mesurée, 21 contrôle absent |
+| STALE VERSION/CAS | 178 | **non, jamais** | 170 sans le champ, 8 contrôle absent |
+| MISSING REASON | 163 | en partie | 149 sans champ mesure, 5 rien écrit, 9 contrôle absent |
+| AUDIT | 92 | **non, jamais** | 84 sans le champ, 8 contrôle absent |
+| DOUBLE CLICK | 43 | **non, jamais** | 35 sans le champ, 8 contrôle absent |
+| IDEMPOTENCE | 42 | **non, jamais** | 34 sans le champ, 8 contrôle absent |
+| NOTIFICATION | 30 | **non, jamais** | 23 sans le champ, 7 contrôle absent |
+| LIVE RIGHT REMOVED | 21 | oui | 6 rien écrit, 8 écriture mesurée, 7 contrôle absent |
+| GOOD ACTOR | 20 | **non, jamais** | 13 sans champ mesure, 7 contrôle absent |
+| WRONG ACTOR | 18 | oui | 12 rien écrit, 2 écriture mesurée, 4 contrôle absent |
+| RÜCKWEG | 18 | **non**, mais son diff est dans le motif | 12 sans le champ, 6 contrôle absent |
+
+Vérifié plutôt que déduit de l'absence : la mesure d'une ligne STALE VERSION/CAS
+(`abschlussRepository.oeffnen`) porte `{erste, zweite, motif, zweiteEingabe}`, c'est à dire les
+verdicts de deux appels, et aucune clef de dépôt.
+
+**CONSÉQUENCE.** Pour les sept contrôles qui ne relèvent jamais l'écriture, l'absence de preuve
+d'écriture n'est PAS une preuve d'absence d'écriture, et l'échelon qui a démoli la famille « garde
+absente » n'est pas applicable. Le RÜCKWEG est le cas particulier utile : il ne remplit pas
+`geschrieben`, mais son motif porte le diff clef par clef, donc ses lignes sont étayées ailleurs.
+
+**LE FILTRE POUR QUI VEUT LES LIGNES QUI SONT DE VRAIES MESURES.** Dans
+`K3-859-FAIL.json`, une ligne est une mesure du contrôle qu'elle nomme si et seulement si `schrift`
+ne vaut pas « contrôle absent de la preuve ». Cela donne **766 lignes sur 859**. Les 19 lignes dont
+la preuve ne dit plus FAIL (section 4 ter) sont déjà toutes dans les 93 écartées, par construction :
+le classement n'appelle « contrôle présent » qu'un contrôle dont le verdict est FAIL. Le champ
+`istNochFAIL` est gardé dans chaque ligne pour que ce soit vérifiable d'un coup d'œil, mais il
+n'ajoute rien à ce filtre, et l'écrire comme une seconde condition serait redondant.
+
 ## 5. Ce que ce rapport ne dit pas
 
 La distinction entre une ligne GARÉE et une ligne IMPOSSIBLE n'est pas exprimable sur ce registre :
