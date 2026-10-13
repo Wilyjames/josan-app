@@ -667,6 +667,30 @@ sont presque toutes des LOIS, zéro faute ou exactement un résultat, et les tro
 famille à traiter est donc de 149 et non de 276, et un compte brut aurait envoyé
 cent vingt-sept assertions dans une conversion dont elles n'ont pas besoin.
 
+UNE QUATRIÈME NATURE, et elle corrige la lecture de la carte : une assertion est
+une MESURE du monde, une LOI, ou une IDENTITÉ. L'identité est une valeur CHOISIE
+PAR LE TEST lui même, fixture synthétique en dossier temporaire ou sol figé, et
+relue en sortie du MÊME appel. Deux cas vérifiés :
+`porte6-maigrir.test.js:219`, `expect(neu.summe.gesten).toBe(101)`, et
+`banc-last.test.js:124`, `expect(PLAN.schichten).toHaveLength(16)`. Les
+convertir aurait AFFAIBLI une vérification exacte sans rien gagner, parce
+qu'elles ne mesurent pas le monde : elles vérifient que l'appel rend ce qu'on lui
+a donné.
+
+DONC LA TAILLE DU NOMBRE NE DIT PAS SA NATURE. Un `101` tombe dans
+« dix-et-plus » sans être une mesure. La carte des trois colonnes reste le bon
+OUTIL, et sans elle 276 assertions seraient parties en conversion au lieu de
+149 ; mais elle désigne des CANDIDATES, et seule la LECTURE de l'assertion
+tranche.
+
+**ET C'EST UNE MÉCANIQUE GÉNÉRALE, PAS UN ACCIDENT : UN CRITÈRE DE TRI PROMU EN
+CRITÈRE DE DÉCISION PARCE QU'IL EST PRATIQUE.** Deux fois en une nuit. La taille
+du nombre, bonne pour trier les compteurs et mauvaise pour juger leur nature. Et
+« ni bouton, ni lien, ni champ, donc constat », bon premier tri des ancres qui
+refusait des gestes réels, le test fiable étant le GESTIONNAIRE ou le CURSEUR. Un
+critère bon marché sert à TRIER et ne sert pas à JUGER, et la tentation de le
+promouvoir vient de ce qu'il est commode, jamais de ce qu'il est juste.
+
 Un relevé antérieur annonçait 85 sur 28 fichiers avec un seuil à deux chiffres,
 ce qui était un PLANCHER et le disait. L'ordre de préférence : ① partout
 où c'est possible, comparer un ENSEMBLE et non un compte, ce qui est plus strict
@@ -674,6 +698,103 @@ ET ne périme jamais, puisqu'un ensemble ne change que quand la chose change ;
 ② là où le nombre EST la chose mesurée, le lire dans un fichier de mesure posé
 dans le MÊME geste que les données ; ③ et ne garder un littéral que comme
 PLANCHER, jamais comme égalité, un plancher ne rougissant que si l'on RECULE.
+
+LA FORMULE LA PLUS COURTE DE L'ÉTAGE ①, tirée de trois conversions réelles : on
+ne remplace pas un chiffre par un autre chiffre, on remplace un chiffre par SA
+SOURCE. Les trois cas : quatre fois le même « vingt » recopié, dont un redondant
+retiré parce qu'un test de bijection faisait déjà le travail sans aucun littéral ;
+un `450` qui était un calcul à la main, 480 moins 30, remplacé par un APPEL à la
+fonction SQL qui pose la règle ; et un `22` dérivé des dates déjà affirmées deux
+lignes plus haut. Et l'étage ③ posé dans le même mouvement : un plafond sur le
+VRAI registre, qui ne rougit que si la liste REMONTE, posé à 222 et déjà recalé à
+207 dans le commit qui retirait quinze éléments devenus couverts.
+
+**LA FRONTIÈRE DE MA PROPRE MÉTHODE, nommée parce qu'elle a failli faire croire
+à un trou de répertoire.** Un banc manquait à la carte des compteurs et l'on a
+cherché s'il vivait hors du répertoire balayé. Mesuré : il est DEDANS,
+`src/__tests__/lauf4/heritage.test.js`, 305 lignes, et il porte ZÉRO assertion
+des trois formes relevées. Sa frontière n'est pas le répertoire mais la FORME :
+le balayage ne voit qu'un nombre LITTÉRAL directement dans `toBe(`, `toEqual(` ou
+`toHaveLength(`. Ce banc compare ses quantités autrement,
+`expect(zeilen.length).toBeGreaterThan(0)`, `expect(parId.size).toBe(zeilen.length)`,
+et plusieurs `expect(<expression booléenne avec .length > n>).toBe(true)`. Donc le
+balayage est aveugle à `toBeGreaterThan`, à un `toBe` dont l'attendu est une
+VARIABLE, et à un nombre caché dans une expression. C'est la loi des faux négatifs
+appliquée à l'instrument de cette doctrine même, et la seule parade est de dire la
+forme à côté du chiffre.
+
+Et une conséquence qui va dans le bon sens : `expect(parId.size).toBe(zeilen.length)`
+est DÉJÀ une comparaison d'une quantité dérivée contre une autre, c'est à dire
+l'étage ① bien fait. Un banc absent de la carte peut être absent parce qu'il n'a
+rien à convertir.
+
+LE SECOND BALAYAGE A DONC ÉTÉ FAIT EN CLASSANT ET NON EN COMPTANT, et il ajoute
+ZÉRO conversion. Les trois formes manquées : 133 BORNES littérales
+(`toBeGreaterThan` et ses variantes), qui sont déjà des planchers, c'est à dire
+l'étage ③ ; 728 attendus VARIABLES, qui sont déjà des comparaisons dérivées,
+c'est à dire l'étage ① ; et 21 littéraux CACHÉS dans une expression, dont 20 dans
+un seul fichier. Les vingt et un ont été lus un par un : ce sont tous des seuils
+de longueur minimale sur des champs de texte, `length > 0`, `> 5`, `> 10`, `> 20`,
+`> 40`, et un `akteur === 0`. Des LOIS, pas des mesures. La liste reste donc à
+149, et annoncer « 149 devenus 170 » aurait envoyé onze fenêtres corriger des
+assertions qui sont justes. LA FORME DÉSIGNE OÙ REGARDER, SEULE LA LECTURE
+TRANCHE, et c'est vrai du second balayage comme du premier.
+
+**LES TROIS NATURES D'UNE FERMETURE, et un tableau de verts qui ne les distingue
+pas donne une sécurité qu'il n'a pas.** STRUCTURELLE quand le banc est réancré au
+composant, donc il suivra le code. PAR LE REGISTRE quand la donnée revient mais
+que le banc compare toujours un nombre, donc il tiendra jusqu'au prochain
+mouvement. FRAGILE quand le vert dépend d'une régénération que quelqu'un doit
+refaire à chaque train, donc il tombera dès que ce quelqu'un oubliera. Les trois
+se disent, elles ne se comptent pas ensemble.
+
+LE CRITÈRE QUI LES SÉPARE, et il est opératoire : regarder si le GÉNÉRATEUR a
+changé, ou seulement sa SORTIE. Générateur changé, la fermeture est structurelle ;
+sortie seule, elle est fragile ou par le registre.
+
+ET LA CONSÉQUENCE QUI AGRANDIT LA LISTE AU LIEU DE LA RÉDUIRE : **UN VERT FRAGILE
+EST DU TRAVAIL RESTANT.** Deux cas gardés sur la liste de conversion pour cette
+raison : un banc vert PAR LE REGISTRE, dont les constats manquants sont revenus
+mais qui compare toujours un nombre ; et un banc vert PAR LA RÉGÉNÉRATION à trois
+trains de suite, dont le rouge reviendra au premier train qui l'oublie. Deux
+verts qui ne garantissent rien pour demain, à côté de deux autres réancrés au
+COMPOSANT qui garantissent pour toujours et sortent de la liste. La distinction
+doit donc vivre DANS la carte des bancs et pas seulement dans cette doctrine :
+une colonne qui mélange les quatre annonce une sécurité qu'elle n'a pas.
+
+**ET LE PENDANT POSITIF DE « UN BANC QUI N'A JAMAIS ÉCHOUÉ NE PROUVE RIEN » :
+UN GARDIEN QUI ROUGIT PARCE QUE L'APP A PROGRESSÉ A FAIT SON OFFICE DEUX FOIS.**
+Une fois en chassant le défaut qu'il surveillait, une fois en signalant que sa
+propre loi avait vieilli. Le cas : `gardien-cockpit-jour-semaine` rougit parce
+qu'un lot a remplacé une arithmétique de dates par des jours de Berlin, c'est à
+dire exactement l'amélioration que ce gardien appelait. On met alors la LOI à
+jour chez son propriétaire, on ne rend pas la ligne. Avec le motif qui vaut
+au delà du cas : une loi écrite en arithmétique dérive, une loi écrite en jours
+de Berlin ne dérive plus.
+
+**TROIS FAÇONS D'ATTRIBUER UN BANC, ET LA TROISIÈME TRANCHE.** L'EN-TÊTE dit ce
+que l'auteur a voulu ANNONCER. Le DOMAINE DU LOT dit ce qui est PLAUSIBLE. Le
+COMMIT DE CRÉATION dit ce qui S'EST PASSÉ, par
+`git log --follow --diff-filter=A -- <fichier>`. Les deux premières se
+contredisent parfois, la troisième tranche parce qu'elle est un FAIT et non une
+déclaration, et elle fonctionne même quand l'en-tête est absent.
+
+Mesuré sur les SEPT bancs sans en-tête, dont l'attribution avait été faite au
+domaine faute de mieux : le commit de création confirme les SEPT, `bilan` à K13,
+`banc-vergleich`, `banc-spielen` et `banc-last` à K2, `deckung-plan` à K11,
+`register-tafel` à K12, `heritage` à K8. Donc le domaine avait raison sept fois
+sur sept, et pourtant il fallait le vérifier : une attribution plausible n'est
+pas une attribution sûre, et c'est une attribution fausse qui avait coûté trois
+trains de collisions sur un autre banc. Vérifier a coûté une minute par fichier
+et a transformé sept suppositions justes en sept faits.
+
+**ET UN TITRE QUI MENT EST UN DÉFAUT, PAS UN DÉTAIL.** Vérifié :
+`gardien-cockpit-jour-semaine.test.js` s'intitule « le jour de semaine du Cockpit
+(App.jsx, …) » alors qu'il lit `src/legacy/App.jsx`. Le fichier a déménagé, le
+banc a suivi, le titre est resté. Un lecteur qui cherche la couverture d'`App.jsx`
+le croira couvert, et c'est un autre fichier qui l'est. Un en-tête de banc est lu
+comme une donnée, donc il se corrige comme une donnée, et c'est aussi lui qui dit
+à qui le banc appartient.
 
 ET LA CONDUITE QUI VA AVEC, qui compte autant que la règle : NE PAS confier les
 vingt-huit fichiers à une seule fenêtre. Ce sont des bancs PARTAGÉS, et une
