@@ -27,7 +27,8 @@ import {
   kettenAusKonzept, kettenBauen, fensterTage, spielbar, KONTEN, FAMILIEN, ausschluesseAusPorte6,
 } from "../../../scripts/v10/lauf4/deckung-plan.mjs";
 import { ankerAus, appKomponenten } from "../../../scripts/v10/lauf4/app-struktur-4.mjs";
-import { pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { pruefeGeste, FENSTER, WINTERTAGE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { VT2609_KONTEN } from "../../../scripts/v10/oeil/rollen-konten.mjs";
 
 // ---------------------------------------------------------------- un petit monde
 const ANTWORT = "bestaetigungRepository.antwort";
@@ -240,7 +241,11 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(trou(plan, "kette:T1|2")).toBeTruthy();
     expect(trou(plan, "konto:M01")).toBeUndefined();
     expect(trou(plan, "konto:M02")).toBeTruthy();
-    expect(KONTEN).toHaveLength(15);
+    // Ensemble contre ensemble, jamais un compte en dur : KONTEN (ce que CE plan exige comme
+    // comptes Mitarbeiter) doit nommer exactement les mêmes comptes que VT2609_KONTEN
+    // (scripts/v10/oeil/rollen-konten.mjs, la source réelle qui les crée). Si cette source
+    // changeait de nombre, ce banc le dirait sans qu'on ait à retoucher un chiffre ici.
+    expect(new Set(KONTEN.map((m) => m.toLowerCase()))).toEqual(new Set(VT2609_KONTEN.map((k) => k.mitarbeiterId)));
   });
 
   it("R5 · le travail de chaque profil : son menu, ses tâches, ses refus, jamais par la lecture d'un autre", () => {
@@ -268,8 +273,15 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
 
   it("R5 · les jours : une perturbation sur trois lieux réels, chaque profil chaque jour ouvré", () => {
     const tage = fensterTage();
-    expect(tage).toHaveLength(28); // 21 jours de la fenêtre + 7 jours d'hiver ciblés (WINTERTAGE)
-    expect(tage.filter((t) => t.werktag)).toHaveLength(21); // 15 + 6 jours d'hiver ouvrés (le 26.12 est un samedi)
+    // Ensemble contre ensemble, jamais un compte en dur : l'attendu se dérive de FENSTER et
+    // WINTERTAGE (geste-schema.mjs, la source réelle), pas d'un chiffre figé ici — si WINTERTAGE
+    // gagne ou perd un jour, ce banc suit sans qu'on ait à le retoucher.
+    const joursFenster = [];
+    for (let t = new Date(`${FENSTER.von}T12:00:00Z`); t <= new Date(`${FENSTER.bis}T12:00:00Z`); t = new Date(t.getTime() + 864e5)) joursFenster.push(t.toISOString().slice(0, 10));
+    const attendu = new Set([...joursFenster, ...WINTERTAGE]);
+    expect(new Set(tage.map((t) => t.tag))).toEqual(attendu);
+    const estOuvre = (d) => { const wt = new Date(`${d}T12:00:00Z`).getUTCDay(); return wt >= 1 && wt <= 5; };
+    expect(new Set(tage.filter((t) => t.werktag).map((t) => t.tag))).toEqual(new Set([...attendu].filter(estOuvre)));
     const st = (n, over) => nu(`2026-11-26|einsatzleiter|stoerung|${n}`, { quelle: "stoerung", uhr: `2026-11-26T0${n}:00`, ...over });
     // des noms d'écran inventés ne sont pas des lieux
     const faux = rechne([st(6, { lesen: [{ profil: "lohn", schirm: "xx", anker: "a" }, { profil: "lohn", schirm: "yy", anker: "b" }, { profil: "lohn", schirm: "zz", anker: "c" }] })]);
