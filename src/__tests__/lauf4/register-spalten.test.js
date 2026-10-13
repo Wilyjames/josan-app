@@ -184,7 +184,7 @@ describe("LAUF 4 · register-spalten · le Gate Sweep à trois colonnes", () => 
       // Les QUATRE états comptent, et leur somme est la surface entière : un
       // bloqué rangé parmi les non joués ferait croire la campagne en retard,
       // et rangé parmi les rouges accuserait l'app (13.10, audit M6).
-      expect(g.summe.banc).toEqual({ pass: 0, fail: 0, blockiert: 0, nichtGespielt: TORE.length * KONTROLLEN.length });
+      expect(g.summe.banc).toEqual({ pass: 0, fail: 0, blockiert: 0, ohneObjekt: 0, nichtGespielt: TORE.length * KONTROLLEN.length });
     } finally { rmSync(leer, { recursive: true, force: true }); }
   });
 
@@ -217,14 +217,36 @@ describe("LAUF 4 · register-spalten · le Gate Sweep à trois colonnes", () => 
     expect(g.tore.find((t) => t.porte === LOESCHEN).kontrollen["GOOD ACTOR"].banc.stand).toBe(OFFEN);
   });
 
-  it("⑪ porte de lecture : la lecture prouve ses onze contrôles « L », au banc vert, à l'écran rouge avec son motif", () => {
+  it("⑪ porte de lecture : ses onze contrôles disent « ohne Objekt », jamais le verdict emprunté du geste", () => {
+    // 13.10.2026 — CORRECTION D'UNE LOI QUE J'AVAIS ÉCRITE MOI-MÊME, sur une
+    // mesure de la fenêtre de coordination, vérifiée ici.
+    //
+    // Ce banc exigeait l'inverse : « la lecture prouve ses onze contrôles,
+    // au banc vert, à l'écran rouge ». Le geste touchait la porte, et son
+    // verdict GLOBAL était estampillé sur les ONZE cases. Mesuré sur le rejeu
+    // de K2 : 187 cellules de portes de lecture portaient ainsi un verdict
+    // emprunté, dont 73 ROUGES — 8,5 % de tous les rouges du banc. Onze
+    // rouges nés d'un seul geste échoué, sur onze contrôles que personne n'a
+    // joués et dont la colonne CODE du même registre dit « ohne » : rien ne
+    // leur est demandé. Trouvé sur `chatRepository.dispoSenden`, dont la
+    // preuve ne porte aucune liste de contrôles.
+    //
+    // Une case que personne n'a mesurée le DIT. La preuve reste citée (le
+    // geste, son fichier, sa ligne, son statut, son motif), et l'échec du
+    // geste se compte là où il appartient : au geste, dans la Seitenabdeckung.
     const g = spaltenFuerTore(TORE, laden());
     const l = g.tore.find((t) => t.porte === LISTE).kontrollen;
     for (const k of KONTROLLEN) {
-      expect(l[k].banc.stand).toBe(PASS);
-      expect(l[k].ecran.stand).toBe(FAIL);
+      expect(l[k].banc.stand, `${k} au banc`).toBe(OHNE);
+      expect(l[k].ecran.stand, `${k} à l'écran`).toBe(OHNE);
+      // La preuve n'est pas perdue : elle est citée telle quelle, motif compris.
       expect(l[k].ecran.beweis).toMatchObject({ geste: G2, datei: "BEWEIS-2026-11-27.jsonl", zeile: 1, statut: "FAIL", grund: "la liste affiche 3 au lieu de 4" });
     }
+    // Et aucune de ces onze cases n'est comptée comme un rouge ni un vert.
+    const etats = KONTROLLEN.flatMap((k) => ["banc", "ecran"].map((sp) => l[k][sp].stand));
+    expect(etats.filter((x) => x === FAIL), "un rouge fabriqué sur une porte de lecture").toEqual([]);
+    expect(etats.filter((x) => x === PASS), "un vert fabriqué sur une porte de lecture").toEqual([]);
+    expect(g.summe.ecran.ohneObjekt).toBe(KONTROLLEN.length);
   });
 
   it("⑫ un vert cite TOUJOURS son geste, son fichier et sa ligne, et la ligne porte ce geste", () => {
@@ -238,7 +260,12 @@ describe("LAUF 4 · register-spalten · le Gate Sweep à trois colonnes", () => 
       const zeile = readFileSync(join(DIR, c.beweis.datei), "utf8").split("\n")[c.beweis.zeile - 1];
       expect(JSON.parse(zeile).id).toBe(c.beweis.geste);
     }
-    expect(gruen).toBeGreaterThan(10);
+    // 13.10.2026 — ce plancher valait 10 quand la porte de LECTURE
+    // estampillait onze verts empruntés (banc ⑪). Ces onze ne sont plus des
+    // verts, et le plancher mesure maintenant les seuls verts PROUVÉS des
+    // portes d'écriture : il ne descend pas au hasard, il perd exactement ce
+    // qui n'était pas mesuré.
+    expect(gruen).toBeGreaterThan(5);
     expect(gruenMitBeweis({ stand: PASS })).toBe(false);
     expect(gruenMitBeweis({ stand: PASS, beweis: { geste: G1, datei: "BEWEIS-2026-11-26.jsonl" } })).toBe(false);
   });
@@ -280,7 +307,7 @@ describe("LAUF 4 · register-spalten · la Seitenabdeckung à deux colonnes de p
     const liste = f.zeilen.find((z) => z.anker === "lohn-demo-liste");
     expect(liste.banc.stand).toBe(PASS);
     expect(liste.ecran).toMatchObject({ stand: FAIL, beweis: { geste: G2, statut: "FAIL" } });
-    expect(f.summe.banc).toEqual({ pass: 2, fail: 0, blockiert: 0, nichtGespielt: 1 });
+    expect(f.summe.banc).toEqual({ pass: 2, fail: 0, blockiert: 0, ohneObjekt: 0, nichtGespielt: 1 });
     expect(f.summe.beideGruen).toBe(1);
   });
 
@@ -382,12 +409,18 @@ describe("LAUF 4 · register-spalten · ce que la relecture a trouvé", () => {
     expect(r2.g.quellen.banc.nichtZuordenbar).toBe(1);
   });
 
-  it("R3 · une porte de lecture garde le verdict propre à chaque contrôle", () => {
+  it("R3 · une porte de lecture garde le verdict NOMMÉ de chaque contrôle, et rien de plus", () => {
     const r = fall({ "BEWEIS-BANC-2026-11-26.jsonl": jsonl({ id: "x|lesen", tag: "2026-11-26", statut: "PASS", tor: LESEN,
       kontrollen: { AUDIT: "FAIL", NOTIFICATION: "FAIL" }, deckt: [`kontrolle:${LESEN}|NOTIFICATION`] }) });
+    // NOMMÉ VAUT MESURÉ : ces deux-là portent leur propre verdict, et il tient.
     expect(torK(r, LESEN, "AUDIT", "banc").stand).toBe(FAIL);
     expect(torK(r, LESEN, "NOTIFICATION", "banc").stand).toBe(FAIL);
-    expect(torK(r, LESEN, "GOOD ACTOR", "banc").stand).toBe(PASS);
+    // 13.10.2026 — ET NON NOMMÉ VAUT NON MESURÉ. Cette ligne attendait PASS :
+    // le verdict GLOBAL du geste, emprunté à une case que la preuve ne nomme
+    // pas. Mesuré sur le rejeu de K2, cet emprunt fabriquait 187 cellules dont
+    // 73 rouges. La case le dit maintenant, et la preuve reste citée.
+    expect(torK(r, LESEN, "GOOD ACTOR", "banc").stand).toBe(OHNE);
+    expect(torK(r, LESEN, "GOOD ACTOR", "banc").beweis).toMatchObject({ geste: "x|lesen", statut: "PASS" });
   });
 
   it("R4 · une preuve dont l'empreinte ne répond plus au geste du Drehbuch n'est pas reportée : elle est nommée", () => {
@@ -536,7 +569,7 @@ describe("LAUF 4 · register-spalten · le quatrième état et le hors registre"
       expect(liste[1]).toMatchObject({ name: "fremd.tor", stand: BLOCKED, zeile: 2 });
       expect(liste[2]).toMatchObject({ istName: false, stand: BLOCKED, zeile: 3 });
       // Rien de tout cela ne colore une cellule : aucune de ces portes n'existe.
-      expect(g.summe.banc).toEqual({ pass: 0, fail: 0, blockiert: 0, nichtGespielt: TORE.length * KONTROLLEN.length });
+      expect(g.summe.banc).toEqual({ pass: 0, fail: 0, blockiert: 0, ohneObjekt: 0, nichtGespielt: TORE.length * KONTROLLEN.length });
       // Le résumé dit la perte : une réponse de l'app, et deux bloquées.
       const summe = g.summeAusserRegister.banc;
       expect(summe).toMatchObject({ zeilen: 3, mitVerdikt: 1, blockiert: 2, nichtGespielt: 0, keinName: 1 });

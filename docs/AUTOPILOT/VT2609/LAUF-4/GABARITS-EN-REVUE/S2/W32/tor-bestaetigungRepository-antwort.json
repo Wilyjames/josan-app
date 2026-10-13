@@ -1,0 +1,10 @@
+{
+  "familie": "tor-bestaetigungRepository-antwort",
+  "schirm": "ma:plan",
+  "braucht": ["snap"],
+  "toren": ["bestaetigungRepository.antwort"],
+  "schritte": [
+    { "klick": ".mcard:has-text(\"${eingabe.snap.b}\"):has-text(\"${eingabe.snap.u}\") [data-anker=\"bestaetigung.ja\"]" }
+  ],
+  "anmerkung": "VÉRIFIÉ (CONSTAT de src/legacy/App.jsx:3614-3622) : bestaetigungRepository.antwort a trois appelants de production (schichtBestaetigen, wocheBestaetigen, tauschAnwenden) — RÜCKWEG possible, mais les 14 variantes RÉELLES du dossier de ce lot (5 #kontrolle + 9 #deckung, vérifiées une par une) portent TOUJOURS stellvertretend:false, quelle:\"app\" : la forme exacte de schichtBestaetigen (le tri-état direct du Mitarbeiter), jamais tauschAnwenden (quelle:\"tausch\") ni la forme stellvertretend. Pas de cause (iii) pour CE lot. Chemin : src/legacy/App.jsx:20559-20597 (.mcard, un par Schicht du jour, affiche {e.baustelle} et {e.uhrzeit} en clair, :20589-20590 — correspond à eingabe.snap.b/.u) → SchichtBestaetigung.jsx:113-118 (bouton data-anker=\"bestaetigung.ja\", rendu si st!==\"bestaetigt\") → sende(\"bestaetigt\") → antworte(e,\"bestaetigt\",null) (App.jsx:20382-20398) → best.antworten → schichtBestaetigen({week,einsatz:e,name:e.name,status:\"bestaetigt\",grund:null}) → bestaetigungRepository.antwort. Écran ma:plan : le Mitarbeiter voit SA PROPRE semaine (akteur = le Mitarbeiter du geste), aucune sélection de nom nécessaire. braucht ne porte que 'snap' (les autres champs — tag/name/monday/schichtKey/zuweisungId/maId/baustelle/ziel/alleSchichten — décrivent ce que CE clic produit dans le monde mesuré, aucun n'est réglé par un pas)."
+}

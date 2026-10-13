@@ -342,7 +342,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(mauvais, mauvais.slice(0, 10).join(", ")).toEqual([]);
     for (const s of SEITEN) {
       const z = SPALTEN.summe[s];
-      expect(z.pass + z.fail + z.blockiert + z.nichtGespielt, `le compte de la colonne ${s}`).toBe(TORE.length * KONTROLLEN.length);
+      expect(z.pass + z.fail + z.blockiert + z.ohneObjekt + z.nichtGespielt, `le compte de la colonne ${s}`).toBe(TORE.length * KONTROLLEN.length);
     }
   });
 
@@ -489,6 +489,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
         expect(SPALTEN.summe[s].pass, `${s} : un vert sans une seule ligne de preuve`).toBe(0);
         expect(SPALTEN.summe[s].fail).toBe(0);
         expect(SPALTEN.summe[s].blockiert, `${s} : un bloqué sans une seule ligne de preuve`).toBe(0);
+        expect(SPALTEN.summe[s].ohneObjekt, `${s} : un « ohne Objekt » sans une seule ligne de preuve`).toBe(0);
         expect(SPALTEN.summe[s].nichtGespielt).toBe(TORE.length * KONTROLLEN.length);
       }
       const offen = SPALTEN.tore.flatMap((t) => KONTROLLEN.map((k) => t.kontrollen[k][s])).filter((c) => c.stand === OFFEN);
