@@ -396,3 +396,43 @@ describe("LAUF 4 · banc · l'argent, dans les deux formes de son écriture", ()
     expect(faux.motif).toMatch(/montants vus : .*250,00 €/);
   });
 });
+
+// ------------------------------------------------------------
+//  UN NOM QUE LE GESTE DONNE N'EST PAS UN MOTIF (13.10.2026)
+// ------------------------------------------------------------
+//  Le banc de la maison (`src/__tests__/gate-sweep.test.js`) a rougi sur deux
+//  de mes preuves, et il avait raison de les nommer : un geste de contrôle
+//  nomme sa porte « logEreignis (src/lib/verlauf.js) », citation mal formée du
+//  générateur, et mon outil n'a pas dit « ce n'est pas un nom de porte », il a
+//  LEVÉ : découpée sur le point, cette citation donne la méthode « js) », dont
+//  la parenthèse cassait l'expression régulière de ma recherche
+//  (« Invalid regular expression: /export\s+…\s+js)\b/ »). Deux leçons, et la
+//  seconde est la vraie : un nom qui entre dans une expression régulière
+//  s'échappe, et un nom qui ne peut nommer aucune porte se REFUSE avec son
+//  motif plutôt que de faire tomber l'outil.
+//
+//  LE CONTRÔLE NE PORTE QUE SUR LA MÉTHODE, et c'est mesuré : des quatre noms
+//  du Drehbuch qui ne sont pas faits d'identifiants, « admin-accounts.invite »
+//  a son trait d'union dans le PRÉFIXE, illégal pour un objet JavaScript mais
+//  légal pour un fichier, et c'est un fichier que la convention cherche. Il
+//  doit donc garder son motif « introuvable, voici les fichiers cherchés ».
+describe("LAUF 4 · banc · un nom de porte qui n'en est pas", () => {
+  it("la citation mal formée est REFUSÉE avec son motif, elle ne fait pas tomber l'outil", async () => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await expect(torAufloesen("logEreignis (src/lib/verlauf.js)")).rejects.toThrow(/n'est pas un nom de porte/);
+    // Et surtout PAS l'ancienne chute, qui parlait d'expression régulière.
+    await expect(torAufloesen("logEreignis (src/lib/verlauf.js)")).rejects.not.toThrow(/regular expression/);
+  });
+
+  it("un préfixe à trait d'union garde le motif « introuvable », pas celui du mauvais nom", async () => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    await expect(torAufloesen("admin-accounts.invite")).rejects.toThrow(/introuvable \(cherché :/);
+  });
+
+  it("une vraie porte se résout toujours", async () => {
+    const { torAufloesen } = await import("../../../scripts/v10/lauf4/banc/tore.mjs");
+    const t = await torAufloesen("sonstigeAntraegeRepository.antragStellen");
+    expect(t.datei).toMatch(/antraege\/repository\.js$/);
+    expect(typeof t.fn).toBe("function");
+  });
+});
