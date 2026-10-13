@@ -411,3 +411,25 @@ provenance, et le `--attendu-entree` restera un paramètre, jamais une constante
 
 Et l'hôte de production n'apparaît nulle part dans mes lectures, ni comme cible
 ni comme refus : tout se joue sur `localhost:5199`, dans un arbre daté.
+
+#### Une attribution de hash à rectifier, et c'est la loi du jour qui le demande
+
+La coordination écrit : « ta mesure avait été prise à `2bfcb709b` ». **Ce hash
+n'est pas un arbre que j'ai mesuré** — c'est le commit de M3 lui-même,
+*« LAUF 4, M3 : le faux zéro de ma garde réparé »*, et il est **ancêtre des trois
+arbres que j'ai mesurés ici** (`40737d8e7`, `d3e1828ec`, `f9a194715`).
+
+Donc, si mon signalement du faux zéro avait été mesuré sur l'un de ces trois, il
+aurait déjà porté le correctif. Mon constat est antérieur aux trois, sur un socle
+plus ancien ; le hash cité désigne la réparation, pas la mesure.
+
+Rien de la conclusion ne change et je ne rouvre rien : **le correctif est posé et
+je l'ai vérifié moi-même** (194 morceaux vraiment lus, `zero_fiable: true`).
+Je le note parce que la règle adoptée aujourd'hui est précisément *« citer le
+hash mesuré DANS l'annonce »* : une annonce qui porte le hash du correctif à la
+place de celui de la mesure fait croire la mesure plus récente qu'elle n'est, et
+c'est le même défaut dans l'autre sens.
+
+**Mes trois hashs de mesure, pour le dossier** : `40737d8e7` (arrivées nues et
+rejeu des 42), `d3e1828ec` (première preuve d'écran), `f9a194715` (`dcnp-r2`
+complétée).
