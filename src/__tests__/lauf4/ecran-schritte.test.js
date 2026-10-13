@@ -23,7 +23,8 @@ import {
   SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, schritteAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, zitiertePfade,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
-import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
+import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
 const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
@@ -45,6 +46,19 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }] } })).toHaveLength(1);
     expect(schritteVon({ rezept: { schritte: [] } })).toBe(null);
     expect(schritteVon({})).toBe(null);
+  });
+
+  it("① bis un champ du métier nommé « schritte » dans la saisie de la porte n'est pas une recette", () => {
+    // 12.10.2026, K7 — mesuré sur kettenRepository.freigeben : la porte prend
+    // `schritte: ["bestaetigung_anfordern"]`, les étapes d'une chaîne. Le juge
+    // y lisait des pas d'écran et reprochait « pas 0 : sorte inconnue (0,1,2…) ».
+    expect(schritteVon({ eingabe: { schritte: ["bestaetigung_anfordern"] } })).toBe(null);
+    expect(schritteVon({ eingabe: { schritte: [1, 2, 3] } })).toBe(null);
+    expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }, "mélange"] } })).toBe(null);
+    // la saisie reste intacte, et les vrais pas d'une saisie passent toujours
+    expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }, { geh: "plan" }] } })).toHaveLength(2);
+    // rezept.schritte l'emporte même quand la saisie porte le même mot
+    expect(schritteVon({ rezept: { schritte: [{ klick: "b" }] }, eingabe: { schritte: ["etape"] } })).toEqual([{ klick: "b" }]);
   });
 
   it("② ce qui agit sur l'app : un clic de navigation n'agit pas, un clic d'action oui", () => {
@@ -373,5 +387,141 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // et l'interpolation reste la façon de viser UNE ligne précise
     expect(wertAufloesen('[data-anker="dossier.geste"][data-geste="${eingabe.geste}"]', { geste: "wieder" }))
       .toBe('[data-anker="dossier.geste"][data-geste="wieder"]');
+  });
+
+  it("⑰ ce qui est ouvert par-dessus l'écran se referme, SAUF une boîte de question", async () => {
+    // Mesuré au navigateur par la fenêtre de la porte 3 le 13.10 : la fiche du
+    // Datencenter s'ouvre en modal dont le fond `.modal-bg` intercepte TOUS
+    // les clics, et c'est ce qui a arrêté sa première passe. Sans fermeture,
+    // les pas suivants échouent sur un sol muet et on lit ça comme des ancres
+    // absentes.
+    const seite = async (modal) => {
+      const browser = new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene({ modal }) } });
+      const ctx = await browser.newContext({ storageState: fakeState("p-rolle-lohn") });
+      return { page: await ctx.newPage(), ctx };
+    };
+    // rien d'ouvert : rien à faire
+    const vide = await seite(null);
+    expect(await fensterSchliessen(vide.page)).toMatchObject({ geschlossen: false, grund: "rien par-dessus l'écran" });
+
+    // une fiche ouverte, avec son « × » : refermée, et le fait est dit
+    const fiche = await seite({ titel: "Nachweis 2026-11", mitX: true });
+    const r1 = await fensterSchliessen(fiche.page);
+    expect(r1.geschlossen).toBe(true);
+    expect(r1.grund).toMatch(/« Nachweis 2026-11 » refermée par son « × »/);
+
+    // UNE BOÎTE DE QUESTION NE SE FERME PAS : son « × » annulerait la demande
+    const frage = await seite({ titel: "Wirklich löschen?", frage: true, mitX: true });
+    const r2 = await fensterSchliessen(frage.page);
+    expect(r2.geschlossen).toBe(false);
+    expect(r2.grund).toMatch(/se répond par « bestaetige », elle ne se ferme pas/);
+    expect(frage.page.journal.some((j) => j.tat === "click")).toBe(false);   // RIEN n'a été cliqué
+
+    // une fenêtre sans « × » : on le DIT, au lieu de cliquer au hasard pour sortir
+    const sans = await seite({ titel: "Sans sortie" });
+    expect((await fensterSchliessen(sans.page)).grund).toMatch(/ne porte pas de « × »/);
+
+    // le « × » cliqué mais la fenêtre reste : on ne prétend pas l'avoir fermée
+    const collante = await seite({ titel: "Collante", mitX: true, schliesst: false });
+    const r4 = await fensterSchliessen(collante.page);
+    expect(r4.geschlossen).toBe(false);
+    expect(r4.grund).toMatch(/est toujours là/);
+  });
+
+  it("⑱ une preuve d'ancre n'écrit jamais dans le monde : seuls les pas qui agissent cliquent", () => {
+    // Règle demandée par la porte 3 le 13.10, après avoir trouvé
+    // `assistent.befehl.ja` NÉ ET ACTIF à l'écran : elle l'a compté et ne l'a
+    // jamais cliqué, ce qui était la bonne conduite.
+    const quelle = readFileSync(join(ECRAN, "seite.mjs"), "utf8");
+    // les seules lignes qui cliquent appartiennent à klicken, waehlen, au choix
+    // de profil et à la fermeture d'une fenêtre : jamais à une lecture
+    const zeilen = quelle.split("\n");
+    const klicks = zeilen.map((z, i) => [i + 1, z]).filter(([, z]) => /\.(click|dblclick)\(/.test(z));
+    expect(klicks.length).toBeGreaterThan(0);
+    for (const [nr] of klicks) {
+      const kopf = zeilen.slice(0, nr).reverse().find((x) => /^export (async )?function |^async function |^function /.test(x)) || "";
+      const name = (/function (\w+)/.exec(kopf) || [])[1] || "(inconnue)";
+      expect(["klicken", "waehlen", "ankommen", "fensterSchliessen"], `ligne ${nr} dans ${name}`).toContain(name);
+    }
+    // et la lecture ne clique pas : ni befundLesen, ni lesenPruefen
+    for (const f of ["befundLesen", "lesenPruefen", "zahlLesen", "wertPasst", "zustandPasst"]) {
+      const i = quelle.indexOf(`function ${f}`);
+      expect(i, f).toBeGreaterThan(0);
+      const corps = quelle.slice(i, quelle.indexOf("\nexport ", i + 10));
+      expect(corps, f).not.toMatch(/\.(click|dblclick)\(/);
+    }
+  });
+
+  it("⑲ une ancre qui EST le panneau ne se clique pas, et un verbe qui agit n'ouvre rien", async () => {
+    // Mesuré par M3 le 13.10 : `plan.import-vorschau` EST le `div.modal-bg`
+    // (App.jsx:3185), et son onClick FERME quand on touche le fond. Cliquer
+    // cette ancre referme le panneau qu'on voulait ouvrir. Pire pour ce lot :
+    // cette ancre est LISTÉE comme ancre de volet dans le registre de l'app
+    // (schirme-nach-abbildung.json:1441), donc dans la table que
+    // `voletOeffnen` clique.
+    const seite = async (anker) => {
+      const browser = new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene({ anker }) } });
+      const ctx = await browser.newContext({ storageState: fakeState("p-rolle-lohn") });
+      return await ctx.newPage();
+    };
+    const fond = await seite({ "plan.import-vorschau": [{ tag: "div", klassen: ["modal-bg"] }] });
+    const k = await klicken(fond, "plan.import-vorschau", { timeoutMs: 300 });
+    expect(k.ok).toBe(false);
+    expect(k.art).toBe("panneau");
+    expect(k.grund).toMatch(/EST le panneau.*se referme en se faisant cliquer.*sa présence vaut constat/s);
+    expect(fond.journal.some((j) => j.tat === "click")).toBe(false);          // RIEN n'a été cliqué
+    // un vrai bouton se clique, lui
+    const knopf = await seite({ "df-volet-zeit": [{ tag: "button" }] });
+    expect((await klicken(knopf, "df-volet-zeit", { timeoutMs: 300 })).ok).toBe(true);
+
+    // LES VERBES QUI AGISSENT, liste déclarée et jamais devinée
+    expect(AKT_VERBEN).toContain("ausfuehren");
+    expect(AKT_VERBEN).toHaveLength(18);
+    expect(istAktAnker("bestaetigung.ja")).toBe(true);
+    expect(istAktAnker("lohn.speichern")).toBe(true);
+    expect(istAktAnker("mat-ausfuehren")).toBe(true);
+    expect(istAktAnker("df-volet-zeit")).toBe(false);
+    expect(istAktAnker("ze-abschluss")).toBe(false);                          // « abschluss » n'est pas « abschliessen »
+
+    // et `voletOeffnen` ne paie pas une OUVERTURE avec un acte
+    const volet = await seite({ "ze-abschluss": [{ tag: "button" }] });
+    const r = await voletOeffnen(volet, { anker: "jamais-la", voletAnker: "lohn.speichern" }, { timeoutMs: 300 });
+    expect(r.ok).toBe(false);
+    expect(r.grund).toMatch(/lohn\.speichern non cliqué : verbe qui agit/);
+    expect(volet.journal.some((j) => j.tat === "click")).toBe(false);
+  });
+
+  it("⑳ LA LOI DES TROIS FORMES, sur les deux cas réels qui l'ont motivée", () => {
+    // Décision de la coordination du 13.10 : `data-anker`, `data-testid` et
+    // `data-geste` sont tous les trois des ancres que l'APP pose. Une ancre
+    // que l'app pose et que l'outil ignore fabrique des « sans ancre » FAUX.
+    // Ce lot tient la moitié « juge et exécuteur » ; K12 tient les deux
+    // sources déclarantes, et les deux moitiés vont au même train.
+    //
+    // CAS DE K16V : le bouton générique, désambigué par `data-geste`
+    // (DossierSchirm.jsx), six gestes de `dossierRepository` y passent.
+    const g = ankerSelektor("dossier.geste", {});
+    expect(g).toContain('[data-geste="dossier.geste"]');
+    // viser UNE ligne précise se fait par l'interpolation, pas par une devinette
+    expect(wertAufloesen('[data-anker="dossier.geste"][data-geste="${eingabe.geste}"]', { geste: "wieder" }))
+      .toBe('[data-anker="dossier.geste"][data-geste="wieder"]');
+
+    // CAS DE K12 : une ancre CONSTRUITE, portée en `data-testid`. L'app écrit
+    // `data-testid={"bericht-setz-" + s}` (BerichtEingang.jsx:112) pour la
+    // porte `koordinationRepository.berichtStatusSetzen`. Il faut les DEUX
+    // moitiés : résoudre la construction, et lire cet attribut là.
+    const gebaut = wertAufloesen("bericht-setz-${eingabe.statut}", { statut: "freigegeben" });
+    expect(gebaut).toBe("bericht-setz-freigegeben");
+    const sel = ankerSelektor(gebaut, {});
+    expect(sel).toContain('[data-testid="bericht-setz-freigegeben"]');
+    expect(sel).toContain('[data-anker="bericht-setz-freigegeben"]');
+    expect(sel).toContain('[data-geste="bericht-setz-freigegeben"]');
+    // et l'attribut existe VRAIMENT dans l'app, sous cette forme construite :
+    // si la source changeait d'attribut, ce banc le dirait
+    const app = readFileSync(join(ECRAN, "..", "..", "..", "..", "src", "modules", "koordination", "components", "BerichtEingang.jsx"), "utf8");
+    expect(app).toContain('data-testid={"bericht-setz-" + s}');
+    // les trois attributs sont là, et dans cet ordre, pour toute ancre nommée
+    const ordre = ankerSelektor("x-y", {}).split(",");
+    expect(ordre.map((o) => o.replace(/[="].*/, ""))).toEqual(["[data-anker", "[data-testid", "#x-y", "[data-geste"]);
   });
 });

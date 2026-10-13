@@ -605,7 +605,7 @@
    ],
    "deckt": [
     "ansicht:plan",
-    "funktion:einsatzleiter-plan-baustelle-supprimer",
+    "funktion:BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer",
     "lien:DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/6"
    ],
    "kontrollen": [],

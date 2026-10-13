@@ -1,12 +1,16 @@
 {
- "erzeugtAm": "2026-10-12T23:35:43.424Z",
+ "erzeugtAm": "2026-10-13T00:08:29.298Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
+  "releve": {
+   "fichier": "scripts/v10/lauf4/liens.mjs",
+   "empreinte": "c36525537f3d"
+  },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7278
+   "gestes": 7279
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -23,16 +27,16 @@
   "liens": 1670,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7278,
-  "gestesPorteurs": 5375,
+  "gestes": 7279,
+  "gestesPorteurs": 5378,
   "liensOuverts": 1670,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 513,
   "chaines": 17,
-  "portesCiteesInconnues": 39,
-  "lectures": 13581,
+  "portesCiteesInconnues": 38,
+  "lectures": 13584,
   "ancresIntrouvables": 779
  },
  "parJour": {
@@ -24718,6 +24722,14 @@
      ]
     },
     {
+     "id": "2026-11-29|mitarbeiter|ohne-s3|durchfuehrungRepository.sakraMeldung#kontrolle",
+     "tor": "durchfuehrungRepository.sakraMeldung",
+     "akteur": "mitarbeiter",
+     "deckt": [
+      "lien:durchfuehrungRepository.sakraMeldung>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2026-11-29|mitarbeiter|ohne-w4|dokumentAblage.anManagerZurueck#kontrolle",
      "tor": "dokumentAblage.anManagerZurueck",
      "akteur": "mitarbeiter",
@@ -32171,6 +32183,16 @@
     },
     {
      "id": "2026-11-30|teamleiter|ohne-g0|verlaufRepository.richtigstellen#kontrolle",
+     "tor": "verlaufRepository.richtigstellen",
+     "akteur": "teamleiter",
+     "deckt": [
+      "lien:verlaufRepository.richtigstellen>kv:state:eventlog",
+      "lien:verlaufRepository.richtigstellen>kv:state:notifv2",
+      "lien:verlaufRepository.richtigstellen>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle",
      "tor": "verlaufRepository.richtigstellen",
      "akteur": "teamleiter",
      "deckt": [
@@ -64875,6 +64897,15 @@
    "quelle": "kontrolle",
    "gesten": [
     {
+     "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
+     "tor": "materialRepository.bewegungenLeeren",
+     "akteur": "gf",
+     "deckt": [
+      "lien:materialRepository.bewegungenLeeren>kv:state:eventlog",
+      "lien:materialRepository.bewegungenLeeren>kv:state:material"
+     ]
+    },
+    {
      "id": "2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle",
      "tor": "notationRepository.regelnZuruecksetzen",
      "akteur": "gf",
@@ -65173,6 +65204,8 @@
     "lohnRepository.freigabeZuruecknehmen>kv:state:lohnfreigabe",
     "lohnRepository.freigabeZuruecknehmen>kv:state:notifv2",
     "lohnRepository.freigabeZuruecknehmen>tabelle:notifications",
+    "materialRepository.bewegungenLeeren>kv:state:eventlog",
+    "materialRepository.bewegungenLeeren>kv:state:material",
     "materialRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "materialRepository.mitarbeiterEntfernt>kv:state:material",
     "materialRepository.mitarbeiterEntfernt>kv:state:notifv2",
@@ -65738,7 +65771,23 @@
     "2026-11-30|mitarbeiter|au-nachreichen|M10#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "AbwesenheitenView.setAntraege (SONSTIGE_KEY)"
+   },
+   "resoluParSonEcrivainSigne": "AbwesenheitenView.setAntraege",
+   "ecritHorsPorte": [
+    "kv:state:antraege"
+   ],
+   "orte": [
+    "src/legacy/App.jsx:1924"
+   ],
+   "liensDuMemeFait": [
+    "backup.dashboardsZuruecksetzen>kv:state:antraege",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+    "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
+    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (AbwesenheitenView.setAntraege), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "anwesenheit.fahrtStatusMelden": {
    "gestes": [
@@ -65752,13 +65801,47 @@
     "2026-11-26|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3"
    ],
    "gestesCompte": 256,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.mutiereAnwesen (src/legacy/App.jsx:2105, state:anwesen)",
+    "ecrivainEn": "src/legacy/App.jsx:2105",
+    "faitSigne": "state:anwesen"
+   },
+   "resoluParSonEcrivainSigne": "App.mutiereAnwesen",
+   "liensDuFaitSigne": [
+    "backup.dashboardsZuruecksetzen>kv:state:anwesen",
+    "zeitbefundRepository.istSetzen>kv:state:anwesen",
+    "zeitbefundRepository.kastenNachPlan>kv:state:anwesen",
+    "zeitbefundRepository.kastenNachPlanZuruecknehmen>kv:state:anwesen",
+    "zeitbefundRepository.melden>kv:state:anwesen",
+    "zeitbefundRepository.qualifizieren>kv:state:anwesen",
+    "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:anwesen"
+   ],
+   "ecritHorsPorte": [
+    "kv:state:anwesen"
+   ],
+   "orte": [
+    "src/legacy/App.jsx:2117",
+    "src/legacy/App.jsx:2144"
+   ],
+   "liensDuMemeFait": [
+    "backup.dashboardsZuruecksetzen>kv:state:anwesen",
+    "zeitbefundRepository.istSetzen>kv:state:anwesen",
+    "zeitbefundRepository.kastenNachPlan>kv:state:anwesen",
+    "zeitbefundRepository.kastenNachPlanZuruecknehmen>kv:state:anwesen",
+    "zeitbefundRepository.melden>kv:state:anwesen",
+    "zeitbefundRepository.qualifizieren>kv:state:anwesen",
+    "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:anwesen"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.mutiereAnwesen), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "aufschub.spaeter": {
    "gestes": [
     "2026-11-29|master|funktion|lage-r3#v3"
    ],
    "gestesCompte": 1,
+   "acteSigne": {
+    "schreiber": null
+   },
    "definiEn": [
     "src/lib/smart/aufschub.js:88"
    ],
@@ -65778,6 +65861,9 @@
     "2026-11-26|master|funktion|master-lese-umschalter#v3"
    ],
    "gestesCompte": 1,
+   "acteSigne": {
+    "schreiber": null
+   },
    "definiEn": [
     "src/data/backendFlag.js:195"
    ],
@@ -65793,6 +65879,9 @@
     "2026-11-26|master|funktion|master-v2-rollen#v3"
    ],
    "gestesCompte": 1,
+   "acteSigne": {
+    "schreiber": null
+   },
    "definiEn": [
     "src/data/backendFlag.js:182"
    ],
@@ -66215,6 +66304,9 @@
     "2026-11-29|master|funktion|heute-r1#v3"
    ],
    "gestesCompte": 1,
+   "acteSigne": {
+    "schreiber": null
+   },
    "definiEn": [
     "src/lib/assistent/dauerauftraege.js:163"
    ],
@@ -66239,13 +66331,33 @@
     "2026-11-29|mitarbeiter|funktion|mitarbeiter-problem-melden#v3"
    ],
    "gestesCompte": 15,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setMsgs / MsgsView.send (state:msgs — une clé, une file, un nom, tous les écrivains)",
+    "faitSigne": "state:msgs"
+   },
+   "resoluParSonEcrivainSigne": "App.setMsgs",
+   "liensDuFaitSigne": [
+    "backup.dashboardsZuruecksetzen>kv:state:msgs"
+   ],
+   "ecritHorsPorte": [
+    "kv:state:msgs"
+   ],
+   "orte": [
+    "src/legacy/App.jsx:1940"
+   ],
+   "liensDuMemeFait": [
+    "backup.dashboardsZuruecksetzen>kv:state:msgs"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setMsgs), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "errorLog.clearFehler": {
    "gestes": [
     "2026-11-26|master|funktion|master-journal-leeren#v3"
    ],
    "gestesCompte": 1,
+   "acteSigne": {
+    "schreiber": null
+   },
    "definiEn": [
     "src/modules/diagnose/errorLog.js:78"
    ],
@@ -66259,50 +66371,140 @@
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-passwort#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.savePassword (supabase.auth.updateUser)"
+   },
+   "resoluParSonEcrivainSigne": "App.savePassword",
+   "definiEn": [
+    "src/legacy/App.jsx:21321"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.savePassword), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "kraftstoffAuswertung.berechnen": {
    "gestes": [
     "2026-11-29|kraftstoff|funktion|kraftstoff-auswertung-berechnen#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setFuelwk"
+   },
+   "resoluParSonEcrivainSigne": "App.setFuelwk",
+   "ecritHorsPorte": [
+    "kv:state:fuelwk"
+   ],
+   "orte": [
+    "src/legacy/App.jsx:1949"
+   ],
+   "liensDuMemeFait": [
+    "backup.dashboardsZuruecksetzen>kv:state:fuelwk"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setFuelwk), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "kraftstoffParameter.setzen": {
    "gestes": [
     "2026-11-29|kraftstoff|funktion|kraftstoff-parametres#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setStammdaten"
+   },
+   "resoluParSonEcrivainSigne": "App.setStammdaten",
+   "definiEn": [
+    "src/legacy/App.jsx:2408"
+   ],
+   "parCeQuElleAppelle": [
+    "MITARBEITER_COLLATOR.compare",
+    "letzteSchreibfolge",
+    "mitarbeiterAlphabetisch",
+    "normSd",
+    "ohneNamen",
+    "schreibFehlerText",
+    "stammdatenFolge.plane",
+    "stammdatenLesen",
+    "stammdatenSchreiben"
+   ],
+   "liensParCeQuElleAppelle": [
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setStammdaten), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "kunde.stammdatenSpeichern": {
    "gestes": [
     "2026-11-28|verwaltung|funktion|kunden-r6#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "KundenStammdaten.speichern"
+   },
+   "resoluParSonEcrivainSigne": "KundenStammdaten.speichern",
+   "definiEn": [
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:115"
+   ],
+   "parCeQuElleAppelle": [
+    "AUSFALL_REGELN.includes",
+    "LNW_TYPEN.includes",
+    "PERIODIZITAETEN.includes",
+    "kundeSetzen",
+    "melde",
+    "normKundenStamm",
+    "refusKunde",
+    "txt"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (KundenStammdaten.speichern), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "ln.statusSetzen": {
    "gestes": [
     "2026-11-29|mitarbeiter|funktion|mitarbeiter-ln#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
-  },
-  "logEreignis (src/lib/verlauf.js)": {
-   "gestes": [
-    "2026-11-29|mitarbeiter|ohne-s3|durchfuehrungRepository.sakraMeldung#kontrolle",
-    "2026-11-30|teamleiter|ohne-s3|verlaufRepository.richtigstellen#kontrolle"
+   "acteSigne": {
+    "schreiber": "App.setLnState"
+   },
+   "resoluParSonEcrivainSigne": "App.setLnState",
+   "ecritHorsPorte": [
+    "kv:state:ln"
    ],
-   "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "orte": [
+    "src/legacy/App.jsx:1963"
+   ],
+   "liensDuMemeFait": [
+    "backup.dashboardsZuruecksetzen>kv:state:ln",
+    "lnDossierRepository.phaseSetzen>kv:state:ln",
+    "lnDossierRepository.phaseZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.ablehnen>kv:state:ln",
+    "lnManagementRepository.akzeptanzZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.akzeptieren>kv:state:ln",
+    "lnManagementRepository.alsErhalten>kv:state:ln",
+    "lnManagementRepository.boxAkzeptieren>kv:state:ln",
+    "lnManagementRepository.boxManuellZuordnen>kv:state:ln",
+    "lnManagementRepository.boxNeuZuordnen>kv:state:ln",
+    "lnManagementRepository.boxZuordnungAufheben>kv:state:ln",
+    "lnManagementRepository.dateiLoeschen>kv:state:ln",
+    "lnManagementRepository.dateiWiederherstellen>kv:state:ln",
+    "lnManagementRepository.entkoppeln>kv:state:ln",
+    "lnManagementRepository.lnHochladen>kv:state:ln",
+    "lnManagementRepository.neuZuordnen>kv:state:ln",
+    "lnManagementRepository.zeitraumAlleZuordnen>kv:state:ln",
+    "lnRepository.einreichen>kv:state:ln",
+    "lnRepository.entfernen>kv:state:ln"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setLnState), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "lohnKonfiguration.absenzRegelSetzen": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-absenzen-lohn#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "LohnBereich.setAbsenzRegel"
+   },
+   "resoluParSonEcrivainSigne": "LohnBereich.setAbsenzRegel",
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1752"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setAbsenzRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "lohnKonfiguration.nachweisSatzSetzen": {
    "gestes": [
@@ -66310,28 +66512,68 @@
     "2026-11-30|lohn|funktion|lohn-nachweis-saetze#v3"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "NachweisTab.setVormonat"
+   },
+   "resoluParSonEcrivainSigne": "NachweisTab.setVormonat",
+   "ecritHorsPorte": [
+    "kv:state:nachweis"
+   ],
+   "orte": [
+    "src/modules/lohn/components/NachweisTab.jsx:139",
+    "src/modules/lohn/components/NachweisTab.jsx:169"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (NachweisTab.setVormonat), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "lohnKonfiguration.pauseSetzen": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-pausenregeln#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "LohnBereich.pauseSchreiben"
+   },
+   "resoluParSonEcrivainSigne": "LohnBereich.pauseSchreiben",
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1712"
+   ],
+   "parCeQuElleAppelle": [
+    "normPausen",
+    "setPausenregel"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.pauseSchreiben), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "lohnKonfiguration.satzSetzen": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-stundenloehne#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "LohnBereich.setLohnSatz"
+   },
+   "resoluParSonEcrivainSigne": "LohnBereich.setLohnSatz",
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1688"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setLohnSatz), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "lohnKonfiguration.zuschlagSetzen": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "LohnBereich.setRegel"
+   },
+   "resoluParSonEcrivainSigne": "LohnBereich.setRegel",
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1697"
+   ],
+   "parCeQuElleAppelle": [
+    "lohnartFuerRegel",
+    "mitFestenLohnarten"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (LohnBereich.setRegel), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "lohnsaetze.stammdatenSchreiben": {
    "gestes": [
@@ -66359,6 +66601,9 @@
     "2026-11-28|einsatzleiter|funktion|fav-r1#v3"
    ],
    "gestesCompte": 1,
+   "acteSigne": {
+    "schreiber": null
+   },
    "definiEn": [
     "src/lib/navigation/merkliste.js:87"
    ],
@@ -66373,7 +66618,21 @@
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-foto#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.upFoto"
+   },
+   "resoluParSonEcrivainSigne": "App.upFoto",
+   "ecritHorsPorte": [
+    "kv:foto:*",
+    "kv:foto:d:*"
+   ],
+   "orte": [
+    "src/legacy/App.jsx:17451",
+    "src/legacy/App.jsx:17452",
+    "src/legacy/App.jsx:21312",
+    "src/legacy/App.jsx:21315"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.upFoto), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "psa.melden": {
    "gestes": [
@@ -66381,14 +66640,38 @@
     "2026-11-30|mitarbeiter|funktion|mitarbeiter-psa#v3"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setPsaq"
+   },
+   "resoluParSonEcrivainSigne": "App.setPsaq",
+   "ecritHorsPorte": [
+    "kv:state:psaq"
+   ],
+   "orte": [
+    "src/legacy/App.jsx:2057"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setPsaq), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "qualifikation.registrieren": {
    "gestes": [
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-nachweise#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setQualis"
+   },
+   "resoluParSonEcrivainSigne": "App.setQualis",
+   "ecritHorsPorte": [
+    "kv:state:qualis"
+   ],
+   "orte": [
+    "src/legacy/App.jsx:1959"
+   ],
+   "liensDuMemeFait": [
+    "backup.dashboardsZuruecksetzen>kv:state:qualis",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setQualis), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "rechte.schreibrechtSetzen": {
    "gestes": [
@@ -66402,28 +66685,110 @@
     "2026-11-26|master|rechte-rueckgabe|anschlaege|projektmanager#kontrolle"
    ],
    "gestesCompte": 99,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setStammdaten"
+   },
+   "resoluParSonEcrivainSigne": "App.setStammdaten",
+   "definiEn": [
+    "src/legacy/App.jsx:2408"
+   ],
+   "parCeQuElleAppelle": [
+    "MITARBEITER_COLLATOR.compare",
+    "letzteSchreibfolge",
+    "mitarbeiterAlphabetisch",
+    "normSd",
+    "ohneNamen",
+    "schreibFehlerText",
+    "stammdatenFolge.plane",
+    "stammdatenLesen",
+    "stammdatenSchreiben"
+   ],
+   "liensParCeQuElleAppelle": [
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setStammdaten), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "rechte.schreibrechtZuruecksetzen": {
    "gestes": [
     "2026-11-27|master|funktion|master-schreibrecht-standard#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setStammdaten"
+   },
+   "resoluParSonEcrivainSigne": "App.setStammdaten",
+   "definiEn": [
+    "src/legacy/App.jsx:2408"
+   ],
+   "parCeQuElleAppelle": [
+    "MITARBEITER_COLLATOR.compare",
+    "letzteSchreibfolge",
+    "mitarbeiterAlphabetisch",
+    "normSd",
+    "ohneNamen",
+    "schreibFehlerText",
+    "stammdatenFolge.plane",
+    "stammdatenLesen",
+    "stammdatenSchreiben"
+   ],
+   "liensParCeQuElleAppelle": [
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setStammdaten), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "stammdaten.erstloginAbschliessen": {
    "gestes": [
     "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setStammdaten"
+   },
+   "resoluParSonEcrivainSigne": "App.setStammdaten",
+   "definiEn": [
+    "src/legacy/App.jsx:2408"
+   ],
+   "parCeQuElleAppelle": [
+    "MITARBEITER_COLLATOR.compare",
+    "letzteSchreibfolge",
+    "mitarbeiterAlphabetisch",
+    "normSd",
+    "ohneNamen",
+    "schreibFehlerText",
+    "stammdatenFolge.plane",
+    "stammdatenLesen",
+    "stammdatenSchreiben"
+   ],
+   "liensParCeQuElleAppelle": [
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setStammdaten), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "stammdaten.listeSchreiben": {
    "gestes": [
     "2026-11-29|verwaltung|funktion|ko-r1#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "Stammdaten.schreibListe (ko-r1)"
+   },
+   "resoluParSonEcrivainSigne": "Stammdaten.schreibListe",
+   "definiEn": [
+    "src/legacy/App.jsx:18734",
+    "src/legacy/App.jsx:18781"
+   ],
+   "parCeQuElleAppelle": [
+    "mitarbeiterAlphabetisch",
+    "setStammdaten",
+    "stammdatenFolge.plane"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (Stammdaten.schreibListe), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "stammdaten.mitarbeiterEntfernen": {
    "gestes": [
@@ -66431,6 +66796,9 @@
     "2026-12-14|verwaltung|austritt|U310-B#woche3"
    ],
    "gestesCompte": 2,
+   "acteSigne": {
+    "schreiber": "App.mutiereStammdaten"
+   },
    "definiEn": [
     "src/lib/stammdaten.js:225"
    ],
@@ -66448,14 +66816,60 @@
     "2026-12-02|mitarbeiter|startpunkt-zurueck|M12#v3"
    ],
    "gestesCompte": 3,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setStammdaten"
+   },
+   "resoluParSonEcrivainSigne": "App.setStammdaten",
+   "definiEn": [
+    "src/legacy/App.jsx:2408"
+   ],
+   "parCeQuElleAppelle": [
+    "MITARBEITER_COLLATOR.compare",
+    "letzteSchreibfolge",
+    "mitarbeiterAlphabetisch",
+    "normSd",
+    "ohneNamen",
+    "schreibFehlerText",
+    "stammdatenFolge.plane",
+    "stammdatenLesen",
+    "stammdatenSchreiben"
+   ],
+   "liensParCeQuElleAppelle": [
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setStammdaten), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "stammdaten.mitarbeiterProfilAendern": {
    "gestes": [
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-sprache-notfall#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setStammdaten"
+   },
+   "resoluParSonEcrivainSigne": "App.setStammdaten",
+   "definiEn": [
+    "src/legacy/App.jsx:2408"
+   ],
+   "parCeQuElleAppelle": [
+    "MITARBEITER_COLLATOR.compare",
+    "letzteSchreibfolge",
+    "mitarbeiterAlphabetisch",
+    "normSd",
+    "ohneNamen",
+    "schreibFehlerText",
+    "stammdatenFolge.plane",
+    "stammdatenLesen",
+    "stammdatenSchreiben"
+   ],
+   "liensParCeQuElleAppelle": [
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setStammdaten), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "stammdaten.neuerMitarbeiterMitSpur": {
    "gestes": [
@@ -66463,8 +66877,11 @@
     "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3"
    ],
    "gestesCompte": 2,
+   "acteSigne": {
+    "schreiber": "App.mutiereStammdaten"
+   },
    "definiEn": [
-    "src/legacy/App.jsx:18229"
+    "src/legacy/App.jsx:18247"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -66489,8 +66906,12 @@
    "nomSigne": [
     "rechte.schreibrechtSetzen"
    ],
+   "acteSigne": {
+    "citeSousSonAncienNom": "rechte.schreibrechtSetzen",
+    "schreiber": "App.setStammdaten"
+   },
    "definiEn": [
-    "src/legacy/App.jsx:18145"
+    "src/legacy/App.jsx:18163"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66517,8 +66938,12 @@
    "nomSigne": [
     "rechte.schreibrechtZuruecksetzen"
    ],
+   "acteSigne": {
+    "citeSousSonAncienNom": "rechte.schreibrechtZuruecksetzen",
+    "schreiber": "App.setStammdaten"
+   },
    "definiEn": [
-    "src/legacy/App.jsx:18148"
+    "src/legacy/App.jsx:18166"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66544,14 +66969,46 @@
     "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "storage.sSet (mitarbeiter-hors-ligne)"
+   },
+   "resoluParSonEcrivainSigne": "storage.sSet",
+   "definiEn": [
+    "src/lib/storage.js:666"
+   ],
+   "parCeQuElleAppelle": [
+    "DEMO_GESCHRIEBEN.add",
+    "ausstandErledigt",
+    "ausstandMerken",
+    "echteKey",
+    "istKollision",
+    "istTeamModus",
+    "meldeSchreiben",
+    "memZurueck",
+    "nachKollision.has",
+    "schreibBeobachter"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (storage.sSet), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
   "verfuegbarkeit.setzen": {
    "gestes": [
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-verfuegbarkeit#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
+   "acteSigne": {
+    "schreiber": "App.setVerf"
+   },
+   "resoluParSonEcrivainSigne": "App.setVerf",
+   "ecritHorsPorte": [
+    "kv:state:verf"
+   ],
+   "orte": [
+    "src/legacy/App.jsx:2036"
+   ],
+   "liensDuMemeFait": [
+    "backup.dashboardsZuruecksetzen>kv:state:verf"
+   ],
+   "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (App.setVerf), et les liens nommés sont ceux de ce que cet écrivain touche"
   }
  },
  "ancresIntrouvables": {

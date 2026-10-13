@@ -956,9 +956,20 @@ export function useLnManagement(data, week, wi, opts = {}) {
 
     /** Wortlaut 24.07 : une RECHNUNG attribuee vaut, elle aussi, pour tous les
      *  chantiers de MEME NOM et MEME A-NUMMER sur le Einsatzzeitraum — toutes
-     *  semaines confondues. `e` porte l'entree (Kasten/Baustelle) traitee. */
+     *  semaines confondues. `e` porte l'entree (Kasten/Baustelle) traitee.
+     *
+     *  LA PROPAGATION ETAIT INERTE POUR TOUTE RECHNUNG (constat de K6B, relu
+     *  champ par champ sur rechnung.js#baustellenDerWoche, 13.10.2026). `e`
+     *  est un eintrag de rechnungAbgleich : { bi, key, title, anrs, kunden,
+     *  tage, rechnr, reGesetzt, … } — `e.anr` N'EXISTE PAS (le champ est
+     *  `anrs`, AU PLURIEL, un tableau) ; `e.tage` est une liste d'INDICES de
+     *  jours (des nombres 0..6), jamais d'objets, donc `t.anr` y valait
+     *  toujours `undefined`. `clean(undefined)` rend "", le `if (!anr)`
+     *  sortait donc à chaque appel : aucune Rechnung n'a jamais propagé à un
+     *  chantier frère. `anrs[0]` est la lecture directe de ce que le repli
+     *  cassé cherchait en vain dans `tage`. */
     const reAufGleicheBaustellen = (e) => {
-      const anr = clean(e && (e.anr || ((e.tage || []).find((t) => t && t.anr) || {}).anr));
+      const anr = clean(e && (e.anrs || [])[0]);
       if (!anr || !e || !e.title) return { boxen: [], wochen: 0 };
       return gleicheBaustellenZuordnen({ titel: e.title, anr,
         von: e.von || null, bis: e.bis || null, feld: "re" });
