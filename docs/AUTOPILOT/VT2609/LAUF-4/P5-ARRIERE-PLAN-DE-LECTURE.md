@@ -678,6 +678,80 @@ PAR CE QUE TOUT LE MONDE PEUT RÉSOUDRE, pas par le raccourci de celui qui écri
 Même famille que le nom qui ne dit pas ce que la valeur est : le mot existait, il
 ne désignait pas ce qu'on croyait.
 
+**QUAND UN INSTRUMENT S'EST TROMPÉ TROIS FOIS SUR LE MÊME CHAMP, SON QUATRIÈME
+SILENCE EST UN SILENCE D'INSTRUMENT.** La plus utile des règles de ce dossier, et
+elle a été tenue par celui qui aurait eu le plus à gagner à l'ignorer. Trois
+sondes fausses sur un même champ de destinataire : la première le cherchait dans
+le corps de la porte, où il n'est pas ; la deuxième au premier maillon de la
+délégation, qui n'est pas celui qui nomme la cloche ; la troisième ne connaissait
+que la forme longue `an:` et manquait la forme ABRÉGÉE `sende({ an, typ, … })`,
+de loin la plus fréquente, où `an` est une variable posée plus haut. Restaient
+208 liens où le champ n'est pas trouvé. Conclure « l'app n'écrit pas de
+destinataire » aurait été la QUATRIÈME erreur de la même famille, et la plus
+coûteuse, puisqu'elle aurait accusé l'app d'un défaut qui était celui de
+l'instrument. Le reste est donc nommé LIMITE D'INSTRUMENT, avec la suite à faire
+(suivre `an` quand c'est un paramètre de fonction).
+
+**UNE BORNE QUI RÉTRÉCIT SANS RÉSOUDRE EST UN PROGRÈS, À CONDITION DE DIRE CE
+QU'ELLE ÉCARTE.** Même cas : un rôle calculé, `` an: `dispo:${rolle}` ``, ne dit
+pas QUEL rôle, mais il dit que la cloche part à la Disposition et non au
+Mitarbeiter. Garder toute la Disposition reste une borne haute, et pourtant elle
+écarte les écrans du Mitarbeiter, ce que « aucun destinataire » ne faisait pas.
+Résultat mesuré : destinataire relevé 250 vers 336 sur 544, sans destinataire 294
+vers 208, borne haute de ces derniers 1 949 vers 1 368 lecteurs.
+
+**UNE RADIATION CRÉE DEUX SILENCES POSSIBLES, ET IL FAUT UNE GARDE POUR CHACUN.**
+Premier : la radiation doit porter sa DÉCISION, son MOTIF et sa PREUVE, et
+l'identifiant rayé doit avoir QUITTÉ la liste — sinon rouge. Second, plus
+discret : la table POSÉE, qui précède la rayure, nomme encore le lien rayé. Ce
+n'est pas un lien inconnu, c'est un CONSTAT pour les lots qui ont écrit ces
+gestes, donc le banc le compte à part et l'IMPRIME au lieu de rougir. Un silence
+qui vient d'une décision prise doit se lire comme une décision, pas comme un
+trou.
+
+**UN CHAMP QUI DIT « OÙ » DOIT DIRE OÙ LA DÉCISION SE PREND.** Vérifié au socle :
+un rapport donnait une garde à `src/modules/chat/repository.js:782`, et cette
+ligne est un COMMENTAIRE. La décision vit à `src/modules/chat/logic.js:867`,
+`return { ok: false, grund: "fensterAbgelaufen" };`. La fenêtre qui avait lu
+`logic.js` avait donc raison CONTRE le rapport. Un `torOrt` peut nommer
+l'APPELANT au lieu de la GARDE, et la différence n'est pas cosmétique : qui
+corrige à l'adresse du rapport corrige un fichier où il n'y a rien à corriger.
+Avant de suivre un champ d'adresse, lire la ligne qu'il désigne.
+
+**LE PROPRIÉTAIRE D'UNE LIGNE SE LIT DANS LE SUFFIXE DE SON ID, PAS DANS SON
+JOUR.** Mesuré sur 407 lignes de refus : le suffixe après le `#` donne
+`#kontrolle` 332, `#deckung` 35, `#v3` 22, `#stoerung` 10, `#woche3` 7,
+`#regression` 1. Quatre chemins indépendants le confirment. Le coût de l'autre
+lecture est chiffré : cinq fenêtres de conversion tenues pour 266 lignes en
+possèdent 29. Un jour est partagé par toutes les sources ; un suffixe nomme la
+source, donc le producteur, donc le propriétaire.
+
+**IL Y A DES CAS QUI DEMANDENT LES DEUX CORRECTIFS, ET QUI N'EN FAIT QU'UN CROIRA
+SON CORRECTIF FAUX.** Le couple : on n'éteint pas un rouge en réécrivant
+l'ATTENDU, le geste doit porter son objet et ses champs ; MAIS sur 59 lignes dont
+l'attendu porte une accolade NON INTERPOLÉE (`{monat}` 27, `{was}` 23, `{m}` 21,
+`{Rolle}` 4), un montage juste NE SUFFIT PAS, et 43 de ces 59 sont dans la
+famille « entrée ». Celui qui ne fait que le montage verra la ligne RESTER ROUGE
+et en conclura que son correctif était faux, alors qu'il était juste et
+incomplet. LA DIFFÉRENCE NE SE DEVINE PAS, ELLE SE LIT : ouvrir l'attendu et
+regarder s'il porte une accolade non interpolée.
+
+**UNE LOI JUSTE PEUT DÉBORDER DE SON DOMAINE, ET C'EST LA MÊME FAUTE QUE DE LA
+REFUSER.** Cas rattrapé en minutes avant toute action : l'interdiction de
+toucher l'attendu d'une ligne, qui est juste, avait été étendue à quatre fenêtres
+dont les lignes de paie sont dans un autre cas — pour celles là l'état manquant
+est un DESSEIN du monde et non un champ oublié, donc l'attendu n'est pas à
+corriger du tout. Le pendant exact de la règle du domaine : une règle se pose
+avec ses bornes, et une règle JUSTE appliquée hors des siennes fabrique autant de
+faux qu'une règle fausse.
+
+**NÉCESSAIRE N'EST PAS SUFFISANT, ET LE DIRE ÉVITE DE CHERCHER DEUX FOIS.** Cas :
+un PASS resté à zéro était attribué à une plomberie absente ; la plomberie a été
+branchée et le PASS est TOUJOURS à zéro, la vraie cause étant qu'aucune preuve
+d'écran n'existe PAR GESTE. La plomberie était nécessaire et pas suffisante.
+Quand on lève une cause et que le symptôme reste, la cause levée était une
+condition, pas LA cause.
+
 **UN NUMÉRO DE LIGNE S'ENLÈVE PLUTÔT QUE DE SE CORRIGER.** Une ancre se retrouve
 par son NOM, un numéro se périme à chaque train, et il y en a eu dix-neuf en une
 nuit. Quand une citation porte un numéro devenu faux, le réflexe n'est pas de le
