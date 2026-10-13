@@ -2,6 +2,16 @@
 
 À produire selon `BRIEF.md` (ce dossier), en Sonnet 5 ou Opus 5 (clause 548), sous `GABARITS-EN-REVUE/<fenêtre>/<lot>/` sur la branche de la fenêtre qui les prend ; CET relit, mesure et pose seul dans le catalogue. W24 à W26 sont faits (S2). Chaque lot : 12 portes, un `_registre.txt` et un `_fini.txt`.
 
+## Attribution
+
+| Lots | Fenêtre | État |
+|---|---|---|
+| W24, W25, W26 | S2 (claude-sonnet-5, branche lauf4-cet-gabarits-s2) | RENDUS, relus, posés (paquets 7 à 9) |
+| W21, W22, W23 | S2 (réattribués le 13.10 à 02:40, décision de la coordination : S1 attend la confirmation d'authenticité de Wilfrid, pas une permission refusée) | EN MAIN |
+| W27 à W38, R1, R2, FAM | S3 à S7, en attente de la confirmation de Wilfrid dans chaque fenêtre | EN ATTENTE |
+
+S1 (session_01QsPGFFptWHQCrXszesbBZb) n'a plus de lot : CET l'archive dès que Wilfrid la confirme ou l'écarte (aucun lot fait deux fois). Quand S2 se libère, elle prend le lot suivant de la file, dans l'ordre de ce fichier, et CET l'écrit ici.
+
 - **W21** : `zeitbefundRepository.abrechnungNachtragen`, `zeitbefundRepository.abrechnungZuruecknehmen`, `zeitbefundRepository.melden`, `zeitbefundRepository.abwesenheitEintragen`, `zeitbefundRepository.korrekturAlsGelesen`, `chatRepository.nachrichtZuruecknehmen`, `chatRepository.nachrichtBearbeiten`, `chatRepository.bloeckeVerschieben`, `chatRepository.archivieren`, `chatRepository.reaktivieren`, `chatRepository.alsGelesen`, `chatRepository.senden`
 - **W22** : `chatRepository.lesungZuruecknehmen`, `chatRepository.abteilungPosteingang`, `lohnKlaerungRepository.fragen`, `lohnKlaerungRepository.freigabeZuruecknehmen`, `lohnKlaerungRepository.anlegen`, `lohnKlaerungRepository.geklaert`, `lohnKlaerungRepository.fallVerwerfen`, `lohnKlaerungRepository.verwerfenZuruecknehmen`, `lohnKlaerungRepository.antworten`, `lohnKlaerungRepository.freigeben`, `fahrgemeinschaftRepository.aendern`, `fahrgemeinschaftRepository.fahrerAusgefallen`
 - **W23** : `fahrgemeinschaftRepository.aussteigen`, `fahrgemeinschaftRepository.fahrerZurueck`, `fahrgemeinschaftRepository.loeschen`, `fahrgemeinschaftRepository.wiederherstellen`, `fahrgemeinschaftRepository.anlegen`, `fahrgemeinschaftRepository.einsteigen`, `fahrgemeinschaftRepository.mitarbeiterEntfernt`, `notificationsRepository.sende`, `notificationsRepository.letzteLesemarkierungZuruecknehmen`, `notificationsRepository.zurueckziehen`, `notificationsRepository.ablehnungGrundKorrigieren`, `notificationsRepository.erinnern`
