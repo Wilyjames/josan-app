@@ -41,10 +41,6 @@ import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { RACINE, DREHBUCH_DIR, FENSTER, KONTROLLEN, pruefeGeste } from "./geste-schema.mjs";
-import { schirmAdresse } from "./ecran/seite.mjs";
-import { inventarLesen } from "./ecran/p5.mjs";
-import { basisFuer } from "./basis-tabelle.mjs";
-import { ankerPruefen, codeAnker } from "./code-anker.mjs";
 import * as ROLLEN from "../../../src/lib/roles.js";
 
 export const SWEEP_PFAD = join(RACINE, "src", "diagnose", "gate-sweep.json");
@@ -61,46 +57,16 @@ export const WACHE_QUELLE = "src/lib/torwache.js:80";
 export const wacheMotif = (drole, label) =>
   `Keine Berechtigung: Rolle „${ROLLEN.DROLE_LABEL[drole] || drole}“ darf im Bereich „${label}“ nicht schreiben`;
 
-/** La collision du magasin et sa reprise sur l'état frais.
- *
- *  13.10.2026, K7 — UN GABARIT RECOPIE N'EST PAS UNE PHRASE. Ce motif portait
- *  « Kollision: {key} », le gabarit de la source copié tel quel. La source
- *  écrit `new Error("Kollision: " + k)` où `k` est LA CLEF du magasin
- *  (src/supabase.js:314 au socle, :289 sur cet arbre, 25 lignes de moins) : l'accolade n'est pas interpolée, et un
- *  attendu qui la porte ne peut être satisfait quoi que fasse la porte.
- *  DEUX BANCS, DEUX SEMANTIQUES, et il faut le dire. Sur CET arbre,
- *  `motifPasst` (scripts/v10/lauf4/banc/ergebnis.mjs:96) ne fait qu'un
- *  `includes` : « Kollision: {key} » n'est donc satisfait par aucun refus réel,
- *  et l'attendu est bel et bien impossible. Au socle, le même `motifPasst`
- *  (ergebnis.mjs:135-147) transforme depuis le 12.10 toute accolade en JOKER
- *  `[\s\S]*?` : le gabarit y est satisfiable ET discriminant, puisqu'il refuse
- *  « Zugriff verweigert ». Les deux mesures sont justes, chacune sur sa tête, et
- *  c'est le banc du socle qui jugera. Nommer la clef mesurée n'est donc pas une
- *  réparation : c'est un RESSERREMENT, du joker au strict, qui prouve en plus
- *  que la porte écrit la bonne clef.
- *  ET LE GABARIT RESTE QUAND LA CLEF NE SE LIT PAS : un joker discriminant vaut
- *  mieux qu'un attendu absent, parce que `motifPasst` rend vrai pour un attendu
- *  vide (`if (!erwartet) return true`, ligne 97 ici, 136 au socle) et accepterait
- *  alors n'importe quel refus. Mesuré sur l'arbre régénéré : la famille
- *  `veraltet` compte 493 gestes, dont 4 portent un motif de refus ; aucun n'a
- *  jamais reçu un motif nul, mais la garde ferme le chemin pour de bon. */
-export const KOLLISION_QUELLE = "src/supabase.js:314";
-export const KOLLISION_REPRISE = "src/lib/storage.js:1515"; // mitWiederholung : la mutation entière est rejouée sur l'état relu
-export const KOLLISION_GABARIT = "Kollision: {key}";
-export const kollisionMotif = (clef) => (clef ? `Kollision: ${clef}` : KOLLISION_GABARIT);
+/** La collision du magasin et sa reprise sur l'état frais. */
 export const KOLLISION = Object.freeze({
-  quelle: KOLLISION_QUELLE, reprise: KOLLISION_REPRISE,
+  motif: "Kollision: {key}", quelle: "src/supabase.js:289",
+  reprise: "src/lib/storage.js:1505", // mitWiederholung : la mutation entière est rejouée sur l'état relu
 });
 
 /** Le geste de la Rechte-Matrix (Stammdaten › Schreibrechte › cocher/décocher une case). */
 export const RECHTE_TOR = "rechte.schreibrechtSetzen";
 export const RECHTE_HERKUNFT = "src/legacy/App.jsx:17998";
 export const RECHTE_FUNKTION = "funktion:BE|master|master-schreibrecht-case";
-/** Son écran et son ancre, lus dans la fiche BE|master|master-schreibrecht-case de
- *  src/diagnose/seiten-abdeckung.json : « Écran Stammdaten → table SCHREIBRECHTE —
- *  WER DARF IN WELCHEM BEREICH SCHREIBEN → case par rôle/domaine ». */
-export const RECHTE_SCHIRM = "stamm";
-export const RECHTE_ANKER = "master-schreibrecht-case";
 export const UNENTZIEHBAR_QUELLE = "src/lib/roles.js:1847";
 
 /** Les personnes du monde VT2609 (src/__tests__/vt2609/welt/datensatz.json). */
@@ -129,83 +95,6 @@ export function bereichVon(b) {
   return { bereich: b, label: def.label, standard: def.standard.map(profilVon), unentziehbar: ROLLEN.unentziehbar(b).map(profilVon) };
 }
 const sieht = (p, ansicht) => !!ansicht && (ROLLEN.DISPO_ALLOW[drole(p)] || []).includes(ansicht);
-
-// ------------------------------------------------------------
-//  12.10.2026, K7 — L'ÉCRAN D'UNE PORTE : SON ADRESSE, PAS SA PROSE
-//
-//  Le juge de l'écran (scripts/v10/lauf4/ecran/pruefen.mjs) ne lit pas un
-//  chemin de menu : il exige une ADRESSE de l'app, c'est-à-dire un id de vue
-//  (« matverfolgung »), un titre entier de vue (« Dokumente & Scheine »), un
-//  onglet du Mitarbeiter (« ma:plan », les sept de
-//  src/lib/navigation/adresse.js:216) ou la cloche. Chaque fiche porte les
-//  deux choses : `ansicht` est l'id, `schirm` est le chemin du menu en prose.
-//  Les lecteurs de ce lot prenaient la prose. Mesure du 12.10 sur les 3 160
-//  gestes : 719 des 4 872 lecteurs étaient illisibles pour le joueur.
-//
-//  L'ADRESSE NE SE DEVINE PAS, ELLE SE DEMANDE À L'APP. Les trois essais
-//  ci-dessous passent chaque candidat à `schirmAdresse`, qui est l'autorité
-//  de ce qui est adressable (elle-même assise sur l'échelle des noms de
-//  l'app) ; ce qu'elle refuse n'est pas écrit. Une fiche dont AUCUN mot ne
-//  rend une adresse ne reçoit pas un écran inventé : son geste est écarté de
-//  l'écran avec, pour motif, la phrase de la fiche elle-même — et c'est
-//  justement ce que ces fiches disent (« aucun écran », « aucun bouton »).
-// ------------------------------------------------------------
-let INVENTAR = null;
-const inventar = () => (INVENTAR ||= inventarLesen());
-
-/** Vrai si l'app sait mener à cet écran, pour ce profil, et que c'est une vue connue. */
-export function adressierbar(schirm, profil = null, tag = FENSTER.von) {
-  if (!schirm || typeof schirm !== "string") return false;
-  let r;
-  try { r = schirmAdresse(schirm, tag, { profil }); } catch { return false; }
-  const v = r.view;
-  if (!v || /^ma\//.test(v)) return true;                 // un onglet du Mitarbeiter, la cloche, un chemin littéral
-  const inv = inventar();
-  return !inv.ansichten.size || inv.ansichten.has(v);
-}
-
-/** Les mots d'un morceau de prose qu'on essaie, du plus entier au plus court. */
-const varianten = (s) => {
-  const v = [s];
-  const p = s.indexOf("(");
-  if (p > 0) { v.push(s.slice(0, p).trim()); v.push(s.slice(p + 1).replace(/\)$/, "").trim()); }
-  const k = s.search(/[,:\u2014]/);
-  if (k > 0) v.push(s.slice(0, k).trim());
-  return [...new Set(v.filter(Boolean))];
-};
-/** Le chemin de menu d'une fiche, morceau par morceau (« Chat › Schwarzes Brett › ✓ »). */
-const stuecke = (prose) => String(prose || "").split("\u203a").map((x) => x.trim()).filter(Boolean).flatMap(varianten);
-
-/** L'onglet du Mitarbeiter que la prose d'une fiche nomme, lu par l'adresse de l'app. */
-export function maOnglet(prose, tag = FENSTER.von) {
-  for (const s of stuecke(prose)) {
-    try {
-      const m = /^ma\/([a-z]+)$/.exec(schirmAdresse(s, tag, { profil: "mitarbeiter" }).view || "");
-      if (m) return m[1];
-    } catch { /* ce morceau n'est pas une adresse : le suivant */ }
-  }
-  return null;
-}
-
-/**
- * L'écran d'une fiche pour un profil donné, ou null si la fiche n'en nomme
- * aucun. Trois essais, dans cet ordre :
- *   1. l'onglet du Mitarbeiter, quand la fiche est celle de l'app Mitarbeiter
- *      (`ansicht: "ma"`) ou quand c'est un homme qui lit : un onglet s'écrit
- *      « ma:plan » même pour un lecteur de bureau (le juge le dit ainsi) ;
- *   2. l'id de vue de la fiche (`ansicht`), s'il est adressable ;
- *   3. le premier morceau de la prose du chemin que l'app sait lire.
- */
-export function schirmFuer(f, profil = null, tag = FENSTER.von) {
-  if (!f) return null;
-  if (f.ansicht === "ma" || profil === "mitarbeiter") {
-    const t = maOnglet(f.schirm, tag);
-    if (t) return `ma:${t}`;
-  }
-  if (f.ansicht && f.ansicht !== "ma" && adressierbar(f.ansicht, profil, tag)) return f.ansicht;
-  for (const s of stuecke(f.schirm)) if (adressierbar(s, profil, tag)) return s;
-  return null;
-}
 
 /** Un profil réel sans le droit du domaine : d'abord un qui voit l'écran (l'action y est refusée), sinon un autre (l'action y est absente). */
 export function falscherAkteur(b, ansicht) {
@@ -266,7 +155,7 @@ const ERWARTUNG_GRUEN = {
 export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, "utf8")), fakten = FAKTEN } = {}) {
   const tore = sweep.tore.filter((t) => t.schreibend);
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
-  const bericht = { fehlendeFakten: [], ankerNichtImCode: [], ohneBasis: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [] };
+  const bericht = { fehlendeFakten: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [] };
   const F = (p) => fakten[p];
   for (const t of tore) if (!F(t.porte)) bericht.fehlendeFakten.push(t.porte);
   if (bericht.fehlendeFakten.length) return { tage: {}, bericht };
@@ -299,77 +188,12 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       ecran: ecran || { spielbar: true },
       text: glatt(text),
     };
-    // ---- LA RECETTE D'ÉCRAN (12.10.2026, K7) ----
-    //  Un geste à porte dit au joueur OÙ il va et SUR QUOI il agit : l'écran
-    //  de départ et l'ancre de l'action, tous deux lus dans la fiche de la
-    //  porte. Sans l'ancre, un essai interdit n'est pas jouable du tout (le
-    //  juge : « essai interdit sans ancre d'action ») ; 1 461 des 4 847
-    //  reproches du 12.10 ne disaient que cela.
-    //  LES PAS NE SONT PAS ÉCRITS. Les ancres des CHAMPS d'un formulaire ne
-    //  sont mesurées dans aucune source de la maison, et un pas inventé
-    //  cliquerait dans le monde du test : un geste qui attend « ok » reste
-    //  donc « recette à écrire », ce que le juge compte à part. C'est son
-    //  état vrai, pas un oubli.
-    //  L'ANCRE SE VÉRIFIE CONTRE LE CODE, jamais contre la fiche (code-anker.mjs).
-    //  Mesure du 12.10 : 317 des 418 ancres de la table FAKTEN appartiennent au
-    //  vocabulaire des fiches et ne sont dans aucun composant. Écrites sous
-    //  `rezept.anker`, elles feraient passer le juge et échoueraient devant
-    //  Chrome. Elles partent donc sous `ankerVorschlag`, et le geste reste
-    //  « sans ancre d'action » — ce qu'il est.
-    const fiche = t ? F(t.porte) : null;
-    const rzSchirm = fiche ? schirmFuer(fiche, profil) : (tor === RECHTE_TOR ? RECHTE_SCHIRM : null);
-    const rohAnker = fiche ? fiche.anker : (tor === RECHTE_TOR ? RECHTE_ANKER : null);
-    const geprueft = rohAnker ? ankerPruefen(rohAnker) : null;
-    if (geprueft && geprueft.vorschlag) bericht.ankerNichtImCode.push({ porte: tor, anker: rohAnker, grund: geprueft.grund });
-    if (tor && (rzSchirm || rohAnker)) {
-      const woher = fiche
-        ? `table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ${t.porte} : ansicht « ${fiche.ansicht || "aucune"} », chemin « ${glatt(fiche.schirm)} »`
-        : "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine";
-      g.rezept = {
-        ...(rzSchirm ? { schirm: rzSchirm } : {}),
-        ...(geprueft && geprueft.anker ? { anker: geprueft.anker } : {}),
-        ...(geprueft && geprueft.vorschlag ? { ankerVorschlag: geprueft.vorschlag } : {}),
-        quelle: geprueft && geprueft.anker
-          ? `ancre relevée dans le code : ${geprueft.quelle}${geprueft.aus ? ` (nom de fiche « ${geprueft.aus} » tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json)` : ""} ; écran : ${woher}`
-          : `${woher}${geprueft ? ` ; ancre non trouvée dans le code : ${geprueft.grund}` : ""}`,
-      };
-    }
-    // ---- LA REQUÊTE INTERDITE (12.10.2026, K7) ----
-    //  Un essai interdit par le DROIT se joue deux fois : l'interface, puis la
-    //  base avec la session du profil (concept §5). La seconde moitié a besoin
-    //  de la requête, et le juge refuse de la deviner. L'app n'ayant qu'une
-    //  table (`app_state`, src/supabase.js:183), la seule inconnue est la clef
-    //  que la porte écrit : elle se lit dans la source (basis-tabelle.mjs) et
-    //  arrive ici avec sa ligne. Sans clef lisible, pas de `basis` : le juge
-    //  dira que la moitié base manque, et il aura raison.
-    //  LA FICHE D'ABORD : quand la table FAKTEN porte déjà la requête d'une
-    //  porte, elle a été relevée à la main et elle fait foi (une valeur, un
-    //  écrivain). La mesure ne remplit que le silence.
-    if (t && g.kontrollen.some((k) => k === "WRONG ACTOR" || k === "LIVE RIGHT REMOVED") && !(g.eingabe && g.eingabe.basis)) {
-      const b = basisFuer(t.porte, { datei: t.datei });
-      if (b.basis) g.eingabe = { ...g.eingabe, basis: b.basis };
-      else bericht.ohneBasis.push({ porte: t.porte, grund: b.grund });
-    }
-    // Une fiche dont aucun mot ne rend une adresse de l'app DIT elle-même
-    // qu'il n'y a pas d'écran (« aucun écran », « aucun bouton », « cascade
-    // de… ») : le geste est écarté de l'écran avec cette phrase pour motif,
-    // et reste joué au banc. On n'invente pas l'écran qu'elle ne nomme pas.
-    if (tor && !rzSchirm && !ecran) {
-      g.ecran = { spielbar: false, motif: glatt(fiche && fiche.schirm ? fiche.schirm : `la fiche de ${tor} ne nomme aucun écran`) };
-    }
     if (extra && extra.deckt) g.deckt.push(...extra.deckt);
     if (extra && extra.funktion && extra.funktion.length) g.funktion = extra.funktion;
     if (nach && nach.length) g.nach = nach;
     return g;
   };
-  //  Le lecteur nomme l'ADRESSE de l'écran (schirmFuer, en tête de ce fichier) ;
-  //  le chemin du menu en prose reste à côté, sous `ort`, quand il dit plus.
-  const objektLesen = (f, p) => {
-    const schirm = schirmFuer(f, p);
-    const l = { profil: p, schirm: schirm || glatt(f.schirm), anker: f.anker || f.ansicht || "objekt" };
-    if (schirm && glatt(f.schirm) && glatt(f.schirm) !== schirm) l.ort = glatt(f.schirm);
-    return l;
-  };
+  const objektLesen = (f, p) => ({ profil: p, schirm: f.schirm, anker: f.anker || f.ansicht || "objekt" });
   const verlaufLeser = (p) => (sieht(p, "verlauf") ? p : "master");
   const motifVon = (o) => (o && o.motif ? { motif: o.motif, quelle: o.quelle || null } : null);
   const refus = (o, wo) => {
@@ -592,29 +416,14 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     if (K["STALE VERSION/CAS"].stand === "gruen") {
       const B = bereichDer(f);
       const zweiter = a === "mitarbeiter" ? a : ((B && B.standard.find((p) => p !== a && p !== "master")) || a);
-      // La clef du magasin que la porte écrit, lue dans la source : c'est elle
-      // que la phrase de collision nomme, et la fiche n'en porte que le
-      // gabarit. Sans clef lisible, pas de phrase : on dit la lacune.
-      const kb = basisFuer(t.porte, { datei: t.datei });
-      const kClef = kb.basis ? String(kb.basis.filter[Object.keys(kb.basis.filter)[0]]).replace(/^eq\./, "") : null;
-      const kMotif = kollisionMotif(kClef);
-      // Toute accolade, pas seulement « {key} » : mesuré le 13.10 par le banc
-      // kontrollen-motif.test.js ⑤, une fiche écrit « Kollision: {clé} » en
-      // français et échappait à la substitution. Le gabarit gardé est
-      // ramené à UNE forme, KOLLISION_GABARIT, pour qu'un seul motif se juge.
-      const istGabarit = (m) => /^Kollision:\s*\{[^}]*\}$/.test(String(m || ""));
-      const c = istGabarit(f.cas && f.cas.motif) ? { ...f.cas, motif: kMotif } : f.cas;
+      const c = f.cas;
       const erw = c.ergebnis === "refus" ? refus(c, `${t.porte}#STALE`) : { ergebnis: "ok" };
-      erw.werte = [
-        { was: "collision du magasin", wert: kMotif, quelle: KOLLISION.quelle,
-          ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) },
-        { was: "état final", wert: glatt(c.endzustand) },
-      ];
+      erw.werte = [{ was: "collision du magasin", wert: KOLLISION.motif, quelle: KOLLISION.quelle }, { was: "état final", wert: glatt(c.endzustand) }];
       ablage(eigenTag, ph, geste({
         tag: eigenTag, profil: zweiter, k: zweiter === "mitarbeiter" ? ak : undefined, familie: "veraltet", t, tor: t.porte,
         eingabe: { ...mitAkteur(c.zweite, a, zweiter), _zweitesOnglet: { gelesenVor: pass.id } }, erwartet: erw,
         lesen: [objektLesen(f, a), objektLesen(f, zweiter)],
-        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: { ...KOLLISION, motif: kMotif, ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) }, endzustand: glatt(c.endzustand) })],
+        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: KOLLISION, endzustand: glatt(c.endzustand) })],
         nach: [pass.id],
         text: `${NAMEN[zweiter] || zweiter}, second onglet ouvert avant le passage, écrit ${t.porte} depuis sa lecture périmée : collision, reprise sur l'état frais`,
         extra: { funktion: f.funktion },

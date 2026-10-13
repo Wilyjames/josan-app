@@ -134,3 +134,25 @@ Le banc ④ compte l'invariant sur la sortie EN MEMOIRE, donc il mord meme sans 
 
 **La resolution a donc TROIS morceaux sur cette tete, et non quatre** : le bloc des cinq declarations tombe DANS un marqueur, et prendre mon cote suffit. L'avertissement reste juste comme loi, et c'est pourquoi l'epreuve ci-dessus est executee et non lue : sur une autre tete le meme bloc peut tomber hors marqueur, et alors rien ne le signalerait.
 
+## 8. Le regime de propriete, et ce que ce lot a retire de sa branche
+
+Le 13.10, la coordination fait de K4 le proprietaire unique de `scripts/v10/lauf4/kontrollen.mjs`, garde cote socle et resolu au train par `checkout --ours`. Un edit de ce lot sur ce fichier ne serait donc jamais pose, et entretiendrait un conflit a chaque train sans rien changer au socle.
+
+**Ce lot a donc RETIRE ses edits de generateur de sa branche**, en remettant le fichier a l'etat de sa base `931630055` : sa branche ne porte plus aucune modification de cette main sur ce fichier, la fusion prend le cote du socle sans rien resoudre, et c'est mesure (`git merge-tree --write-tree` rend un arbre et sort a zero contre `5ff2ca364`). La regle voyage par cette spec et par le patch.
+
+**Le banc voyage avec la spec, et il le dit.** `src/__tests__/lauf4/kontrollen-motif.test.js` LIT le generateur au lieu de l'exiger : ses tests ②, ③ et ⑤, qui portent sur la regle, s'executent la ou la regle est posee et se declarent SAUTES la ou elle ne l'est pas. Ses tests ① (un attendu vide accepte tout) et ④ (l'invariant sur la sortie en memoire) valent des deux cotes et restent actifs. Chez le livreur, aujourd'hui : 2 passes, 3 sautes. Chez K4, apres le patch : 5 sur 5. Un banc qui rougirait chez son livreur serait un banc qu'on desactive ; un banc qui se tait chez son destinataire serait un banc inutile.
+
+## 9. La verification que seul ce lot pouvait faire : la restauration n'a defait QUE cette regle
+
+Demandee deux fois par la coordination adjointe. Faite par LECTURE DES CORPS et non par presence des symboles, contre `v2-socle 5ff2ca364` :
+
+| apport | ligne au socle | etat |
+|---|---|---|
+| `objektLesen` (l'adresse d'ecran du lecteur, la prose sous `ort`) | 388 a 393 | identique a ma version |
+| le bloc `rezept` (ancre verifiee contre le code, `ankerVorschlag`, provenance citee) | 340 a 354 | identique |
+| la precedence « LA FICHE D'ABORD » pour `eingabe.basis` | 365 a 371 | identique |
+| `torort.mjs`, `basis-tabelle.mjs`, `code-anker.mjs` | | presents, et les deux derniers AMELIORES par le socle (chemin en slashes) |
+| **la phrase de collision** | | **absente** |
+
+**La restauration du train 27 n'a donc defait que la phrase de collision.** Rien d'autre de ce travail n'a ete perdu, et les deux ameliorations du socle sur mes modules ont ete reprises dans ma branche pour qu'une fusion de ma main ne les annule pas.
+
