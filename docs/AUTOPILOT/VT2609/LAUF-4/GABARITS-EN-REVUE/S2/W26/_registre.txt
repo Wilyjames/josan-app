@@ -11,7 +11,7 @@
   },
   "dateienRepository.baustelleArchivieren": {
     "etat": "destructeur",
-    "note": "PORTE DESTRUCTRICE — gabarit écrit dans destructeur/tor-dateienRepository-baustelleArchivieren.json (hors catalogue normal de vérification), voir en tête de _fini.txt. Cascade de suppression complète d'une Baustelle (src/lib/baustelleCascade.js:1437), irréversible, à l'échelle de toute l'application."
+    "note": "PORTE DESTRUCTRICE — gabarit écrit dans destructeur/tor-dateienRepository-baustelleArchivieren.json (hors catalogue normal de vérification), voir en tête de _fini.txt. Cascade de suppression complète d'une Baustelle (src/lib/baustelleCascade.js:1437), irréversible, à l'échelle de toute l'application. braucht=[\"stuecke\"] (CET, K9 a964b4128 : plus de régression des 5 variantes refus #deckung)."
   },
   "dateienRepository.statusSetzen": {
     "etat": "non",
@@ -49,8 +49,8 @@
     "note": "src/modules/lohn/components/LohnBereich.jsx:1929-1930 : case à cocher SANS data-anker (checked={!!konfig.ausfallBezahltZuschlaege}), un clic INVERSE l'état — rule 4 : à n'écrire que si l'état de départ est garanti, ce que je ne peux pas garantir ici (eingabe.patch ne donne que l'état VOULU après, pas l'état avant)."
   },
   "lohnRepository.konditionenSetzen": {
-    "etat": "ecrit",
-    "note": "Formulaire pur, sans liste à filtrer (KonditionenGueltigAb.jsx) — schluessel (kondition.funktion) non rempli (désactivé pour grundlohn, l'exemple du dossier ; doute pour les konditionen qui en ont besoin)."
+    "etat": "deja-au-catalogue",
+    "note": "ALERTE DE CET (message cross-session du 13.10, lu après rédaction) : scripts/v10/lauf4/ecran/rezepte/rz-lohn-kondition-setzen.json déclare déjà cette porte (toren inclut lohnRepository.konditionenSetzen), avec une recette quasi identique à celle que j'avais écrite (même écran loehne, mêmes ancres kondition.*). J'avais initialement écrit tor-lohnRepository-konditionenSetzen.json dans ce lot SANS vérifier le catalogue d'abord (règle de la section « Les portes qui ont DÉJÀ un gabarit au catalogue » du brief, ajoutée/rappelée le 13.10) — fichier supprimé avant de pousser, pour ne pas annuler le gabarit déjà posé (deux gabarits sur la même porte s'annulent). Vérifié : `grep -l '\"lohnRepository.konditionenSetzen\"' scripts/v10/lauf4/ecran/rezepte/*.json` → rz-lohn-kondition-setzen.json. N'écris rien pour elle."
   },
   "lohnRepository.vmaRegelSetzen": {
     "etat": "non",

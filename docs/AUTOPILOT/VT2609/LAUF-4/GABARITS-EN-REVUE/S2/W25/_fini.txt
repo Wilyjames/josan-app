@@ -1,22 +1,22 @@
-S2 · W25 · fini
+S2 · W25 · fini (mis à jour après le message de CET du 13.10 : fusion de la base, interpolation K9, braucht hors des refus)
 
 Aucun défaut de l'app croisé dans le périmètre lu de ce lot.
 
-Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W25) :
-jouables 2691 -> 2694 ; devenus jouables 3 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+Chiffres (fenêtre complète, après fusion de claude/active-cet-environment-72cko6 f7ec660eb,
+_outils/regress.mjs, avant=_vide, après=W25) :
+jouables 2751 -> 2757 ; devenus jouables 6 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
 ancres.mjs : toutes les ancres se retrouvent dans src/.
 pruefen.mjs --rezepte : aucune ligne « gabarit refusé », aucune faute restante pour la porte écrite.
 
 1 gabarit écrit (12 portes au registre, _registre.txt) :
-- lnPostfachRepository.erwartungBestaetigen — écran ln › onglet Postfach › vue Deckung, filtre de date (von=bis=$eingabe.datum) pour resserrer à la bonne attente, bouton "Erwartung bestätigen".
+- lnPostfachRepository.erwartungBestaetigen — écran ln › onglet Postfach › vue Deckung, filtre de date (von=bis=$eingabe.datum) pour resserrer à la bonne attente, bouton "Erwartung bestätigen". braucht=["datum","grund"] (grund rétabli depuis le correctif K9 a964b4128).
 
 11 portes non écrites, avec cause (détail dans _registre.txt) :
 - dossierRepository.abgleichen, anlegen — (v) aucun appelant écran (seulement le hook et des données de démo).
-- dossierRepository.aufschieben, entscheiden, ketteVermerken, loesungBestaetigen — (iv) même famille que wiederOeffnen/weitergeben (W24) : le geste UI est clair (DossierSchirm.jsx, bouton data-geste puis dossier.ja), mais aucun chemin ne permet de viser le dossier précis par $eingabe.id.
-- lnPostfachRepository.ausnahmeSetzen, ausnahmeZuruecknehmen — (iv) la ligne d'attente (erwartung) visée par $eingabe.sid n'a ni datum ni baustelleKey dans ces deux portes pour se filtrer (contrairement à erwartungBestaetigen).
-- lnPostfachRepository.erwartungZuruecknehmen — (iv) même obstacle.
-- lnPostfachRepository.prioritaetSetzen — (iv) la tâche visée par $eingabe.aufgabeId (id interne, forme <règle>:<clé>) ne correspond à aucun texte filtrable de l'écran.
-- lnPostfachRepository.kwSchliessen — (i) la semaine visée se dérive du filtre de DATE "von" (kwDerAnsicht), jamais directement de eingabe.kw (une chaîne ISO-semaine) : aucune date littérale n'en dérive sans arithmétique, interdite.
+- dossierRepository.aufschieben, entscheiden, ketteVermerken, loesungBestaetigen — RECLASSÉES (ii), pas (iv) : même famille que wiederOeffnen/weitergeben (W24) ; vérifié dans le Drehbuch réel que eingabe.id vaut littéralement « <id du dossier du fait beleg_fehlt:VT2609-B04> », une valeur de remplacement (règle 4), pas un id réel — l'interpolation K9 ne change donc rien pour cette famille.
+- lnPostfachRepository.ausnahmeSetzen, ausnahmeZuruecknehmen, erwartungZuruecknehmen — (iv) confirmé après vérification : la ligne d'attente (key={e.sid}) ne porte AUCUN attribut DOM réel (data-sid ou équivalent), key React n'étant jamais rendu ; et sid/datum/baustelleKey manquent dans ces 3 portes pour filtrer par date comme erwartungBestaetigen.
+- lnPostfachRepository.prioritaetSetzen — (iv) confirmé après vérification : la ligne de tâche (key={a.id}) ne porte non plus aucun attribut DOM ; $eingabe.aufgabeId (id interne, forme <règle>:<clé>) ne correspond à aucun texte filtrable de l'écran.
+- lnPostfachRepository.kwSchliessen — (i) la semaine visée se dérive du filtre de DATE "von" (kwDerAnsicht), jamais directement de eingabe.kw (une chaîne ISO-semaine) : aucune date littérale n'en dérive sans arithmétique — l'interpolation K9 fait de la substitution, pas de l'arithmétique, donc reste bloqué.
 
 Doute principal :
-- erwartungBestaetigen : braucht ne porte pas "grund" (la variante refus "ohne-g0" a grund='' et aurait régressé si grund était exigé) ; le filtre de date n'a pas de levier pour la Baustelle sur l'écran ln non-embarqué — si deux Baustellen attendent à la même date exacte, le premier élément visible n'est pas garanti être le bon.
+- erwartungBestaetigen : le filtre de date n'a pas de levier pour la Baustelle sur l'écran ln non-embarqué — si deux Baustellen attendent à la même date exacte, le premier élément visible n'est pas garanti être le bon.
