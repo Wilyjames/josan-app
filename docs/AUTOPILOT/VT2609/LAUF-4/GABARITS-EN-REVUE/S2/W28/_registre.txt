@@ -20,7 +20,7 @@
   "rueckRepository.zuruecknehmen": {
     "etat": "non",
     "cause": "iv",
-    "note": "eingabe={id:\"wr-vt2609-k4-erfassen-1\",week,entschiedenVon,hinweis} — bouton ↩ Rückgängig de la section « Entschieden » (UnbestaetigtBoard.jsx:662-674, .ub-hist-i, key=r.id). r.name affiché (:666) mais absent de l'eingabe de zuruecknehmen ; même obstacle que validieren/verwerfen."
+    "note": "eingabe={id:\"wr-vt2609-k4-erfassen-1\",week,entschiedenVon,hinweis} — bouton ↩ Rückgängig de la section « Entschieden » (UnbestaetigtBoard.jsx:662-674, .ub-hist-i, key=r.id). r.name affiché (:666) mais absent de l'eingabe de zuruecknehmen ; même obstacle que validieren/verwerfen. RELU sous l'angle « dessein » (demande de CET, 13.10) : nimmZurueck(r) (:393-413) n'appelle QUE rueckmeldungZuruecknehmen avec exactement ce que le geste demande (id, entschiedenVon) — aucune écriture supplémentaire, aucune cascade ; la précondition « entrée déjà validiert » (hinweis du dossier) est un état de monde préparé par le banc, pas une écriture que CE clic ajouterait. Pas de dessein ici, cause (iv) confirmée."
   },
   "kettenRepository.vorbereiten": {
     "etat": "ecrit"
@@ -48,11 +48,11 @@
   "kettenRepository.schrittZurueckziehen": {
     "etat": "non",
     "cause": "i",
-    "note": "Même obstacle d'ouverture que starten/freigeben/schrittAusfuehren (ketteId composite indécomposable), PLUS un second obstacle indépendant et suffisant à lui seul : ErsatzKetteHost.jsx:111-112, onSchrittZurueckziehen={(code)=>kettenRepository.schrittZurueckziehen({ketteId:id, schritt:code, grund: tt(\"Zurückgezogen\"), von, drole, woche})} — le motif est un LITTÉRAL FIXE côté hôte (jamais lu d'un champ d'écran), alors que le dossier porte une variante refus exprès pour grund=\"\" (« ohne-grund », motif « Ohne Grund wird nichts zurückgenommen », src/lib/ketten/repository.js:211) et des variantes ok avec un texte métier précis (« LAUF 4, essai : retrait du oui et de l'effet déjà exécuté ») — le clic UI ne peut écrire NI l'un NI l'autre, seulement \"Zurückgezogen\"."
+    "note": "Même obstacle d'ouverture que starten/freigeben/schrittAusfuehren (ketteId composite indécomposable), PLUS un second obstacle indépendant et suffisant à lui seul : ErsatzKetteHost.jsx:111-112, onSchrittZurueckziehen={(code)=>kettenRepository.schrittZurueckziehen({ketteId:id, schritt:code, grund: tt(\"Zurückgezogen\"), von, drole, woche})} — le motif est un LITTÉRAL FIXE côté hôte (jamais lu d'un champ d'écran), alors que le dossier porte une variante refus exprès pour grund=\"\" (« ohne-grund », motif « Ohne Grund wird nichts zurückgenommen », src/lib/ketten/repository.js:211) et des variantes ok avec un texte métier précis (« LAUF 4, essai : retrait du oui et de l'effet déjà exécuté ») — le clic UI ne peut écrire NI l'un NI l'autre, seulement \"Zurückgezogen\". RELU sous l'angle « dessein » (demande de CET) : le clic retire exactement l'étape que le geste demande (même acte), rien d'autre n'est écrit en plus ; l'obstacle reste la valeur du motif et l'ouverture du dossier, pas une écriture non demandée — cause (i), pas de dessein."
   },
   "kettenRepository.abbrechen": {
     "etat": "non",
     "cause": "v",
-    "note": "Recherche exhaustive dans src/ (grep kettenRepository.abbrechen) : aucun appelant hors de src/lib/ketten/repository.js elle-même et de src/diagnose/gate-sweep.json (le squelette du balayage). Confirmé par le dossier généré (schirmHints le dit explicitement) et par la recherche indépendante."
+    "note": "Recherche exhaustive dans src/ (grep kettenRepository.abbrechen) : aucun appelant hors de src/lib/ketten/repository.js elle-même et de src/diagnose/gate-sweep.json (le squelette du balayage). Confirmé par le dossier généré (schirmHints le dit explicitement) et par la recherche indépendante. RELU sous l'angle « dessein » (demande de CET) : trois autres fonctions du même fichier (vorbereiten:619, freigeben:706, starten:765) portent chacune un commentaire JSDoc « @rueckweg abbrechen » — une annotation documentaire (« le retour de CETTE fonction se nomme abbrechen »), jamais un appel. Pas de clic qui y mène, donc pas de dessein à lire : cause (v) confirmée, rien à reclasser."
   }
 }
