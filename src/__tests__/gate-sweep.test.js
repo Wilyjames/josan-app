@@ -68,7 +68,7 @@ import {
   hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon,
 } from "../../scripts/v10/gardes/gate-sweep.mjs";
 import {
-  beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS,
+  beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS, FAIL, BLOCKED,
   LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
@@ -273,6 +273,10 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
       spalten: SPALTEN_GATE,
       summeSpalten: SPALTEN.summe,
       quellenLauf4: SPALTEN.quellen,
+      // 13.10.2026 — ce qui est hors registre se compte et se NOMME ici :
+      // une mesure qui ne se pose nulle part ne doit pas pour autant
+      // disparaitre. L'ecran du Master la montre.
+      ausserRegister: SPALTEN.summeAusserRegister,
       tore: SPALTEN.tore,
     };
     // L'horodatage ne change que si le CONTENU change : sinon chaque course
@@ -334,7 +338,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     expect(mauvais, mauvais.slice(0, 10).join(", ")).toEqual([]);
     for (const s of SEITEN) {
       const z = SPALTEN.summe[s];
-      expect(z.pass + z.fail + z.nichtGespielt, `le compte de la colonne ${s}`).toBe(TORE.length * KONTROLLEN.length);
+      expect(z.pass + z.fail + z.blockiert + z.nichtGespielt, `le compte de la colonne ${s}`).toBe(TORE.length * KONTROLLEN.length);
     }
   });
 
@@ -370,21 +374,92 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     // Une porte hors registre mais SIGNEE dans TORE-AUSSER-REGISTER.json n'est
     // pas perdue en silence : la liste d'exclusions est son acte (12.10). Tout
     // le reste, un controle inconnu en tete, reste un rouge.
+    //
+    // 13.10.2026, MESURE QUI A CHANGE CETTE REGLE. Sur le rejeu de K2 (6 773
+    // lignes), 419 lignes nomment une porte absente du registre, sur 40 noms
+    // dont 39 etaient deja signes. La signature les excusait TOUTES ; or onze
+    // d'entre elles portaient une REPONSE DE L'APP (4 PASS et 7 FAIL) sur huit
+    // portes que le registre n'a pas. Quatre verts et sept rouges reellement
+    // joues ne se voyaient donc nulle part : la signature rendait le nom
+    // legitime et laissait tomber la mesure, ce que ce banc existe justement
+    // pour empecher.
+    //
+    // Quatre regles, donc, la ou il n'y en avait qu'une :
+    //   ① tout ce qui est hors registre est COMPTE et NOMME dans la tete du
+    //      registre, que son nom soit signe ou non ;
+    //   ② une REPONSE DE L'APP portee par un nom hors registre est un rouge
+    //      DUR : aucune signature ne couvre la perte d'une mesure ;
+    //   ③ un NOM NOUVEAU reste un rouge, signe ou bloque : c'est le
+    //      declencheur que la coordination s'est donne, et il reste entier ;
+    //   ④ une valeur qui n'est pas un nom de porte ne se signe pas ; elle est
+    //      nommee dans le registre avec le motif que le joueur a ecrit, et
+    //      rapportee a qui l'a produite. Signer « logEreignis
+    //      (src/lib/verlauf.js) » comme une porte ecrirait la faute deux fois
+    //      au lieu de la corriger.
     const AUSSER = JSON.parse(readFileSync(join(LAUF4_DIR, "TORE-AUSSER-REGISTER.json"), "utf8"));
     const gezeichnet = new Set(AUSSER.tore.map((t) => t.tor));
     for (const s of SEITEN) {
-      // 13.10.2026 — UNE SIGNATURE NE COUVRE QU'UN NOM DE PORTE. Le motif ne
-      // reconnaît que « porte inconnue », jamais « ce n'est pas un nom de
-      // porte » : une valeur qui n'a pas la forme d'un nom (une phrase, la
-      // légende d'un motif recopiée dans le champ `tor`) ne peut donc pas être
-      // signée dans la liste d'exclusions. Signer « logEreignis
-      // (src/lib/verlauf.js) » comme une porte qu'on accepte de ne pas avoir
-      // écrirait la faute deux fois au lieu de la corriger.
-      const uebrig = SPALTEN.verwaist[s].filter((v) => {
-        const m = v.match(/porte inconnue « (.+?) »/);
-        return !(m && gezeichnet.has(m[1]));
-      });
-      expect(uebrig, `${s} : ${uebrig.slice(0, 6).join(" | ")}`).toEqual([]);
+      const liste = SPALTEN.ausserRegister[s];
+      // ① aucune ligne hors registre n'echappe au compte : les phrases du banc
+      //    et les objets du registre disent la MEME chose, ligne pour ligne.
+      const phrases = SPALTEN.verwaist[s].filter((v) => /porte inconnue|ce n'est pas un nom de porte/.test(v));
+      expect(liste.length, `${s} : ${phrases.length} phrase(s) hors registre pour ${liste.length} ligne(s) comptée(s)`).toBe(phrases.length);
+      const summe = SPALTEN.summeAusserRegister[s];
+      expect(summe.zeilen).toBe(liste.length);
+      expect(summe.mitVerdikt + summe.blockiert + summe.nichtGespielt).toBe(liste.length);
+      // ② une REPONSE DE L'APP portee par une porte hors registre ne se pose
+      //    dans aucune cellule : elle doit donc etre NOMMEE dans la tete du
+      //    registre, avec sa porte, son fichier et sa ligne, et son nom doit
+      //    etre signe. Mesure du 13.10 : onze lignes (4 PASS, 7 FAIL) sur huit
+      //    portes. Le rouge dur serait injuste ici — il exigerait huit portes
+      //    neuves dans l'app pour une faute qui n'est pas la sienne — mais le
+      //    SILENCE serait pire : c'est la visibilite qui est exigee, et elle
+      //    se verifie, nom par nom.
+      const perdu = liste.filter((x) => x.stand === PASS || x.stand === FAIL);
+      for (const x of perdu) {
+        expect(x.name, "une réponse perdue sans sa porte").toBeTruthy();
+        expect(x.datei, `${x.name} : une réponse perdue sans son fichier`).toMatch(DATEI_MUSTER[s]);
+        expect(Number.isInteger(x.zeile) && x.zeile > 0, `${x.name} : une réponse perdue sans sa ligne`).toBe(true);
+        expect(gezeichnet.has(x.name), `${x.name} : une réponse de l'app sur une porte hors registre NON signée`).toBe(true);
+        const n = summe.namen.find((y) => y.name === x.name);
+        expect(n && n.mitVerdikt > 0, `${x.name} : la tête du registre ne dit pas qu'une réponse y a été jouée`).toBe(true);
+      }
+      expect(summe.mitVerdikt, `${s} : le compte des réponses perdues`).toBe(perdu.length);
+      // ③ un nom de porte nouveau : rouge jusqu'a sa signature.
+      const neu = [...new Set(liste.filter((x) => x.istName && !gezeichnet.has(x.name)).map((x) => x.name))];
+      expect(neu, `${s} : porte(s) hors registre non signée(s) : ${neu.join(" | ")}`).toEqual([]);
+      // ④ une valeur qui n'est pas un nom n'est jamais signee, et jamais verte.
+      for (const x of liste.filter((y) => !y.istName)) {
+        expect(gezeichnet.has(x.name), `une valeur qui n'est pas un nom de porte est signée : « ${x.name} »`).toBe(false);
+        expect(x.grund, `${x.datei}:${x.zeile} : « ${x.name} » sans le motif de son joueur`).toBeTruthy();
+      }
+      // Le reste des phrases (controle inconnu, empreinte perimee) reste rouge.
+      const andere = SPALTEN.verwaist[s].filter((v) => !/porte inconnue|ce n'est pas un nom de porte/.test(v));
+      expect(andere, `${s} : ${andere.slice(0, 6).join(" | ")}`).toEqual([]);
+    }
+  });
+
+  it("un refus du monde n'est pas un rouge de l'app : BLOCKED porte son motif, et sans motif il reste rouge", () => {
+    // Mesure du 13.10 sur le rejeu de K2 : des 13 343 cibles de controle que
+    // les preuves posent, 6 115 (45,8 %) ne sont PAS une reponse de l'app —
+    // 4 065 NICHT_SPIELBAR, 1 826 MONDE, 224 FEHLER (le banc a leve). Les
+    // compter en rouge accusait l'app de ce que le monde n'avait pas seme et
+    // noyait les vrais rouges : 901 rouges mesures contre 3 938 annonces.
+    for (const s of SEITEN) {
+      const zellen = SPALTEN.tore.flatMap((t) => KONTROLLEN.map((k) => ({ t, k, c: t.kontrollen[k][s] })));
+      const bloque = zellen.filter((x) => x.c.stand === BLOCKED);
+      expect(SPALTEN.summe[s].blockiert).toBe(bloque.length);
+      for (const x of bloque) {
+        // Un BLOCKED sans motif reste rouge : c'est la regle de l'audit M6, et
+        // elle vaut pour les deux registres.
+        expect(x.c.beweis && x.c.beweis.grund, `${x.t.porte} · ${x.k} · ${s} : un bloqué sans motif`).toBeTruthy();
+        expect(x.c.beweis.datei, `${x.t.porte} · ${x.k} · ${s} : un bloqué sans son fichier`).toMatch(DATEI_MUSTER[s]);
+      }
+      // Un vrai rouge ne se cache jamais derriere un bloque : une cellule
+      // rouge cite un statut, et ce statut n'est pas un motif de blocage.
+      for (const x of zellen.filter((y) => y.c.stand === FAIL).slice(0, 200)) {
+        expect(x.c.beweis, `${x.t.porte} · ${x.k} · ${s} : un rouge sans preuve`).toBeTruthy();
+      }
     }
   });
 
@@ -409,6 +484,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       if (zeilen === 0) {
         expect(SPALTEN.summe[s].pass, `${s} : un vert sans une seule ligne de preuve`).toBe(0);
         expect(SPALTEN.summe[s].fail).toBe(0);
+        expect(SPALTEN.summe[s].blockiert, `${s} : un bloqué sans une seule ligne de preuve`).toBe(0);
         expect(SPALTEN.summe[s].nichtGespielt).toBe(TORE.length * KONTROLLEN.length);
       }
       const offen = SPALTEN.tore.flatMap((t) => KONTROLLEN.map((k) => t.kontrollen[k][s])).filter((c) => c.stand === OFFEN);
