@@ -104,3 +104,33 @@ Sur l'arbre regenere avec cette regle, les 7 237 gestes des 86 fichiers :
 | occurrences qui gardent le gabarit, lacune nommee | 232 |
 
 Le banc est vert, 5 sur 5, et il a trouve en passant la fiche a l'accolade francaise.
+
+## 7. L'epreuve d'acceptation : `node --check` NE SUFFIT PAS
+
+Signale par la coordination adjointe le 13.10 et verifie par moi : une resolution de fusion peut laisser des identifiants NON DEFINIS sans qu'aucun marqueur subsiste, parce que le bloc qui les declare arrive par un cote et leurs usages par l'autre. **`node --check` ne voit que la syntaxe, pas une portee** : la faute ne rougirait qu'a l'execution, sur la famille `veraltet`, apres la pose.
+
+**L'epreuve est donc d'EXECUTER, et elle tient en trois commandes :**
+
+```
+node scripts/v10/lauf4/kontrollen.mjs          # le generateur doit rendre ses 15 fichiers
+node scripts/v10/lauf4/geste-schema.mjs        # zero faute de schema
+npx vitest run src/__tests__/lauf4/kontrollen-motif.test.js
+```
+
+Le banc ④ compte l'invariant sur la sortie EN MEMOIRE, donc il mord meme sans regeneration.
+
+**Mesure faite par moi sur la fusion reelle**, ma branche `234e803ee` dans `v2-socle b4ae7192c`, dans un arbre de travail jetable :
+
+| | |
+|---|---|
+| hunks marques dans `kontrollen.mjs` | 3 |
+| apres resolution « mon cote » sur les trois | 0 marqueur, 0 declaration perdue |
+| les cinq `const` de la famille STALE | presentes, et le `const c = f.cas;` du socle n'y est plus en double |
+| le generateur execute | rend ses 15 fichiers |
+| refus a motif VIDE dans la sortie fusionnee | **0** |
+| occurrences qui nomment la clef mesuree | 758 |
+| occurrences qui gardent le gabarit | 232 |
+| mes trois autres apports (`schirmFuer`, `ankerPruefen`, `basisFuer`, `objektLesen`) | sites d'appel presents |
+
+**La resolution a donc TROIS morceaux sur cette tete, et non quatre** : le bloc des cinq declarations tombe DANS un marqueur, et prendre mon cote suffit. L'avertissement reste juste comme loi, et c'est pourquoi l'epreuve ci-dessus est executee et non lue : sur une autre tete le meme bloc peut tomber hors marqueur, et alors rien ne le signalerait.
+
