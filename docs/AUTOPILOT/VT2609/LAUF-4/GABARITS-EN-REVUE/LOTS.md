@@ -11,7 +11,8 @@
 | Les 3 renvoyés de W21 à W23 : `zeitbefundRepository.abrechnungNachtragen`, `fahrgemeinschaftRepository.anlegen`, `lohnKlaerungRepository.anlegen` | S2 | branche lauf4-cet-gabarits-s2 29f7631e9 ; posés par CET au paquet 11 | FAITS, relus, posés |
 | W27 | S2 | branche lauf4-cet-gabarits-s2 8bf12e501 ; 3 posés par CET au paquet 12 | FAIT, relu ; 3 posés, 2 renvoyés (senden, archivMitBelegen), 1 écarté (monatArchivieren) |
 | W28 | S2 | branche lauf4-cet-gabarits-s2 06143ccc ; 1 posé par CET au paquet 13 | FAIT, relu ; 1 posé (kettenRepository.vorbereiten), 1 renvoyé (rueckRepository.erinnern) |
-| W29 | S2 (suivant de la file, décision de la coordination) | — | EN MAIN |
+| W29 | S2 | branche lauf4-cet-gabarits-s2 ed3c06689 ; 2 posés par CET au paquet 14 | FAIT, relu ; 2 posés, 1 renvoyé (entscheidungFesthalten) |
+| W30 et suivants | — | — | NON ATTRIBUÉS : S2 est libre et attend la décision de la coordination ; les six autres fenêtres attendent toujours Wilfrid |
 | W30 à W38, R1, R2, FAM | — | — | NON COMMENCÉS (attribués à S4 à S7, voir l'état des sessions) |
 
 ## État des SESSIONS

@@ -1,0 +1,17 @@
+{
+  "familie": "tor-unterkunftEntscheidungRepository-kandidatHinzufuegen",
+  "schirm": "unterkunft",
+  "braucht": ["daten"],
+  "toren": ["unterkunftEntscheidungRepository.kandidatHinzufuegen"],
+  "schritte": [
+    { "klick": "unterkunft.seg-entscheidung", "nav": true },
+    { "klick": "[data-anker=\"unterkunft-entscheidung.kandidat-neu\"] summary", "nav": true },
+    { "fuelle": "[data-anker=\"unterkunft-entscheidung.kandidat-neu\"] label:has-text(\"Mitarbeiter\") input", "wert": "${eingabe.daten.mitarbeiterName}" },
+    { "fuelle": "[data-anker=\"unterkunft-entscheidung.kandidat-neu\"] label:has-text(\"Baustelle\") input", "wert": "${eingabe.daten.baustelle}" },
+    { "fuelle": "[data-anker=\"unterkunft-entscheidung.kandidat-neu\"] label:has-text(\"von\") input", "wert": "${eingabe.daten.von}" },
+    { "fuelle": "[data-anker=\"unterkunft-entscheidung.kandidat-neu\"] label:has-text(\"bis\") input", "wert": "${eingabe.daten.bis}" },
+    { "fuelle": "[data-anker=\"unterkunft-entscheidung.kandidat-neu\"] label:has-text(\"Grund\") input", "wert": "${eingabe.daten.grund}" },
+    { "klick": "unterkunft-entscheidung.kandidat-neu.anlegen" }
+  ],
+  "anmerkung": "src/modules/unterkunft/components/UnterkunftBereich.jsx:297 (onglet data-anker=\"unterkunft.seg-entscheidung\") → src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:639-675 (<details data-anker=\"unterkunft-entscheidung.kandidat-neu\">, fermé par défaut, clic sur summary pour l'ouvrir) : formulaire .uke-angebot sans ancre propre par champ, scopé par le label exact (Mitarbeiter/Baustelle avec datalist de suggestions, von/bis en DatumFeld, Grund optionnel) → kandidatAnlegen() (:397-406) → unterkunftEntscheidungRepository.kandidatHinzufuegen(neu, akteur) où neu={mitarbeiterName,baustelle,von,bis,grund}. eingabe.daten.mitarbeiterId (\"m05\") et .quelle (\"hand\") ne sont PAS des champs du formulaire : mitarbeiterId est résolu par la porte depuis mitarbeiterName, quelle est le littéral que CE chemin pose toujours (par opposition aux candidats automatiques du Planungsassistent) — aucun pas ne les lit, braucht ne porte que 'daten' (chemins imbriqués cités en forme ${} pour que pruefeSchritte les vérifie, note de CET du 13.10)."
+}
