@@ -1589,6 +1589,10 @@ trois sautés expliquent exactement l'écart du total de la suite, passé de 9 �
 
 - Il porte sur **`d3e1828ec`** et sur rien d'autre. À la fin de la course, le socle avait déjà
   avancé : le socle était à `24c579ff1`, soit **29 commits** après la tête mesurée. Je ne relance pas.
+  Relevé une dernière fois au moment d'annoncer cette quittance : le socle est à `f9a194715`, soit
+  **47 commits** après la tête mesurée. La distance grandit, et c'est un fait, pas un verdict : un
+  EXIT 0 sur `d3e1828ec` reste vrai pour `d3e1828ec` et ne quittance pas `f9a194715`. Ce qui a bougé
+  depuis n'a pas été joué ici — je ne le déclare ni vert ni rouge.
 - Les **12 essais sautés** ne sont pas des essais verts : trois attendent K4, les neuf autres
   étaient déjà sautés aux quittances précédentes.
 - Et le vert d'un banc ne garantit pas que le banc **mesure** quelque chose. Les deux gardes
