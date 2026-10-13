@@ -365,7 +365,12 @@ export async function wiederholtPruefen(pruefung, { timeoutMs = 15000, taktMs = 
 export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker = null } = {}) {
   const kandidaten = [...new Set([].concat((leser && leser.voletAnker) || [], voletAnker || []).filter(Boolean))];
   if (!kandidaten.length) return { ok: true, grund: "aucun volet nommé" };
-  const schon = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs: 1200 });
+  // UN LECTEUR D'ABSENCE NE SE SONDE PAS PAR SON ANCRE : elle est justement
+  // censée manquer, et on conclurait « le volet ne s'est pas ouvert » pour une
+  // absence réussie. C'est le TÉMOIN qui dit que le sol est là.
+  const sonde = leser && leser.ohne !== undefined ? (leser.zeuge || null) : leser.anker;
+  if (!sonde) return { ok: true, grund: "lecture d'absence sans témoin : rien à ouvrir" };
+  const schon = await lesenPruefen(page, { anker: sonde }, { timeoutMs: 1200 });
   if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
   const versucht = [];
   for (const anker of kandidaten) {
@@ -381,13 +386,14 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
     const k = await klicken(page, anker, { timeoutMs: Math.min(timeoutMs, 4000) });
     versucht.push(`${anker} ${k.ok ? "cliqué" : k.grund}`);
     if (!k.ok) continue;
-    const danach = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs });
+    const danach = await lesenPruefen(page, { anker: sonde }, { timeoutMs });
     if (danach.ok) return { ok: true, grund: `volet ouvert par ${anker}` };
   }
-  return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${leser.anker} reste absent` };
+  return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${sonde} reste absent` };
 }
 
 export async function lesenPruefen(page, leser, opts = {}) {
+  if (leser && leser.ohne !== undefined) return ohnePruefen(page, leser, opts);
   return wiederholtPruefen(async () => {
     const r = await ankerLesen(page, leser.anker);
     const vis = r.elemente.filter((e) => e.sichtbar);
@@ -396,6 +402,63 @@ export async function lesenPruefen(page, leser, opts = {}) {
       ok: passend.length > 0, sel: r.sel, anzahl: r.anzahl, sichtbar: vis.length,
       gelesen: (passend[0] || vis[0] || r.elemente[0] || null),
     };
+  }, opts);
+}
+
+/**
+ * L'ABSENCE, LUE SANS SE MENTIR (mesure du 13.10 : sur les 955 lecteurs dont
+ * l'état attendu est une phrase, 362 demandent en réalité une ABSENCE, dont
+ * 275 fois « aucun avis de ce geste » sur la cloche). `lesenPruefen` exige
+ * au contraire qu'un élément COLLE : ces 362 lectures ne pouvaient pas
+ * passer, quoi qu'on fasse du vocabulaire des états. Ce n'était pas une
+ * question de mots, c'était une capacité qui manquait à cet exécuteur.
+ *
+ * TROIS FORMES, et la troisième est la seule qui serve vraiment :
+ *   { anker, ohne: true }                 l'ancre ne montre AUCUN élément visible
+ *   { anker, ohne: "<texte>" }            l'ancre est là, et aucun de ses
+ *   { anker, ohne: { enthaelt: "…" } }    éléments visibles ne porte ce texte
+ *
+ * ET LE PIÈGE, QUI EST TOUT LE SUJET : une absence est vraie sur une page
+ * vide, sur une page qui n'a pas chargé, sur un écran où l'on n'est jamais
+ * arrivé. Un vert ne vaut donc rien sans un TÉMOIN que le sol est là. Pour
+ * les deux formes avec un texte, le témoin est l'ancre elle-même : si elle
+ * est absente, la lecture est rendue NON CONCLUANTE (`ok: null`), jamais
+ * verte. Pour `ohne: true`, le témoin est nommé par le lecteur
+ * (`zeuge: "<ancre>"`) ; sans lui, c'est l'arrivée à l'écran qui sert de
+ * témoin, et la lecture le DIT, pour qu'on ne lise pas un vert plus fort
+ * qu'il n'est.
+ */
+export async function ohnePruefen(page, leser, opts = {}) {
+  const zeuge = leser.zeuge || null;
+  return wiederholtPruefen(async () => {
+    if (zeuge) {
+      const z = await ankerLesen(page, zeuge);
+      if (!z.elemente.some((e) => e.sichtbar)) {
+        return { ok: null, sel: z.sel, anzahl: 0, sichtbar: 0, gelesen: null,
+          grund: `témoin absent : ${zeuge} ne se voit pas, une absence sur un écran vide ne prouve rien` };
+      }
+    }
+    const r = await ankerLesen(page, leser.anker);
+    const vis = r.elemente.filter((e) => e.sichtbar);
+    const gemein = { sel: r.sel, anzahl: r.anzahl, sichtbar: vis.length };
+    if (leser.ohne === true) {
+      return { ...gemein, ok: vis.length === 0, gelesen: vis[0] || null,
+        grund: vis.length === 0
+          ? `aucun élément visible sous ${leser.anker} (témoin : ${zeuge || "l'arrivée à l'écran"})`
+          : `${vis.length} élément(s) visible(s) sous ${leser.anker}, alors que le lecteur en attend aucun` };
+    }
+    // UNE ABSENCE DANS QUELQUE CHOSE : il faut d'abord que ce quelque chose
+    // soit là. Sinon on rend non concluant, parce qu'un sol manquant est une
+    // autre faute que celle qu'on cherchait.
+    if (!vis.length) {
+      return { ...gemein, ok: null, gelesen: null,
+        grund: `${leser.anker} ne se voit pas : l'absence attendue ne se prouve pas sur un sol manquant` };
+    }
+    const traeger = vis.filter((e) => wertPasst(e, leser.ohne));
+    return { ...gemein, ok: traeger.length === 0, gelesen: traeger[0] || vis[0],
+      grund: traeger.length === 0
+        ? `${leser.anker} est là (${vis.length} élément(s) visible(s)) et aucun ne porte ${JSON.stringify(leser.ohne)}`
+        : `${leser.anker} porte ${JSON.stringify(leser.ohne)}, alors que le lecteur l'attend absent` };
   }, opts);
 }
 

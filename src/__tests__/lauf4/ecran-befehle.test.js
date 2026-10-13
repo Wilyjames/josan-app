@@ -27,7 +27,7 @@ import {
   mechanismusMessen, tabellenMessen, MECHANISMUS_DATEI,
 } from "../../../scripts/v10/lauf4/ecran/befehle.mjs";
 import { blindeSchritte, blindeLast, schreibt } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
-import { voletOeffnen, istAktAnker, ZUSTAND_WOERTER } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { voletOeffnen, istAktAnker, ZUSTAND_WOERTER, ohnePruefen, lesenPruefen, ankerSelektor } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { pruefeGesteAmSchirm, pruefeFenster } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { katalogLesen, rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -218,5 +218,91 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     const src = readFileSync(join(RACINE, MECHANISMUS_DATEI), "utf8");
     expect(src).toContain('data-anker="aufgabe-panel-status"');
     expect(src).not.toContain("erledigt, zu prüfen");
+  }, 120000);
+
+  it("⑪ et 362 de ces 955 ne demandaient pas un état du tout : elles demandaient une ABSENCE", () => {
+    // C'est la vraie cause, et elle était chez moi : `lesenPruefen` exige
+    // qu'un élément COLLE, donc « aucun avis de ce geste » ne pouvait pas
+    // passer, quoi qu'on fasse du vocabulaire. Il manquait une capacité.
+    const phrase = (z) => z != null && !ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()) && /\s/.test(String(z).trim());
+    const ABS = /^(aucun|aucune|kein|keine|pas de|rien|nichts|sans )/i;
+    const { gesten } = liesDrehbuch();
+    const duJuge = gesten.filter((g) => !(g.ecran && g.ecran.spielbar === false))
+      .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
+    expect(duJuge).toHaveLength(955);
+    const absences = duJuge.filter((z) => ABS.test(String(z).trim()));
+    expect(absences).toHaveLength(362);
+    expect(absences.filter((z) => String(z) === "aucun avis de ce geste")).toHaveLength(275);
+    // et personne n'utilise encore la clef `ohne` : le compte du juge est donc
+    // à zéro, et c'est honnête de le dire
+    expect(gesten.flatMap((g) => g.lesen || []).filter((l) => l.ohne !== undefined)).toEqual([]);
+  }, 120000);
+
+  it("⑫ les trois formes de l'absence, et le piège du sol manquant", async () => {
+    const page = async (anker) => {
+      const b = new FakeBrowser({ szenen: { "p-rolle-teamleiter": neueSzene({ anker }) } });
+      const ctx = await b.newContext({ storageState: fakeState("p-rolle-teamleiter") });
+      return await ctx.newPage();
+    };
+    const vite = { timeoutMs: 300, taktMs: 20 };
+
+    // forme 1 : l'ancre ne montre AUCUN élément visible
+    const vide = await page({ "verlauf.liste": [{ tag: "div", text: "rien" }] });
+    const a = await ohnePruefen(vide, { anker: "verlauf-zeile", ohne: true, zeuge: "verlauf.liste" }, vite);
+    expect(a.ok).toBe(true);
+    expect(a.grund).toMatch(/aucun élément visible sous verlauf-zeile \(témoin : verlauf\.liste\)/);
+
+    // ... et si elle en montre un, c'est rouge, avec le compte
+    const plein = await page({ "verlauf.liste": [{ tag: "div" }], "verlauf-zeile": [{ tag: "div", text: "x" }] });
+    const b = await ohnePruefen(plein, { anker: "verlauf-zeile", ohne: true, zeuge: "verlauf.liste" }, vite);
+    expect(b.ok).toBe(false);
+    expect(b.grund).toMatch(/1 élément\(s\) visible\(s\) sous verlauf-zeile, alors que le lecteur en attend aucun/);
+
+    // forme 2 et 3 : l'ancre est là, et aucun des siens ne porte ce texte.
+    // La cloche se nomme `glocke` dans le Drehbuch et `schale-glocke` dans
+    // l'app : c'est la table du LAUF 3 qui fait le pont, et le lecteur garde
+    // son nom (`ankerSelektor` résout, le geste n'a rien à réécrire).
+    expect(ankerSelektor("glocke")).toContain('[data-anker="schale-glocke"]');
+    const cloche = await page({ "schale-glocke": [{ tag: "div", text: "Vollbackup erstellt" }] });
+    expect((await ohnePruefen(cloche, { anker: "glocke", ohne: { enthaelt: "M10" } }, vite)).ok).toBe(true);
+    expect((await ohnePruefen(cloche, { anker: "glocke", ohne: { enthaelt: "Vollbackup" } }, vite)).ok).toBe(false);
+    expect((await ohnePruefen(cloche, { anker: "glocke", ohne: "Vollbackup erstellt" }, vite)).ok).toBe(false);
+
+    // LE PIÈGE, et c'est tout le sujet : une absence est vraie sur une page
+    // vide. Sans sol, la lecture est NON CONCLUANTE, jamais verte.
+    const nulle = await page({});
+    const c = await ohnePruefen(nulle, { anker: "glocke", ohne: { enthaelt: "M10" } }, vite);
+    expect(c.ok).toBe(null);
+    expect(c.grund).toMatch(/glocke ne se voit pas : l'absence attendue ne se prouve pas sur un sol manquant/);
+    const d = await ohnePruefen(nulle, { anker: "verlauf-zeile", ohne: true, zeuge: "verlauf.liste" }, vite);
+    expect(d.ok).toBe(null);
+    expect(d.grund).toMatch(/témoin absent : verlauf\.liste ne se voit pas, une absence sur un écran vide ne prouve rien/);
+
+    // `lesenPruefen` y mène tout seul : les appelants n'ont rien à savoir
+    expect((await lesenPruefen(cloche, { anker: "glocke", ohne: { enthaelt: "M10" } }, vite)).ok).toBe(true);
+
+    // et `voletOeffnen` ne sonde pas l'ancre d'un lecteur d'absence : elle est
+    // justement censée manquer, et on conclurait « le volet ne s'est pas
+    // ouvert » pour une absence réussie
+    const v = await voletOeffnen(vide, { anker: "verlauf-zeile", ohne: true, zeuge: "verlauf.liste", voletAnker: "df-volet-zeit" }, vite);
+    expect(v.ok).toBe(true);
+    expect(v.grund).toBe("le volet est déjà ouvert");
+    expect(vide.journal.some((j) => j.tat === "click")).toBe(false);
+  });
+
+  it("⑬ le juge refuse une absence et une présence demandées ensemble", () => {
+    const lecteur = (l) => ({ profil: "teamleiter", schirm: "todosall", ...l });
+    const f = pruefeGesteAmSchirm(geste({
+      tor: null, rezept: { schirm: "todosall" },
+      lesen: [lecteur({ anker: "glocke", ohne: true, wert: "x" })],
+    }), {});
+    expect(f.join(" | ")).toMatch(/lecteur 0 : ohne et wert ensemble se contredisent/);
+    // l'un ou l'autre passe
+    expect(pruefeGesteAmSchirm(geste({
+      tor: null, rezept: { schirm: "todosall" }, lesen: [lecteur({ anker: "glocke", ohne: true })],
+    }), {})).toEqual([]);
+    // et le juge compte les lectures d'absence sans témoin
+    const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
+    expect(r.ohneLesungen).toEqual({ lecteurs: 0, ohneZeuge: 0 });   // personne ne s'en sert encore
   }, 120000);
 });
