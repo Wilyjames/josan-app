@@ -58,7 +58,10 @@ describe("LAUF 4 · K15 · la fenêtre et le calendrier", () => {
     expect(FENSTER).toEqual({ j0: "2026-11-25", von: "2026-11-26", bis: "2026-12-16" });
     expect(semainesDeLaFenetre()).toEqual(["23.11-29.11.26", "30.11-06.12.26", "07.12-13.12.26", "14.12-20.12.26"]);
     const jours = joursDeLaFenetre();
-    expect(jours).toHaveLength(22);
+    // PLAN_TAG (13.10) : « vingt-deux » ne se recopie plus en littéral —
+    // dérivé de la fenêtre déjà affirmée ci-dessus (tageZwischen, même
+    // module), jamais une seconde arithmétique à côté de la vraie.
+    expect(jours).toHaveLength(tageZwischen(FENSTER.j0, FENSTER.bis) + 1);
     expect(jours[0]).toBe("2026-11-25");
     expect(jours.at(-1)).toBe("2026-12-16");
   });

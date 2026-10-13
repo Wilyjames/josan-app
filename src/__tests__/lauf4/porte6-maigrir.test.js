@@ -234,3 +234,37 @@ describe("porte6-maigrir · ④ construireMiseAJour est APPEND-ONLY au schéma d
     expect(neu.sorties).toEqual([{ quand: "2026-10-14", elements: [{ element: "tor:g", motif: "m", preuve_sortie: "p" }] }]);
   });
 });
+
+// ============================================================
+//  PLAN_TAG (13.10) — LE PLAFOND DU VRAI REGISTRE, pas un compte d'essai.
+//
+//  « 226 vers 222 par retrait de VIE » (Adjointe 2) : la liste signée ne
+//  grandit JAMAIS par ce tour-ci — seul `--ecrire` existe, et il ne fait
+//  que retirer (`restent` est un sous-ensemble de `liste.elemente`, jamais
+//  un sur-ensemble ; vérifié ci-dessus, describe « APPEND-ONLY »). Un
+//  élément NEUF n'entre que par la main d'un humain qui édite le fichier —
+//  et C'EST l'événement qui doit se voir.
+//
+//  Le plafond ci-dessous N'EST PAS un chiffre qu'on cache : c'est la
+//  dernière mesure légitime, posée dans le MÊME commit que le dernier
+//  `--ecrire` (M7, train 10, 222). Il DESCEND dans le même geste que
+//  chaque retrait futur — aucun effort de plus que ce que le tour fait déjà.
+//  Il ne doit JAMAIS avoir besoin de monter : si `summe.elemente` dépasse
+//  cette ligne, c'est qu'un ajout a eu lieu SANS passer par ce banc — exactement
+//  le cas qu'une nouvelle signature de Wilfrid devrait accompagner. Ce banc
+//  ne juge pas si une telle signature existe (il n'a pas de lecteur de
+//  signature datée dans ce schéma) ; il NOMME le fait et laisse la
+//  coordination juger, au lieu de laisser le dépassement passer en silence.
+// ============================================================
+describe("porte6-maigrir · le VRAI registre signé ne remonte jamais sans qu'on le voie", () => {
+  const PFAD_REEL = join(process.cwd(), "docs", "AUTOPILOT", "VT2609", "LAUF-4", "PORTE-6-AUSSCHLUSS-LISTE.json");
+
+  it("summe.elemente suit elemente.length, et reste sous le plafond du dernier --ecrire légitime", () => {
+    const liste = JSON.parse(readFileSync(PFAD_REEL, "utf8"));
+    expect(liste.elemente.length, "le compte écrit suit le tableau réel").toBe(liste.summe.elemente);
+    // 13.10, train 10 (M7) : 222. À RECALER VERS LE BAS dans le même commit
+    // qu'un prochain --ecrire qui retire encore ; jamais vers le haut sans
+    // en parler d'abord à la coordination.
+    expect(liste.summe.elemente, "la liste a grandi sans passer par porte6-maigrir --ecrire").toBeLessThanOrEqual(222);
+  });
+});
