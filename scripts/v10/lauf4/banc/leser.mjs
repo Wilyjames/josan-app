@@ -448,6 +448,21 @@ Object.assign(LESER, {
   // Vorschüsse retenus du magasin des Anträge) : ce que l'écran de la Lohn
   // montre sous « Abzüge ».
   async lohnauto(l, ctx) {
+    // ------------------------------------------------------------
+    //  UN ÉCRAN QUI TIENT PLUSIEURS VUES SE LIT PAR SON ANCRE (13.10.2026)
+    // ------------------------------------------------------------
+    //  Trouvé en instruisant les 32 entrées nulles de mes preuves : la plus
+    //  grosse famille cherchait les HEURES D'UN BÜROTAG dans le registre des
+    //  ABZÜGE, ce qui ne peut rien trouver. Le geste disait pourtant où
+    //  regarder : `schirm: "lohnauto"`, `anker: "lohn-buero-eintragen"`.
+    //  L'écran `lohnauto` tient plusieurs vues, et c'est l'ANCRE qui dit
+    //  laquelle ; ma réduction de nom gardait l'écran et jetait l'ancre.
+    //  Mesuré sur le Drehbuch du train 28 : 76 relectures emploient une ancre
+    //  `lohn-buero-*` sur `lohnauto`, et 35 de plus l'écrivent
+    //  « lohnauto › Büro », que ma réduction ramène aussi à `lohnauto`.
+    //  Même faute que mon lecteur `stamm` et que l'ensemble contraire de ce
+    //  lecteur-ci : lire la mauvaise forme est pire que ne pas lire.
+    if (/buero|bürotag|buerotag/i.test(String(l.anker || ""))) return LESER.buero(l, ctx);
     const z = zielVon(l, ctx);
     const monat = z.monat || String(z.datum).slice(0, 7);
     const ks = (await kraftstoffRepository.lohnabzuege(monat)).map((a) => ({ art: "kraftstoff", ...a }));

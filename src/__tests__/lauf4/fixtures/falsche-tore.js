@@ -128,6 +128,24 @@ const _lax = {
     return neu;
   },
 
+  /** CLOSED MONTH, LE CAS QUI COMPTE : elle lit l'HORLOGE AMBIANTE et non un
+   *  champ de date du geste, comme le font les portes réelles mesurées
+   *  (`fuhrparkRepository.panneMelden`, `bueroRepository.konditionSetzen` via
+   *  `heuteIso()` / `laufenderMonat()`). Elle est JUSTE : elle refuse quand le
+   *  mois courant est clos. Son seul rôle est de prouver que le banc l'appelle
+   *  à l'horloge du GESTE : appelée à une horloge avancée d'un mois, elle
+   *  écrira légitimement, parce qu'on l'interroge sur un mois jamais clos — et
+   *  c'est le faux verdict que mon banc fabriquait. */
+  async nachUmgebungsUhr(a) {
+    const jetztMonat = new Date().toISOString().slice(0, 7);
+    if (await abschlussRepository.istGeschlossen(jetztMonat))
+      throw new Error(`Monat ${jetztMonat} ist abgeschlossen — keine Meldung mehr (zuerst den Monat wieder öffnen)`);
+    const alt = await liste();
+    const neu = satz(a);
+    await sSet(ESSAI_KEY, [...alt, neu]);
+    return neu;
+  },
+
   /** MISSING REASON : le motif est reçu, jamais exigé. */
   async ohneGrund(a) {
     const alt = await liste();

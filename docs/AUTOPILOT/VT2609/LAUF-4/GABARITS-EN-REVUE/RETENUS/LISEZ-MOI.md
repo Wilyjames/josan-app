@@ -21,6 +21,7 @@ finale ou écartée, avec ce motif au registre — et non un trou à combler.
 | `tor-notationRepository-regelnZuruecksetzen.json` | CET | remet les règles de notation de toute la maison au standard |
 | `tor-dateienRepository-baustelleArchivieren.json` | S2 (W26) | supprime une Baustelle partout, toutes les semaines |
 | `tor-dokumentationRepository-monatArchivieren.json` | S2 (W27) | clique « Monat schließen » : CLÔTURE un mois |
+| `tor-wirtschaftRegelnRepository-zuruecksetzen.json` | S2 (W35) | écrase les QUATRE seuils de rentabilité de toute la maison par le standard ; l’app dit elle-même que l’écrasement est définitif et que l’ancien état n’est plus que dans le Verlauf |
 
 À régler avant d'être joué : `monatArchivieren` clôt le mois **de l'écran**, pas `eingabe.monat` (le
 Lohn-Monat ne se déplace que par flèches, LohnBereich). Les portes `*.mitarbeiterEntfernt` (Austritt

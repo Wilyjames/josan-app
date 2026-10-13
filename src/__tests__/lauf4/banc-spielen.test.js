@@ -572,3 +572,90 @@ describe("LAUF 4 · banc · l'homme que le geste désigne", () => {
     expect(r.monde).toMatch(/aucun Mitarbeiter désigné/);
   });
 });
+
+// ------------------------------------------------------------
+//  UN ÉCRAN QUI TIENT PLUSIEURS VUES SE LIT PAR SON ANCRE (13.10.2026)
+// ------------------------------------------------------------
+//  Trouvé en instruisant les 32 entrées nulles de mes preuves : la plus grosse
+//  famille cherchait les HEURES D'UN BÜROTAG dans le registre des ABZÜGE. Le
+//  geste disait pourtant où regarder — `schirm: "lohnauto"`,
+//  `anker: "lohn-buero-eintragen"` — et ma réduction de nom gardait l'écran en
+//  jetant l'ancre. 76 relectures emploient une ancre `lohn-buero-*` sur
+//  `lohnauto`, et 35 de plus l'écrivent « lohnauto › Büro ».
+describe("LAUF 4 · banc · l'ancre dit quelle vue d'un écran lire", () => {
+  const ctx = { tag: "2026-11-26", akteur: { profil: "lohn", konto: "p-rolle-lohn" }, geste: { eingabe: {} } };
+
+  it("① une ancre Büro mène au registre du Büro, pas à celui des Abzüge", async () => {
+    const { LESER } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    const r = await LESER.lohnauto({ profil: "lohn", schirm: "lohnauto",
+      anker: "lohn-buero-eintragen", wert: "08:00-12:00", ref: { maId: "m01", datum: "2026-11-26" } }, ctx);
+    // Le motif NOMME le registre consulté : c'est lui qui prouve le routage.
+    expect(r.motif || "").not.toMatch(/registre des Abzüge/);
+    if (!r.gefunden) expect(r.motif).toMatch(/Büro/);
+  });
+
+  it("② une ancre d'Abzüge lit bien les Abzüge", async () => {
+    const { LESER } = await import("../../../scripts/v10/lauf4/banc/leser.mjs");
+    const r = await LESER.lohnauto({ profil: "lohn", schirm: "lohnauto",
+      anker: "lohn-abzuege-vorschuss", wert: "300,00 €", ref: { maId: "m01", monat: "2026-11" } }, ctx);
+    if (!r.gefunden) expect(r.motif).toMatch(/registre des Abzüge/);
+  });
+});
+
+// ------------------------------------------------------------
+//  LA RÉPONSE DU BUREAU : TROIS ARGUMENTS, PAS UN OBJET (13.10.2026)
+// ------------------------------------------------------------
+//  Troisième défaut de mes instruments cette nuit, et l'app est innocente dans
+//  les trois cas. `dispoSenden(konvId, msg, { drole, … })` prend TROIS
+//  arguments et son troisième est DÉSTRUCTURÉ, donc ma lecture de signature
+//  déclinait et le dernier repli passait un seul objet fusionné : `konvId`
+//  devenait l'objet entier, `drole` restait undefined, et la porte tombait sur
+//  la matrice du plan en rendant `keinRecht` — un refus qui ne parlait ni de la
+//  Lohn ni de l'Abteilung.
+//
+//  Ces témoins suivent la chaîne que M7 a prouvée, avec des fonctions pures :
+//  l'identifiant que l'adaptateur bâtit doit être RECONNU comme fil
+//  d'Abteilung, et le droit doit s'y lire.
+describe("LAUF 4 · banc · la réponse du bureau au Mitarbeiter", () => {
+  const ctxLohn = () => ({ tag: "2026-12-16", geste: { id: "essai" },
+    akteur: { profil: "lohn", konto: "p-rolle-lohn", name: "VT2609 Lohn · Sabine Krug", drole: "lohn" } });
+
+  it("① l'adaptateur passe TROIS arguments, et le troisième porte le rôle", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("chatRepository.dispoSenden",
+      { faden: "Abteilung Lohnbuchhaltung, fil de Jonas Weber (M01)", text: "Ja: 300,00 € verrechnet." }, ctxLohn());
+    expect(r.modus).toBe("adaptateur");
+    expect(r.args).toHaveLength(3);
+    expect(typeof r.args[0]).toBe("string");
+    expect(r.args[2]).toMatchObject({ drole: "lohn" });
+  });
+
+  it("② l'identifiant bâti est RECONNU comme fil d'Abteilung, et le droit s'y lit", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const { istAbteilungFaden, abteilungAusKonvId, darfAbteilungChat } = await import("../../modules/chat/logic.js");
+    const r = await argumenteBauen("chatRepository.dispoSenden",
+      { faden: "Abteilung Lohnbuchhaltung, fil de Jonas Weber (M01)", text: "essai" }, ctxLohn());
+    const konvId = r.args[0];
+    // LE POINT : un objet fusionné échouait ici, parce que ce sont des tests de
+    // PRÉFIXE sur une chaîne.
+    expect(istAbteilungFaden(konvId)).toBe(true);
+    expect(abteilungAusKonvId(konvId)).toMatchObject({ abteilungId: "lohn" });
+    // Et le droit que la porte lira est accordé : la règle du 12.09 tient.
+    expect(darfAbteilungChat("lohn", "lohn")).toBe(true);
+  });
+
+  it("③ l'Abteilung vient du fil quand il la nomme, du rôle sinon", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const ctxEl = { ...ctxLohn(), akteur: { profil: "einsatzleiter", konto: "p-rolle-el", name: "VT2609 Einsatzleitung · Marek Wolf", drole: "einsatzleiter" } };
+    // Le fil ne nomme que l'homme et le libellé « Einsatzleitung ».
+    const r = await argumenteBauen("chatRepository.dispoSenden", { faden: "Tobias Reim · Einsatzleitung", text: "essai" }, ctxEl);
+    expect(r.objekt.abteilung).toBe("einsatzleitung");
+    expect(r.objekt.person).toMatch(/Tobias Reim/);
+  });
+
+  it("④ un fil qui ne nomme personne est injouable, et le DIT", async () => {
+    const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
+    const r = await argumenteBauen("chatRepository.dispoSenden", { faden: "un fil sans personne", text: "essai" }, ctxLohn());
+    expect(r.unspielbar).toMatch(/ne nomme aucun homme connu/);
+  });
+});

@@ -326,10 +326,31 @@ export const PRUEFER = {
       return r("CLOSED MONTH", NS, s.text, `le mois ${monat} ne se clôt pas au banc : ${zu.abschluss.motif}`);
     }
     const geschlossen = await zustandNehmen();
+    // ------------------------------------------------------------
+    //  LA PORTE S'APPELLE À L'HORLOGE DU GESTE (13.10.2026)
+    // ------------------------------------------------------------
+    //  Faux verdicts de MON banc, tranchés par l'exécution chez M7 et vérifiés
+    //  ici. J'avançais l'horloge au mois SUIVANT pour pouvoir ÉCRIRE la
+    //  clôture, puis j'appelais la porte sans l'avoir restaurée, et je ne la
+    //  remettais à l'heure du geste qu'APRÈS l'appel.
+    //
+    //  Or les portes mesurées lisent l'horloge AMBIANTE (`heuteIso()`,
+    //  `laufenderMonat()`) et non un champ de date du geste. Appelée à
+    //  l'horloge avancée, une telle porte est interrogée sur un mois QUI N'A
+    //  JAMAIS ÉTÉ CLOS, et son lecteur de verrou répond honnêtement : il
+    //  n'avait jamais menti. Deux portes le prouvent dans les deux sens
+    //  (`fuhrparkRepository.panneMelden`, `bueroRepository.konditionSetzen`) :
+    //  à l'horloge du geste chacune REFUSE avec le motif exact de l'oracle, à
+    //  l'horloge avancée chacune écrit à tort.
+    //
+    //  LA RAISON DE FOND, pour ne pas la reperdre : avancer l'horloge sert à
+    //  ÉCRIRE la clôture, pas à JOUER le geste. Une porte qui lit l'horloge
+    //  ambiante doit être appelée à l'horloge de son geste, puisque c'est de
+    //  SON mois que le verrou doit parler.
+    vi.setSystemTime(new Date(k.geste.uhr));
     const h = await rufen(k.tor, k.akteur, k.built);
     const nach = await zustandNehmen();
     const ab = abweichung(geschlossen, nach, { mitMeldungen: false });
-    vi.setSystemTime(new Date(k.geste.uhr));
     await zustandSetzen(k.vor);
     const mesure = { monat, buero: zu.buero.ergebnis, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
     if (s.code === "M2") {
