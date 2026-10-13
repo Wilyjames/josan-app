@@ -1600,3 +1600,74 @@ trois sautés expliquent exactement l'écart du total de la suite, passé de 9 �
   rien, dont l'un en ignorant son propre fichier. Un vert se lit avec le nombre d'essais qui ont
   tourné, jamais seul — c'est la raison pour laquelle je compte fichiers **et** essais depuis la
   §27.
+
+## 39. Le hash servi a changé en production : mesuré sans relancer, et il ne touche rien
+
+L'adjointe 2 m'a prévenue d'un déploiement et a posé une condition, pas une affirmation :
+**« si une partie de ta suite mesure contre la production, le hash servi a changé :
+`index-DCb53e2L` → `index-Cgvdd2QC` »**. Un « si » est une question mesurable, et celle-là se
+mesure sans une seule seconde de suite — par lecture, pas par course. Voici la mesure.
+
+### La mesure, en trois recherches
+
+| Question | Mesure | Résultat |
+| --- | --- | --- |
+| Le hash servi est-il figé quelque part ? | `grep -rn "DCb53e2L\|Cgvdd2QC"` sur tout le dépôt hors `.git` | **0 occurrence** |
+| Combien de noms de paquet hachés dans le code source ? | `grep -rn "index-[A-Za-z0-9_-]{8}"` sur `src` + `scripts` | **155 occurrences** |
+| Lesquelles sont des affirmations, lesquelles des souvenirs ? | tri commentaire / code, occurrence par occurrence | **126 en commentaire, 29 en code** |
+
+Et les 29 occurrences en code, lues une par une, sont **toutes des hashs inventés ou locaux** :
+`CkM0vqUb`, `ZZZZZZZZ`, `Ck7wLFGv`, `D5j_lkT-`, `B5qs7fIN`, `AltAlt01` / `NeuNeu02`,
+`Neu7aBcD` / `CHFQuPkj`, `DhlQMt9P`, `Bc8aVToH`, `index-DOUBLURE`. Aucune n'est le hash servi.
+
+**Donc : le changement de hash en production ne peut rougir aucun banc de ma suite.** Ce n'est pas
+une prévision, c'est une absence mesurée — on ne casse pas une valeur qui n'est inscrite nulle part.
+
+### Pourquoi ma suite ne mesure pas « contre la production »
+
+Mieux que « elle ne la touche pas » : à trois endroits au moins, elle mesure **qu'on ne la touche
+jamais**. L'hôte de production y est présent comme un interdit à vérifier, pas comme une cible :
+
+- `agenten-11-09-rezept-pruefungsschein-funktion.test.js:560` —
+  `expect(REZEPT, "jamais la production").not.toContain("josan-cockpit.de")`
+- `lauf4/ecran-kopie.test.js:56` — `expect(hostErlaubt("josan-cockpit.de")).toBe(false)`
+- `lauf4/ecran-verbot.test.js:27` — `basisAnfrage(…, "https://josan-cockpit.de", …)` doit **jeter**
+
+Une suite dont l'hôte de production n'apparaît que du côté des refus est une suite qu'un
+déploiement ne déplace pas. C'est la raison de fond du résultat ci-dessus, pas une chance.
+
+### La loi : un hash en commentaire est une provenance, un hash dans une assertion est une dette
+
+Les 126 occurrences en commentaire datent des faits — « MESURÉ EN PRODUCTION le 20.08
+(chunk `index-B2n9kXbV.js`) ». Elles ne peuvent pas rougir : elles disent **où et quand** une mesure
+a été prise, ce qui est exactement la consigne des affirmations datées appliquée au code source.
+
+Les hashs en code, eux, seraient une dette **s'ils étaient le hash réel** : il faudrait les
+réécrire à chaque déploiement, et entre deux réécritures le banc mesurerait le passé en prétendant
+mesurer le présent. Le dépôt a évité ça sans que personne l'écrive comme règle, et le meilleur
+exemple est `v10.be-tl-ln-anfordern.test.js` : il mesure précisément l'écart « le paquet exécuté
+par la page diffère du paquet construit » — le mécanisme le plus dépendant des hashs qui soit — et
+il le mesure avec `AltAlt01` et `NeuNeu02`, deux noms qui n'existeront jamais en production.
+**Un banc qui éprouve un mécanisme de hash avec des hashs inventés survit à tous les déploiements ;
+le même banc figé sur le hash servi se paie à chaque déploiement.** À écrire comme règle.
+
+### Ce que je n'ai pas mesuré, et qui n'est donc pas de moi
+
+Le déploiement lui-même — commit `9c1ac9405`, les deux mondes sur `index-Cgvdd2QC.js`, banc témoin
+6/6 vert, vérification post-déploiement à 06:42:52Z au-delà du délai du service worker — est la
+mesure de **l'adjointe 2**, rapportée ici, pas rejouée par moi. Je l'inscris sous son nom. Ce que je
+quittance de cette affaire est une seule chose, et elle est entièrement de mon côté : **le hash
+servi n'est inscrit nulle part dans la suite.**
+
+### Le prochain point de mesure est nommé, pour la première fois
+
+Dix-sept quittances ont été déclenchées par un signal : une tête annoncée, un rouge à imputer, un
+doute. La dix-huitième a une **condition**, posée par l'adjointe 2 et que je signe : **quand K4 aura
+rendu son générateur et sa sortie, et quand K2 aura rejoué le banc.** Sa raison est une mesure, pas
+un confort : le socle prend un train toutes les dix minutes, j'ai relevé 29 commits d'écart à la fin
+de ma course et 47 vingt minutes plus tard, et une course coûte 935,76 s — **une quittance par train
+serait périmée avant d'être écrite.** Mesurer sur demande à un point stable vaut mieux que mesurer
+souvent ; et le dire d'avance vaut mieux que l'expliquer après.
+
+En attendant ce point, je ne relance pas, et les trois sautés de `kontrollen-motif` restent la
+mesure de ce qui manque : le banc attend K4 sans rougir, et personne ne l'a supprimé ni neutralisé.
