@@ -595,6 +595,9 @@ try {
             : voileApres.ouvert ? `COUVERTE : elle est bien dans le DOM, mais un voile modal est ouvert (${voileApres.quoi}) et il intercepte les clics. La cause est le voile, pas l ancre.`
             : "presente dans le DOM, mais le clic n a pas pris (ni voile ouvert : autre cause)" });
       }
+      // Le dernier pas REELLEMENT joue : c est lui que la regle juge.
+      const joues = pas.filter((x) => x.fait);
+      const dernierClique = joues.length ? (joues[joues.length - 1].descendu_vers || joues[joues.length - 1].anker) : null;
       const apres = await etatDeLHote(page);
       const apresSiennes = propres.length ? await siennes(page, propres) : [];
       const nouvelles = apresSiennes.filter((a) => !avantSiennes.includes(a));
@@ -603,13 +606,41 @@ try {
       const aGrandi = apres.ancres > avant.ancres + 1 || apres.elements > avant.elements + 3;
       const aLui = propres.length ? nouvelles.length > 0 : aGrandi;
 
-      // FORME 2 — LA NAVIGATION EST L'OUVERTURE. Une ancre `<vue>.tor` NAÎT avec
-      // la vue : quand l arrivee porte l ancre du panneau, le changement d adresse
-      // n est pas un echec, c est le geste d ouverture lui-meme. Ma version
-      // precedente classait cela « a NAVIGUE au lieu d ouvrir » et perdait trois
-      // preuves. Mais la condition se mesure : navigue SANS son ancre reste un
-      // echec, et il se nomme.
-      const forme = aLui ? (aNavigue ? "OUVERT_PAR_NAVIGATION" : "OUVERT_PAR_LE_PAS")
+      // FORME 2 — LA FORME COMPTE LE GESTE, JAMAIS SON EFFET.
+      //
+      // Décision de la coordination, et le cas qui l'a révélée est le mien :
+      // j'avais corrigé `datencenter-fiche` en « un PAS, non une navigation »,
+      // l'instrument de l'autre fenêtre l'avait classé OUVERT_PAR_NAVIGATION,
+      // et les DEUX lectures étaient vraies — le geste est un clic, et l'adresse
+      // change. Ce n'était l'erreur de personne : c'était une RÈGLE MANQUANTE.
+      //
+      // La règle : le geste est reproductible, l'adresse en découle. Donc un
+      // clic qui change l'adresse est OUVERT_PAR_LE_PAS, avec `adresse_changee`
+      // porté sur la ligne ; et OUVERT_PAR_NAVIGATION est RÉSERVÉ aux portes
+      // dont le GESTE EST un acte de navigation — entrée de menu, onglet,
+      // adresse tapée. Deux instruments honnêtes ne doivent plus rendre deux
+      // formes pour une même observation.
+      //
+      // « Le geste est un acte de navigation » se MESURE sur l'élément, pas sur
+      // son nom : une entrée de menu porte `data-view` ou vit dans la coque de
+      // navigation, un onglet porte `role="tab"`, un lien porte `href`.
+      const acteDeNavigation = dernierClique ? await page.evaluate((a) => {
+        const e = document.querySelector(`[data-anker="${a.replace(/"/g, '\\"')}"]`);
+        if (!e) return { oui: false, pourquoi: "l element n est plus la pour etre juge" };
+        if (e.hasAttribute("data-view") || e.closest("[data-view]")) return { oui: true, pourquoi: "c est une entree de menu (data-view)" };
+        if (e.getAttribute("role") === "tab" || e.closest("[role=tab]")) return { oui: true, pourquoi: "c est un onglet (role=tab)" };
+        if (e.closest("nav.side-nav")) return { oui: true, pourquoi: "il vit dans la coque de navigation (nav.side-nav)" };
+        const a2 = e.closest("a[href]");
+        if (a2 && !/^#?$/.test(a2.getAttribute("href") || "")) return { oui: true, pourquoi: "c est un lien (a[href])" };
+        return { oui: false, pourquoi: "ni entree de menu, ni onglet, ni lien : c est un geste ordinaire" };
+      }, dernierClique).catch(() => ({ oui: false, pourquoi: "non mesurable" })) : { oui: false, pourquoi: "aucun pas n a ete joue" };
+      // ET L'ARRIVÉE SUR L'HÔTE N'EST PAS LE GESTE JUGÉ. Les 42 lignes arrivent
+      // par adresse : compter cette arrivée comme « le geste » ferait de toute
+      // ligne une navigation et tuerait la distinction. Quand ses ancres sont
+      // là sans qu'aucun pas n'ait pris, la forme est OUVERTE_A_L_ARRIVEE —
+      // c'est ce que dit le protocole : panneau monté sans condition.
+      const forme = aLui
+        ? (!dernierClique ? "OUVERTE_A_L_ARRIVEE" : acteDeNavigation.oui ? "OUVERT_PAR_NAVIGATION" : "OUVERT_PAR_LE_PAS")
         : aNavigue ? "A_NAVIGUE_SANS_LUI" : "RIEN";
       const ouvert = aLui;
 
@@ -622,11 +653,14 @@ try {
         // prouve l ouverture. Une absence attendue n est pas un defaut.
         pas_encore_nees: propres.filter((a) => !avantSiennes.includes(a)),
         adresse: aNavigue ? `${avant.chemin} → ${apres.chemin}` : avant.chemin,
+        adresse_changee: aNavigue,
+        geste_juge: dernierClique,
+        acte_de_navigation: acteDeNavigation,
         voile: { avant_d_arriver: voileAvant, a_l_arrivee: voileALArrivee.ouvert ? voileALArrivee.quoi : null },
         critere: propres.length ? "une ancre PROPRE du panneau (nommee par le registre) apparait" : "AUCUNE ancre propre au registre : critere faible, le DOM grandit",
         forme,
-        verdict: forme === "OUVERT_PAR_NAVIGATION" ? `OUVERT par NAVIGATION : ${avant.chemin} → ${apres.chemin}, et l arrivee porte ${nouvelles.join(", ")}`
-          : forme === "OUVERT_PAR_LE_PAS" ? `OUVERT par le pas : ${nouvelles.join(", ") || "le DOM a grandi"}`
+        verdict: forme === "OUVERT_PAR_NAVIGATION" ? `OUVERT par NAVIGATION : le GESTE lui-meme est un acte de navigation (${acteDeNavigation.pourquoi})${aNavigue ? `, ${avant.chemin} → ${apres.chemin}` : ""}, et l arrivee porte ${nouvelles.join(", ")}`
+          : forme === "OUVERT_PAR_LE_PAS" ? `OUVERT par le pas : ${nouvelles.join(", ") || "le DOM a grandi"}${aNavigue ? ` — et l adresse a change (${avant.chemin} → ${apres.chemin}), ce qui est un EFFET du geste et non sa nature (${acteDeNavigation.pourquoi})` : ""}`
           : forme === "A_NAVIGUE_SANS_LUI" ? `a NAVIGUE (${avant.chemin} → ${apres.chemin}) mais l arrivee ne porte AUCUNE de ses ancres : ce n est pas lui`
           : "rien de lui n est apparu",
       });
