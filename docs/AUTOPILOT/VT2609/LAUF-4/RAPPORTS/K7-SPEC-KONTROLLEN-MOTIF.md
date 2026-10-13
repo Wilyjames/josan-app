@@ -24,10 +24,16 @@ Ma premiere version de cette regle mettait le motif a `null` quand la clef ne se
 
 ## 2. Les deux semantiques, mesurees, parce qu'elles expliquent tout le va-et-vient
 
-| `motifPasst("Kollision: {key}", "Kollision: state:material")` | ou |
-|---|---|
-| `false` | `banc/ergebnis.mjs:96` sur l'arbre de ce lot : un simple `includes` |
-| `true` | `banc/ergebnis.mjs:135-147` au socle : l'accolade devient un joker `[\s\S]*?` |
+**LA TETE DE CHAQUE MESURE EST NOMMEE, parce que la reponse en depend.** K4 integrera cette regle sur un arbre ou le gabarit PASSE : s'il lit « impossible » sans la tete, il croira a un defaut qui n'existe pas chez lui.
+
+| `motifPasst("Kollision: {key}", "Kollision: state:material")` | tete | ou |
+|---|---|---|
+| **false** | `lauf4-k7-woche3` a `0f3701767` | `banc/ergebnis.mjs:96` : un simple `includes`, sans joker |
+| **true** | `v2-socle` a `ab3ce97d6` | l'accolade devient un joker `[\s\S]*?` |
+
+La coordination a repris la mesure sur quatre branches en EXECUTANT la fonction : le gabarit passe au socle, chez K4 et chez K11, et ne passe QUE chez ce lot. **Donc « 474 attendus impossibles » etait vrai ici et faux ailleurs**, et la regle vaut comme resserrement partout.
+
+**ET IL NE FAUT PAS LIRE CETTE FONCTION, IL FAUT L'APPELER.** Au socle, `motifPasst` ne fait plus que TROIS lignes (`banc/ergebnis.mjs:186-188`) et DELEGUE a `motifVergleich` (`:207`) : la semantique a demenage derriere un appel, et un grep de son corps ne voit plus rien. Une garde derriere un alias est invisible, et c'est ce qui a fait circuler puis rectifier deux fois la meme question en une matinee. C'est pourquoi le banc livre avec cette spec IMPORTE la fonction reelle et l'interroge au lieu de recopier sa regle.
 
 Au socle, le gabarit est donc **satisfiable ET discriminant** (il refuse « Zugriff verweigert »). Nommer la clef mesuree n'est pas la reparation d'un attendu casse : c'est un **RESSERREMENT**, du joker au strict, qui prouve en plus que la porte ecrit la bonne clef. Le banc livre avec cette spec INTERROGE le juge au lieu de recopier sa regle, pour qu'il ne rougisse pas le jour ou la maison change de semantique.
 
@@ -104,3 +110,55 @@ Sur l'arbre regenere avec cette regle, les 7 237 gestes des 86 fichiers :
 | occurrences qui gardent le gabarit, lacune nommee | 232 |
 
 Le banc est vert, 5 sur 5, et il a trouve en passant la fiche a l'accolade francaise.
+
+## 7. L'epreuve d'acceptation : `node --check` NE SUFFIT PAS
+
+Signale par la coordination adjointe le 13.10 et verifie par moi : une resolution de fusion peut laisser des identifiants NON DEFINIS sans qu'aucun marqueur subsiste, parce que le bloc qui les declare arrive par un cote et leurs usages par l'autre. **`node --check` ne voit que la syntaxe, pas une portee** : la faute ne rougirait qu'a l'execution, sur la famille `veraltet`, apres la pose.
+
+**L'epreuve est donc d'EXECUTER, et elle tient en trois commandes :**
+
+```
+node scripts/v10/lauf4/kontrollen.mjs          # le generateur doit rendre ses 15 fichiers
+node scripts/v10/lauf4/geste-schema.mjs        # zero faute de schema
+npx vitest run src/__tests__/lauf4/kontrollen-motif.test.js
+```
+
+Le banc ④ compte l'invariant sur la sortie EN MEMOIRE, donc il mord meme sans regeneration.
+
+**Mesure faite par moi sur la fusion reelle**, ma branche `234e803ee` dans `v2-socle b4ae7192c`, dans un arbre de travail jetable :
+
+| | |
+|---|---|
+| hunks marques dans `kontrollen.mjs` | 3 |
+| apres resolution « mon cote » sur les trois | 0 marqueur, 0 declaration perdue |
+| les cinq `const` de la famille STALE | presentes, et le `const c = f.cas;` du socle n'y est plus en double |
+| le generateur execute | rend ses 15 fichiers |
+| refus a motif VIDE dans la sortie fusionnee | **0** |
+| occurrences qui nomment la clef mesuree | 758 |
+| occurrences qui gardent le gabarit | 232 |
+| mes trois autres apports (`schirmFuer`, `ankerPruefen`, `basisFuer`, `objektLesen`) | sites d'appel presents |
+
+**La resolution a donc TROIS morceaux sur cette tete, et non quatre** : le bloc des cinq declarations tombe DANS un marqueur, et prendre mon cote suffit. L'avertissement reste juste comme loi, et c'est pourquoi l'epreuve ci-dessus est executee et non lue : sur une autre tete le meme bloc peut tomber hors marqueur, et alors rien ne le signalerait.
+
+## 8. Le regime de propriete, et ce que ce lot a retire de sa branche
+
+Le 13.10, la coordination fait de K4 le proprietaire unique de `scripts/v10/lauf4/kontrollen.mjs`, garde cote socle et resolu au train par `checkout --ours`. Un edit de ce lot sur ce fichier ne serait donc jamais pose, et entretiendrait un conflit a chaque train sans rien changer au socle.
+
+**Ce lot a donc RETIRE ses edits de generateur de sa branche**, en remettant le fichier a l'etat de sa base `931630055` : sa branche ne porte plus aucune modification de cette main sur ce fichier, la fusion prend le cote du socle sans rien resoudre, et c'est mesure (`git merge-tree --write-tree` rend un arbre et sort a zero contre `5ff2ca364`). La regle voyage par cette spec et par le patch.
+
+**Le banc voyage avec la spec, et il le dit.** `src/__tests__/lauf4/kontrollen-motif.test.js` LIT le generateur au lieu de l'exiger : ses tests ②, ③ et ⑤, qui portent sur la regle, s'executent la ou la regle est posee et se declarent SAUTES la ou elle ne l'est pas. Ses tests ① (un attendu vide accepte tout) et ④ (l'invariant sur la sortie en memoire) valent des deux cotes et restent actifs. Chez le livreur, aujourd'hui : 2 passes, 3 sautes. Chez K4, apres le patch : 5 sur 5. Un banc qui rougirait chez son livreur serait un banc qu'on desactive ; un banc qui se tait chez son destinataire serait un banc inutile.
+
+## 9. La verification que seul ce lot pouvait faire : la restauration n'a defait QUE cette regle
+
+Demandee deux fois par la coordination adjointe. Faite par LECTURE DES CORPS et non par presence des symboles, contre `v2-socle 5ff2ca364` :
+
+| apport | ligne au socle | etat |
+|---|---|---|
+| `objektLesen` (l'adresse d'ecran du lecteur, la prose sous `ort`) | 388 a 393 | identique a ma version |
+| le bloc `rezept` (ancre verifiee contre le code, `ankerVorschlag`, provenance citee) | 340 a 354 | identique |
+| la precedence « LA FICHE D'ABORD » pour `eingabe.basis` | 365 a 371 | identique |
+| `torort.mjs`, `basis-tabelle.mjs`, `code-anker.mjs` | | presents, et les deux derniers AMELIORES par le socle (chemin en slashes) |
+| **la phrase de collision** | | **absente** |
+
+**La restauration du train 27 n'a donc defait que la phrase de collision.** Rien d'autre de ce travail n'a ete perdu, et les deux ameliorations du socle sur mes modules ont ete reprises dans ma branche pour qu'une fusion de ma main ne les annule pas.
+
