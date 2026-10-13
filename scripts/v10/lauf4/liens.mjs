@@ -951,7 +951,18 @@ Relevé.prototype.leserVon = function (fakt) {
     if (s.tiefe === 0 && !lesTor && ((torHier.length && torHier.every((t) => t.schreibend && this.torSchreibtDirekt(t, fakt)))
       || (e && e.name && e.name !== "<module>" && this.schreibtIn(s.datei, e, fakt, faktArt(fakt) === "journal")))) continue;
     raus.push({ datei: s.datei, zeile: s.zeile, einheit, weg: s.weg, via: s.via, ...(s.rpc ? { rpc: s.rpc } : {}), ...(s.kanal ? { kanal: s.kanal } : {}), ...(s.domaene ? { domaene: s.domaene } : {}), ...(s.als ? { als: s.als } : {}) });
-    if (s.tiefe >= 3 || /\.jsx$/.test(s.datei)) continue;
+    if (s.tiefe >= 4 || /\.jsx$/.test(s.datei)) continue;
+    // LA DERNIÈRE MARCHE, QUAND ELLE NOMME UN ÉCRAN. La remontée s'arrêtait à
+    // la profondeur 3. Mesuré le 13.10 sur le train 16, en suivant les unités
+    // de lib jusqu'à leurs appelants composants : 134 liens métier restaient
+    // sans écran nommé alors qu'un composant appelle l'unité qui lit, soit 323
+    // lecteurs, et un lien changeait de verdict
+    // (lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze). On autorise donc une
+    // marche de plus, et SEULEMENT lorsqu'elle tombe sur un composant : un
+    // `.jsx` n'escalade pas plus loin, donc la marche est auto-bornée, et
+    // toutes les gardes de la remontée restent les mêmes puisque c'est la même
+    // machine qui la franchit.
+    const nurEcran = s.tiefe >= 3;
     // qui appelle cet endroit ?
     const ziele = [];
     const portes = [...(this.korpusAn.get(schluessel) || [])].filter((p) => !this.torNamen.get(p).schreibend);
@@ -968,6 +979,7 @@ Relevé.prototype.leserVon = function (fakt) {
       ziele.push({ datei: s.datei, name: e.name, via: s.datei + "#" + e.name });
     for (const z of ziele) {
       for (const r of this.karte.referenzenAuf(z.datei, z.name)) {
+        if (nurEcran && !/\.jsx$/.test(r.datei)) continue;   // au delà de trois marches, seul un écran se nomme
         if (r.datei === s.datei && e && r.zeile >= (e.methodeVon || e.von) && r.zeile <= (e.methodeBis || e.bis)) continue;   // l'appel de soi-même
         // le journal se lit par domaine : `verlaufListe("lohn")` ne montre que la paie
         let domaene = s.domaene;
@@ -977,6 +989,7 @@ Relevé.prototype.leserVon = function (fakt) {
         // le nom écrit sur la ligne, quand l'import le renomme (`useNotifications as useSmartMeldungen`)
         const als = r.form && !String(r.form).includes(String(z.name).split(".").pop()) ? String(r.form) : null;
         stapel.push({ datei: r.datei, zeile: r.zeile, weg: "aufruf", via: [...s.via, z.via], tiefe: s.tiefe + 1, domaene, ...(als ? { als } : {}) });
+        if (nurEcran) continue;   // la dernière marche ne suit pas les props : elle ne sert qu'à nommer l'écran
         // …et l'écran à qui ce référent PASSE l'objet du hook par une prop
         // (`const mat = useMaterial()` puis `<MaterialAktionSheet mat={mat} …>`) :
         // la lecture vit dans le hook, l'écran qui l'affiche est lecteur lui aussi.
@@ -1074,7 +1087,7 @@ export function ankerIn(q, datei, e) {
   const raus = new Set();
   const von = e.methodeVon || e.von, bis = e.methodeBis || e.bis;
   for (let z = von - 1; z < bis && z < d.zeilen.length; z++)
-    for (const m of String(d.zeilen[z]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (istAnkerLiteral(m[1])) raus.add(m[1]);
+    for (const a of ankerAufZeile(d.zeilen[z])) raus.add(a);
   return [...raus].sort();
 }
 
@@ -1238,7 +1251,7 @@ export function notOrte(erg, ankerId) {
     const anker = new Map(), ident = new Map(), klasse = new Map();
     for (const [rel, d] of erg.q) for (let i = 0; i < d.zeilen.length; i++) {
       const roh = d.zeilen[i] || "";
-      for (const m of roh.matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (istAnkerLiteral(m[1]) && !anker.has(m[1])) anker.set(m[1], { datei: rel, zeile: i + 1 });
+      for (const a of ankerAufZeile(roh)) if (!anker.has(a)) anker.set(a, { datei: rel, zeile: i + 1 });
       const dm = /^\s*(?:export\s+)?(?:async\s+)?(?:function|const|let)\s+([A-Za-z_$][\w$]*)/.exec(d.nz[i] || "");
       if (dm) { if (!ident.has(dm[1])) ident.set(dm[1], []); ident.get(dm[1]).push({ datei: rel, zeile: i + 1 }); }
       if (/\.jsx$/.test(rel)) for (const m of roh.matchAll(/className="([^"]+)"/g))
@@ -6002,7 +6015,20 @@ export async function liensBerechnen(racine = RACINE) {
       const u = karte.einheitAn ? karte.einheitAn(r.datei, r.zeile) : null;
       const nom = (u && (u.name || u.einheit)) || null;
       const appelants = nom && karte.referenzenAuf ? (karte.referenzenAuf(r.datei, nom) || []) : [];
-      const parEcran = appelants.filter((x) => /\.jsx$/.test(String(x.datei || x.von || "")));
+      // UN COMPOSANT APPELANT NE COMPTE QUE S'IL SURVIVRAIT AUX GARDES DU
+      // RELEVÉ. Mesuré le 13.10 : mon premier classement disait « jouable » dès
+      // qu'un composant appelait l'unité qui lit, et c'était faux pour
+      // lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze : le seul composant
+      // qui lit ce fait est atteint par le semis de démo, que la décision 4
+      // écarte comme outil, et le site direct d'App.jsx est écarté par « lire
+      // pour réécrire n'est pas lire ». Un composant n'est donc compté ici que
+      // s'il n'est pas un fichier d'outil et que son unité n'écrit pas le fait.
+      const parEcran = appelants.filter((x) => {
+        const f = String(x.datei || x.von || "");
+        if (!/\.jsx$/.test(f) || SYSTEM_DATEI.test(f)) return false;
+        const e2 = karte.einheitAn ? karte.einheitAn(f, x.zeile) : null;
+        return !(e2 && e2.name && e2.name !== "<module>" && erg.R.schreibtIn(f, e2, l.fait, false));
+      });
       return { modul: r.modul, datei: r.datei, zeile: r.zeile, unite: nom || "<module>", appelants: appelants.length, appelantsEcran: parEcran.length, chemin: r.weg };
     });
     const aucunAppelant = lecteurs.every((x) => !x.appelants);
@@ -6011,7 +6037,7 @@ export async function liensBerechnen(racine = RACINE) {
     const motif = aucunAppelant
       ? "aucune unité du code n'appelle le lecteur"
       : parEcran
-        ? "un composant appelle le lecteur, mais la remontée ne nomme pas l'écran"
+        ? "un composant appelle le lecteur, survit aux gardes du relevé, et la remontée ne nomme pourtant pas l'écran"
         : auChargement
           ? "la lecture a lieu au chargement du module, hors de toute unité appelable"
           : "le lecteur est appelé, mais par aucun composant : collecteur, chaîne ou outil";
@@ -6613,11 +6639,26 @@ export function lignesSansId(racine = RACINE) {
  *  des lettres, des chiffres et les séparateurs du vocabulaire des ancres. */
 export const istAnkerLiteral = (x) => typeof x === "string" && /^[A-Za-z0-9_.:#*-]+$/.test(x);
 
+/** LES ANCRES QU'UNE LIGNE PORTE, SOUS LES DEUX FORMES. Le code écrit une
+ *  ancre de deux façons : littérale, `data-anker="X"` ou `data-testid="X"`, et
+ *  passée en PROP, `anker="X"`, à un composant qui la rend ensuite en
+ *  `data-anker` chez lui. Ne lire que la première comptait comme absentes des
+ *  ancres qui sont bien dans le DOM. Mesuré le 13.10 sur le train 16 : 132
+ *  ancres passées en prop, dont 127 que la forme littérale ne porte pas, et 16
+ *  de mes 779 « citées et absentes » existent ainsi. Trouvé par le balayage de
+ *  la coordinatrice adjointe, vérifié chez moi avant d'être pris. */
+export function ankerAufZeile(text) {
+  const raus = [];
+  for (const m of String(text).matchAll(/(?:data-anker|(?<!data-)\banker)\s*=\s*\{?["`]([^"`{}]+)["`]/g))
+    if (istAnkerLiteral(m[1])) raus.push(m[1]);
+  return raus;
+}
+
 /** Les ancres que le code porte aujourd'hui : Set des valeurs de `data-anker`. */
 export function ankerImCode(racine = RACINE) {
   const raus = new Set();
   for (const [, d] of quelleLesen(racine)) for (const zeile of d.zeilen)
-    for (const m of String(zeile).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (istAnkerLiteral(m[1])) raus.add(m[1]);
+    for (const a of ankerAufZeile(zeile)) raus.add(a);
   return raus;
 }
 
@@ -7117,12 +7158,11 @@ export function ancresParVue(racine, karte) {
   for (const [rel, d] of q) {
     if (!/\.jsx$/.test(rel)) continue;
     for (let i = 0; i < d.zeilen.length; i++)
-      for (const m of String(d.zeilen[i]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) {
-        if (!istAnkerLiteral(m[1])) continue;   // un morceau d'interpolation n'est pas une ancre
-        if (!orte.has(m[1])) orte.set(m[1], { datei: rel, zeile: i + 1 });
+      for (const nom of ankerAufZeile(d.zeilen[i])) {
+        if (!orte.has(nom)) orte.set(nom, { datei: rel, zeile: i + 1 });
         for (const v of karte.ansichtenVon(rel, i + 1)) {
           if (!parVue.has(v)) parVue.set(v, new Set());
-          parVue.get(v).add(m[1]);
+          parVue.get(v).add(nom);
         }
       }
   }
