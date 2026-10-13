@@ -203,8 +203,32 @@ n'est pas le paquet annoncé » avec sortie 1 ; et la barre ③ tient sur un dis
 la fouille transitive couvrant le piège du littéral hors de l'entrée, 187
 morceaux lus et graphe parcouru jusqu'au bout.
 
-QUATRE TROUS OUVERTS AU SOCLE cfb3b3788, tous les quatre MESURÉS À CETTE TÊTE
-par deux fenêtres indépendamment, et routés chez le propriétaire de l'outil.
+QUATRE TROUS AU SOCLE cfb3b3788, TROIS FERMÉS SUR `claude/lauf4-m3-phase-d`
+(fichier de 422 lignes contre 302 au socle), UN OUVERT PARTOUT. Vérifié ligne
+par ligne sur cette branche : `if (!chemin) return;` l. 155 ferme le plantage ;
+`const lusVraiment = lus.filter((x) => x.octets > 0).length;` l. 226 ferme le
+faux zéro ; `const ok = identite.ok === true || (calc.utilisable &&
+vus.length > 0 && identite.ok !== false);` l. 259 ferme le faux rouge, une
+entrée concordante SUFFISANT désormais, puisque la barre haute n'avait pas à
+être conditionnée par la basse, étant la plus forte des deux. Et
+`return (fautes || joues < cas.length) ? 1 : 0;` l. 411 fait ÉCHOUER
+l'autocontrôle quand un cas est sauté, ce qui est la correction de fond et non
+de l'affichage.
+
+CE QUI RESTE OUVERT, et il faut le dire précisément. Les deux chemins absolus
+`C:/Users/wilfr/...` sont encore là, sur cette branche comme au socle : sur une
+autre machine l'autocontrôle ne peut toujours pas JOUER ses onze cas. Mais son
+DANGER est éteint par la correction du code de sortie : il échoue bruyamment au
+lieu de passer en silence. Un trou dont la conséquence est neutralisée n'est pas
+un trou fermé, et les deux ne se disent pas de la même façon.
+
+LE TRAVAIL EST FAIT ET IL EST EN RADE : trois trous sur quatre se ferment d'un
+coup par une FONTE, sans que personne n'écrive une ligne. C'est une pose à
+demander, pas un correctif à écrire. Et la règle qui va avec, jumelle de celle
+ci dessus : avant de proposer un correctif, chercher s'il existe déjà sur une
+autre branche. Un balayage de toutes les branches coûte dix secondes, et deux
+fenêtres ont failli écrire deux fois le même correctif dans le même fichier
+faute de l'avoir fait.
 
 UN ÉNONCÉ DE DÉFAUT PORTE SON ARBRE, sans quoi il fabrique une dispute. Les
 deux premiers ont été annoncés levés, et ils le sont : sur la BRANCHE de l'outil
