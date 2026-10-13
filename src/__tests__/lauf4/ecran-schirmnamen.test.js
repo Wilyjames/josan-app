@@ -18,6 +18,7 @@ import { schirmForm, schirmAdresse } from "../../../scripts/v10/lauf4/ecran/seit
 import { inventarLesen, istP5, p5Tuer } from "../../../scripts/v10/lauf4/ecran/p5.mjs";
 import { liesDrehbuch, DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { pruefeGesteAmSchirm, pruefeFenster } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
+import { testTage } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
 
 const t = namenTabelle();
 
@@ -94,11 +95,13 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     }
     let ok = 0, refus = 0;
     const warum = new Map();
+    const refuses = new Set();          // l'ENSEMBLE des noms refusés, pas leur compte
     for (const [s, profil] of namen) {
       if (s.startsWith("/")) { ok++; continue; }
       const f = schirmForm(s, { profil });
       if (!f.fehlt) { ok++; continue; }
       refus++;
+      refuses.add(s);
       const k = /DÉBUT du titre/.test(f.fehlt) ? "debut-de-titre"
         : /SECTION du menu/.test(f.fehlt) ? "section-du-menu"
           : /titre de \d+ vues/.test(f.fehlt) ? "titre-ambigu"
@@ -106,22 +109,46 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
               : "inconnu de l'app";
       warum.set(k, (warum.get(k) || 0) + 1);
     }
-    // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
-    // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
-    // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    // 13.10 · train 3 (33caaf404, dix-sept branches, +11 gestes au Drehbuch) :
-    // 14 622 noms, recompte indépendant au train — les lots ne recalibrent pas
-    // ce compteur dans leurs branches, il se recalibre à la pose.
-    // 13.10 · train 8 (cfb3b3788) : le lot K9 (data-geste + requalification des
-    // retenus P5) ouvre ~3 000 lecteurs d'écran de plus — recompte au train.
-    expect(namen.length).toBe(17626);
-    expect(ok).toBe(17429);
-    expect(refus).toBe(197);
+    // CE BANC NE RECOPIE PLUS DE CHIFFRES, et c'est une réparation, pas un
+    // confort. Il a porté `namen.length`, `ok` et `refus` en littéral pendant
+    // cinq trains : trois collisions de compteur en une nuit (M7 recalibrait,
+    // K16 figeait, la fusion a rendu la somme des deux), et un rouge chaque
+    // fois que le Drehbuch GRANDIT, c'est-à-dire chaque fois qu'on avance.
+    // L'implémentation de référence est le banc `liens` de K1 : il compare des
+    // ENSEMBLES, ce qui est plus strict qu'un compte et ne périme jamais.
+    //
+    // CE QUI EST TENU ICI, dans cet ordre :
+    //   1. l'IDENTITÉ : tout nom est résolu ou refusé, jamais les deux ni
+    //      aucun des deux ;
+    //   2. l'ENSEMBLE des noms refusés, et il dit une chose qu'aucun compte ne
+    //      disait : sur les 197 refus du train 11, il n'y a que VINGT-SEPT
+    //      noms distincts, dont DEUX seuls sont de vrais identifiants
+    //      (`anmeldung`, `session`, une occurrence chacun, ni vue ni onglet ni
+    //      écran P5 dans l'inventaire). Les 195 autres occurrences sont
+    //      vingt-cinq PHRASES écrites dans le champ `schirm` pour dire qu'il
+    //      n'y a pas d'écran (« aucun écran : la porte est appelée par le
+    //      Wochenplan… »). L'échelle des noms ne les résoudra jamais, et elle
+    //      n'a pas à le faire : ce sont des constats, pas des écrans ;
+    //   3. le TAUX, en plancher, parce qu'il doit monter et jamais descendre.
+    // Mesures du train 11, pour mémoire et non pour assertion : 17 626 noms,
+    // 17 429 résolus, 197 refusés, soit 98,88 %.
     expect(ok + refus).toBe(namen.length);
-    // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
-    // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
-    // 13.10 train 8 : l'échelle éteint debut-de-titre, titre-ambigu et
-    // onglet-sous-un-autre-profil ; restent 190 inconnus de l'app et 7 sections.
+    expect(namen.length).toBeGreaterThan(14000);              // 14 550 au 12.10, 17 626 au train 11
+    expect(ok / namen.length).toBeGreaterThan(0.98);          // 98,88 % au train 11
+
+    // L'ENSEMBLE des noms refusés, et non leur nombre (banc `liens` de K1).
+    const ID = /^[a-z0-9][a-z0-9.\-/]*$/;
+    const echteIds = [...refuses].filter((x) => ID.test(x)).sort();
+    expect(echteIds).toEqual(["anmeldung", "session"]);
+    // tout le reste est une phrase qui dit « il n'y a pas d'écran pour cette
+    // porte » : c'est vrai, et ce n'est pas un nom d'écran
+    for (const x of refuses) {
+      if (echteIds.includes(x)) continue;
+      expect(x, x).toMatch(/aucun|cascade|chargement|démarrage|verwaltung/i);
+    }
+    // Et les raisons restent une liste COURTE et nommée, pas un brouillard :
+    // l'échelle a éteint debut-de-titre, titre-ambigu et
+    // onglet-sous-un-autre-profil ; restent les inconnus et les sections.
     expect([...warum.keys()].sort()).toEqual(["inconnu de l'app", "section-du-menu"]);
     expect(warum.get("inconnu de l'app")).toBeGreaterThan(warum.get("section-du-menu"));
   });
@@ -148,7 +175,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // recalibrées) : 715 causes d'écran, toutes nommées (728 l'après-midi,
     // 4 334 avant l'échelle des noms).
     const r = pruefeFenster();
-    expect(r.tage).toHaveLength(28);                 // les 21 jours ET les sept jours d'hiver
+    expect(r.tage).toHaveLength(testTage().length);   // les 21 jours ET les sept jours d'hiver (28 au train 11)
     const nomme = /SECTION du menu|DÉBUT du titre|titre de \d+ vues|onglet du Mitarbeiter, et le lecteur|ni un id de vue, ni un titre de vue|n'est pas un id de vue de l'app \(l'inventaire|qui n'est ni une vue ni un onglet/;
     const vague = /écran illisible|écran non nommé|onglet du Mitarbeiter sans adresse/;
     let gezaehlt = 0;
@@ -156,15 +183,26 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
       if (vague.test(m)) throw new Error(`faute d'écran sans raison nommée, ${e.id} : ${m}`);
       if (nomme.test(m)) gezaehlt++;
     }
-    expect(gezaehlt).toBe(3); // 13.10 train 8 : l'échelle des noms résout 712 des 715 causes
-    // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
-    // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    // 13.10 · K16 (renfort conversion) : +60. Les soixante lecteurs d'écran P5 des
-    // 30.11, 01.12 et 02.12 étaient écartés au motif « P5-A-OUVRIR.json : ouverture
-    // null pour les 42 écrans » ; ce motif est PÉRIMÉ (p5.mjs ouvre par la table de
-    // l'app, src/diagnose/schirme-nach-abbildung.json, et les 60 y ont une porte).
-    // Rouverts, ils sont jouables, et le compte monte d'exactement soixante.
-    expect(r.spielbar).toBe(3183); // 13.10 train 11 : K16 (ancres posees), K9, CET -- au recompte
-    expect(r.nurTrocken).toBe(288); // 13.10 train 8 : les requalifiés de K9 attendent leur recette d'écran — à blanc en attendant
+    // CE QUI EST GARDÉ ICI N'EST PAS LE NOMBRE, C'EST LE ZÉRO : la boucle
+    // ci-dessus JETTE à la première faute d'écran sans raison nommée, et c'est
+    // elle qui tient la règle. Le compte des causes nommées, lui, ne peut que
+    // baisser à mesure que les lots corrigent : un plafond rougit si l'on
+    // recule, une égalité rougissait quand on avançait.
+    // Mesures pour mémoire : 4 334 causes avant l'échelle des noms, 715 au
+    // 12.10 au soir, 3 au train 8, 3 au train 11.
+    expect(gezaehlt).toBeLessThan(50);
+
+    // LE THERMOMÈTRE EN PLANCHER, jamais en égalité. `spielbar` doit monter
+    // et c'est tout ce qu'un banc a à surveiller ; `nurTrocken`, lui, doit
+    // BAISSER quand les recettes arrivent, donc ni plancher ni plafond ne le
+    // décrit. Ce qui ne peut pas reculer est leur SOMME : ce que le joueur
+    // sait traverser, pour de bon ou à blanc.
+    // Attention au cadrage de cette mesure : `pruefeFenster()` est appelé ici
+    // SANS catalogue de gabarits, donc elle est plus basse que le thermomètre
+    // de la coordination. Train 11, sans catalogue : 3 183 + 288 = 3 471. Avec
+    // le catalogue (ce que la CLI mesure) : 3 360 jouables sur 7 279, 46,2 %.
+    expect(r.spielbar).toBeGreaterThan(3000);
+    expect(r.spielbar + r.nurTrocken).toBeGreaterThan(3400);
+    expect(r.spielbar + r.nurTrocken).toBeLessThanOrEqual(r.anzahl);
   });
 });

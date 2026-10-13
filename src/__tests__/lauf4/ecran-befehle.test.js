@@ -27,7 +27,7 @@ import {
   mechanismusMessen, tabellenMessen, MECHANISMUS_DATEI,
 } from "../../../scripts/v10/lauf4/ecran/befehle.mjs";
 import { blindeSchritte, blindeLast, schreibt } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
-import { voletOeffnen, istAktAnker, ZUSTAND_WOERTER, ohnePruefen, lesenPruefen, ankerSelektor } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { voletOeffnen, istAktAnker, ZUSTAND_WOERTER, ohnePruefen, lesenPruefen, ankerSelektor, klicken } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { pruefeGesteAmSchirm, pruefeFenster } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { katalogLesen, rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -190,9 +190,12 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     // CE LOT NE TRANCHE PAS : il ne peut pas savoir sans écran si la phrase
     // se trouve quelque part, et réécrire 1 143 lecteurs n'est pas sa
     // décision. Il COMPTE, et le compte est reproductible.
-    expect(ZUSTAND_WOERTER).toContain("disabled");
-    expect(ZUSTAND_WOERTER).toContain("unchecked");
-    expect(ZUSTAND_WOERTER).toHaveLength(14);
+    // L'ENSEMBLE, PAS LE COMPTE : c'est le vocabulaire déclaré des états, et
+    // le comparer entier dit AUSSI ce qu'il contient, ce qu'un 14 ne disait pas.
+    expect([...ZUSTAND_WOERTER].sort()).toEqual([
+      "aktiv", "checked", "deaktiviert", "disabled", "enabled", "expanded", "pressed",
+      "selected", "sichtbar", "unchecked", "unexpanded", "unpressed", "unselected", "visible",
+    ]);
 
     const phrase = (z) => z != null && !ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()) && /\s/.test(String(z).trim());
     const { gesten } = liesDrehbuch();
@@ -304,6 +307,58 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     expect(v.ok).toBe(true);
     expect(v.grund).toBe("le volet est déjà ouvert");
     expect(vide.journal.some((j) => j.tat === "click")).toBe(false);
+  });
+
+  it("⑭ ce qui fait un geste n'est pas la balise : le curseur, puis l'enfant qui prolonge le nom", async () => {
+    // DEUX FAITS MESURÉS PAR LA COORDINATION LE 13.10 AU SOIR, et mon
+    // exécuteur était du bon côté pour l'un et du mauvais pour l'autre.
+    //
+    // ① LA BALISE NE SUFFIT PAS : une case du raster est un `div` à curseur
+    // pointeur qui ouvre le détail du Kasten, et la refuser au clic fermait
+    // cinq écrans pour rien. Mon `klicken` ne refusait déjà RIEN sur la
+    // balise (seuls `disabled` et `.modal-bg` l'arrêtent), donc ce fait ne me
+    // coûtait pas d'écran. Ce banc le tient maintenant explicitement.
+    const seite = async (anker) => {
+      const b = new FakeBrowser({ szenen: { "p-rolle-teamleiter": neueSzene({ anker }) } });
+      const ctx = await b.newContext({ storageState: fakeState("p-rolle-teamleiter") });
+      return await ctx.newPage();
+    };
+    const raster = await seite({ "raster.kasten": [{ tag: "div", stil: { cursor: "pointer" } }] });
+    const r = await klicken(raster, "raster.kasten", { timeoutMs: 300 });
+    expect(r).toEqual({ ok: true, art: "klick" });
+    expect(raster.journal.some((j) => j.tat === "click")).toBe(true);
+
+    // ② UNE ANCRE DE PORTE EST SOUVENT UN CONTENEUR dont le geste est un
+    // enfant. Le cas réel : `assistent.reiter` est le `nav`
+    // (AssistentFrage.jsx:600) et ses onglets sont `assistent.reiter-<id>`
+    // avec le `onClick` (l. 603). Cliquer le `nav` ne fait rien, et mon
+    // exécuteur disait « cliqué » : c'était un faux vert, et il est fermé.
+    const app = readFileSync(join(RACINE, "src", "modules", "assistent", "components", "AssistentFrage.jsx"), "utf8");
+    expect(app).toContain('<nav className="ja-reiter" data-anker="assistent.reiter">');
+    expect(app).toContain('data-anker={"assistent.reiter-" + id}');
+
+    const nav = await seite({
+      "assistent.reiter": [{ tag: "nav", kinder: [{ anker: "assistent.reiter-frage", text: "Frage" }] }],
+    });
+    const k = await klicken(nav, "assistent.reiter", { timeoutMs: 300 });
+    expect(k.ok).toBe(true);
+    expect(k.statt).toBe("assistent.reiter-frage");
+    expect(k.grund).toMatch(/est un conteneur \(nav sans geste propre ni curseur\) : cliqué son enfant assistent\.reiter-frage, dont le nom le prolonge/);
+
+    // ET LA RESSEMBLANCE NE DESCEND PAS : il faut un séparateur après le nom
+    // du conteneur, sinon « assistent.reiterfrage » serait pris pour un
+    // enfant de « assistent.reiter », ce qui est une devinette.
+    const faux = await seite({
+      "assistent.reiter": [{ tag: "nav", kinder: [{ anker: "assistent.reiterfrage", text: "x" }] }],
+    });
+    const f = await klicken(faux, "assistent.reiter", { timeoutMs: 300 });
+    expect(f.ok).toBe(true);
+    expect(f.statt).toBe(undefined);
+    expect(f.hinweis).toMatch(/est un nav sans balise interactive, sans curseur pointeur et sans enfant qui prolonge son nom : cliqué quand même/);
+
+    // un bouton reste un bouton : rien de tout cela ne s'applique
+    const knopf = await seite({ "df-volet-zeit": [{ tag: "button" }] });
+    expect(await klicken(knopf, "df-volet-zeit", { timeoutMs: 300 })).toEqual({ ok: true, art: "klick" });
   });
 
   it("⑬ le juge refuse une absence et une présence demandées ensemble", () => {
