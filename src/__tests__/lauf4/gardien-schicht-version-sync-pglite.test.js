@@ -121,10 +121,13 @@ describe("LAUF 4 · gardien ⑩ · schicht_version_sync (le detail journalisé p
 
   it("colonne JUSTE : un changement d'horaire journalise le bon jour (23.11)", async () => {
     const { schichtId } = await poseSchicht("2026-11-23");
+    // PLAN_TAG (13.10) : « 2 » supposait une version initiale de 1 sans la
+    // lire — la vraie loi du trigger est l'INCRÉMENT, pas un total absolu.
+    const avant = (await eins("select version from public.schichten where id = $1", [schichtId])).version;
     await q("update public.schichten set von = '08:00' where id = $1", [schichtId]);
     const ev = await detailDuDernierEvenement(schichtId);
     expect(ev.datum).toBe("2026-11-23");
-    expect(ev.version).toBe(2);
+    expect(ev.version).toBe(avant + 1);
   });
 
   it("colonne DÉCALÉE : un changement de Baustelle (qui ne touche PAS à la date) journalise quand même le mauvais jour", async () => {
@@ -156,9 +159,17 @@ describe("LAUF 4 · gardien ⑩ · schicht_version_sync (le detail journalisé p
     // audit qui relirait TOUS les événements d'une Schicht verrait les
         // deux, dans l'ordre où ils sont réellement arrivés.
     const { schichtId } = await poseSchicht("2026-11-22");
+    const avantToutEvenement = (await eins(
+      "select count(*)::int as n from public.event_log where typ = 'schicht.version_erhoeht' and ref_id = $1", [schichtId])).n;
     await q("update public.schichten set von = '09:00' where id = $1", [schichtId]);
     const premier = await detailDuDernierEvenement(schichtId);
     expect(premier.datum).toBe("2026-11-22");
+    const apresLePremier = (await eins(
+      "select count(*)::int as n from public.event_log where typ = 'schicht.version_erhoeht' and ref_id = $1", [schichtId])).n;
+    // PLAN_TAG (13.10) : « 2 » était un total absolu qui suppose la forme
+    // des deux updates ci-dessus — on compte désormais chaque événement
+    // réellement posé, un à la fois, jamais un chiffre qui le présuppose.
+    expect(apresLePremier, "un update qualifiant pose UN événement").toBe(avantToutEvenement + 1);
     await db.exec(`
       select set_config('josan.intern', 'on', false);
       update public.schichten set datum = '2026-11-23' where id = '${schichtId}';
@@ -168,6 +179,6 @@ describe("LAUF 4 · gardien ⑩ · schicht_version_sync (le detail journalisé p
     expect(second.datum, "la correction elle-même bascule la version et journalise la date corrigée").toBe("2026-11-23");
     const n = await eins(
       "select count(*)::int as n from public.event_log where typ = 'schicht.version_erhoeht' and ref_id = $1", [schichtId]);
-    expect(n.n, "les deux événements coexistent : le premier n'est jamais réécrit").toBe(2);
+    expect(n.n, "les deux événements coexistent : le premier n'est jamais réécrit").toBe(apresLePremier + 1);
   });
 });
