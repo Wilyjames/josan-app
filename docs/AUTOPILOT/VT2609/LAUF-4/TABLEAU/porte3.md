@@ -209,3 +209,62 @@ ce qui a arrêté ma première passe ; et le premier chargement a coûté **2 à
 ici, pas les 110 s provisionnés**.
 
 Rien n'est posé sur `v2-socle` ni `main`. Zéro erreur de page sur la séance.
+
+---
+
+## 13.10 — le train 20 est arrivé : les cinq arrivées nues, puis le rejeu des 42
+
+Dans l'ordre fixé avec Adjointe 2, et parce que les arrivées nues coûtent une
+page chacune et disent où viser.
+
+**LES CINQ ARRIVÉES NUES — cinq ABSENTES, aucun hôte à corriger.** Zéro geste
+joué, un seul arbre (`40737d8e7`) pour les cinq.
+
+| écran | hôte | porte à l'arrivée | preuve | DOM |
+|---|---|---|---|---|
+| `bericht-leser` | `berichte` | **0** | 0/0 | 150 ancres, 0 voile |
+| `pflichten-deckung` | `dokumente` | **0** | 0 | 164 ancres, 0 voile |
+| `lnw-vorbereitung` | `ln` | **0** | 0/0 | 184 ancres, 0 voile |
+| `erfahrung-karte` | `ln` | **0** | 0×6 | 184 ancres, 0 voile |
+| `ma-dokument` | `ma` | **0** | 0 | 117 ancres |
+
+Un datum plus fort que prévu : **l'ancre de PORTE elle-même est à 0** dans les
+cinq cas. La chaîne ne manque donc pas d'un pas APRÈS sa porte, elle manque
+d'un pas AVANT — même motif que `wochenplan.karte`. Les cinq pas sont nommés
+avec leur site dans [`RAPPORTS/P3-ARRIVEES-NUES.md`](../RAPPORTS/P3-ARRIVEES-NUES.md),
+et l'hôte de `pflichten-deckung` écrit lui-même le sien : « Erst einen
+Mitarbeiter wählen. »
+
+**Une suspicion de moi retirée par la mesure** : j'avais noté `gf-bericht-leser`
+dans `GfCockpit.jsx` quand le registre dit l'hôte `berichte`, et je l'avais écrit
+comme un sixième défaut d'hôte possible. Faux, dans les cinq cas. Le registre de
+M3 est d'accord avec ma lecture du code sur les cinq hôtes ET les cinq ancres de
+porte — croisement indépendant : il a préparé son départage AVANT ma mesure
+(`9b362e53d`) et marque les cinq `mesuree_a_l_ecran: false`.
+
+**LE REJEU DES 42 — 22 sur 42, le compte NE BOUGE PAS**, et c'est le résultat
+utile : `OUVERTE_A_L_ARRIVEE` 11→12, `OUVERT_PAR_LE_PAS` 8→7,
+`OUVERT_PAR_NAVIGATION` 3→3. Le seul écran qui bouge
+(`wochenplan-zelle-zusatz`) bouge parce que **mon propre relevé devient
+cohérent**, pas parce que la correction agit. Donc aucun écran n'a changé de
+forme du fait des corrections : pour les 19 sans preuve, **la chaîne n'était pas
+la cause**. Détail et sol dans
+[`RAPPORTS/P3-REJEU-AU-REGISTRE-CORRIGE.md`](../RAPPORTS/P3-REJEU-AU-REGISTRE-CORRIGE.md).
+
+**Deux faux rouges de mon propre crible**, corrigés à leur source : il annonçait
+3/5, il lit 5/5. `assistent-befehl` (le registre a tranché par la MESURE,
+`mesuree_a_l_ecran: true`, mieux que par un changement de chaîne) et
+`erfahrung-karte` (`ln` est l'hôte juste ; ce qui manquait était le profil, et il
+est posé). Ce qui reste absent et que je ne silence pas : la raison écrite de
+l'exception de profil d'`erfahrung-karte`.
+
+**Deux pièges du sol, pour les fenêtres suivantes.** ① Le port 5199 était tenu
+par un Vite servant **mon ancien arbre**, que la garde aurait laissé passer
+puisque les quatre marqueurs y sont aussi : c'est `/proc/<pid>/cwd` qui a
+tranché. ② `profil_conseille` d'`ma-dokument` vaut `p-vt2609-m01`, qui est un
+**konto d'acteur et non un id de Mitarbeiter** : passé à `?dev=ma&mid=`, le
+portail rend 0 ancre — mais l'app ne se tait pas, elle écrit « Kein
+Mitarbeiter-Datensatz ». Le vide venait de mon attente, pas de l'app.
+
+Rien n'est posé sur `v2-socle` ni `main`. Aucun jeton accepté, aucun secret dans
+mes sorties.
