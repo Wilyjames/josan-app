@@ -1,5 +1,112 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — les 5 lignes « geste en amont / autre garde d'abord » du 06.12 : cause lue pour chacune, AUCUN attendu touché
+
+**Mandat reçu** : 5 lignes du tas des 407 refus m'appartiennent, toutes au
+06.12, toutes `#v3`. La loi : elles ne se ferment pas en réécrivant
+`erwartet` — le geste doit porter son objet et ses champs pour que SA PROPRE
+garde (celle que `motifOrt` cite) morde la première. Une correction reçue en
+cours de route restreint l'exception « paie » à `bueroRepository.bearbeiten`
+SEULEMENT, et seulement si sa cause réelle est un état de paie — à vérifier,
+pas à supposer. Mesuré sur `39aa52051` (fusion de `v2-socle` à `77f29813f`,
+train 22, fusion propre, aucun conflit sur mes fichiers).
+
+Méthode appliquée aux cinq : lire la VRAIE fonction citée par `tor`/`torOrt`,
+établir l'ORDRE RÉEL de ses gardes, et comparer à ce que `eingabe` fournit
+réellement — jamais en supposant que l'exécuteur comble les champs
+manquants.
+
+### A. `bueroRepository.bearbeiten` (`korrektur-buero-november`, M01) — PAS un état de paie, verdict : geste en amont, attendu INTACT
+- **Porte réelle** : `src/modules/lohn/buero.js:317-339` (`6469dbf6f`).
+  Ordre des gardes : ① `rolle` nommé (:319) ② `darfSchreiben` (:320) ③
+  `grund` non vide (:322) ④ **`alt.find((x) => x.id === id && !x.geloescht)`,
+  sinon `"Eintrag nicht gefunden"` (:323-325)** ⑤ `wennOffen` — « Büro-Monat
+  … ist geschlossen » (:330, buero.js:165, le `motifOrt` cité par le geste).
+- **L'`eingabe` du geste** : `{ maId, datum, von, bis, grund }` — **aucun
+  `id`**. La porte cherche son entrée par `id`, jamais par `maId`+`datum` :
+  sans lui, ④ renvoie `undefined` et lève « Eintrag nicht gefunden » AVANT
+  d'atteindre ⑤, le seul motif que `erwartet` nomme.
+- **Vérification de l'exception paie, comme demandé, et elle ne s'applique
+  pas ici** : la cause réelle n'est PAS un état de paie (Freigabe/mois non
+  libéré) — c'est une référence d'objet absente. Rien dans ce geste ne bute
+  sur `lohnRepository.freigabeSperre` (jamais atteint, la garde ④ arrête
+  tout avant) ni sur le dessein du monde jetable que K3 a mesuré. Le défaut
+  à corriger, si la coordination le veut, est du côté du Drehbuch : nommer
+  l'`id` réel de l'écriture Büro de M01 du 30.11 (ou faire porter ce geste
+  par une recette d'écran comme le fait sa sœur `korrektur-quelle|M01`, qui,
+  elle, clique la ligne et n'a pas besoin d'un `id` nommé à la main).
+- **Attendu non touché.**
+
+### B. `statistikRepository.rechnungZeitraumSetzen` — nom de champ faux dans le geste, verdict : geste en amont, attendu INTACT — **cause commune avec K6A au 03.12**
+- **Porte réelle** : `src/modules/statistik/repository.js:447-488`
+  (`d6f3f4e9b`), façade à `:894`. Ordre : ① `rollenWacheGeregelt(drole)`
+  (:448) ② **`if (!clean(nr)) throw "Rechnungsnummer fehlt"`** (:449) ③
+  `monatsWache(von)`/`monatsWache(bis)` (:452, repository.js:132, le
+  `motifOrt` cité).
+- **L'`eingabe` du geste** : `{ nummer, baustelle, von, bis, grund }` — le
+  paramètre réel se nomme **`nr`**, pas `nummer` ; `baustelle` n'est même
+  pas un paramètre de cette porte. Avec `nr` absent, ② lève « Rechnungsnummer
+  fehlt » avant d'atteindre ③.
+- **Pour K6A** (même porte, 03.12) : la cause est la même faute de nom de
+  champ dans le geste (`nummer` au lieu de `nr`) — elle paie donc les deux
+  fenêtres, comme annoncé.
+- **Attendu non touché.**
+
+### C. `unterkunftZahlungRepository.korrigieren` — même famille, `id` positionnel absent, verdict : geste en amont, attendu INTACT
+- **Porte réelle** : `src/modules/unterkunft/repository.js:1448-1477`
+  (`fffb270f0`), signature **positionnelle** `korrigieren(id, patch, grund,
+  akteur)`. Ordre : ① `alt.find((x) => x.id === id)`, sinon **`"Zahlung
+  nicht gefunden."`** (:1450-1451) ② `grund` non vide (:1452) ③ validation du
+  montant (:1454-1457) ④ `monatSperrePruefen(z.monat, …)` (:1465,
+  repository.js:65, le `motifOrt` cité).
+- **L'`eingabe` du geste** : `{ unterkunft, monat, betrag, grund }`, un
+  objet PLAT — aucun `id` de Zahlung, et la porte n'accepte de toute façon
+  pas un objet unique (elle est à quatre arguments positionnels, pas à
+  `eingabe` nommé). Sans `id` réel désignant la Zahlung de VT2609-U02 à
+  corriger, ① échoue avant ④.
+- **Attendu non touché.**
+
+### D. `kraftstoffRepository.ablehnen` (`anfrage-ablehnen`, nr 31) — dépend de son geste amont déclaré, verdict : geste en amont, attendu INTACT (c'est le seul des cinq dont l'`erwartet` est déjà « ok », pas « refus »)
+- Ce geste-ci EST joué par une vraie recette d'écran (`rezept.familie:
+  "rz-ks-ablehnen"`, clics réels sur le Leitstand) — il n'appelle pas la
+  porte à la main avec un `eingabe` mal nommé comme les trois précédents.
+  Sa seule dépendance nommée est explicite : `"nach":
+  ["2026-12-06|mitarbeiter|kraftstoff-anfrage|nr31#v3"]` — le geste qui FAIT
+  naître l'Anfrage nr 31 de M03. Si cette Anfrage n'existe pas sous ce
+  numéro au moment où ce geste-ci joue (numérotation qui dépend de l'ordre
+  réel de toute la campagne, pas seulement de ce jour), aucune garde
+  applicative n'est en cause : l'écran n'offre tout simplement pas la ligne
+  à cliquer, avant même d'atteindre `kraftstoffRepository.ablehnen`
+  (`repository.js:1340-1376`, `154aac967`).
+- **Je n'ai pas rejoué la campagne réelle** (hors mandat), donc je ne peux
+  pas certifier que la numérotation a dérivé — seulement que c'est la seule
+  explication structurelle disponible, et qu'elle est, par construction, un
+  « geste en amont » exactement comme les trois précédents : l'identité de
+  l'objet visé dépend d'un geste déclaré ailleurs. **Attendu non touché.**
+
+### E. `kraftstoffRepository.lohnabzugVorschlagen` — autre garde d'abord, confirmé : `betrag` est un champ MORT, la vraie garde dépend d'une dette jamais posée
+- **Porte réelle** : `src/modules/kraftstoff/repository.js:1602-1628`
+  (`154aac967`). Ordre : ① `maId` nommé (:1604) ② **`schuld =
+  schuldVon(S.bewegungen, maId); if (!(schuld > 0)) throw "Keine offene
+  Differenz — nichts abzuziehen"`** (:1605-1606) ③ pas de proposition déjà
+  en cours (:1607-1608) ④ `monatsTor(abzugMonat, …)` (:1617,
+  repository.js:331, le `motifOrt` cité).
+- **L'`eingabe` du geste** : `{ maId, monat, betrag: 50 }`. **`betrag` n'est
+  PAS un paramètre de cette porte** — elle calcule elle-même `schuld` depuis
+  le grand livre réel des mouvements Kraftstoff de M03 ; rien ne le lui
+  passe en entrée. Son unique dépendance déclarée (`nach`) ne pose que la
+  clôture du mois, jamais une dette Kraftstoff pour M03 : sans un
+  mouvement antérieur qui lui construit un `schuld > 0`, ② lève « Keine
+  offene Differenz » avant ④ — exactement « autre garde d'abord ».
+- **Attendu non touché.**
+
+**Bilan** : 5/5 causes lues dans la source réelle, 0/5 attendu modifié. Deux
+causes structurelles distinctes : un champ mal nommé dans le geste (B, nom
+`nummer`/`nr`), un objet jamais désigné par son `id` réel (A, C), et une
+dépendance d'identité/état non construite par un geste amont (D, E). Aucune
+des cinq ne relève du dessein paie-jetable de K3 — je l'ai vérifié plutôt
+que supposé, y compris pour A qui touchait le Büro.
+
 ## 2026-10-13 (suite) — compteurs en dur : LOT FERMÉ à zéro conversion, intentions de K9 reçues et lues ; gisement, 1 verdict de plus (CORRIGÉ)
 
 **Compteurs en dur — clôture.** `RAPPORTS/K9-INTENTIONS-ASSERTIONS.md` est arrivé
