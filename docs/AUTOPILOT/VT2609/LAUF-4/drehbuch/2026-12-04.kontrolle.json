@@ -11481,11 +11481,7 @@
    },
    "text": "CLOSED MONTH (M2) de durchfuehrungRepository.setzen : M2 selon le code, mais la source le contredit : après la clôture de novembre du 03.12, un constat daté de novembre est une correction (korrekturKontext, repository.js:247) ; posé par Sabine Krug (lohn, que la matrice durchfuehrung admet) il est refusé, car lohn n'est pas dans erlaubteRollen. Daté du 04.12 (décembre ouvert) le même constat passe",
    "rezept": {
-    "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "teamleiter-durchfuehrung-abschluss"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt » ; ancre non trouvée dans le code : « teamleiter-durchfuehrung-abschluss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "familie": "durchfuehrung-setzen-durchgefuehrt"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-durchfuehrung-abschluss",

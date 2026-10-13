@@ -8747,7 +8747,10 @@
     "spielbar": false,
     "motif": "aucun écran : cascade de Durchführung › « Nicht durchgeführt » (durchfuehrungRepository.setzen, l.403)"
    },
-   "text": "CLOSED MONTH (M3) de notationRepository.bewertungEinmalig : M3 : après la clôture de novembre (03.12), la Lohnbuchhaltung tente le constat « nicht durchgeführt » daté du 26.11 par la porte appelante : durchfuehrungRepository.setzen le refuse (korrekturKontext) et aucun -5 n'est écrit"
+   "text": "CLOSED MONTH (M3) de notationRepository.bewertungEinmalig : M3 : après la clôture de novembre (03.12), la Lohnbuchhaltung tente le constat « nicht durchgeführt » daté du 26.11 par la porte appelante : durchfuehrungRepository.setzen le refuse (korrekturKontext) et aucun -5 n'est écrit",
+   "rezept": {
+    "familie": "durchfuehrung-setzen-nicht-durchgefuehrt"
+   }
   },
   {
    "id": "2026-12-03|mitarbeiter|ohne-m3|notationRepository.puenktlichkeitBuchen#kontrolle",
@@ -13598,7 +13601,10 @@
     "spielbar": false,
     "motif": "aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)"
    },
-   "text": "CLOSED MONTH (M3) de notationRepository.bewertungZuruecknehmen : M3 : après la clôture de novembre (03.12), l'Einsatzleitung tente par la porte appelante de retirer le constat du 26.11 sans motif : durchfuehrungRepository.setzen le refuse (korrekturKontext) et le -5 reste"
+   "text": "CLOSED MONTH (M3) de notationRepository.bewertungZuruecknehmen : M3 : après la clôture de novembre (03.12), l'Einsatzleitung tente par la porte appelante de retirer le constat du 26.11 sans motif : durchfuehrungRepository.setzen le refuse (korrekturKontext) et le -5 reste",
+   "rezept": {
+    "familie": "durchfuehrung-setzen-zuruecknehmen"
+   }
   },
   {
    "id": "2026-12-03|einsatzleiter|ohne-m3|notationRepository.puenktlichkeitStornieren#kontrolle",

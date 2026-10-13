@@ -142,10 +142,32 @@ export const DESTRUKTIV_ECRAN_FINAL_REIHE = Object.freeze([
  *  l'identité de la porte seule. `principale` nomme la famille du passage
  *  (eingabe telle qu'écrite), `zweite` celle du second onglet (STALE
  *  VERSION/CAS, qui joue réellement eingabe.cas.zweite). CET écrit un
- *  gabarit par famille nommée ici. */
+ *  gabarit par famille nommée ici.
+ *  N'Y VONT QUE LES PORTES DONT LA VARIANTE EST LE RÔLE DE MESURE LUI-MÊME
+ *  (ja/nein, buero/ma). Une porte qui branche sur une VALEUR de `eingabe`
+ *  (ex. `status`) va dans FAMILLE_PAR_STATUS, plus bas : mesure CET/S2 du
+ *  13.10 (relayée par l'adjointe 2) sur `durchfuehrungRepository.setzen` —
+ *  le même rôle (« ohne-w0 ») y porte deux statuts différents selon la fiche
+ *  appelante, ce qu'une table indexée par rôle ne peut pas exprimer. */
 const FAMILLE_VARIANTE = Object.freeze({
   "sonstigeAntraegeRepository.tauschKollegeAntwort": { principale: "tausch-kollege-antwort-ja", zweite: "tausch-kollege-antwort-nein" },
   "sonstigeAntraegeRepository.tauschZurueckziehen": { principale: "tausch-zurueckziehen-buero", zweite: "tausch-zurueckziehen-ma" },
+});
+/** UNE PORTE, UN CHEMIN D'ÉCRAN PAR VALEUR DE `eingabe.status` (13.10.2026,
+ *  mesure CET/S2 relayée par l'adjointe 2, pas par rôle de mesure : voir la
+ *  note de FAMILLE_VARIANTE). Relu dans `geste()` pour CHAQUE geste de la
+ *  porte nommée, quel que soit le rôle qui l'a engendré (passage, STALE,
+ *  WRONG ACTOR, cascade d'une autre fiche…) — jamais seulement passage/STALE.
+ *  `durchfuehrungRepository.sakraMeldung` (anwesend/abwesend) et
+ *  `kontrolleRepository.setzen` (trois boutons simultanés) partagent le même
+ *  défaut d'axe (signalé par l'adjointe 2) mais n'ont pas encore de noms de
+ *  famille proposés : pas devinés ici, à ajouter dès qu'ils seront donnés. */
+const FAMILLE_PAR_STATUS = Object.freeze({
+  "durchfuehrungRepository.setzen": {
+    durchgefuehrt: "durchfuehrung-setzen-durchgefuehrt",
+    nicht_durchgefuehrt: "durchfuehrung-setzen-nicht-durchgefuehrt",
+    offen: "durchfuehrung-setzen-zuruecknehmen",
+  },
 });
 
 /** Les personnes du monde VT2609 (src/__tests__/vt2609/welt/datensatz.json). */
@@ -409,6 +431,14 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     if (extra && extra.deckt) g.deckt.push(...extra.deckt);
     if (extra && extra.funktion && extra.funktion.length) g.funktion = extra.funktion;
     if (rezept) g.rezept = rezept;
+    // FAMILLE_PAR_STATUS (voir sa note plus haut) : relu ici, pas au site
+    // d'appel, pour couvrir aussi les gestes qu'une AUTRE fiche engendre en
+    // cascade sur cette porte (ex. notationRepository.bewertungEinmalig/
+    // bewertungZuruecknehmen sur durchfuehrungRepository.setzen) — le rôle
+    // qui a engendré le geste ne compte pas, seule la VALEUR de son statut.
+    const parStatut = FAMILLE_PAR_STATUS[tor];
+    const statut = g.eingabe && g.eingabe.status;
+    if (parStatut && statut && parStatut[statut]) g.rezept = { familie: parStatut[statut] };
     if (nach && nach.length) g.nach = nach;
     return g;
   };

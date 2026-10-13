@@ -7564,11 +7564,7 @@
    },
    "text": "MISSING REASON (G0) de durchfuehrungRepository.setzen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif pour un constat négatif : nicht_durchgefuehrt sans grundId est refusé",
    "rezept": {
-    "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "teamleiter-durchfuehrung-abschluss"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt » ; ancre non trouvée dans le code : « teamleiter-durchfuehrung-abschluss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "familie": "durchfuehrung-setzen-nicht-durchgefuehrt"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-durchfuehrung-abschluss",
@@ -7706,11 +7702,7 @@
    },
    "text": "Marco Lenz : le constat d'UNE Schicht d'UN Mitarbeiter (durchgeführt, nicht durchgeführt avec motif, ou offen = constat retiré) dans state:durchfuehrung (durchfuehrungRepository.setzen), passage du geste",
    "rezept": {
-    "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "teamleiter-durchfuehrung-abschluss"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt » ; ancre non trouvée dans le code : « teamleiter-durchfuehrung-abschluss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "familie": "durchfuehrung-setzen-nicht-durchgefuehrt"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-durchfuehrung-abschluss",
@@ -7799,11 +7791,7 @@
    },
    "text": "Qualitätsmanagement (sans le droit) tente durchfuehrungRepository.setzen : refus, l'action est visible et refusée",
    "rezept": {
-    "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "teamleiter-durchfuehrung-abschluss"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt » ; ancre non trouvée dans le code : « teamleiter-durchfuehrung-abschluss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "familie": "durchfuehrung-setzen-nicht-durchgefuehrt"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-durchfuehrung-abschluss",
@@ -7905,11 +7893,7 @@
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit durchfuehrungRepository.setzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
-    "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "teamleiter-durchfuehrung-abschluss"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt » ; ancre non trouvée dans le code : « teamleiter-durchfuehrung-abschluss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "familie": "durchfuehrung-setzen-durchgefuehrt"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-durchfuehrung-abschluss",
@@ -23194,6 +23178,9 @@
     "motif": "aucun écran : cascade de Durchführung › « Nicht durchgeführt » (durchfuehrungRepository.setzen, l.403)"
    },
    "text": "WRONG ACTOR (W0) de notationRepository.bewertungEinmalig : W0 : Petra Sommer (verwaltung), sans le droit Durchführung, tente le constat « nicht durchgeführt » : la porte appelante durchfuehrungRepository.setzen la refuse et rien n'est écrit, donc aucun -5 pour m13",
+   "rezept": {
+    "familie": "durchfuehrung-setzen-nicht-durchgefuehrt"
+   },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notationRepository.bewertungEinmalig#kontrolle"
    ]
@@ -59694,11 +59681,7 @@
    },
    "text": "RÜCKWEG (R2) de durchfuehrungRepository.setzen : R2 : poser nicht_durchgefuehrt, puis reposer l'ancienne valeur « offen » par la même porte (le constat disparaît, la note −5 et la cloche partent avec lui) ; l'écran Durchführung relit « Noch nicht bestätigt »",
    "rezept": {
-    "schirm": "durchfuehrung",
-    "ankerVorschlag": [
-     "teamleiter-durchfuehrung-abschluss"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.setzen : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Nicht durchgeführt » ; ancre non trouvée dans le code : « teamleiter-durchfuehrung-abschluss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "familie": "durchfuehrung-setzen-zuruecknehmen"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-durchfuehrung-abschluss",
