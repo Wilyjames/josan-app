@@ -419,6 +419,18 @@ try {
   console.log(`-- route de mesure : ${ROUTE_DITE} --\n`);
 
   for (const s of aVerifier) {
+    // UNE PORTE QUI NE SE MECANISE PAS ne se joue pas : celle d assistent-befehl
+    // est une PHRASE posee dans la conversation, pas une ancre. Un echec sur
+    // assistent.faden accuserait le conteneur, qui n y est pour rien.
+    const nonMecanisable = s.ouverture.porte_non_mecanisable;
+    if (nonMecanisable) {
+      s.ouverture.mesuree_a_l_ecran = Boolean(nonMecanisable.deja_prouve);
+      s.ouverture.cause_si_echec = nonMecanisable.deja_prouve ? null : "ABSTENTION : " + nonMecanisable.quoi;
+      compte[nonMecanisable.deja_prouve ? "porte_non_mecanisable_deja_prouvee" : "abstention_porte_non_mecanisable"] = (compte[nonMecanisable.deja_prouve ? "porte_non_mecanisable_deja_prouvee" : "abstention_porte_non_mecanisable"] || 0) + 1;
+      console.log("  ⊘ " + s.id.padEnd(28) + "porte NON MECANISABLE (" + String(nonMecanisable.quoi).slice(0, 52) + "…)"
+        + (nonMecanisable.deja_prouve ? " — mais DEJA PROUVEE ailleurs, rien a rejouer" : ""));
+      continue;
+    }
     // Un ecran qui ecrit AU MONTAGE ne s ouvre pas « pour voir ».
     const montage = ECRIT_AU_MONTAGE[s.id];
     if (montage && !MALGRE_LE_MONTAGE) {
