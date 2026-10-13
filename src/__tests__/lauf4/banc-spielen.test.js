@@ -358,7 +358,11 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
       : "autre";
     const parCause = {};
     for (const z of fehler) parCause[cause(z.motif)] = (parCause[cause(z.motif)] || 0) + 1;
-    expect(parCause.autre || 0).toBe(0);
+    // L'ENSEMBLE des causes rencontrées, et non le compte de la fourre-tout :
+    // quand un motif neuf apparaît, le rouge le NOMME au lieu de dire « 0
+    // attendu, 3 obtenu », et c'est tout ce qu'on veut savoir ici.
+    const inconnues = fehler.filter((z) => cause(z.motif) === "autre").map((z) => `${z.id} · ${z.motif}`);
+    expect(inconnues).toEqual([]);
     const schirmTore = (parVerdict.NICHT_SPIELBAR || []).filter((z) => /se joue à l'écran/.test(z.motif)).length;
     console.log(`[LAUF 4 · banc · Drehbuch réel 26.11] ${R.zeilen.length} gestes en ${R.dauer.gesten_ms} ms · `
       + `gestes d'écran ${schirmTore} · `

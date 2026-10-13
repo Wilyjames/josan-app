@@ -227,6 +227,9 @@ function istRechtRefus(motif) {
  *  illisibles. */
 const MOTIF_WORT = /grund|motif|begründ|begruend|reason/i;
 const MONAT_WORT = /geschlossen|abgeschlossen/i;
+/** Un refus d'ABSENCE : la chose visée n'existe pas, donc la porte aurait
+ *  refusé quelle que soit la situation posée par le contrôle. */
+const ABWESEND = /nicht gefunden|existiert nicht|unbekannt|gibt es nicht|nicht vorhanden/i;
 
 function motifGefordert(torName) {
   const s = kontrollStand(torName, "MISSING REASON");
@@ -331,11 +334,27 @@ export const PRUEFER = {
     const mesure = { monat, buero: zu.buero.ergebnis, ergebnis: h.ergebnis, motif: h.motif, geschrieben: ab.keys };
     if (s.code === "M2") {
       if (h.ergebnis === "ok") return r("CLOSED MONTH", PASS, s.text, `M2 : la porte n'écrit ni date ni montant, elle écrit encore après la clôture de ${monat}`, mesure);
-      // Un refus qui parle du mois contredit vraiment M2 ; un refus qui parle
-      // d'autre chose (« Dieses Dokument gibt es nicht ») ne dit rien de M2.
-      return MONAT_WORT.test(h.motif || "")
-        ? r("CLOSED MONTH", FAIL, s.text, `M2 affirmé, mais refus pour le mois clos : ${h.motif}`, mesure)
-        : r("CLOSED MONTH", NS, s.text, `refus qui ne parle pas du mois clos (${h.motif}) : M2 n'est ni confirmé ni démenti`, mesure);
+      // 13.10.2026, SECONDE MESURE, et c'est mon propre banc d'essai qui l'a
+      // imposée. Mon premier correctif demandait au refus de PARLER du mois,
+      // et il a rendu VERT un constat connu : le geste `durchfuehrung|M01`
+      // dont le registre dit M2 alors que la porte exige un motif pour une
+      // Schicht d'un mois clos. Un faux vert, c'est-à-dire exactement ce que
+      // je passais la nuit à retirer, et le témoin l'a attrapé avant le push.
+      //
+      //  LE BON PARTAGE N'EST PAS LE MOT « MOIS », C'EST LA NATURE DU REFUS.
+      //  M2 affirme « elle écrit ENCORE après la clôture ». Deux refus très
+      //  différents s'y opposent :
+      //    · une ABSENCE (« Antrag nicht gefunden ») : la porte aurait refusé
+      //      sans la clôture, elle n'a jamais jugé l'écriture, donc M2 n'est ni
+      //      confirmé ni démenti. Mesuré : 80 cas.
+      //    · une RÈGLE de la porte (« dieses Profil darf eine abgeschlossene
+      //      Schicht nicht ändern », « Grund ist Pflicht ») : la porte A jugé
+      //      l'écriture et l'a refusée, donc elle n'écrit PAS encore, et M2 est
+      //      démenti quel que soit le mot employé. Mesuré : 71 cas, dont le
+      //      constat de mon banc d'essai.
+      return ABWESEND.test(h.motif || "")
+        ? r("CLOSED MONTH", NS, s.text, `refus d'ABSENCE (${h.motif}) : la porte aurait refusé sans la clôture, M2 n'est ni confirmé ni démenti`, mesure)
+        : r("CLOSED MONTH", FAIL, s.text, `M2 affirmé, mais la porte juge l'écriture et la refuse après la clôture : ${h.motif}`, mesure);
     }
     if (h.ergebnis !== "refus") return r("CLOSED MONTH", FAIL, s.text, `${monat} clos, l'écriture datée de ${monat} passe`, mesure);
     // Le verrou n'est éprouvé que si le refus parle du mois. Un « Antrag nicht
