@@ -62,3 +62,19 @@ Reçu : `lohnRepository.freigeben` (03.12) et `statistikRepository.rechnungZeitr
 **04.12 `lohn-freigabe-zuruecknehmen` — réparée et poussée** (`bc0583954`, puis fusion `v2-socle@d930497a0` sans conflit, commit de fusion `bf30662ce`) : en vérifiant la ligne, trouvé que `eingabe.maId` n'est pas un paramètre de la porte (elle attend `mitarbeiterId` — vérifié contre l'appel réel, `LohnBereich.jsx:695`) : corrigé en objet/champ, même famille que le fix `nummer→nr` déjà posé. Erwartet corrigé vers l'état réel transmis par l'adjointe : `{"ergebnis":"refus","motif":"Dieser Lohn ist nicht freigegeben","motifOrt":"repository.js:606"}` (aucune paie n'est jamais libérée dans la fenêtre, donc le statut `FREIGEGEBEN` n'existe jamais pour m01/2026-11 à cette porte, quel que soit le sort de la ligne du 03.12 une fois rejouée) ; le `lesen` qui en dépend corrigé en cohérence (`zustand: "freigegeben"` → `"nicht freigegeben"`). `geste-schema` : 0 faute (7281 gestes, après fusion du socle). Juge : cette ligne reste sans fehler.
 
 **RENDU aujourd'hui** : une ligne, comme annoncé par l'adjointe (« ça ne fait pas un lot »). **EN MAIN** : rien — les deux lignes bloquées ne sont pas à moi tant que le banc n'a pas rejoué. **Je propose** : reprendre la recherche de gabarits katalog additifs sur `2026-12-03.kontrolle.json` (le socle a bougé, `4c83a3bef` → `d930497a0`, de nouveaux gabarits d'autres lots y sont entrés — à vérifier si l'un des deux candidats que j'avais écartés le 12.10, `zeitbefundRepository.abrechnungSetzen` ou `lohnRepository.konditionenZuruecknehmen`, est devenu posable), ou reprendre toute autre ligne qu'on m'assigne. Je prends le premier en l'absence de réponse, et je repasserai aussi par `TABLEAU/K6B.md`/`K6C.md`/`K4.md` avant de m'y mettre, par prudence contre un nouveau routage par jour plutôt que par suffixe.
+
+## 2026-10-13 — `jugeable.mjs` passé sur mes trois lignes (socle `d65053a32`, train 27)
+
+Reçu l'outil, pas pris son mot : `node scripts/v10/lauf4/jugeable.mjs --ligne <id> --preuve 72fb3858a --tete <ma tête>` sur les trois, un à la fois puis `--tous`.
+
+```
+NON 2026-12-03|lohn|lohn-freigeben-klaerung|2026-11#v3                    → ENTREE_BOUGEE (eingabe)
+NON 2026-12-03|statistiker|t8-5-rechnung-november|RE-VT2609-9001#v3       → ENTREE_BOUGEE (eingabe)
+NON 2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3                    → ENTREE_BOUGEE (eingabe)
+```
+
+Les deux premières : confirme exactement ce que l'adjointe avait dit — c'est mon propre fix `eingabe` d'avant-hier (`279d079e8`, `klaerung→mitarbeiterId` et `nummer→nr`) qui a bougé l'entrée depuis `72fb3858a`. Rien de neuf, rien retouché, comme demandé.
+
+La troisième est une surprise que l'outil découvre à ma place : **j'ai moi-même rendu `lohn-freigabe-zuruecknehmen` NON JUGEABLE dans ce tour**, en corrigeant `eingabe.maId → mitarbeiterId` (poussé `bc0583954`). Vérifié en rejouant l'outil sur ma tête PRÉCÉDENTE (`25ed9219b`, avant ce fix) : `ok … jugeable`. C'est bien mon édit, et lui seul, qui a bougé l'entrée. Je ne l'annule pas : c'est le même genre de correctif objet/champ que `nummer→nr`, vérifié contre l'appel réel (`LohnBereich.jsx:695` passe `mitarbeiterId`, jamais `maId`) — un vrai bug, pas une supposition sur l'état du monde. L'attendu que j'ai posé (« Dieser Lohn ist nicht freigegeben », ta décision) reste mon meilleur raisonnement sur ce que rendra un geste correctement fielded ; mais au sens strict de l'outil, cette ligne rejoint maintenant les deux autres : **aucune de mes trois lignes du tas n'est jugeable tant que le banc n'a pas rejoué sur ma tête `24a4cd301`.** Je le dis moi-même avant que l'outil n'ait à le redire.
+
+**Proposition inchangée** : rien en main sur le tas des refus (les trois attendent le même rejeu) ; je prends le katalog additif sur `2026-12-03.kontrolle.json`, sauf ligne assignée.
