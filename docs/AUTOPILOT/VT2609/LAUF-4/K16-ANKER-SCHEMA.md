@@ -74,3 +74,11 @@ Trois des six ancres-panneaux sont dans le Wochenplan (`plan.import-vorschau`, `
 ## Les trois panneaux du Wochenplan, cités et non recopiés
 
 `wochenplan.soll-bogen`, `wochenplan.schichten-bogen` et `wochenplan.duplizieren-bogen` sont des PANNEAUX et non des gestes : ils se constatent, ne se cliquent pas, et aucun ne porte de croix ni d'Échap, si bien que le clic sur leur fond est la seule sortie neutre. Tout est écrit à la section D de `docs/AUTOPILOT/VT2609/LAUF-4/P5-ARRIERE-PLAN-DE-LECTURE.md`, que ce document CITE au lieu de le recopier : une copie se périmerait sans prévenir. Aucune ancre de ce schéma ne vit dans ces trois panneaux.
+
+## CE QUE LE CHIFFRE DE CE LEVIER NE COUVRE PAS (à lire avant toute soustraction)
+
+CETTE SECTION VOYAGE AVEC LE CHIFFRE, et elle est écrite avant lui exprès. Quand ce levier rendra son compte de gestes rendus jouables à l'écran, la tentation sera de soustraire et de croire que les gestes des portes voisines sont gagnés aussi. Ils ne le sont pas.
+
+LA RAISON, MESURÉE sur `anwesenheit.fahrtStatusMelden` : ses 256 lignes de preuve ne sont pas jouables parce que la porte qu'elles nomment N'EXISTE PAS au registre (voir `K16-CAUSE-FAHRTSTATUS-256.md`). J'ai posé l'ancre qui manquait sur ses trois boutons, et elle est juste : le geste est ciblable à l'écran. Mais UNE ANCRE NE CRÉE PAS UNE PORTE. Ces 256 resteront hors registre avec mes ancres posées, et aucun chiffre de ce levier ne doit être lu comme les ayant fermées.
+
+DEUX MESURES DISJOINTES, qu'il faut nommer séparément dans toute phrase qui les compte : « jouable à l'écran » se prouve par une ancre et un sélecteur ; « porte au registre » se prouve par une écriture qui passe par un repository. Un levier qui ne couvre pas ce qu'on croit qu'il couvre est la façon la plus propre de fabriquer un faux progrès, et un chiffre qui ressemble à un progrès est le plus dangereux, parce que personne ne le conteste.

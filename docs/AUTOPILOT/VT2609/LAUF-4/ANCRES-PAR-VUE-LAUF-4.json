@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-13T08:53:34.330Z",
+ "erzeugtAm": "2026-10-13T09:11:24.468Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2086,
+  "ancresDansLeCode": 2087,
   "vues": 67,
   "ancresIntrouvables": 762,
   "avecCandidate": 336,
@@ -6777,72 +6777,77 @@
    {
     "anker": "kraftstoff.anfrage",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 220
+    "zeile": 228
    },
    {
     "anker": "kraftstoff.anfrage-in-arbeit",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 240
+    "zeile": 249
    },
    {
     "anker": "kraftstoff.anfrage.ablehnen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 437
+    "zeile": 446
    },
    {
     "anker": "kraftstoff.anfrage.annehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 434
+    "zeile": 443
    },
    {
     "anker": "kraftstoff.anfrage.mission",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 298
+    "zeile": 307
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 311
+    "zeile": 320
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 329
+    "zeile": 338
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 335
+    "zeile": 344
    },
    {
     "anker": "kraftstoff.anfrage.unterkunft-pruefung.wahl",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 472
+    "zeile": 481
    },
    {
     "anker": "kraftstoff.anfragen.unterkunft-hinweise",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-    "zeile": 578
+    "zeile": 587
    },
    {
     "anker": "kraftstoff.beleg",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 239
+    "zeile": 243
    },
    {
     "anker": "kraftstoff.beleg-erinnern",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 313
+    "zeile": 317
+   },
+   {
+    "anker": "kraftstoff.beleg-pruefung",
+    "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+    "zeile": 81
    },
    {
     "anker": "kraftstoff.beleg-uebernehmen",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 161
+    "zeile": 165
    },
    {
     "anker": "kraftstoff.belege-phase",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 392
+    "zeile": 396
    },
    {
     "anker": "kraftstoff.leitstand",
@@ -6872,12 +6877,12 @@
    {
     "anker": "kraftstoff.salden",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 494
+    "zeile": 498
    },
    {
     "anker": "kraftstoff.saldo",
     "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-    "zeile": 499
+    "zeile": 503
    },
    {
     "anker": "kraftstoff.verbrauch",
@@ -21880,12 +21885,12 @@
     "gestes": [
      "2026-11-27|mitarbeiter|funktion|mitarbeiter-kraftstoff-anfrage#v3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      }
     ]
    }
@@ -24658,7 +24663,7 @@
      "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
      "2026-11-28|qm|falscher-akteur|kraftstoffRepository.chatSenden#kontrolle"
     ],
-    "ancresDeLaVue": 30
+    "ancresDeLaVue": 31
    }
   },
   "fuhrpark-adac-bearbeiten": {
@@ -25931,7 +25936,7 @@
      "2026-12-06|kraftstoff|erfahrung-dunkel|kraftstoff#v3",
      "2026-12-06|kraftstoff|erfahrung-140|kraftstoff#v3"
     ],
-    "ancresDeLaVue": 30
+    "ancresDeLaVue": 31
    },
    "telefon-hochformat-474": {
     "gestes": [
@@ -27274,7 +27279,7 @@
      "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle",
      "2026-11-30|gf|veraltet|kraftstoffRepository.verbrauchRegelnSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 30
+    "ancresDeLaVue": 31
    },
    "kraftstoff-verbrauch-woche": {
     "gestes": [
@@ -27395,47 +27400,47 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.ablehnen#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.ablehnen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -27448,47 +27453,47 @@
      "2026-11-29|kraftstoff|funktion|kraftstoff-abweichungen#v3",
      "2026-12-15|fahrgemeinschaft|nicht-optimiert|B08#woche3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -27501,47 +27506,47 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.annehmen#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.annehmen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -27554,47 +27559,47 @@
      "2026-11-28|gf|veraltet|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.aufrechnungFreischalten#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -27606,47 +27611,47 @@
      "2026-11-29|kraftstoff|funktion|kraftstoff-whatsapp-bericht#v3",
      "2026-11-29|kraftstoff|funktion|kraftstoff-parametres#v3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -27659,47 +27664,47 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.belegverlustErfassen#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.belegverlustErfassen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.beleg",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 239
+      "zeile": 243
      },
      {
       "anker": "kraftstoff.beleg-erinnern",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 313
+      "zeile": 317
+     },
+     {
+      "anker": "kraftstoff.beleg-pruefung",
+      "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+      "zeile": 81
      },
      {
       "anker": "kraftstoff.beleg-uebernehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 161
+      "zeile": 165
      },
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
-     },
-     {
-      "anker": "kraftstoff.anfrage.mission",
-      "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 443
      }
     ]
    }
@@ -27712,22 +27717,27 @@
      "2026-11-26|kraftstoff|funktion|kraftstoff-belegverlust#v3",
      "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.beleg",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 239
+      "zeile": 243
      },
      {
       "anker": "kraftstoff.beleg-erinnern",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 313
+      "zeile": 317
+     },
+     {
+      "anker": "kraftstoff.beleg-pruefung",
+      "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+      "zeile": 81
      },
      {
       "anker": "kraftstoff.beleg-uebernehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 161
+      "zeile": 165
      },
      {
       "anker": "kraftstoff.reiter-rueck",
@@ -27737,22 +27747,17 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
-     },
-     {
-      "anker": "kraftstoff.anfrage.annehmen",
-      "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 446
      }
     ]
    }
@@ -27764,47 +27769,47 @@
      "2026-12-11|kraftstoff|leitstand-morgen|belege-dezember#woche3",
      "2026-12-16|statistiker|kraftstoff-dezember|B08#woche3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -27817,7 +27822,7 @@
      "2026-11-28|qm|falscher-akteur|kraftstoffRepository.bewegungStornieren#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.bewegungStornieren#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.reiter-rueck",
@@ -27827,37 +27832,37 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      }
     ]
    }
@@ -27870,47 +27875,47 @@
      "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.erinnern#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.beleg-erinnern",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 313
+      "zeile": 317
      },
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      }
     ]
    }
@@ -27923,47 +27928,47 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.freigabeKorrigieren#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.freigabeKorrigieren#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -27973,47 +27978,47 @@
     "gestes": [
      "2026-12-14|mitarbeiter|fahrzeug-lesen|M13#woche3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    },
@@ -28088,47 +28093,47 @@
      "2026-11-28|gf|veraltet|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.lohnabzugVorschlagen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -28141,7 +28146,7 @@
      "2026-11-28|qm|falscher-akteur|kraftstoffRepository.vorschussFehlend#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.vorschussFehlend#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.reiter-rueck",
@@ -28151,37 +28156,37 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      }
     ]
    }
@@ -28191,47 +28196,47 @@
     "gestes": [
      "2026-11-29|kraftstoff|funktion|kraftstoff-whatsapp-bericht#v3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -28350,47 +28355,47 @@
      "2026-11-28|qm|falscher-akteur|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.pruefungWiederOeffnen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.wahl",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 472
+      "zeile": 481
+     },
+     {
+      "anker": "kraftstoff.beleg-pruefung",
+      "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+      "zeile": 81
      },
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
-     },
-     {
-      "anker": "kraftstoff.anfrage.annehmen",
-      "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 446
      }
     ]
    }
@@ -28403,7 +28408,7 @@
      "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungAnfordern#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.reiter-rueck",
@@ -28413,37 +28418,37 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      }
     ]
    }
@@ -28456,7 +28461,7 @@
      "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
      "2026-11-28|gf|veraltet|kraftstoffRepository.rueckzahlungErledigen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.reiter-rueck",
@@ -28466,37 +28471,37 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      }
     ]
    }
@@ -28509,7 +28514,7 @@
      "2026-11-28|kraftstoff|funktion|kraftstoff-rueckzahlung-erledigen#v3",
      "2026-11-29|kraftstoff|ohne-g0|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.reiter-rueck",
@@ -28519,37 +28524,37 @@
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      }
     ]
    }
@@ -28562,47 +28567,47 @@
      "2026-11-30|qm|falscher-akteur|kraftstoffRepository.tankbelegWiederherstellen#kontrolle",
      "2026-11-30|gf|veraltet|kraftstoffRepository.tankbelegWiederherstellen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.beleg",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 239
+      "zeile": 243
      },
      {
       "anker": "kraftstoff.beleg-erinnern",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 313
+      "zeile": 317
+     },
+     {
+      "anker": "kraftstoff.beleg-pruefung",
+      "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+      "zeile": 81
      },
      {
       "anker": "kraftstoff.beleg-uebernehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 161
+      "zeile": 165
      },
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
-     },
-     {
-      "anker": "kraftstoff.anfrage.mission",
-      "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 443
      }
     ]
    }
@@ -28615,47 +28620,47 @@
      "2026-11-26|kraftstoff|funktion|kraftstoff-pruefung-wieder-oeffnen#v3",
      "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr1#v3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.beleg",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 239
+      "zeile": 243
      },
      {
       "anker": "kraftstoff.beleg-erinnern",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 313
+      "zeile": 317
+     },
+     {
+      "anker": "kraftstoff.beleg-pruefung",
+      "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+      "zeile": 81
      },
      {
       "anker": "kraftstoff.beleg-uebernehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "zeile": 161
+      "zeile": 165
      },
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
-     },
-     {
-      "anker": "kraftstoff.anfrage.mission",
-      "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 443
      }
     ]
    }
@@ -28668,47 +28673,47 @@
      "2026-11-29|kraftstoff|funktion|kraftstoff-parametres#v3",
      "2026-11-29|kraftstoff|funktion|kraftstoff-bericht#v3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -28721,47 +28726,47 @@
      "2026-11-26|qm|falscher-akteur|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
      "2026-11-26|gf|veraltet|kraftstoffRepository.anfrageWiederOeffnen#kontrolle"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -28771,47 +28776,47 @@
     "gestes": [
      "2026-11-29|kraftstoff|funktion|kraftstoff-zuordnung-manuell#v3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -28821,47 +28826,47 @@
     "gestes": [
      "2026-11-26|kraftstoff|funktion|kraftstoff-tankbeleg-pruefen#v3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }
@@ -28873,47 +28878,47 @@
      "2026-11-29|kraftstoff|funktion|kraftstoff-zuordnung-aufheben#v3",
      "2026-11-29|lnb|funktion|lnb-tankbeleg#v3"
     ],
-    "ancresDeLaVue": 30,
+    "ancresDeLaVue": 31,
     "candidates": [
      {
       "anker": "kraftstoff.anfrage",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 220
+      "zeile": 228
      },
      {
       "anker": "kraftstoff.anfrage-in-arbeit",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 240
+      "zeile": 249
      },
      {
       "anker": "kraftstoff.anfrage.ablehnen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 437
+      "zeile": 446
      },
      {
       "anker": "kraftstoff.anfrage.annehmen",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 434
+      "zeile": 443
      },
      {
       "anker": "kraftstoff.anfrage.mission",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 298
+      "zeile": 307
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 311
+      "zeile": 320
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 329
+      "zeile": 338
      },
      {
       "anker": "kraftstoff.anfrage.unterkunft-pruefung.geprueft",
       "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "zeile": 335
+      "zeile": 344
      }
     ]
    }

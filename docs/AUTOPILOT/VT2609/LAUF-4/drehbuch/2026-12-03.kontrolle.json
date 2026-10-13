@@ -520,7 +520,7 @@
     "ankerVorschlag": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    }
   },
   {
@@ -599,7 +599,7 @@
     "ankerVorschlag": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -692,7 +692,7 @@
     "ankerVorschlag": [
      "nk.geste.erklaerung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungAnfordern : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -869,7 +869,7 @@
     "ankerVorschlag": [
      "nk.geste.ursache"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    }
   },
   {
@@ -953,7 +953,7 @@
     "ankerVorschlag": [
      "nk.geste.ursache"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
@@ -1046,7 +1046,7 @@
     "ankerVorschlag": [
      "nk.geste.ursache"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"
@@ -1884,7 +1884,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    }
   },
   {
@@ -1960,7 +1960,7 @@
     "ankerVorschlag": [
      "master-mois-reouvrir"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -2108,7 +2108,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|lohn|recht-entzogen|abschlussRepository.oeffnen#kontrolle",
@@ -2162,7 +2162,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    }
   },
   {
@@ -2239,7 +2239,7 @@
     "ankerVorschlag": [
      "kraftstoff-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.ablehnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen » ; ancre non trouvée dans le code : « kraftstoff-ablehnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.ablehnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen » ; ancre non trouvée dans le code : « kraftstoff-ablehnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-ablehnen",
@@ -2322,7 +2322,7 @@
     "ankerVorschlag": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-wieder-oeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-wieder-oeffnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
@@ -2407,7 +2407,7 @@
     "ankerVorschlag": [
      "kraftstoff-annehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.annehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen » ; ancre non trouvée dans le code : « kraftstoff-annehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.annehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen » ; ancre non trouvée dans le code : « kraftstoff-annehmen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-annehmen",
@@ -2489,7 +2489,7 @@
     "ankerVorschlag": [
      "kraftstoff-aufrechnung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») » ; ancre non trouvée dans le code : « kraftstoff-aufrechnung » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.aufrechnungFreischalten : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, case « Aufrechnung ») » ; ancre non trouvée dans le code : « kraftstoff-aufrechnung » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-aufrechnung"
@@ -2573,7 +2573,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -2657,7 +2657,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -2737,7 +2737,7 @@
     "ankerVorschlag": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-pruefen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-pruefen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -2818,7 +2818,7 @@
     "ankerVorschlag": [
      "kraftstoff-belegverlust"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustErfassen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « FREIGEGEBEN, BELEG FEHLT », « 🚫 Beleg verloren ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust"
@@ -2900,7 +2900,7 @@
     "ankerVorschlag": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -2982,7 +2982,7 @@
     "ankerVorschlag": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -3157,7 +3157,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -3236,7 +3236,7 @@
     "ankerVorschlag": [
      "kraftstoff-erinnern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.erinnern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« 🔔 Erinnern ») » ; ancre non trouvée dans le code : « kraftstoff-erinnern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.erinnern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« 🔔 Erinnern ») » ; ancre non trouvée dans le code : « kraftstoff-erinnern » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-erinnern"
@@ -3319,7 +3319,7 @@
     "ankerVorschlag": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») » ; ancre non trouvée dans le code : « kraftstoff-freigabe-korrigieren » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») » ; ancre non trouvée dans le code : « kraftstoff-freigabe-korrigieren » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -3399,7 +3399,7 @@
     "ankerVorschlag": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») » ; ancre non trouvée dans le code : « kraftstoff-lohnabzug-vorschlagen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») » ; ancre non trouvée dans le code : « kraftstoff-lohnabzug-vorschlagen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -3473,7 +3473,7 @@
     "ankerVorschlag": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -3556,7 +3556,7 @@
     "ankerVorschlag": [
      "kraftstoff-rueckzahlung-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-anfordern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-anfordern » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern"
@@ -3636,7 +3636,7 @@
     "ankerVorschlag": [
      "kraftstoff-rueckzahlung-erledigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-erledigen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-erledigen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
@@ -3719,7 +3719,7 @@
     "ankerVorschlag": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -3793,7 +3793,7 @@
     "ankerVorschlag": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-papierkorb » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-papierkorb » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -3866,7 +3866,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -3947,7 +3947,7 @@
     "ankerVorschlag": [
      "kfv-r3"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.verbrauchRegelnSpeichern : ansicht « fuel », chemin « Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern ») » ; ancre non trouvée dans le code : « kfv-r3 » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.verbrauchRegelnSpeichern : ansicht « fuel », chemin « Kraftstoff › Leitstand › 📈 Verbrauch (Alarmschwelle, « Speichern ») » ; ancre non trouvée dans le code : « kfv-r3 » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "U|kraftstoff-verbrauch-woche|kfv-r3"
@@ -4028,7 +4028,7 @@
     "ankerVorschlag": [
      "kraftstoff-nicht-zurueckgezahlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») » ; ancre non trouvée dans le code : « kraftstoff-nicht-zurueckgezahlt » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») » ; ancre non trouvée dans le code : « kraftstoff-nicht-zurueckgezahlt » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt"
@@ -4084,7 +4084,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.ablehnen#kontrolle",
@@ -4159,7 +4159,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    }
   },
   {
@@ -4236,7 +4236,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-anlegen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.anlegen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-anlegen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-anlegen"
@@ -4317,7 +4317,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -4397,7 +4397,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-fragen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-fragen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-fragen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-fragen"
@@ -4478,7 +4478,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-freigabe-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigabe-zurueck » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigabe-zurueck » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -4557,7 +4557,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-freigeben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigeben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigeben » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigeben"
@@ -4637,7 +4637,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-geklaert"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-geklaert » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.geklaert : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-geklaert » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-geklaert"
@@ -4718,7 +4718,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -5123,7 +5123,7 @@
     "ankerVorschlag": [
      "lohn-konfig-auto"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn » ; ancre non trouvée dans le code : « lohn-konfig-auto » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.konfigSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Konditionen › Automatischer Lohn » ; ancre non trouvée dans le code : « lohn-konfig-auto » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-konfig-auto"
@@ -5198,7 +5198,7 @@
     "ankerVorschlag": [
      "lohn-nachweis-pdf"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis » ; ancre non trouvée dans le code : « lohn-nachweis-pdf » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.nachweisErzeugt : ansicht « lohnauto », chemin « Lohn (automatisch) › Nachweis » ; ancre non trouvée dans le code : « lohn-nachweis-pdf » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-nachweis-pdf",
@@ -5334,7 +5334,7 @@
     "ankerVorschlag": [
      "master-schreibrecht-case"
     ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.anlegen#kontrolle",
@@ -5469,7 +5469,7 @@
     "ankerVorschlag": [
      "lohn-abzuege-vorschuss"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.vorschussAbziehen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › am 15. abgezogen / abziehen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.vorschussAbziehen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › am 15. abgezogen / abziehen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss"
@@ -5542,7 +5542,7 @@
     "ankerVorschlag": [
      "einsatzleiter-durch-alle-bestaetigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleDurchgefuehrt : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen » ; ancre non trouvée dans le code : « einsatzleiter-durch-alle-bestaetigen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche durchfuehrungRepository.alleDurchgefuehrt : ansicht « durchfuehrung », chemin « Durchführung › BEENDETE SCHICHTEN › Alle offenen als durchgeführt bestätigen » ; ancre non trouvée dans le code : « einsatzleiter-durch-alle-bestaetigen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen"
@@ -5612,7 +5612,7 @@
     "ankerVorschlag": [
      "fg-treffpunkt-aendern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern) » ; ancre non trouvée dans le code : « fg-treffpunkt-aendern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aendern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (✏ ändern) » ; ancre non trouvée dans le code : « fg-treffpunkt-aendern » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-treffpunkt-aendern"
@@ -5781,7 +5781,7 @@
     "ankerVorschlag": [
      "fg-bestaetigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.bestaetigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge » ; ancre non trouvée dans le code : « fg-bestaetigen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.bestaetigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge » ; ancre non trouvée dans le code : « fg-bestaetigen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-bestaetigen",
@@ -5852,7 +5852,7 @@
     "ankerVorschlag": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangBestaetigen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✓ Ich komme » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -5920,7 +5920,7 @@
     "ankerVorschlag": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -5988,7 +5988,7 @@
     "ankerVorschlag": [
      "fg-problem-melden-vorschlaege"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.statusSetzen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren) » ; ancre non trouvée dans le code : « fg-problem-melden-vorschlaege » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.statusSetzen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag (⚠ Problem melden, ⏹ beenden, ↺ wieder aktivieren) » ; ancre non trouvée dans le code : « fg-problem-melden-vorschlaege » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-problem-melden-vorschlaege"
@@ -6131,7 +6131,7 @@
     "ankerVorschlag": [
      "fg-fahrt-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen » ; ancre non trouvée dans le code : « fg-fahrt-anlegen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen » ; ancre non trouvée dans le code : « fg-fahrt-anlegen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-anlegen"
@@ -6202,7 +6202,7 @@
     "ankerVorschlag": [
      "fg-einsteigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen » ; ancre non trouvée dans le code : « fg-einsteigen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen » ; ancre non trouvée dans le code : « fg-einsteigen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
@@ -6270,7 +6270,7 @@
     "ankerVorschlag": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerAusgefallen : ansicht « durchfuehrung », chemin « Durchführung › Schicht « nicht durchgeführt » (cascade Fahrer fehlt) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -6363,7 +6363,7 @@
     "ankerVorschlag": [
      "fg-analyse"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fgVorschlagRepository.speichern : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › 🔄 Analyse aktualisieren » ; ancre non trouvée dans le code : « fg-analyse » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-analyse"
@@ -6433,7 +6433,7 @@
     "ankerVorschlag": [
      "fuhrpark-ereignis-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis » ; ancre non trouvée dans le code : « fuhrpark-ereignis-anlegen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis » ; ancre non trouvée dans le code : « fuhrpark-ereignis-anlegen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-anlegen"
@@ -6503,7 +6503,7 @@
     "ankerVorschlag": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-erfassen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-erfassen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -6572,7 +6572,7 @@
     "ankerVorschlag": [
      "fuhrpark-panne-melden-ma"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneMelden : ansicht « ma », chemin « Profil › Mein Fahrzeug › ⚠ Panne melden » ; ancre non trouvée dans le code : « fuhrpark-panne-melden-ma » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneMelden : ansicht « ma », chemin « Profil › Mein Fahrzeug › ⚠ Panne melden » ; ancre non trouvée dans le code : « fuhrpark-panne-melden-ma » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-melden-ma",
@@ -6640,7 +6640,7 @@
     "ankerVorschlag": [
      "fuhrpark-panne-leitung"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden » ; ancre non trouvée dans le code : « fuhrpark-panne-leitung » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden » ; ancre non trouvée dans le code : « fuhrpark-panne-leitung » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
@@ -6715,7 +6715,7 @@
     "ankerVorschlag": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-versicherung-anlegen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten » ; ancre non trouvée dans le code : « fuhrpark-versicherung-anlegen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -6786,7 +6786,7 @@
     "ankerVorschlag": [
      "kraftstoff-annehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.annehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen » ; ancre non trouvée dans le code : « kraftstoff-annehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.annehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen » ; ancre non trouvée dans le code : « kraftstoff-annehmen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-annehmen",
@@ -6862,7 +6862,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -6933,7 +6933,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-beleg » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -6999,7 +6999,7 @@
     "ankerVorschlag": [
      "kraftstoff-tankbeleg-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-pruefen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegPruefen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege & Konten › Prüfung » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-pruefen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen"
@@ -7090,7 +7090,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.einreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ⑤, « Anfrage senden ») » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -7157,7 +7157,7 @@
     "ankerVorschlag": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugBestaetigen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -7225,7 +7225,7 @@
     "ankerVorschlag": [
      "kraftstoff-lohnabzug-vorschlagen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») » ; ancre non trouvée dans le code : « kraftstoff-lohnabzug-vorschlagen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugVorschlagen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (Mitarbeiter-Konten, « 💶 Vom Lohn abziehen ») » ; ancre non trouvée dans le code : « kraftstoff-lohnabzug-vorschlagen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen"
@@ -7295,7 +7295,7 @@
     "ankerVorschlag": [
      "kraftstoff-rueckzahlung-anfordern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-anfordern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungAnfordern : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERKANNTE FÄLLE », « ↩ Rückzahlung anfordern ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-anfordern » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern"
@@ -7362,7 +7362,7 @@
     "ankerVorschlag": [
      "kraftstoff-rueckzahlung-erledigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-erledigen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungErledigen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« OFFENE RÜCKZAHLUNGEN », « ✓ Zurückgezahlt » ou « ⚖ Mit Lohn aufgerechnet ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-erledigen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
@@ -7433,7 +7433,7 @@
     "ankerVorschlag": [
      "kraftstoff-postfach-hochladen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen » ; ancre non trouvée dans le code : « kraftstoff-postfach-hochladen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegDirektAnlegen : ansicht « postfach », chemin « Baustellen-Postfach › ⛽ Tankbeleg › 📎 Tankbeleg hochladen » ; ancre non trouvée dans le code : « kraftstoff-postfach-hochladen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-postfach-hochladen"
@@ -7501,7 +7501,7 @@
     "ankerVorschlag": [
      "kraftstoff-nicht-zurueckgezahlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») » ; ancre non trouvée dans le code : « kraftstoff-nicht-zurueckgezahlt » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.vorschussFehlend : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ✗ Nicht zurückgezahlt → fehlendes Geld ») » ; ancre non trouvée dans le code : « kraftstoff-nicht-zurueckgezahlt » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt"
@@ -7654,7 +7654,7 @@
     "ankerVorschlag": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box » ; ancre non trouvée dans le code : « lnb-box-neu-zuordnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box » ; ancre non trouvée dans le code : « lnb-box-neu-zuordnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -7732,7 +7732,7 @@
     "ankerVorschlag": [
      "lnb-neu-zuordnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.neuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté) » ; ancre non trouvée dans le code : « lnb-neu-zuordnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.neuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté) » ; ancre non trouvée dans le code : « lnb-neu-zuordnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-neu-zuordnen"
@@ -7813,7 +7813,7 @@
     "ankerVorschlag": [
      "mitarbeiter-ln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen » ; ancre non trouvée dans le code : « mitarbeiter-ln » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnRepository.einreichen : ansicht « ma », chemin « Mitarbeiter-App › Plan › Leistungsnachweis hochladen / digital erfasst / entfernen » ; ancre non trouvée dans le code : « mitarbeiter-ln » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-ln"
@@ -7885,7 +7885,7 @@
     "ankerVorschlag": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.bestaetigen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Bestätigen & RE setzen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich",
@@ -7964,7 +7964,7 @@
     "ankerVorschlag": [
      "lnb-rechnung-manuel-zeitraum-anr"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum » ; ancre non trouvée dans le code : « lnb-rechnung-manuel-zeitraum-anr » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.zeitraumZuordnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Zuordnen par Leistungszeitraum » ; ancre non trouvée dans le code : « lnb-rechnung-manuel-zeitraum-anr » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
@@ -8033,7 +8033,7 @@
     "ankerVorschlag": [
      "lohn-buero-bearbeiten"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-bearbeiten » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.bearbeiten : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-bearbeiten » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-bearbeiten"
@@ -8103,7 +8103,7 @@
     "ankerVorschlag": [
      "lohn-buero-eintragen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-eintragen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.eintragen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-eintragen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-eintragen"
@@ -8176,7 +8176,7 @@
     "ankerVorschlag": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-konditionen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionSetzen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-konditionen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -8242,7 +8242,7 @@
     "ankerVorschlag": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatPruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -8309,7 +8309,7 @@
     "ankerVorschlag": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-abschluss » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatSchliessen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-abschluss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -8375,7 +8375,7 @@
     "ankerVorschlag": [
      "lohn-buero-pruefen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefen"
@@ -8798,7 +8798,7 @@
     "ankerVorschlag": [
      "mitarbeiter-checkin"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) » ; ancre non trouvée dans le code : « mitarbeiter-checkin » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.puenktlichkeitBuchen : ansicht « ma », chemin « Mitarbeiter › Anträge › 📍 Check-in « Ich bin vor Ort » (cascade vers la note) » ; ancre non trouvée dans le code : « mitarbeiter-checkin » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-checkin"
@@ -9008,7 +9008,7 @@
     "ankerVorschlag": [
      "wi-r2"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen » ; ancre non trouvée dans le code : « wi-r2 » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche befundRepository.befundAnlegen : ansicht « defizit », chemin « Wirtschaft › Befunde und Aufgaben › Befund anlegen » ; ancre non trouvée dans le code : « wi-r2 » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "U|wirtschaft|wi-r2"
@@ -9082,7 +9082,7 @@
     "ankerVorschlag": [
      "statistiker-eigene-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-erfassen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenSpeichern : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-erfassen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-erfassen",
@@ -9152,7 +9152,7 @@
     "ankerVorschlag": [
      "statistiker-kostenmodell-aendern"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-kostenmodell-aendern » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-kostenmodell-aendern » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-aendern"
@@ -9223,7 +9223,7 @@
     "ankerVorschlag": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle » ; ancre non trouvée dans le code : « statistiker-leistungszeitraum » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle » ; ancre non trouvée dans le code : « statistiker-leistungszeitraum » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -9299,7 +9299,7 @@
     "ankerVorschlag": [
      "statistiker-masse-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenEntscheiden : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-masse-ablehnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-annehmen",
@@ -9370,7 +9370,7 @@
     "ankerVorschlag": [
      "statistiker-vorschlag-entscheiden"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-vorschlag-entscheiden » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungSetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-vorschlag-entscheiden » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-vorschlag-entscheiden"
@@ -9583,7 +9583,7 @@
     "ankerVorschlag": [
      "unterkunft-auszieht-heute"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.freigeben : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute » ; ancre non trouvée dans le code : « unterkunft-auszieht-heute » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.freigeben : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute » ; ancre non trouvée dans le code : « unterkunft-auszieht-heute » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-auszieht-heute"
@@ -9655,7 +9655,7 @@
     "ankerVorschlag": [
      "unterkunft-zahlung-erfassen-legacy"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.zahlungErfassen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › 💶 Zahlung erfassen » ; ancre non trouvée dans le code : « unterkunft-zahlung-erfassen-legacy » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.zahlungErfassen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › 💶 Zahlung erfassen » ; ancre non trouvée dans le code : « unterkunft-zahlung-erfassen-legacy » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-erfassen-legacy",
@@ -9728,7 +9728,7 @@
     "ankerVorschlag": [
      "unterkunft-zahlung-erfassen-legacy"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.erfassen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag » ; ancre non trouvée dans le code : « unterkunft-zahlung-erfassen-legacy » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.erfassen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag » ; ancre non trouvée dans le code : « unterkunft-zahlung-erfassen-legacy » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-erfassen-legacy",
@@ -9985,7 +9985,7 @@
     "ankerVorschlag": [
      "einsatzleiter-freigabe-decider"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeEntscheiden : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › Ja, freigeben / Ablehnen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-decider » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-decider"
@@ -10058,7 +10058,7 @@
     "ankerVorschlag": [
      "verwaltung-kosten-erfassen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle » ; ancre non trouvée dans le code : « verwaltung-kosten-erfassen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle » ; ancre non trouvée dans le code : « verwaltung-kosten-erfassen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
@@ -10124,7 +10124,7 @@
     "ankerVorschlag": [
      "verwaltung-psa-livraison"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLiefern : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ✓ Buchen » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLiefern : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ✓ Buchen » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-livraison"
@@ -10195,7 +10195,7 @@
     "ankerVorschlag": [
      "verwaltung-psa-bestellung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-anlegen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-anlegen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-anlegen"
@@ -10265,7 +10265,7 @@
     "ankerVorschlag": [
      "verwaltung-schulung-anlegen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung » ; ancre non trouvée dans le code : « verwaltung-schulung-anlegen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung » ; ancre non trouvée dans le code : « verwaltung-schulung-anlegen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
@@ -10866,7 +10866,7 @@
     "ankerVorschlag": [
      "lohn-abzuege-vorschuss-storno"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.abzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge › Vorschüsse › ↩ Abzug zurücknehmen » ; ancre non trouvée dans le code : « lohn-abzuege-vorschuss-storno » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-vorschuss-storno"
@@ -11021,7 +11021,7 @@
     "ankerVorschlag": [
      "fg-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.ablehnen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge » ; ancre non trouvée dans le code : « fg-ablehnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.ablehnen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge » ; ancre non trouvée dans le code : « fg-ablehnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-ablehnen",
@@ -11089,7 +11089,7 @@
     "ankerVorschlag": [
      "fg-bestaetigung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.bestaetigungAufheben : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag » ; ancre non trouvée dans le code : « fg-bestaetigung-aufheben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.bestaetigungAufheben : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag » ; ancre non trouvée dans le code : « fg-bestaetigung-aufheben » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-bestaetigung-aufheben"
@@ -11160,7 +11160,7 @@
     "ankerVorschlag": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.empfangZurueckziehen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ↩ Doch nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -11227,7 +11227,7 @@
     "ankerVorschlag": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -11298,7 +11298,7 @@
     "ankerVorschlag": [
      "mitarbeiter-fahrgemeinschaft"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.mitfahrtAbsagen : ansicht « ma », chemin « Profil › Meine Fahrgemeinschaft › ✗ Kann nicht mitfahren » ; ancre non trouvée dans le code : « mitarbeiter-fahrgemeinschaft » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft"
@@ -11424,7 +11424,7 @@
     "ankerVorschlag": [
      "fg-aussteigen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) » ; ancre non trouvée dans le code : « fg-aussteigen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) » ; ancre non trouvée dans le code : « fg-aussteigen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
@@ -11491,7 +11491,7 @@
     "ankerVorschlag": [
      "einsatzleiter-fg-fahrer-fehlt"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.fahrerZurueck : ansicht « durchfuehrung », chemin « Durchführung › constat « nicht durchgeführt » retiré (cascade Fahrer zurück) » ; ancre non trouvée dans le code : « einsatzleiter-fg-fahrer-fehlt » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt"
@@ -11559,7 +11559,7 @@
     "ankerVorschlag": [
      "fg-fahrt-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen » ; ancre non trouvée dans le code : « fg-fahrt-loeschen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen » ; ancre non trouvée dans le code : « fg-fahrt-loeschen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
@@ -11625,7 +11625,7 @@
     "ankerVorschlag": [
      "fuhrpark-ereignis-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisLoeschen : ansicht « fzereignis », chemin « Ereignisse › 🗑 Ereignis entfernen » ; ancre non trouvée dans le code : « fuhrpark-ereignis-loeschen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisLoeschen : ansicht « fzereignis », chemin « Ereignisse › 🗑 Ereignis entfernen » ; ancre non trouvée dans le code : « fuhrpark-ereignis-loeschen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-loeschen"
@@ -11691,7 +11691,7 @@
     "ankerVorschlag": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-loeschen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « fuhrpark-kfzkosten-loeschen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -11759,7 +11759,7 @@
     "ankerVorschlag": [
      "fuhrpark-protokoll-widerrufen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollWiderrufen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › ↩ Protokoll widerrufen » ; ancre non trouvée dans le code : « fuhrpark-protokoll-widerrufen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollWiderrufen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › ↩ Protokoll widerrufen » ; ancre non trouvée dans le code : « fuhrpark-protokoll-widerrufen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-protokoll-widerrufen"
@@ -11828,7 +11828,7 @@
     "ankerVorschlag": [
      "kraftstoff-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.ablehnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen » ; ancre non trouvée dans le code : « kraftstoff-ablehnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.ablehnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen » ; ancre non trouvée dans le code : « kraftstoff-ablehnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-ablehnen",
@@ -11898,7 +11898,7 @@
     "ankerVorschlag": [
      "kraftstoff-belegverlust-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegverlustZuruecknehmen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Belegverlust zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-belegverlust-zuruecknehmen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen"
@@ -11967,7 +11967,7 @@
     "ankerVorschlag": [
      "kraftstoff-buchung-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.bewegungStornieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« ↩ Buchung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-buchung-zuruecknehmen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen"
@@ -12037,7 +12037,7 @@
     "ankerVorschlag": [
      "kraftstoff-freigabe-korrigieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») » ; ancre non trouvée dans le code : « kraftstoff-freigabe-korrigieren » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.freigabeKorrigieren : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte angenommen, bouton « ✎ Korrigieren ») » ; ancre non trouvée dans le code : « kraftstoff-freigabe-korrigieren » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-freigabe-korrigieren"
@@ -12104,7 +12104,7 @@
     "ankerVorschlag": [
      "lohn-abzuege-kraftstoff-decide"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugAblehnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-decide » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide"
@@ -12173,7 +12173,7 @@
     "ankerVorschlag": [
      "lohn-abzuege-kraftstoff-storno"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-storno » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.lohnabzugStornieren : ansicht « lohnauto », chemin « Lohn (automatisch) › Abzüge (« ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « lohn-abzuege-kraftstoff-storno » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-abzuege-kraftstoff-storno"
@@ -12242,7 +12242,7 @@
     "ankerVorschlag": [
      "kraftstoff-pruefung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.pruefungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (carte « ✓ geprüft », « ↩ Prüfung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-pruefung-wieder-oeffnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen"
@@ -12311,7 +12311,7 @@
     "ankerVorschlag": [
      "kraftstoff-rueckzahlung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.rueckzahlungWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Rückzahlungen (« ERLEDIGTE RÜCKZAHLUNGEN », « ↩ Rückzahlung wieder öffnen ») » ; ancre non trouvée dans le code : « kraftstoff-rueckzahlung-wieder-oeffnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen"
@@ -12456,7 +12456,7 @@
     "ankerVorschlag": [
      "lnb-ablehnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) » ; ancre non trouvée dans le code : « lnb-ablehnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) » ; ancre non trouvée dans le code : « lnb-ablehnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -12539,7 +12539,7 @@
     "ankerVorschlag": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen » ; ancre non trouvée dans le code : « lnb-akzeptanz-zurueck » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen » ; ancre non trouvée dans le code : « lnb-akzeptanz-zurueck » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -12611,7 +12611,7 @@
     "ankerVorschlag": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) » ; ancre non trouvée dans le code : « lnb-box-zuordnung-aufheben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) » ; ancre non trouvée dans le code : « lnb-box-zuordnung-aufheben » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -12694,7 +12694,7 @@
     "ankerVorschlag": [
      "lnb-entkoppeln"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.entkoppeln : ansicht « ln », chemin « Leistungsnachweise › Entkoppeln (le chantier a disparu) » ; ancre non trouvée dans le code : « lnb-entkoppeln » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.entkoppeln : ansicht « ln », chemin « Leistungsnachweise › Entkoppeln (le chantier a disparu) » ; ancre non trouvée dans le code : « lnb-entkoppeln » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-entkoppeln"
@@ -12764,7 +12764,7 @@
     "ankerVorschlag": [
      "lnb-rechnung-abgleich"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche rechnungRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › Rechnung › Vorschlag ablehnen » ; ancre non trouvée dans le code : « lnb-rechnung-abgleich » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lnb|lnb-rechnung-abgleich"
@@ -12832,7 +12832,7 @@
     "ankerVorschlag": [
      "lohn-buero-konditionen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-konditionen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.konditionEntfernen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-konditionen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-konditionen"
@@ -12900,7 +12900,7 @@
     "ankerVorschlag": [
      "lohn-buero-corbeille"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.loeschen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-corbeille » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.loeschen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-corbeille » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-corbeille"
@@ -12968,7 +12968,7 @@
     "ankerVorschlag": [
      "lohn-buero-abschluss"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-abschluss » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.monatOeffnen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-abschluss » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-abschluss"
@@ -13036,7 +13036,7 @@
     "ankerVorschlag": [
      "lohn-buero-pruefung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefung-aufheben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.pruefungAufheben : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-pruefung-aufheben » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-pruefung-aufheben"
@@ -13104,7 +13104,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.fallVerwerfen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -13172,7 +13172,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-freigabe-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigabe-zurueck » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-freigabe-zurueck » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-freigabe-zurueck"
@@ -13377,7 +13377,7 @@
     "ankerVorschlag": [
      "material-menge-korrigieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungMengeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Menge » ; ancre non trouvée dans le code : « material-menge-korrigieren » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.bewegungMengeKorrigieren : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ✎ Menge » ; ancre non trouvée dans le code : « material-menge-korrigieren » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|material|material-menge-korrigieren"
@@ -13508,7 +13508,7 @@
     "ankerVorschlag": [
      "chefin-note-korrektur"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.bewertungLoeschen : ansicht « notation », chemin « Notation & Stellungnahme › Note corriger (retirer un point manuellement) » ; ancre non trouvée dans le code : « chefin-note-korrektur » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.bewertungLoeschen : ansicht « notation », chemin « Notation & Stellungnahme › Note corriger (retirer un point manuellement) » ; ancre non trouvée dans le code : « chefin-note-korrektur » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|gf|chefin-note-korrektur"
@@ -13876,7 +13876,7 @@
     "ankerVorschlag": [
      "statistiker-eigene-kosten-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-loeschen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenLoeschen : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-loeschen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-loeschen"
@@ -13945,7 +13945,7 @@
     "ankerVorschlag": [
      "statistiker-kostenmodell-standard"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-kostenmodell-standard » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.kostenmodellZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-kostenmodell-standard » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-kostenmodell-standard"
@@ -14018,7 +14018,7 @@
     "ankerVorschlag": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle » ; ancre non trouvée dans le code : « statistiker-leistungszeitraum-reset » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle » ; ancre non trouvée dans le code : « statistiker-leistungszeitraum-reset » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -14094,7 +14094,7 @@
     "ankerVorschlag": [
      "statistiker-alle-zuruecksetzen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-alle-zuruecksetzen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.zuordnungenZuruecksetzen : ansicht « statzuord », chemin « Statistik › Kosten-Zuordnung » ; ancre non trouvée dans le code : « statistiker-alle-zuruecksetzen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-alle-zuruecksetzen"
@@ -14229,7 +14229,7 @@
     "ankerVorschlag": [
      "unterkunft-auszug-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.belegungWiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung close, ↺ » ; ancre non trouvée dans le code : « unterkunft-auszug-zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.belegungWiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung close, ↺ » ; ancre non trouvée dans le code : « unterkunft-auszug-zuruecknehmen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
@@ -14297,7 +14297,7 @@
     "ankerVorschlag": [
      "unterkunft-zahlung-loeschen-legacy"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.zahlungLoeschen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › badge de paiement, × » ; ancre non trouvée dans le code : « unterkunft-zahlung-loeschen-legacy » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.zahlungLoeschen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › badge de paiement, × » ; ancre non trouvée dans le code : « unterkunft-zahlung-loeschen-legacy » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
@@ -14364,7 +14364,7 @@
     "ankerVorschlag": [
      "unterkunft-vertrag-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-vertrag-wieder-oeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-vertrag-wieder-oeffnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
@@ -14434,7 +14434,7 @@
     "ankerVorschlag": [
      "unterkunft-zahlung-korrigieren"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren » ; ancre non trouvée dans le code : « unterkunft-zahlung-korrigieren » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren » ; ancre non trouvée dans le code : « unterkunft-zahlung-korrigieren » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
@@ -14501,7 +14501,7 @@
     "ankerVorschlag": [
      "unterkunft-faelligkeit-loeschen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen » ; ancre non trouvée dans le code : « unterkunft-faelligkeit-loeschen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen » ; ancre non trouvée dans le code : « unterkunft-faelligkeit-loeschen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
@@ -14568,7 +14568,7 @@
     "ankerVorschlag": [
      "unterkunft-zuordnung-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-zuordnung-wieder-oeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-zuordnung-wieder-oeffnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
@@ -14636,7 +14636,7 @@
     "ankerVorschlag": [
      "einsatzleiter-freigabe-zuruecknehmen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-zuruecknehmen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.einsatzFreigabeZurueckziehen : ansicht « abwesenheiten », chemin « Abwesenheiten › EINSATZ FREIGEBEN › ↩ Entscheidung zurücknehmen » ; ancre non trouvée dans le code : « einsatzleiter-freigabe-zuruecknehmen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
@@ -14704,7 +14704,7 @@
     "ankerVorschlag": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -14763,7 +14763,7 @@
     "ankerVorschlag": [
      "master-personalakte-trennen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) » ; ancre non trouvée dans le code : « master-personalakte-trennen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) » ; ancre non trouvée dans le code : « master-personalakte-trennen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|master|master-personalakte-trennen"
@@ -14830,7 +14830,7 @@
     "ankerVorschlag": [
      "verwaltung-psa-bestellung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
@@ -14898,7 +14898,7 @@
     "ankerVorschlag": [
      "verwaltung-psa-livraison"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-livraison"
@@ -14965,7 +14965,7 @@
     "ankerVorschlag": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -15033,7 +15033,7 @@
     "ankerVorschlag": [
      "verwaltung-verfall-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben » ; ancre non trouvée dans le code : « verwaltung-verfall-aufheben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben » ; ancre non trouvée dans le code : « verwaltung-verfall-aufheben » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
@@ -15398,7 +15398,7 @@
     "ankerVorschlag": [
      "fg-ablehnung-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.ablehnungAufheben : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag » ; ancre non trouvée dans le code : « fg-ablehnung-aufheben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.ablehnungAufheben : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge › Entschieden an diesem Tag » ; ancre non trouvée dans le code : « fg-ablehnung-aufheben » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-ablehnung-aufheben"
@@ -15466,7 +15466,7 @@
     "ankerVorschlag": [
      "fg-fahrt-wiederherstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen » ; ancre non trouvée dans le code : « fg-fahrt-wiederherstellen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen » ; ancre non trouvée dans le code : « fg-fahrt-wiederherstellen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
@@ -15535,7 +15535,7 @@
     "ankerVorschlag": [
      "kraftstoff-wieder-oeffnen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-wieder-oeffnen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.anfrageWiederOeffnen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Anfragen (carte abgelehnt, « ↩ Entscheidung zurücknehmen ») » ; ancre non trouvée dans le code : « kraftstoff-wieder-oeffnen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-wieder-oeffnen"
@@ -15604,7 +15604,7 @@
     "ankerVorschlag": [
      "kraftstoff-tankbeleg-papierkorb"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-papierkorb » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tankbelegWiederherstellen : ansicht « fuel », chemin « Kraftstoff › Leitstand › Belege (« PAPIERKORB, TANKBELEGE », « Tankbeleg wiederherstellen ») » ; ancre non trouvée dans le code : « kraftstoff-tankbeleg-papierkorb » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb"
@@ -15671,7 +15671,7 @@
     "ankerVorschlag": [
      "lohn-buero-corbeille"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.wiederherstellen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-corbeille » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bueroRepository.wiederherstellen : ansicht « lohnauto », chemin « Lohn (automatisch) › Büro » ; ancre non trouvée dans le code : « lohn-buero-corbeille » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-buero-corbeille"
@@ -15739,7 +15739,7 @@
     "ankerVorschlag": [
      "lohn-klaerung-verwerfen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnKlaerungRepository.verwerfenZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Klärung » ; ancre non trouvée dans le code : « lohn-klaerung-verwerfen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|lohn|lohn-klaerung-verwerfen"
@@ -15808,7 +15808,7 @@
     "ankerVorschlag": [
      "material-storno-aufheben"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.stornoAufheben : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ↺ Storno aufheben » ; ancre non trouvée dans le code : « material-storno-aufheben » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.stornoAufheben : ansicht « matverfolgung », chemin « QR-Verfolgung › Journal › ↺ Storno aufheben » ; ancre non trouvée dans le code : « material-storno-aufheben » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|material|material-storno-aufheben"
@@ -15876,7 +15876,7 @@
     "ankerVorschlag": [
      "statistiker-eigene-kosten-wiederherstellen"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-wiederherstellen » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.eigeneKostenWiederherstellen : ansicht « statkosten », chemin « Statistik › Kostenmodell » ; ancre non trouvée dans le code : « statistiker-eigene-kosten-wiederherstellen » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|statistiker|statistiker-eigene-kosten-wiederherstellen"
@@ -15944,7 +15944,7 @@
     "ankerVorschlag": [
      "verwaltung-dokument-endgueltig"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentEndgueltigLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Archivierte Dokumente › 🗑 Endgültig löschen » ; ancre non trouvée dans le code : « verwaltung-dokument-endgueltig » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentEndgueltigLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Archivierte Dokumente › 🗑 Endgültig löschen » ; ancre non trouvée dans le code : « verwaltung-dokument-endgueltig » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-endgueltig"
@@ -16012,7 +16012,7 @@
     "ankerVorschlag": [
      "verwaltung-dokument-entfernen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-dokument-entfernen-retour » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-dokument-entfernen-retour » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-entfernen-retour"
@@ -16080,7 +16080,7 @@
     "ankerVorschlag": [
      "verwaltung-kosten-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
@@ -16148,7 +16148,7 @@
     "ankerVorschlag": [
      "verwaltung-psa-bestellung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
@@ -16216,7 +16216,7 @@
     "ankerVorschlag": [
      "verwaltung-schulung-loeschen-retour"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
@@ -16285,7 +16285,7 @@
     "ankerVorschlag": [
      "master-mois-reouvrir"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -16455,7 +16455,7 @@
     "ankerVorschlag": [
      "master-mois-reouvrir"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -16539,7 +16539,7 @@
     "ankerVorschlag": [
      "master-mois-reouvrir"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -16638,7 +16638,7 @@
     "ankerVorschlag": [
      "master-mois-reouvrir"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche abschlussRepository.oeffnen : ansicht « lohnmonat », chemin « Lohn-Monat » ; ancre non trouvée dans le code : « master-mois-reouvrir » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|master|master-mois-reouvrir",
@@ -16713,7 +16713,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16782,7 +16782,7 @@
     "ankerVorschlag": [
      "mitarbeiter-kraftstoff-anfrage"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.tuevAbweisen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Neue Anfrage (étape ④, véhicule sans TÜV valable) » ; ancre non trouvée dans le code : « mitarbeiter-kraftstoff-anfrage » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage"
@@ -16971,7 +16971,7 @@
     "ankerVorschlag": [
      "nk.geste.erklaerung-zurueck"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung-zurueck » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erklaerungZurueckziehen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erklaerung-zurueck » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.erklaerungAnfordern#kontrolle"
@@ -17465,7 +17465,7 @@
     "ankerVorschlag": [
      "nk.geste.ursache"
     ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2050 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.ursacheFesthalten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.ursache » n'est pas une ancre du code (2051 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
    },
    "nach": [
     "2026-12-03|qm|passage|nichtkonformitaetenRepository.ursacheFesthalten#kontrolle"

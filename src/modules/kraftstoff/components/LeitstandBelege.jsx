@@ -74,7 +74,11 @@ function BelegPruefung({ a, belegPruefen, toast }) {
   };
 
   return (
-    <div className="kf-pruef">
+    /* 13.10.2026 · K16 (levier des ancres, paquet 3) — QUEL JUSTIFICATIF EST CETTE
+       CARTE. Mesuré : « Eingabe behalten » porte la même ancre sur chaque carte de
+       justificatif en phase « beleg_erhalten », et la simulation de la fenêtre en
+       montre jusqu'à huit en même temps. L'identité est celle de la porte (belegId). */
+    <div className="kf-pruef" data-anker="kraftstoff.beleg-pruefung" data-beleg={b && b.id}>
       <div className="kf-pruef-h">🔍 <b>{tt("Prüfung")}</b> — {tt("du entscheidest, welcher Betrag gilt")}</div>
       <div className={"kf-pruef-vs" + (abw && abw.weicht ? " weicht" : "")}>
         <div className="kf-pruef-box">

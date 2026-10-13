@@ -162,3 +162,43 @@ describe("K16 · les deux colonnes de noms de la grille savent dire QUELLE cellu
     expect(nw.includes("{...(kennung || {})}"), "une kennung absente casserait les autres écrans").toBe(true);
   });
 });
+
+// ============================================================
+//  LA MÊME RÈGLE, SUR LES CARTES DE KRAFTSTOFF (paquet 3, 13.10).
+//  Ici l'ancre EXISTAIT déjà, et c'est le cas le plus traître : elle est la
+//  même chaîne sur chaque carte d'une liste qui en montre plusieurs à la
+//  fois, si bien que le premier élément visible n'est pas celui du geste.
+//  Une prise qui désigne la mauvaise carte est pire qu'une prise absente.
+// ============================================================
+describe("K16 · les cartes de Kraftstoff disent QUELLE demande et QUEL justificatif", () => {
+  const ANFRAGEN = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/components/LeitstandAnfragen.jsx"), "utf8");
+  const BELEGE = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/components/LeitstandBelege.jsx"), "utf8");
+
+  it("témoin : les deux écrans sont bien ceux-là, avec leurs boutons de décision", () => {
+    expect(ANFRAGEN.includes('data-anker="kraftstoff.anfrage"'), "la carte d'une demande a disparu").toBe(true);
+    expect(BELEGE.includes('data-anker="kraftstoff.beleg-uebernehmen"'), "le bouton du justificatif a disparu").toBe(true);
+  });
+
+  it("la carte d'une demande porte son identité, celle que la porte emploie", () => {
+    const i = ANFRAGEN.indexOf('data-anker="kraftstoff.anfrage"');
+    expect(i).toBeGreaterThan(0);
+    const balise = ANFRAGEN.slice(i, i + 160);
+    expect(balise.includes("data-anfrage={a.id}"),
+      "sans l'identité, le premier élément visible viserait une autre demande").toBe(true);
+    // L'identité ne doit pas entrer dans l'ancre elle-même.
+    expect(/data-anker=\{"kraftstoff\.anfrage-"\s*\+/.test(ANFRAGEN), "l'identité est passée dans l'ancre").toBe(false);
+  });
+
+  it("la carte d'un justificatif porte la sienne, et son ancre de carte", () => {
+    expect(BELEGE.includes('data-anker="kraftstoff.beleg-pruefung"'), "la carte de prüfung n'a pas d'ancre").toBe(true);
+    const i = BELEGE.indexOf('data-anker="kraftstoff.beleg-pruefung"');
+    const balise = BELEGE.slice(i, i + 140);
+    expect(balise.includes("data-beleg={b && b.id}"), "la carte ne dit pas quel justificatif elle est").toBe(true);
+  });
+
+  it("et l'identité est celle des PORTES, pas une invention de l'écran", () => {
+    // Si l'écran nommait autrement que la porte, le geste ne saurait pas quoi écrire.
+    expect(ANFRAGEN.includes("anfrageId: a.id"), "la porte des demandes n'emploie plus anfrageId: a.id").toBe(true);
+    expect(BELEGE.includes("belegId: b.id"), "la porte des justificatifs n'emploie plus belegId: b.id").toBe(true);
+  });
+});
