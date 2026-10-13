@@ -1,0 +1,263 @@
+{
+ "tor": "kontrolleRepository.setzen",
+ "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "tag": 7,
+  "bi": 7,
+  "d": 7,
+  "status": 7,
+  "wer": 7,
+  "bemerkung": 7,
+  "baustelle": 7,
+  "schichtDatum": 7,
+  "rolle": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: durchfuehrung",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "qm: durchfuehrung",
+  "gf: durchfuehrung",
+  "einsatzleiter: durchfuehrung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|kontrolleRepository.setzen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "bi": 0,
+   "d": 3,
+   "status": "bestaetigt",
+   "wer": "Marco Lenz",
+   "bemerkung": "LAUF 4, essai : situation finale validée",
+   "baustelle": "VT2609-B01 Frankfurt",
+   "schichtDatum": "2026-11-26",
+   "rolle": "teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:elkontrolle"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la décision de l'Einsatzleiter sur une Kontrolle de présence (bestaetigt, abgeschlossen ou offen = retirée) dans state:elkontrolle (kontrolleRepository.setzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|ohne-g0|kontrolleRepository.setzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "d",
+    "status",
+    "wer",
+    "bemerkung",
+    "baustelle",
+    "schichtDatum",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|passage|kontrolleRepository.setzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "d",
+    "status",
+    "wer",
+    "bemerkung",
+    "baustelle",
+    "schichtDatum",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|kontrolleRepository.setzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "d",
+    "status",
+    "wer",
+    "bemerkung",
+    "baustelle",
+    "schichtDatum",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|kontrolleRepository.setzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "d",
+    "status",
+    "wer",
+    "bemerkung",
+    "baustelle",
+    "schichtDatum",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|ohne-r2|kontrolleRepository.setzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "d",
+    "status",
+    "wer",
+    "bemerkung",
+    "baustelle",
+    "schichtDatum",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|kontrolleRepository.setzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "d",
+    "status",
+    "wer",
+    "bemerkung",
+    "baustelle",
+    "schichtDatum",
+    "rolle",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|kontrolleRepository.setzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "d",
+    "status",
+    "wer",
+    "bemerkung",
+    "baustelle",
+    "schichtDatum",
+    "rolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|teamleiter|funktion|teamleiter-praesenz-kontrolle#v3",
+   "rezept": {
+    "familie": "be/teamleiter-2.mjs",
+    "anker": [
+     "teamleiter-praesenz-kontrolle"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Durchführung › Präsenz-Kontrolle (l'appel du chantier)"
+   }
+  },
+  {
+   "id": "2026-12-11|qm|praesenz-kontrolle-refus|B03-2026-12-10#woche3",
+   "rezept": {
+    "familie": "praesenz-kontrolle-refus",
+    "anker": [
+     "df.zeile"
+    ]
+   },
+   "eingabe": {
+    "ansicht": "Durchführung › Präsenz-Kontrolle",
+    "schicht": "VT2609-B03 Karlsruhe, Mi 09.12",
+    "status": "abgeschlossen",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:elkontrolle"
+     },
+     "hinweis": "la porte écrit la clef « state:elkontrolle » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   }
+  },
+  {
+   "id": "2026-12-11|einsatzleiter|praesenz-abschluss|B03-2026-12-09#woche3",
+   "rezept": {
+    "familie": "praesenz-abschluss",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-praesenz-kontrolle"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-praesenz-kontrolle de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-praesenz-kontrolle"
+    ]
+   },
+   "eingabe": {
+    "schicht": "VT2609-B03 Karlsruhe, Mi 09.12",
+    "status": "abgeschlossen",
+    "bemerkung": "Letzter Einsatztag abgeschlossen, M08 und M11 am 09.12, Klärung LN abgeschlossen"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Durchführung › Präsenz-Kontrolle — Plan ⇄ Realität",
+   "input": "Par groupe Kasten-jour : boutons 🟢 anwesend / 🔴 abwesend par personne → anwesenSetzen(s) ; un passage à « abwesend » exige un MOTIF obligatoire (« un…",
+   "anker": "einsatzleiter-praesenz-kontrolle",
+   "szenario": "BE|einsatzleiter|einsatzleiter-praesenz-kontrolle"
+  },
+  {
+   "profil": "teamleiter",
+   "funktion": "Durchführung › Präsenz-Kontrolle (l'appel du chantier)",
+   "input": "Écran durchfuehrung › panneau PraesenzKontrolle : une carte par Kasten-jour, statut suggéré (« noch nicht gemeldet », « vom SAKRA gemeldet », « Abwei…",
+   "anker": "teamleiter-praesenz-kontrolle",
+   "szenario": "BE|teamleiter|teamleiter-praesenz-kontrolle · H2|teamleiter|teamleiter-praesenz-kontrolle"
+  }
+ ]
+}

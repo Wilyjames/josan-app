@@ -1,0 +1,113 @@
+{
+ "tor": "global.globalDemoAktivieren",
+ "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:68)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "akteur": 5,
+  "rolle": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: diagnose",
+  "master: verlauf",
+  "master: glocke",
+  "gf: diagnose"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|master|passage|global.globalDemoAktivieren#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "akteur": "Wilfrid Nya",
+   "rolle": "master"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : Brancher la démo globale : photographie PROFONDE du monde réel entier (BACKUP_KEYS, app:stammdaten, plan:index et chaque semaine, chats, fichiers, photos de Mitarbeiter ET d'accès Dispo, tranches du journal archivé) vers l'espace demo:, puis le drapeau app:demoglobal passe à aktiv:true. Dès cet instant, CHAQUE navigateur bascule seul (boot + temps réel) : toutes les lectures et écritures de toute l'app visent la copie demo:, le monde réel devient inatteignable par l'écran tant que le drapeau tient. Rien n'est détruit dans le réel ; la copie est une vraie copie profonde (JSON.parse/stringify), pas une référence partagée, un champ muté dans la démo ne peut plus se répercuter sur le réel (corrigé R25 03.09.2026). (global.globalDemoAktivieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|master|passage|global.globalDemoAktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|falscher-akteur|global.globalDemoAktivieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|veraltet|global.globalDemoAktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|recht-entzogen|global.globalDemoAktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "akteur",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|global.globalDemoAktivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "akteur",
+    "rolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|master|funktion|master-demo-globale-on#v3",
+   "rezept": {
+    "familie": "be/master-1.mjs",
+    "anker": [
+     "master-demo-globale-on"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Diagnose › MASTER-SCHALTER › Demo einschalten"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "master",
+   "funktion": "Diagnose › MASTER-SCHALTER › Demo einschalten",
+   "input": "Écran Diagnose → carte « MASTER-SCHALTER » → bouton « Demo einschalten ». Question frage() titre « Globale Demo EINSCHALTEN? », détail « Alle Benutze…",
+   "anker": "master-demo-globale-on",
+   "szenario": "BE|master|master-demo-globale-on"
+  }
+ ]
+}
