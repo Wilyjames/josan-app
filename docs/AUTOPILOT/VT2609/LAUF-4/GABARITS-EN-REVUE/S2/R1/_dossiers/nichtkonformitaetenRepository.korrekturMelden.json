@@ -1,0 +1,156 @@
+{
+ "tor": "nichtkonformitaetenRepository.korrekturMelden",
+ "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.korrekturMelden (src/lib/audit/nichtkonformitaeten.js:625)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "massnahmeId": 6,
+  "text": 6,
+  "von": 6,
+  "drole": 6,
+  "akteur": 6,
+  "jetzt": 5,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "qm: abweichungen",
+  "qm: verlauf",
+  "teamleiter: glocke",
+  "gf: glocke",
+  "einsatzleiter: glocke",
+  "statistiker: abweichungen",
+  "gf: abweichungen"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+  "akteur": {
+   "profil": "qm",
+   "konto": "p-rolle-qm"
+  },
+  "eingabe": {
+   "id": "NK-20261202-0001",
+   "massnahmeId": "NK-20261202-0001-M01",
+   "text": "PSA-Ausgabe erfolgt nun mit Unterschriftenliste.",
+   "von": null,
+   "drole": "qm",
+   "akteur": "QM",
+   "jetzt": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:nichtkonformitaeten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Qualitätsmanagement : la déclaration qu'une mesure a été réalisée, elle ne ferme rien, elle dit seulement qu'on a fait (nichtkonformitaetenRepository.korrekturMelden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-05|qm|passage|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "massnahmeId",
+    "text",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|statistiker|falscher-akteur|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "massnahmeId",
+    "text",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|gf|veraltet|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "massnahmeId",
+    "text",
+    "von",
+    "drole",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-05|qm|ohne-m2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "massnahmeId",
+    "text",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|qm|ohne-r2|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "massnahmeId",
+    "text",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-06|qm|recht-entzogen|nichtkonformitaetenRepository.korrekturMelden#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "massnahmeId",
+    "text",
+    "von",
+    "drole",
+    "akteur",
+    "jetzt",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

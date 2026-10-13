@@ -1,0 +1,190 @@
+{
+ "tor": "woerterbuchRepository.ablehnen",
+ "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.ablehnen (src/modules/smart/woerterbuchRepository.js:116)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "id": 8,
+  "wer": 8,
+  "grund": 8,
+  "rolle": 8,
+  "zeit": 8,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: assistent",
+  "master: verlauf",
+  "master: glocke",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "einsatzleiter: glocke",
+  "lohn: glocke",
+  "verwaltung: glocke",
+  "material: glocke",
+  "fuhrpark: glocke",
+  "kraftstoff: glocke",
+  "unterkunft: glocke"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|master|passage|woerterbuchRepository.ablehnen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
+   "wer": "Wilfrid Nya",
+   "grund": "LAUF 4, essai : falsche Baustelle gemeint",
+   "rolle": "master",
+   "zeit": "2026-11-27T10:20:00.000Z",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:woerterbuch"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : écarte une proposition de mot, avec son motif : l'entrée passe « abgelehnt » ; la Disposition est avertie (woerterbuchRepository.ablehnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|master|recht-entzogen|woerterbuchRepository.ablehnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "rolle",
+    "zeit",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|ohne-grund|woerterbuchRepository.ablehnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "rolle",
+    "zeit",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|passage|woerterbuchRepository.ablehnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "rolle",
+    "zeit",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-11-27|teamleiter|falscher-akteur|woerterbuchRepository.ablehnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "rolle",
+    "zeit",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|veraltet|woerterbuchRepository.ablehnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "rolle",
+    "zeit",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|ohne-r2|woerterbuchRepository.annehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "rolle",
+    "zeit"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-annehmen"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|ohne-r2|woerterbuchRepository.vorschlagen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "rolle",
+    "zeit"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|woerterbuchRepository.ablehnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "grund",
+    "rolle",
+    "zeit"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-ablehnen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -1,0 +1,148 @@
+{
+ "tor": "funktionenRepository.funktionenZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#funktionenRepository.funktionenZuruecknehmen (src/modules/verwaltung/funktionenRepository.js:164)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "maId": 7,
+  "codes": 8,
+  "von": 7,
+  "grund": 8,
+  "basis": 2,
+  "_zweitesOnglet": 1,
+  "mitarbeiter": 1
+ },
+ "schirmHints": [
+  "verwaltung: stamm",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "teamleiter: stamm",
+  "gf: stamm",
+  "verwaltung: dokumente"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "verwaltung",
+   "konto": "p-rolle-verwaltung"
+  },
+  "eingabe": {
+   "maId": "m03",
+   "codes": [
+    "100 SI"
+   ],
+   "von": "Petra Sommer",
+   "grund": "LAUF 4, essai : 100 SI zu Unrecht bestätigt"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Petra Sommer : retrait de codes de Funktion (ou de tous) dans la fiche d'un Mitarbeiter (app:stammdaten), puis Zuordnung de la Verwaltung remise en phase (funktionenRepository.funktionenZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|verwaltung|ohne-grund|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "codes",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-27|verwaltung|passage|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "codes",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-27|teamleiter|falscher-akteur|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "codes",
+    "von",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|gf|veraltet|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "codes",
+    "von",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-27|verwaltung|ohne-r0|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "codes",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|verwaltung|funktion-zuruecknehmen|M10-175-SA-W#v3",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "mitarbeiter",
+    "codes",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "funktionsliste.rueckweg"
+   ]
+  },
+  {
+   "id": "2026-12-04|verwaltung|ohne-m2|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "codes",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "codes",
+    "von",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
