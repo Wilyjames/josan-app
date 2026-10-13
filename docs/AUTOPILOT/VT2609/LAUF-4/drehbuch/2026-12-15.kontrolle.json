@@ -260,7 +260,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -292,9 +293,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "les deux personnes sont retirées de leurs trajets : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
     }
@@ -403,7 +405,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -435,9 +438,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "les deux personnes sont retirées de leurs Fahrten : la seconde écriture relit la liste fraîche avant de couper son lien, rien n'est perdu"
     }

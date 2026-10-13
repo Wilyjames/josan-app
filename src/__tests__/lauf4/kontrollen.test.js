@@ -28,7 +28,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { DREHBUCH_DIR, RACINE, FENSTER, WINTERTAGE, KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
-import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG } from "../../../scripts/v10/lauf4/kontrollen.mjs";
+import { erzeugeKontrollen, tagesDatei, QUELLE, TAGE, wacheMotif, bereichVon, drole, FAKTEN, DESTRUKTIV_ECRAN_FINAL_TAG, KOLLISION_QUELLE, KOLLISION_GABARIT } from "../../../scripts/v10/lauf4/kontrollen.mjs";
 import { darfSchreiben, ALLE_PROFILE } from "../../lib/roles.js";
 
 const SWEEP = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "gate-sweep.json"), "utf8"));
@@ -185,8 +185,13 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(L, `${wo} : fichier ${m[1]}`).toBeTruthy();
       const n = Number(m[2]);
       const fenster = norm(L.slice(Math.max(0, n - 4), n + 3).join("\n"));
-      // un motif de la garde se lit sur son gabarit (src/lib/torwache.js:80-81)
-      const teile = quelle === "src/lib/torwache.js:80" ? ["Keine Berechtigung: Rolle „", "darf im Bereich „", "nicht schreiben"] : motif.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3);
+      // un motif de la garde se lit sur son gabarit (src/lib/torwache.js:80-81) ;
+      // la phrase de collision aussi (K7, RAPPORTS/K7-SPEC-KONTROLLEN-MOTIF.md) —
+      // la clef mesurée (« Kollision: state:material ») est une valeur d'essai,
+      // jamais littérale à src/supabase.js:314, qui n'écrit que « Kollision: " + k ».
+      const teile = quelle === "src/lib/torwache.js:80" ? ["Keine Berechtigung: Rolle „", "darf im Bereich „", "nicht schreiben"]
+        : quelle === KOLLISION_QUELLE ? KOLLISION_GABARIT.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3)
+        : motif.split(/\{[^}]*\}/).map(norm).filter((x) => x.length >= 3);
       for (const t of teile) expect(fenster.includes(t), `${wo} : « ${t} » absent de ${quelle}`).toBe(true);
     };
     let geprueft = 0;

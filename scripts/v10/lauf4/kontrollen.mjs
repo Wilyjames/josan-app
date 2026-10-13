@@ -61,11 +61,22 @@ export const WACHE_QUELLE = "src/lib/torwache.js:80";
 export const wacheMotif = (drole, label) =>
   `Keine Berechtigung: Rolle „${ROLLEN.DROLE_LABEL[drole] || drole}“ darf im Bereich „${label}“ nicht schreiben`;
 
-/** La collision du magasin et sa reprise sur l'état frais. */
-export const KOLLISION = Object.freeze({
-  motif: "Kollision: {key}", quelle: "src/supabase.js:314",
-  reprise: "src/lib/storage.js:1515", // mitWiederholung : la mutation entière est rejouée sur l'état relu
-});
+/** La collision du magasin et sa reprise sur l'état frais.
+ *
+ *  13.10.2026, K7 (livré en spec+banc+patch, RAPPORTS/K7-SPEC-KONTROLLEN-MOTIF.md)
+ *  — UN GABARIT RECOPIÉ N'EST PAS UNE PHRASE. La source écrit `new Error("Kollision: "
+ *  + k)` où `k` est LA CLEF du magasin (src/supabase.js:314) : nommer la clef
+ *  mesurée (`basisFuer`) n'est pas la réparation d'un attendu cassé — au socle,
+ *  `motifPasst` traite déjà `{...}` comme un joker satisfiable — c'est un
+ *  RESSERREMENT du joker au strict, qui prouve en plus que la porte écrit la
+ *  bonne clef. Sans clef lisible (plusieurs magasins, clef calculée, rpc) : on
+ *  GARDE LE GABARIT, jamais `null` — un attendu vide accepte tout
+ *  (ergebnis.mjs:136), et retirer un attendu n'est jamais une réparation. */
+export const KOLLISION_QUELLE = "src/supabase.js:314";
+export const KOLLISION_REPRISE = "src/lib/storage.js:1515"; // mitWiederholung : la mutation entière est rejouée sur l'état relu
+export const KOLLISION_GABARIT = "Kollision: {key}";
+export const kollisionMotif = (clef) => (clef ? `Kollision: ${clef}` : KOLLISION_GABARIT);
+export const KOLLISION = Object.freeze({ quelle: KOLLISION_QUELLE, reprise: KOLLISION_REPRISE });
 
 /** Le geste de la Rechte-Matrix (Stammdaten › Schreibrechte › cocher/décocher une case). */
 export const RECHTE_TOR = "rechte.schreibrechtSetzen";
@@ -636,14 +647,25 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     if (K["STALE VERSION/CAS"].stand === "gruen") {
       const B = bereichDer(f);
       const zweiter = a === "mitarbeiter" ? a : ((B && B.standard.find((p) => p !== a && p !== "master")) || a);
-      const c = f.cas;
+      // La clef du magasin que la porte écrit, lue dans la source (K7,
+      // RAPPORTS/K7-SPEC-KONTROLLEN-MOTIF.md) : « toute accolade compte », pas
+      // seulement {key} — une fiche écrit « Kollision: {clé} » en français.
+      const kb = basisFuer(t.porte, { datei: t.datei });
+      const kClef = kb.basis ? String(kb.basis.filter[Object.keys(kb.basis.filter)[0]]).replace(/^eq\./, "") : null;
+      const kMotif = kollisionMotif(kClef);
+      const istGabarit = (m) => /^Kollision:\s*\{[^}]*\}$/.test(String(m || ""));
+      const c = istGabarit(f.cas && f.cas.motif) ? { ...f.cas, motif: kMotif } : f.cas;
       const erw = c.ergebnis === "refus" ? refus(c, `${t.porte}#STALE`) : { ergebnis: "ok" };
-      erw.werte = [{ was: "collision du magasin", wert: KOLLISION.motif, quelle: KOLLISION.quelle }, { was: "état final", wert: glatt(c.endzustand) }];
+      erw.werte = [
+        { was: "collision du magasin", wert: kMotif, quelle: KOLLISION.quelle,
+          ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) },
+        { was: "état final", wert: glatt(c.endzustand) },
+      ];
       ablage(eigenTag, ph, geste({
         tag: eigenTag, profil: zweiter, k: zweiter === "mitarbeiter" ? ak : undefined, familie: "veraltet", t, tor: t.porte,
         eingabe: { ...mitAkteur(c.zweite, a, zweiter), _zweitesOnglet: { gelesenVor: pass.id } }, erwartet: erw,
         lesen: [objektLesen(f, a), objektLesen(f, zweiter)],
-        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: KOLLISION, endzustand: glatt(c.endzustand) })],
+        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: { ...KOLLISION, motif: kMotif, ...(kClef ? { clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) }, endzustand: glatt(c.endzustand) })],
         nach: [pass.id],
         text: `${NAMEN[zweiter] || zweiter}, second onglet ouvert avant le passage, écrit ${t.porte} depuis sa lecture périmée : collision, reprise sur l'état frais`,
         extra: { funktion: f.funktion },

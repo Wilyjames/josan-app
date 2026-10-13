@@ -260,8 +260,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:anschlag_lesungen",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/anschlaege/repository.js:334"
      },
      {
       "was": "état final",
@@ -295,9 +296,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:anschlag_lesungen",
+      "clefQuelle": "src/modules/anschlaege/repository.js:334"
      },
      "endzustand": "les signatures de m03 et de m04 sont toutes deux dans state:anschlag_lesungen (la seconde, rejouée sur l'état frais, s'ajoute) ; rien de perdu"
     }
@@ -711,8 +713,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:warueck",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/bestaetigung/repository.js:504"
      },
      {
       "was": "état final",
@@ -746,9 +749,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:warueck",
+      "clefQuelle": "src/modules/bestaetigung/repository.js:504"
      },
      "endzustand": "la file state:warueck porte les deux retours (Emre Kaya et Kamil Nowak) : la seconde écriture, rejouée par sSeriell sur l'état frais, relit la file avant d'y ajouter le sien"
     }
@@ -1055,8 +1059,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:erinner",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/bestaetigung/repository.js:562"
      },
      {
       "was": "état final",
@@ -1090,9 +1095,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:erinner",
+      "clefQuelle": "src/modules/bestaetigung/repository.js:562"
      },
      "endzustand": "state:erinner porte un cran pour Emre Kaya, Kamil Nowak et Oliver Grant : la seconde mutation, rejouée sur l'état frais, relit state:erinner avant d'y ajouter le sien"
     }
@@ -1376,8 +1382,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:planungsfaelle",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/bestaetigung/repository.js:717"
      },
      {
       "was": "état final",
@@ -1411,9 +1418,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:planungsfaelle",
+      "clefQuelle": "src/modules/bestaetigung/repository.js:717"
      },
      "endzustand": "le cas est entschieden une seule fois (auteur et heure du premier) ; la seconde écriture, rejouée sur l'état frais, trouve le cas déjà tranché et le rend"
     }
@@ -1693,7 +1701,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:conf2, state:warueck) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -1727,9 +1736,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:conf2, state:warueck) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "le retour est validiert une seule fois ; la seconde validation, rejouée sur l'état frais après la collision, ne trouve plus de retour offen et rend null sans écrire"
     }
@@ -2027,8 +2037,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:baustellenfotos",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/dateien/repository.js:377"
      },
      {
       "was": "état final",
@@ -2062,9 +2073,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:baustellenfotos",
+      "clefQuelle": "src/modules/dateien/repository.js:377"
      },
      "endzustand": "les deux photos sont dans le dossier du Kasten ; la seconde écriture, rejouée sur l'état frais après la collision, relit la liste du premier appel et ajoute la sienne"
     }
@@ -2406,8 +2418,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:baustellenfotos",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/dateien/repository.js:626"
      },
      {
       "was": "état final",
@@ -2441,9 +2454,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:baustellenfotos",
+      "clefQuelle": "src/modules/dateien/repository.js:626"
      },
      "endzustand": "les deux photos sont dans le Kasten d'arrivée et plus dans la source ; la seconde écriture, rejouée sur l'état frais, relit les deux listes après le premier déplacement"
     }
@@ -2728,8 +2742,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dateien_status",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/dateien/repository.js:131"
      },
      {
       "was": "état final",
@@ -2763,9 +2778,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dateien_status",
+      "clefQuelle": "src/modules/dateien/repository.js:131"
      },
      "endzustand": "le statut final est « bearbeitet » ; la seconde écriture, rejouée sur l'état frais, relit « in_bearbeitung » comme valeur d'avant, et le Verlauf porte les deux lignes (neu vers in_bearbeitung, in_bearbeitung vers bearbeitet)"
     }
@@ -3463,8 +3479,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:durchfuehrung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/durchfuehrung/repository.js:556"
      },
      {
       "was": "état final",
@@ -3498,9 +3515,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:durchfuehrung",
+      "clefQuelle": "src/modules/durchfuehrung/repository.js:556"
      },
      "endzustand": "les trois constats durchgefuehrt (Camille Perrin, Lukas Brandt, Emre Kaya) sont dans state:durchfuehrung ; la seconde écriture, rejouée sur l'état frais, relit le magasin avant d'ajouter la sienne, rien n'est perdu"
     }
@@ -4125,7 +4143,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -4159,9 +4178,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "B06 (m14) et B02 (m09) portent fahrerFehlt : la seconde écriture relit la liste fraîche avant de marquer son trajet, rien n'est perdu"
     }
@@ -4447,7 +4467,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -4481,9 +4502,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "l'abfahrtZeit du premier onglet et l'abfahrtOrt du second : la mutation relit la Fahrt fraîche avant d'appliquer son patch, rien n'est perdu"
     }
@@ -4805,8 +4827,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fahrgemeinschaft",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:145"
      },
      {
       "was": "état final",
@@ -4842,9 +4865,10 @@
      "motif": "Für diese Baustelle fährt an dem Tag schon ein Fahrzeug — Grund für das weitere Fahrzeug ist Pflicht",
      "quelle": "src/modules/fahrgemeinschaft/repository.js:75",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fahrgemeinschaft",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:145"
      },
      "endzustand": "une seule Fahrt B05 du 29.11 (celle du premier onglet) ; la seconde écriture, rejouée sur la liste fraîche, trouve déjà un véhicule vers B05 et est refusée par son propre contrôle"
     }
@@ -5147,8 +5171,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fahrgemeinschaft",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:292"
      },
      {
       "was": "état final",
@@ -5182,9 +5207,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fahrgemeinschaft",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:292"
      },
      "endzustand": "m02 et m04 sont à bord (8 places, deux prises) : la seconde écriture relit la Fahrt fraîche avant d'ajouter son passager, rien n'est perdu"
     }
@@ -5510,7 +5536,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -5544,9 +5571,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la Fahrt B05 porte fahrerFehlt une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur la liste fraîche, ne trouve plus de conducteur et n'écrit rien"
     }
@@ -5859,8 +5887,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fahrgemeinschaft_regeln",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1401"
      },
      {
       "was": "état final",
@@ -5894,9 +5923,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fahrgemeinschaft_regeln",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1401"
      },
      "endzustand": "le formulaire renvoie tous ses champs : la seconde écriture, rejouée sur l'état frais, pose ses valeurs lues avant (zeitToleranzMin 60, umwegMaxKm 15, kraftstoffPreis 1,8) par-dessus celles du premier onglet ; seul umwegMaxMin 25 est neuf, le dernier onglet l'emporte sur tous les champs"
     }
@@ -6191,8 +6221,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuhrpark",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:693"
      },
      {
       "was": "état final",
@@ -6226,9 +6257,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuhrpark",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:693"
      },
      "endzustand": "les deux positions (210 € et 300 €) sont au ledger : la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes kfz_kosten_erfasst"
     }
@@ -6524,8 +6556,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuhrpark",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:267"
      },
      {
       "was": "état final",
@@ -6559,9 +6592,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuhrpark",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:267"
      },
      "endzustand": "les deux véhicules (vt2609-fz-09 et vt2609-fz-10) sont dans le parc, la seconde écriture rejouée sur l'état frais s'ajoute ; rien de perdu"
     }
@@ -6866,8 +6900,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuhrpark",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:751"
      },
      {
       "was": "état final",
@@ -6901,9 +6936,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuhrpark",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:751"
      },
      "endzustand": "les deux polices (vt2609-fz-03 à 120 € et vt2609-fz-05 à 100 €) sont au dossier : la seconde, rejouée sur l'état frais, s'ajoute ; deux lignes versicherung_angelegt"
     }
@@ -7230,8 +7266,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:koordination",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/koordination/repository.js:1433"
      },
      {
       "was": "état final",
@@ -7265,9 +7302,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:koordination",
+      "clefQuelle": "src/modules/koordination/repository.js:1433"
      },
      "endzustand": "les deux pièces sont sur le rapport, datées et signées chacune par sa main (le second ajout, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, huit cloches, rien de perdu"
     }
@@ -7560,8 +7598,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:koordination",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/koordination/repository.js:1312"
      },
      {
       "was": "état final",
@@ -7595,9 +7634,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:koordination",
+      "clefQuelle": "src/modules/koordination/repository.js:1312"
      },
      "endzustand": "bearbeitungsHistorie porte neu→in_bearbeitung puis in_bearbeitung→erledigt (la seconde est rejouée sur l'état frais, son « von » est in_bearbeitung) ; statut final erledigt ; leseHistorie porte les deux lecteurs ; gelesenAm/gelesenVon du premier conservés ; une seule cloche bericht_gelesen"
     }
@@ -7885,8 +7925,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:koordination",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/koordination/repository.js:712"
      },
      {
       "was": "état final",
@@ -7920,9 +7961,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:koordination",
+      "clefQuelle": "src/modules/koordination/repository.js:712"
      },
      "endzustand": "les deux messages sont dans le fil dans l'ordre d'écriture (le second, rejoué sur l'état frais, s'ajoute après le premier) ; deux lignes de Verlauf, rien de perdu"
     }
@@ -8222,8 +8264,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuelreq",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1682"
      },
      {
       "was": "état final",
@@ -8259,9 +8302,10 @@
      "motif": "Lohnabzug bereits bearbeitet",
      "quelle": "src/modules/kraftstoff/repository.js:1661",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuelreq",
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1682"
      },
      "endzustand": "le konto revient à zéro une seule fois (50 €) ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut bestaetigt"
     }
@@ -8616,8 +8660,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1495"
      },
      {
       "was": "état final",
@@ -8653,9 +8698,10 @@
      "motif": "schon_archiviert",
      "quelle": "src/lib/dokument/ablage.js:1491",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1495"
      },
      "endzustand": "la fiche est archivée une seule fois, par le premier onglet ; la seconde écriture, rejouée sur l'état frais, voit archiviert et refuse"
     }
@@ -8936,8 +8982,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1568"
      },
      {
       "was": "état final",
@@ -8971,9 +9018,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1568"
      },
      "endzustand": "la fiche porte la ausgabe du second onglet (dernier écrit) ; les deux PDF sont au magasin d'octets et deux lignes exportiert sont au Verlauf, rien de perdu côté liste"
     }
@@ -9307,8 +9355,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:861"
      },
      {
       "was": "état final",
@@ -9342,9 +9391,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:861"
      },
      "endzustand": "une seule décision freigabe, celle du premier onglet ; la seconde écriture, rejouée sur l'état frais, rend unveraendert avec la libération existante et n'écrit rien"
     }
@@ -9642,8 +9692,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1793"
      },
      {
       "was": "état final",
@@ -9677,9 +9728,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1793"
      },
      "endzustand": "umlauf porte deux faits de partage, celui de Marek Wolf et celui de Carla Ihde ; l'état est gesendet et la marque verteilt vient du premier onglet"
     }
@@ -9887,8 +9939,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1087"
      },
      {
       "was": "état final",
@@ -9922,9 +9975,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1087"
      },
      "endzustand": "umlauf porte deux entrées heruntergeladen, celle de Marek Wolf et celle de Carla Ihde ; rien de perdu, la version reste corrigeable en place"
     }
@@ -10356,8 +10410,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:989"
      },
      {
       "was": "état final",
@@ -10391,9 +10446,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:989"
      },
      "endzustand": "deux décisions korrektur_angefordert sont ouvertes sur la version, la première et celle du second onglet (motif différent) : rejouée sur la fiche fraîche, la seconde s'ajoute, rien de perdu"
     }
@@ -10682,8 +10738,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1545"
      },
      {
       "was": "état final",
@@ -10717,9 +10774,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1545"
      },
      "endzustand": "la fiche porte la pièce du second onglet (une autre pièce remplace la précédente) ; l'état reste « zurück erhalten » et la porte rend hinweis gleicher_zustand ; les deux octets sont au magasin et deux lignes rueckgabe au Verlauf"
     }
@@ -11037,8 +11095,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1711"
      },
      {
       "was": "état final",
@@ -11072,9 +11131,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1711"
      },
      "endzustand": "les deux destinataires sont atteints : M01 par le premier onglet, M03 par le second qui, rejoué sur la fiche fraîche, ne sonne que chez les personnes pas encore atteintes ; umlauf porte deux faits app_gesendet et l'état est gesendet une seule fois"
     }
@@ -11422,8 +11482,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1434"
      },
      {
       "was": "état final",
@@ -11459,9 +11520,10 @@
      "motif": "schon_nachfolger",
      "quelle": "src/lib/dokument/ablage.js:1429",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1434"
      },
      "endzustand": "la chaîne porte une seule version 2, celle du premier onglet ; la seconde écriture, rejouée sur la liste fraîche, trouve la suite et refuse"
     }
@@ -11811,8 +11873,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1454"
      },
      {
       "was": "état final",
@@ -11846,9 +11909,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1454"
      },
      "endzustand": "le verlauf de la fiche porte les deux étapes, Entwurf vers gesendet puis gesendet vers archiviert, et l'état final est archiviert : la seconde écriture est rejouée sur la fiche fraîche où gesendet permet archiviert"
     }
@@ -12136,8 +12200,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/klaerung.js:113"
      },
      {
       "was": "état final",
@@ -12171,9 +12236,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lnklaerung",
+      "clefQuelle": "src/modules/ln/klaerung.js:113"
      },
      "endzustand": "les deux Klärungen portent leur réponse (statut beantwortet) : la seconde écriture, rejouée sur l'état frais, relit la liste avant de remplacer sa Klärung, la première réponse reste"
     }
@@ -12725,8 +12791,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lnanfragen",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:78"
      },
      {
       "was": "état final",
@@ -12760,9 +12827,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lnanfragen",
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:78"
      },
      "endzustand": "state:lnanfragen porte les deux réclamations offen (B07 puis B01) : la seconde écriture, refusée par le serveur, est rejouée sur la liste fraîche et s'y ajoute, rien n'est perdu"
     }
@@ -13086,8 +13154,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lnanfragen",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:123"
      },
      {
       "was": "état final",
@@ -13121,9 +13190,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lnanfragen",
+      "clefQuelle": "src/modules/ln/anfrageRepository.js:123"
      },
      "endzustand": "les deux réclamations (B07 et B01) sont erledigt dans state:lnanfragen : la seconde écriture, refusée par le serveur, est rejouée sur la liste fraîche, rien n'est perdu"
     }
@@ -13413,7 +13483,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -13447,9 +13518,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "state:ln porte les deux LN en st whatsapp (B04 puis B07) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (setRec relit state:ln), rien n'est perdu"
     }
@@ -13764,7 +13836,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -13798,9 +13871,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "state:ln porte les deux recs de box manuell (B02 puis B04) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (setRec relit state:ln), rien n'est perdu"
     }
@@ -14147,8 +14221,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ln",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/managementRepository.js:711"
      },
      {
       "was": "état final",
@@ -14182,9 +14257,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ln",
+      "clefQuelle": "src/modules/ln/managementRepository.js:711"
      },
      "endzustand": "state:ln porte les deux réassignations (B03 vers B04, B06 vers B07) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (la porte relit state:ln, l.702), rien n'est perdu"
     }
@@ -14503,7 +14579,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -14537,9 +14614,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "state:ln porte les deux dépôts du LN-Manager (B05 puis B06) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (setRec relit state:ln), rien n'est perdu"
     }
@@ -14868,8 +14946,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:tankbelegzuordnung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/managementRepository.js:1068"
      },
      {
       "was": "état final",
@@ -14903,9 +14982,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:tankbelegzuordnung",
+      "clefQuelle": "src/modules/ln/managementRepository.js:1068"
      },
      "endzustand": "state:tankbelegzuordnung porte les deux entrées multi-cibles (Anfrage 4 puis Anfrage 25) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -15201,8 +15281,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:tankbelegzuordnung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/managementRepository.js:1012"
      },
      {
       "was": "état final",
@@ -15236,9 +15317,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:tankbelegzuordnung",
+      "clefQuelle": "src/modules/ln/managementRepository.js:1012"
      },
      "endzustand": "state:tankbelegzuordnung porte les deux attributions (Anfrage 2 sur B01, Anfrage 8 sur B02) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -15525,8 +15607,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:tankbelegzuordnung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/managementRepository.js:959"
      },
      {
       "was": "état final",
@@ -15560,9 +15643,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:tankbelegzuordnung",
+      "clefQuelle": "src/modules/ln/managementRepository.js:959"
      },
      "endzustand": "state:tankbelegzuordnung porte les deux propositions libérées (Anfrage 5 puis Anfrage 8) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -15977,8 +16061,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ln",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/managementRepository.js:632"
      },
      {
       "was": "état final",
@@ -16012,9 +16097,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ln",
+      "clefQuelle": "src/modules/ln/managementRepository.js:632"
      },
      "endzustand": "state:ln porte les recs de box de B06, B07 et B01 : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (la porte relit state:ln, l.620), rien n'est perdu"
     }
@@ -16336,8 +16422,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ln",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/repository.js:147"
      },
      {
       "was": "état final",
@@ -16371,9 +16458,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ln",
+      "clefQuelle": "src/modules/ln/repository.js:147"
      },
      "endzustand": "state:ln porte les deux dépôts (jeudi 26.11 puis dimanche 29.11 de B01) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (kv.einreichen relit state:ln, l.69), rien n'est perdu"
     }
@@ -16731,8 +16819,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/klaerung.js:509"
      },
      {
       "was": "état final",
@@ -16766,9 +16855,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnklaerung",
+      "clefQuelle": "src/modules/lohn/klaerung.js:509"
      },
      "endzustand": "les deux cas sont là, numérotés K-2026-11-001 et K-2026-11-002 : la porte relit la liste fraîche et calcule le numéro suivant sur elle, rien de perdu"
     }
@@ -17063,8 +17153,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/klaerung.js:549"
      },
      {
       "was": "état final",
@@ -17100,9 +17191,10 @@
      "motif": "Keine offene Frage zu diesem Fall",
      "quelle": "src/modules/lohn/klaerung.js:546",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnklaerung",
+      "clefQuelle": "src/modules/lohn/klaerung.js:549"
      },
      "endzustand": "le cas porte la réponse du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut déjà « Antwort erhalten »"
     }
@@ -17390,8 +17482,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/klaerung.js:525"
      },
      {
       "was": "état final",
@@ -17425,9 +17518,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnklaerung",
+      "clefQuelle": "src/modules/lohn/klaerung.js:525"
      },
      "endzustand": "le cas porte la question du second onglet (frage et frageTs remplacés) au statut « Frage gesendet » ; deux lignes lohnklaerung_gefragt et deux cloches restent, rien de plus perdu que l'ancienne formulation"
     }
@@ -17720,8 +17814,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/klaerung.js:585"
      },
      {
       "was": "état final",
@@ -17757,9 +17852,10 @@
      "motif": "Erst klären, dann freigeben",
      "quelle": "src/modules/lohn/klaerung.js:581",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnklaerung",
+      "clefQuelle": "src/modules/lohn/klaerung.js:585"
      },
      "endzustand": "le cas est libéré une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut déjà « für Lohn freigegeben »"
     }
@@ -18045,8 +18141,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/klaerung.js:570"
      },
      {
       "was": "état final",
@@ -18080,9 +18177,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnklaerung",
+      "clefQuelle": "src/modules/lohn/klaerung.js:570"
      },
      "endzustand": "le cas porte la décision du second onglet au statut « geklärt » ; deux lignes lohnklaerung_geklaert (la seconde de « geklärt » à « geklärt »)"
     }
@@ -18358,8 +18456,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:statistik",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/statistik/repository.js:197"
      },
      {
       "was": "état final",
@@ -18393,9 +18492,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:statistik",
+      "clefQuelle": "src/modules/statistik/repository.js:197"
      },
      "endzustand": "la catégorie « leasing » porte la règle du second onglet (pauschal_tage, par la GF) ; le Verlauf garde les deux lignes (vorher=direkt→aufteilen par Jonas, puis aufteilen→pauschal_tage par Bettina, rejouée par sSeriell sur l'état frais), rien n'est perdu en silence"
     }
@@ -19182,8 +19282,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:verwaltung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/verwaltung/repository.js:2103"
      },
      {
       "was": "état final",
@@ -19219,9 +19320,10 @@
      "motif": "Bereits entschieden",
      "quelle": "src/modules/verwaltung/repository.js:2099",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:verwaltung",
+      "clefQuelle": "src/modules/verwaltung/repository.js:2103"
      },
      "endzustand": "la première décision (freigegeben) reste ; la seconde, rejouée sur l'état frais après la collision, voit la demande déjà tranchée et est refusée ; une seule ligne einsatz_freigabe_freigegeben"
     }
@@ -19515,8 +19617,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:personalakte",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/verwaltung/repository.js:1643"
      },
      {
       "was": "état final",
@@ -19550,9 +19653,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:personalakte",
+      "clefQuelle": "src/modules/verwaltung/repository.js:1643"
      },
      "endzustand": "les deux accès figurent dans medizinischZugriffe de state:personalakte, deux lignes medizinisch_geoeffnet, rien de perdu"
     }
@@ -23789,8 +23893,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:anschlag_lesungen",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/anschlaege/repository.js:236"
      },
      {
       "was": "état final",
@@ -23826,9 +23931,10 @@
      "motif": "Für diesen Leser ist keine Lesebestätigung vorhanden",
      "quelle": "src/modules/anschlaege/repository.js:233",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:anschlag_lesungen",
+      "clefQuelle": "src/modules/anschlaege/repository.js:236"
      },
      "endzustand": "la signature de m03 est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et est refusée ; une seule ligne lesung_zurueckgenommen"
     }
@@ -24193,8 +24299,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:warueck",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/bestaetigung/repository.js:688"
      },
      {
       "was": "état final",
@@ -24228,9 +24335,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:warueck",
+      "clefQuelle": "src/modules/bestaetigung/repository.js:688"
      },
      "endzustand": "le retour est verworfen une seule fois, avec le motif du premier ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour offen et rend null"
     }
@@ -24514,7 +24622,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:conf2, state:warueck) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -24548,9 +24657,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:conf2, state:warueck) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la décision est reprise une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour validiert et rend null. Et une réponse posée ENTRE la validation et le retour (l'homme répond dans l'app) n'est pas écrasée : nimmRueckZurueck ne remet que les entrées qui portent encore le rueck_id de ce retour, les autres vont dans uebersprungen."
     }
@@ -24886,7 +24996,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:baustellenfotos, state:baustellenfotos_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -24920,9 +25031,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:baustellenfotos, state:baustellenfotos_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "les deux photos sont retirées du dossier et rangées au Papierkorb ; la seconde écriture, rejouée sur l'état frais, retire la sienne de la liste déjà amputée de la première"
     }
@@ -25277,8 +25389,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dateien_status",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/dateien/repository.js:221"
      },
      {
       "was": "état final",
@@ -25312,9 +25425,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dateien_status",
+      "clefQuelle": "src/modules/dateien/repository.js:221"
      },
      "endzustand": "les deux suivis sont retirés de state:dateien_status ; la seconde écriture, rejouée sur l'état frais, retire le sien de la liste déjà amputée du premier"
     }
@@ -25588,7 +25702,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -25622,9 +25737,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "B06 (m14) et B02 (m09) ont leur conducteur : la seconde écriture relit la liste fraîche avant de rendre son conducteur, rien n'est perdu"
     }
@@ -25691,8 +25807,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fahrgemeinschaften",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1267"
      },
      {
       "was": "état final",
@@ -25724,9 +25841,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fahrgemeinschaften",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:1267"
      },
      "endzustand": "B06 et B02 sont en Problem : la seconde écriture relit la liste fraîche avant de changer ses statuts, rien n'est perdu"
     }
@@ -26094,8 +26212,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fahrgemeinschaft",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:322"
      },
      {
       "was": "état final",
@@ -26131,9 +26250,10 @@
      "motif": "Sitzt nicht in diesem Auto.",
      "quelle": "src/modules/fahrgemeinschaft/repository.js:319",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fahrgemeinschaft",
+      "clefQuelle": "src/modules/fahrgemeinschaft/repository.js:322"
      },
      "endzustand": "m02 est descendu une seule fois ; la seconde écriture, rejouée sur la Fahrt fraîche, ne le trouve plus à bord"
     }
@@ -26413,7 +26533,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -26447,9 +26568,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaften) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la Fahrt B05 a m01 au volant, une seule fois ; la seconde écriture, rejouée sur la liste fraîche, ne trouve plus de Fahrt fahrerFehlt et n'écrit rien"
     }
@@ -26805,7 +26927,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft_papierkorb, state:fahrgemeinschaft) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -26839,9 +26962,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft_papierkorb, state:fahrgemeinschaft) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la Fahrt est au Papierkorb une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur la liste fraîche, ne trouve plus la Fahrt et rend false"
     }
@@ -27352,8 +27476,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuhrpark",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:720"
      },
      {
       "was": "état final",
@@ -27387,9 +27512,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuhrpark",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:720"
      },
      "endzustand": "la position est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true ; une seule ligne kfz_kosten_geloescht"
     }
@@ -27914,8 +28040,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuhrpark",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:921"
      },
      {
       "was": "état final",
@@ -27949,9 +28076,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuhrpark",
+      "clefQuelle": "src/modules/fuhrpark/repository.js:921"
      },
      "endzustand": "la police est retirée une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus et rend schon:true ; une seule ligne versicherung_geloescht"
     }
@@ -28263,8 +28391,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:koordination",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/koordination/repository.js:1469"
      },
      {
       "was": "état final",
@@ -28298,9 +28427,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:koordination",
+      "clefQuelle": "src/modules/koordination/repository.js:1469"
      },
      "endzustand": "la pièce est archivée une seule fois, avec la date de la première écriture ; la seconde, rejouée sur l'état frais, retrouve la pièce déjà archivée et rend le rapport sans écrire : une ligne de Verlauf ; le binaire reste au Datencenter"
     }
@@ -28511,8 +28641,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:koordination",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/koordination/repository.js:758"
      },
      {
       "was": "état final",
@@ -28548,9 +28679,10 @@
      "motif": "Aufgabe nicht gefunden",
      "quelle": "src/modules/koordination/repository.js:740",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:koordination",
+      "clefQuelle": "src/modules/koordination/repository.js:758"
      },
      "endzustand": "la tâche est supprimée une seule fois (motif du premier clic au Verlauf) ; la seconde écriture, rejouée sur l'état frais, ne trouve plus la tâche et est refusée"
     }
@@ -28921,8 +29053,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuelreq",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2027"
      },
      {
       "was": "état final",
@@ -28958,9 +29091,10 @@
      "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
      "quelle": "src/modules/kraftstoff/repository.js:2015",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuelreq",
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2027"
      },
      "endzustand": "la créance est rouverte une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut offen"
     }
@@ -29189,8 +29323,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:1154"
      },
      {
       "was": "état final",
@@ -29224,9 +29359,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:1154"
      },
      "endzustand": "un seul retour, celui du premier onglet ; le second, rejoué sur l'état frais, retrouve la rueckmeldung (wiederholung true) et n'écrit rien ; ses cloches d'id stable remplacent les précédentes, un PDF orphelin peut rester au magasin d'octets"
     }
@@ -29720,8 +29856,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumente",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/lib/dokument/ablage.js:724"
      },
      {
       "was": "état final",
@@ -29755,9 +29892,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumente",
+      "clefQuelle": "src/lib/dokument/ablage.js:724"
      },
      "endzustand": "la fiche porte les deux corrections, baustelle et auftraggeber du premier onglet, anr du second : la porte relit la fiche fraîche et applique le lot sur elle, chaque case garde sa couche befund, son origine ln-manager et sa date, rien de perdu"
     }
@@ -30154,7 +30292,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -30190,9 +30329,10 @@
      "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
      "quelle": "src/modules/ln/managementRepository.js:670",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/modules/ln/managementRepository.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "la box est reprise une seule fois (bestaetigt false, une seule trace zuordnungZurueck) ; la seconde écriture, rejouée sur l'état frais après la collision, voit une box non confirmée"
     }
@@ -30712,8 +30852,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:tankbelegzuordnung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/managementRepository.js:1088"
      },
      {
       "was": "état final",
@@ -30747,9 +30888,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:tankbelegzuordnung",
+      "clefQuelle": "src/modules/ln/managementRepository.js:1088"
      },
      "endzustand": "state:tankbelegzuordnung ne porte plus aucune des deux attributions (Anfrage 1 puis Anfrage 5) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -30963,8 +31105,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:fuelreq",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/managementRepository.js:930"
      },
      {
       "was": "état final",
@@ -30998,9 +31141,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:fuelreq",
+      "clefQuelle": "src/modules/ln/managementRepository.js:930"
      },
      "endzustand": "state:fuelreq porte les deux Belege sans fichier, chacun avec son billet dateiPapierkorb (Anfrage 6 puis 9) : la mutation passe par la file de state:fuelreq, la seconde écriture refusée par le serveur est rejouée sur l'état frais, rien n'est perdu"
     }
@@ -31210,8 +31354,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:tankbelegzuordnung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/managementRepository.js:993"
      },
      {
       "was": "état final",
@@ -31245,9 +31390,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:tankbelegzuordnung",
+      "clefQuelle": "src/modules/ln/managementRepository.js:993"
      },
      "endzustand": "state:tankbelegzuordnung ne porte plus aucune des deux propositions (Anfrage 9 puis Anfrage 13) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche, rien n'est perdu"
     }
@@ -31594,8 +31740,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:ln",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/ln/repository.js:179"
      },
      {
       "was": "état final",
@@ -31629,9 +31776,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:ln",
+      "clefQuelle": "src/modules/ln/repository.js:179"
      },
      "endzustand": "state:ln ne porte plus aucun des deux dépôts (B01 vendredi puis jeudi) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (kv.entfernen relit state:ln, l.172), rien n'est perdu"
     }
@@ -32027,8 +32175,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/klaerung.js:670"
      },
      {
       "was": "état final",
@@ -32064,9 +32213,10 @@
      "motif": "Der Fall ist bereits verworfen",
      "quelle": "src/modules/lohn/klaerung.js:662",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnklaerung",
+      "clefQuelle": "src/modules/lohn/klaerung.js:670"
      },
      "endzustand": "le cas est écarté une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà écarté"
     }
@@ -32443,8 +32593,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/klaerung.js:613"
      },
      {
       "was": "état final",
@@ -32480,9 +32631,10 @@
      "motif": "Der Fall ist nicht für Lohn freigegeben",
      "quelle": "src/modules/lohn/klaerung.js:604",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnklaerung",
+      "clefQuelle": "src/modules/lohn/klaerung.js:613"
      },
      "endzustand": "le cas est repris une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà « geklärt »"
     }
@@ -32537,8 +32689,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:notation",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/notation/repository.js:290"
      },
      {
       "was": "état final",
@@ -32570,9 +32723,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:notation",
+      "clefQuelle": "src/modules/notation/repository.js:290"
      },
      "endzustand": "les deux malus (m13 et m15) sont retirés, rien n'est perdu ; deux lignes bewertung_zurueckgenommen"
     }
@@ -33011,8 +33165,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:statistik",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/statistik/repository.js:235"
      },
      {
       "was": "état final",
@@ -33046,9 +33201,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:statistik",
+      "clefQuelle": "src/modules/statistik/repository.js:235"
      },
      "endzustand": "la catégorie « leasing » reste au standard (le retour utile est celui du premier onglet, Jonas) ; le second onglet (Bettina), rejoué par sSeriell sur l'état frais, écrit une seconde ligne de Verlauf nommée unveraendert:true avec son propre motif, sans rouvrir de règle"
     }
@@ -33628,8 +33784,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:unterkunft",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/unterkunft/repository.js:515"
      },
      {
       "was": "état final",
@@ -33663,9 +33820,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:unterkunft",
+      "clefQuelle": "src/modules/unterkunft/repository.js:515"
      },
      "endzustand": "la Zahlung est supprimée une seule fois ; la seconde, rejouée sur l'état frais, ne la trouve plus et rend false"
     }
@@ -34219,8 +34377,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:verwaltung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/verwaltung/repository.js:2179"
      },
      {
       "was": "état final",
@@ -34256,9 +34415,10 @@
      "motif": "Noch nicht entschieden — nichts zurückzunehmen",
      "quelle": "src/modules/verwaltung/repository.js:2164",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:verwaltung",
+      "clefQuelle": "src/modules/verwaltung/repository.js:2179"
      },
      "endzustand": "la demande est repassée à offen une seule fois (zurueckgenommenVon du premier) ; la seconde, rejouée sur l'état frais après la collision, voit offen et est refusée ; une seule ligne einsatz_freigabe_zurueckgenommen"
     }
@@ -34601,7 +34761,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:baustellenfotos, state:baustellenfotos_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -34637,9 +34798,10 @@
      "motif": "Foto nicht im Papierkorb",
      "quelle": "src/modules/dateien/repository.js:543",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:baustellenfotos, state:baustellenfotos_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la photo est revenue au dossier une seule fois ; la seconde écriture, rejouée sur l'état frais, ne la trouve plus au Papierkorb et refuse en le disant"
     }
@@ -34987,7 +35149,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaft_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -35023,9 +35186,10 @@
      "motif": "Diese Fahrt ist nicht im Papierkorb.",
      "quelle": "src/modules/fahrgemeinschaft/repository.js:355",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "la porte écrit 2 magasins (state:fahrgemeinschaft, state:fahrgemeinschaft_papierkorb) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la Fahrt est restaurée une seule fois, avec le grund du premier onglet ; la seconde écriture, rejouée sur le Papierkorb frais, ne la trouve plus"
     }
@@ -35571,8 +35735,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:lohnklaerung",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/lohn/klaerung.js:708"
      },
      {
       "was": "état final",
@@ -35608,9 +35773,10 @@
      "motif": "Der Fall ist nicht verworfen",
      "quelle": "src/modules/lohn/klaerung.js:702",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:lohnklaerung",
+      "clefQuelle": "src/modules/lohn/klaerung.js:708"
      },
      "endzustand": "le cas est repris une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà ouvert"
     }

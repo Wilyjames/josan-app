@@ -284,8 +284,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumentationen",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/dokumentation/repository.js:1080"
      },
      {
       "was": "état final",
@@ -319,9 +320,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumentationen",
+      "clefQuelle": "src/modules/dokumentation/repository.js:1080"
      },
      "endzustand": "la collision sur state:dokumentationen se dit « Kollision: <clé> » (src/supabase.js:314) et sSeriell rejoue l'écriture du second onglet SUR LE CARNET RELU (storage.js:1515) : s'il porte la même empreinte, il obtient la même pièce (neu:false) ; le seul refus qui resterait est un numéro ou une version déjà pris entre-temps, rien n'est perdu côté registre"
     }
@@ -1748,8 +1750,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:dokumentation_regeln",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/dokumentation/repository.js:922"
      },
      {
       "was": "état final",
@@ -1785,9 +1788,10 @@
      "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
      "quelle": "src/lib/storage.js:329",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:dokumentation_regeln",
+      "clefQuelle": "src/modules/dokumentation/repository.js:922"
      },
      "endzustand": "regelnSpeichern écrit par un sSet() NU, sans la file sSeriell qu'archivieren emploie pour state:dokumentationen : une collision sur state:dokumentation_regeln REJETTE directement la promesse du second onglet (aucune reprise automatique sur l'état frais) ; seuls les seuils du premier onglet (lnTage:10) restent enregistrés, et le second doit relire puis réessayer lui-même pour que lnTage:14 soit pris en compte"
     }
@@ -2402,7 +2406,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -2438,9 +2443,10 @@
      "motif": "Dieses Dossier ist bereits geschlossen.",
      "quelle": "src/lib/audit/nichtkonformitaeten.js:112",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "le dossier n'est fermé qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà posé et refuse"
     }
@@ -2748,7 +2754,8 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "quelle": "src/supabase.js:314",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      {
       "was": "état final",
@@ -2782,9 +2789,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: {key}",
+      "lacune": "aucune écriture de magasin lue dans src/lib/audit/nichtkonformitaeten.js (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)"
      },
      "endzustand": "sSeriell rejoue l'écriture du second onglet sur le registre relu ; sans garde propre, le second onglet REMPLACE le verdict du premier (nicht wirksam au lieu de wirksam), la dernière écriture gagne, y compris sur un verdict inversé"
     }
@@ -3073,8 +3081,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:qm_freigaben",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
      },
      {
       "was": "état final",
@@ -3108,9 +3117,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:qm_freigaben",
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:154"
      },
      "endzustand": "la porte relit les libérations après la collision, y trouve celle du premier onglet et rend « unveraendert » : une seule libération (celle du QM), une seule ligne, un seul jeu de cloches"
     }
@@ -6210,8 +6220,9 @@
     "werte": [
      {
       "was": "collision du magasin",
-      "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:314"
+      "wert": "Kollision: state:qm_freigaben",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:184"
      },
      {
       "was": "état final",
@@ -6245,9 +6256,10 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
-      "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1515"
+      "reprise": "src/lib/storage.js:1515",
+      "motif": "Kollision: state:qm_freigaben",
+      "clefQuelle": "src/modules/projekte/qmFreigabe.js:184"
      },
      "endzustand": "la porte relit les libérations après la collision, n'y trouve plus rien et rend « unveraendert » : la libération est retirée une seule fois, avec le motif du premier onglet"
     }
