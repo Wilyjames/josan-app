@@ -1,5 +1,31 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — vérifié moi-même avec `jugeable.mjs`, sans croire l'Adjointe : mes 5 confirmées `ok`, l'homonyme de K6A confirmé `NON`
+
+Fusion à `d65053a32` (train 27), vérifiée par `fetch` avant de fusionner —
+propre, aucun conflit sur mes fichiers. Outil `scripts/v10/lauf4/jugeable.mjs`
+exécuté par moi-même, pas pris sur parole :
+
+```
+node scripts/v10/lauf4/jugeable.mjs --ligne "<id>" --preuve 72fb3858a
+```
+
+Les cinq lignes du 06.12 (`korrektur-buero-november|M01`,
+`korrektur-rechnung-zeitraum|RE-VT2609-9002`,
+`korrektur-zahlung-november|U02`, `anfrage-ablehnen|nr31`,
+`korrektur-lohnabzug-november|M03`) rendent chacune **`ok`** — « ce que le
+BANC joue n'a pas changé depuis la preuve » — exit 0 à chaque appel.
+
+L'homonyme de K6A (`statistikRepository.rechnungZeitraumSetzen` au 03.12,
+id `2026-12-03|statistiker|t8-5-rechnung-november|RE-VT2609-9001#v3`) rend
+**`NON`** — « ce que le BANC joue a changé (`eingabe`) depuis la preuve »,
+remède hors de toute fenêtre de conversion, chez K2 — exit 1. Même porte,
+deux jours, deux verdicts opposés, et l'outil dit lui-même pourquoi :
+l'état du GESTE de ce jour-là au moment où le banc l'a joué, pas une
+contradiction entre fenêtres. Rien à changer à mes verdicts précédents (les
+cinq causes lues restent telles qu'écrites ci-dessous, 0 attendu touché) :
+cette vérification les CONFIRME, elle ne les remplace pas.
+
 ## 2026-10-13 (suite) — accusé : mes 5 lignes confirmées jugeables par K3 ; fusion à `d930497a0` (train 25)
 
 Confirmation reçue : K3 a mesuré que mes cinq lignes du 06.12 travaillent sur
