@@ -11,8 +11,10 @@
 | Les 3 renvoyés de W21 à W23 : `zeitbefundRepository.abrechnungNachtragen`, `fahrgemeinschaftRepository.anlegen`, `lohnKlaerungRepository.anlegen` | S2 | branche lauf4-cet-gabarits-s2 29f7631e9 ; posés par CET au paquet 11 | FAITS, relus, posés |
 | W27 | S2 | branche lauf4-cet-gabarits-s2 8bf12e501 ; 3 posés par CET au paquet 12 | FAIT, relu ; 3 posés, 2 renvoyés (senden, archivMitBelegen), 1 écarté (monatArchivieren) |
 | W28 | S2 | branche lauf4-cet-gabarits-s2 06143ccc ; 1 posé par CET au paquet 13 | FAIT, relu ; 1 posé (kettenRepository.vorbereiten), 1 renvoyé (rueckRepository.erinnern) |
-| W29 | S2 (suivant de la file, décision de la coordination) | — | EN MAIN |
-| W30 à W38, R1, R2, FAM | — | — | NON COMMENCÉS (attribués à S4 à S7, voir l'état des sessions) |
+| W29 | S2 | branche lauf4-cet-gabarits-s2 ed3c06689 ; 2 posés par CET au paquet 14 | FAIT, relu ; 2 posés, 1 renvoyé (entscheidungFesthalten) |
+| W30, W31, W32 | S2 (décision de la coordination du 13.10, sur demande de CET) | — | EN MAIN |
+| La reprise de `unterkunftEntscheidungRepository.entscheidungFesthalten` (W29) | S2 | — | EN MAIN (motif au registre : la porte écrit les dates de la fiche, pas celles du geste) |
+| W33 à W38, R1, R2, FAM | — | — | NON ATTRIBUÉS ; les six autres fenêtres attendent toujours Wilfrid |
 
 ## État des SESSIONS
 
