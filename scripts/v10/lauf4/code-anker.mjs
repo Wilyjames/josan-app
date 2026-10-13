@@ -45,7 +45,10 @@ export function codeAnker(wurzel = join(RACINE, "src")) {
       if (e.isDirectory()) { if (!UEBERSPRINGEN.has(e.name)) gehe(p); continue; }
       if (!/\.(jsx?|tsx?)$/.test(e.name)) continue;
       const zeilen = readFileSync(p, "utf8").split("\n");
-      const kurz = p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p;
+      // toujours des slashes, jamais le séparateur de l'OS qui régénère (`join`
+      // hérite celui de la machine ; un train régénéré sous Windows écrivait des
+      // antislash que le même banc, relu sous Linux, refusait de retrouver).
+      const kurz = (p.startsWith(RACINE) ? p.slice(RACINE.length + 1) : p).split("\\").join("/");
       for (let i = 0; i < zeilen.length; i++) {
         RE.lastIndex = 0;
         let m;
