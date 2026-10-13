@@ -13,10 +13,14 @@
     "etat": "ecrit"
   },
   "dokumentationRepository.archivMitBelegen": {
-    "etat": "ecrit"
+    "etat": "non",
+    "cause": "ii",
+    "note": "REPRIS après renvoi de CET (relecture W27, paquet 12, règle 5 quater) : les 5 variantes du dossier archivent la SEMAINE (dok.titel = « … Woche KW49 2026 », dok.dateiname = « …_Woche_2026-W49.pdf ») mais AUCUN champ de l'eingabe ({dok, anlagen, akteur, drole}) ne nomme l'art « woche » — seulement le texte narratif du titre, jamais une clef exploitable. La date (anlagen.0.datum=\"2026-12-06\") donnerait bien le bon jour pour periodeSpanne, mais sans pouvoir régler le sélecteur Zeitraum sur « woche » (aucune clef source), l'écran resterait sur son défaut « tag » (DokumentationBereich.jsx:66) et l'archive produite serait celle d'un jour, pas de la semaine demandée. Cause (ii) comme demandé par CET plutôt qu'une constante « woche » posée en dur dans le gabarit."
   },
   "dokumentationRepository.monatArchivieren": {
-    "etat": "ecrit"
+    "etat": "non",
+    "cause": "v",
+    "dessein": "Le seul chemin d'écran vers cette porte est le clic « Monat schließen » (rz-abschluss-schliessen.json, déjà au catalogue), qui CLÔTURE un mois — une écriture qu'aucun geste de monatArchivieren ne demande (son eingabe ne porte même pas le motif de clôture), et sur LE MOIS DE L'ÉCRAN, jamais sur eingabe.monat. Jouer ce clic pour cette porte écrirait donc autre chose que ce que le geste demande, en détruisant un état partagé (un mois clos ne se rouvre pas sans motif). ÉCARTÉ sur instruction de CET (règle 5 ter, 13.10) : non jouable par dessein, rien à reprendre, aucun gabarit."
   },
   "dokumentationRepository.archivieren": {
     "etat": "non",
