@@ -1747,7 +1747,15 @@
         },
         "kfzKosten": 8,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       }
     },
     "2026-12-05": {
@@ -2120,7 +2128,15 @@
         },
         "kfzKosten": 21,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       }
     },
     "2026-12-09": {
@@ -2493,7 +2509,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       }
     },
     "2026-12-16": {
@@ -2866,7 +2890,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       }
     }
   },
@@ -3878,7 +3910,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-24": {
         "schichten": 162,
@@ -3907,7 +3947,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-25": {
         "schichten": 162,
@@ -3936,7 +3984,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-26": {
         "schichten": 162,
@@ -3965,7 +4021,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-31": {
         "schichten": 162,
@@ -3994,7 +4058,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2027-01-04": {
         "schichten": 166,
@@ -4023,7 +4095,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2027-01-06": {
         "schichten": 174,
@@ -4052,7 +4132,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2027-01-07": {
         "schichten": 178,
@@ -4081,7 +4169,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       }
     },
     "bewegt": {
@@ -4130,7 +4226,11 @@
       "material.rueckgaben",
       "kfzKosten",
       "rechnungen",
-      "rechnungenSumme"
+      "rechnungenSumme",
+      "lohnFreigabe.freigegeben",
+      "lohnFreigabe.zurueckgenommen",
+      "lohnKlaerung.faelle",
+      "lohnKlaerung.offen"
     ],
     "unveraendert": [
       "2026-12-24",
@@ -4385,7 +4485,15 @@
         },
         "kfzKosten": 0,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-11-27": {
         "schichten": 30,
@@ -4414,7 +4522,15 @@
         },
         "kfzKosten": 0,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-11-28": {
         "schichten": 44,
@@ -4443,7 +4559,15 @@
         },
         "kfzKosten": 0,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-11-29": {
         "schichten": 59,
@@ -4472,7 +4596,15 @@
         },
         "kfzKosten": 0,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-11-30": {
         "schichten": 72,
@@ -4501,7 +4633,15 @@
         },
         "kfzKosten": 8,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-01": {
         "schichten": 80,
@@ -4530,7 +4670,15 @@
         },
         "kfzKosten": 20,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-02": {
         "schichten": 85,
@@ -4559,7 +4707,15 @@
         },
         "kfzKosten": 20,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-03": {
         "schichten": 99,
@@ -4588,7 +4744,15 @@
         },
         "kfzKosten": 20,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-04": {
         "schichten": 105,
@@ -4617,7 +4781,15 @@
         },
         "kfzKosten": 21,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-05": {
         "schichten": 120,
@@ -4646,7 +4818,15 @@
         },
         "kfzKosten": 21,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-06": {
         "schichten": 135,
@@ -4675,7 +4855,15 @@
         },
         "kfzKosten": 21,
         "rechnungen": 5,
-        "rechnungenSumme": 147000
+        "rechnungenSumme": 147000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-07": {
         "schichten": 137,
@@ -4704,7 +4892,15 @@
         },
         "kfzKosten": 22,
         "rechnungen": 6,
-        "rechnungenSumme": 168000
+        "rechnungenSumme": 168000,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-08": {
         "schichten": 148,
@@ -4733,7 +4929,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-09": {
         "schichten": 162,
@@ -4762,7 +4966,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-10": {
         "schichten": 162,
@@ -4791,7 +5003,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-11": {
         "schichten": 162,
@@ -4820,7 +5040,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-12": {
         "schichten": 162,
@@ -4849,7 +5077,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-13": {
         "schichten": 162,
@@ -4878,7 +5114,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-14": {
         "schichten": 162,
@@ -4907,7 +5151,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-15": {
         "schichten": 162,
@@ -4936,7 +5188,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       },
       "2026-12-16": {
         "schichten": 162,
@@ -4965,7 +5225,15 @@
         },
         "kfzKosten": 23,
         "rechnungen": 8,
-        "rechnungenSumme": 189300
+        "rechnungenSumme": 189300,
+        "lohnFreigabe": {
+          "freigegeben": 0,
+          "zurueckgenommen": 0
+        },
+        "lohnKlaerung": {
+          "faelle": 0,
+          "offen": 0
+        }
       }
     },
     "zaehler": [
@@ -4987,7 +5255,11 @@
       "material.rueckgaben",
       "kfzKosten",
       "rechnungen",
-      "rechnungenSumme"
+      "rechnungenSumme",
+      "lohnFreigabe.freigegeben",
+      "lohnFreigabe.zurueckgenommen",
+      "lohnKlaerung.faelle",
+      "lohnKlaerung.offen"
     ],
     "ruecklaeufig": [],
     "ersterTag": {
@@ -5009,7 +5281,11 @@
       "material.rueckgaben": "2026-12-03",
       "kfzKosten": "2026-11-30",
       "rechnungen": "2026-11-26",
-      "rechnungenSumme": "2026-11-26"
+      "rechnungenSumme": "2026-11-26",
+      "lohnFreigabe.freigegeben": null,
+      "lohnFreigabe.zurueckgenommen": null,
+      "lohnKlaerung.faelle": null,
+      "lohnKlaerung.offen": null
     },
     "summe": {
       "schichten": 162,
@@ -5030,7 +5306,11 @@
       "material.rueckgaben": 8,
       "kfzKosten": 23,
       "rechnungen": 8,
-      "rechnungenSumme": 189300
+      "rechnungenSumme": 189300,
+      "lohnFreigabe.freigegeben": 0,
+      "lohnFreigabe.zurueckgenommen": 0,
+      "lohnKlaerung.faelle": 0,
+      "lohnKlaerung.offen": 0
     }
   },
   "tagesZaehler": {

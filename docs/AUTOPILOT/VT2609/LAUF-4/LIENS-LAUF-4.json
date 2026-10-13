@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-13T04:29:16.962Z",
+  "erzeugtAm": "2026-10-13T04:59:19.576Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -675,8 +675,8 @@
    "liensSansEcran": 47,
    "liensSansEcranParHypothese": {
     "jouable": 1,
-    "à instruire, et peut-être à rayer": 14,
-    "à jouer autrement": 32
+    "à instruire, et peut-être à rayer": 1,
+    "à jouer autrement": 45
    }
   },
   "liens": [
@@ -8987,8 +8987,14 @@
       "chemin": "direkt"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "anschlaegeRepository.erstellen>kv:state:anschlag_lesungen",
@@ -9006,8 +9012,14 @@
       "chemin": "direkt"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "anschlaegeRepository.lesungZuruecknehmen>kv:state:anschlag_lesungen",
@@ -9025,8 +9037,14 @@
       "chemin": "direkt"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
@@ -9044,8 +9062,14 @@
       "chemin": "direkt"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "backup.dashboardsZuruecksetzen>kv:state:brett",
@@ -9139,7 +9163,7 @@
      }
     ],
     "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, et aucun composant ne charge son module, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
    },
    {
     "id": "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen",
@@ -9176,8 +9200,14 @@
       "chemin": "direkt"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "bueroRepository.monatSchliessen>kv:state:bueroabschluss",
@@ -9195,8 +9225,14 @@
       "chemin": "direkt"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "chatRepository.abteilungPosteingang>kv:state:chatindex",
@@ -9584,8 +9620,14 @@
       "chemin": "aufruf"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "entscheidungRepository.statusSetzen>kv:state:statistik_entscheidungen",
@@ -9603,8 +9645,14 @@
       "chemin": "aufruf"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "entscheidungRepository.vorschlagen>kv:state:statistik_entscheidungen",
@@ -9622,8 +9670,14 @@
       "chemin": "aufruf"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "entscheidungRepository.wirkungErfassen>kv:state:statistik_entscheidungen",
@@ -9641,8 +9695,14 @@
       "chemin": "aufruf"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "fahrgemeinschaftenRepository.aktualitaetPruefen>kv:state:fahrgemeinschaft_probleme",
@@ -10006,8 +10066,14 @@
       "chemin": "aufruf"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "unterkunftZahlungRepository.erfassen>kv:state:unterkunft_zahlungen",
@@ -10193,8 +10259,14 @@
       "chemin": "aufruf"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    },
    {
     "id": "wirtschaftRegelnRepository.zuruecksetzen>kv:state:statistik_wirtschaftregeln",
@@ -10212,8 +10284,14 @@
       "chemin": "aufruf"
      }
     ],
-    "motif": "aucune unité du code n'appelle le lecteur",
-    "hypothese": "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    "chargeurs": [
+     "src/legacy/App.jsx",
+     "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+     "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    ],
+    "motif": "lu au chargement du module, et ce module est chargé par 4 composant(s) : legacy/App.jsx, modules/durchfuehrung/components/DurchfuehrungBoard.jsx, modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "hypothese": "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
    }
   ],
   "ecrituresHorsPortes": [

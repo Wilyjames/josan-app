@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:23.132Z"
+  },
   "tag": "2026-11-28",
-  "erzeugt": "2026-11-28T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:23.045Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-11-28.jsonl",
@@ -3283,7 +3290,7 @@
       "id": "2026-11-28|master|funktion|tiroir-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « josan-tiroir » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3294,7 +3301,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "josan-tiroir",
+        "anker": "tiroir-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|gf|funktion|chefin-bericht-archivieren#v3",
@@ -3482,7 +3495,7 @@
       "id": "2026-11-28|master|funktion|tiroir-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « josan-tiroir » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3493,7 +3506,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "josan-tiroir",
+        "anker": "tiroir-r2",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|gf|funktion|chefin-bericht-wiederherstellen#v3",
@@ -4027,7 +4046,7 @@
       "id": "2026-11-28|unterkunft|funktion|unterkunft-loeschen#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": "ok",
@@ -4038,7 +4057,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "unterkunft-uebersicht",
+        "anker": "uu-r2",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|lnb|funktion|lnb-entkoppeln#v3",
@@ -4090,7 +4115,7 @@
       "id": "2026-11-28|einsatzleiter|funktion|sd-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « schicht-detail » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4101,7 +4126,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "schicht-detail",
+        "anker": "sd-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|verwaltung|funktion|kunden-r6#v3",
@@ -4290,7 +4321,7 @@
       "id": "2026-11-28|einsatzleiter|funktion|sd-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « schicht-detail » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4301,7 +4332,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "schicht-detail",
+        "anker": "sd-r3",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|verwaltung|funktion|verwaltung-stamm-nouveau-mitarbeiter#v3",
@@ -4388,7 +4425,7 @@
       "id": "2026-11-28|einsatzleiter|funktion|sd-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « schicht-detail » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4399,7 +4436,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "schicht-detail",
+        "anker": "sd-r4",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|verwaltung|funktion|verwaltung-stamm-mitarbeiter-entfernen#v3",
@@ -4447,7 +4490,7 @@
       "id": "2026-11-28|lnb|funktion|lnp-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « ln-postfach » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4458,7 +4501,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "ln-postfach",
+        "anker": "lnp-r2",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|gf|funktion|chefin-note-korrektur#v3",
@@ -4674,7 +4723,7 @@
       "id": "2026-11-28|lnb|funktion|lnp-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « ln-postfach » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4685,7 +4734,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "ln-postfach",
+        "anker": "lnp-r5",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|gf|funktion|chefin-kacheln#v3",
@@ -4721,7 +4776,7 @@
       "id": "2026-11-28|lnb|funktion|lnp-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « ln-postfach » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4732,7 +4787,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "ln-postfach",
+        "anker": "lnp-r6",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|gf|funktion|chefin-mitarbeiter-dashboard#v3",
@@ -13933,7 +13994,7 @@
       "id": "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « kraftstoff-verbrauch-woche » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -13944,7 +14005,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "kraftstoff-verbrauch-woche",
+        "anker": "kfv-r1",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|gf|veraltet|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
@@ -14061,7 +14128,7 @@
       "id": "2026-11-28|mitarbeiter|funktion|sm-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « sakra-mappe » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -14072,7 +14139,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "sakra-mappe",
+        "anker": "sm-r1",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|gf|veraltet|koordinationRepository.todoPruefungAufheben#kontrolle",
@@ -14125,7 +14198,7 @@
       "id": "2026-11-28|mitarbeiter|funktion|sm-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « sakra-mappe » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -14136,7 +14209,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "sakra-mappe",
+        "anker": "sm-r2",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.belegverlustZuruecknehmen#kontrolle",
@@ -14189,7 +14268,7 @@
       "id": "2026-11-28|mitarbeiter|funktion|sm-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « sakra-mappe » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -14200,7 +14279,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "sakra-mappe",
+        "anker": "sm-r3",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|kraftstoff|ohne-grund|kraftstoffRepository.bewegungStornieren#kontrolle",
@@ -14253,7 +14338,7 @@
       "id": "2026-11-28|mitarbeiter|funktion|sm-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « sakra-mappe » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -14264,7 +14349,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "sakra-mappe",
+        "anker": "sm-r4",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.bewegungStornieren#kontrolle",

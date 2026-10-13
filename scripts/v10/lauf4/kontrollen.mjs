@@ -144,7 +144,7 @@ export function bereichVon(b) {
   if (!def) return null;
   return { bereich: b, label: def.label, standard: def.standard.map(profilVon), unentziehbar: ROLLEN.unentziehbar(b).map(profilVon) };
 }
-const sieht = (p, ansicht) => !!ansicht && (ROLLEN.DISPO_ALLOW[drole(p)] || []).includes(ansicht);
+export const sieht = (p, ansicht) => !!ansicht && (ROLLEN.DISPO_ALLOW[drole(p)] || []).includes(ansicht);
 
 // ------------------------------------------------------------
 //  12.10.2026, K7 — L'ÉCRAN D'UNE PORTE : SON ADRESSE, PAS SA PROSE
@@ -305,6 +305,10 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       quelle: QUELLE,
       herkunft: t ? `src/diagnose/gate-sweep.json#${t.porte} (${t.datei}:${t.zeile})` : extra.herkunft,
       tor,
+      // où vit la porte (demande coordination, 13.10) : une absence de DONNÉE,
+      // jamais une absence de PORTE — sans ce champ, qui doit la chercher
+      // paie la même recherche à chaque fois.
+      torOrt: t ? `${t.datei}:${t.zeile}` : (extra && extra.torOrt) || null,
       eingabe: eingabe || {},
       erwartet,
       lesen: lesen || [],

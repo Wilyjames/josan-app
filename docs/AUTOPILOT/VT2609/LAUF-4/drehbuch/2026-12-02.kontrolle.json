@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
    "tor": "kettenRepository.freigeben",
+   "torOrt": "src/lib/ketten/repository.js:706",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -166,6 +167,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
    "tor": "kettenRepository.freigeben",
+   "torOrt": "src/lib/ketten/repository.js:706",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -245,6 +247,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
    "tor": "kettenRepository.freigeben",
+   "torOrt": "src/lib/ketten/repository.js:706",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -336,6 +339,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
    "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:790",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -495,6 +499,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
    "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:790",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -578,6 +583,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
    "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:790",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -671,6 +677,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:879)",
    "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:879",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -818,6 +825,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:879)",
    "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:879",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -889,6 +897,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:879)",
    "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:879",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -974,6 +983,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
    "tor": "kettenRepository.starten",
+   "torOrt": "src/lib/ketten/repository.js:765",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -1123,6 +1133,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
    "tor": "kettenRepository.starten",
+   "torOrt": "src/lib/ketten/repository.js:765",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -1199,6 +1210,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
    "tor": "kettenRepository.starten",
+   "torOrt": "src/lib/ketten/repository.js:765",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": "Bettina Rau",
@@ -1287,6 +1299,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:619)",
    "tor": "kettenRepository.vorbereiten",
+   "torOrt": "src/lib/ketten/repository.js:619",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -1445,6 +1458,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:619)",
    "tor": "kettenRepository.vorbereiten",
+   "torOrt": "src/lib/ketten/repository.js:619",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -1532,6 +1546,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:619)",
    "tor": "kettenRepository.vorbereiten",
+   "torOrt": "src/lib/ketten/repository.js:619",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -1631,6 +1646,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:498)",
    "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:498",
    "eingabe": {
     "id": "NK-20261202-0001",
     "schwere": "mittel",
@@ -1799,6 +1815,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:498)",
    "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:498",
    "eingabe": {
     "id": "NK-20261202-0001",
     "schwere": "mittel",
@@ -1880,6 +1897,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:498)",
    "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:498",
    "eingabe": {
     "id": "NK-20261202-0001",
     "schwere": "hoch",
@@ -1971,6 +1989,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erfassen (src/lib/audit/nichtkonformitaeten.js:435)",
    "tor": "nichtkonformitaetenRepository.erfassen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
    "eingabe": {
     "herkunft": "kontrolle",
     "herkunftRef": "KB-2026-12-02-07",
@@ -2149,6 +2168,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erfassen (src/lib/audit/nichtkonformitaeten.js:435)",
    "tor": "nichtkonformitaetenRepository.erfassen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
    "eingabe": {
     "herkunft": "kontrolle",
     "herkunftRef": "KB-2026-12-02-07",
@@ -2236,6 +2256,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erfassen (src/lib/audit/nichtkonformitaeten.js:435)",
    "tor": "nichtkonformitaetenRepository.erfassen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
    "eingabe": {
     "herkunft": "kontrolle",
     "herkunftRef": "KB-2026-12-02-07",
@@ -2337,6 +2358,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:518)",
    "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:518",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
@@ -2503,6 +2525,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:518)",
    "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:518",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
@@ -2582,6 +2605,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:518)",
    "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:518",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "second onglet : autre mesure immédiate",
@@ -2672,6 +2696,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "kette",
     "rolle": "einsatzleiter",
@@ -2721,6 +2746,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:961)",
    "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:961",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -2791,6 +2817,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
    "tor": "kettenRepository.freigeben",
+   "torOrt": "src/lib/ketten/repository.js:706",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -2870,6 +2897,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
    "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:790",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -2953,6 +2981,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:879)",
    "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:879",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3024,6 +3053,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:891)",
    "tor": "kettenRepository.schrittZurueckziehen",
+   "torOrt": "src/lib/ketten/repository.js:891",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3104,6 +3134,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
    "tor": "kettenRepository.starten",
+   "torOrt": "src/lib/ketten/repository.js:765",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -3180,6 +3211,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:619)",
    "tor": "kettenRepository.vorbereiten",
+   "torOrt": "src/lib/ketten/repository.js:619",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -3267,6 +3299,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "kette",
     "rolle": "einsatzleiter",
@@ -3325,6 +3358,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:961)",
    "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:961",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "",
@@ -3390,6 +3424,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:961)",
    "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:961",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -3549,6 +3584,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:961)",
    "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:961",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -3619,6 +3655,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:961)",
    "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:961",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "second onglet, même abandon",
@@ -3704,6 +3741,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:891)",
    "tor": "kettenRepository.schrittZurueckziehen",
+   "torOrt": "src/lib/ketten/repository.js:891",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3779,6 +3817,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:891)",
    "tor": "kettenRepository.schrittZurueckziehen",
+   "torOrt": "src/lib/ketten/repository.js:891",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -3949,6 +3988,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:891)",
    "tor": "kettenRepository.schrittZurueckziehen",
+   "torOrt": "src/lib/ketten/repository.js:891",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4029,6 +4069,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:891)",
    "tor": "kettenRepository.schrittZurueckziehen",
+   "torOrt": "src/lib/ketten/repository.js:891",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4123,6 +4164,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:973)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:973",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Marek Wolf",
@@ -4187,6 +4229,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:973)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:973",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Jonas Reuter",
@@ -4265,6 +4308,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:973)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:973",
    "eingabe": {
     "antragId": "<même id>",
     "akteur": "Sabine Krug",
@@ -4358,6 +4402,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
    "tor": "kettenRepository.schrittZurueckziehen",
+   "torOrt": "src/lib/ketten/repository.js:790",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4437,6 +4482,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:879)",
    "tor": "kettenRepository.schrittZurueckziehen",
+   "torOrt": "src/lib/ketten/repository.js:879",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -4504,6 +4550,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:498)",
    "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:498",
    "eingabe": {
     "id": "NK-20261202-0001",
     "schwere": "mittel",
@@ -4580,6 +4627,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:518)",
    "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:518",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
@@ -4654,6 +4702,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
    "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:765",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon après le démarrage",
@@ -4719,6 +4768,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erfassen (src/lib/audit/nichtkonformitaeten.js:435)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "(sans objet — voir zweifel)",
