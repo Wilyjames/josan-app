@@ -46,3 +46,21 @@ Sur l'accord de la coordination, et avec sa condition, qui était la bonne : **t
 ## Ce que mon oracle pourrait porter de plus, et ce que cela trancherait
 
 L'exemple que la coordination citait, « Der Lohn ist bereits freigegeben » attendu contre « Lohn-Freigabe wartet auf Klärung: K-2026-11-001 » obtenu, est exactement une ligne que mon oracle **devrait** savoir trancher et ne sait pas : le jalon quotidien porte les montants de la paie, pas l'état de sa **Freigabe** ni ses dossiers de clarification. Ajouter ces deux états aux compteurs du jalon trancherait les cinq lignes de `lohnRepository` et les trois de `lohnKlaerungRepository`, soit huit. C'est dans mon lot, c'est de l'argent, et cela se dérive. Je ne l'ai pas fait dans ce rendu pour ne pas changer la forme des dix-neuf compteurs au milieu d'une instruction ; c'est ma proposition suivante, et elle attend un mot.
+
+## La décision paie du 13.10, appliquée, et l'arithmétique corrigée
+
+La coordination tranche que **le monde ne change pas** : la Freigabe au 06.01 sur un monde jetable est un dessein du sol, parce que libérer la paie en pleine fenêtre verrouillerait des mois et changerait les écritures de tout le test, et parce que changer le monde invaliderait tout ce qui a été mesuré dessus. Donc une ligne qui attend un état que le monde ne fournira **jamais** n'attend pas un ordre : elle attend le mauvais résultat. Les huit lignes de paie passent de « l'ordre de la chaîne » à **« attendu à corriger vers l'état réel du monde »**, et le refus ou l'absence est le bon résultat. L'exception reste au lot : s'il montre, règle métier citée, que l'entreprise réelle libérerait la paie dans la fenêtre, le Drehbuch gagne le geste créateur à son jour naturel.
+
+**Et l'arithmétique annoncée est à corriger, vérifié dans mes données.** On m'annonçait un passage de 12 à 20 tranchées, les huit lignes de paie étant supposées parmi les 15 « ordre de la chaîne » encore ouvertes. **Elles n'y sont pas** : elles étaient déjà dans mes 12 tranchées depuis l'entrée de la Freigabe au jalon. Les comptes ne bougent donc pas, **12 tranchées et 87 ouvertes**, et les 15 ouvertes d'ordre de chaîne ne contiennent aucune ligne de paie : ce sont des marques de lecture, des restaurations de corbeille, des pas de chaîne, des coûts de véhicule.
+
+Ce qui change est le **routage**, et c'est ce qui importe : les huit ne vont pas à K4 avec les questions d'ordre des gardes, elles vont aux lots pour une correction d'attendu. Les faire entrer dans la file d'ordre aurait occupé le seul décideur d'ordre sur huit lignes déjà tranchées.
+
+## 59 attendus portent un trou de patron, et 43 demandent DEUX correctifs
+
+Trouvé en vérifiant la décision paie. Cinquante-neuf attendus des 407 portent un **trou de patron non interpolé** : `{monat}` 27 fois, `{was}` 23, `{m}` 21, `{Rolle}` 4, et `{status}`, `{wort}`, `{lohnMonat}`, `{nurLesen}`, `{false}`, `{k}`. Ils ont été écrits en recopiant le **patron** du message de l'app au lieu de son texte rendu, donc **ils ne peuvent jamais correspondre, quoi que fasse la garde**. C'est un défaut d'attendu certain, mécaniquement détectable, et le drapeau est maintenant posé sur chaque ligne du classement (`trouDePatron`).
+
+**La nuance qui compte : 43 de ces 59 sont dans la famille « le refus juge l'entrée ».** Ces quarante-trois demandent donc **deux** correctifs, le montage du geste et l'interpolation de l'attendu. Qui n'en fait qu'un verra la ligne rester rouge et croira son correctif faux. Les seize autres se répartissent en 11 non tranchées, 4 « autre garde » et 1 « mot ». Cinquante-sept des 59 sont `#kontrolle`.
+
+## La clé de propriétaire, confirmée par un quatrième chemin
+
+Mon classement compte, par le suffixe après le `#` : `kontrolle` 332, `deckung` 35, `v3` 22, `stoerung` 10, `woche3` 7, `regression` 1. Le total tombe juste à 407 et les six chiffres sont identiques à ceux de la coordination, établis par trois chemins indépendants. C'en est un quatrième, et la colonne est désormais dans le JSON de chaque ligne.

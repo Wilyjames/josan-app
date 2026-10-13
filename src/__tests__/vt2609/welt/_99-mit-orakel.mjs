@@ -58,12 +58,22 @@ const ZAEHLER = {
 // de sa propre chaîne peut créer. L'oracle prouve que le monde ne le fournit pas ; la ligne va donc
 // à l'ordre de la chaîne, et pas à l'entrée. Ranger les huit avec les 238 aurait envoyé les lots
 // chercher un champ manquant là où il manque un geste.
+// 13.10.2026 au soir — LA DÉCISION PAIE DE LA COORDINATION DÉPLACE CES HUIT LIGNES UNE SECONDE
+// FOIS. J'avais mesuré qu'elles demandent un état que seul un geste antérieur peut créer, et je
+// les avais rangées à l'ordre de la chaîne. La coordination tranche que ce geste ne SERA PAS créé,
+// par dessein : libérer la paie en pleine fenêtre verrouillerait des mois et changerait les
+// écritures de tout le test, et changer le monde invaliderait tout ce qui a été mesuré dessus, les
+// jalons en tête. Une ligne qui attend un état que le monde ne fournira JAMAIS n'attend donc pas
+// un ordre : elle attend le mauvais résultat. Son attendu se corrige vers l'état réel, paie non
+// libérée, compteur à zéro, et le refus ou l'absence EST le bon résultat. Précédent : la
+// Schlussrechnung. L'exception est au lot : s'il montre, règle métier citée, que l'entreprise
+// réelle libérerait la paie dans la fenêtre, le Drehbuch gagne le geste créateur à son jour.
 const URTEIL_BEI_NULL = {
-  "lohnRepository.freigeben": "l'ordre de la chaîne",
-  "lohnRepository.freigabeZuruecknehmen": "l'ordre de la chaîne",
-  "lohnKlaerungRepository.fallVerwerfen": "l'ordre de la chaîne",
-  "lohnKlaerungRepository.freigabeZuruecknehmen": "l'ordre de la chaîne",
-  "lohnKlaerungRepository.verwerfenZuruecknehmen": "l'ordre de la chaîne",
+  "lohnRepository.freigeben": "attendu à corriger vers l'état réel du monde",
+  "lohnRepository.freigabeZuruecknehmen": "attendu à corriger vers l'état réel du monde",
+  "lohnKlaerungRepository.fallVerwerfen": "attendu à corriger vers l'état réel du monde",
+  "lohnKlaerungRepository.freigabeZuruecknehmen": "attendu à corriger vers l'état réel du monde",
+  "lohnKlaerungRepository.verwerfenZuruecknehmen": "attendu à corriger vers l'état réel du monde",
 };
 
 const [, , quelle, ziel] = process.argv;
@@ -85,7 +95,7 @@ for (const r of c.zuEntscheiden.je) {
   if (Number(j[z]) === 0) {
     rec.urteil = URTEIL_BEI_NULL[r.tor] || "le refus juge l'entrée";
     rec.grund = URTEIL_BEI_NULL[r.tor]
-      ? `l'oracle dit ${z} = 0 au ${r.tag}, et il vaut 0 TOUS les jours de la fenêtre : le monde ne fournit jamais cet état, donc le geste dépend d'un geste antérieur de sa propre chaîne`
+      ? `l'oracle dit ${z} = 0 au ${r.tag}, et il vaut 0 TOUS les jours de la fenêtre et des sept jours d'hiver : le monde ne fournit JAMAIS cet état, et la décision paie du 13.10 dit qu'il ne le fournira pas, par dessein. L'attendu se corrige donc vers l'état réel, et le refus ou l'absence est le bon résultat`
       : `l'oracle dit ${z} = 0 au ${r.tag} : l'objet que le geste reprend ne peut pas exister ce jour-là`;
     out.vomOrakelEntschieden.push(rec);
   } else {
