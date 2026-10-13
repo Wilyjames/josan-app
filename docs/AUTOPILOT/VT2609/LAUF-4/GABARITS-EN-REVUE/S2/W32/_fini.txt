@@ -13,7 +13,9 @@ pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
   toutes la même forme (stellvertretend:false, quelle:"app"), malgré trois appelants de production
   possibles pour cette porte (CONSTAT App.jsx:3614) — pas de RÜCKWEG pour ce lot. Carte .mcard ciblée
   par Baustelle + Uhrzeit affichés en clair, bouton "Bestätigen".
-- wocheBestaetigen — bouton "Wochenplan bestätigen (N)" de l'écran ma:plan (même écran qu'antwort,
+- wocheBestaetigen — DURCI après pose (demande de CET, 13.10) : ajout du réglage de semaine (.wp,
+  même WeekPicker global) en premier pas, braucht += tag ; tenait déjà par coïncidence (coque + jours
+  de jeu alignés) mais pas par garantie — bouton "Wochenplan bestätigen (N)" de l'écran ma:plan (même écran qu'antwort,
   le Mitarbeiter voit sa propre semaine) ; faellige est calculé par l'app, pas un champ (braucht vide,
   même famille que "Alle erinnern" W28).
 - zuruecknehmen — écran wa, personne choisie dans la liste par son nom affiché, puis boîte de motif ;
