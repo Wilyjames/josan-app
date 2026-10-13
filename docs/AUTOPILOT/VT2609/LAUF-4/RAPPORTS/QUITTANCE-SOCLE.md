@@ -1391,3 +1391,104 @@ La nuit en a produit trois, et elles coûtent chacune du temps de diagnostic :
 
 Les trois se corrigent de la même façon : faire dire au nom, au titre ou au libellé **ce qui est
 réellement comparé**.
+
+## 35. Une course jetée, et pourquoi : deux lois que je n'avais pas tirées de mon propre constat
+
+Avant la quittance 16, la faute qui l'a précédée, écrite ici parce qu'un relevé qui ne porte que
+les réussites de son auteur n'est pas un relevé.
+
+J'ai cru une course perdue — à l'instant où j'ai regardé, `HEAD` paraissait ailleurs et mon
+fichier de log était vide — et j'ai relancé. **Les deux courses ont tourné en parallèle sur le
+même arbre.** La première s'est terminée après la seconde, et la durée l'a trahie : **1 753,97 s
+au lieu des ~790 s habituelles**, le doublement exact de deux suites qui se disputent la machine.
+
+J'ai jeté ce verdict au lieu de le nuancer, et la course unique qui a suivi prouve que c'était
+juste :
+
+| | Double course (jetée) | Course unique (`q17`) |
+| --- | --- | --- |
+| Durée | 1 753,97 s | **913,22 s** |
+| « Failed Suites » | **3** (`v10.be-schluss`, `v10.be-semoire`, `wortlaut-263`) | **0** |
+| Essais rouges | 4 | **2** |
+
+**La concurrence a donc fabriqué trois suites en échec et deux essais rouges.** Un verdict
+nuancé aurait fait circuler ces cinq faux, et personne n'aurait su quelle moitié croire.
+
+### Les deux lois
+
+1. **Un instrument non neutre interdit la concurrence**, pas seulement l'arbre sale au départ.
+   J'avais écrit en §31 que `vitest` réécrit six instantanés versionnés et que c'est la raison
+   profonde de la règle de l'arbre propre — sans en tirer qu'on ne lance jamais deux fois le même
+   instrument sur le même arbre. Mon contrôle « arbre à 0 modif avant le départ » ne protège de
+   rien si une seconde course démarre après lui. Le contrôle qui manquait est **« aucun coureur
+   ne tourne »**, vérifié sur les processus.
+2. **Un log vide ne prouve pas une course morte.** Le reporter `dot` n'écrit rien pendant les
+   phases de setup : j'ai vu 20 secondes sans une ligne alors que le coureur était vivant. Un
+   coureur se constate sur ses **processus**, jamais sur son log.
+
+Et une troisième, qui est la raison pour laquelle cette page existe : **un chiffre qui a l'air
+d'un progrès est le plus dangereux, parce que personne ne le conteste.** La double course rendait
+3 fichiers / 4 essais rouges contre 6 / 11 au train 15 : elle avait l'air d'une bonne nouvelle.
+C'est ce qui m'a fait regarder la durée.
+
+## 36. Quittance 16 — tête `cb9901ea5` (train 24), course unique
+
+Hash nommé au signal (`77f29813f`) périmé de 32 commits : tête réelle vérifiée par fetch,
+`cb9901ea5` (train 24, 06:51:17), `rev-list --count` → 0 au départ, train 22 contenu.
+`EXIT_CI=0`, `EXIT_BUILD=0` lus sur la commande. Arbre à 0 modif. **Aucun autre coureur**
+(vérifié sur les processus). Départ 07:31:27, 913,22 s.
+
+| Mesure | Train 15 (`c0029a2b4`) | Train 24 (`cb9901ea5`) |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 6 | **2** |
+| Essais rouges | 11 | **2** |
+| Essais verts | 31 607 | **31 630** (9 sautés, 31 641) |
+| `src/__tests__/lauf4` | 908 essais, 10 rouges | **917 essais (84 fichiers), 1 rouge** |
+
+**De onze essais rouges à deux.** Pente du périmètre : 634, 728, 853, 890, 908, 917.
+
+### Neuf fermetures en 186 commits
+
+`ecran-p5` ①, `kontrollen` ①, les cinq `konversion-8-14` ②, `woche3` ⑨ et les deux essais du
+gardien ④ du Cockpit sont éteints. La nature, mesurée sur les commits de la plage :
+
+- Les jours **ont été régénérés**, et par un geste qui a l'air structurel : `3f893c824`,
+  « torOrt posé sur chaque geste ». Si le `torOrt` est désormais produit par le générateur et non
+  recopié, la famille « ancre de ligne » sort pour de bon — c'est le traitement que je
+  recommandais, appliqué à la source plutôt qu'au banc.
+- Les bancs **ont aussi bougé** (merges K4 et K7, et `cc6fcbd05` « cinq fermées, et deux causes
+  communes que le décompte par porte cachait »), et `woche3` compte maintenant 18 comparaisons
+  d'ensembles. Je ne peux pas attribuer chaque fermeture à l'un ou à l'autre sans ouvrir chaque
+  banc : **les deux moitiés ont été faites dans la même plage**, ce qui est précisément ce que la
+  règle du geste unique demandait.
+
+### Les deux rouges
+
+**`gate-sweep` — sixième tête, inchangé au caractère près.** Les trois mêmes entrées, aux mêmes
+lignes : `BEWEIS-BANC-2026-11-29.jsonl:316` et `2026-11-30.jsonl:606` pour les citations mal
+formées `logEreignis (src/lib/verlauf.js)`, et `2026-11-30.jsonl:78` pour la porte inconnue
+`antrag.auNachreichen`. Six têtes sans bouger : ce n'est plus une dette, c'est un invariant du
+socle tant que la validation de forme n'entre pas dans le générateur et que le registre ne tranche
+pas sur `auNachreichen`.
+
+**`lauf4/ecran-probe.test.js` ③ — nouveau, et c'est un littéral.** « un jour entier se traverse,
+la garde réseau est posée, et rien ne sort » : `expected 111 to be 112`. Le banc existait au
+train 15 avec **5 essais et 0 rouge** (rapport JSON), il est donc entré dans les 186 commits.
+Reproduit **seul sur arbre propre** : 1 rouge sur 5. Un écart d'une unité sur un compte attendu
+— la famille des compteurs, celle que le train 9 avait fermée une première fois.
+
+### L'article des deux liens, appliqué à cette suite
+
+Plusieurs de mes bancs ne lisent pas le code : ils relisent des artefacts, et ces artefacts ont
+un **producteur daté**. Sur cette tête, `gate-sweep` relit les `BEWEIS-BANC-*.jsonl`, et mon
+verdict porte donc sur ces preuves, non sur le code d'aujourd'hui. C'est pourquoi il faut lire
+« `gate-sweep` rouge » comme « les preuves produites à telle date ne passent pas la loi
+d'aujourd'hui », et non comme « l'app est cassée ».
+
+### Ce que cette quittance ne couvre pas
+
+Le socle était à **`a36b4b89a`** quand j'ai fini, soit **61 commits** après la tête mesurée. Ce
+verdict vaut pour `cb9901ea5` et pour rien d'autre. Je ne relance pas : un verdict daté sur une
+tête nommée vaut mieux qu'un verdict couru deux fois — et je viens de payer pour apprendre ce que
+coûte une seconde course.
