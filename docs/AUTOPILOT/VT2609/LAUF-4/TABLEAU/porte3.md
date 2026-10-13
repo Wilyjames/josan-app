@@ -358,3 +358,56 @@ Les trois instruments qui lisaient `{dateien: [], zeilen: 0}` lisaient un socle
 fois du côté qui mesurait : **celui qui mesure lit la tête, comme celui qui
 agit.** Vérifiable en une commande, sur `f9a194715`, avec l'instrument
 ci-dessus.
+
+### `dcnp-r2` est COMPLÈTE, et c'est maintenant une preuve PAR GESTE
+
+Sol redaté sur le socle courant **`f9a194715`** : barre ① 6/7/14/13, garde
+`serveur: vite-dev`, `ok: true`, 4/7, `zero_fiable: true`, **194 morceaux
+vraiment lus** — le correctif du faux zéro vérifié dans ma propre course, là où
+elle lisait zéro.
+
+La seconde clause est jouée : **un clic pour ouvrir la liste, un clic sur un
+Kasten réel — « Karlsruhe Gbf · 05.10-11.10.26 »** — et le `title` relu passe de
+
+- « Zuerst einen Kasten wählen. » → **« Zuerst den Zeitraum wählen. »**
+
+`datencenter.nachweis-paket.vorbereiten` n'a **jamais** été pressé : c'est lui
+qui produirait le paquet. Choisir dans la liste est un état local du composant.
+
+**Donc les deux lignes du fichier sont désormais des preuves par geste**, et la
+réserve que j'avais écrite plus haut (« il y en a une ») est levée par la mesure,
+pas par un changement de mot.
+
+#### Trois faux rouges de mon instrument, et aucun n'est sorti
+
+Cette clause m'a pris quatre passes, et les trois premières étaient MES fautes —
+jamais celles de l'app :
+
+1. je cherchais un `<select>` natif ; `JosanWahl` est un composant à soi
+   (`.jw-knopf` ouvre, les options sont des `[role="option"].jw-zeile`) ;
+2. corrigé, j'ai cliqué l'option 0 — **le placeholder « Bitte wählen »**, valeur
+   vide : `gewaehlt` restait faux, donc le `title` ne changeait pas ;
+3. et les deux premières fois, mon instrument prononçait **un échec sur un geste
+   qu'il n'avait pas joué.**
+
+Le troisième est le plus instructif, et il est câblé depuis : **sans geste, pas
+de verdict.** Une clause dont le geste n'a pas pu être joué est NON JOUÉE, jamais
+en échec. C'est la moitié symétrique de la loi de la nuit, et aucune de ces trois
+rougeurs n'a été écrite au registre : elles sont mortes dans l'instrument.
+
+#### La loi du hash, vérifiée sur mon propre lot
+
+« Un hash en commentaire est une provenance ; un hash dans une assertion est une
+dette. » Audit de mes artefacts : **77 hashs**, tous dans des champs de données
+JSON et dans de la prose — position de provenance. Et **je ne livre aucun
+`.mjs`** : mes 22 instruments vivent hors du dépôt, donc aucune assertion de moi
+ne peut rougir à un déploiement. Mon lot est du bon côté de la loi par
+construction : je *rapporte* des hashs, je n'en *affirme* aucun.
+
+**Le coût de ce même choix, qu'il faut dire** : hors du dépôt, mes instruments ne
+sont rejouables par personne d'autre. Si la coordination préfère la rejouabilité
+à cette immunité, ils peuvent entrer — mais alors leurs hashs devront rester en
+provenance, et le `--attendu-entree` restera un paramètre, jamais une constante.
+
+Et l'hôte de production n'apparaît nulle part dans mes lectures, ni comme cible
+ni comme refus : tout se joue sur `localhost:5199`, dans un arbre daté.
