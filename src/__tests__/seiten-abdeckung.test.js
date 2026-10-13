@@ -60,7 +60,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  beweiseLaden, spaltenFuerFunktionen, gruenMitBeweis, SPALTEN_SEITEN, SEITEN, STAENDE, FOLGE_STAENDE, PASS, OFFEN,
+  beweiseLaden, spaltenFuerFunktionen, gruenMitBeweis, SPALTEN_SEITEN, SEITEN, STAENDE, FOLGE_STAENDE, PASS, OFFEN, herkunftVon,
   FOLGEN, LAUF4_DIR, DATEI_MUSTER,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
@@ -752,6 +752,9 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
       spalten: SPALTEN_SEITEN,
       summeLauf4: LAUF4.summe,
       quellenLauf4: LAUF4.quellen,
+      // 13.10.2026 — d'ou vient ce qu'on lit (meme bloc que le Gate Sweep) :
+      // le lecteur, SON empreinte, la fenetre lue et ce qui a ete lu.
+      herkunft: herkunftVon(BEWEISE),
       zeilen: LAUF4.zeilen,
     };
     const sansDatum = (o) => JSON.stringify({ ...o, erzeugtAm: null });

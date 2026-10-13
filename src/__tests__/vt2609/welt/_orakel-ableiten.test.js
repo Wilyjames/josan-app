@@ -618,7 +618,15 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     o.tagesJalon = await tagesJalonMessen();
     const tj = o.tagesJalon;
     expect(Object.keys(tj.tage).length, "les vingt et un jours").toBe(21);
-    expect(tj.zaehler.length, "les dix-neuf compteurs du bloc welt").toBe(19);
+    // 13.10.2026 au soir — VINGT-TROIS et non plus dix-neuf : l'état de la Freigabe et les dossiers
+    // de clarification ont rejoint les compteurs, pour que l'oracle puisse trancher les lignes de
+    // paie des VERGLEICH. Le nombre est une FORME qui a des lecteurs : celui-ci, la garde du jalon
+    // quotidien, celle des sept jours d'hiver, la comparaison des quatre jalons avec la table et
+    // la table porte-vers-compteur du script des 99 sont reprises dans le même geste.
+    expect(tj.zaehler.length, "les vingt-trois compteurs du bloc welt").toBe(23);
+    expect(tj.zaehler.filter((k) => k.startsWith("lohnFreigabe.") || k.startsWith("lohnKlaerung.")),
+      "les quatre compteurs neufs de la paie")
+      .toEqual(["lohnFreigabe.freigegeben", "lohnFreigabe.zurueckgenommen", "lohnKlaerung.faelle", "lohnKlaerung.offen"]);
     // ① Aucun compteur ne décroît : un recul dirait qu'un geste a été défait sans que le monde le
     //    sache, et ce serait un rouge, pas un détail.
     expect(tj.ruecklaeufig, "aucun compteur ne décroît d'un jour au suivant").toEqual([]);
@@ -634,7 +642,17 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(tj.ersterTag["vorschuesse.beantragt"], "les avances ne bougent qu'au 09.12").toBe("2026-12-09");
     expect(tj.ersterTag["material.verluste"], "les pertes de matériel qu'au 03.12").toBe("2026-12-03");
     expect(tj.ersterTag["abwesenheiten.urlaub"], "et le premier Urlaub au 30.11").toBe("2026-11-30");
-    expect(Object.values(tj.ersterTag).every(Boolean), "chaque compteur bouge au moins une fois dans la fenêtre").toBe(true);
+    // 13.10.2026 au soir — QUATRE COMPTEURS NE BOUGENT JAMAIS, et c'est un fait du monde, pas un
+    // manque : le calendrier ne libère aucune paie dans la fenêtre et n'ouvre aucun dossier de
+    // clarification. La Freigabe du monde se joue au 06.01, dans les gestes d'hiver, sur un monde
+    // jetable que le rejeu du calendrier ne porte pas. L'assertion nomme donc les quatre au lieu
+    // d'exiger que tous bougent : c'était un lecteur du « dix-neuf » que je n'avais pas vu, et
+    // c'est ma propre garde qui l'a trouvé.
+    const nieBewegt = Object.entries(tj.ersterTag).filter(([, v]) => !v).map(([k]) => k);
+    expect(nieBewegt, "les quatre compteurs de la paie ne bougent jamais dans la fenêtre")
+      .toEqual(["lohnFreigabe.freigegeben", "lohnFreigabe.zurueckgenommen", "lohnKlaerung.faelle", "lohnKlaerung.offen"]);
+    expect(Object.entries(tj.ersterTag).filter(([k]) => !nieBewegt.includes(k)).every(([, v]) => !!v),
+      "et les dix-neuf autres bougent tous au moins une fois").toBe(true);
     // Et `summe` est bien le dernier jour APLATI : comparé au jalon du dernier jour, aplati pareil.
     const aplatir = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
       (v && typeof v === "object" && !Array.isArray(v)) ? aplatir(v, `${p}${k}.`) : [[`${p}${k}`, v]]);

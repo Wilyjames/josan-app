@@ -41,6 +41,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/heute/verweigert",
    "tor": "materialRepository.nichtErhaltenMelden",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -398,6 +399,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "lnRepository.entfernen",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",

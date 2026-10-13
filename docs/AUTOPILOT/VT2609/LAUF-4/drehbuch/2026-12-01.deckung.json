@@ -442,6 +442,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/projekte",
    "tor": "aktenRepository.setzen",
+   "torOrt": "src/modules/projekte/repository.js:117",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -455,7 +456,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+    "motif": "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle)"
    },
    "lesen": [
     {
@@ -517,6 +518,7 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
    "tor": "fuhrparkRepository.panneMelden",
+   "torOrt": "src/lib/torwache.js:78",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -1382,6 +1384,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/verlauf",
    "tor": "verlaufRepository.richtigstellen",
+   "torOrt": "src/modules/verlauf/repository.js:151",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -1395,7 +1398,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+    "motif": "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen."
    },
    "lesen": [
     {

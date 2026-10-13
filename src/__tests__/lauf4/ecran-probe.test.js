@@ -15,6 +15,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { szenenVonTag, probeTag, BASIS } from "../../../scripts/v10/lauf4/ecran/probe.mjs";
+import { liesDrehbuch } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const geste = (extra = {}) => ({
   id: "2026-12-14|einsatzleiter|x|B01", tag: "2026-12-14", uhr: "2026-12-14T06:00", quelle: "v3",
@@ -59,8 +60,38 @@ describe("LAUF 4 · K9 · la répétition à sec de l'écran, sans navigateur", 
     const r = await probeTag("2026-12-14");
     expect(r.schema).toEqual([]);
     expect(r.anzahl).toBeGreaterThan(100);
-    expect(r.zaehler.ANKER_OK).toBe(r.anzahl);              // 12.10 au soir : 109 sur 109
-    expect(r.ursachen).toEqual([]);
+    // CE QUI EST TENU ICI EST UNE IDENTITÉ ENTRE DEUX SOURCES INDÉPENDANTES, et
+    // non un compte. L'ancienne forme était `ANKER_OK === anzahl`, c'est-à-dire
+    // « tout est vert » : elle a rougi au train 24 par « expected 111 to be
+    // 112 », ce qui ne disait NI laquelle, NI si c'était une ancre perdue (une
+    // régression de l'app) ou un geste écarté (l'évolution normale du
+    // Drehbuch). Les deux remèdes sont opposés, et le rouge ne les distinguait
+    // pas. Mesuré ensuite : c'était un geste écarté par `dafea991d` (« les
+    // trois corrections de sol »), la cascade de l'Austritt qui n'a pas de
+    // bouton propre.
+    //
+    // LA LOI : l'ENSEMBLE des gestes que la répétition ne rend pas ANKER_OK
+    // est EXACTEMENT l'ensemble des gestes que le Drehbuch lui-même déclare
+    // injouables à l'écran (`ecran.spielbar === false`). Les deux côtés
+    // viennent de sources différentes, donc l'identité a du contenu :
+    //   · une ancre qui disparaît fait un ANKER_FEHLT à gauche et rien à
+    //     droite, et le rouge NOMME le geste ;
+    //   · un lot qui écarte un geste de plus bouge les deux côtés ensemble, et
+    //     le banc reste vert, ce qui est juste : ce n'est pas une régression.
+    // Aucun littéral, donc rien à recalibrer au prochain train.
+    const { gesten } = liesDrehbuch();
+    const ausgeschlossen = new Set(gesten
+      .filter((g) => g.tag === "2026-12-14" && g.ecran && g.ecran.spielbar === false)
+      .map((g) => g.id));
+    const nichtGruen = new Set(r.alle_ursachen.map((u) => u.id));
+    expect([...nichtGruen].sort()).toEqual([...ausgeschlossen].sort());
+    expect(r.zaehler.ANKER_OK).toBe(r.anzahl - ausgeschlossen.size);
+    // et chaque écarté porte son motif et son statut : un SKIP n'est pas un vert muet
+    for (const u of r.alle_ursachen) {
+      expect(u.statut, u.id).toBe("SKIP");
+      expect(String(u.grund).trim(), u.id).not.toBe("");
+    }
+    expect(r.alle_ursachen.filter((u) => u.statut !== "SKIP")).toEqual([]);
     expect(r.beweis).toBe(r.anzahl);                        // une ligne BEWEIS par geste
     expect(r.netz).toEqual({ abgewiesen: 0, durchgelassen: 0 });
     expect(BASIS).toBe("http://lauf4.staging.localhost:4609");

@@ -43,8 +43,16 @@ for (const f of readdirSync(D).filter((x) => /^VERGLEICH-/.test(x)).sort()) {
     if (!/refus attendu pour/.test(m)) continue;
     const attendu = ((m.match(/refus attendu pour «([^»]*)»/) || [])[1] || "").trim();
     const obtenu = ((m.match(/obtenu «([^»]*)»/) || [])[1] || "").trim();
+    // 13.10.2026 au soir — UN ATTENDU QUI PORTE UN TROU DE PATRON NON INTERPOLÉ, « {monat} »,
+    // « {status} », « {was} », ne peut JAMAIS correspondre, quoi que fasse la garde : il a été
+    // écrit en recopiant le PATRON du message de l'app au lieu de son texte rendu. C'est un défaut
+    // d'attendu certain et mécaniquement détectable, et il se CUMULE avec la famille : une ligne
+    // dont le geste n'atteint pas sa garde ET dont l'attendu porte un trou demande DEUX correctifs,
+    // et n'en faire qu'un laisse la ligne rouge. Le drapeau est donc posé à côté de la famille.
+    const trouDePatron = /\{[a-zA-Z_]+\}/.test(attendu);
     const rec = { id: g.id, tag: f.slice(10, 20), tor: tor.get(g.id) || null,
-      torOrt: torOrt.get(g.id) || null, attendu, obtenu };
+      torOrt: torOrt.get(g.id) || null, besitzer: String(g.id).split("#")[1] || null,
+      attendu, obtenu, trouDePatron };
     if (!obtenu || /^(ok|null|accepté|accepte)$/i.test(obtenu)) { familles.gardeAbsente.push(rec); continue; }
     // Un refus d'amont ne compte comme tel que si l'ATTENDU ne le nommait pas déjà.
     const amont = VORGELAGERT.find(([, re]) => re.test(obtenu) && !re.test(attendu));
@@ -77,8 +85,18 @@ for (const f of readdirSync(D).filter((x) => /^VERGLEICH-/.test(x)).sort()) {
   }
 }
 const compte = Object.fromEntries(Object.entries(familles).map(([k, v]) => [k, v.length]));
+// Le propriétaire d'une ligne est le SUFFIXE après le « # » de son identifiant, et non son jour :
+// établi par la coordination le 13.10 et vérifié par trois chemins indépendants. Classer par jour
+// renverrait les lots au mauvais endroit.
+const alle = Object.values(familles).flat();
+const parBesitzer = alle.reduce((o, r) => ((o[r.besitzer || "(sans)"] = (o[r.besitzer || "(sans)"] || 0) + 1), o), {});
+const trous = { anzahl: alle.filter((r) => r.trouDePatron).length,
+  jeFamilie: alle.filter((r) => r.trouDePatron).reduce((o, r) => {
+    const f = Object.entries(familles).find(([, v]) => v.includes(r))[0];
+    o[f] = (o[f] || 0) + 1; return o; }, {}),
+  jeBesitzer: alle.filter((r) => r.trouDePatron).reduce((o, r) => ((o[r.besitzer || "(sans)"] = (o[r.besitzer || "(sans)"] || 0) + 1), o), {}) };
 const parPorte = (liste) => { const o = {}; for (const r of liste) o[r.tor || "(porte non nommée)"] = (o[r.tor || "(porte non nommée)"] || 0) + 1; return o; };
-const sortie = { compte,
+const sortie = { compte, parBesitzer, trouDePatron: trous,
   gardeAbsente: { n: familles.gardeAbsente.length, je: familles.gardeAbsente },
   solMot: { n: familles.solMot.length, parPorte: parPorte(familles.solMot), je: familles.solMot },
   gesteVorgelagert: { n: familles.gesteVorgelagert.length, parPorte: parPorte(familles.gesteVorgelagert),
@@ -88,4 +106,6 @@ const sortie = { compte,
   zuEntscheiden: { n: familles.zuEntscheiden.length, parPorte: parPorte(familles.zuEntscheiden), je: familles.zuEntscheiden } };
 writeFileSync(process.argv[2], JSON.stringify(sortie, null, 1));
 console.log(JSON.stringify(compte));
+console.log("par propriétaire :", JSON.stringify(parBesitzer));
+console.log("attendus à trou de patron :", JSON.stringify(trous.anzahl), JSON.stringify(trous.jeFamilie));
 console.log("portes nommées :", familles.solMot.concat(familles.gesteVorgelagert, familles.zuEntscheiden).filter((r) => r.tor).length);

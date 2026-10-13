@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:1687)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
     "wieder": false,
@@ -80,6 +81,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:1687)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
     "wieder": true,
@@ -221,6 +223,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:1687)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
     "wieder": true,
@@ -299,6 +302,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:1687)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
     "wieder": false,
@@ -389,6 +393,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3157)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -456,6 +461,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3157)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -598,6 +604,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3157)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Marco Lenz",
@@ -679,6 +686,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3157)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Bettina Rau",
@@ -771,6 +779,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "nichtkonformitaet_abschluss",
     "rolle": "chefin",
@@ -821,6 +830,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:807)",
    "tor": "nichtkonformitaetenRepository.schliessen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:807",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
@@ -901,6 +911,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:822)",
    "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:822",
    "eingabe": {
     "id": "NK-20261202-0001",
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
@@ -981,6 +992,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "nichtkonformitaet_abschluss",
     "rolle": "chefin",
@@ -1035,6 +1047,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "unterkunft",
     "rolle": "unterkunft",
@@ -1084,6 +1097,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:1909)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1909",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
@@ -1163,6 +1177,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:1738)",
    "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
+   "torOrt": "src/modules/unterkunft/repository.js:1738",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -1257,6 +1272,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungZuruecknehmen (src/modules/unterkunft/repository.js:1853)",
    "tor": "unterkunftEntscheidungRepository.entscheidungZuruecknehmen",
+   "torOrt": "src/modules/unterkunft/repository.js:1853",
    "eingabe": {
     "id": "<id de la décision tenue par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
@@ -1336,6 +1352,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1663)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
+   "torOrt": "src/modules/unterkunft/repository.js:1663",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
@@ -1409,6 +1426,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1616)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1616",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -1492,6 +1510,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:1687)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
     "wieder": true,
@@ -1570,6 +1589,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1714)",
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1714",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt>",
     "schritt": "gebucht",
@@ -1647,6 +1667,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1520)",
    "tor": "unterkunftRegelnRepository.setzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1520",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75
@@ -1727,6 +1748,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129)",
    "tor": "unterkunftRepository.aendern",
+   "torOrt": "src/modules/unterkunft/repository.js:129",
    "eingabe": {
     "id": "vt2609-uk-03",
     "patch": {
@@ -1811,6 +1833,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:93)",
    "tor": "unterkunftRepository.anlegen",
+   "torOrt": "src/modules/unterkunft/repository.js:93",
    "eingabe": {
     "daten": {
      "name": "VT2609-U05 Kaiserslautern",
@@ -1902,6 +1925,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253)",
    "tor": "unterkunftRepository.belegen",
+   "torOrt": "src/modules/unterkunft/repository.js:253",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegung": {
@@ -1990,6 +2014,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungAendern (src/modules/unterkunft/repository.js:360)",
    "tor": "unterkunftRepository.belegungAendern",
+   "torOrt": "src/modules/unterkunft/repository.js:360",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id de la Belegung de m09 dans vt2609-uk-01>",
@@ -2073,6 +2098,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungWiederOeffnen (src/modules/unterkunft/repository.js:580)",
    "tor": "unterkunftRepository.belegungWiederOeffnen",
+   "torOrt": "src/modules/unterkunft/repository.js:580",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 close par freigeben>",
@@ -2153,6 +2179,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.freigeben (src/modules/unterkunft/repository.js:529)",
    "tor": "unterkunftRepository.freigeben",
+   "torOrt": "src/modules/unterkunft/repository.js:529",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 dans vt2609-uk-02>",
@@ -2233,6 +2260,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.loeschen (src/modules/unterkunft/repository.js:174)",
    "tor": "unterkunftRepository.loeschen",
+   "torOrt": "src/modules/unterkunft/repository.js:174",
    "eingabe": {
     "id": "<id de la fiche VT2609-U05 créée par anlegen>",
     "akteur": "Rita Falk",
@@ -2305,6 +2333,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:637)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
+   "torOrt": "src/modules/unterkunft/repository.js:637",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -2385,6 +2414,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:428)",
    "tor": "unterkunftRepository.tagSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:428",
    "eingabe": {
     "maId": null,
     "name": "Tobias Reim",
@@ -2460,6 +2490,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:478)",
    "tor": "unterkunftRepository.zahlungErfassen",
+   "torOrt": "src/modules/unterkunft/repository.js:478",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlung": {
@@ -2546,6 +2577,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:507)",
    "tor": "unterkunftRepository.zahlungLoeschen",
+   "torOrt": "src/modules/unterkunft/repository.js:507",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlungId": "<id de la Zahlung de 350 € posée par zahlungErfassen>",
@@ -2626,6 +2658,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1228)",
    "tor": "unterkunftVertragRepository.aendern",
+   "torOrt": "src/modules/unterkunft/repository.js:1228",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03>",
     "patch": {
@@ -2701,6 +2734,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1207)",
    "tor": "unterkunftVertragRepository.anlegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1207",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -2789,6 +2823,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1294)",
    "tor": "unterkunftVertragRepository.beenden",
+   "torOrt": "src/modules/unterkunft/repository.js:1294",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03>",
     "bis": "2026-11-30",
@@ -2869,6 +2904,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1262)",
    "tor": "unterkunftVertragRepository.wiederOeffnen",
+   "torOrt": "src/modules/unterkunft/repository.js:1262",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
@@ -2948,6 +2984,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1398)",
    "tor": "unterkunftZahlungRepository.erfassen",
+   "torOrt": "src/modules/unterkunft/repository.js:1398",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
     "zahlung": {
@@ -3033,6 +3070,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1420)",
    "tor": "unterkunftZahlungRepository.klaerung",
+   "torOrt": "src/modules/unterkunft/repository.js:1420",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "an": true,
@@ -3110,6 +3148,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.korrigieren (src/modules/unterkunft/repository.js:1448)",
    "tor": "unterkunftZahlungRepository.korrigieren",
+   "torOrt": "src/modules/unterkunft/repository.js:1448",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
     "patch": {
@@ -3192,6 +3231,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.loeschen (src/modules/unterkunft/repository.js:1486)",
    "tor": "unterkunftZahlungRepository.loeschen",
+   "torOrt": "src/modules/unterkunft/repository.js:1486",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "akteur": "Rita Falk",
@@ -3271,6 +3311,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1342)",
    "tor": "unterkunftZahlungRepository.planen",
+   "torOrt": "src/modules/unterkunft/repository.js:1342",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -3352,6 +3393,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planErzeugen (src/modules/unterkunft/repository.js:1367)",
    "tor": "unterkunftZahlungRepository.planErzeugen",
+   "torOrt": "src/modules/unterkunft/repository.js:1367",
    "eingabe": {
     "vertragId": "<id du contrat de vt2609-uk-03>",
     "bisMonat": "2026-12",
@@ -3428,6 +3470,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.aendern (src/modules/unterkunft/repository.js:1077)",
    "tor": "unterkunftZuordnungRepository.aendern",
+   "torOrt": "src/modules/unterkunft/repository.js:1077",
    "eingabe": {
     "id": "<id de la Zuordnung B02 de vt2609-uk-01>",
     "patch": {
@@ -3503,6 +3546,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1045)",
    "tor": "unterkunftZuordnungRepository.anlegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1045",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-02",
@@ -3588,6 +3632,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1101)",
    "tor": "unterkunftZuordnungRepository.beenden",
+   "torOrt": "src/modules/unterkunft/repository.js:1101",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01>",
     "bis": "2026-11-28",
@@ -3668,6 +3713,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1155)",
    "tor": "unterkunftZuordnungRepository.wiederOeffnen",
+   "torOrt": "src/modules/unterkunft/repository.js:1155",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
@@ -3747,6 +3793,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "unterkunft",
     "rolle": "unterkunft",
@@ -3831,6 +3878,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "verwaltung",
     "rolle": "verwaltung",
@@ -3880,6 +3928,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#funktionenRepository.funktionenBestaetigen (src/modules/verwaltung/funktionenRepository.js:103)",
    "tor": "funktionenRepository.funktionenBestaetigen",
+   "torOrt": "src/modules/verwaltung/funktionenRepository.js:103",
    "eingabe": {
     "maId": "m03",
     "codes": [
@@ -3965,6 +4014,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#funktionenRepository.funktionenZuruecknehmen (src/modules/verwaltung/funktionenRepository.js:164)",
    "tor": "funktionenRepository.funktionenZuruecknehmen",
+   "torOrt": "src/modules/verwaltung/funktionenRepository.js:164",
    "eingabe": {
     "maId": "m03",
     "codes": [
@@ -4045,6 +4095,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3417)",
    "tor": "verwaltung.dokumentRegelSetzen",
+   "torOrt": "src/modules/verwaltung/repository.js:3417",
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "verwaltung",
@@ -4119,6 +4170,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3182)",
    "tor": "verwaltungRepository.dokumentAnfordern",
+   "torOrt": "src/modules/verwaltung/repository.js:3182",
    "eingabe": {
     "mitarbeiterId": "m01",
     "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
@@ -4189,6 +4241,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentEndgueltigLoeschen (src/modules/verwaltung/repository.js:3174)",
    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3174",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "grund": "LAUF 4, essai : purge Art. 17 DSGVO sur demande de l'intéressé",
@@ -4261,6 +4314,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3172)",
    "tor": "verwaltungRepository.dokumentLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3172",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -4341,6 +4395,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3178)",
    "tor": "verwaltungRepository.dokumentPruefen",
+   "torOrt": "src/modules/verwaltung/repository.js:3178",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
@@ -4413,6 +4468,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3162)",
    "tor": "verwaltungRepository.dokumentSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3162",
    "eingabe": {
     "mitarbeiterId": "m15",
     "typId": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
@@ -4492,6 +4548,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3135)",
    "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3135",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "grund": "LAUF 4, essai : purge du type de test",
@@ -4572,6 +4629,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3125)",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "akteur": "Petra Sommer",
@@ -4651,6 +4709,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3141)",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
+   "torOrt": "src/modules/verwaltung/repository.js:3141",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -4729,6 +4788,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3109)",
    "tor": "verwaltungRepository.dokumentTypSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3109",
    "eingabe": {
     "name": "LAUF 4 Essai-Typ A",
     "kategorie": "sonstiges",
@@ -4811,6 +4871,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3130)",
    "tor": "verwaltungRepository.dokumentTypWiederherstellen",
+   "torOrt": "src/modules/verwaltung/repository.js:3130",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "grund": "LAUF 4, essai : type remis au registre",
@@ -4891,6 +4952,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentWiederherstellen (src/modules/verwaltung/repository.js:3176)",
    "tor": "verwaltungRepository.dokumentWiederherstellen",
+   "torOrt": "src/modules/verwaltung/repository.js:3176",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "grund": "LAUF 4, essai : pièce remise au dossier",
@@ -4971,6 +5033,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3236)",
    "tor": "verwaltungRepository.funktionenSetzen",
+   "torOrt": "src/modules/verwaltung/repository.js:3236",
    "eingabe": {
     "maId": "m03",
     "funktionen": [
@@ -5056,6 +5119,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenLoeschen (src/modules/verwaltung/repository.js:3232)",
    "tor": "verwaltungRepository.kostenLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3232",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
@@ -5127,6 +5191,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenSpeichern (src/modules/verwaltung/repository.js:3222)",
    "tor": "verwaltungRepository.kostenSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3222",
    "eingabe": {
     "kategorie": "verpflegung",
     "kategorieFrei": "",
@@ -5213,6 +5278,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.kostenWiederherstellen (src/modules/verwaltung/repository.js:3234)",
    "tor": "verwaltungRepository.kostenWiederherstellen",
+   "torOrt": "src/modules/verwaltung/repository.js:3234",
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "grund": "LAUF 4, essai : position remise",
@@ -5285,6 +5351,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3185)",
    "tor": "verwaltungRepository.medizinischOeffnen",
+   "torOrt": "src/modules/verwaltung/repository.js:3185",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
     "akteur": "Petra Sommer",
@@ -5363,6 +5430,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3157)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -5444,6 +5512,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3240)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3240",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel doppelt angelegt",
@@ -5523,6 +5592,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3239)",
    "tor": "verwaltungRepository.psaArtikelSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3239",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "name": "VT2609 Warnweste",
@@ -5605,6 +5675,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3241)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
+   "torOrt": "src/modules/verwaltung/repository.js:3241",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
@@ -5685,6 +5756,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3243)",
    "tor": "verwaltungRepository.psaBestellungLiefern",
+   "torOrt": "src/modules/verwaltung/repository.js:3243",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "basis": {
@@ -5762,6 +5834,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3254)",
    "tor": "verwaltungRepository.psaBestellungLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3254",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung irrtümlich erfasst",
@@ -5841,6 +5914,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3242)",
    "tor": "verwaltungRepository.psaBestellungSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3242",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "artikelId": "vt2609-psa-art-weste",
@@ -5924,6 +5998,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3255)",
    "tor": "verwaltungRepository.psaBestellungWiederherstellen",
+   "torOrt": "src/modules/verwaltung/repository.js:3255",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung wird doch gebraucht",
@@ -6004,6 +6079,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3257)",
    "tor": "verwaltungRepository.psaLieferungStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3257",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
@@ -6084,6 +6160,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3195)",
    "tor": "verwaltungRepository.schulungLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3195",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
@@ -6163,6 +6240,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungSpeichern (src/modules/verwaltung/repository.js:3187)",
    "tor": "verwaltungRepository.schulungSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3187",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "mitarbeiterId": "m02",
@@ -6246,6 +6324,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3197)",
    "tor": "verwaltungRepository.schulungWiederherstellen",
+   "torOrt": "src/modules/verwaltung/repository.js:3197",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
@@ -6326,6 +6405,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3220)",
    "tor": "verwaltungRepository.uebertragVerfallAufheben",
+   "torOrt": "src/modules/verwaltung/repository.js:3220",
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
@@ -6406,6 +6486,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3218)",
    "tor": "verwaltungRepository.uebertragVerfallBuchen",
+   "torOrt": "src/modules/verwaltung/repository.js:3218",
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
@@ -6495,6 +6576,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3202)",
    "tor": "verwaltungRepository.urlaubJahrUebernehmen",
+   "torOrt": "src/modules/verwaltung/repository.js:3202",
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
@@ -6568,6 +6650,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3199)",
    "tor": "verwaltungRepository.urlaubSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3199",
    "eingabe": {
     "maId": "m15",
     "konto": {
@@ -6657,6 +6740,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3205)",
    "tor": "verwaltungRepository.urlaubStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3205",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -6737,6 +6821,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3204)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
+   "torOrt": "src/modules/verwaltung/repository.js:3204",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -6818,6 +6903,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3217)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
+   "torOrt": "src/modules/verwaltung/repository.js:3217",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Petra Sommer",
@@ -6898,6 +6984,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3215)",
    "tor": "verwaltungRepository.urlaubVorlageSetzen",
+   "torOrt": "src/modules/verwaltung/repository.js:3215",
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
@@ -6977,6 +7064,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "verwaltung",
     "rolle": "verwaltung",
@@ -7067,6 +7155,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1452)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fuhrpark/repository.js:1452",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Dennis Baum",
@@ -7138,6 +7227,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2323)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/material/repository.js:2323",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -7215,6 +7305,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:684)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/unterkunft/repository.js:684",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -7294,6 +7385,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:1687)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
     "id": "<id d'une Entscheidung au schritt beendet dont le von tombe en novembre>",
     "wieder": true,
@@ -7362,6 +7454,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3157)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -7429,6 +7522,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1452)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fuhrpark/repository.js:1452",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -7494,6 +7588,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:822)",
    "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:822",
    "eingabe": {
     "id": "NK-20261202-0001",
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
@@ -7565,6 +7660,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2323)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/material/repository.js:2323",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -7629,6 +7725,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:684)",
    "tor": "unterkunftRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/unterkunft/repository.js:684",
    "eingabe": {
     "maId": "m15",
     "akteur": "Petra Sommer",
@@ -7694,6 +7791,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1452)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fuhrpark/repository.js:1452",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -7759,6 +7857,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1452)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fuhrpark/repository.js:1452",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Bettina Rau",
@@ -7849,6 +7948,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1452)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fuhrpark/repository.js:1452",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Dennis Baum",
@@ -7930,6 +8030,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:822)",
    "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:822",
    "eingabe": {
     "id": "NK-20261202-0001",
     "grund": "",
@@ -7996,6 +8097,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:822)",
    "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:822",
    "eingabe": {
     "id": "NK-20261202-0001",
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
@@ -8075,6 +8177,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:822)",
    "tor": "nichtkonformitaetenRepository.wiedereroeffnen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:822",
    "eingabe": {
     "id": "NK-20261202-0001",
     "grund": "second onglet, même réouverture",
@@ -8169,6 +8272,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2323)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/material/repository.js:2323",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -8233,6 +8337,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2323)",
    "tor": "materialRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/material/repository.js:2323",
    "eingabe": {
     "mitarbeiterId": "m05",
     "akteur": "Bettina Rau",
@@ -8322,6 +8427,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2323)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/material/repository.js:2323",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Marek Wolf",
@@ -8402,6 +8508,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:684)",
    "tor": "unterkunftRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/unterkunft/repository.js:684",
    "eingabe": {
     "maId": "m15",
     "akteur": "Bettina Rau",
@@ -8494,6 +8601,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:684)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/unterkunft/repository.js:684",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Marek Wolf",
@@ -8576,6 +8684,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.rueckblickSetzen (src/modules/unterkunft/repository.js:1687)",
    "tor": "unterkunftEntscheidungRepository.rueckblickSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1687",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt beendet>",
     "wieder": false,

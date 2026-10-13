@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:24.489Z"
+  },
   "tag": "2026-12-01",
-  "erzeugt": "2026-10-13T04:31:44.831Z",
+  "erzeugt": "2026-10-13T04:38:24.400Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-01.jsonl",

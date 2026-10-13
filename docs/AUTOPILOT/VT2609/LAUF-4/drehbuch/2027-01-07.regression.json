@@ -56,7 +56,7 @@
       },
       "erwartet": {
         "ergebnis": "refus",
-        "motif": "Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441)"
+        "motif": "Der Monat 2026-12 ist geschlossen. Monat wieder öffnen"
       },
       "lesen": [
         {
@@ -71,7 +71,7 @@
         "tor:lohnRepository.freigabeZuruecknehmen",
         "funktion:BE|lohn|lohn-freigabe-zurueck"
       ],
-      "text": "Le lendemain de la seconde clôture, la Lohn tente de retirer la Freigabe de décembre de M01 : refus, le motif nomme le mois et le chemin (le rouvrir)"
+      "text": "Le lendemain de la seconde clôture, la Lohn tente de retirer la Freigabe de décembre de M01 : refus, le motif nomme le mois et le chemin (le rouvrir). La phrase du refus est fabriquée par `monatZu` (src/modules/lohn/repository.js:437-443, le gabarit à :441) ; la DÉCISION « le mois est clos » n'y est pas, elle est déléguée à `abschlussRepository.istGeschlossen` (src/modules/abschluss/repository.js:395). 13.10.2026 : cette citation était COLLÉE DANS le motif attendu, qui ne pouvait donc jamais égaler ce que la porte dit, puisqu'une porte ne récite pas son propre fichier. Elle vit ici, en prose, et pas dans `quelle`, qui est une liste fermée (QUELLEN) où un fichier:ligne casserait le schéma."
     }
   ]
 }

@@ -2693,13 +2693,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Diese Rolle darf keine Aushänge verwalten",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
     "werte": [
      {
       "was": "Aushänge",
       "wert": "unverändert"
      }
-    ]
+    ],
+    "motifQuelle": "la garde du domaine, src/lib/torwache.js:80, avec le libelle du domaine anschlaege de src/lib/roles.js ; la porte n a pas de phrase propre, mesure du banc sur la tete v2-socle 77f29813f"
    },
    "lesen": [
     {

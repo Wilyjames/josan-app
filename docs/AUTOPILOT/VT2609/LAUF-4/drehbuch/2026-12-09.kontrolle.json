@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -167,6 +168,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -244,6 +246,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Dezember 2026 (second onglet)",
     "_zweitesOnglet": {
@@ -333,6 +336,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -396,6 +400,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -535,6 +540,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -606,6 +612,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -701,6 +708,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -858,6 +866,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -939,6 +948,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -1036,6 +1046,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1214,6 +1225,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1316,6 +1328,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1425,6 +1438,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "audit_mappe",
     "rolle": "qm",
@@ -1474,6 +1488,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Novembre 2026",
     "basis": {
@@ -1551,6 +1566,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -1622,6 +1638,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -1703,6 +1720,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -1805,6 +1823,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -1872,6 +1891,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -1940,6 +1960,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "audit_mappe",
     "rolle": "qm",
@@ -1997,6 +2018,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
+   "torOrt": "src/data/repositories/auditMappe.js:167",
    "eingabe": {
     "titel": "Audit DB InfraGO · Dezember 2026"
    },
@@ -2061,6 +2083,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,
@@ -2127,6 +2150,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -2203,6 +2227,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 1,
@@ -2300,6 +2325,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2360,6 +2386,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -2419,6 +2446,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2482,6 +2510,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2640,6 +2669,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2708,6 +2738,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.zurueckziehen (src/data/repositories/auditMappe.js:300)",
    "tor": "auditMappeRepository.zurueckziehen",
+   "torOrt": "src/data/repositories/auditMappe.js:300",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -2800,6 +2831,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -2954,6 +2986,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5
@@ -3021,6 +3054,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.wiederherstellen (src/data/repositories/auditMappe.js:320)",
    "tor": "auditMappeRepository.wiederherstellen",
+   "torOrt": "src/data/repositories/auditMappe.js:320",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 5,
@@ -3112,6 +3146,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.befundSetzen (src/data/repositories/auditMappe.js:229)",
    "tor": "auditMappeRepository.befundSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:229",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 3,
@@ -3178,6 +3213,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
    "tor": "auditMappeRepository.gleisSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:257",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 4,
@@ -3246,6 +3282,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.umfangSetzen (src/data/repositories/auditMappe.js:192)",
    "tor": "auditMappeRepository.umfangSetzen",
+   "torOrt": "src/data/repositories/auditMappe.js:192",
    "eingabe": {
     "id": "AM-20261209-0001",
     "basis": 2,

@@ -961,6 +961,7 @@
    "quelle": "deckung",
    "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/projekte",
    "tor": "aktenRepository.setzen",
+   "torOrt": "src/modules/projekte/repository.js:117",
    "eingabe": {
     "basis": {
      "art": "rest",
@@ -974,7 +975,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+    "motif": "Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle)"
    },
    "lesen": [
     {

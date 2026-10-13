@@ -132,18 +132,122 @@ export async function aufrufen(fn, args) {
  * `{…}` vaut donc « n'importe quoi ici », et le reste de la phrase doit
  * correspondre exactement : le trou ne dispense de rien d'autre.
  */
+// ------------------------------------------------------------
+//  LA TYPOGRAPHIE N'EST PAS UN FAIT DE L'APP, LE CODE DE REFUS L'EST (13.10.2026)
+// ------------------------------------------------------------
+//  Décision de la coordination, mesurée par K3 : neuf des 424 lignes de son
+//  classement sont rouges pour UN CARACTÈRE. Un geste attend « Grund ist
+//  Pflicht - … » avec un trait d'union de clavier, l'app écrit « Grund ist
+//  Pflicht — … » avec un cadratin. Après normalisation, quatre libellés sont
+//  identiques (lohnRepository.freigabeZuruecknehmen,
+//  sonstigeAntraegeRepository.checkinKorrigieren,
+//  fahrgemeinschaftenRepository.mitfahrtAbsagen, lnRepository.entfernen) et
+//  cinq sont contenus l'un dans l'autre. La garde est bonne, le message est
+//  bon, seule la comparaison échouait.
+//
+//  LA FRONTIÈRE, ET ELLE EST DE K3 : un juge qui normalise un LIBELLÉ n'a pas
+//  à normaliser `fensterAbgelaufen`. Un libellé est une phrase pour un homme,
+//  et sa ponctuation est au typographe ; un CODE de refus est un fait de
+//  l'app, et un caractère y change l'identité. La comparaison reste donc
+//  sévère au caractère sur les codes, segment par segment : mon `refusText`
+//  joint « libellé · raison · code » par « · », et chaque segment est jugé
+//  selon ce qu'il EST.
+//
+//  CE QUI EST NORMALISÉ, et rien de plus : les tirets de toute longueur
+//  (-, ‑, ‒, –, —, ―) ramenés au trait d'union, les espaces de toute sorte
+//  (insécable, fine, tabulation) ramenés à une espace simple, les guillemets
+//  de toute famille („ " « » ‚ ' ' ") ramenés au guillemet droit, et les
+//  références de source collées dans le texte (« (src/modules/x.js:12) »,
+//  « [planung.js:845] ») retirées, parce qu'un numéro de ligne appartient à un
+//  arbre et pas au message.
+const TIRETS = /[\u2010-\u2015\u2212\u2043-]/g;
+const ESPACES = /[\s\u00a0\u2000-\u200b\u202f\u205f\u3000]+/g;
+const ANFUEHRUNG = /[\u201a\u201b\u201c\u201d\u201e\u201f\u2039\u203a\u00ab\u00bb\u2018\u2019"'`]/g;
+const QUELLENHINWEIS = /[([]\s*[\w./-]+\.(?:js|jsx|mjs|json)(?::\d+(?:-\d+)?)?\s*[)\]]/g;
+/** Un CODE de refus : un seul mot, en serpent ou en chameau, sans espace.
+ *  « unbekanntes_dokument », « fensterAbgelaufen », « ohne_ziel ». */
+const IST_CODE = /^[a-z][a-z0-9]*(?:[_-][a-z0-9]+)*$|^[a-z][a-zA-Z0-9]*$/;
+
+/** La typographie d'un libellé, ramenée à sa forme nue. */
+export function typografieNorm(x) {
+  return String(x == null ? "" : x)
+    .normalize("NFC")
+    .replace(QUELLENHINWEIS, " ")
+    .replace(TIRETS, "-")
+    .replace(ANFUEHRUNG, "\"")
+    .replace(ESPACES, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/** Les segments d'un motif, tels que `refusText` les a joints. */
+const segmente = (x) => String(x == null ? "" : x).split("·").map((t) => t.trim()).filter(Boolean);
+
 export function motifPasst(erwartet, erhalten) {
-  if (!erwartet) return true;
+  return motifVergleich(erwartet, erhalten).passt;
+}
+
+/**
+ * Le motif obtenu dit-il le motif attendu ? Mot à mot, par expression
+ * « /…/i », ou avec les TROUS que le geste laisse dans la phrase de l'app.
+ * Rend aussi CE QUI A AGI sur le verdict : `normalisiert` nomme les segments
+ * que la typographie a rapprochés, pour qu'une ligne qui passe du rouge au
+ * vert sans que personne n'ait rien corrigé se VOIE dans le verdict. C'est la
+ * même idée que le bloc `herkunft` du comparateur : ce qui a agi sur le
+ * jugement doit être lisible dans le jugement.
+ *
+ * 12.10.2026 — UN GABARIT DANS UNE CITATION EST UN TROU, PAS UNE LETTRE. Des
+ * gestes citent la phrase de la maison en y laissant sa variable :
+ * « Büro-Monat {monat} ist bereits geschlossen. » L'app dit « Büro-Monat
+ * 2026-10 ist bereits geschlossen. » : la même phrase, le trou rempli. Exiger
+ * les accolades mot pour mot faisait rougir un geste qui citait JUSTE. Un
+ * `{…}` vaut donc « n'importe quoi ici », et le reste de la phrase doit
+ * correspondre exactement : le trou ne dispense de rien d'autre.
+ */
+export function motifVergleich(erwartet, erhalten) {
+  if (!erwartet) return { passt: true, normalisiert: [] };
   const e = String(erwartet);
   const m = e.match(/^\/(.+)\/([a-z]*)$/);
-  if (m) return new RegExp(m[1], m[2]).test(String(erhalten || ""));
-  const ist = String(erhalten || "").toLowerCase();
-  const soll = e.toLowerCase();
-  if (ist.includes(soll)) return true;
-  if (!/\{[^}]*\}/.test(soll)) return false;
-  // Le gabarit devient un joker, et le reste de la phrase est pris au mot.
-  const muster = soll.split(/\{[^}]*\}/).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\S]*?");
-  return new RegExp(muster).test(ist);
+  if (m) return { passt: new RegExp(m[1], m[2]).test(String(erhalten || "")), normalisiert: [] };
+
+  // ① UN CODE SE JUGE AVANT TOUT LE RESTE, et c'est mon propre témoin qui l'a
+  // imposé. La règle par sous-chaîne qui existait ici était DÉJÀ trop lâche
+  // sur les codes : « … · unbekanntes_dokument » est une sous-chaîne de
+  // « … · unbekanntes_dokumente », donc un code voisin d'une lettre passait
+  // pour le même code, bien avant qu'on parle de typographie. Le segment de
+  // code doit donc se retrouver AU CARACTÈRE, et cette exigence passe la
+  // première : une règle permissive placée avant une règle sévère annule la
+  // sévère.
+  const sollSeg = segmente(e);
+  const istSeg = segmente(erhalten);
+  const codes = sollSeg.filter((x) => IST_CODE.test(x));
+  for (const c of codes) if (!istSeg.includes(c)) return { passt: false, normalisiert: [] };
+
+  // ② LA RÈGLE D'AVANT, PRISE AU MOT : si elle passe, rien n'a été normalisé,
+  // et le verdict ne doit pas se mettre à parler de typographie pour rien.
+  const istBrut = String(erhalten || "").toLowerCase();
+  const sollBrut = e.toLowerCase();
+  const gabarit = (soll, ist) => {
+    if (!/\{[^}]*\}/.test(soll)) return false;
+    const muster = soll.split(/\{[^}]*\}/).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("[\\s\\S]*?");
+    return new RegExp(muster).test(ist);
+  };
+  if (istBrut.includes(sollBrut) || gabarit(sollBrut, istBrut)) return { passt: true, normalisiert: [] };
+
+  // ③ LES LIBELLÉS, TYPOGRAPHIE NORMALISÉE. Chaque segment attendu qui n'est
+  // pas un code doit se retrouver dans l'obtenu, une fois les deux ramenés à
+  // leur forme nue.
+  const libelles = sollSeg.filter((x) => !IST_CODE.test(x));
+  if (!libelles.length) return { passt: codes.length > 0, normalisiert: codes.length ? ["code seul, au caractère"] : [] };
+  const istNorm = typografieNorm(erhalten);
+  const agi = [];
+  for (const l of libelles) {
+    const lNorm = typografieNorm(l);
+    if (!lNorm) continue;
+    if (istNorm.includes(lNorm) || gabarit(lNorm, istNorm)) { agi.push(l); continue; }
+    return { passt: false, normalisiert: [] };
+  }
+  return { passt: true, normalisiert: agi };
 }
 
 /** Un refus dit-il une collision de version ? (STALE VERSION/CAS) */

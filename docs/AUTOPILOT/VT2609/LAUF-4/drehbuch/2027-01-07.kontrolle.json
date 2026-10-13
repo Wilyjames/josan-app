@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#backup.dashboardsZuruecksetzen (src/lib/backup.js:1017)",
    "tor": "backup.dashboardsZuruecksetzen",
+   "torOrt": "src/lib/backup.js:1017",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
@@ -89,6 +90,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1267)",
    "tor": "backup.adminProtokolleLoeschen",
+   "torOrt": "src/lib/backup.js:1267",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Protokolle der Aufbauwoche geleert: der Probelauf beginnt mit einem frischen Journal"
@@ -164,6 +166,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:1796)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
+   "torOrt": "src/lib/baustelleCascade.js:1796",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya"
@@ -239,6 +242,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2286)",
    "tor": "materialRepository.bewegungenLeeren",
+   "torOrt": "src/modules/material/repository.js:2286",
    "eingabe": {
     "wer": "Bettina Rau",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
@@ -323,6 +327,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:986)",
    "tor": "notationRepository.regelnZuruecksetzen",
+   "torOrt": "src/modules/notation/repository.js:986",
    "eingabe": {
     "grund": "LAUF 4, essai : retour au barème standard après l'essai du 28.11",
     "basis": {
@@ -395,6 +400,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:961)",
    "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:961",
    "eingabe": {
     "maId": "u310-a",
     "akteur": "Petra Sommer"
@@ -459,6 +465,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:386)",
    "tor": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:386",
    "eingabe": {
     "maId": "u310-a",
     "akteur": "Petra Sommer"
@@ -519,6 +526,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1452)",
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fuhrpark/repository.js:1452",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer"
@@ -590,6 +598,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2323)",
    "tor": "materialRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/material/repository.js:2323",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -664,6 +673,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:684)",
    "tor": "unterkunftRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/unterkunft/repository.js:684",
    "eingabe": {
     "maId": "m15",
     "akteur": "Petra Sommer",
@@ -741,6 +751,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3157)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -814,6 +825,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:288)",
    "tor": "dateienRepository.baustelleArchivieren",
+   "torOrt": "src/modules/dateien/repository.js:288",
    "eingabe": {
     "stuecke": [
      {
@@ -905,6 +917,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1570)",
    "tor": "backup.backupWiederherstellen",
+   "torOrt": "src/lib/backup.js:1570",
    "eingabe": {
     "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
     "optionen": {

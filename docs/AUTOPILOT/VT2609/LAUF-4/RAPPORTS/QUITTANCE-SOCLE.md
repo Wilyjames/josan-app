@@ -1344,3 +1344,203 @@ une régénération de jours à faire avec le générateur déjà corrigé (`kon
 ligne dans `buero.js` qui touche six essais (`konversion-8-14` ② et `woche3` ⑨), et deux
 décisions en attente (`gate-sweep` pour `antrag.auNachreichen`, le gardien ④ du Cockpit pour sa
 loi périmée).
+
+## 34. Compléments à la carte des instruments (§31)
+
+Trois ajouts, tous **lus et non joués** par moi, et marqués comme tels pour que la carte garde
+sa distinction.
+
+### Le thermomètre de `joubar.mjs` est une suite datée, pas une valeur
+
+| Valeur | Dénominateur | Tête | Source |
+| --- | --- | --- | --- |
+| 3 153 | 7 279 | `b0dacaaae` | cité par le commit `2363c56cb` (mesure F2 du 13.10 00:10) |
+| 3 360 | 7 279 | `02f4b52a9` | phrase de sortie de l'outil, relayée par la coordination |
+| 3 369 | **7 280** | train 15 | relayée par la coordination |
+
+Trois valeurs, trois têtes, aucune contradiction. **Le dénominateur bouge aussi** (7 279 → 7 280)
+parce que le Drehbuch grossit : c'est précisément le détail qui ferait croire à une erreur si les
+deux nombres n'étaient pas donnés ensemble. Un thermomètre se cite donc avec quatre éléments —
+instrument, numérateur, dénominateur, hash — et non avec un seul.
+
+### Le rejeu d'écrans, quatrième instrument
+
+Il compte des **écrans prouvés** : **22 sur 42**, avec **0 divergent** et **0 non vérifiable**.
+Ce n'est ni un compte de tests, ni un compte de gestes, ni une couverture d'éléments — un
+quatrième dénominateur, qu'il ne faut mélanger à aucun des trois autres. Sa trouvaille, relayée
+par la coordination, est que le préalable nommé n'était que la **première marche** : cinq
+panneaux demandent un pas de plus à l'intérieur de la case, et cette marche est au registre et
+non au navigateur. Je ne l'ai pas joué : chiffre lu.
+
+À retenir pour qui lira les chiffres d'écran dans les prochaines courses : **ils vont bouger
+beaucoup sans qu'il y ait régression**, parce que onze des écrans prouvés sont en
+`OUVERTE_A_L_ARRIVEE`, la forme que l'ancienne version comptait en échec.
+
+### La troisième forme du « nom qui ne dit pas »
+
+La nuit en a produit trois, et elles coûtent chacune du temps de diagnostic :
+
+1. **Un nom qui ne dit pas ce que la valeur est** — « 822 tests » pour un compte de *gestes*
+   `deckung` (§30).
+2. **Un titre qui ne dit pas ce que le banc lit** — le gardien ④ intitulé « App.jsx » qui lit
+   `src/legacy/App.jsx` (§32).
+3. **Un libellé qui envoie chercher au mauvais endroit** — `konversion-8-14` ② annonce « le
+   fichier du jour suit le schéma et les règles du lot » alors que l'écart mesuré est une **ancre
+   de ligne** (`buero.js:373` au lieu de `379`, §33). Celle-ci est la plus chère : elle a fait
+   chercher un défaut de schéma pendant trois têtes.
+
+Les trois se corrigent de la même façon : faire dire au nom, au titre ou au libellé **ce qui est
+réellement comparé**.
+
+## 35. Une course jetée, et pourquoi : deux lois que je n'avais pas tirées de mon propre constat
+
+Avant la quittance 16, la faute qui l'a précédée, écrite ici parce qu'un relevé qui ne porte que
+les réussites de son auteur n'est pas un relevé.
+
+J'ai cru une course perdue — à l'instant où j'ai regardé, `HEAD` paraissait ailleurs et mon
+fichier de log était vide — et j'ai relancé. **Les deux courses ont tourné en parallèle sur le
+même arbre.** La première s'est terminée après la seconde, et la durée l'a trahie : **1 753,97 s
+au lieu des ~790 s habituelles**, le doublement exact de deux suites qui se disputent la machine.
+
+J'ai jeté ce verdict au lieu de le nuancer, et la course unique qui a suivi prouve que c'était
+juste :
+
+| | Double course (jetée) | Course unique (`q17`) |
+| --- | --- | --- |
+| Durée | 1 753,97 s | **913,22 s** |
+| « Failed Suites » | **3** (`v10.be-schluss`, `v10.be-semoire`, `wortlaut-263`) | **0** |
+| Essais rouges | 4 | **2** |
+
+**La concurrence a donc fabriqué trois suites en échec et deux essais rouges.** Un verdict
+nuancé aurait fait circuler ces cinq faux, et personne n'aurait su quelle moitié croire.
+
+### Les deux lois
+
+1. **Un instrument non neutre interdit la concurrence**, pas seulement l'arbre sale au départ.
+   J'avais écrit en §31 que `vitest` réécrit six instantanés versionnés et que c'est la raison
+   profonde de la règle de l'arbre propre — sans en tirer qu'on ne lance jamais deux fois le même
+   instrument sur le même arbre. Mon contrôle « arbre à 0 modif avant le départ » ne protège de
+   rien si une seconde course démarre après lui. Le contrôle qui manquait est **« aucun coureur
+   ne tourne »**, vérifié sur les processus.
+2. **Un log vide ne prouve pas une course morte.** Le reporter `dot` n'écrit rien pendant les
+   phases de setup : j'ai vu 20 secondes sans une ligne alors que le coureur était vivant. Un
+   coureur se constate sur ses **processus**, jamais sur son log.
+
+Et une troisième, qui est la raison pour laquelle cette page existe : **un chiffre qui a l'air
+d'un progrès est le plus dangereux, parce que personne ne le conteste.** La double course rendait
+3 fichiers / 4 essais rouges contre 6 / 11 au train 15 : elle avait l'air d'une bonne nouvelle.
+C'est ce qui m'a fait regarder la durée.
+
+## 36. Quittance 16 — tête `cb9901ea5` (train 24), course unique
+
+Hash nommé au signal (`77f29813f`) périmé de 32 commits : tête réelle vérifiée par fetch,
+`cb9901ea5` (train 24, 06:51:17), `rev-list --count` → 0 au départ, train 22 contenu.
+`EXIT_CI=0`, `EXIT_BUILD=0` lus sur la commande. Arbre à 0 modif. **Aucun autre coureur**
+(vérifié sur les processus). Départ 07:31:27, 913,22 s.
+
+| Mesure | Train 15 (`c0029a2b4`) | Train 24 (`cb9901ea5`) |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 6 | **2** |
+| Essais rouges | 11 | **2** |
+| Essais verts | 31 607 | **31 630** (9 sautés, 31 641) |
+| `src/__tests__/lauf4` | 908 essais, 10 rouges | **917 essais (84 fichiers), 1 rouge** |
+
+**De onze essais rouges à deux.** Pente du périmètre : 634, 728, 853, 890, 908, 917.
+
+### Neuf fermetures en 186 commits
+
+`ecran-p5` ①, `kontrollen` ①, les cinq `konversion-8-14` ②, `woche3` ⑨ et les deux essais du
+gardien ④ du Cockpit sont éteints. La nature, mesurée sur les commits de la plage :
+
+- Les jours **ont été régénérés**, et par un geste qui a l'air structurel : `3f893c824`,
+  « torOrt posé sur chaque geste ». Si le `torOrt` est désormais produit par le générateur et non
+  recopié, la famille « ancre de ligne » sort pour de bon — c'est le traitement que je
+  recommandais, appliqué à la source plutôt qu'au banc.
+- Les bancs **ont aussi bougé** (merges K4 et K7, et `cc6fcbd05` « cinq fermées, et deux causes
+  communes que le décompte par porte cachait »), et `woche3` compte maintenant 18 comparaisons
+  d'ensembles. Je ne peux pas attribuer chaque fermeture à l'un ou à l'autre sans ouvrir chaque
+  banc : **les deux moitiés ont été faites dans la même plage**, ce qui est précisément ce que la
+  règle du geste unique demandait.
+
+### Les deux rouges
+
+**`gate-sweep` — sixième tête, inchangé au caractère près.** Les trois mêmes entrées, aux mêmes
+lignes : `BEWEIS-BANC-2026-11-29.jsonl:316` et `2026-11-30.jsonl:606` pour les citations mal
+formées `logEreignis (src/lib/verlauf.js)`, et `2026-11-30.jsonl:78` pour la porte inconnue
+`antrag.auNachreichen`. Six têtes sans bouger : ce n'est plus une dette, c'est un invariant du
+socle tant que la validation de forme n'entre pas dans le générateur et que le registre ne tranche
+pas sur `auNachreichen`.
+
+**`lauf4/ecran-probe.test.js` ③ — nouveau, et c'est un littéral.** « un jour entier se traverse,
+la garde réseau est posée, et rien ne sort » : `expected 111 to be 112`. Le banc existait au
+train 15 avec **5 essais et 0 rouge** (rapport JSON), il est donc entré dans les 186 commits.
+Reproduit **seul sur arbre propre** : 1 rouge sur 5. Un écart d'une unité sur un compte attendu
+— la famille des compteurs, celle que le train 9 avait fermée une première fois.
+
+### L'article des deux liens, appliqué à cette suite
+
+Plusieurs de mes bancs ne lisent pas le code : ils relisent des artefacts, et ces artefacts ont
+un **producteur daté**. Sur cette tête, `gate-sweep` relit les `BEWEIS-BANC-*.jsonl`, et mon
+verdict porte donc sur ces preuves, non sur le code d'aujourd'hui. C'est pourquoi il faut lire
+« `gate-sweep` rouge » comme « les preuves produites à telle date ne passent pas la loi
+d'aujourd'hui », et non comme « l'app est cassée ».
+
+### Ce que cette quittance ne couvre pas
+
+Le socle était à **`a36b4b89a`** quand j'ai fini, soit **61 commits** après la tête mesurée. Ce
+verdict vaut pour `cb9901ea5` et pour rien d'autre. Je ne relance pas : un verdict daté sur une
+tête nommée vaut mieux qu'un verdict couru deux fois — et je viens de payer pour apprendre ce que
+coûte une seconde course.
+
+## 37. Le « rouge d'attente » n'en est pas un, et `ecran-probe` est éteint structurellement
+
+Vérifications faites sur la tête du moment, `2863314ce` (train 33, « K7 générateur garde, M7
+invariant du motif, doctrine, Quittance »), avant d'inscrire une étiquette qu'on m'avait
+demandé de porter dans mes décomptes.
+
+### `kontrollen-motif.test.js` : vert, avec trois essais **sautés** et aucun rouge
+
+On m'annonçait un rouge à étiqueter « ROUGE D'ATTENTE », l'import du banc échouant faute de
+`kollisionMotif` et `KOLLISION_GABARIT`. Mesuré :
+
+- Les deux noms sont bien **absents** de `scripts/` (`git grep` : 0 fichier pour chacun) ;
+  `erzeugeKontrollen` y est. La cause de fond est donc réelle.
+- Mais le banc **ne rougit pas** : joué seul, il rend **2 essais verts, 3 sautés, EXIT 0**.
+- Parce que sa ligne 25 fait un import de **namespace** (`import * as GEN from …`), qui
+  n'échoue pas quand un export manque, et que sa ligne 38 **sonde** l'existence —
+  `const REGEL_DA = typeof GEN.kollisionMotif === "function" && typeof GEN.KOLLISION_GABARIT === "string"` —
+  pour **sauter** les essais concernés : `it.skipIf(!REGEL_DA)(…)`.
+
+**Il n'y a donc rien à étiqueter comme rouge** : dans mes décomptes, ces trois essais se comptent
+dans les **sautés**, pas dans les rouges. Et la forme employée ici est la bonne manière de porter
+une attente : **une sonde `typeof` plus un `skipIf`, plutôt qu'un import nommé qui casse la
+collecte**. Un banc en attente qui rougit bloque la lecture de toute la suite ; un banc en attente
+qui saute déclare son attente sans polluer le verdict. À recommander partout où un banc précède
+son implémentation.
+
+La loi que cette affaire a écrite reste vraie et vaut d'être gardée : **le rayon d'un revert n'est
+pas le fichier qu'il touche** — remettre `kontrollen.mjs` à un état antérieur a retiré des exports
+dont dépendait un banc que le revert ne visait pas.
+
+### `ecran-probe` ③ : éteint, et par la conversion
+
+Le rouge de ma §36 (`expected 111 to be 112`) est **vert** sur cette tête : 5 essais, 0 rouge. Et
+la fermeture est **structurelle**, pas une régénération : le banc ne compare plus un littéral mais
+une **composition** —
+
+```
+expect(r.zaehler.ANKER_OK + (r.zaehler.SKIP || 0)).toBe(r.anzahl)
+```
+
+— avec le commentaire qui dit ce que le total contient (111 `ANKER_OK` et 1 `SKIP`, la cascade de
+l'Austritt qui n'a pas de bouton). C'est exactement le remède recommandé en §33 : comparer des
+ensembles ou des compositions, jamais un nombre figé. Le littéral 112 ne disait pas **laquelle**
+des 112 manquait ; la somme le dit.
+
+### Ce que ces deux vérifications confirment
+
+Un état annoncé se vérifie avant d'être inscrit. Ici, les deux consignes reçues étaient fondées
+**au moment où elles ont été écrites** et dépassées quand je les ai mesurées — c'est la cinquième
+fois cette nuit. Ni l'une ni l'autre n'était fausse : elles étaient datées, et personne ne les
+avait rejouées depuis.

@@ -296,7 +296,10 @@ schirme.push({
   tueren: [{
     weg: "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details »",
     sicht: "plan", wirt: "src/legacy/App.jsx",
-    anker: ["plan.schicht-detail", "wochenplan.zelle.zusatz.detail"],
+    // 13.10.2026 — `wochenplan.karte` est la case du raster, le premier lien de
+    // la chaine : un div à data-anker et role="button" (App.jsx:6651), posé par
+    // l'HÔTE et non par cet écran. La mesure de la porte 3 ouvre par elle.
+    anker: ["wochenplan.karte", "plan.schicht-detail", "wochenplan.zelle.zusatz.detail"],
   }],
   anker: P1_SD,
   ankerGabarit: [],
@@ -341,6 +344,14 @@ schirme.push({
     sicht: "plan", wirt: "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
     anker: ["sd-nachweis"],
   }],
+  // 13.10.2026 — POURQUOI LA CASE DU RASTER N'EST PAS UNE PORTE DE CET ÉCRAN.
+  // La mesure de la porte 3 ouvre `nachweis-panel` par `wochenplan.karte`, et
+  // je l'ai essayé : le banc refuse, et il a raison. Une porte doit être chez
+  // l'hôte qui MONTE l'écran, et `src/legacy/App.jsx` ne monte ni
+  // <NachweisPanel> ni une de ses pièces : c'est SchichtDetail.jsx qui le
+  // monte, sous `sd-nachweis`. La case du raster est un lien du CHEMIN, pas
+  // la porte : elle vit dans `weg`, pas dans `anker`. À la fenêtre de la
+  // doctrine : pour cet écran, c'est la mesure qui doit nommer `sd-nachweis`.
   anker: [...NACHWEIS_ANKER],
   ankerGabarit: [],
   rezepte: [
@@ -410,7 +421,8 @@ schirme.push({
   profile: ["einsatzleiter", "teamleiter", "material", "chefin", "master"],
   tueren: [{
     weg: "PLANUNG > Wochenplan > une cellule de jour > section « Material »",
-    sicht: "plan", wirt: "src/legacy/App.jsx", anker: ["wochenplan.material"],
+    // 13.10.2026 — la case du raster d'abord, la bande Material dedans.
+    sicht: "plan", wirt: "src/legacy/App.jsx", anker: ["wochenplan.karte", "wochenplan.material"],
   }],
   anker: ["wochenplan.material.zeile", "wochenplan.material.name",
     "wochenplan.material.menge", "wochenplan.material.einheit", "wochenplan.material.box",
@@ -1537,7 +1549,14 @@ if (dcPaketGemountet) schirme.push({
 //  banc du lot vérifie que chacune est posée, ce registre dit où.
 // ------------------------------------------------------------
 const DC_BLICK = (praefix) => DC_BLICK_ANKER.filter((a) => a.startsWith(praefix));
-const DC_VIEW_EIGEN = ["datencenter.blicke", "datencenter.suche.volltext", "datencenter.suche.stand",
+// 13.10.2026 — `datencenter.suche.volltext` N'EST PLUS une ancre d'écran : la
+// mesure de la porte 3 ouvre cet écran PAR elle, et le juge compare l'ancre
+// d'ouverture aux ancres de PORTE (p5-juger-les-mesures.mjs l.105). Au code,
+// c'est un bouton à onClick qui bascule le mode « Hausbegriffe und Text »
+// (DatencenterView.jsx:466) : on l'actionne pour entrer, donc c'est une porte
+// et non un contenu. Les deux listes disent deux choses, et le banc interdit
+// qu'une ancre serve des deux côtés.
+const DC_VIEW_EIGEN = ["datencenter.blicke", "datencenter.suche.stand",
   "datencenter.suche.text-lesen", "datencenter.suche.gruende"]
   .filter((a) => DC_BLICK_ANKER.includes(a));
 const DC_LOT_D_PROFILE = ["master", "chefin", "teamleiter", "lnb", "verwaltung"];
@@ -1551,7 +1570,10 @@ schirme.push({
   profile: DC_LOT_D_PROFILE,
   // L'écran EST son hôte (il vit dans DatencenterView) ; sa porte est
   // l'onglet « Dokumente », les deux autres onglets sont celles des regards.
-  tueren: [{ weg: "DATEN > Datencenter > « Dokumente »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blick.dokumente"] }],
+  tueren: [
+    { weg: "DATEN > Datencenter > « Dokumente »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blick.dokumente"] },
+    { weg: "DATEN > Datencenter > « Hausbegriffe und Text »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.suche.volltext"] },
+  ],
   anker: DC_VIEW_EIGEN,
   ankerGabarit: [],
   rezepte: [
@@ -2645,8 +2667,17 @@ const neu = {
   // 08.10.2026 · Wortlaut 474 : la barre des onglets du Mitarbeiter ouvre la
   // Sakra-Mappe ET les recettes du portrait.
   gemeinsameWirtAnker: ["phasec.voile", "phasec.panel", "schale-schirm-titel", "menue-oeffnen", "ma-tabbar",
+    // 13.10.2026 — la case du raster ouvre TROIS écrans (le Schicht-Detail, sa
+    // section Nachweis, la bande Material) : un hôte qui n'a qu'une case ne
+    // s'en invente pas trois pour satisfaire un banc, le partage se déclare.
+    "wochenplan.karte",
     ...(erfahrungGemountet ? [ERFAHRUNG_WIRT_ANKER] : [])],
-  schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme],
+  // 13.10.2026 — UN ORDRE STABLE, PARCE QUE CE FICHIER EST PARTAGÉ. Écrire
+  // les régénérées à la fin suffisait à remuer 7 300 lignes pour quatre lignes
+  // de sens, et un diff illisible cache ce qu'il porte. Rien ne dépend de
+  // l'ordre (tous les lecteurs vont par `id`), donc on le trie.
+  schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme]
+    .sort((a, b) => String(a.id).localeCompare(String(b.id))),
 };
 writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
 console.log(`${neu.schirme.length} écrans au registre (${alt.schirme.length} avant), `

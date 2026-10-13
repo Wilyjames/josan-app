@@ -36,7 +36,7 @@
 // ============================================================
 import { describe, it, expect, vi, beforeAll, afterAll } from "vitest";
 import process from "node:process";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { liesDrehbuch, DREHBUCH_DIR } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { ordneTag } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
@@ -50,6 +50,55 @@ const JOUR = process.env.K2_JOUR || null;
 const AUS = process.env.K2_AUS || LAUF4_DIR;
 const VEILLE = process.env.K2_VEILLE || null;
 const TABELLEN = join(LAUF4_DIR, "RAPPORTS", "JOURS-BANC");
+// ------------------------------------------------------------
+//  UN INSTRUMENT NON NEUTRE INTERDIT LA CONCURRENCE (13.10.2026)
+// ------------------------------------------------------------
+//  Loi tirée d'un dégât payé par Quittance cette nuit, et qui me visait
+//  ensuite : elle a cru sa course perdue (log vide, HEAD qui semblait
+//  ailleurs) et l'a relancée. LA PREMIÈRE TOURNAIT ENCORE. Deux suites sur le
+//  même arbre ont réécrit les mêmes instantanés versionnés en même temps, et
+//  son verdict est à jeter, pas à nuancer : elle ne peut plus distinguer ce qui
+//  vient du socle de ce qui vient de sa propre concurrence. La durée l'a
+//  trahie, 1 754 s au lieu de 790.
+//
+//  CE BANC EST EXACTEMENT LE CAS DE LA LOI : il écrit BEWEIS-BANC,
+//  SCHNAPPSCHUSS et VERGLEICH dans l'arbre qu'il mesure. Vérifier « l'arbre est
+//  propre au départ » ne protège de RIEN si une seconde course démarre après.
+//  Il manquait le contrôle de la CONCURRENCE, pas celui de la propreté.
+//
+//  LE VERROU dit aussi la deuxième moitié de la leçon : un log vide ne prouve
+//  pas une course morte. Un verrou dont le processus VIT refuse le départ et
+//  NOMME le coureur en place ; un verrou dont le processus est mort est repris
+//  avec son âge, pour qu'on sache ce qu'on écrase. C'est la différence entre
+//  « je crois que c'est fini » et « je l'ai prouvé ».
+const VERROU = join(LAUF4_DIR, "RAPPORTS", "JOURS-BANC", "_coureur.json");
+
+function vivant(pid) {
+  if (!pid) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return e && e.code === "EPERM"; }
+}
+
+function verrouNehmen(jour) {
+  if (existsSync(VERROU)) {
+    let alt;
+    try { alt = JSON.parse(readFileSync(VERROU, "utf8")); } catch { alt = null; }
+    if (alt && vivant(alt.pid)) {
+      throw new Error(`UN COUREUR TOURNE DÉJÀ dans cet arbre : pid ${alt.pid}, jour ${alt.jour}, parti à ${alt.seit}.`
+        + ` Ce banc écrit dans l'arbre qu'il mesure, donc deux courses se corrompent l'une l'autre.`
+        + ` Attends-la, ou prouve qu'elle est morte (un log vide ne le prouve pas) avant de reprendre ce verrou.`);
+    }
+    if (alt) console.warn(`[banc] verrou repris : le coureur pid ${alt.pid} (jour ${alt.jour}, parti à ${alt.seit}) ne vit plus.`);
+  }
+  writeFileSync(VERROU, JSON.stringify({ pid: process.pid, jour, seit: new Date().toISOString() }, null, 2) + "\n");
+}
+
+function verrouLassen() {
+  try {
+    const a = JSON.parse(readFileSync(VERROU, "utf8"));
+    if (a && a.pid === process.pid) rmSync(VERROU, { force: true });
+  } catch { /* pas de verrou à nous : rien à rendre */ }
+}
+
 /** Un fichier d'écran vide : sans lui le comparateur chercherait BEWEIS-<jour>.jsonl. */
 const OHNE_ECRAN = join(TABELLEN, "_sans-ecran.jsonl");
 
@@ -61,6 +110,8 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
     // l'heure de chaque geste (leçon R17 : jamais espérée).
     vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] });
     mkdirSync(TABELLEN, { recursive: true });
+    // AVANT TOUT : qu'aucun autre coureur ne tourne dans cet arbre.
+    verrouNehmen(JOUR);
     if (!existsSync(OHNE_ECRAN)) writeFileSync(OHNE_ECRAN, "");
 
     // ① LE TRI, par le juge de K9 et par lui seul.
@@ -104,7 +155,7 @@ describe.skipIf(!JOUR)(`LAUF 4 · phase C · le jour ${JOUR} au banc`, () => {
     v = vergleichLaufen({ tag: JOUR, drehbuch: DREHBUCH_DIR, aus: AUS,
       banc: beweisDatei(AUS, JOUR), ecran: OHNE_ECRAN }).v;
   }, 1800000);
-  afterAll(() => vi.useRealTimers());
+  afterAll(() => { vi.useRealTimers(); verrouLassen(); });
 
   it("le jour est joué, ses preuves écrites, et son tableau rendu", () => {
     expect(R.zeilen).toHaveLength(tri.spielbar.length);

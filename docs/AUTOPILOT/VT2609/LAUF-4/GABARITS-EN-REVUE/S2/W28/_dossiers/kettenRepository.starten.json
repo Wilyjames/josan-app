@@ -1,0 +1,127 @@
+{
+ "tor": "kettenRepository.starten",
+ "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "ketteId": 5,
+  "von": 5,
+  "drole": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "master: glocke",
+  "statistiker: plan",
+  "gf: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+   "von": null,
+   "drole": "einsatzleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ketten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kette.start"
+   ]
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.starten#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kette.start"
+   ]
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.starten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "kette.start"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.starten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kette.start"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.starten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kette.start"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

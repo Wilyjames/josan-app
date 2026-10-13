@@ -281,8 +281,30 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
     for (const g of zu) expect(g.erwartet.motif, g.id).toBeTruthy();
   });
 
-  it("⑬ les textes suivent la règle de la maison : aucun tiret long", () => {
-    const mit = GESTEN.filter((g) => JSON.stringify(g).includes("—")).map((g) => g.id);
+  it("⑬ les textes suivent la règle de la maison : aucun tiret long, sauf dans un motif CITÉ de la source", () => {
+    // 13.10.2026 — CETTE RÈGLE A FAIT ÉCHOUER TROIS GESTES AU BANC, et c'était
+    // ma faute de banc. La règle de la maison vaut pour la PROSE que ce lot
+    // écrit ; elle ne vaut pas pour une phrase de refus CITÉE de l'app, qui
+    // doit l'être octet pour octet, parce que le banc compare des chaînes.
+    // Mesuré : `antraege/repository.js:1515` et
+    // `fahrgemeinschaft/repository.js:1226` écrivent un tiret long, et
+    // `fuhrpark/repository.js:148` aussi (son gabarit écrit d'ailleurs
+    // « moeglich » et « oeffnen » sans tréma : on le cite tel quel). Mes
+    // motifs portaient un trait d'union à la place, et le banc rendait
+    // « refus attendu pour X, obtenu X » avec deux textes qui ne diffèrent
+    // que par ce signe. `erwartet.motif` est donc exempté, et lui seul : la
+    // prose du geste, son texte, ses valeurs et les motifs que ce lot RÉDIGE
+    // (banc.motif, ecran.motif) restent sans tiret long.
+    const ohneZitat = (g) => {
+      const c = JSON.parse(JSON.stringify(g));
+      if (c.erwartet) { delete c.erwartet.motif; delete c.erwartet.motifQuelle; }
+      return c;
+    };
+    const mit = GESTEN.filter((g) => JSON.stringify(ohneZitat(g)).includes("—")).map((g) => g.id);
     expect(mit).toEqual([]);
+    // et un motif cité porte sa source, pour qu'on sache d'où vient son texte
+    const zitate = GESTEN.filter((g) => g.erwartet && typeof g.erwartet.motif === "string" && g.erwartet.motif.includes("—"));
+    expect(zitate.length).toBeGreaterThan(0);
+    for (const g of zitate) expect(g.erwartet.motifQuelle, g.id).toMatch(/\.js:\d+/);
   });
 });

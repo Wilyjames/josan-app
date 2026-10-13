@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "",
@@ -82,6 +83,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -232,6 +234,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -312,6 +315,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : second onglet, même clôture",
@@ -408,6 +412,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
     "bereich": "ln",
@@ -568,6 +573,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
     "bereich": "ln",
@@ -657,6 +663,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Die Materialliste vor dem Versand des Leistungsnachweises prüfen",
     "bereich": "ln",
@@ -758,6 +765,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
@@ -899,6 +907,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "mitarbeiter",
     "akteur": "Marco Lenz",
@@ -973,6 +982,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "einsatzleiter",
     "akteur": "Marek Wolf",
@@ -1061,6 +1071,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "erfahrung",
     "rolle": "chefin",
@@ -1111,6 +1122,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
@@ -1192,6 +1204,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
     "bereich": "ln",
@@ -1282,6 +1295,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -1363,6 +1377,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "erfahrung",
     "rolle": "chefin",
@@ -1418,6 +1433,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "koordination",
     "rolle": "einsatzleiter",
@@ -1467,6 +1483,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1770)",
    "tor": "koordinationRepository.berichtAnlageEntfernen",
+   "torOrt": "src/modules/koordination/repository.js:1770",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-02",
     "anlageId": "file-vt2609-lage-b05",
@@ -1548,6 +1565,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1759)",
    "tor": "koordinationRepository.berichtArchivieren",
+   "torOrt": "src/modules/koordination/repository.js:1759",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "rolle": "einsatzleiter",
@@ -1627,6 +1645,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1764)",
    "tor": "koordinationRepository.berichtGelesen",
+   "torOrt": "src/modules/koordination/repository.js:1764",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Marek Wolf",
@@ -1707,6 +1726,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1786)",
    "tor": "koordinationRepository.berichtLoeschen",
+   "torOrt": "src/modules/koordination/repository.js:1786",
    "eingabe": {
     "id": "vt2609-bericht-statistiker-01",
     "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht",
@@ -1785,6 +1805,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1757)",
    "tor": "koordinationRepository.berichtSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1757",
    "eingabe": {
     "abteilung": "einsatzleiter",
     "titel": "Tageslage 26.11. Einsatzleitung",
@@ -1872,6 +1893,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1763)",
    "tor": "koordinationRepository.berichtStatusSetzen",
+   "torOrt": "src/modules/koordination/repository.js:1763",
    "eingabe": {
     "id": "vt2609-bericht-lohn-01",
     "status": "in_bearbeitung",
@@ -1953,6 +1975,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1760)",
    "tor": "koordinationRepository.berichtWiederherstellen",
+   "torOrt": "src/modules/koordination/repository.js:1760",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "grund": "Bericht ist noch in Bearbeitung",
@@ -2033,6 +2056,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1784)",
    "tor": "koordinationRepository.entscheidungAblehnen",
+   "torOrt": "src/modules/koordination/repository.js:1784",
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
@@ -2107,6 +2131,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1785)",
    "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+   "torOrt": "src/modules/koordination/repository.js:1785",
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
@@ -2183,6 +2208,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1775)",
    "tor": "koordinationRepository.entscheidungSchliessen",
+   "torOrt": "src/modules/koordination/repository.js:1775",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "regel": "beleg_fehlt",
@@ -2265,6 +2291,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1782)",
    "tor": "koordinationRepository.entscheidungVertagen",
+   "torOrt": "src/modules/koordination/repository.js:1782",
    "eingabe": {
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-01",
@@ -2348,6 +2375,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1776)",
    "tor": "koordinationRepository.entscheidungZuruecknehmen",
+   "torOrt": "src/modules/koordination/repository.js:1776",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
@@ -2424,6 +2452,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1751)",
    "tor": "koordinationRepository.todoLoeschen",
+   "torOrt": "src/modules/koordination/repository.js:1751",
    "eingabe": {
     "id": "vt2609-aufg-lohn-01",
     "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
@@ -2502,6 +2531,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1750)",
    "tor": "koordinationRepository.todoNachricht",
+   "torOrt": "src/modules/koordination/repository.js:1750",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "von": "teamleiter",
@@ -2581,6 +2611,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1745)",
    "tor": "koordinationRepository.todoOrganisation",
+   "torOrt": "src/modules/koordination/repository.js:1745",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "organisationDeadline": "2026-11-30T00:00:00.000Z",
@@ -2659,6 +2690,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+   "torOrt": "src/modules/koordination/repository.js:1746",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "basis": {
@@ -2736,6 +2768,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748)",
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+   "torOrt": "src/modules/koordination/repository.js:1748",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "wer": "chefin",
@@ -2816,6 +2849,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749)",
    "tor": "koordinationRepository.todoPruefungAufheben",
+   "torOrt": "src/modules/koordination/repository.js:1749",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
     "wer": "chefin",
@@ -2896,6 +2930,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743)",
    "tor": "koordinationRepository.todoSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1743",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-einsatzleiter-01",
     "besitzerRolle": "einsatzleiter",
@@ -2984,6 +3019,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1744)",
    "tor": "koordinationRepository.todoStatus",
+   "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "status": "erledigt",
@@ -3066,6 +3102,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1754)",
    "tor": "koordinationRepository.zielRueckmelden",
+   "torOrt": "src/modules/koordination/repository.js:1754",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
@@ -3145,6 +3182,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1755)",
    "tor": "koordinationRepository.zielStatus",
+   "torOrt": "src/modules/koordination/repository.js:1755",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
@@ -3227,6 +3265,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "einsatzleiter",
     "akteur": "Marek Wolf",
@@ -3300,6 +3339,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
@@ -3374,6 +3414,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "koordination",
     "rolle": "einsatzleiter",
@@ -3449,6 +3490,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:169)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:169",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai M2 : Clôture le 04.12",
@@ -3517,6 +3559,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchreiben",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "text": "Der Bauüberwacher unterschreibt nicht immer selbst: den Ansprechpartner vor Ort vorab bestätigen",
     "bereich": "ln",
@@ -3594,6 +3637,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
@@ -3654,6 +3698,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai M2 : Réouverture le 04.12",
@@ -3719,6 +3764,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
@@ -3785,6 +3831,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "",
@@ -3853,6 +3900,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -4015,6 +4063,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -4095,6 +4144,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : second onglet, même réouverture",
@@ -4191,6 +4241,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "",
@@ -4260,6 +4311,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
@@ -4414,6 +4466,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
@@ -4489,6 +4542,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "aufgabeId": "{id d'une seconde Aufgabe échue}",
     "grund": "Second onglet : autre tâche, même raison",
@@ -4578,6 +4632,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:97)",
    "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "torOrt": "src/modules/todo/repository.js:97",
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "LAUF 4, essai Rückweg : Frist verlängert, Erinnerung falsch geworden",
@@ -4640,6 +4695,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
    "tor": "lehrenRepository.lehreWiederoeffnen",
+   "torOrt": "src/lib/erfahrung/repository.js:193",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
@@ -4716,6 +4772,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
    "tor": "lehrenRepository.lehreSchliessen",
+   "torOrt": "src/lib/erfahrung/repository.js:133",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : Lehre durch eine genauere ersetzt",

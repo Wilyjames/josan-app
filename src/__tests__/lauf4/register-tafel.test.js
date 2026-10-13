@@ -281,7 +281,9 @@ describe("LAUF 4 · la règle de l'affichage, en un seul endroit (registerSpalte
     expect(torZustand(c, "banc", K)).toBe("offen");
     expect(torZustand(c, "code", K)).toBe("rot");
     expect(staendeFuer("code")).toEqual(["gruen", "rot", "ohne"]);
-    expect(staendeFuer("ecran")).toEqual(["gruen", "rot", "offen"]);
+    // Le filtre des colonnes jouées offre le quatrième état : sans lui, le
+    // master ne pourrait pas demander « montre-moi ce que le monde a bloqué ».
+    expect(staendeFuer("ecran")).toEqual(["gruen", "rot", "blockiert", "offen"]);
     expect(toreFiltern(BEISPIEL_GATE.tore, K, { modul: "nackt" }).map((t) => t.porte)).toEqual([C]);
     expect(funktionenFiltern(BEISPIEL_ABDECKUNG.zeilen, { profil: "lohn" }).length).toBe(1);
     expect(beweisLang({ tor: A, kontrolle: "AUDIT", geste: G1, datei: "f", zeile: 2 })).toBe(`${A} · AUDIT · ${G1} · f:2`);
@@ -375,5 +377,71 @@ describe("LAUF 4 · les règles de la maison sur cet écran", () => {
     const h = html(createElement(GateSweepTafel));
     expect(h).toContain("GATE SWEEP · REPOSITORY-TORE");
     expect(h).toContain("SEITEN-ABDECKUNG · ZWEI QUELLEN");
+  });
+});
+
+
+// ============================================================
+//  ⑯ LE QUATRIÈME ÉTAT SE VOIT, ET IL DIT POURQUOI (13.10.2026).
+//
+//  Mesuré ce jour sur le rejeu de K2 : 45,8 % des cibles de contrôle ne sont
+//  pas une réponse de l'app (geste non jouable au banc, monde non semé, banc
+//  qui a levé). Les montrer en rouge accusait l'app, les ranger parmi les non
+//  joués faisait croire la campagne en retard. L'écran les montre donc pour
+//  ce qu'elles sont, avec le motif que le joueur a écrit.
+// ============================================================
+describe("LAUF 4 · l'écran montre le quatrième état des colonnes (Wortlaut 541)", () => {
+  const BLOQUE = { stand: "BLOCKED", beweis: { geste: G1, datei: "BEWEIS-BANC-2026-11-26.jsonl", zeile: 7, statut: "MONDE", grund: "la semaine 07.12-13.12.26 n'existe pas au plan" }, n: 1 };
+
+  it("⑯ un bloqué se montre bloqué, et sans son motif il se montre rouge", () => {
+    expect(gespieltZustand(BLOQUE)).toEqual({ z: "blockiert", grund: BLOQUE.beweis.grund });
+    // Un bloqué muet ne se peint pas en gris : sans motif, rien ne le
+    // distingue d'un silence, donc il reste rouge.
+    expect(gespieltZustand({ stand: "BLOCKED", beweis: {} })).toEqual({ z: "rot", ohneBeleg: true });
+    expect(gespieltZustand({ stand: "BLOCKED" })).toEqual({ z: "rot", ohneBeleg: true });
+    // Les trois autres états ne bougent pas.
+    expect(gespieltZustand({ stand: "FAIL" }).z).toBe("rot");
+    expect(gespieltZustand(OFFEN).z).toBe("offen");
+  });
+
+  it("⑯ une porte : un bloqué n'est ni un vert, ni un rouge, ni un « pas encore joué »", () => {
+    const tor = (sonder) => ({ kontrollen: Object.fromEntries(K.map((k) => [k,
+      { banc: k === "AUDIT" ? sonder : { stand: "PASS", beweis: bew(G1, "BEWEIS-BANC-2026-11-26.jsonl", 1) } }])) });
+    // Dix verts et un bloqué : la porte n'est pas verte, et elle dit pourquoi.
+    expect(torZustand(tor(BLOQUE), "banc", K)).toBe("blockiert");
+    // Un rouge l'emporte sur tout, un contrôle encore à jouer laisse la porte ouverte.
+    expect(torZustand(tor({ stand: "FAIL" }), "banc", K)).toBe("rot");
+    expect(torZustand(tor(OFFEN), "banc", K)).toBe("offen");
+    // Les onze verts font le vert, comme avant.
+    expect(torZustand(tor({ stand: "PASS", beweis: bew(G1, "BEWEIS-BANC-2026-11-26.jsonl", 1) }), "banc", K)).toBe("gruen");
+    // Et le compte sépare les quatre états.
+    const z = zaehleTore([tor(BLOQUE)], K, "banc");
+    expect(z).toMatchObject({ gruen: 10, rot: 0, blockiert: 1, offen: 0 });
+  });
+
+  it("⑯ l'écran compte les bloqués à part et montre le motif du joueur", () => {
+    const gate = JSON.parse(JSON.stringify(BEISPIEL_GATE));
+    gate.tore[0].kontrollen["CLOSED MONTH"].banc = BLOQUE;
+    const h = html(createElement(GateSweep, { gate, start: { detail: A } }));
+    // Le compteur de la colonne banc porte sa propre ligne de bloqués.
+    expect(zaehlerZeile(h, "banc")).toContain("<b>1</b>");
+    expect(h).toContain("nie gemessen (BLOCKED)");
+    // Le motif du joueur passe INTACT, et il est bien celui du bloqué.
+    expect(h).toContain("la semaine 07.12-13.12.26 n&#x27;existe pas au plan");
+    // Un bloqué n'est jamais compté vert.
+    const z = zaehleTore(gate.tore, gate.kontrollen, "banc");
+    expect(z.blockiert).toBe(1);
+    expect(zaehlerZeile(h, "banc")).toContain(`grün: <b>${z.gruen}</b>`);
+  });
+
+  it("⑯ le mot du quatrième état existe dans toutes les langues de la maison", () => {
+    // Le mot du quatrième état, et la phrase qui l'explique au survol : les
+    // deux sont des textes d'écran, donc dus dans les cinq langues.
+    const woerter = ["nie gemessen (BLOCKED)",
+      "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren."];
+    for (const sprache of ["fr", "en", "tr", "pl", "ro"]) {
+      expect(AUTO[sprache], `la langue ${sprache} manque`).toBeTruthy();
+      for (const wort of woerter) expect(AUTO[sprache][wort], `« ${wort.slice(0, 30)}… » manque en ${sprache}`).toBeTruthy();
+    }
   });
 });
