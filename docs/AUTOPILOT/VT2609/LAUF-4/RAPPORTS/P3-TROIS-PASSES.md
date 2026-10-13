@@ -6,9 +6,23 @@ juge de M3 — qui rend **zéro DIVERGENT et zéro NON_VÉRIFIABLE** sur les tro
 | passe | prouvés | formes | reste |
 |---|---|---|---|
 | `einsatzleiter` | **7 sur 20** | 4 par le pas · 3 à l'arrivée | 1 abstention · 12 non prouvés |
-| `master` | **11 sur 16** | 3 par le pas · 3 par navigation · 5 à l'arrivée | 5 non prouvés |
+| `master` | **11 sur 16** | 4 par le pas · 2 par navigation · 5 à l'arrivée | 5 non prouvés |
 | portail du salarié | **3 sur 6** | 3 à l'arrivée | 3 non prouvés |
-| **total** | **21 sur 42** | **7 par le pas · 3 par navigation · 11 à l'arrivée** | 1 abstention · 20 non prouvés |
+| **total** | **21 sur 42** | **8 par le pas · 2 par navigation · 11 à l'arrivée** | 1 abstention · 20 non prouvés |
+
+> **Les formes sont celles de la règle du train 14** : *la forme compte le
+> GESTE, jamais son effet.* `OUVERT_PAR_NAVIGATION` est réservé aux portes dont
+> le geste **est** un acte de navigation — entrée de menu, onglet, adresse
+> tapée — et un clic ordinaire qui change l'adresse reste `OUVERT_PAR_LE_PAS`,
+> le changement étant porté par l'attribut `adresse_changee`.
+>
+> Une seule de mes lignes a été reclassée sous cette règle, **sans remesurer** :
+> l'observation ne change pas, seule l'étiquette change. `datencenter-fiche`
+> passe de navigation à **pas**, parce que son geste est le bouton « Details »
+> et non un onglet ; `datencenter-zu-klaeren` et `datencenter-dossiers` tiennent
+> leur forme, parce que leur geste **est** un onglet (`BlickTab` porte
+> `role="tab"`). Les trois portent `adresse_changee: true`. Le juge officiel
+> accepte le dossier reclassé à l'identique.
 
 Le mot et le dénominateur, comme la coordination l'a tranché : ces 21 sont
 **JOUÉS à l'écran** sur les 42 du registre. « JOUABLE » dirait tenu au banc
@@ -83,12 +97,15 @@ Trois remarques sur ces 21 :
 
 - **`bilanz-listen` tombe bien en `OUVERTE_A_L_ARRIVEE`**, la forme que le
   brief annonçait, et sous master — le profil qui porte `BILANZ_PROFILE`.
-- **`datencenter-fiche` est un PAS**, pas une navigation… sauf qu'ici l'adresse
-  a changé aussi, donc mon instrument l'a classé `OUVERT_PAR_NAVIGATION`. M3
-  avait corrigé sa propre forme en « un PAS, non une navigation » : les deux
-  lectures sont vraies à la fois — le geste est un clic **et** l'adresse change
-  (`/datencenter/dc-dok-<id>`). La forme devrait trancher ce que l'on compte :
-  le geste, ou son effet sur l'adresse.
+- **`datencenter-fiche` est un PAS**, et la question que cette mesure avait
+  posée est tranchée. Mon instrument l'avait d'abord classé
+  `OUVERT_PAR_NAVIGATION` parce que l'adresse change
+  (`/datencenter/dc-dok-<id>`), alors que M3 avait corrigé sa propre forme en
+  « un PAS, non une navigation » : les deux lectures étaient vraies à la fois,
+  et deux fenêtres honnêtes rendaient donc deux formes pour une même
+  observation. La coordination a tranché au train 14 — **la forme compte le
+  geste, jamais son effet**, parce que le geste est reproductible et l'adresse
+  en découle. La ligne est reclassée en **pas**, avec `adresse_changee`.
 - **`datencenter-blicke-suche` est prouvé par la chaîne corrigée**, et par elle
   seule : `datencenter.suche.stand` naît du bascule
   `datencenter.suche.volltext`. La correction de la coordination était juste.

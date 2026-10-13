@@ -583,7 +583,9 @@
     "voiles_sortie": {
      "restants": 0
     },
-    "porte_qui_ouvre": 1
+    "porte_qui_ouvre": 1,
+    "adresse_changee": true,
+    "note_forme": "forme tenue sous la regle du train 14 : le geste EST un onglet (role=tab), donc un acte de navigation."
    }
   },
   {
@@ -641,7 +643,9 @@
     "voiles_sortie": {
      "restants": 0
     },
-    "porte_qui_ouvre": 1
+    "porte_qui_ouvre": 1,
+    "adresse_changee": true,
+    "note_forme": "forme tenue sous la regle du train 14 : le geste EST un onglet (role=tab), donc un acte de navigation."
    }
   },
   {
@@ -650,7 +654,7 @@
     "hote": "datencenter",
     "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
     "mesuree_a_l_ecran": true,
-    "forme": "OUVERT_PAR_NAVIGATION",
+    "forme": "OUVERT_PAR_LE_PAS",
     "preuve": [
      {
       "porte": 1,
@@ -662,7 +666,7 @@
         "fait": true
        }
       ],
-      "forme": "OUVERT_PAR_NAVIGATION",
+      "forme": "OUVERT_PAR_LE_PAS",
       "nouvelles": [
        "datencenter.fiche"
       ],
@@ -699,7 +703,9 @@
     "voiles_sortie": {
      "restants": 0
     },
-    "porte_qui_ouvre": 1
+    "porte_qui_ouvre": 1,
+    "adresse_changee": true,
+    "note_forme": "reclasse sous la regle du train 14 : la forme compte le GESTE et non son effet. Le geste est un bouton « Details », pas un acte de navigation ; l adresse change et c est porte par adresse_changee."
    }
   },
   {
