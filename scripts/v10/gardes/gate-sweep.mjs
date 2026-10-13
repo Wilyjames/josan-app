@@ -1439,6 +1439,36 @@ export function ruferVon(wurzel = SRC) {
   const raus = new Map();
   const dateien = [...jsDateien(wurzel), ...jsxDateien(wurzel)];
   const texte = dateien.map((f) => [f, readFileSync(f, "utf8")]);
+  // 13.10.2026 (Wortlaut 541, sur une trouvaille de la session S2) — UNE
+  // ABSENCE CONCLUE D'UN NOM EST FAUSSE DÈS QU'IL Y A UN ALIAS.
+  //
+  // `registerRepository` ÉTALE deux magasins entiers
+  // (`src/modules/datencenter/registerRepository.js:560-562` :
+  // `{ ...dokumentregisterRepository, ...dokumentregisterZeigerRepository }`).
+  // Les appelants écrivent donc `registerRepository.zeigerSetzen(`, et une
+  // recherche sur le nom RÉEL de la porte ne trouve rien : mesuré, 2 appelants
+  // sous l'alias et AUCUN sous le vrai nom, pour 12 portes du registre. La
+  // tolérance W0 d'une porte déclarée sans garde exige un appelant réel : sans
+  // l'alias, elle la lui refuse pour une absence qui n'existe pas. C'est la
+  // leçon de la maison sur les gardes derrière un alias, appliquée à une
+  // RECHERCHE : ce que mon crible conclut d'un nom, il le conclut faux sur
+  // tout module aliasé.
+  const aliasVon = new Map();
+  for (const [f, text] of texte) {
+    if (!f.endsWith(".js")) continue;
+    for (const b of text.matchAll(/export\s+const\s+([A-Za-z_$][\w$]*)\s*=\s*\{([^}]*)\}/g)) {
+      for (const sp of b[2].matchAll(/\.\.\.\s*([A-Za-z_$][\w$]*(?:Repository|Tor))\b/g)) {
+        if (!aliasVon.has(sp[1])) aliasVon.set(sp[1], new Set());
+        aliasVon.get(sp[1]).add(b[1]);
+      }
+    }
+  }
+  // La carte inverse : l'alias écrit par l'appelant rend les noms RÉELS.
+  const echteNamen = new Map();
+  for (const [echt, alias] of aliasVon) for (const a of alias) {
+    if (!echteNamen.has(a)) echteNamen.set(a, new Set());
+    echteNamen.get(a).add(echt);
+  }
   const magasine = new Set();
   for (const [f, text] of texte) {
     if (!f.endsWith(".js")) continue;
@@ -1454,9 +1484,13 @@ export function ruferVon(wurzel = SRC) {
     if (andere) treffer.push(...text.matchAll(andere));
     for (const m of treffer) {
       if (new RegExp("export\\s+const\\s+" + regexSicher(m[1]) + "\\s*=").test(text)) continue;
-      const cle = m[1] + "." + m[2];
-      if (!raus.has(cle)) raus.set(cle, new Set());
-      raus.get(cle).add(relSrc(f));
+      // L'appel est compté sous le nom ÉCRIT, et sous les noms RÉELS que cet
+      // objet étale : l'appelant d'un alias est l'appelant de la porte.
+      for (const nom of [m[1], ...(echteNamen.get(m[1]) || [])]) {
+        const cle = nom + "." + m[2];
+        if (!raus.has(cle)) raus.set(cle, new Set());
+        raus.get(cle).add(relSrc(f));
+      }
     }
   }
   return raus;
