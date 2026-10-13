@@ -39,7 +39,7 @@ import { tagesplan, vorgaengerOffen } from "./tagesplan.mjs";
 import { uhrQuelle, versatzFuer, uhrSetzen, PRAESENZ_QUELLE, PRAESENZ_TAKT_MS } from "./uhr.mjs";
 import { KontextPool, stateDir, statePfad, stateBefund, stateSchreiben, kontenFilter, kontoFuerLeser, kontoPruefen, originVon } from "./konten.mjs";
 import { ursacheBenennen, klasseVon } from "./ursache.mjs";
-import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen } from "./beweis.mjs";
+import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen, herkunftBlock } from "./beweis.mjs";
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
@@ -70,6 +70,7 @@ export class Spieler {
     kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null, lesenOffen = false,
   }) {
     this.katalog = katalog;                 // Map<familie, gabarit> ; null = aucun catalogue
+    this.paket = null;                      // l'identité du paquet SERVI, posée par le lanceur (serviertePruefen)
     this.basis = basis;
     this.trocken = trocken;
     this.lesenOffen = trocken && lesenOffen; // le mode non scellé, et seulement à blanc
@@ -393,7 +394,10 @@ export class Spieler {
             : { ok: null, sel: null, grund: "lecture d'absence sans témoin : rien à prouver à blanc" })
           : await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs }))
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
-      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}) };
+      // `was` NOMME LA VALEUR ATTENDUE QUE CE LECTEUR MESURE, et c'est le
+      // Drehbuch qui le déclare : sans lui, la lecture ne peut pas être
+      // chiffrée dans `werte` et le comparateur ne la voit pas (beweis.mjs).
+      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, was: leser.was === undefined ? null : leser.was, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}) };
       if (absence) {
         // LA RAISON EST DÉJÀ NOMMÉE par `ohnePruefen`, et elle dit laquelle
         // des deux choses a manqué : le témoin, ou l'absence elle-même.
@@ -628,12 +632,16 @@ export async function tagSpielen({ tag, spieler, drehbuch = DREHBUCH_DIR, filter
   const statusParId = fortsetzen ? statusLesen(datei) : new Map();
   const heuteIds = new Set(plan.map((g) => g.id));
   const zaehler = {};
+  const herkunft = herkunftBlock({ paket: spieler.paket || null, maschine: spieler.maschine || null });
   const takt = setInterval(() => { spieler.praesenz().catch(() => {}); }, PRAESENZ_TAKT_MS);
   try {
     for (const g of plan.filter(filter)) {
       if (fortsetzen && statusParId.get(g.id) === (spieler.trocken ? "ANKER_OK" : "PASS")) { zaehler.schon = (zaehler.schon || 0) + 1; continue; }
       const r = await spieler.geste(g, { statusParId, heuteIds });
-      const zeile = beweisZeile(g, r);
+      // D'OÙ VIENT CETTE PREUVE : calculé UNE fois pour le jour (la tête, la
+      // propreté de l'arbre, l'empreinte de l'exécuteur, le paquet servi), et
+      // posé sur chaque ligne, parce qu'une ligne se lit seule.
+      const zeile = beweisZeile(g, { ...r, herkunft: { ...herkunft, zeit: new Date().toISOString() } });
       schreiben(datei, zeile, { trocken: spieler.trocken });
       statusParId.set(g.id, r.statut);
       zaehler[r.statut] = (zaehler[r.statut] || 0) + 1;
@@ -738,6 +746,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       ...startOpts, args: kArgs, locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1440, height: 900 },
     }),
   });
+  // L'IDENTITÉ DU PAQUET SERVI, POSÉE SUR LE JOUEUR, pour que chaque ligne de
+  // preuve dise QUELLE app elle a lue. Sur un dist, l'identité est le NOM du
+  // morceau d'entrée et le sha256 de son contenu TEL QU'IL EST SERVI : les
+  // littéraux ne prouvent que la lignée (doctrine P5, sections A à G).
+  spieler.paket = {
+    eintritt: marke.eintritt || null,          // le NOM du morceau d'entrée, qui EST l'identité du paquet
+    sha256Servi: marke.erhalten || null,       // son sha256 tel qu'il a été SERVI
+    sha256Manifeste: marke.erwartet || null,   // et celui que le manifeste annonce
+    basis, baum: baum || null, grund: marke.grund || null,
+  };
   const modus = trocken
     ? (lesenOffen
       ? "À BLANC, NON SCELLÉ (--lesen-durchlassen : les lectures de la base repassent ; aucune écriture)"
