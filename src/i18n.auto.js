@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Schichten bestätigen · Verfügbarkeit · Anträge — als Mitarbeiter": "Confirmer les Schichten · Disponibilité · Demandes — en tant que collaborateur",
+    "Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft — über „Profil wechseln“ öffnest du deine eigenen Schichten.": "Ton compte est aussi relié à ta fiche de collaborateur — « Changer de profil » ouvre tes propres Schichten.",
+    "Dein Konto hat auch ein Dispositions-Profil.": "Ton compte a aussi un profil de dispatching.",
     "Neue Benachrichtigung": "Nouvelle notification",
     "neue Benachrichtigungen": "nouvelles notifications",
     "Echtzeit-Kanal": "Canal temps réel",
@@ -13615,6 +13618,9 @@ export default {
     "(der Beweis nennt es nicht)": "(la preuve ne le dit pas)",
   },
   "en": {
+    "Schichten bestätigen · Verfügbarkeit · Anträge — als Mitarbeiter": "Confirm shifts · Availability · Requests — as an employee",
+    "Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft — über „Profil wechseln“ öffnest du deine eigenen Schichten.": "Your account is also linked to your employee record — “Switch profile” opens your own shifts.",
+    "Dein Konto hat auch ein Dispositions-Profil.": "Your account also has a dispatch profile.",
     "Neue Benachrichtigung": "New notification",
     "neue Benachrichtigungen": "new notifications",
     "Echtzeit-Kanal": "Real-time channel",
@@ -27208,6 +27214,9 @@ export default {
     "(der Beweis nennt es nicht)": "(the evidence does not say)",
   },
   "tr": {
+    "Schichten bestätigen · Verfügbarkeit · Anträge — als Mitarbeiter": "Vardiyaları onayla · Müsaitlik · Talepler — çalışan olarak",
+    "Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft — über „Profil wechseln“ öffnest du deine eigenen Schichten.": "Hesabın çalışan kaydınla da bağlı — „Profil değiştir“ ile kendi vardiyalarını açarsın.",
+    "Dein Konto hat auch ein Dispositions-Profil.": "Hesabının bir de sevkiyat profili var.",
     "Neue Benachrichtigung": "Yeni bildirim",
     "neue Benachrichtigungen": "yeni bildirim",
     "Echtzeit-Kanal": "Gerçek zamanlı kanal",
@@ -40801,6 +40810,9 @@ export default {
     "(der Beweis nennt es nicht)": "(kanıt bunu söylemiyor)",
   },
   "pl": {
+    "Schichten bestätigen · Verfügbarkeit · Anträge — als Mitarbeiter": "Potwierdzanie zmian · Dostępność · Wnioski — jako pracownik",
+    "Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft — über „Profil wechseln“ öffnest du deine eigenen Schichten.": "Twoje konto jest też powiązane z Twoją kartoteką pracownika — „Zmień profil” otwiera Twoje własne zmiany.",
+    "Dein Konto hat auch ein Dispositions-Profil.": "Twoje konto ma też profil dyspozycji.",
     "Neue Benachrichtigung": "Nowe powiadomienie",
     "neue Benachrichtigungen": "nowe powiadomienia",
     "Echtzeit-Kanal": "Kanał czasu rzeczywistego",
@@ -54400,6 +54412,9 @@ export default {
     "(der Beweis nennt es nicht)": "(dowód tego nie podaje)",
   },
   "ro": {
+    "Schichten bestätigen · Verfügbarkeit · Anträge — als Mitarbeiter": "Confirmă turele · Disponibilitate · Cereri — ca angajat",
+    "Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft — über „Profil wechseln“ öffnest du deine eigenen Schichten.": "Contul tău este legat și de fișa ta de angajat — „Schimbă profilul” îți deschide propriile ture.",
+    "Dein Konto hat auch ein Dispositions-Profil.": "Contul tău are și un profil de dispecerat.",
     "Neue Benachrichtigung": "Notificare nouă",
     "neue Benachrichtigungen": "notificări noi",
     "Echtzeit-Kanal": "Canal în timp real",

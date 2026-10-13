@@ -129,6 +129,55 @@ export function maStartZiel({ role = "", mitarbeiterId = null, email = "", mitar
   if (kleinTrim(role) !== "mitarbeiter") return { ziel: "rolle_unbekannt", name: null };
   // `null` = pas encore chargé. Une liste VIDE, elle, est une réponse.
   if (!Array.isArray(mitarbeiter)) return { ziel: "warten", name: null };
+  const akte = eigeneAkte({ mitarbeiterId, email, mitarbeiter });
+  if (akte) return { ziel: "ma", name: akte.name };
+  return { ziel: "keine_akte", name: null };
+}
+
+// ------------------------------------------------------------
+//  13.10.2026 · LA DOUBLE CASQUETTE — UN COMPTE DISPOSITION QUI EST AUSSI UN
+//  SALARIÉ.
+//
+//  LE FAIT, rapporté par Wilfrid le 13.10 (Dimitri, Nya, Arthur) : une personne
+//  qui travaille à la Disposition ET sur les chantiers n'a qu'UN compte (Auth
+//  refuse deux comptes sur un même e-mail, admin-accounts l.287), et ce compte
+//  n'avait qu'UN monde. `role=disposition` : la coquille dispo, où sa propre
+//  fiche ne se regarde qu'en vue EMPRUNTÉE (`viewAs`, lecture seule — « n'écrit
+//  rien ») : ni Schicht à confirmer, ni premier login, ni Verfügbarkeit.
+//  `role=mitarbeiter` : sa vue salarié, et son profil dispo ignoré. Aucun des
+//  deux ne se corrigeait sans un second compte que le serveur refuse.
+//
+//  LA RÈGLE, lisible sans DOM : un compte Disposition RELIÉ à une fiche —
+//  par `mitarbeiter_id`, sinon par e-mail, la correspondance de `maStartZiel`
+//  et de l'écran Konten (`accOf`), UNE copie (`eigeneAkte`) — reçoit une
+//  entrée de plus sur l'écran « Profil wählen » et sous « Profil wechseln » :
+//  SA vue salarié, en écriture, comme s'il s'était connecté en Mitarbeiter.
+//  Rien ne change côté serveur : les droits restent ceux du compte, et ceux
+//  d'un profil Disposition couvrent ce que la vue salarié écrit (le refus
+//  `mitarbeiter.write` du chemin des fiches est absorbé depuis le 13.10,
+//  lohnsaetze.js `fichenZuerst`).
+//
+//  CE QUI N'EST PAS OUVERT : le compte `mitarbeiter` qui porterait des
+//  `droles`. Ses droits serveur (RLS) sont ceux d'un salarié ; une coquille
+//  dispo dont chaque écriture serait refusée serait un mensonge de plus.
+//
+//  ET UN REPLI DE MOINS : un compte Disposition sans profil reconnu
+//  (`[KEIN_PROFIL]`, 0 vue) mais relié à une fiche n'atterrit plus dans la
+//  coquille vide — il entre dans sa vue salarié. Il y a au moins un monde
+//  qui est le sien.
+// ------------------------------------------------------------
+/** La clé de l'entrée « ma vue salarié » sur l'écran de choix et dans le
+ *  choix mémorisé de l'onglet. PAS un profil de la matrice (`istProfil`
+ *  reste faux, `ansichtenVon` rend []) : un monde, pas un métier. */
+export const EIGENE_AKTE = "eigene_akte";
+
+/** La fiche rattachée à un compte — par `mitarbeiter_id`, sinon par e-mail
+ *  (casse et espaces indifférentes). `null` tant que les fiches ne sont pas
+ *  chargées, ou qu'aucune ne répond. Aucune identité n'est inventée : une
+ *  fiche sans nom n'est pas une fiche.
+ *  @returns {{id:string, name:string}|null} */
+export function eigeneAkte({ mitarbeiterId = null, email = "", mitarbeiter = null } = {}) {
+  if (!Array.isArray(mitarbeiter)) return null;
   const id = String(mitarbeiterId == null ? "" : mitarbeiterId).trim();
   const em = kleinTrim(email);
   const treffer =
@@ -136,8 +185,30 @@ export function maStartZiel({ role = "", mitarbeiterId = null, email = "", mitar
     (em && mitarbeiter.find((x) => x && kleinTrim(x.email) === em)) ||
     null;
   const name = treffer && String(treffer.name || "").trim();
-  if (name) return { ziel: "ma", name };
-  return { ziel: "keine_akte", name: null };
+  return name ? { id: String(treffer.id), name } : null;
+}
+
+/** Où ENTRE un compte Disposition, à partir des seuls faits établis.
+ *  `droleList` = `droleListe(account)` (jamais vide : `[keinProfil]` sans
+ *  profil connu) ; `akte` = `eigeneAkte(...)` ; `gemerkt` = le choix mémorisé
+ *  de l'onglet ; `kontoDrole` = `account.drole`.
+ *
+ *  Pour un compte SANS fiche, c'est mot pour mot l'ancienne règle du routeur
+ *  (03.09.2026, « les deux replis master s'en vont ») :
+ *    · choix mémorisé valable → ce profil ;
+ *    · plusieurs profils → l'écran de choix ;
+ *    · sinon `account.drole` s'il est dans la liste, sinon le premier, sinon
+ *      `keinProfil` (0 vue).
+ *  Avec une fiche, elle compte comme un monde de plus.
+ *  @returns {{ziel:"wahl"}|{ziel:"dispo",drole:string}|{ziel:"ma",name:string}} */
+export function profilEinstieg({ droleList = [], akte = null, gemerkt = null, kontoDrole = null, keinProfil = "kein_profil" } = {}) {
+  const liste = (Array.isArray(droleList) ? droleList : []).filter((d) => d && d !== keinProfil);
+  if (gemerkt === EIGENE_AKTE && akte) return { ziel: "ma", name: akte.name };
+  if (gemerkt && liste.includes(gemerkt)) return { ziel: "dispo", drole: gemerkt };
+  if (liste.length + (akte ? 1 : 0) > 1) return { ziel: "wahl" };
+  if (akte && !liste.length) return { ziel: "ma", name: akte.name };
+  const start = liste.includes(kontoDrole) ? kontoDrole : (liste[0] || keinProfil);
+  return { ziel: "dispo", drole: start };
 }
 
 /** Ce que l'écran doit montrer, à partir du SEUL fait établi.

@@ -76,8 +76,11 @@ export function harnischKonto(suche, istEntwicklung) {
   try { p = new URLSearchParams(suche || ""); } catch { return null; }
   const wahl = p.get("dev") || p.get("demo");
   if (wahl === "dispo")
+    // 13.10.2026 — la double casquette (Dimitri, Nya, Arthur) : `mid` relie
+    // aussi le compte de recette Disposition à une fiche, pour jouer la tuile
+    // « ma fiche » de « Profil wählen » sans compte réel. Absent = comme avant.
     return { role: "disposition", drole: "master", droles: HARNISCH_PROFILE,
-      email: "master@josan.local", __devDemo: true };
+      email: "master@josan.local", mitarbeiter_id: p.get("mid") || null, __devDemo: true };
   if (wahl === "ma")
     return { role: "mitarbeiter", mitarbeiter_id: p.get("mid") || "", __devDemo: true };
   return null;

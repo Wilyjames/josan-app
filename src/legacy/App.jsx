@@ -312,7 +312,7 @@ import { tagesSpanne } from "../lib/spanne.js";
 // disait « Noch keine Rollen-Zugänge. » : le statut HTTP est le fait, il vit là.
 import { adminAntwortFehler } from "../lib/kontenFehler.js";
 // S26 (04.09.2026) : « Lädt … » n'est plus le repli d'une fiche introuvable.
-import { maStartZiel } from "../lib/profil-laden.js";
+import { maStartZiel, eigeneAkte, profilEinstieg, EIGENE_AKTE } from "../lib/profil-laden.js";
 import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js";
 import { FUNKTIONEN, FUNKTIONS_KATALOG, EINGEBAUTE_CODES, funktionAnzeige, funktionKurz, funktionsLabel, funktionsCode, funktionsKuerzel, DOPPELFUNKTIONEN_STANDARD, eigeneFunktionPruefen, setEigeneFunktionen, STATUS, statusLabel, einsaetzeImZeitraum, MAT_STATUS, packWeek, unpackWeek, emptyBlock, weekEinsaetze, blockDays, problemSchichten, computeWeek, allEinsaetze, weekIndexForDate, sakraOf, buildAbsences, isAbsent, teamHatSakra, nextShifts, buildICS, weekAuslastung, auslastungStufe, ruheVerstoesse, geplanteSchicht, AUSLASTUNG_SEUIL_H, noteStufe, aktiveBaustellenNamen, istLetzteSchicht, tagHatDaten, tagAmBoard, setDurchfuehrung, setBestaetigungsTor,
   // F1 et update 15 (28.09.2026, clauses 219/220) — l'identité d'une Schicht et
@@ -1229,14 +1229,37 @@ export default function App({account,onSignOut}={}){
   // Revenir à la page de choix (depuis Mein Konto) — efface le choix mémorisé.
   const zurProfilwahl=()=>{try{sessionStorage.removeItem(droleKey);}catch{}
     setViewAsMa(null);setSession(null);setScreen("profilwahl");};
+  // 13.10.2026 — LA DOUBLE CASQUETTE (la règle : lib/profil-laden.js,
+  // `eigeneAkte` / `profilEinstieg`). La fiche que ce compte Disposition porte
+  // AUSSI, par `mitarbeiter_id` sinon par e-mail — Dimitri, Nya, Arthur.
+  // `null` tant que les fiches ne sont pas là, ou qu'aucune ne répond.
+  const eigeneFiche=useMemo(()=>account&&account.role==="disposition"
+    ?eigeneAkte({mitarbeiterId:account.mitarbeiter_id,email:account.email,
+      mitarbeiter:data?(data.stammdaten?.mitarbeiter||[]):null})
+    :null,[account,data]);
+  // Choisit SA fiche → entre dans sa vue salarié, EN ÉCRITURE (pas la vue
+  // empruntée `viewAsMa`, qui n'écrit rien), et le mémorise pour l'onglet.
+  const chooseEigeneAkte=()=>{if(!eigeneFiche)return;
+    try{sessionStorage.setItem(droleKey,EIGENE_AKTE);}catch{}
+    setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");};
   useEffect(()=>{
     if(routedRef.current||!account)return; // router UNE seule fois (sinon écrase les bascules démo)
     if(account.role==="disposition"){
     let rem=null;try{rem=sessionStorage.getItem(droleKey);}catch{}
-      // Plusieurs profils + aucun choix mémorisé → page de choix du profil.
-      if(droleList.length>1&&!(rem&&droleList.includes(rem))){
-        setScreen("profilwahl");routedRef.current=true;return;
-      }
+      // 13.10.2026 — LA DOUBLE CASQUETTE. Un compte Disposition qui porte
+      // aussi une fiche a DEUX mondes. La règle d'entrée vit dans
+      // lib/profil-laden.js (`profilEinstieg`), lisible sans DOM, et garde
+      // mot pour mot l'ancienne règle pour un compte sans fiche. Comme le
+      // routeur Mitarbeiter juste en dessous, on attend les fiches avant de
+      // trancher : sans elles on ne sait pas si ce compte est aussi un
+      // salarié — et la coquille dispo ne se dessine de toute façon pas sans
+      // `data` (l.~3261). L'effet repasse quand `data` arrive.
+      if(!data)return;
+      const ein=profilEinstieg({droleList,akte:eigeneFiche,gemerkt:rem,kontoDrole:account.drole,keinProfil:KEIN_PROFIL});
+      // Plusieurs mondes + aucun choix mémorisé → page de choix du profil.
+      if(ein.ziel==="wahl"){setScreen("profilwahl");routedRef.current=true;return;}
+      // Sa propre fiche (choix mémorisé, ou seul monde qui soit le sien).
+      if(ein.ziel==="ma"){setViewAsMa(null);setSession({role:"ma",name:ein.name});setScreen("ma");routedRef.current=true;return;}
       // 03.09.2026 — WILFRID TRANCHE (renvoi (a) de la vague 3) : LES DEUX
       // REPLIS « master » S'EN VONT. `droleListe` ne rend JAMAIS une liste
       // vide — elle rend `[KEIN_PROFIL]` quand le compte ne porte aucun
@@ -1248,10 +1271,8 @@ export default function App({account,onSignOut}={}){
       // d'entrée gardait la vieille règle. Mesure : `startAnsicht(KEIN_PROFIL)`
       // rend "konto", `ansichtenVon(KEIN_PROFIL)` rend [] — 0 vue, contre les
       // 60 du Master.
-      let start=account.drole||droleList[0]||KEIN_PROFIL;
-      if(rem&&droleList.includes(rem))start=rem;
-      if(!droleList.includes(start))start=droleList[0]||KEIN_PROFIL;
-      setSession({role:"dispo",drole:start});
+      //  (Le calcul de `start` est celui de `profilEinstieg`, ligne pour ligne.)
+      setSession({role:"dispo",drole:ein.drole});
       setScreen("dispo");routedRef.current=true;
     }else if(account.role==="mitarbeiter"){
       // 05.09.2026 · S26 — MÊME RÈGLE QUE L'ÉCRAN DE REPLI (`maOhneAkte`,
@@ -3252,14 +3273,15 @@ export default function App({account,onSignOut}={}){
         if(!m||pin!==(m.pin||"0000"))return false;setSession({role:"ma",name});setScreen("ma");return true;}}/>}
     {screen==="dispo"&&viewAsMa&&data&&<MA {...shared} name={viewAsMa} viewAs
       onHome={()=>setViewAsMa(null)}/>}
-    {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList} onPick={chooseDrole}
+    {screen==="profilwahl"&&<ProfilWahl account={account} droleList={droleList.filter(d=>d!==KEIN_PROFIL)} onPick={chooseDrole}
+      eigeneAkte={eigeneFiche} onPickAkte={chooseEigeneAkte}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a), même famille que l.~470) :
         le TROISIÈME repli « master » de la porte d'entrée. Sans session, cet
         écran servait le trousseau de l'Administrator ; il sert désormais
         KEIN_PROFIL — 0 vue, l'écran « Mein Konto » et KEIN_PROFIL_TEXT. */}
     {screen==="dispo"&&!viewAsMa&&data&&<Dispo {...shared} drole={session?.drole||KEIN_PROFIL} account={account}
-      droleList={droleList} onProfilwahl={droleList.length>1?zurProfilwahl:null}
+      droleList={droleList} onProfilwahl={(droleList.length>1||eigeneFiche)?zurProfilwahl:null} eigeneAkte={eigeneFiche}
       dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dpEintragRef={dpEintragRef}
       dispoMsgs={dispoMsgs} setDispoMsgs={setDispoMsgs} showroom={showroom} setShowroom={setShowroom}
       updateWeek={updateWeek} addWeek={addWeek} copyWeek={copyWeek}
@@ -3267,7 +3289,8 @@ export default function App({account,onSignOut}={}){
       onViewAsMa={setViewAsMa}
       onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
     {screen==="ma"&&data&&<MA {...shared} name={session.name}
-      onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}/>}
+      onHome={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);}}}
+      onProfilwahl={(account&&account.role==="disposition"&&eigeneFiche)?zurProfilwahl:null}/>}
     <input ref={fileRef} type="file" accept=".xlsx" style={{display:"none"}}
       onChange={(e)=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value="";}}/>
     {/* 06.09.2026 · S98 — UN REPÈRE, PAS UNE DEVINETTE. Les sondes lisaient
@@ -3508,7 +3531,7 @@ function pwGruppiere(liste) {
   return out;
 }
 
-function ProfilWahl({droleList,onPick,onHome}){
+function ProfilWahl({droleList,onPick,onHome,eigeneAkte:akte=null,onPickAkte=null}){
   const gruppen=pwGruppiere(droleList||[]);
   let n=0;
   return(<div className="pw-root"><style>{css}</style>
@@ -3537,6 +3560,21 @@ function ProfilWahl({droleList,onPick,onHome}){
                 </button>))}
             </div>
           </section>))}
+        {/* 13.10.2026 — LA DOUBLE CASQUETTE : la fiche que ce compte porte
+            aussi. Pas un métier de la matrice : un monde, le sien, en écriture
+            (lib/profil-laden.js, `EIGENE_AKTE`). */}
+        {akte&&<section className="pw-fam" data-anker="pw-eigene-akte">
+            <div className="pw-fam-h"><span>{tt("Mitarbeiter")}</span></div>
+            <div className="pw-grid">
+              <button className="pw-tile" data-anker="pw-eigene-akte-tile" style={{animationDelay:((n++)*42)+"ms"}} onClick={()=>onPickAkte&&onPickAkte()}>
+                <span className="pw-ic">👷</span>
+                <span className="pw-txt">
+                  <span className="pw-role">{akte.name}</span>
+                  <span className="pw-desc">{tt("Schichten bestätigen · Verfügbarkeit · Anträge — als Mitarbeiter")}</span>
+                </span>
+              </button>
+            </div>
+          </section>}
       </div>
       <button className="pw-out" onClick={onHome}>{I.logout}<span>{tt("Abmelden")}</span></button>
     </div>
@@ -6097,7 +6135,7 @@ function Dispo(props){
         {view==="konto"&&<KontoView account={props.account} drole={drole} data={data} toast={props.toast} demoOn={props.demoOn}
           ui={props.ui} setUiStandard={props.setUiStandard}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
-          droleList={props.droleList} onProfilwahl={props.onProfilwahl}/>}
+          droleList={props.droleList} onProfilwahl={props.onProfilwahl} eigeneAkte={props.eigeneAkte||null}/>}
         {view==="showroom"&&<ShowroomView account={props.account} drole={drole} toast={props.toast} demoOn={props.demoOn}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} setDispoMsgs={props.setDispoMsgs}
@@ -17438,9 +17476,11 @@ function meldeZugangEntzug(kontoId,name,wer,art){
 // Ein Bereich wie das „Profil" beim Mitarbeiter. Jeder sieht seinen Zugang;
 // Master/Chefin vergeben & ändern hier die Rollen des Dispositions-Teams.
 // ================================================================
-function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl,ui,setUiStandard}){
+function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfiles,droleList,onProfilwahl,ui,setUiStandard,eigeneAkte=null}){
   const isAdmin=istAdmin(drole);
-  const mehrProfile=(droleList||[]).length>1&&typeof onProfilwahl==="function";
+  const mehrDispo=(droleList||[]).length>1&&typeof onProfilwahl==="function";
+  // 13.10.2026 — la double casquette : une fiche rattachée est un monde de plus.
+  const mehrProfile=mehrDispo||(!!eigeneAkte&&typeof onProfilwahl==="function");
   const sd=data?.stammdaten;
   const[pwOpen,setPwOpen]=useState(false);
   // Infos perso de l'accès connecté (nom, tél, anniversaire, photo) — partagées au sein de la Dispo
@@ -17686,7 +17726,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             <button className="btn-prim" style={{width:"auto"}} onClick={saveInfo}>{tt("Speichern")}</button>
             <button className="btn-ghost" style={{width:"auto"}} onClick={openPw}>🔑 {tt("Passwort ändern")}</button>
             {mehrProfile&&<button className="btn-ghost" style={{width:"auto"}} onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button>}</div>
-          {mehrProfile&&<div className="hint" style={{marginTop:2}}>{tt("Dein Konto hat mehrere Profile")}: {droleList.map(d=>tt(DROLE_LABEL[d]||d)).join(" · ")}.</div>}
+          {mehrDispo&&<div className="hint" style={{marginTop:2}}>{tt("Dein Konto hat mehrere Profile")}: {droleList.map(d=>tt(DROLE_LABEL[d]||d)).join(" · ")}.</div>}
+          {eigeneAkte&&typeof onProfilwahl==="function"&&<div className="hint" style={{marginTop:2}} data-anker="konto-eigene-akte">👷 {eigeneAkte.name} — {tt("Dein Konto ist auch mit deiner Mitarbeiter-Akte verknüpft — über „Profil wechseln“ öffnest du deine eigenen Schichten.")}</div>}
         </div>
       </div>
     </Sec>
@@ -19233,7 +19274,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // 29.09.2026 · Z4 (clause 226) — le constat et la promesse descendent
   // jusqu au telephone : la vue sakra de la Zeiterfassung recompose son
   // Zeitbefund depuis QUATRE magasins, pas deux. null = pas encore lu.
-  durchfuehrung=null,conf2=null}){
+  durchfuehrung=null,conf2=null,
+  // 13.10.2026 — la double casquette : retour à l'écran de choix du profil
+  // depuis sa vue salarié (null pour un vrai compte Mitarbeiter).
+  onProfilwahl=null}){
   // 30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE DEVIENT
   // L'ACCUEIL DU JOUR. L'onglet « Plan » ne disparaît pas et ne change pas de
   // nom (menus sacrés, n°60) : il reste à sa place, juste à côté. Ce qui
@@ -19747,7 +19791,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {tab==="material"&&<MaterialMaBereich maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek} nurLesen={nurLesen}/>}
       {tab==="profil"&&<MaProfil me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
-      ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus}/>}
+      ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus} onProfilwahl={onProfilwahl}/>}
       {/* Wortlaut 23.07 : Mein Fahrzeug (Übernahme/Rückgabe par QR + Panne melden).
           Rendu hors condition de tab pour que le SCAN ouvre le protocole partout. */}
       <MaFahrzeugPanel me={me} toast={toast} sichtbar={tab==="profil"}
@@ -21236,7 +21280,7 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
 }
 
 // ---------- MA · PROFIL (Foto · Lohnabrechnungen · PIN) ----------
-function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,nurLesen=false}){
+function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVerf,antraege,viewAs,ui:uiRoh,setUi,setUiWieImHaus,onProfilwahl=null,nurLesen=false}){
   // 24.09.2026 : les reglages d'affichage vivent ici. Sans valeur par defaut
   // dans la signature (n303 lit que le drapeau y est le DERNIER parametre) ;
   // un appelant qui oublierait `ui` ne ferait pas tomber le Profil.
@@ -21532,6 +21576,9 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     {!viewAs&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="ma-profil.benachrichtigungen"
       sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")}>
       <PushOptIn toast={toast}/></Sec>}
+    {!viewAs&&typeof onProfilwahl==="function"&&<Sec n="🔀" t={tt("Profil wechseln")} anker="ma-profil.profilwahl"
+      sub={tt("Dein Konto hat auch ein Dispositions-Profil.")}>
+      <button className="btn-ghost" style={{width:"auto"}} data-anker="ma-profilwahl" onClick={onProfilwahl}>🔀 {tt("Profil wechseln")}</button></Sec>}
     {!viewAs&&<Sec n="✱" t={tt("Passwort ändern")}>
       <label className="lbl">{tt("Neues Passwort")}<input className="inp" type={showP?"text":"password"} value={p1} onChange={e=>setP1(e.target.value)} autoComplete="new-password"/></label>
       <label className="lbl">{tt("Wiederholen")}<input className="inp" type={showP?"text":"password"} value={p2} onChange={e=>setP2(e.target.value)} autoComplete="new-password"/></label>
