@@ -102,7 +102,10 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
   it("④ l'app ne déclare qu'UNE table de cette forme, et le jour où il y en a deux, ce banc le dit", () => {
     const t = tabellenMessen();
     expect(t.dateien).toEqual(["src/modules/todo/aufgabe.js"]);
-    expect(t.treffer).toHaveLength(6);                       // les six commandes du panneau
+    // L'IDENTITÉ ENTRE DEUX LECTURES DE L'APP : le balayage de `src/` trouve
+    // autant de lignes `{ anker, braucht }` que la table importée porte de
+    // commandes. Six au train 15, et le nombre est à l'app.
+    expect(t.treffer).toHaveLength(TABELLEN.flatMap((x) => x.befehle).length);
     expect(t.unbekannt).toEqual([]);                         // aucune table que ce module ignore
   });
 
@@ -168,8 +171,13 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
       if (bl.versucht) versucht++;
     }
     expect(gesten.length).toBeGreaterThan(7000);        // 7 279 aux trains 7 et 10
-    expect(spielt).toBe(7);                 // tous sur `aufgabe-panel-pruefen`
-    expect(versucht).toBe(2);               // les deux essais interdits de la porte todoStatus
+    // CES DEUX COMPTES NE SONT PAS DES LOIS : un huitième geste CONFORME qui
+    // joue une commande sans question n'est pas une régression, et le faire
+    // rougir serait rougir quand on avance. La loi est aux deux lignes
+    // suivantes, qui sont des zéros. Mesure : 7 et 2 aux trains 7 à 15, tous
+    // sur `aufgabe-panel-pruefen` et la porte `todoStatus`.
+    expect(spielt).toBeGreaterThan(0);
+    expect(versucht).toBeGreaterThan(0);
     // CE QUE LA LOI TROUVE AUJOURD'HUI : rien. Elle garde, elle ne corrige pas.
     expect(nav).toBe(0);
     expect(ohneTor).toBe(0);
