@@ -1544,3 +1544,55 @@ Un état annoncé se vérifie avant d'être inscrit. Ici, les deux consignes re�
 **au moment où elles ont été écrites** et dépassées quand je les ai mesurées — c'est la cinquième
 fois cette nuit. Ni l'une ni l'autre n'était fausse : elles étaient datées, et personne ne les
 avait rejouées depuis.
+
+## 38. Quittance 17 — tête `d3e1828ec` (train 35) : **EXIT 0, le socle est vert**
+
+Les trois lois appliquées dans l'ordre avant le départ : **aucun coureur** (liste des processus
+`node .bin/vitest` vide, puis 0 juste avant le lancement) ; **tête par fetch** et non par le hash
+reçu — `981c50234` avait 26 commits derrière lui ; `EXIT_CI=0` et `EXIT_BUILD=0` lus sur la
+commande ; arbre à **0 modif**. Course unique, départ 08:24:30, 935,76 s.
+
+| Mesure | Train 24 (`cb9901ea5`) | Train 35 (`d3e1828ec`) |
+| --- | --- | --- |
+| EXIT | 1 | **0** |
+| Fichiers | 2 rouges, 2253 verts, 3 sautés | **0 rouge, 2259 verts, 3 sautés** (2262) |
+| Essais | 2 rouges, 31 630 verts, 9 sautés | **0 rouge, 31 667 verts, 12 sautés** (31 679) |
+| `src/__tests__/lauf4` | 917 essais, 1 rouge | **954 essais (88 fichiers), 0 rouge, 4 sautés** |
+
+**Aucun fichier rouge, aucun essai rouge.** C'est la deuxième fois que le socle rend EXIT 0 — la
+première était la §15 sur `77c7f4acf` — et cette fois après trente-cinq trains. Pente du
+périmètre : 634, 728, 853, 890, 908, 917, **954**.
+
+### Les deux rouges de la §36 sont fermés, et `gate-sweep` avec eux
+
+`gate-sweep` était rouge **sur six têtes consécutives** et je l'avais appelé un invariant du
+socle. Il est vert ici : la validation de forme et le crible du registre sont arrivés. Et
+`ecran-probe` ③ est fermé par conversion (§37).
+
+### Les trois bancs neufs ont **réellement joué** — aucun vert vide
+
+L'avertissement reçu était juste et méritait une vérification nominative : un banc dont tous les
+essais sautent se lit comme un vert dans un décompte de **fichiers** et comme rien du tout dans
+un décompte d'**essais**. Mesuré, essai par essai :
+
+| Banc neuf | Essais | Verts | Rouges | Sautés |
+| --- | --- | --- | --- | --- |
+| `lauf4/invariant-refus-motif-plein.test.js` (M7) | 3 | **3** | 0 | **0** |
+| `lauf4/imports-pass.test.js` (garde d'imports, M7) | 5 | **5** | 0 | **0** |
+| `lauf4/kontrollen-motif.test.js` (K7) | 5 | 2 | 0 | **3** |
+
+Les deux gardes de M7 ont donc joué pleinement. Le troisième saute trois essais en attente des
+exports `kollisionMotif` et `KOLLISION_GABARIT`, par la forme propre décrite en §37 — et ces
+trois sautés expliquent exactement l'écart du total de la suite, passé de 9 à **12 sautés**.
+
+### Ce que ce vert ne dit pas
+
+- Il porte sur **`d3e1828ec`** et sur rien d'autre. À la fin de la course, le socle avait déjà
+  avancé : le socle était à `24c579ff1`, soit **29 commits** après la tête mesurée. Je ne relance pas.
+- Les **12 essais sautés** ne sont pas des essais verts : trois attendent K4, les neuf autres
+  étaient déjà sautés aux quittances précédentes.
+- Et le vert d'un banc ne garantit pas que le banc **mesure** quelque chose. Les deux gardes
+  neuves ont joué, c'est mesuré ; mais quatre outils ont rendu cette nuit un vert qui ne prouvait
+  rien, dont l'un en ignorant son propre fichier. Un vert se lit avec le nombre d'essais qui ont
+  tourné, jamais seul — c'est la raison pour laquelle je compte fichiers **et** essais depuis la
+  §27.
