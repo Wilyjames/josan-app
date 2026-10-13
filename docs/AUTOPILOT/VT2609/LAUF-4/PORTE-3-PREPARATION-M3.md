@@ -133,3 +133,59 @@ preuve** : une ancre présente à l'arrivée donne un `OUVERTE_A_L_ARRIVEE` qui 
 coque). Les quatre premiers portent un suffixe qui promet du conditionnel
 (`.leer`, `.zeile`) — à vérifier, pas à supposer. Le cinquième est déjà mesuré :
 il est creux.
+
+---
+
+## 4. Les quatre écrans restants où panneau et hôte sont le même fichier
+
+Mesuré dans le code, condition par condition. **Les quatre ancres de preuve
+sont présentes à l'arrivée : aucune ne naît d'un geste.**
+
+| écran | ancre de preuve | la condition, lue dans le code | ce que la passe doit attendre |
+|---|---|---|---|
+| `wochenplan-zelle-zusatz` | `wochenplan.zelle.zusatz.leer` | `{zz.leer ? <span …>}` (`App.jsx:10085`), dans la bande `wochenplan.zelle.zusatz` (`:10083`) d'une **cellule du Kasten** | à l'arrivée, et **seulement quand le Zusatz est VIDE** |
+| `wochenplan-material` | `wochenplan.material.zeile` | `<tr>` de `rows.map` (`:10765`), dans le conteneur `wochenplan.material` rendu **si `rows.length`** (`:10749`) | à l'arrivée, **s'il existe une ligne de matériel ce jour-là** |
+| `stammdaten-kombinationen` | `stammdaten.kombinationen.zeile` | `<tr>` par combinaison (`:18807`) ; le conteneur `stammdaten.kombinationen` (`:18787`) est rendu **sans aucune condition** | à l'arrivée, **s'il existe au moins une combinaison** |
+| `nav-favoriten` | `menue-favoriten` | `{merk.favoriten.length>0 && …}` (`:5246`) — « sans favori, le groupe n'existe pas » | à l'arrivée, **si le profil a au moins un favori** |
+
+### Mais « creuse » ne veut pas dire la même chose que pour le cinquième
+
+La distinction décide du verdict, donc elle compte.
+
+- `datencenter.blicke` était un conteneur **de la coque de l'hôte** (le
+  `role="tablist"` qui *porte* les onglets) : l'accepter aurait prouvé que
+  **l'écran a rendu**, et rien du volet. Preuve vraiment creuse.
+- Ces quatre sont des morceaux **du panneau lui-même**, conditionnés aux
+  **données**. `OUVERTE_A_L_ARRIVEE` y est donc un verdict **vrai** — le panneau
+  est bien monté sans geste, c'est sa nature.
+
+**Le risque est l'inverse de celui du cinquième : une fausse ABSENTE.** Sur un
+monde vide, l'ancre manque, et lire cela comme un défaut serait un faux. C'est
+`PAS_ENCORE_NEE` — ou plus exactement « la base ne porte pas ce qu'il faut
+montrer », la famille des quatre cas « D » qui ne manquent pas d'une voie mais
+d'une base. **Donc : avant de conclure quoi que ce soit sur ces quatre, dire si
+la donnée était là.**
+
+Et `wochenplan-zelle-zusatz` est un cas drôle qu'il faut dire : son ancre
+n'apparaît que si le Zusatz est **vide**. Un monde vide l'aide, au lieu de la
+cacher.
+
+### Une ligne pour K16, et non un écart à constater
+
+`wochenplan-zelle-zusatz` **n'a aucune ancre née d'un geste** : son ancre de
+porte (`wochenplan.zelle.zusatz`) est la bande elle-même, présente à l'arrivée,
+et sa seule ancre de preuve est le texte du cas vide. Il n'y a donc **rien à
+prouver au sens de la porte 3**.
+
+Cela rejoint le constat déjà mesuré — la grille du Kasten n'a **pas d'ancre
+stable par champ** : le `<select>` Funktion n'a aucun `data-anker`, et
+`kasten-uhrzeit`, `k2-gemeldet`, `k2-abgerechnet` se répètent sur chaque ligne
+de toute la semaine. Puisque K16 pose des ancres avec un schéma **JOUR + CHAMP +
+LIGNE**, vérifié avant la pose, **ceci est une ligne de son lot** et non un
+écart à inscrire : l'écran a besoin d'une ancre qui distingue la cellule, et
+c'est exactement ce que ce schéma donne.
+
+*(Relevé borné, à dire comme tel : j'ai balayé `App.jsx` de la ligne 10600 à
+10790 pour voir si la densité du Wochenplan — `uebersicht`, `normal`,
+`detail`, défaut `detail` — conditionne ces bandes. Elle n'y apparaît pas. Je
+n'affirme rien au-delà de cet intervalle.)*
