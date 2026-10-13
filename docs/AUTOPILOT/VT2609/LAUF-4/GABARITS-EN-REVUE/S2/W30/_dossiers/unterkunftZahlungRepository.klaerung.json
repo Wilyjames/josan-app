@@ -1,0 +1,140 @@
+{
+ "tor": "unterkunftZahlungRepository.klaerung",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1420)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "an": 7,
+  "akteur": 7,
+  "grund": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
+   "an": true,
+   "akteur": "Rita Falk",
+   "grund": "Rechnung der Hausverwaltung unklar",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_zahlungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : le statut « In Klärung » d'une échéance, posé ou levé explicitement (unterkunftZahlungRepository.klaerung), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|unterkunft|ohne-g0|unterkunftZahlungRepository.klaerung#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "an",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.klaerung#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "an",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.klaerung#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "an",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.klaerung#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "an",
+    "akteur",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|unterkunft|ohne-r2|unterkunftZahlungRepository.klaerung#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "an",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZahlungRepository.klaerung#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "an",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.klaerung#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "an",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
