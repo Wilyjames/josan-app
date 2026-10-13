@@ -404,8 +404,45 @@ const kollisionWegen = (m, ursache) => {
  *  relue : si elle ne dit plus ce que la page avait lu, quelqu'un l'a changée
  *  entre-temps, et le geste est refusé comme une collision du bloc (la page
  *  se relit, la mutation se rejoue sur le frais). La version relue part avec
- *  la fiche : le serveur ferme la petite fenêtre qui reste. */
+ *  la fiche : le serveur ferme la petite fenêtre qui reste.
+ *
+ *  13.10.2026 · UN REFUS DE DROIT N'EMPORTE PAS LA SAISIE — mesuré en
+ *  PRODUCTION le 13.10 à 19:45, sur le compte d'un salarié : huit fois
+ *  « stammdaten_fichen_lesen: Keine Berechtigung — Mitarbeiter-Stammdaten ».
+ *
+ *  LE FAIT : `mitarbeiter.write` est à QUATRE rôles (Administrator, GF,
+ *  Verwaltung, Teamleiter — 20260718990000 et 20261010130000 ②). NI
+ *  l'Einsatzleiter NI le salarié ne l'ont, et le banc PGlite le dit déjà
+ *  (⑨ : `einsatzleiter` est refusé). Or le salarié écrit `app:stammdaten`
+ *  à chacun de ses gestes (premier login, Startpunkt, Telefon, PSA,
+ *  Verfügbarkeit) et la Disposition y écrit la fiche minimale du planning.
+ *  Depuis la bascule de lecture, chacun de ces gestes passait par ici et
+ *  JETAIT : le salarié restait à l'accueil, la semaine de la Disposition ne
+ *  partait pas, et personne ne recevait ses Schichten.
+ *
+ *  LE TROU ÉTAIT D'UN CÔTÉ SEULEMENT. Le chemin de LECTURE porte la règle
+ *  depuis le premier jour (`fichenOhneRecht`, l.356) ; le chemin d'ÉCRITURE
+ *  ne l'avait pas, et aucun essai ne la lui demandait — le banc client ne
+ *  jouait le refus de droit que sur la lecture. C'est par là que c'est passé.
+ *
+ *  LA RÈGLE EST CELLE DE LA LECTURE, à LA LETTRE : le serveur refuse une
+ *  fois, on ne redemande pas, et LE GESTE CONTINUE. Rien n'est perdu — le
+ *  bloc part juste après, il est ce que les écrans LISENT, et le prochain
+ *  passage d'un profil qui a le droit remet ces fiches dans leurs lignes par
+ *  `fichenAbgleichen`. C'est la réconciliation déjà prévue (« le bloc gagne
+ *  et retourne aux lignes »), pas une seconde règle.
+ *
+ *  SEUL LE REFUS DE DROIT EST ABSORBÉ. Tout autre échec JETTE encore, et
+ *  sans le bloc : un refus de droit ne réussira JAMAIS pour ce profil (le
+ *  chemin des lignes n'est pas le sien), là où une panne, elle, doit garder
+ *  la saisie dans la file (doctrine B, garde-fou ⑧).
+ *
+ *  CE QU'ON NE FAIT PAS : élargir `mitarbeiter.write`. La migration
+ *  20261010140000 dit pourquoi — la PIN et la paie deviendraient lisibles
+ *  par tous les profils qui lisent `mitarbeiter`. Une panne ne se troque pas
+ *  contre une fuite. */
 async function fichenZuerst(basis, neuSd) {
+  if (fichenOhneRecht) return;          // refusé une fois : on ne redemande pas
   const d = stammdatenUnterschied(basis, neuSd);
   const geaendert = d.geaendert.map((z) => String(z.ref));
   const register = neuSd && neuSd.austritte && typeof neuSd.austritte === "object" ? neuSd.austritte : {};
@@ -413,7 +450,12 @@ async function fichenZuerst(basis, neuSd) {
   if (!geaendert.length && !weg.length) return;
   const altFiche = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
   const neuFiche = new Map(((neuSd && neuSd.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
-  const ist = await fichenZeilenLesen([...geaendert, ...weg]);
+  let ist;
+  try { ist = await fichenZeilenLesen([...geaendert, ...weg]); }
+  catch (e) {
+    if (e && e.code === "kein_recht") { fichenOhneRecht = true; return; }
+    throw e;
+  }
   const liste = [];
   for (const ref of geaendert) {
     const neu = neuFiche.get(ref); const alt = altFiche.get(ref); const z = ist.get(ref);
@@ -431,6 +473,7 @@ async function fichenZuerst(basis, neuSd) {
   try { await fichenSchreiben(liste); }
   catch (e) {
     if (e && e.code === "fiche_geaendert") throw kollisionWegen(neuFiche.get(String(e.ref)) || altFiche.get(String(e.ref)), e);
+    if (e && e.code === "kein_recht") { fichenOhneRecht = true; return; }
     throw e;
   }
 }
