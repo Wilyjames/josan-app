@@ -241,9 +241,20 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // recalcul, sans quoi la garde ne garderait plus rien. Mesuré le 13.10 sur
     // le socle 1f287c523, relevé et fichiers du socle : l'identité y est
     // verte, donc cette exemption ne relâche rien là où la chaîne tourne.
-    for (const k of ["summe", "parJour", "parChaine", "sansGeste"]) {
+    // Les champs de DIAGNOSTIC, seuls excusables : les deux dictionnaires que
+    // la coordination a nommés, et leurs compteurs dans `summe`. Le compteur
+    // d'un champ de diagnostic est lui-même du diagnostic ; tout le reste de
+    // `summe` porte la couverture et doit être identique, champ par champ et
+    // non en bloc, pour qu'un écart dise lequel.
+    const DIAGNOSTIC = new Set(["ancresIntrouvables", "portesCiteesInconnues"]);
+    for (const k of ["parJour", "parChaine", "sansGeste"]) {
       expect(JSON.stringify(planGeschrieben[k]) === JSON.stringify(plan[k]),
         `⑨ la table posée et le recalcul diffèrent sur « ${k} », qui porte la couverture : un relevé plus récent n'excuse qu'un écart de diagnostic (quellen, portesCiteesInconnues, ancresIntrouvables). Relancer la chaîne chez le poseur.`).toBe(true);
+    }
+    for (const k of new Set([...Object.keys(planGeschrieben.summe), ...Object.keys(plan.summe)])) {
+      if (DIAGNOSTIC.has(k)) continue;
+      expect(JSON.stringify(planGeschrieben.summe[k]) === JSON.stringify(plan.summe[k]),
+        `⑨ summe.${k} diffère : ${JSON.stringify(planGeschrieben.summe[k])} posé contre ${JSON.stringify(plan.summe[k])} ici, et ce champ porte la couverture. Relancer la chaîne chez le poseur.`).toBe(true);
     }
     // Reste exigible : sa cohérence avec le registre qu'elle accompagne, et
     // l'écart se mesure au lieu de se taire.
