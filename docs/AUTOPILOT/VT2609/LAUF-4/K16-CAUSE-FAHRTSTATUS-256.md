@@ -25,3 +25,14 @@ ET CE N'EST PAS UN DÉFAUT DE L'APP. Le code porte la raison, écrite avant ce l
 ## Ce que je n'ai pas mesuré
 
 Je n'ai pas vérifié les 256 lignes une par une : j'ai établi la cause sur la porte, qui est commune aux 256 par construction (une seule porte, un seul chemin d'écriture). Si une seule de ces lignes passait par un autre chemin, cette cause ne la couvrirait pas, et il me manque une mesure ligne à ligne pour l'exclure.
+
+## « GESTE SANS PORTE » n'est pas « PORTE SANS ÉCRAN », et c'est mesuré
+
+Mes deux relevés de ce jour nomment deux natures qu'il serait facile de confondre, puisqu'elles produisent le même zéro. La mesure les sépare, en interrogeant le registre sur les portes elles-mêmes :
+
+| nature | la porte est-elle au registre ? | mesuré sur | remède, et chez qui |
+|---|---|---|---|
+| GESTE SANS PORTE (les 256 de `anwesenheit.fahrtStatusMelden`) | NON, absente des 672 entrées | la porte testée une par une dans `gate-sweep.json` | renommer la cible, ou le verdict « geste sans porte » ; ni ancre ni crible n'y changent rien |
+| PORTE SANS ÉCRAN (les 195 du relevé des noms d'écran, 39 portes) | OUI, toutes présentes | six portes de la famille testées, toutes trouvées (`verwaltungRepository.mitarbeiterEntfernt`, `koordinationRepository.entscheidungAblehnen`, `notationRepository.bewertungEinmalig`, `durchfuehrungRepository.setzen`, `materialRepository.mitarbeiterEntfernt`, `fahrgemeinschaftenRepository.stornoKaskade`) | une décision de produit : faut-il un écran pour une porte appelée en cascade, au montage ou par un hook ? |
+
+LES CONFONDRE COÛTERAIT DANS LES DEUX SENS : on chercherait un écran pour une porte qui n'existe pas, ou une porte pour un écran qui manque. Les deux travaux n'ont ni le même propriétaire ni le même remède.

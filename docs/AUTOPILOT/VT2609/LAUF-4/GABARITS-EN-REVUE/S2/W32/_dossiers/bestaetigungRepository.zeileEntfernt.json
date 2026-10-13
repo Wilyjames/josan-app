@@ -1,0 +1,200 @@
+{
+ "tor": "bestaetigungRepository.zeileEntfernt",
+ "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:436)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "tag": 6,
+  "bi": 6,
+  "pi": 6,
+  "grund": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "bi": 2,
+   "pi": 0,
+   "grund": "LAUF 4, essai : Personenzeile retirée du Kasten B01",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:conf2"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une rangée de personnes effacée d'un Kasten : les Bestätigungen des rangées suivantes remontent d'un cran, celle de la rangée effacée part (state:conf2) (bestaetigungRepository.zeileEntfernt), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "pi",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kasten.person-loeschen"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|ohne-grund|bestaetigungRepository.zeileEntfernt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "pi",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kasten.person-loeschen"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|bestaetigungRepository.zeileEntfernt#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "pi",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kasten.person-loeschen"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|bestaetigungRepository.zeileEntfernt#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "pi",
+    "grund",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "kasten.person-loeschen"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.zeileEntfernt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "pi",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kasten.person-loeschen"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|bestaetigungRepository.zeileEntfernt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "bi",
+    "pi",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "kasten.person-loeschen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-1012-M10#stoerung",
+   "rezept": {
+    "familie": "zeile-entfernen-ohne-grund",
+    "anker": [
+     "kasten.zeile-loeschen"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "10.12.2026 06:00-12:00",
+    "funktion": "200 ARB",
+    "woche": "07.12-13.12.26",
+    "geste": "Kasten B03 10.12 › Zeile löschen",
+    "grund": ""
+   }
+  },
+  {
+   "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-1012-M10#stoerung",
+   "rezept": {
+    "familie": "zeile-entfernen",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-schicht-supprimer"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-schicht-supprimer"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "schicht": "10.12.2026 06:00-12:00",
+    "funktion": "200 ARB",
+    "woche": "07.12-13.12.26",
+    "geste": "Kasten B03 10.12 › Zeile löschen (writeWeek + Bestätigungen)",
+    "grund": "M10 hat abgelehnt; die Baustelle ist seit dem 09.12 beendet, Zeile irrtümlich gesetzt"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Wochenplan › Kasten — supprimer un jour de Schicht (miniature ×)",
+   "input": "Clic sur la miniature « × » d'un jour → delSchicht(bi,d) ( App.jsx:4060-4098 ). Si c'est le DERNIER jour actif du Kasten, la fonction bascule directe…",
+   "anker": "einsatzleiter-plan-schicht-supprimer",
+   "szenario": "BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer"
+  }
+ ]
+}

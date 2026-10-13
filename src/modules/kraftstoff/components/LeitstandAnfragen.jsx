@@ -217,7 +217,16 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       schichtEntfaellt: entfaellt ? tt(entfaellt.grundLabel) : "" }) });
 
   return (
-    <div className={"kf-item " + (entfaellt ? "rot" : st.farbe)} data-anker="kraftstoff.anfrage">
+    /* 13.10.2026 · K16 (levier des ancres, paquet 3) — QUELLE DEMANDE EST CETTE CARTE.
+       Mesuré : les gestes du Drehbuch qui décident d'une demande de Kraftstoff étaient
+       écartés de l'écran parce que l'ancre du bouton (annehmen, ablehnen, beleg) est la
+       MÊME chaîne sur chaque carte de la liste, et que plusieurs demandes sont ouvertes
+       en même temps : cliquer la première visible viserait une autre personne et un
+       autre montant. Même règle qu'au statut de trajet et à la grille : l'ancre reste
+       stable, l'identité vit à côté, et le joueur vise la carte puis son bouton dans un
+       seul sélecteur. L'identité est celle que les portes emploient déjà (anfrageId). */
+    <div className={"kf-item " + (entfaellt ? "rot" : st.farbe)} data-anker="kraftstoff.anfrage"
+      data-anfrage={a.id}>
       {/* S-078 — la mission n'a plus lieu. On le dit AVANT les deux boutons,
           on ne retire pas la demande : c'est une décision, pas une purge. */}
       {entfaellt &&
