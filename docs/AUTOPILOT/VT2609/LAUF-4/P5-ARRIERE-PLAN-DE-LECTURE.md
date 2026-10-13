@@ -139,6 +139,30 @@ une. Les briefs CITENT cette section, ils ne la recopient pas.
 Aucune de ces règles n'est un principe : toutes sont nées d'un faux vert ou
 d'un faux rouge qu'une fenêtre a payé.
 
+## À LIRE AVANT TOUT LE RESTE
+
+Cette nuit, chaque fois qu'un chiffre divergeait entre deux fenêtres, nous avons
+cherché laquelle des deux s'était trompée. SIX FOIS SUR DIX, LA RÉPONSE ÉTAIT
+« AUCUNE ». Un arbre non nommé, un périmètre non dit, une méthode non écrite,
+une définition absente : deux mesures justes et un désaccord réel.
+
+**ET UNE RÈGLE SUR LA FAÇON D'ÉCRIRE LES AUTRES**, qui est la seule de ce genre
+et qui a sa place ici : UNE RÈGLE SE SOUMET À CELUI QUI DEVRA LA SUIVRE AVANT
+D'ÊTRE GRAVÉE. Mesuré trois fois en une heure : le motif de la forme, le crible
+qui rate et la distinction du gardien ont tous les trois été corrigés par la
+fenêtre qui APPLIQUAIT la règle, jamais par celles qui l'avaient écrite. Ce n'est
+pas une remarque de politesse, c'est une mécanique : la fenêtre qui applique est
+la SEULE à mesurer le coût d'une règle, et le coût fait partie de la règle. Un
+dossier qui ne dit pas comment il a été corrigé invite le lecteur suivant à
+refaire le même ordre, écrire, graver, puis découvrir.
+
+Les quinze sections qui suivent se lisent donc comme une liste de CAUSES et non
+comme une liste de FAUTES. Chaque règle existe parce qu'il manquait quelque
+chose à un énoncé, presque jamais parce que quelqu'un avait mal mesuré. C'est la
+différence entre un dossier qui sert et un dossier qui accuse, et c'est aussi
+pourquoi les règles sont écrites avec ce qu'elles ont coûté plutôt qu'avec qui
+l'a payé.
+
 ## A. Prouver QUEL arbre répond : trois barres
 
 Le contrôle par marqueur de la section « Deux pièges » ci dessus reste JUSTE
@@ -608,6 +632,17 @@ que deux lignes n'en étaient pas. La parade n'est pas de corriger le nombre mai
 de changer la forme : un COUPLE, ici couvertes contre sans geste, à la place de
 tout compte de lignes. Un couple ne peut pas mentir sur ce qu'il compte, parce
 qu'il nomme les deux côtés.
+
+**ON NE DÉPÊCHE PAS UN ROUGE SANS SON HASH, ET ON NE L'ANNULE PAS SANS SA
+CAUSE.** La première moitié était déjà une règle, la seconde a été payée après :
+un rouge de `kontrollen` ① avait été ANNULÉ parce qu'il était vert à un train
+donné, et il est revenu avec une cause NEUVE, mesurée dans un arbre séparé. La
+cause : `2026-11-26.kontrolle.json`, qui est ENGENDRÉ, porte des chemins Windows
+à antislash là où son générateur rend des slashes. Un rouge annulé sur un vert
+d'un autre train n'est pas un rouge résolu, c'est un rouge non expliqué, et il
+revient. Même famille que le script qui réécrit un fichier et lui perd ses
+antislashs : dès qu'un fichier engendré traverse Windows, la séparation de
+chemins est un suspect.
 
 **ON NE TRAVAILLE PAS SUR UN HASH QU'ON N'A PAS VÉRIFIÉ SOI MÊME.** Un hash
 qu'on vous donne vieillit en minutes. Trois fois en une journée, et chaque fois
