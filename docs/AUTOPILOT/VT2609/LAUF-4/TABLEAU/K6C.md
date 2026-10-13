@@ -1,4 +1,4 @@
-# K6C — état (2026-10-13, tête annoncée 77f29813f « train 22 » ; fusionnée jusqu'à 6bf40715e « train 23 » — déjà dépassée au fetch)
+# K6C — état (2026-10-13, tête lue par moi-même : d65053a32 « train 27 », confirme exactement l'annonce de la coordination cette fois)
 
 **RENDU** : les deux fichiers du mandat, `drehbuch/2026-12-07.v3.json` et `2026-12-08.v3.json` (branche `lauf4-k6c-tage`). Juge à 0 faute sur ces deux fichiers, mes 199 gestes `#v3` 100 % jouables ou écartés avec motif, `geste-schema` 0 faute, banc réel `konversion-8-14.test.js` 21/21 (vitest lancé pour de vrai, pas que le juge statique).
 
@@ -8,6 +8,8 @@
 
 **MA LIGNE (`lohnRepository.freigeben`, 07.12, décision du jalon de paie relayée) : RIEN À CHANGER, DIFFÉRENCE TROUVÉE.** Dans `2026-12-07.v3.json`, `erwartet.ergebnis` est déjà `"refus"`, motif déjà exact. Vérifié au code : `freigeben` (`repository.js:542-544`) appelle `lohnRolleFehler` en premier ; `qm` (mon acteur) est dans `NUR_SUIVI_ROLLEN` — le refus de rôle tombe avant que la logique du jalon ne soit jamais atteinte. Mon motif reste donc le bon, inchangé. Différence demandée : `2026-12-03|lohn|lohn-freigeben|M01#v3` (K6A) est joué par `lohn`, qui PASSE le contrôle de rôle, et attend `"ok"` avec un Brutto de l'oracle — c'est leur geste, pas le mien, que la décision du jalon touche. Signalé, pas touché (pas mon fichier).
 
-**UNE LIGNE NE FAIT PAS UN LOT.** État : mon mandat (deux `*.v3.json`) est fini depuis plusieurs tours, à 0 faute, re-vérifié à chaque fusion. Le triage `kontrolle` des deux jours est rendu, bloqué côté `kontrollen.mjs`. Cette ligne unique est close, sans changement. Je n'ai plus de travail assigné en main : je demande réattribution, ou je propose de faire pour un autre jour `#v3` isolé le même contrôle que je viens de faire pour `lohnRepository.freigeben` (vérifier au code si l'attendu actuel tient déjà, avant qu'un geste créateur d'état ne soit mal corrigé) si la coordination en voit d'autres dans le lot des 22 `#v3`.
+**Passée au garde `jugeable.mjs`, comme demandé.** `node scripts/v10/lauf4/jugeable.mjs --ligne "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3" --preuve 72fb3858a --tete d65053a32` (les deux têtes lues/vérifiées par moi, `72fb3858a` existe, `d65053a32` confirme l'annonce) : **jugeable, 0 non jugeable, sortie 0.** Le garde confirme ce que j'avais lu dans le code : rien n'a bougé sur `tor`/`akteur`/`eingabe` depuis la preuve, aucune accolade non interpolée. La ligne reste close sans changement.
+
+**UNE LIGNE NE FAIT PAS UN LOT.** État : mon mandat (deux `*.v3.json`) est fini depuis plusieurs tours, à 0 faute, re-vérifié à chaque fusion. Le triage `kontrolle` des deux jours est rendu, bloqué côté `kontrollen.mjs`. Cette ligne unique est close, passée au garde, sans changement. Je n'ai plus de travail assigné en main : je demande réattribution, ou je propose, si la coordination en voit d'autres dans le lot des 22 `#v3`, de passer chaque ligne candidate par `jugeable.mjs` puis par la même vérification au code que je viens de faire deux fois.
 
 Aucune pose sur `v2-socle` faite ni tentée ; sources seulement, sur ma branche.
