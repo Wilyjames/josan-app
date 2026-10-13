@@ -70,6 +70,10 @@ export const URSACHEN = Object.freeze([
   [/sorte inconnue/, "pas de sorte inconnue"],
   [/^pas \d+ : (klick|doppelklick|fuelle|waehle|warte|lies) sans ancre/, "pas sans ancre"],
   [/^pas \d+ : (fuelle sans wert|waehle sans text|geh sans écran)/, "pas incomplet"],
+  // Arrivée avec la fusion S2/K16 (train 53) : un pas de gabarit cite un champ
+  // en template (${eingabe...}) que ce geste précis ne porte pas dans son
+  // eingabe — distinct de « gabarit sans valeurs » (aucune valeur du tout).
+  [/^pas \d+ : wert cite .+, que le geste ne porte pas/, "valeur de gabarit absente du geste"],
   ["essai interdit sans ancre d'action", "essai interdit sans ancre"],
   [/^essai par la base/, "basis fautif"],
   [/^WRONG ACTOR/, "WRONG ACTOR sans basis"],
@@ -122,6 +126,13 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
     schemaProTag.set(x[1], proQuelle);
   }
 
+  // Le relevé nommé des gestes à blanc (recette à écrire) : la coordination
+  // doit pouvoir découper les prochains lots de gabarits par famille (le
+  // préfixe de la porte, qui est aussi le lot S2 dans GABARITS-EN-REVUE)
+  // sans deviner. On ne note QUE l'identité (porte, famille, vue de départ,
+  // jour, source) : aucun jugement sur le jour, juste ce que le juge a déjà
+  // dit en passant.
+  const aBlanc = [];
   const tage = MESSTAGE.map((tag) => {
     const { plan, fehler: ordnung } = ordneTag(gesten, tag);
     const quellen = {};
@@ -146,7 +157,15 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
       // le 12.10 au matin, le juge a changé son texte sans prévenir, et une
       // mesure par motif de la phrase se serait tue en silence (nurTrocken
       // tombé à 0 sans faute levée).
-      if (fehler.length === 1 && nurTrockenSpielbar(g, katalog, rezeptFuerGeste)) eimer.nurTrocken++;
+      if (fehler.length === 1 && nurTrockenSpielbar(g, katalog, rezeptFuerGeste)) {
+        eimer.nurTrocken++;
+        const tor = g.tor || null;
+        aBlanc.push({
+          tor, famille: tor ? tor.split(".")[0] : "sans porte",
+          vue: g.lesen && g.lesen[0] ? g.lesen[0].schirm || null : null,
+          tag, quelle: q,
+        });
+      }
       for (const satz of fehler) zaehle(eimer, satz);
     }
     for (const [q, n] of schemaProTag.get(tag) || []) (quellen[q] || (quellen[q] = leererEimer())).schema = n;
@@ -183,10 +202,33 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
   // par fautifs (le poids réel), à jours égal par nombre de jours.
   const joursProUrsache = {};
   for (const t of tage) for (const u of Object.keys(t.ursachen)) joursProUrsache[u] = (joursProUrsache[u] || 0) + 1;
-  const topObstacles = Object.entries(ursachenGesamt)
+  const obstaclesComplets = Object.entries(ursachenGesamt)
     .map(([cause, fautifs]) => ({ cause, jours: joursProUrsache[cause] || 0, fautifs }))
-    .sort((a, b) => b.fautifs - a.fautifs || b.jours - a.jours)
-    .slice(0, 3);
+    .sort((a, b) => b.fautifs - a.fautifs || b.jours - a.jours);
+  const topObstacles = obstaclesComplets.slice(0, 3);
+
+  // Regroupement des gestes à blanc par famille (le préfixe de la porte, qui
+  // est le découpage des lots de gabarits S2 dans GABARITS-EN-REVUE/LOTS.md)
+  // et par vue de départ : la coordination découpe les prochains lots sur ce
+  // groupement plutôt que de deviner. Les occurrences comptent les gestes
+  // (un même jour peut rejouer la même porte), les portes sont l'ensemble
+  // distinct (une seule recette couvre toutes ses occurrences).
+  const grouper = (clef) => {
+    const g = {};
+    for (const a of aBlanc) {
+      const k = a[clef] || "(aucune)";
+      const e = g[k] || (g[k] = { occurrences: 0, portes: new Set() });
+      e.occurrences++;
+      if (a.tor) e.portes.add(a.tor);
+    }
+    return Object.fromEntries(
+      Object.entries(g)
+        .map(([k, e]) => [k, { occurrences: e.occurrences, portes: [...e.portes].sort() }])
+        .sort((x, y) => y[1].occurrences - x[1].occurrences || (x[0] < y[0] ? -1 : 1)),
+    );
+  };
+  const aBlancParFamille = grouper("famille");
+  const aBlancParVue = grouper("vue");
 
   const synthese = {
     text: `jouables ${spielbar}/${gesamt} (${String(prozent).replace(".", ",")} %), à blanc ${summe("nurTrocken")} de plus (recette à écrire), écartés ${summe("ausgeschlossen")}, fautifs ${summe("fehlerhaft")}, fautes de schéma ${summe("schema") + schemaSonstige.length}, fautes d'ordre ${summe("ordnung")}, sur ${tage.length} jours`,
@@ -199,6 +241,9 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
     gestenGelesen: gesten.length,
     ursachen: geordnet(ursachenGesamt),
     topObstacles,
+    obstaclesComplets,
+    aBlancParFamille,
+    aBlancParVue,
     quellen: Object.fromEntries([...QUELLEN, "?"].filter((q) => quellenGesamt[q]).map((q) => [q, quellenGesamt[q]])),
   };
   const rezepte = { familien: [...katalog.keys()].sort(), fehler: kat.fehler };
