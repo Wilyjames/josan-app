@@ -1,0 +1,409 @@
+{
+ "tor": "durchfuehrungRepository.setzen",
+ "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.setzen (src/modules/durchfuehrung/repository.js:232)",
+ "gestenSansRecette": 12,
+ "eingabeKeysFrequence": {
+  "tag": 12,
+  "name": 12,
+  "maId": 12,
+  "schichtKey": 12,
+  "status": 12,
+  "grundId": 11,
+  "notiz": 12,
+  "akteur": 12,
+  "rolle": 12,
+  "baustelle": 12,
+  "datumLabel": 12,
+  "schichtDatum": 12,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: durchfuehrung",
+  "teamleiter: verlauf",
+  "mitarbeiter: glocke",
+  "qm: durchfuehrung",
+  "gf: durchfuehrung",
+  "verwaltung: aucun écran : cascade de Durchführung › « Nicht durchgeführt » (durchfuehrungRepository.setzen, l.403)",
+  "einsatzleiter: durchfuehrung",
+  "verwaltung: aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)",
+  "lohn: aucun écran : cascade de Durchführung › « Nicht durchgeführt » (durchfuehrungRepository.setzen, l.403)",
+  "einsatzleiter: aucun écran : cascade de Durchführung › « Feststellung zurücknehmen » (durchfuehrungRepository.setzen, l.470)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|durchfuehrungRepository.setzen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "name": "Camille Perrin",
+   "maId": "p-vt2609-m03",
+   "schichtKey": "b0:t3:p0",
+   "status": "nicht_durchgefuehrt",
+   "grundId": "krank",
+   "notiz": "LAUF 4, essai : krank gemeldet",
+   "akteur": "Marco Lenz",
+   "rolle": "teamleiter",
+   "baustelle": "VT2609-B01 Frankfurt",
+   "datumLabel": "26.11.",
+   "schichtDatum": "2026-11-26"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : le constat d'UNE Schicht d'UN Mitarbeiter (durchgeführt, nicht durchgeführt avec motif, ou offen = constat retiré) dans state:durchfuehrung (durchfuehrungRepository.setzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|teamleiter|ohne-g0|durchfuehrungRepository.setzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|passage|durchfuehrungRepository.setzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|durchfuehrungRepository.setzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|durchfuehrungRepository.setzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|verwaltung|ohne-w0|notationRepository.bewertungEinmalig#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|ohne-r2|durchfuehrungRepository.setzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.setzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|verwaltung|ohne-w0|notationRepository.bewertungZuruecknehmen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|rueckweg|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|ohne-m3|notationRepository.bewertungEinmalig#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum"
+   ]
+  },
+  {
+   "id": "2026-12-03|einsatzleiter|ohne-m3|notationRepository.bewertungZuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|durchfuehrungRepository.setzen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "maId",
+    "schichtKey",
+    "status",
+    "grundId",
+    "notiz",
+    "akteur",
+    "rolle",
+    "baustelle",
+    "datumLabel",
+    "schichtDatum"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M04-B01-0600#v3",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "maId": "m04",
+    "baustelle": "B01",
+    "schicht": "06:00-12:00",
+    "status": "durchgefuehrt"
+   }
+  },
+  {
+   "id": "2026-11-26|teamleiter|funktion|teamleiter-durchfuehrung-abschluss#v3",
+   "rezept": {
+    "familie": "be/teamleiter-2.mjs",
+    "anker": [
+     "teamleiter-durchfuehrung-abschluss"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)"
+   }
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M15-B06-0600#v3",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "maId": "m15",
+    "baustelle": "B06",
+    "schicht": "06:00-17:58",
+    "status": "durchgefuehrt"
+   }
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|durchfuehrung-feststellen|M02-B05-0600#v3",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "maId": "m02",
+    "baustelle": "B05",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Durchführung — « Alle offenen als durchgeführt bestätigen »",
+   "input": "« ✓ Alle offenen als durchgeführt bestätigen (N) » → frage() NOMME les personnes concernées ( DurchfuehrungBoard.jsx:255-270 ). df.alleDurchgefuehrt(…",
+   "anker": "einsatzleiter-durch-alle-bestaetigen",
+   "szenario": "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Durchführung — « Nicht durchgeführt » (Schicht non payée, motif obligatoire)",
+   "input": "« ✗ Nicht durchgeführt » sur une ligne → formulaire : choix d'un motif dans AUSFALL_GRUENDE (obligatoire — le champ démarre VIDE, pas de valeur par d…",
+   "anker": "einsatzleiter-durch-nicht-durchgefuehrt",
+   "szenario": "BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Durchführung — « Feststellung zurücknehmen »",
+   "input": "« ↩ Feststellung zurücknehmen » → frage() exige un motif, dit « la décision de paie de cette Schicht tombe et devra être reprise » ( DurchfuehrungBoa…",
+   "anker": "einsatzleiter-durch-zuruecknehmen",
+   "szenario": "BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13)",
+   "input": "Section « KLÄRUNGEN DES LOHNBÜROS » — une carte par cas au statut « Frage gesendet » ( DurchfuehrungBoard.jsx:403-432 ). La cloche qui a amené l'Eins…",
+   "anker": "einsatzleiter-durch-klaerung-lohn",
+   "szenario": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn"
+  }
+ ]
+}
