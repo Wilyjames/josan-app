@@ -1,0 +1,54 @@
+S2 · W33 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée — pas de sous-dossier destructeur/.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W33) :
+jouables 3183 -> 3216 ; devenus jouables 33 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 1 (reclassement attendu et analysé, voir durchfuehrungRepository.setzen ci-dessous — pas un
+faux vert, voir détail).
+trockensplit.mjs : nurTrocken 288 -> 288, 0 quitte (rien à signaler, cohérent avec les lots précédents).
+semaine.mjs (durchfuehrungRepository.setzen, seule porte de ce lot à toucher une semaine) : les 7
+gestes #kontrolle sans recette jouent tous dans la semaine 23.11-29.11.26 réglée par ${eingabe.tag}.
+ancres.mjs : toutes les ancres résolues se retrouvent dans src/ ; faux positifs documentés sur
+${eingabe.x} (non résolu par l'outil, vérifié à la main — même limite que les lots précédents).
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+6 gabarits écrits (6 portes) :
+- rechnungRepository.ablehnen — écran ln, onglet Rechnungen (sans ancre propre, texte), carte
+  .rg-card.vorschlag ciblée par Baustelle+Nr en clair, boîte frage() pour le grund (Pflicht). Pas de
+  RÜCKWEG : chemins glocke/verlauf = navigation seule, même écriture.
+- rechnungRepository.vorschlagWiederherstellen — même écran, carte .rg-card.abgelehnt ciblée par
+  Baustelle, bouton direct sans boîte.
+- rechnungRepository.zeitraumZuordnen — RÜCKWEG VÉRIFIÉ ET ÉCARTÉ PAR MESURE (règle 5 bis) : deux
+  appelants existent (RechnungAbgleich.sendZeitraum, borné à UNE semaine ; BaustellenPostfach.
+  addRechnung, multi-semaines par dates ISO absolues) ; les 5 gestes #kontrolle mesurés portent tous
+  les 3 mêmes semaines pour une seule Baustelle — signature exclusive du second, écarté le premier par
+  preuve (une semaine ne peut mathématiquement pas produire 3 semaines-tags). Écran autonome
+  « postfach ». RÈGLE 5 QUATER appliquée : Von/Bis de l'écran se règlent par défaut sur la seule
+  semaine du dossier ouvert — réglés explicitement sur ${eingabe.von}/${eingabe.bis}.
+- unterkunftVertragRepository.anlegen — écran unterkunft, onglet réel « Verträge & Zahlungen »
+  (data-anker), formulaire plat « + Neuer Vertrag », Unterkunft par id réel (pas un id de remplacement).
+- unterkunftZuordnungRepository.anlegen — même famille, onglet « Baustellen », formulaire plat
+  « + Neue Zuordnung », Baustelle = champ libre avec datalist de suggestions.
+- durchfuehrungRepository.setzen — COUVERTURE PARTIELLE ASSUMÉE (pas une mesure manquante, une limite
+  du format catalogue) : la porte sert 3 actions d'écran distinctes selon status visé
+  (nicht_durchgefuehrt/durchgefuehrt/offen), chacune son bouton à ancre réelle ; rezepte.mjs:123
+  refuse tout geste résolu « par la porte » dès que DEUX gabarits portent le même tor — un seul
+  fichier est donc possible pour cette porte, quel que soit le nombre de ses branches réelles. Celui-ci
+  couvre nicht_durchgefuehrt (4 des 7 gestes #kontrolle sans recette). ANALYSE FAUX VERT FAITE LIGNE À
+  LIGNE pour les 3 autres (durchgefuehrt ×2, offen ×1) : leur eingabe.grundId vaut toujours "" (vide,
+  présent) → le bouton Speichern reste desactivé par construction (disabled={!grundId}) → AUCUNE
+  écriture n'a lieu quand ce gabarit les rejoue. Pour les 2 attendus "ok" : écart bruyant (rien écrit
+  là où une écriture était attendue), jamais un faux "ok". Pour l'unique attendu "refus" (mois clos) :
+  l'absence d'écriture coïncide avec le refus attendu, correct dans son observable bien que par un
+  mécanisme différent — pas un faux positif, une coïncidence correcte et documentée dans l'anmerkung.
+  RÈGLE 5 QUATER appliquée : écran durchfuehrung partage le WeekPicker global (.wp), réglé en premier.
+
+6 portes non écrites, cause (ii) dans les deux modules unterkunft* — détail dans _registre.txt :
+unterkunftVertragRepository.beenden/wiederOeffnen/aendern et unterkunftZuordnungRepository.beenden/
+wiederOeffnen/aendern. Toutes citent UNIQUEMENT un id de remplacement (« <id du contrat de
+vt2609-uk-03> », « <id de la Zuordnung B07 de vt2609-uk-01> », etc.) — le code embarqué (vt2609-uk-XX)
+nomme l'UNTERKUNFT, jamais le contrat/la Zuordnung eux-mêmes, et aucun autre champ de l'eingabe ne
+porte de valeur exploitable (partenaire, dates, montant) pour retrouver la bonne carte sans deviner —
+à la différence d'auditMappeRepository (W31), dont l'id cité était le vrai id réel du Mappe.
