@@ -380,10 +380,36 @@ export class Spieler {
       const v = await voletOeffnen(e.page, leser, { timeoutMs: this.timeoutMs, voletAnker: adr.voletAnker });
       if (!v.ok) { const x = { ...leser, konto, ok: false, ursache: "schicht", grund: v.grund }; gelesen.push(x); erste = erste || x; continue; }
       const volet = adr.volet || null;
+      // À BLANC, ON NE PROUVE QUE LA PRÉSENCE DES ANCRES. Un lecteur d'absence
+      // n'en a pas à prouver : son ancre est justement censée manquer. On
+      // prouve donc son TÉMOIN quand il en nomme un, et sinon on rend non
+      // concluant en le disant, plutôt que d'exiger l'inverse de ce qu'il
+      // demande (sans quoi 362 lectures d'absence rougiraient à blanc).
+      const absence = leser.ohne !== undefined;
       const w = this.trocken
-        ? await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs })
+        ? (absence
+          ? (leser.zeuge
+            ? await lesenPruefen(e.page, { anker: leser.zeuge }, { timeoutMs: this.timeoutMs })
+            : { ok: null, sel: null, grund: "lecture d'absence sans témoin : rien à prouver à blanc" })
+          : await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs }))
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
       const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}) };
+      if (absence) {
+        // LA RAISON EST DÉJÀ NOMMÉE par `ohnePruefen`, et elle dit laquelle
+        // des deux choses a manqué : le témoin, ou l'absence elle-même.
+        x.erwartet = { ohne: leser.ohne, ...(leser.zeuge ? { zeuge: leser.zeuge } : {}) };
+        x.grund = w.grund || null;
+        // `ok: null` est neutre à blanc (il n'y avait rien à prouver) et ROUGE
+        // au jeu réel : on nous a demandé de prouver une absence et le sol
+        // n'était pas là. Un vert sur un écran vide ne prouve rien.
+        if (w.ok === false || (w.ok === null && !this.trocken)) {
+          x.ursache = w.ok === null ? "schicht" : "wert";
+          x.grund = `${leser.anker} : ${w.grund || "absence non prouvée"}`;
+          erste = erste || x;
+        }
+        gelesen.push(x);
+        continue;
+      }
       if (!w.ok) {
         const u = await this.ursache(e.page, { anker: leser.anker });
         x.ursache = this.trocken && u.ursache === "wert" ? "objekt" : u.ursache;

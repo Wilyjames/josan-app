@@ -395,3 +395,27 @@ title de l'élément ; cela se mesure à l'écran, pas ici
 ```
 
 Trois issues possibles, et c'est à la coordination de choisir : (a) `zustandPasst` cherche aussi la phrase dans le **texte visible** de l'élément et de ses enfants, ce qui en sauverait une partie et se mesure en une soirée sur la copie figée ; (b) ce qui est une valeur attendue passe dans `wert`, qui est déjà fait pour ça, et `zustand` redevient un état ; (c) on laisse tel quel, et on accepte que ces lectures tombent à l'écran avec « ancre présente, état non conforme ». Je ne câble aucune des trois sans un mot écrit : la première change la sémantique d'un relevé, les deux autres touchent 955 lignes qui ne sont pas de mon lot.
+
+**Ce que la mesure dit déjà du choix**, pour qu'il ne se fasse pas à l'aveugle : sur les 955 phrases, **106 existent littéralement dans la source de l'app** (« AU fehlt », « nicht planbar », « Beleg eingereicht », « 0 € offen »), donc l'option (a) en sauverait au plus ce nombre ; **849 n'existent nulle part dans `src/`**, aucune recherche de texte ne les trouvera jamais ; et **461 portent un mot français**, c'est-à-dire sont des descriptions écrites pour un lecteur humain, pas des états à relever.
+
+## 12. Et 362 de ces 955 ne demandaient pas un état : elles demandaient une ABSENCE. C'était ma faute
+
+En comptant le § 11, je suis tombé sur la vraie cause, et elle est chez moi.
+
+**La mesure** : sur les 955, **362** commencent par `aucun`, `aucune`, `kein`, `keine`, `pas de`, `rien`, `nichts` ou `sans`, dont **275 fois la même phrase**, « aucun avis de ce geste », sur l'ancre `glocke`, plus 16 sur `schale-glocke`, 7 sur `verlauf-zeile`, 6 sur `kraftstoff.reiter-anfragen`, 5 sur `verlauf.liste`. Ce ne sont pas des états mal écrits, ce sont des **absences** : « la cloche ne porte aucun avis de ce geste ».
+
+**Et `lesenPruefen` exige l'inverse** : `ok: passend.length > 0`, c'est-à-dire qu'un élément COLLE. Ces 362 lectures ne pouvaient donc pas passer, quoi qu'on décide du vocabulaire des états. Il manquait une capacité à cet exécuteur, et c'est à moi de la poser, pas aux lots qui écrivent les gestes de contourner.
+
+**Posé** (`ohnePruefen` dans `seite.mjs`, bancs `ecran-befehle` ⑫ et ⑬) :
+
+| Le lecteur | Ce qu'il demande |
+|---|---|
+| `{ "anker": "verlauf-zeile", "ohne": true, "zeuge": "verlauf.liste" }` | L'ancre ne montre **aucun** élément visible |
+| `{ "anker": "glocke", "ohne": "Vollbackup erstellt" }` | L'ancre est là, et aucun des siens ne porte ce texte |
+| `{ "anker": "glocke", "ohne": { "enthaelt": "M10" } }` | L'ancre est là, et aucun des siens ne contient ce texte |
+
+**Le piège, qui est tout le sujet : une absence est vraie sur une page vide.** Vraie sur une page qui n'a pas chargé, sur un écran où l'on n'est jamais arrivé, sur une session expirée. Un vert ne vaut donc rien sans un **témoin** que le sol est là. Pour les deux formes avec un texte, le témoin est l'ancre elle-même : absente, la lecture est rendue **non concluante** (`ok: null`), jamais verte, et la phrase le dit. Pour `ohne: true`, le témoin est nommé (`zeuge`) ; sans lui, c'est l'arrivée à l'écran qui en tient lieu, et la lecture le dit aussi. Non concluant est **neutre à blanc** (rien à prouver) et **rouge au jeu réel** (on devait prouver une absence, le sol manquait). `voletOeffnen` suit la même règle : il ne sonde jamais l'ancre d'un lecteur d'absence, il sonde son témoin, sans quoi une absence réussie se lisait « le volet ne s'est pas ouvert ».
+
+Le juge refuse aussi `ohne` posé avec `wert` ou `zustand` sur le même lecteur : dire « rien de cela » et « ceci » à la fois ne se joue pas, et le refus propose d'écrire deux lecteurs.
+
+**Personne ne s'en sert encore, et le compte du juge est donc à zéro.** Les 362 sont écrits en `zustand` dans des fichiers qui ne sont pas de mon lot. La clef est là, benchée, documentée ; la réécriture est la vôtre, ou donnez-moi le feu vert écrit et je la fais. Pour les 275 identiques, il faudra en plus dire **ce qui identifie « ce geste »** dans la cloche : la phrase ne le dit pas, et je ne le devinerai pas.
