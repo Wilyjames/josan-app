@@ -1,5 +1,55 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — gisement : le filtrage par mot-clé est épuisé sur les ~150 fichiers restants hors `be/`, à dire clairement plutôt qu'à continuer en silence
+
+Fusion à `981c50234` (fusion propre, aucun conflit sur mes fichiers).
+Reprise du balayage sur instruction directe (« continue le balayage »).
+
+**Trois passes indépendantes, zéro nouveau défaut d'application trouvé** :
+
+1. Les deux motifs « usage sans confirmation au clic » et « écriture au
+   montage » (les deux formes signalées par la coordination), cherchés sur
+   la totalité des fichiers hors `be/` déjà triés : les accroches trouvées
+   sont soit des sondes « Clause 310 · U-sondes » (groupe dédié,
+   01.10.2026, qui mesurent PRÉCISÉMENT ce risque et documentent le résultat
+   SANS écriture — ex. `u-buero-kalender.schirm.mjs` : « ce qui se clique
+   ici ne s'enregistre pas », `u-lnw-vorbereitung.schirm.mjs` : « lecture
+   seule »), soit des faux positifs du grep.
+2. **Corroboration indépendante utile, pas un nouveau cas** :
+   `u-kontrolle-vorbereiten.schirm.mjs:12-16` (Clause 310, 01.10.2026,
+   écrite avant ma propre mesure du 9e cas) confirme de façon indépendante
+   que `dokumentAblage.nachfuehren` est une vraie écriture et que cette
+   sonde la traite avec précaution (BLOCKED par défaut, jamais jouée sans
+   le dire) — cohérent avec mon verdict ATTENDU déjà rendu et poussé.
+3. Le marqueur le plus précis trouvé jusqu'ici (« DEFAUTS DE L
+   APPLICATION », « TOUJOURS PRESENT », « A REPARER », etc.) a été recherché
+   sur la totalité des fichiers restants : 13 nouveaux fichiers matchaient
+   et n'avaient pas encore été lus (`_a9-daumen.mjs`,
+   `_s100v3-confirm-gemeinsam.mjs`, `_s75-77-89-voie5-terrain-gemeinsam.mjs`,
+   `_s76-80-pilotage-gemeinsam.mjs`, `anmeldung-formular.schirm.mjs`,
+   `k041-051-konf2-voie3.schirm.mjs`, `s100-voie1-confirmation-lot.schirm.mjs`,
+   `s100v2-confirm-admin.schirm.mjs`, `s39-confirm-voie4.schirm.mjs`,
+   `s69-70-71-konf2-voie4.schirm.mjs`, `s73-75-77-konf2-voie5.schirm.mjs`,
+   `s75-konf2-voie5.schirm.mjs`, `s77-voie5-terrain.schirm.mjs`) : tous les
+   13 sont soit des assertions de nettoyage de sonde (« TOUJOURS PRESENT » =
+   le témoin de la sonde n'est pas parti, pas un fait sur l'app), soit des
+   défauts d'INSTRUMENT déjà réparés et explicitement nommés comme tels
+   (`s75-konf2-voie5.schirm.mjs:162` : « defaut d'instrument nomme
+   ci-dessus, pas de l'app »).
+
+**Constat honnête, pour que la coordination décide où porter l'effort** : le
+filtrage par mot-clé (« defaut », marqueurs de section, motifs de
+nettoyage) est maintenant épuisé sur ce lot de fichiers — toutes les pistes
+à haut signal ont été lues et fermées sans trouver de défaut d'application
+non corrigé. Ce qui reste des ~150 fichiers n'a été vu qu'en en-tête
+(`be/*.mjs` encore ouverts : fuhrpark-2, gf-2, material-4,
+mitarbeiter-3/4/5, statistiker-1/3, verwaltung-3) ou pas du tout (la
+majorité des `sXX-*.schirm.mjs`/`k0XX-*.schirm.mjs`). Trouver quoi que ce
+soit de plus demande maintenant une lecture complète ligne à ligne, pas un
+grep — un coût par fichier nettement plus élevé pour un rendement qui,
+jusqu'ici, n'a rien donné à mot-clé. Je continue dans cette voie (lecture
+complète, write-gates d'abord) sauf avis contraire de la coordination.
+
 ## 2026-10-13 (suite) — vérifié moi-même avec `jugeable.mjs`, sans croire l'Adjointe : mes 5 confirmées `ok`, l'homonyme de K6A confirmé `NON`
 
 Fusion à `d65053a32` (train 27), vérifiée par `fetch` avant de fusionner —
