@@ -8,10 +8,15 @@ const [out, ...tore] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const reg = JSON.parse(readFileSync(`${R}/src/diagnose/seiten-abdeckung.json`, "utf8"));
 const regList = Array.isArray(reg) ? reg : (reg.funktionen || reg.zeilen || Object.values(reg).find(Array.isArray) || []);
+const { schritteVon } = await import(pathToFileURL(`${R}/scripts/v10/lauf4/ecran/schritte.mjs`).href);
 const { gesten } = liesDrehbuch(DREHBUCH_DIR);
 for (const tor of tore) {
   const alle = gesten.filter((g) => g.tor === tor);
-  const ohne = alle.filter((g) => !(g.rezept && (g.rezept.familie || g.rezept.schritte)) && !(g.eingabe && g.eingabe.schritte));
+  // Un gabarit de porte s'applique au geste sans famille nommée dont le joueur ne trouve pas de pas propres :
+  // la même règle que rezeptFuerGeste (rezepte.mjs) et schritteVon (schritte.mjs), qui n'accepte
+  // eingabe.schritte que si tous sont des pas du DSL. Un champ métier nommé « schritte » ne compte pas
+  // (relevé de S2, W28 : kettenRepository.freigeben sortait sans geste).
+  const ohne = alle.filter((g) => !(g.rezept && g.rezept.familie) && !schritteVon(g));
   const mit = alle.filter((g) => !ohne.includes(g));
   const keys = {};
   for (const g of ohne) for (const k of Object.keys(g.eingabe || {})) keys[k] = (keys[k] || 0) + 1;

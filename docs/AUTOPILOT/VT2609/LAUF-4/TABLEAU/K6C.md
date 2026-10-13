@@ -1,4 +1,4 @@
-# K6C — état (2026-10-13, tête lue par moi-même : d65053a32 « train 27 », confirme exactement l'annonce de la coordination cette fois)
+# K6C — état (2026-10-13, tête lue par moi-même : d3e1828ec « train 35 »)
 
 **RENDU** : les deux fichiers du mandat, `drehbuch/2026-12-07.v3.json` et `2026-12-08.v3.json` (branche `lauf4-k6c-tage`). Juge à 0 faute sur ces deux fichiers, mes 199 gestes `#v3` 100 % jouables ou écartés avec motif, `geste-schema` 0 faute, banc réel `konversion-8-14.test.js` 21/21 (vitest lancé pour de vrai, pas que le juge statique).
 
@@ -10,6 +10,10 @@
 
 **Passée au garde `jugeable.mjs`, comme demandé.** `node scripts/v10/lauf4/jugeable.mjs --ligne "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3" --preuve 72fb3858a --tete d65053a32` (les deux têtes lues/vérifiées par moi, `72fb3858a` existe, `d65053a32` confirme l'annonce) : **jugeable, 0 non jugeable, sortie 0.** Le garde confirme ce que j'avais lu dans le code : rien n'a bougé sur `tor`/`akteur`/`eingabe` depuis la preuve, aucune accolade non interpolée. La ligne reste close sans changement.
 
-**UNE LIGNE NE FAIT PAS UN LOT.** État : mon mandat (deux `*.v3.json`) est fini depuis plusieurs tours, à 0 faute, re-vérifié à chaque fusion. Le triage `kontrolle` des deux jours est rendu, bloqué côté `kontrollen.mjs`. Cette ligne unique est close, passée au garde, sans changement. Je n'ai plus de travail assigné en main : je demande réattribution, ou je propose, si la coordination en voit d'autres dans le lot des 22 `#v3`, de passer chaque ligne candidate par `jugeable.mjs` puis par la même vérification au code que je viens de faire deux fois.
+**RETOUR AU VRAI LOT, comme demandé : la conversion de mes deux jours, revérifiée à neuf (fusion jusqu'à `d3e1828ec`, train 35).** Mes deux `*.v3.json` : toujours **0 faute**, 142/236 et 177/221 jouables pour de bon (le reste du jour hors mon périmètre, dans `kontrolle`/`deckung`/`stoerung`), `geste-schema` 0 faute, banc réel 32 verts (`konversion-8-14`, `invariant-refus-motif-plein`, `kontrollen-motif`, `ecran-vergleich`). Passée aux quatre points de la nuit, PAR EXÉCUTION et pas par lecture : ① 0 accolade non interpolée dans mes `erwartet.motif` sur les deux fichiers ; ② 0 motif vide sur un refus ; ③ les deux motifs qui citent le code mot pour mot vérifiés caractère pour caractère, cadratin compris — rien à signaler, rien à corriger ; ④ `motifPasst` exécuté sur mon propre motif `lohnRepository.freigeben`, vrai positif/faux négatif corrects, joker `{…}` resté discriminant. Mes deux gestes écartés (Austritt M15, cascade et Archiv/Purge) classés **NON JOUABLE PAR DESSEIN** (destruction irréversible d'un homme du monde partagé) — ni GARÉ, ni IMPOSSIBLE, ni GESTE SANS PORTE.
+
+**Ce qui reste, ce qui bloque :** rien dans mes deux fichiers. Le seul reste est le triage `kontrolle` (105+52 gestes), bloqué côté `kontrollen.mjs` (table `FAKTEN`), hors d'atteinte depuis ce poste.
+
+**MA PROPOSITION :** je n'ai plus de travail en main sur mon mandat propre — il est fini et revérifié à chaque fusion depuis plusieurs tours. Je propose : (a) qu'on me réattribue, ou (b) qu'on me confirme si d'autres lignes du lot des 22 `#v3` (hors les miennes, déjà closes) attendent le même contrôle que j'ai fait deux fois sur `lohnRepository.freigeben` (lire le code, puis passer au garde `jugeable.mjs` avant de conclure).
 
 Aucune pose sur `v2-socle` faite ni tentée ; sources seulement, sur ma branche.

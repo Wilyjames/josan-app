@@ -1,0 +1,155 @@
+{
+ "tor": "kettenRepository.schrittAusfuehren",
+ "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "ketteId": 5,
+  "schritt": 5,
+  "von": 5,
+  "drole": 5,
+  "woche": 4,
+  "tuerKontext": 4,
+  "darfEingeplant": 4,
+  "kundenregelGeprueft": 4,
+  "empfaenger": 4,
+  "wiederholung": 4,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+   "schritt": "bestaetigung_anfordern",
+   "von": null,
+   "drole": "einsatzleiter",
+   "woche": null,
+   "tuerKontext": null,
+   "darfEingeplant": null,
+   "kundenregelGeprueft": null,
+   "empfaenger": null,
+   "wiederholung": false,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ketten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "tuerKontext",
+    "darfEingeplant",
+    "kundenregelGeprueft",
+    "empfaenger",
+    "wiederholung",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittAusfuehren#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "tuerKontext",
+    "darfEingeplant",
+    "kundenregelGeprueft",
+    "empfaenger",
+    "wiederholung",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.schrittAusfuehren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittAusfuehren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "tuerKontext",
+    "darfEingeplant",
+    "kundenregelGeprueft",
+    "empfaenger",
+    "wiederholung",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittAusfuehren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "tuerKontext",
+    "darfEingeplant",
+    "kundenregelGeprueft",
+    "empfaenger",
+    "wiederholung",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

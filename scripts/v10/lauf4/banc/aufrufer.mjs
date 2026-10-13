@@ -77,9 +77,50 @@ const montagVon = (iso) => { const d = D(iso); d.setDate(d.getDate() - ((d.getDa
 export const wocheVon = (iso) => weekTagFor(montagVon(iso));
 
 /** Le Mitarbeiter d'un eingabe : `maId` écrit, sinon l'acteur s'il en est un. */
+// ------------------------------------------------------------
+//  L'HOMME QUE LE GESTE DÉSIGNE, SOUS TOUTES SES ÉCRITURES (13.10.2026)
+// ------------------------------------------------------------
+//  Mesuré en décomposant l'écart de la colonne écran : sur les 1 114 valeurs
+//  attendues que le banc ne rapporte pas, 937 sont portées par un geste que le
+//  banc n'a pas pu jouer, et 329 de celles-là tombent sur un MONDE dont le
+//  motif dit « aucun Mitarbeiter désigné ». Une valeur n'est pas rapportée
+//  parce que le geste n'a pas été joué, et le geste n'a pas été joué parce que
+//  mon adaptateur ne reconnaissait pas l'homme : la plomberie allait bien, la
+//  lecture de l'entrée non.
+//
+//  `maDes` ne lisait que `eingabe.maId`. Les formes mesurées qu'elle manquait,
+//  toutes présentes dans le Drehbuch :
+//    · `mitarbeiterId: "m02"` — le nom de champ de la maison, pas le mien ;
+//    · `mitarbeiter: "M10 Tobias Reim"` et `name: "Camille Perrin"` — que
+//      `personVon` sait déjà lire, et qui ne rend rien si ce n'est pas un homme
+//      connu, donc l'essayer ne coûte aucun faux appariement ;
+//    · `maId: "p-vt2609-m03"` — le COMPTE et non l'homme : le geste nomme la
+//      session là où la porte attend la personne ;
+//    · `id: "vt2609-av-m01-vorschuss"` — l'homme encodé DANS l'identifiant de
+//      l'enregistrement visé, dernière chance avant de renoncer.
+//  L'ordre compte : les champs qui NOMMENT un homme passent avant ceux où il
+//  n'est qu'incrusté, et l'acteur de la session passe en dernier, parce qu'un
+//  geste qui désigne quelqu'un d'autre ne parle pas de celui qui le joue.
+const MA_FELDER = Object.freeze(["maId", "mitarbeiterId", "mitarbeiter", "person", "personId", "name", "wer"]);
+/** « p-vt2609-m03 » → « m03 » : le compte porte l'homme à sa fin. */
+const ausKonto = (x) => (String(x || "").match(/^p-[\w-]*?-(m\d{2,})$/i) || [])[1] || null;
+/** « vt2609-av-m01-vorschuss » → « m01 » : l'homme incrusté dans un id. */
+const imBezeichner = (x) => (String(x || "").match(/(?:^|[^a-z0-9])(m\d{2,})(?:[^a-z0-9]|$)/i) || [])[1] || null;
+
 function maDes(eingabe, ctx) {
-  const id = (eingabe && eingabe.maId) || (ctx.akteur && ctx.akteur.maId);
-  return id ? maVon(id) : null;
+  const e = eingabe || {};
+  for (const f of MA_FELDER) {
+    const m = personVon(e[f]);
+    if (m) return m;
+  }
+  // Le compte, puis l'homme incrusté dans un identifiant : deux dernières
+  // chances, et seulement si aucun champ ne l'a NOMMÉ.
+  for (const f of [...MA_FELDER, "konto", "id"]) {
+    const k = ausKonto(e[f]) || (f === "id" ? imBezeichner(e[f]) : null);
+    if (k) { const m = maVon(k); if (m) return m; }
+  }
+  const sitz = (ctx.akteur && ctx.akteur.maId) || null;
+  return sitz ? maVon(sitz) : null;
 }
 const datumDes = (eingabe, ctx) => (eingabe && eingabe.datum) || ctx.tag;
 

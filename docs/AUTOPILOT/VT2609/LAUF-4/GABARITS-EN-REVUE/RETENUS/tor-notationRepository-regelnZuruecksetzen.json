@@ -1,0 +1,27 @@
+{
+  "familie": "tor-notationRepository-regelnZuruecksetzen",
+  "schirm": "notation",
+  "braucht": [
+    "grund"
+  ],
+  "toren": [
+    "notationRepository.regelnZuruecksetzen"
+  ],
+  "schritte": [
+    {
+      "klick": ".st-akt button.btn-ghost.sm:has-text(\"Bewertungsregeln\")",
+      "nav": true
+    },
+    {
+      "klick": ".st-panel button.btn-ghost.sm:has-text(\"Standard\")"
+    },
+    {
+      "fuelle": ".frage-box input.frage-voll[aria-label=\"Grund (Pflicht)\"]",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "DESTRUCTRICE (remet le barème de toute la maison au standard). Chemin Notation & Stellungnahme › ⚙ Bewertungsregeln › ↺ Standard (schirmHints gf/teamleiter/einsatzleiter). Vue « notation » = StellungnahmeBereich (src/legacy/App.jsx:6095 ; profils master, chefin, teamleiter, einsatzleiter : src/lib/roles.js:222-223, 269, 279). L'écran ne porte AUCUN data-anker/data-testid (grep src/modules/notation/components) : sélecteurs CSS. (1) « ⚙ Bewertungsregeln » : src/modules/notation/components/StellungnahmeBereich.jsx:172-176 (div.kf-lt-akt.st-akt > button.btn-ghost.sm, libellé tt(\"Bewertungsregeln\") + « ✓ » si barème propre), ouvre le panneau RegelnPanel (hôte l.736-739) et ne lit que regelnVerlauf : nav. (2) « ↺ Standard » : l.278-299 (button.btn-ghost.sm dans div.kf-item.blau.st-panel l.180, rendu SEULEMENT si eigen = no.regelnEigen ; sinon le pas échoue sans rien cliquer) ; il n'écrit rien lui-même, il ouvre frage({ wort: tt(\"ZURÜCKSETZEN\"), eingabe: { label: tt(\"Grund (Pflicht)\"), pflicht: true } }) l.282-289 ; il est gardé en clic NON nav comme dans les gabarits retenus (tor-backup-dashboardsZuruecksetzen, tor-materialRepository-bewegungenLeeren) pour que le jeu à blanc s'arrête AVANT la boîte et ne laisse aucune boîte ouverte sur la page du compte. (3) Le motif : src/components/Bestaetigen.jsx:78 (.modal.frage-box) et :115-118 (input.inp.frage-voll, aria-label = le libellé, non mehrzeilig) ; le champ du mot est un autre input.frage-voll (aria-label « Zum Bestätigen dieses Wort eingeben: … », :126-130) ; bouton fermé tant que le motif est vide (:46-47, :151). (4) bestaetige tape le mot lu dans .frage-lbl b (:124) et clique .m-actions button.btn-prim « Ja, auf Standard zurücksetzen » (:149-157 ; scripts/v10/lauf4/ecran/spielen.mjs:258-272) ; frage rend { ok, text } (src/lib/frage.js:63-67) → onReset(a.text.trim()) l.292 → no.regelnZuruecksetzen(grund) l.739 → src/modules/notation/hooks.js:48. Un seul barème dans la maison : aucun objet à choisir. Recette de la maison : scripts/v10/schirm/proben/s73-75-77-konf2-voie5.schirm.mjs:520-545 (menageBaremeStandard : klickText « Bewertungsregeln », klickText « Standard », boîte « ZURÜCKSETZEN ») ; le motif est l'input.frage-voll qui n'est pas celui du mot (scripts/v10/schirm/proben/be/gf-2.mjs:355-381)."
+}
