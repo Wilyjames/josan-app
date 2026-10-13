@@ -1,0 +1,12 @@
+{
+  "familie": "tor-lnManagementRepository-boxAkzeptieren",
+  "schirm": "ln",
+  "braucht": ["tag", "baustelle"],
+  "toren": ["lnManagementRepository.boxAkzeptieren"],
+  "schritte": [
+    { "klick": "button:has-text(\"Ohne LN (Zeitraum)\")", "nav": true },
+    { "waehle": ".wp .jw-knopf", "text": "$eingabe.tag" },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")) button.btn-mini.green:has-text(\"Vorschlag akzeptieren\")" }
+  ],
+  "anmerkung": "LnManagementView.jsx:1161-1172 (seg=zeitraum, section BAUSTELLENBOXEN OHNE LN, scopée par `week`) : BoxCard (:794-1060), bouton vert « Vorschlag akzeptieren » (:880, visible si needsLn && boxHatUpload) → mgmt.boxAkzeptieren(box), direct sans dialogue. eingabe.tag porte ICI la semaine en clair (contrairement à neuZuordnen/ablehnen/entkoppeln) : .wp .jw-knopf réglé avant, même sélecteur que lnAnfrageRepository.anfordern (W36). Carte scopée par titre seul (box.title), suffisant une fois la bonne semaine affichée (une box par Baustelle). Catalogue vérifié sans doublon."
+}
