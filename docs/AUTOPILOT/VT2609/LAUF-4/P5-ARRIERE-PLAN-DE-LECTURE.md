@@ -678,6 +678,40 @@ PAR CE QUE TOUT LE MONDE PEUT RÉSOUDRE, pas par le raccourci de celui qui écri
 Même famille que le nom qui ne dit pas ce que la valeur est : le mot existait, il
 ne désignait pas ce qu'on croyait.
 
+**LE JUGE SE DATE, LA PREUVE SE DATE, ET IL FAUT SAVOIR LEQUEL DES DEUX A BOUGÉ.**
+Trois crans d'un même article, chacun payé par une mesure.
+① LE JUGE SE DATE : vingt-quatre fichiers identiques à l'octet près avaient été
+rendus par un comparateur antérieur de 89 lignes, et rien ne le disait. Le remède
+est un bloc `herkunft` portant `richter: vergleich.mjs:<sha>`, avec sa formule :
+QUAND GIT EST MUET, LE CHAMP LE DIT AU LIEU DE MENTIR.
+② LA PREUVE SE DATE AUSSI : des comparaisons rendues par le juge d'un train
+relisaient des preuves de banc jouées huit trains plus tôt. Deux dates, pas une.
+③ ET IL FAUT SAVOIR SI LE CHANGEMENT TOUCHE CE QUE LE PRODUCTEUR JOUE OU CE QUE
+LE JUGE LIT. Mesuré : le banc joue `tor`, `akteur`, `eingabe` ; le juge lit
+`erwartet`, `kontrollen`, `lesen`. Sur 424 lignes, 352 ont un geste qui a changé,
+mais seules 212 ne sont PAS jugeables : les 129 dont seul l'ATTENDU a bougé
+gardent une preuve valable. Sans ce cran, l'annonce aurait été de 352 et aurait
+fait attendre 140 lignes qui ne le demandaient pas.
+④ LE QUATRIÈME CAS COMPLÈTE LE TABLEAU : un banc qui ne lit pas le CODE mais un
+ARTEFACT. Des rouges portaient sur des artefacts produits par deux commits
+antérieurs, pas sur la tête. La formule à retenir : LE GÉNÉRATEUR EST À JOUR, SA
+SORTIE NON. Un rouge d'artefact n'est pas un rouge de code, et les deux se lisent
+pareil.
+
+**UN HASH SE RELIT ENTRE DEUX MESSAGES DU MÊME TOUR, PAS SEULEMENT AVANT CHAQUE
+DÉPÊCHE.** Quatrième hash périmé d'une même nuit, et son autrice le requalifie
+elle même de faute de méthode et non d'accident : elle lisait `origin` avant
+chaque dépêche, mais pas entre deux MESSAGES du même tour, et une tête donnée à
+six fenêtres était périmée de 32 commits. La granularité de la relecture est le
+MESSAGE, pas le tour.
+
+**LE FICHIER ET LE SUFFIXE NE COÏNCIDENT QUE LÀ OÙ UN FICHIER A UN PROPRIÉTAIRE.**
+Précision qui sauve le routage : router par le dernier écrivain du FICHIER donne
+le bon propriétaire pour les corpus à un fichier par jour et un propriétaire par
+fichier, et le MAUVAIS pour les corpus ENGENDRÉS, où le dernier écrivain est le
+générateur et non le propriétaire du jour. Le suffixe de l'identifiant, lui, vaut
+dans les deux cas.
+
 **QUAND UN INSTRUMENT S'EST TROMPÉ TROIS FOIS SUR LE MÊME CHAMP, SON QUATRIÈME
 SILENCE EST UN SILENCE D'INSTRUMENT.** La plus utile des règles de ce dossier, et
 elle a été tenue par celui qui aurait eu le plus à gagner à l'ignorer. Trois
