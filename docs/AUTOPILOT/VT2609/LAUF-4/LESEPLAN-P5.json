@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-10-13T05:19:42.335Z",
+  "erzeugt": "2026-10-13T05:35:06.003Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
@@ -26,6 +26,7 @@
           "ueberall": false,
           "nach": "2026-11-26|einsatzleiter|referenz-schicht-lesen|B01#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail"
           ],
@@ -315,6 +316,7 @@
           "ueberall": false,
           "nach": "2026-11-26|unterkunft|funktion|uh-r4#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail"
           ],
@@ -6666,6 +6668,7 @@
           "ueberall": false,
           "nach": "2026-11-27|einsatzleiter|schicht-zusatz|B01-M04#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail"
           ],
@@ -10879,6 +10882,7 @@
           "ueberall": false,
           "nach": "2026-11-28|einsatzleiter|funktion|sd-r1#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail",
             "wochenplan.zelle.zusatz"
@@ -10971,6 +10975,7 @@
           "ueberall": false,
           "nach": "2026-11-28|unterkunft|funktion|unterkunft-einquartieren#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail"
           ],
@@ -10996,6 +11001,7 @@
           "ueberall": false,
           "nach": "2026-11-28|einsatzleiter|funktion|sd-r2#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail",
             "wochenplan.zelle.zusatz"
@@ -11079,6 +11085,7 @@
           "ueberall": false,
           "nach": "2026-11-28|einsatzleiter|funktion|sd-r3#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail"
           ],
@@ -11152,6 +11159,7 @@
           "ueberall": false,
           "nach": "2026-11-28|einsatzleiter|funktion|sd-r4#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail",
             "sd-nachweis"
@@ -11511,6 +11519,7 @@
           "ueberall": false,
           "nach": "2026-11-28|einsatzleiter|funktion|ma-r1#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "wochenplan.material"
           ],
           "lesungen": [
@@ -17008,6 +17017,7 @@
           "nach": "2026-11-29|einsatzleiter|funktion|wp-r1#v3",
           "voletAnker": [
             "wochenplan.zelle.zusatz",
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail"
           ],
@@ -21198,6 +21208,7 @@
           "ueberall": false,
           "nach": "2026-11-30|unterkunft|funktion|unterkunft-regeln#v3",
           "voletAnker": [
+            "wochenplan.karte",
             "plan.schicht-detail",
             "wochenplan.zelle.zusatz.detail"
           ],
