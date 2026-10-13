@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-13T09:54:50.195Z",
+ "erzeugtAm": "2026-10-13T10:05:44.198Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
