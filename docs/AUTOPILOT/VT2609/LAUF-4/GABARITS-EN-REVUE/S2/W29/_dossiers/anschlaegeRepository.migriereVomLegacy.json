@@ -1,0 +1,76 @@
+{
+ "tor": "anschlaegeRepository.migriereVomLegacy",
+ "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.migriereVomLegacy (src/modules/anschlaege/repository.js:341)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: Démarrage de l'app (legacy/App.jsx:1573), sans écran",
+  "master: verlauf",
+  "master: glocke",
+  "gf: Démarrage de l'app (legacy/App.jsx:1573), sans écran",
+  "lohn: Démarrage de l'app (legacy/App.jsx:1573), sans écran",
+  "material: Démarrage de l'app (legacy/App.jsx:1573), sans écran"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {},
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : la reprise unique de l'ancien Schwarzes Brett (state:brett, state:brettack) dans les Aushänge (state:anschlaege, state:anschlag_lesungen), sans réécrire les clés v1 (anschlaegeRepository.migriereVomLegacy), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|master|passage|anschlaegeRepository.migriereVomLegacy#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": []
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|anschlaegeRepository.migriereVomLegacy#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|lohn|ohne-w2|anschlaegeRepository.migriereVomLegacy#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": []
+  },
+  {
+   "id": "2026-11-26|material|ohne-v1|anschlaegeRepository.migriereVomLegacy#kontrolle",
+   "profil": "material",
+   "ergebnis": "ok",
+   "eingabeKeys": []
+  },
+  {
+   "id": "2026-11-26|master|ohne-r2|anschlaegeRepository.migriereVomLegacy#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": []
+  },
+  {
+   "id": "2026-12-03|master|ohne-m3|anschlaegeRepository.migriereVomLegacy#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": []
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
