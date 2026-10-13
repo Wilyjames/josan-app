@@ -1,6 +1,6 @@
 # LAUF 4 : bilan des trois semaines, du 26.11 au 16.12.2026, et 7 jours d'hiver (24.12.2026, 25.12.2026, 26.12.2026, 31.12.2026, 04.01.2027, 06.01.2027, 07.01.2027)
 
-Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-13 06:08 (UTC). Forme : `BILAN-VORLAGE.md`. Chaque jour a son bilan, `BILAN-<jour>.md`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.
+Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-13 06:49 (UTC). Forme : `BILAN-VORLAGE.md`. Chaque jour a son bilan, `BILAN-<jour>.md`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.
 
 ## 1. Ce que Wilfrid doit savoir
 
@@ -13,7 +13,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-13 06:08 (UTC). Forme : `BILA
 7. Profils : 31 profils ont joué (chaque Mitarbeiter sous son compte), dont 0 entièrement vert au banc et à l'écran.
 8. Chaînes : 0 verte sur 17 (17 portent au moins un geste) ; liens : 0 joué des deux côtés, 1880 ouverts sur 1669 au registre.
 9. Oracle au banc : fermé 3 soirs sur 28, ouvert 4, sans jugement 21, inconnu 0 ; à l'écran aux jalons : 30.11 rien à juger, aucune valeur ne cite l'oracle, 05.12 pas encore jugé, 4 gestes citent l'oracle, 09.12 pas encore jugé, 10 gestes citent l'oracle, 16.12 rien à juger, aucune valeur ne cite l'oracle ; volume écrit dans la base : inconnu (non mesuré).
-10. Ce qui bloque : 4683 gestes ne sont pas verts au banc : l'écran ne se joue pas avant (§8) ; preuves d'écran absentes ou illisibles pour 28 jours ; 2052 gestes se déclarent non jouables, avec leur motif ; 679 écarts ouverts de l'outil ou du monde (classes I et M) ; et 1 autre point au §10.
+10. Ce qui bloque : 4683 gestes ne sont pas verts au banc : l'écran ne se joue pas avant (§8) ; preuves d'écran absentes ou illisibles pour 27 jours ; 2052 gestes se déclarent non jouables, avec leur motif ; 679 écarts ouverts de l'outil ou du monde (classes I et M) ; et 1 autre point au §10.
 
 ## 2. Les trois semaines de chaque profil
 
@@ -5251,7 +5251,7 @@ Tenus à part, sans geste par nature (procédure, clauses remplacées) : 92.
 ## 10. Ce qui bloque
 
 1. 4683 gestes ne sont pas verts au banc : l'écran ne se joue pas avant (§8).
-2. Preuves d'écran absentes ou illisibles pour 28 jours.
+2. Preuves d'écran absentes ou illisibles pour 27 jours.
 3. 2052 gestes se déclarent non jouables, avec leur motif.
 4. 679 écarts ouverts de l'outil ou du monde (classes I et M).
 5. Le plan de couverture compte 3254 trous, éléments sans geste jouable au banc ou à l'écran.
@@ -5280,7 +5280,7 @@ Tenus à part, sans geste par nature (procédure, clauses remplacées) : 92.
 | 13.12 | 74 | présent, 74 lignes | absent | présent | absent |
 | 14.12 | 112 | présent, 111 lignes | absent | présent | absent |
 | 15.12 | 117 | présent, 117 lignes | absent | présent | absent |
-| 16.12 | 133 | présent, 132 lignes | absent | présent | absent |
+| 16.12 | 133 | présent, 132 lignes | présent, 2 lignes | présent | absent |
 | 24.12 | 1 | présent, 1 lignes | absent | présent | absent |
 | 25.12 | 1 | présent, 1 lignes | absent | présent | absent |
 | 26.12 | 1 | présent, 1 lignes | absent | présent | absent |
@@ -5290,6 +5290,8 @@ Tenus à part, sans geste par nature (procédure, clauses remplacées) : 92.
 | 07.01 | 14 | présent, 1 lignes | absent | présent | absent |
 
 Registres du lauf : DECKUNG-PLAN-LAUF-4.json : présent ; LIENS-LAUF-4.json : présent ; PROFILE-LAUF-4.json : présent.
+
+2 lignes de preuve ne renvoient à aucun geste du Drehbuch : elles ne colorent rien.
 
 ## 12. La boîte « zu erledigen » de chaque profil
 

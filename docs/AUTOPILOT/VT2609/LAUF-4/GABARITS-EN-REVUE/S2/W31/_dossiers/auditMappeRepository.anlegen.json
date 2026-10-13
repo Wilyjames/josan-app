@@ -1,0 +1,207 @@
+{
+ "tor": "auditMappeRepository.anlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
+ "gestenSansRecette": 13,
+ "eingabeKeysFrequence": {
+  "basis": 11,
+  "titel": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: lage",
+  "verwaltung: lage",
+  "teamleiter: lage",
+  "statistiker: lage",
+  "fahrgemeinschaft: lage",
+  "projektmanager: lage",
+  "qm: auditmappe",
+  "qm: verlauf",
+  "qm: glocke",
+  "statistiker: auditmappe",
+  "gf: auditmappe",
+  "unterkunft: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+  "akteur": {
+   "profil": "qm",
+   "konto": "p-rolle-qm"
+  },
+  "eingabe": {
+   "titel": "Audit DB InfraGO · Novembre 2026",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:auditmappen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Qualitätsmanagement : une Audit-Mappe (titre, id AM-<jour>-<rang>, version 1, première ligne de versionen « angelegt ») (auditMappeRepository.anlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|k10-lnb-refus-audit-mappe#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-verwaltung-refus-audit-mappe#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-11-30|k10-teamleiter-refus-audit-mappe#deckung",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-statistiker-refus-audit-mappe#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-07|k10-fahrgemeinschaft-refus-audit-mappe#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-projektmanager-refus-audit-mappe#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "titel",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "auditmappe.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.anlegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "titel",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "auditmappe.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-09|gf|veraltet|auditMappeRepository.anlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "titel",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "auditmappe.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.anlegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "titel",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "auditmappe.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.anlegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "titel"
+   ],
+   "rezeptAnker": [
+    "auditmappe.anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-12|k10-unterkunft-refus-audit-mappe#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-einsatzleiter-refus-audit-mappe#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

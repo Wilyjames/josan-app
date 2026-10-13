@@ -52,6 +52,9 @@ import { chromium } from "@playwright/test";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+// Le JOUR vient d une seule implementation : .slice(0,10) sur toISOString()
+// normalise au jour UTC et non au jour VECU — faux a 0 h et 1 h locales.
+import { horodatage } from "./paquet-servi.mjs";
 
 const W = resolve(fileURLToPath(import.meta.url), "../../../../..");
 const E = pathToFileURL(join(W, "scripts/v10/lauf4/ecran")).href;
@@ -711,7 +714,7 @@ try {
   // LA PREUVE PORTE SA PROVENANCE, sinon elle est NON VERIFIABLE : comment le
   // serveur a ete lance, et le marqueur releve AVANT la mesure avec son compte.
   d.porte_3 = {
-    ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: new Date().toISOString().slice(0, 10), verifie_sur: BASE,
+    ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: horodatage().releve_le, verifie_sur: BASE,
     profil_du_verificateur: PROFIL, semaine_du_verificateur: TAG, horloge_du_verificateur: UHR,
     route_de_mesure: ROUTE_DITE, route: ROUTE,
     paquet_servi: paquet ? {
