@@ -1,0 +1,11 @@
+{
+  "familie": "tor-dokumentAblage-anManagerZurueck",
+  "schirm": "ma/heute",
+  "braucht": ["id"],
+  "toren": ["dokumentAblage.anManagerZurueck"],
+  "schritte": [
+    { "klick": "[data-anker=\"sakra-mappe-dokument-oeffnen\"][data-dokument=\"${eingabe.id}\"]", "nav": true },
+    { "klick": "[data-anker=\"dokument.zurueck-an-manager\"]" }
+  ],
+  "anmerkung": "src/components/SakraMappe.jsx:430-431 : bouton réel [data-anker=\"sakra-mappe-dokument-oeffnen\"][data-dokument=d.id] ouvre MaDokument (App.jsx:19678-19681) → DokumentAnsicht.jsx:990-995 bouton réel [data-anker=\"dokument.zurueck-an-manager\"] (rendu seulement si rueckwegOffen) → zurueckAnManager() (:638-657) → onZurueckAnManager(d.id,{von:akteur}) — SANS boîte de confirmation ni champ grund (contrairement à archivieren/versionAnlegen du même fichier). eingabe.id réel (dok-vt2609-ln-b01-kw48), pas un placeholder. Doute assumé (repris de PORTES-SANS-GABARIT.md) : si la Mappe du jour porte plusieurs documents, le premier visible n'est pas garanti autrement que par data-dokument, qui cible précisément celui-ci — pas de résidu d'ambiguïté en réalité une fois l'id interpolé. Catalogue vérifié sans doublon."
+}
