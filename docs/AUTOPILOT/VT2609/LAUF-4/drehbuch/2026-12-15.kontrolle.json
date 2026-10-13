@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:961)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:961",
    "eingabe": {
     "mitarbeiterId": "u310-a",
     "akteur": "Petra Sommer",
@@ -73,6 +74,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:386)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:386",
    "eingabe": {
     "mitarbeiterId": "u310-a",
     "akteur": "Petra Sommer",
@@ -132,6 +134,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:961)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:961",
    "eingabe": {
     "mitarbeiterId": "m14",
     "akteur": "Petra Sommer",
@@ -187,6 +190,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:386)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:386",
    "eingabe": {
     "mitarbeiterId": "m01",
     "akteur": "Petra Sommer",
@@ -242,6 +246,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:961)",
    "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:961",
    "eingabe": {
     "maId": "u310-b",
     "akteur": "Bettina Rau",
@@ -321,6 +326,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:961)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:961",
    "eingabe": {
     "mitarbeiterId": "u310-a",
     "akteur": "Marek Wolf",
@@ -383,6 +389,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:386)",
    "tor": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:386",
    "eingabe": {
     "maId": "u310-b",
     "akteur": "Bettina Rau",
@@ -462,6 +469,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:386)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:386",
    "eingabe": {
     "mitarbeiterId": "u310-a",
     "akteur": "Marek Wolf",

@@ -6010,6 +6010,34 @@ export async function liensBerechnen(racine = RACINE) {
   // donc nommés, avec leur lecteur, l'unité qui lit, le nombre d'appelants, et
   // l'hypothèse que la mesure soutient. Je ne tranche pas la radiation, qui est
   // du registre : je dis seulement ce que la mesure soutient.
+  // QUI CHARGE CE MODULE. Une lecture au chargement d'un module n'a pas
+  // d'appelant : elle s'exécute dès que le module est importé. Dire « aucune
+  // unité ne l'appelle » est donc vrai et trompeur à la fois. On cherche donc
+  // les composants qui importent ce fichier, directement ou à un remove, pour
+  // distinguer « lu au chargement d'un module qu'un écran charge » de « code
+  // que rien n'atteint ». Mesuré le 13.10 sur le train 16 : des 14 liens sans
+  // appelant, 13 se lisent au chargement de src/modules/dokumentation/repository.js,
+  // importé par src/modules/abschluss/repository.js, lui-même importé par six
+  // composants ; le quatorzième, src/data/repositories/planung.js:110
+  // (leseSyncFehler), n'a qu'UNE occurrence dans tout le dépôt, sa propre
+  // définition, donc aucun appelant même par un nom calculé.
+  const importeursJsx = (rel) => {
+    const nom = rel.replace(/^src\//, "").replace(/\.jsx?$/, "");
+    const queue = [nom], vus = new Set([nom]), ecrans = new Set();
+    for (let tour = 0; tour < 2 && queue.length; tour++) {
+      for (const cible of queue.splice(0, queue.length)) {
+        const kurz = cible.split("/").slice(-2).join("/");
+        const motif = new RegExp("(?:from|import\\()\\s*[\"'][^\"']*" + kurz.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:\\.jsx?)?[\"']");
+        for (const [datei, d] of erg.q) {
+          if (!(d.zeilen || []).some((z) => motif.test(z))) continue;
+          if (/\.jsx$/.test(datei)) { ecrans.add(datei); continue; }
+          const n2 = datei.replace(/^src\//, "").replace(/\.jsx?$/, "");
+          if (!vus.has(n2)) { vus.add(n2); queue.push(n2); }
+        }
+      }
+    }
+    return [...ecrans].sort();
+  };
   const liensSansEcran = erg.liens.filter((l) => !l.lecteurs.some((r) => r.ecran)).map((l) => {
     const lecteurs = l.lecteurs.map((r) => {
       const u = karte.einheitAn ? karte.einheitAn(r.datei, r.zeile) : null;
@@ -6032,21 +6060,27 @@ export async function liensBerechnen(racine = RACINE) {
       return { modul: r.modul, datei: r.datei, zeile: r.zeile, unite: nom || "<module>", appelants: appelants.length, appelantsEcran: parEcran.length, chemin: r.weg };
     });
     const aucunAppelant = lecteurs.every((x) => !x.appelants);
+    // pour une lecture au chargement, l'écran qui charge le module vaut l'appelant
+    const chargeurs = auChargementDeModule(lecteurs) ? [...new Set(lecteurs.flatMap((x) => (x.unite === "<module>" ? importeursJsx(x.datei) : [])))] : [];
     const parEcran = lecteurs.some((x) => x.appelantsEcran);
     const auChargement = lecteurs.every((x) => x.unite === "<module>");
-    const motif = aucunAppelant
+    const motif = auChargement && chargeurs.length
+      ? "lu au chargement du module, et ce module est chargé par " + chargeurs.length + " composant(s) : " + chargeurs.slice(0, 3).map((x) => x.replace(/^src\//, "")).join(", ")
+      : aucunAppelant
       ? "aucune unité du code n'appelle le lecteur"
       : parEcran
         ? "un composant appelle le lecteur, survit aux gardes du relevé, et la remontée ne nomme pourtant pas l'écran"
         : auChargement
           ? "la lecture a lieu au chargement du module, hors de toute unité appelable"
           : "le lecteur est appelé, mais par aucun composant : collecteur, chaîne ou outil";
-    const hypothese = aucunAppelant
-      ? "à instruire, et peut-être à rayer : aucun appelant, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
+    const hypothese = auChargement && chargeurs.length
+      ? "à jouer autrement : la lecture s'exécute au chargement du module, qu'un écran charge, donc aucun geste ne la provoque et elle ne se raye pas ; sa preuve est le chargement"
+      : aucunAppelant
+      ? "à instruire, et peut-être à rayer : aucun appelant, et aucun composant ne charge son module, donc aucun geste ne peut provoquer cette lecture (même forme que le §6 point 4)"
       : parEcran
         ? "jouable : l'écran existe et c'est mon relevé qui ne le nomme pas encore ; rien à rayer"
         : "à jouer autrement : la lecture a lieu hors écran, et sa preuve est la sortie du collecteur ou de la chaîne, pas une ancre";
-    return { id: l.id, fait: l.fait, art: l.art, porte: l.ecrivain.porte, lecteurs, motif, hypothese };
+    return { id: l.id, fait: l.fait, art: l.art, porte: l.ecrivain.porte, lecteurs, ...(chargeurs.length ? { chargeurs } : {}), motif, hypothese };
   });
   const summe = {
     portesEcriture: Object.keys(erg.portes).length,
@@ -6935,6 +6969,9 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     ancresIntrouvables: Object.fromEntries([...unbekannteAnker].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),
   };
 }
+
+/** Une lecture qui n'a lieu qu'au chargement d'un module. */
+export const auChargementDeModule = (lecteurs) => lecteurs.length > 0 && lecteurs.every((x) => x.unite === "<module>");
 
 /** L'empreinte du relevé lui-même : les douze premiers signes du sha256 de
  *  `scripts/v10/lauf4/liens.mjs`. Elle est écrite dans la table pour qu'on

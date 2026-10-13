@@ -608,6 +608,33 @@ clic qui change l'adresse est `OUVERT_PAR_LE_PAS`, avec un attribut
 et `OUVERT_PAR_NAVIGATION` est RÉSERVÉ aux portes dont le GESTE est lui même un
 acte de navigation, entrée de menu, onglet, adresse tapée.
 
+**UNE RÈGLE PEUT RÉUSSIR À UNE ÉCHELLE ET ÉCHOUER À UNE AUTRE, ET LA MESURE
+IMPOSE DE LE DIRE.** Cas mesuré et NON posé : la borne d'une preuve d'aval à
+l'unité du lecteur réussit par COUPLE (lien, lecteur) — médiane 1 ancre par
+unité, 533 liens ayant une preuve nette dont le meilleur lecteur ne porte qu'une
+à trois ancres — et ÉCHOUE par LIEN, médiane 85 et maximum 236, parce qu'un lien
+a huit lecteurs d'écran en moyenne et que la somme de leurs unités reproduit le
+bruit de la règle large. Là où la borne ne vaut RIEN, c'est nommé : 23 unités de
+plus de 600 lignes, dont une de 5 129 lignes portant 54 ancres. Dans une unité de
+cette taille, 54 ancres ne prouvent rien d'un lien en particulier, et la borne
+par unité y vaut la borne par vue, c'est à dire rien.
+
+ET LA TROISIÈME VOIE EST LA BONNE, celle que ni le mesureur ni moi n'avions vue :
+UNE RÈGLE HORS DOMAINE NE SE POSE PAS ET NE SE REFUSE PAS, ELLE SE POSE AVEC SON
+DOMAINE. Le mesureur avait refusé de poser, ce qui était le bon réflexe ; la
+coordination l'a posée AVEC ses bornes, utilisable pour les 533 liens à preuve
+nette, les 1 071 hors domaine NOMMÉS hors domaine, et la liste des 23 unités
+géantes jointe. Les deux erreurs possibles sont chiffrées, et c'est ce qui rend
+la décision démontrable : posée sans son domaine, elle aurait fabriqué 1 071
+fausses preuves ; refusée en bloc, elle aurait perdu 533 preuves vraies. Le choix
+n'était donc pas entre poser et refuser.
+
+Celui qui l'a mesurée n'avait PAS posé au registre de lui même : il a rendu la
+mesure, la distinction d'échelle, et la liste des 23 unités où elle ne vaut pas. C'est l'échec annoncé d'avance, et ce qu'il enseigne est précis : la
+lecture statique s'arrête à la TAILLE de l'unité, et le reste se mesurera en
+jouant. UNE RÈGLE QU'ON REND AVEC SON DOMAINE DE VALIDITÉ EST UTILISABLE ; LA
+MÊME RÈGLE POSÉE SANS LUI AURAIT FABRIQUÉ MILLE SOIXANTE-ONZE FAUSSES PREUVES.
+
 **UN CRIBLE QUI RATE DOIT RENDRE UNE LIGNE CORRIGIBLE, JAMAIS UNE VALEUR QU'ON
 CROIRA.** Mise en œuvre à citer : le crible d'onglets est EXPLICITE (`.blick.`,
 `.seg-`, `.reiter`, `ln-volet-`), et s'il rencontre un onglet nommé autrement, il
@@ -665,6 +692,33 @@ lettres, « jusqu'à 14 liens peuvent y rentrer si un appelant à nom calculé l
 est trouvé ; non radiés ». Un chiffre retenu laisse chacun travailler sur son
 estimation privée ; un chiffre qui dit sa marge est utilisable tout de suite et
 ne mentira pas quand la marge se refermera.
+
+ET LA SUITE DE CE CAS EST LA MEILLEURE DÉMONSTRATION DE LA RÈGLE : la seconde
+mesure a été rendue au tour suivant et LA MARGE S'EST REFERMÉE À ZÉRO. Aucun des
+quatorze ne rentre, le chiffre est devenu FERME sans avoir eu à être retiré ni
+corrigé, et la phrase de marge s'efface. Un chiffre publié avec sa marge survit
+à sa propre incertitude ; retenu, il aurait fait attendre tout le monde pour
+aboutir au même nombre.
+
+**UN CHIFFRE QUI NE BOUGE PAS EST UN SIGNAL.** Deux bogues de sonde trouvés par
+ce seul moyen, et par leur auteur : une détection d'import lisait un champ `text`
+que ses sources ne portent pas (elles portent `zeilen`), donc elle ne trouvait
+RIEN ; et la suivante refusait le suffixe `.js` dans le chemin, donc elle
+manquait `from "../dokumentation/repository.js"`. Les deux fois, c'est le CHIFFRE
+INCHANGÉ qui a averti, pas le code. Quand on améliore un instrument et que son
+résultat ne bouge pas, le soupçon va à l'instrument avant d'aller à l'absence.
+Même famille que le filtre appliqué après l'extraction, et c'est la troisième
+forme de la même loi.
+
+**UNE ABSENCE D'APPELANT PEUT VOULOIR DIRE « LU AU CHARGEMENT », PAS « MORT ».**
+Sur quatorze liens sans appelant, TREIZE se lisent au niveau MODULE : le fait est
+lu dès que le module est importé, et quatre composants au moins chargent cette
+chaîne. « Aucune unité ne l'appelle » était donc vrai ET trompeur à la fois,
+puisque aucun geste ne la provoque et qu'elle ne se raye pas pour autant. Ces
+treize se classent « à jouer autrement, preuve par le CHARGEMENT », avec leurs
+chargeurs nommés. Le quatorzième, lui, est bien du code mort : son nom n'a
+qu'UNE occurrence dans tout le dépôt, sa propre définition. Avant de rayer une
+lecture sans appelant, chercher si elle s'exécute à l'IMPORT.
 
 ET LA MOITIÉ DE LA RÈGLE QU'ON OUBLIE : UNE CONDITION QUI PORTE DEUX MESURES
 N'EST PAS SATISFAITE PAR UNE. Celui qui a posé la condition est le seul à savoir

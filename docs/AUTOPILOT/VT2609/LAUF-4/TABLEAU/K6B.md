@@ -1,5 +1,78 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — compteurs en dur : LOT FERMÉ à zéro conversion, intentions de K9 reçues et lues ; gisement, 1 verdict de plus (CORRIGÉ)
+
+**Compteurs en dur — clôture.** `RAPPORTS/K9-INTENTIONS-ASSERTIONS.md` est arrivé
+(fusionné avec `v2-socle` à `cf8ed842e`, train 21). Lu en entier. Résultat :
+**zéro conversion à faire, de ma main, sur les treize fichiers.**
+- Sur ses douze fichiers `ecran-*` : K9 avait DÉJÀ fait les trois seules
+  conversions réelles sur sa propre branche avant d'écrire le document
+  (`fef1f43fd`, `6a50585ad`, `c23899593` — vérifiés ancêtres de ce HEAD par
+  `git merge-base --is-ancestor`, tous trois `yes`). Pour chaque assertion
+  restante, l'intention écrite est **RESTE** (loi, ou mesure de cohérence
+  interne d'un gabarit figé dans le banc) — la carte comptait une version
+  antérieure de ses bancs et surcomptait donc 41 assertions qui n'existent
+  plus comme littéraux à convertir.
+- `j0-plan` (9 assertions) : K9 refuse explicitement d'y toucher (pas son
+  fichier, mot de la coordination jamais vu) et RECOMMANDE de tout laisser
+  (8 mesures de cohérence d'un artefact daté + 1 loi), mais dit lui-même
+  que la décision n'est pas la sienne. Je fais pareil, pour la même raison :
+  je ne touche pas un fichier dont la propriété est contestée, et je ne
+  convertis rien sur sa seule recommandation sans qu'elle me soit adressée
+  explicitement. **Reste ouvert pour la coordination : qui tranche
+  `j0-plan`.**
+- Donc : lot pris en main, intentions lues, zéro conversion faite ET zéro
+  conversion restant à faire sur les 12 fichiers qui m'étaient clairement
+  attribués. Clos de mon côté, sous réserve de `j0-plan`.
+
+**Gisement — 1 verdict de plus, CORRIGÉ** (le balayage continue en
+parallèle, comme annoncé). Sur ce même HEAD.
+
+### 10. Titre de cloche identique pour « Ausfall bezahlt » et « Storniert » (s17-ausfall-storno-defizit.schirm.mjs)
+- **Nommé par la sonde** : message conditionnel au verdict mesuré,
+  `s17-ausfall-storno-defizit.schirm.mjs:268-270` — si les deux titres de
+  notification (après bascule « Ausfallschicht bezahlt » puis « Storniert »
+  sur le même jour) sont identiques, le message dit explicitement « defaut
+  non corrige, ou non mesure ».
+- **Ancre src/ réelle** : `src/modules/notifications/ereignisse.js:181-225`
+  (`baustelleStorniertNotif`) et `:36-39` (`stornoLabel`, via
+  `statusWirkung`, `src/lib/lohn.js:66-71`).
+- **Verdict : CORRIGÉ**, et solidement. Preuve : ligne 217,
+  `titel: ausfall ? label : "Baustelle storniert"` — pour un statut
+  `Ausfallschicht*`, `label` vient de `statusWirkung` qui rend pour
+  `"Ausfallschicht bezahlt"` le libellé `"Ausfall · bezahlt"`
+  (`lohn.js:69`), distinct de `"Baustelle storniert"` utilisé pour le seul
+  statut `"Storniert"`. Les deux titres mesurés par la sonde NE PEUVENT PAS
+  être identiques avec ce code. Le fichier `ereignisse.js` documente
+  lui-même ce correctif en détail (commentaire daté, lignes 139-211)
+  comme la réparation d'un défaut réel mesuré en production (deux hommes,
+  même Baustelle, « 2× Baustelle storniert » dans la cloche groupée).
+- **Banc** : `src/modules/notifications/__tests__/agenten-szenario-s17-zwei-glocken-zwei-wahrheiten.test.js`
+  — banc dédié, **11/11 verts** sur ce HEAD (`npx vitest run` exécuté ce
+  jour). Deux écritures réelles en séquence y sont jouées (bezahlt, puis
+  storniert) — satisfait mon critère « deux écritures en vol ».
+
+**Bilan cumulé du gisement : 10 cas mesurés** (9 défauts/verdicts +
+`KontrolleVorbereiten`), reste 162 fichiers hors `be/` + huit fichiers
+`be/*.mjs` entamés mais pas finis dans leur sweep complet de corps
+(fuhrpark-2, gf-2, material-4, mitarbeiter-3/4/5, statistiker-1/3,
+verwaltung-3 : en-têtes lus, corps non entièrement lu — rendement
+décroissant observé sur les en-têtes, voir note ci-dessous).
+
+**Note honnête sur le rendement** : ce tour de balayage (gf-2 en-tête, `be/
+_ks-beleg.mjs`, et une quinzaine de fichiers `sXX-*.schirm.mjs` grepés par
+mots-clés) n'a produit qu'UN verdict exploitable (le n°10 ci-dessus, et il
+est CORRIGÉ, pas NON CORRIGÉ). Les autres accroches trouvées par mot-clé
+(« defaut », « non corrige », « subsiste », etc.) se sont révélées être,
+systématiquement : (a) des auto-corrections de la SONDE elle-même décrites
+au passé (gf-2, six puis quatre « defauts » tous déjà réparés côté
+instrument, aucun côté src/), ou (b) des faux positifs linguistiques
+(« défaut » = absence/manque, comme `beleg_mangel` dans `_ks-beleg.mjs`,
+pas « bug »). Je continue, mais le gisement semble s'épuiser sur ce
+registre de recherche par mot-clé ; les prochaines trouvailles utiles à M7
+viendront probablement plus vite d'une lecture complète des corps des
+`be/*.mjs` restants (profil écriture) que d'un grep supplémentaire.
+
 ## 2026-10-13 (suite) — nouveau lot reçu (compteurs en dur, 13 fichiers de K9) : pris en main, AUCUNE conversion faite — bloqué sur les intentions de K9
 
 **Reçu de l'Adjointe 2** : convertir jusqu'à 54 assertions à chiffre en dur

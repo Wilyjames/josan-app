@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:22.728Z"
+  },
   "tag": "2026-11-27",
-  "erzeugt": "2026-11-27T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:22.649Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-11-27.jsonl",
@@ -3055,7 +3062,7 @@
       "id": "2026-11-27|unterkunft|funktion|uu-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3066,7 +3073,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "unterkunft-uebersicht",
+        "anker": "uu-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-27|projektmanager|funktion|pm-projekt-anlegen#v3",
@@ -3405,7 +3418,7 @@
       "id": "2026-11-27|unterkunft|funktion|uu-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3416,7 +3429,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "unterkunft-uebersicht",
+        "anker": "uu-r2",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-27|statistiker|funktion|statistiker-defizit#v3",
@@ -3504,7 +3523,7 @@
       "id": "2026-11-27|unterkunft|funktion|uu-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3515,7 +3534,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "unterkunft-uebersicht",
+        "anker": "uu-r3",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-11-27|statistiker|funktion|statistiker-mitteilungen#v3",

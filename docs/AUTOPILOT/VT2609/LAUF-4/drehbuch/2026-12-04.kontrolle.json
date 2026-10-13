@@ -14,6 +14,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:452)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:452",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -173,6 +174,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:452)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:452",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Jonas Reuter",
@@ -252,6 +254,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:452)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:452",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B02>betrifft",
     "von": "Bettina Rau",
@@ -343,6 +346,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:392)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:392",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -404,6 +408,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:392)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:392",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -554,6 +559,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:392)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:392",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Jonas Reuter",
@@ -627,6 +633,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:392)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:392",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Bettina Rau",
@@ -715,6 +722,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:348)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:348",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -883,6 +891,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:348)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:348",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -971,6 +980,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:348)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:348",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -1071,6 +1081,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAbgeben (src/lib/audit/nichtkonformitaeten.js:780)",
    "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:780",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E01",
@@ -1249,6 +1260,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAbgeben (src/lib/audit/nichtkonformitaeten.js:780)",
    "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:780",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E01",
@@ -1328,6 +1340,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAbgeben (src/lib/audit/nichtkonformitaeten.js:780)",
    "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:780",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E01",
@@ -1422,6 +1435,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:548)",
    "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:548",
    "eingabe": {
     "id": "NK-20261202-0001",
     "art": "korrektur",
@@ -1592,6 +1606,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:548)",
    "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:548",
    "eingabe": {
     "id": "NK-20261202-0001",
     "art": "korrektur",
@@ -1675,6 +1690,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:548)",
    "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:548",
    "eingabe": {
     "id": "NK-20261202-0001",
     "art": "vorbeugung",
@@ -1768,6 +1784,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungNachtragen (src/modules/zeitbefund/repository.js:787)",
    "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:787",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -1847,6 +1864,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungNachtragen (src/modules/zeitbefund/repository.js:787)",
    "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:787",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -2020,6 +2038,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungNachtragen (src/modules/zeitbefund/repository.js:787)",
    "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:787",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -2114,6 +2133,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungNachtragen (src/modules/zeitbefund/repository.js:787)",
    "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:787",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -2220,6 +2240,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrekturAlsGelesen (src/modules/zeitbefund/repository.js:569)",
    "tor": "zeitbefundRepository.korrekturAlsGelesen",
+   "torOrt": "src/modules/zeitbefund/repository.js:569",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "korrekturId": "<id du décompte abrechnungSetzen>",
@@ -2380,6 +2401,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrekturAlsGelesen (src/modules/zeitbefund/repository.js:569)",
    "tor": "zeitbefundRepository.korrekturAlsGelesen",
+   "torOrt": "src/modules/zeitbefund/repository.js:569",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "korrekturId": "<id du décompte abrechnungSetzen>",
@@ -2458,6 +2480,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrekturAlsGelesen (src/modules/zeitbefund/repository.js:569)",
    "tor": "zeitbefundRepository.korrekturAlsGelesen",
+   "torOrt": "src/modules/zeitbefund/repository.js:569",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "korrekturId": "<même id>",
@@ -2548,6 +2571,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "dateien",
     "rolle": "lnb",
@@ -2597,6 +2621,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:288)",
    "tor": "dateienRepository.baustelleArchivieren",
+   "torOrt": "src/modules/dateien/repository.js:288",
    "eingabe": {
     "stuecke": [
      {
@@ -2683,6 +2708,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:350)",
    "tor": "dateienRepository.fotoHinzufuegen",
+   "torOrt": "src/modules/dateien/repository.js:350",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "foto": {
@@ -2767,6 +2793,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoLoeschen (src/modules/dateien/repository.js:430)",
    "tor": "dateienRepository.fotoLoeschen",
+   "torOrt": "src/modules/dateien/repository.js:430",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
@@ -2834,6 +2861,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:606)",
    "tor": "dateienRepository.fotoVerschieben",
+   "torOrt": "src/modules/dateien/repository.js:606",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -2910,6 +2938,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoWiederherstellen (src/modules/dateien/repository.js:535)",
    "tor": "dateienRepository.fotoWiederherstellen",
+   "torOrt": "src/modules/dateien/repository.js:535",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
@@ -2977,6 +3006,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusEntfernen (src/modules/dateien/repository.js:200)",
    "tor": "dateienRepository.statusEntfernen",
+   "torOrt": "src/modules/dateien/repository.js:200",
    "eingabe": {
     "dateiIds": [
      "foto:{fileId de la photo du 29.11}",
@@ -3054,6 +3084,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusSetzen (src/modules/dateien/repository.js:114)",
    "tor": "dateienRepository.statusSetzen",
+   "torOrt": "src/modules/dateien/repository.js:114",
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
     "status": "in_bearbeitung",
@@ -3135,6 +3166,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#datencenterRepository.einstellungenSpeichern (src/modules/datencenter/repository.js:102)",
    "tor": "datencenterRepository.einstellungenSpeichern",
+   "torOrt": "src/modules/datencenter/repository.js:102",
    "eingabe": {
     "patch": {
      "dokumente": {
@@ -3214,6 +3246,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#datencenterRepository.unterlageAnfordern (src/modules/datencenter/repository.js:315)",
    "tor": "datencenterRepository.unterlageAnfordern",
+   "torOrt": "src/modules/datencenter/repository.js:315",
    "eingabe": {
     "dok": {
      "id": "md:<id du Dokument Typ 0 de m06>",
@@ -3294,6 +3327,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentkatalogRepository.katalogBeobachten (src/modules/datencenter/katalogRepository.js:75)",
    "tor": "dokumentkatalogRepository.katalogBeobachten",
+   "torOrt": "src/modules/datencenter/katalogRepository.js:75",
    "eingabe": {
     "katalog": {
      "version": "K2-2026-11-30",
@@ -3377,6 +3411,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegen (src/modules/datencenter/registerRepository.js:221)",
    "tor": "dokumentregisterRepository.ablegen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:221",
    "eingabe": {
     "fiche": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -3465,6 +3500,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegenViele (src/modules/datencenter/registerRepository.js:297)",
    "tor": "dokumentregisterRepository.ablegenViele",
+   "torOrt": "src/modules/datencenter/registerRepository.js:297",
    "eingabe": {
     "fichen": [
      {
@@ -3551,6 +3587,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ficheZuruecknehmen (src/modules/datencenter/registerRepository.js:268)",
    "tor": "dokumentregisterRepository.ficheZuruecknehmen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:268",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
     "von": "Carla Ihde",
@@ -3624,6 +3661,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:452)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:452",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Carla Ihde",
@@ -3703,6 +3741,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:474)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:474",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Carla Ihde",
@@ -3783,6 +3822,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:392)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:392",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Carla Ihde",
@@ -3856,6 +3896,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:348)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:348",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -3944,6 +3985,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzenViele (src/modules/datencenter/registerRepository.js:484)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
+   "torOrt": "src/modules/datencenter/registerRepository.js:484",
    "eingabe": {
     "liste": [
      {
@@ -4023,6 +4065,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:425)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:425",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Carla Ihde",
@@ -4096,6 +4139,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2416)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
+   "torOrt": "src/modules/kraftstoff/repository.js:2416",
    "eingabe": {
     "dateiId": "{dateiId}",
     "belegBetrag": 12.34,
@@ -4178,6 +4222,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2417)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
+   "torOrt": "src/modules/kraftstoff/repository.js:2417",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Carla Ihde",
@@ -4257,6 +4302,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1378)",
    "tor": "dokumentAblage.akzeptieren",
+   "torOrt": "src/lib/dokument/ablage.js:1378",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -4336,6 +4382,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:462)",
    "tor": "dokumentAblage.entwurfAnlegen",
+   "torOrt": "src/lib/dokument/ablage.js:462",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -4417,6 +4464,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1559)",
    "tor": "dokumentAblage.exportieren",
+   "torOrt": "src/lib/dokument/ablage.js:1559",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -4494,6 +4542,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:805)",
    "tor": "dokumentAblage.freigeben",
+   "torOrt": "src/lib/dokument/ablage.js:805",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -4575,6 +4624,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:932)",
    "tor": "dokumentAblage.korrekturAnfordern",
+   "torOrt": "src/lib/dokument/ablage.js:932",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "feld",
@@ -4657,6 +4707,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635)",
    "tor": "dokumentAblage.korrigieren",
+   "torOrt": "src/lib/dokument/ablage.js:635",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -4753,6 +4804,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:516)",
    "tor": "dokumentAblage.nachfuehren",
+   "torOrt": "src/lib/dokument/ablage.js:516",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -4847,6 +4899,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1287)",
    "tor": "dokumentAblage.papierLnAnlegen",
+   "torOrt": "src/lib/dokument/ablage.js:1287",
    "eingabe": {
     "datei": {
      "name": "LN_B01_KW48_scan.pdf",
@@ -4936,6 +4989,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1509)",
    "tor": "dokumentAblage.rueckgabe",
+   "torOrt": "src/lib/dokument/ablage.js:1509",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -5018,6 +5072,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:563)",
    "tor": "dokumentAblage.speichern",
+   "torOrt": "src/lib/dokument/ablage.js:563",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
     "von": "Carla Ihde",
@@ -5086,6 +5141,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1417)",
    "tor": "dokumentAblage.versionAnlegen",
+   "torOrt": "src/lib/dokument/ablage.js:1417",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -5165,6 +5221,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1203)",
    "tor": "dokumentAblage.zuordnen",
+   "torOrt": "src/lib/dokument/ablage.js:1203",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "baustelle": "23.11-29.11.26|0",
@@ -5255,6 +5312,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1446)",
    "tor": "dokumentAblage.zustand",
+   "torOrt": "src/lib/dokument/ablage.js:1446",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -5335,6 +5393,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:595)",
    "tor": "lnManagementRepository.boxManuellZuordnen",
+   "torOrt": "src/modules/ln/managementRepository.js:595",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 1,
@@ -5422,6 +5481,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:816)",
    "tor": "lnManagementRepository.dateiLoeschen",
+   "torOrt": "src/modules/ln/managementRepository.js:816",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "rec": {
@@ -5510,6 +5570,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:723)",
    "tor": "lnManagementRepository.lnHochladen",
+   "torOrt": "src/modules/ln/managementRepository.js:723",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "fileId": "ln-vt2609-b05-ln-manager",
@@ -5600,6 +5661,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1077)",
    "tor": "lnManagementRepository.tankbelegAufheben",
+   "torOrt": "src/modules/ln/managementRepository.js:1077",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-1",
     "akteur": "Carla Ihde",
@@ -5681,6 +5743,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:910)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
+   "torOrt": "src/modules/ln/managementRepository.js:910",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -5761,6 +5824,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1050)",
    "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
+   "torOrt": "src/modules/ln/managementRepository.js:1050",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-4",
     "ziele": [
@@ -5854,6 +5918,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeSetzen (src/modules/ln/postfachRepository.js:374)",
    "tor": "lnPostfachRepository.ausnahmeSetzen",
+   "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "von": "Carla Ihde",
@@ -5930,6 +5995,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeZuruecknehmen (src/modules/ln/postfachRepository.js:400)",
    "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
+   "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "von": "Carla Ihde",
@@ -6006,6 +6072,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.erwartungBestaetigen (src/modules/ln/postfachRepository.js:284)",
    "tor": "lnPostfachRepository.erwartungBestaetigen",
+   "torOrt": "src/modules/ln/postfachRepository.js:284",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "datum": "2026-11-26",
@@ -6087,6 +6154,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.erwartungZuruecknehmen (src/modules/ln/postfachRepository.js:330)",
    "tor": "lnPostfachRepository.erwartungZuruecknehmen",
+   "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
     "von": "Carla Ihde",
@@ -6166,6 +6234,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.kwOeffnen (src/modules/ln/postfachRepository.js:240)",
    "tor": "lnPostfachRepository.kwOeffnen",
+   "torOrt": "src/modules/ln/postfachRepository.js:240",
    "eingabe": {
     "kw": "2026-KW48",
     "grund": "LAUF 4, essai : Leistungsnachweis nachgereicht, Woche neu prüfen",
@@ -6242,6 +6311,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.kwSchliessen (src/modules/ln/postfachRepository.js:177)",
    "tor": "lnPostfachRepository.kwSchliessen",
+   "torOrt": "src/modules/ln/postfachRepository.js:177",
    "eingabe": {
     "kw": "2026-KW48",
     "offen": 0,
@@ -6323,6 +6393,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.prioritaetSetzen (src/modules/ln/postfachRepository.js:431)",
    "tor": "lnPostfachRepository.prioritaetSetzen",
+   "torOrt": "src/modules/ln/postfachRepository.js:431",
    "eingabe": {
     "aufgabeId": "{id de la tâche de la file, forme <règle>:<clé>}",
     "stufe": "niedrig",
@@ -6403,6 +6474,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:249)",
    "tor": "rechnungRepository.aufheben",
+   "torOrt": "src/modules/ln/rechnungRepository.js:249",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "Carla Ihde",
@@ -6483,6 +6555,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:149)",
    "tor": "rechnungRepository.zeitraumZuordnen",
+   "torOrt": "src/modules/ln/rechnungRepository.js:149",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -6573,6 +6646,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "dateien",
     "rolle": "lnb",
@@ -6673,6 +6747,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "nichtkonformitaet_melden",
     "rolle": "einsatzleiter",
@@ -6722,6 +6797,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erfassen (src/lib/audit/nichtkonformitaeten.js:435)",
    "tor": "nichtkonformitaetenRepository.erfassen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
    "eingabe": {
     "herkunft": "kontrolle",
     "herkunftRef": "KB-2026-12-02-07",
@@ -6808,6 +6884,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAbgeben (src/lib/audit/nichtkonformitaeten.js:780)",
    "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:780",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E01",
@@ -6887,6 +6964,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "nichtkonformitaet_melden",
     "rolle": "einsatzleiter",
@@ -6940,6 +7018,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "zeitbefund",
     "rolle": "einsatzleiter",
@@ -6989,6 +7068,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungNachtragen (src/modules/zeitbefund/repository.js:787)",
    "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:787",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -7083,6 +7163,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungSetzen (src/modules/zeitbefund/repository.js:628)",
    "tor": "zeitbefundRepository.abrechnungSetzen",
+   "torOrt": "src/modules/zeitbefund/repository.js:628",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -7176,6 +7257,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungZuruecknehmen (src/modules/zeitbefund/repository.js:719)",
    "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:719",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
@@ -7254,6 +7336,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitEintragen (src/modules/zeitbefund/repository.js:420)",
    "tor": "zeitbefundRepository.abwesenheitEintragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:420",
    "eingabe": {
     "person": {
      "name": "Emre Kaya"
@@ -7339,6 +7422,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitZuruecknehmen (src/modules/zeitbefund/repository.js:973)",
    "tor": "zeitbefundRepository.abwesenheitZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:973",
    "eingabe": {
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Marek Wolf",
@@ -7417,6 +7501,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.durchfuehrungSetzen (src/modules/zeitbefund/repository.js:476)",
    "tor": "zeitbefundRepository.durchfuehrungSetzen",
+   "torOrt": "src/modules/zeitbefund/repository.js:476",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -7504,6 +7589,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.istSetzen (src/modules/zeitbefund/repository.js:368)",
    "tor": "zeitbefundRepository.istSetzen",
+   "torOrt": "src/modules/zeitbefund/repository.js:368",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -7589,6 +7675,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlan (src/modules/zeitbefund/repository.js:878)",
    "tor": "zeitbefundRepository.kastenNachPlan",
+   "torOrt": "src/modules/zeitbefund/repository.js:878",
    "eingabe": {
     "bestaetigt": true,
     "eintraege": [
@@ -7695,6 +7782,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.kastenNachPlanZuruecknehmen (src/modules/zeitbefund/repository.js:1008)",
    "tor": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:1008",
    "eingabe": {
     "eintraege": [
      {
@@ -7779,6 +7867,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrekturAlsGelesen (src/modules/zeitbefund/repository.js:569)",
    "tor": "zeitbefundRepository.korrekturAlsGelesen",
+   "torOrt": "src/modules/zeitbefund/repository.js:569",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "korrekturId": "<id du décompte abrechnungSetzen>",
@@ -7857,6 +7946,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrigieren (src/modules/zeitbefund/repository.js:522)",
    "tor": "zeitbefundRepository.korrigieren",
+   "torOrt": "src/modules/zeitbefund/repository.js:522",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -7946,6 +8036,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.melden (src/modules/zeitbefund/repository.js:249)",
    "tor": "zeitbefundRepository.melden",
+   "torOrt": "src/modules/zeitbefund/repository.js:249",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -8030,6 +8121,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizieren (src/modules/zeitbefund/repository.js:317)",
    "tor": "zeitbefundRepository.qualifizieren",
+   "torOrt": "src/modules/zeitbefund/repository.js:317",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -8112,6 +8204,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.qualifizierungZuruecknehmen (src/modules/zeitbefund/repository.js:941)",
    "tor": "zeitbefundRepository.qualifizierungZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:941",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -8192,6 +8285,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
    "eingabe": {
     "bereich": "zeitbefund",
     "rolle": "einsatzleiter",
@@ -8257,6 +8351,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:144)",
    "tor": "anschlaegeRepository.aendern",
+   "torOrt": "src/modules/anschlaege/repository.js:144",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "gueltigBis": "2026-12-11",
@@ -8323,6 +8418,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.alsGelesen (src/modules/anschlaege/repository.js:328)",
    "tor": "anschlaegeRepository.alsGelesen",
+   "torOrt": "src/modules/anschlaege/repository.js:328",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m05",
@@ -8386,6 +8482,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72)",
    "tor": "anschlaegeRepository.erstellen",
+   "torOrt": "src/modules/anschlaege/repository.js:72",
    "eingabe": {
     "titel": "LAUF 4, essai M2 : Weihnachtsfeier am 11.12.",
     "text": "Die Weihnachtsfeier findet am 11.12. um 16:00 Uhr statt.",
@@ -8458,6 +8555,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragBearbeiten (src/modules/antraege/repository.js:1601)",
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
+   "torOrt": "src/modules/antraege/repository.js:1601",
    "eingabe": {
     "id": "vt2609-av-m08-vorschuss-0412",
     "status": "genehmigt",
@@ -8523,6 +8621,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragStellen (src/modules/antraege/repository.js:1600)",
    "tor": "sonstigeAntraegeRepository.antragStellen",
+   "torOrt": "src/modules/antraege/repository.js:1600",
    "eingabe": {
     "id": "vt2609-av-m08-vorschuss-0412",
     "typ": "vorschuss",
@@ -8594,6 +8693,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.checkinBuchen (src/modules/antraege/repository.js:1616)",
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
+   "torOrt": "src/modules/antraege/repository.js:1616",
    "eingabe": {
     "zuweisungRef": "30.11-06.12.26:0:3:m01",
     "mitarbeiterId": "m01",
@@ -8658,6 +8758,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwort (src/modules/antraege/repository.js:1631)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+   "torOrt": "src/modules/antraege/repository.js:1631",
    "eingabe": {
     "id": "vt2609-av-m13-tausch-0412",
     "mitarbeiterId": "m14",
@@ -8722,6 +8823,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschUmsetzen (src/modules/antraege/repository.js:1646)",
    "tor": "sonstigeAntraegeRepository.tauschUmsetzen",
+   "torOrt": "src/modules/antraege/repository.js:1646",
    "eingabe": {
     "id": "vt2609-av-m13-tausch-0412",
     "umgesetztVon": "einsatzleiter",
@@ -8779,6 +8881,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.antwort (src/modules/bestaetigung/repository.js:303)",
    "tor": "bestaetigungRepository.antwort",
+   "torOrt": "src/modules/bestaetigung/repository.js:303",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "name": "Camille Perrin",
@@ -8877,6 +8980,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.bloeckeVerschieben (src/modules/bestaetigung/repository.js:394)",
    "tor": "bestaetigungRepository.bloeckeVerschieben",
+   "torOrt": "src/modules/bestaetigung/repository.js:394",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "abBi": 3
@@ -8939,6 +9043,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:327)",
    "tor": "bestaetigungRepository.wocheBestaetigen",
+   "torOrt": "src/modules/bestaetigung/repository.js:327",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "name": "Lukas Brandt",
@@ -9027,6 +9132,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.abwesenheitAbgleichen (src/modules/bestaetigung/repository.js:736)",
    "tor": "rueckRepository.abwesenheitAbgleichen",
+   "torOrt": "src/modules/bestaetigung/repository.js:736",
    "eingabe": {
     "week": {
      "tag": "30.11-06.12.26",
@@ -9088,6 +9194,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:487)",
    "tor": "rueckRepository.erfassen",
+   "torOrt": "src/modules/bestaetigung/repository.js:487",
    "eingabe": {
     "rueck": {
      "id": "wr-vt2609-k4-erfassen-3",
@@ -9169,6 +9276,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:546)",
    "tor": "rueckRepository.erinnern",
+   "torOrt": "src/modules/bestaetigung/repository.js:546",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "namen": [
@@ -9235,6 +9343,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.fallErledigt (src/modules/bestaetigung/repository.js:706)",
    "tor": "rueckRepository.fallErledigt",
+   "torOrt": "src/modules/bestaetigung/repository.js:706",
    "eingabe": {
     "id": "pf-vt2609-k4-01",
     "entschiedenVon": "Marek Wolf",
@@ -9305,6 +9414,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.validieren (src/modules/bestaetigung/repository.js:605)",
    "tor": "rueckRepository.validieren",
+   "torOrt": "src/modules/bestaetigung/repository.js:605",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-3",
     "week": {
@@ -9371,6 +9481,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:884)",
    "tor": "chatRepository.alsGelesen",
+   "torOrt": "src/modules/chat/repository.js:884",
    "eingabe": {
     "konvId": "b_30-11-06-12-26_b18",
     "michId": "m07"
@@ -9433,6 +9544,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1081)",
    "tor": "chatRepository.bloeckeVerschieben",
+   "torOrt": "src/modules/chat/repository.js:1081",
    "eingabe": {
     "weekTag": "30.11-06.12.26",
     "abBi": 9
@@ -9495,6 +9607,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:895)",
    "tor": "chatRepository.nachrichtBearbeiten",
+   "torOrt": "src/modules/chat/repository.js:895",
    "eingabe": {
     "konvId": "b_30-11-06-12-26_b18",
     "nachrichtId": "c-lauf4-k4-m07-11",
@@ -9560,6 +9673,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:705)",
    "tor": "chatRepository.senden",
+   "torOrt": "src/modules/chat/repository.js:705",
    "eingabe": {
     "konvId": "b_30-11-06-12-26_b18",
     "msg": {
@@ -9632,6 +9746,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#planungRepository.planKonfliktWahlSetzen (src/data/repositories/planung.js:876)",
    "tor": "planungRepository.planKonfliktWahlSetzen",
+   "torOrt": "src/data/repositories/planung.js:876",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "pfad": "blocks.2.days.3.uhrzeit",
@@ -9693,6 +9808,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:931)",
    "tor": "planungRepository.praesenzSetzen",
+   "torOrt": "src/data/repositories/planung.js:931",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "kasten": "VT2609-B01 Frankfurt"
@@ -9749,6 +9865,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzVerlassen (src/data/repositories/planung.js:967)",
    "tor": "planungRepository.praesenzVerlassen",
+   "torOrt": "src/data/repositories/planung.js:967",
    "eingabe": {
     "tag": "30.11-06.12.26"
    },
@@ -9804,6 +9921,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1008)",
    "tor": "planungRepository.vormerkenWeek",
+   "torOrt": "src/data/repositories/planung.js:1008",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "week": "la semaine 30.11-06.12.26 telle que l'écran la tient"
@@ -9860,6 +9978,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeIndex (src/data/repositories/planung.js:1033)",
    "tor": "planungRepository.writeIndex",
+   "torOrt": "src/data/repositories/planung.js:1033",
    "eingabe": {
     "tags": [
      "23.11-29.11.26",
@@ -9926,6 +10045,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeek (src/data/repositories/planung.js:787)",
    "tor": "planungRepository.writeWeek",
+   "torOrt": "src/data/repositories/planung.js:787",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "week": "la semaine 30.11-06.12.26 telle que l'écran la tient"
@@ -9982,6 +10102,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812)",
    "tor": "planungRepository.writeWeekZusammengefuehrt",
+   "torOrt": "src/data/repositories/planung.js:812",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "week": "la semaine 30.11-06.12.26 telle que l'écran la tient"
@@ -10053,6 +10174,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.baustelleArchivieren (src/modules/dateien/repository.js:288)",
    "tor": "dateienRepository.baustelleArchivieren",
+   "torOrt": "src/modules/dateien/repository.js:288",
    "eingabe": {
     "stuecke": [
      {
@@ -10131,6 +10253,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoHinzufuegen (src/modules/dateien/repository.js:350)",
    "tor": "dateienRepository.fotoHinzufuegen",
+   "torOrt": "src/modules/dateien/repository.js:350",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "foto": {
@@ -10200,6 +10323,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoVerschieben (src/modules/dateien/repository.js:606)",
    "tor": "dateienRepository.fotoVerschieben",
+   "torOrt": "src/modules/dateien/repository.js:606",
    "eingabe": {
     "vonKey": "23.11-29.11.26|0",
     "nachKey": "23.11-29.11.26|1",
@@ -10268,6 +10392,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusSetzen (src/modules/dateien/repository.js:114)",
    "tor": "dateienRepository.statusSetzen",
+   "torOrt": "src/modules/dateien/repository.js:114",
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
     "status": "in_bearbeitung",
@@ -10341,6 +10466,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344)",
    "tor": "lohnExportRepository.hinterlegen",
+   "torOrt": "src/modules/dateien/lohnexport.js:344",
    "eingabe": {
     "eintrag": {
      "monat": "2026-11",
@@ -10421,6 +10547,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#datencenterRepository.einstellungenSpeichern (src/modules/datencenter/repository.js:102)",
    "tor": "datencenterRepository.einstellungenSpeichern",
+   "torOrt": "src/modules/datencenter/repository.js:102",
    "eingabe": {
     "patch": {
      "dokumente": {
@@ -10492,6 +10619,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#datencenterRepository.unterlageAnfordern (src/modules/datencenter/repository.js:315)",
    "tor": "datencenterRepository.unterlageAnfordern",
+   "torOrt": "src/modules/datencenter/repository.js:315",
    "eingabe": {
     "dok": {
      "id": "md:<id du Dokument Typ 0 de m06>",
@@ -10564,6 +10692,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentkatalogRepository.katalogBeobachten (src/modules/datencenter/katalogRepository.js:75)",
    "tor": "dokumentkatalogRepository.katalogBeobachten",
+   "torOrt": "src/modules/datencenter/katalogRepository.js:75",
    "eingabe": {
     "katalog": {
      "version": "K2-2026-12-04",
@@ -10631,6 +10760,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegen (src/modules/datencenter/registerRepository.js:221)",
    "tor": "dokumentregisterRepository.ablegen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:221",
    "eingabe": {
     "fiche": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -10703,6 +10833,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegenViele (src/modules/datencenter/registerRepository.js:297)",
    "tor": "dokumentregisterRepository.ablegenViele",
+   "torOrt": "src/modules/datencenter/registerRepository.js:297",
    "eingabe": {
     "fichen": [
      {
@@ -10773,6 +10904,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:452)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:452",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -10847,6 +10979,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:392)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:392",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -10915,6 +11048,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:348)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:348",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -10998,6 +11132,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzenViele (src/modules/datencenter/registerRepository.js:484)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
+   "torOrt": "src/modules/datencenter/registerRepository.js:484",
    "eingabe": {
     "liste": [
      {
@@ -11069,6 +11204,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoAktivieren (src/modules/demo/global.js:68)",
    "tor": "global.globalDemoAktivieren",
+   "torOrt": "src/modules/demo/global.js:68",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master"
@@ -11131,6 +11267,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#global.globalDemoDeaktivieren (src/modules/demo/global.js:244)",
    "tor": "global.globalDemoDeaktivieren",
+   "torOrt": "src/modules/demo/global.js:244",
    "eingabe": {
     "akteur": "Wilfrid Nya",
     "rolle": "master",
@@ -11201,6 +11338,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.sakraMeldung (src/modules/durchfuehrung/repository.js:196)",
    "tor": "durchfuehrungRepository.sakraMeldung",
+   "torOrt": "src/modules/durchfuehrung/repository.js:196",
    "eingabe": {
     "weekTag": "30.11-06.12.26",
     "bi": 0,
@@ -11271,6 +11409,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.setzen (src/modules/durchfuehrung/repository.js:232)",
    "tor": "durchfuehrungRepository.setzen",
+   "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Camille Perrin",
@@ -11350,6 +11489,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172)",
    "tor": "kontrolleRepository.setzen",
+   "torOrt": "src/modules/durchfuehrung/kontrolle.js:172",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 0,
@@ -11424,6 +11564,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#baremRepository.wechseln (src/modules/einsatzsteuerung/repository.js:75)",
    "tor": "baremRepository.wechseln",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:75",
    "eingabe": {
     "nach": {
      "strategie": "last_teilen",
@@ -11486,6 +11627,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:299)",
    "tor": "distanzRepository.adresseGeaendert",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:299",
    "eingabe": {
     "alt": "Am Hauptbahnhof 20, 64293 Darmstadt",
     "neu": "Am Hauptbahnhof 22, 64293 Darmstadt",
@@ -11549,6 +11691,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzen (src/modules/einsatzsteuerung/repository.js:230)",
    "tor": "distanzRepository.setzen",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:230",
    "eingabe": {
     "kriterien": {
      "art": "ma_bau",
@@ -11616,6 +11759,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.setzenViele (src/modules/einsatzsteuerung/repository.js:263)",
    "tor": "distanzRepository.setzenViele",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:263",
    "eingabe": {
     "paare": [
      {
@@ -11686,6 +11830,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.antworten (src/modules/einsatzsteuerung/repository.js:149)",
    "tor": "faelleRepository.antworten",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:149",
    "eingabe": {
     "fall": {
      "schluessel": "fall:unterkunft:vt2609-b04:2026-12-04",
@@ -11753,6 +11898,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.durchgefuehrtSetzen (src/modules/fahrgemeinschaft/repository.js:1123)",
    "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1123",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28}",
     "ja": true,
@@ -11817,6 +11963,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1471)",
    "tor": "fgProblemRepository.geklaert",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "akteur": "Nils Broder",
@@ -11888,6 +12035,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1447)",
    "tor": "fgProblemRepository.melden",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1447",
    "eingabe": {
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
     "typ": "sonstiges",
@@ -11961,6 +12109,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fgRegelnRepository.setzen (src/modules/fahrgemeinschaft/repository.js:1386)",
    "tor": "fgRegelnRepository.setzen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1386",
    "eingabe": {
     "patch": {
      "zeitToleranzMin": 45,
@@ -12041,6 +12190,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.einstellungenSpeichern (src/modules/fuhrpark/repository.js:1468)",
    "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "torOrt": "src/modules/fuhrpark/repository.js:1468",
    "eingabe": {
     "verbrauchAuto": 7.5,
     "verbrauchBus": 10.5
@@ -12103,6 +12253,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageErledigen (src/modules/fuhrpark/repository.js:1491)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1491",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
     "antwort": "LAUF 4, essai M2 : Ersatzfahrzeug vt2609-fz-02 ab Montag"
@@ -12165,6 +12316,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1490)",
    "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1490",
    "eingabe": {
     "maId": "m04",
     "maName": "Oliver Grant",
@@ -12230,6 +12382,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1489)",
    "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1489",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
     "art": "adac",
@@ -12298,6 +12451,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fuehrerscheinSetzen (src/modules/fuhrpark/repository.js:1488)",
    "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1488",
    "eingabe": {
     "maId": "m10",
     "nummer": "F-2609-4410",
@@ -12364,6 +12518,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.protokollAnlegen (src/modules/fuhrpark/repository.js:1493)",
    "tor": "fuhrparkRepository.protokollAnlegen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1493",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-05",
     "maId": "m02",
@@ -12440,6 +12595,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.speichern (src/modules/fuhrpark/repository.js:1434)",
    "tor": "fuhrparkRepository.speichern",
+   "torOrt": "src/modules/fuhrpark/repository.js:1434",
    "eingabe": {
     "id": "vt2609-fz-09",
     "kennzeichen": "HD-VT 2609",
@@ -12509,6 +12665,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnen (src/modules/fuhrpark/repository.js:1454)",
    "tor": "fuhrparkRepository.zuordnen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1454",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
     "mitarbeiterId": "m09",
@@ -12574,6 +12731,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeBearbeiten (src/modules/fuhrpark/repository.js:1465)",
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
+   "torOrt": "src/modules/fuhrpark/repository.js:1465",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "bis": "2026-12-03"
@@ -12636,6 +12794,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeSpeichern (src/modules/fuhrpark/repository.js:1464)",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
+   "torOrt": "src/modules/fuhrpark/repository.js:1464",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-03",
     "mitarbeiterId": "m08",
@@ -12703,6 +12862,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1768)",
    "tor": "koordinationRepository.berichtAlsGelesen",
+   "torOrt": "src/modules/koordination/repository.js:1768",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-01",
     "akteur": "Marco Lenz",
@@ -12775,6 +12935,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageNachreichen (src/modules/koordination/repository.js:1769)",
    "tor": "koordinationRepository.berichtAnlageNachreichen",
+   "torOrt": "src/modules/koordination/repository.js:1769",
    "eingabe": {
     "id": "vt2609-bericht-kraftstoff-01",
     "anlage": {
@@ -12852,6 +13013,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1759)",
    "tor": "koordinationRepository.berichtArchivieren",
+   "torOrt": "src/modules/koordination/repository.js:1759",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "rolle": "chefin",
@@ -12923,6 +13085,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1764)",
    "tor": "koordinationRepository.berichtGelesen",
+   "torOrt": "src/modules/koordination/repository.js:1764",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
     "akteur": "Marco Lenz",
@@ -12995,6 +13158,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1757)",
    "tor": "koordinationRepository.berichtSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1757",
    "eingabe": {
     "abteilung": "einsatzleiter",
     "titel": "Tageslage 04.12. Einsatzleitung",
@@ -13066,6 +13230,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1763)",
    "tor": "koordinationRepository.berichtStatusSetzen",
+   "torOrt": "src/modules/koordination/repository.js:1763",
    "eingabe": {
     "id": "vt2609-bericht-lohn-01",
     "status": "in_bearbeitung",
@@ -13139,6 +13304,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1775)",
    "tor": "koordinationRepository.entscheidungSchliessen",
+   "torOrt": "src/modules/koordination/repository.js:1775",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "regel": "beleg_fehlt",
@@ -13213,6 +13379,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1782)",
    "tor": "koordinationRepository.entscheidungVertagen",
+   "torOrt": "src/modules/koordination/repository.js:1782",
    "eingabe": {
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-04",
@@ -13280,6 +13447,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1750)",
    "tor": "koordinationRepository.todoNachricht",
+   "torOrt": "src/modules/koordination/repository.js:1750",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "von": "teamleiter",
@@ -13351,6 +13519,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1745)",
    "tor": "koordinationRepository.todoOrganisation",
+   "torOrt": "src/modules/koordination/repository.js:1745",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "organisationDeadline": "2026-12-04T00:00:00.000Z"
@@ -13413,6 +13582,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1746)",
    "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+   "torOrt": "src/modules/koordination/repository.js:1746",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "basis": {
@@ -13482,6 +13652,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1743)",
    "tor": "koordinationRepository.todoSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1743",
    "eingabe": {
     "clientRequestId": "r-vt2609-aufg-einsatzleiter-m2",
     "besitzerRolle": "einsatzleiter",
@@ -13554,6 +13725,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1744)",
    "tor": "koordinationRepository.todoStatus",
+   "torOrt": "src/modules/koordination/repository.js:1744",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "status": "erledigt",
@@ -13628,6 +13800,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1754)",
    "tor": "koordinationRepository.zielRueckmelden",
+   "torOrt": "src/modules/koordination/repository.js:1754",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "wer": "einsatzleiter",
@@ -13699,6 +13872,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1752)",
    "tor": "koordinationRepository.zielSpeichern",
+   "torOrt": "src/modules/koordination/repository.js:1752",
    "eingabe": {
     "periode": "tag",
     "datum": "2026-12-04",
@@ -13765,6 +13939,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1755)",
    "tor": "koordinationRepository.zielStatus",
+   "torOrt": "src/modules/koordination/repository.js:1755",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
@@ -13839,6 +14014,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2547)",
    "tor": "kraftstoffRepository.aufrechnungFreischalten",
+   "torOrt": "src/modules/kraftstoff/repository.js:2547",
    "eingabe": {
     "maId": "m03",
     "an": true,
@@ -13902,6 +14078,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2409)",
    "tor": "kraftstoffRepository.belegverlustErfassen",
+   "torOrt": "src/modules/kraftstoff/repository.js:2409",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "LAUF 4, essai : le ticket est resté dans la poche du Mitarbeiter",
@@ -13974,6 +14151,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.chatSenden (src/modules/kraftstoff/repository.js:2562)",
    "tor": "kraftstoffRepository.chatSenden",
+   "torOrt": "src/modules/kraftstoff/repository.js:2562",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "von": "kraftstoff",
@@ -14040,6 +14218,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2561)",
    "tor": "kraftstoffRepository.erinnern",
+   "torOrt": "src/modules/kraftstoff/repository.js:2561",
    "eingabe": {
     "belegId": "{belegId}",
     "bearbeiter": "Hakan Öz",
@@ -14110,6 +14289,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2589)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
+   "torOrt": "src/modules/kraftstoff/repository.js:2589",
    "eingabe": {
     "schwelleProzent": 10,
     "akteur": "Hakan Öz",
@@ -14182,6 +14362,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#backup.adminProtokolleLoeschen (src/lib/backup.js:1267)",
    "tor": "backup.adminProtokolleLoeschen",
+   "torOrt": "src/lib/backup.js:1267",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Nach dem Monatsabschluss November: Protokolle leeren"
@@ -14244,6 +14425,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#backup.backupWiederherstellen (src/lib/backup.js:1570)",
    "tor": "backup.backupWiederherstellen",
+   "torOrt": "src/lib/backup.js:1570",
    "eingabe": {
     "obj": "une photo du 2026-11-30 (novembre encore ouvert), clé backup:admin_reset:latest ou un fichier téléchargé le 30.11",
     "optionen": {
@@ -14309,6 +14491,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#backup.dashboardsZuruecksetzen (src/lib/backup.js:1017)",
    "tor": "backup.dashboardsZuruecksetzen",
+   "torOrt": "src/lib/backup.js:1017",
    "eingabe": {
     "wer": "Wilfrid Nya",
     "grund": "Nach dem Monatsabschluss November: operative Tabellen leeren"
@@ -14371,6 +14554,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:1796)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
+   "torOrt": "src/lib/baustelleCascade.js:1796",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya"
@@ -14433,6 +14617,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.akzeptieren (src/lib/dokument/ablage.js:1378)",
    "tor": "dokumentAblage.akzeptieren",
+   "torOrt": "src/lib/dokument/ablage.js:1378",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -14504,6 +14689,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.archivieren (src/lib/dokument/ablage.js:1484)",
    "tor": "dokumentAblage.archivieren",
+   "torOrt": "src/lib/dokument/ablage.js:1484",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Fassung durch eine neuere ersetzt",
@@ -14572,6 +14758,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.entwurfAnlegen (src/lib/dokument/ablage.js:462)",
    "tor": "dokumentAblage.entwurfAnlegen",
+   "torOrt": "src/lib/dokument/ablage.js:462",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -14637,6 +14824,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.exportieren (src/lib/dokument/ablage.js:1559)",
    "tor": "dokumentAblage.exportieren",
+   "torOrt": "src/lib/dokument/ablage.js:1559",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -14697,6 +14885,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.freigeben (src/lib/dokument/ablage.js:805)",
    "tor": "dokumentAblage.freigeben",
+   "torOrt": "src/lib/dokument/ablage.js:805",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Carla Ihde",
@@ -14761,6 +14950,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geoeffnet (src/lib/dokument/ablage.js:1020)",
    "tor": "dokumentAblage.geoeffnet",
+   "torOrt": "src/lib/dokument/ablage.js:1020",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Jonas Weber",
@@ -14825,6 +15015,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geteilt (src/lib/dokument/ablage.js:1747)",
    "tor": "dokumentAblage.geteilt",
+   "torOrt": "src/lib/dokument/ablage.js:1747",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf",
@@ -14896,6 +15087,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.heruntergeladen (src/lib/dokument/ablage.js:1071)",
    "tor": "dokumentAblage.heruntergeladen",
+   "torOrt": "src/lib/dokument/ablage.js:1071",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "von": "Marek Wolf"
@@ -14958,6 +15150,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrekturAnfordern (src/lib/dokument/ablage.js:932)",
    "tor": "dokumentAblage.korrekturAnfordern",
+   "torOrt": "src/lib/dokument/ablage.js:932",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "art": "feld",
@@ -15032,6 +15225,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.nachfuehren (src/lib/dokument/ablage.js:516)",
    "tor": "dokumentAblage.nachfuehren",
+   "torOrt": "src/lib/dokument/ablage.js:516",
    "eingabe": {
     "vorlage": "LNW-INFRAGO",
     "vorlageVersion": null,
@@ -15110,6 +15304,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1287)",
    "tor": "dokumentAblage.papierLnAnlegen",
+   "torOrt": "src/lib/dokument/ablage.js:1287",
    "eingabe": {
     "datei": {
      "name": "LN_B01_KW49_scan.pdf",
@@ -15186,6 +15381,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.rueckgabe (src/lib/dokument/ablage.js:1509)",
    "tor": "dokumentAblage.rueckgabe",
+   "torOrt": "src/lib/dokument/ablage.js:1509",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
@@ -15251,6 +15447,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.speichern (src/lib/dokument/ablage.js:563)",
    "tor": "dokumentAblage.speichern",
+   "torOrt": "src/lib/dokument/ablage.js:563",
    "eingabe": {
     "dokument": "<fiche complète de dok-vt2609-ln-b01-kw48 relue, libérée par freigeben, avec felder.baustelle = VT2609-B01 Frankfurt Hbf>",
     "von": "Carla Ihde",
@@ -15311,6 +15508,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.unterschreiben (src/lib/dokument/ablage.js:1824)",
    "tor": "dokumentAblage.unterschreiben",
+   "torOrt": "src/lib/dokument/ablage.js:1824",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -15387,6 +15585,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versenden (src/lib/dokument/ablage.js:1608)",
    "tor": "dokumentAblage.versenden",
+   "torOrt": "src/lib/dokument/ablage.js:1608",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -15459,6 +15658,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1417)",
    "tor": "dokumentAblage.versionAnlegen",
+   "torOrt": "src/lib/dokument/ablage.js:1417",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
@@ -15530,6 +15730,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1203)",
    "tor": "dokumentAblage.zuordnen",
+   "torOrt": "src/lib/dokument/ablage.js:1203",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "baustelle": "30.11-06.12.26|0",
@@ -15603,6 +15804,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.zustand (src/lib/dokument/ablage.js:1446)",
    "tor": "dokumentAblage.zustand",
+   "torOrt": "src/lib/dokument/ablage.js:1446",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "nach": "gesendet",
@@ -15675,6 +15877,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.freigeben (src/lib/ketten/repository.js:706)",
    "tor": "kettenRepository.freigeben",
+   "torOrt": "src/lib/ketten/repository.js:706",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritte": [
@@ -15746,6 +15949,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
    "tor": "kettenRepository.schrittAusfuehren",
+   "torOrt": "src/lib/ketten/repository.js:790",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -15821,6 +16025,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:879)",
    "tor": "kettenRepository.schrittWiederholen",
+   "torOrt": "src/lib/ketten/repository.js:879",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -15884,6 +16089,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.starten (src/lib/ketten/repository.js:765)",
    "tor": "kettenRepository.starten",
+   "torOrt": "src/lib/ketten/repository.js:765",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
@@ -15952,6 +16158,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:619)",
    "tor": "kettenRepository.vorbereiten",
+   "torOrt": "src/lib/ketten/repository.js:619",
    "eingabe": {
     "kette": "abwesenheit",
     "kontext": {
@@ -16023,6 +16230,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.bewerten (src/lib/audit/nichtkonformitaeten.js:498)",
    "tor": "nichtkonformitaetenRepository.bewerten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:498",
    "eingabe": {
     "id": "NK-20261202-0001",
     "schwere": "mittel",
@@ -16096,6 +16304,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erfassen (src/lib/audit/nichtkonformitaeten.js:435)",
    "tor": "nichtkonformitaetenRepository.erfassen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
    "eingabe": {
     "herkunft": "kontrolle",
     "herkunftRef": "KB-2026-12-02-07",
@@ -16174,6 +16383,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAbgeben (src/lib/audit/nichtkonformitaeten.js:780)",
    "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:780",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E01",
@@ -16248,6 +16458,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAnfordern (src/lib/audit/nichtkonformitaeten.js:716)",
    "tor": "nichtkonformitaetenRepository.erklaerungAnfordern",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:716",
    "eingabe": {
     "id": "NK-20261202-0001",
     "maId": "p-vt2609-m03",
@@ -16321,6 +16532,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeHinzufuegen (src/lib/audit/nichtkonformitaeten.js:548)",
    "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:548",
    "eingabe": {
     "id": "NK-20261202-0001",
     "art": "korrektur",
@@ -16399,6 +16611,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.sofortmassnahme (src/lib/audit/nichtkonformitaeten.js:518)",
    "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:518",
    "eingabe": {
     "id": "NK-20261202-0001",
     "text": "Betroffene Mitarbeiter sofort mit Gehörschutz ausgestattet.",
@@ -16470,6 +16683,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.ursacheFesthalten (src/lib/audit/nichtkonformitaeten.js:531)",
    "tor": "nichtkonformitaetenRepository.ursacheFesthalten",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:531",
    "eingabe": {
     "id": "NK-20261202-0001",
     "warum": [
@@ -16548,6 +16762,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.alsGelesen (src/modules/ln/kanalRepository.js:92)",
    "tor": "kanalRepository.alsGelesen",
+   "torOrt": "src/modules/ln/kanalRepository.js:92",
    "eingabe": {
     "michId": "drole:teamleiter",
     "basis": {
@@ -16617,6 +16832,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.pinnen (src/modules/ln/kanalRepository.js:64)",
    "tor": "kanalRepository.pinnen",
+   "torOrt": "src/modules/ln/kanalRepository.js:64",
    "eingabe": {
     "id": "{id du message posté par kanalRepository.senden}",
     "on": true,
@@ -16688,6 +16904,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.senden (src/modules/ln/kanalRepository.js:34)",
    "tor": "kanalRepository.senden",
+   "torOrt": "src/modules/ln/kanalRepository.js:34",
    "eingabe": {
     "text": "Wochenhinweis vom 04.12. : Nachweise der KW 49 bitte rechtzeitig.",
     "vonName": "Marco Lenz",
@@ -16757,6 +16974,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.abschliessen (src/modules/ln/klaerung.js:129)",
    "tor": "klaerungRepository.abschliessen",
+   "torOrt": "src/modules/ln/klaerung.js:129",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
@@ -16828,6 +17046,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.antworten (src/modules/ln/klaerung.js:106)",
    "tor": "klaerungRepository.antworten",
+   "torOrt": "src/modules/ln/klaerung.js:106",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "antwort": "Der vierte Mann war ein Springer der Einsatzleitung, der Nachweis stimmt.",
@@ -16899,6 +17118,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#klaerungRepository.fragen (src/modules/ln/klaerung.js:56)",
    "tor": "klaerungRepository.fragen",
+   "torOrt": "src/modules/ln/klaerung.js:56",
    "eingabe": {
     "ref": {
      "weekTag": "30.11-06.12.26",
@@ -16968,6 +17188,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:769)",
    "tor": "ln.sakraAnschreiben",
+   "torOrt": "src/modules/ln/hooks.js:769",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -17035,6 +17256,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.anfordern (src/modules/ln/anfrageRepository.js:57)",
    "tor": "lnAnfrageRepository.anfordern",
+   "torOrt": "src/modules/ln/anfrageRepository.js:57",
    "eingabe": {
     "key": "30.11-06.12.26|1|box",
     "tag": "30.11-06.12.26",
@@ -17111,6 +17333,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:113)",
    "tor": "lnAnfrageRepository.erledigen",
+   "torOrt": "src/modules/ln/anfrageRepository.js:113",
    "eingabe": {
     "key": "30.11-06.12.26|1|box",
     "grund": "hochgeladen"
@@ -17170,6 +17393,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptieren (src/modules/ln/managementRepository.js:256)",
    "tor": "lnManagementRepository.akzeptieren",
+   "torOrt": "src/modules/ln/managementRepository.js:256",
    "eingabe": {
     "key": "30.11-06.12.26|2|3",
     "rec": {
@@ -17241,6 +17465,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.alsErhalten (src/modules/ln/managementRepository.js:779)",
    "tor": "lnManagementRepository.alsErhalten",
+   "torOrt": "src/modules/ln/managementRepository.js:779",
    "eingabe": {
     "key": "30.11-06.12.26|3|3",
     "rec": null,
@@ -17306,6 +17531,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxAkzeptieren (src/modules/ln/managementRepository.js:574)",
    "tor": "lnManagementRepository.boxAkzeptieren",
+   "torOrt": "src/modules/ln/managementRepository.js:574",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "bi": 0,
@@ -17379,6 +17605,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:595)",
    "tor": "lnManagementRepository.boxManuellZuordnen",
+   "torOrt": "src/modules/ln/managementRepository.js:595",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "bi": 1,
@@ -17453,6 +17680,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:723)",
    "tor": "lnManagementRepository.lnHochladen",
+   "torOrt": "src/modules/ln/managementRepository.js:723",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "fileId": "ln-vt2609-b05-ln-manager-dez",
@@ -17525,6 +17753,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1050)",
    "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
+   "torOrt": "src/modules/ln/managementRepository.js:1050",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-23",
     "ziele": [
@@ -17602,6 +17831,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnen (src/modules/ln/managementRepository.js:1000)",
    "tor": "lnManagementRepository.tankbelegZuordnen",
+   "torOrt": "src/modules/ln/managementRepository.js:1000",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "baustelleKey": "30.11-06.12.26|5",
@@ -17669,6 +17899,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungFreigeben (src/modules/ln/managementRepository.js:952)",
    "tor": "lnManagementRepository.tankbelegZuordnungFreigeben",
+   "torOrt": "src/modules/ln/managementRepository.js:952",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "akteur": "Carla Ihde"
@@ -17731,6 +17962,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.zeitraumAlleZuordnen (src/modules/ln/managementRepository.js:619)",
    "tor": "lnManagementRepository.zeitraumAlleZuordnen",
+   "torOrt": "src/modules/ln/managementRepository.js:619",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "von": "2026-12-03",
@@ -17821,6 +18053,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeSetzen (src/modules/ln/postfachRepository.js:374)",
    "tor": "lnPostfachRepository.ausnahmeSetzen",
+   "torOrt": "src/modules/ln/postfachRepository.js:374",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "von": "Carla Ihde",
@@ -17881,6 +18114,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.erwartungBestaetigen (src/modules/ln/postfachRepository.js:284)",
    "tor": "lnPostfachRepository.erwartungBestaetigen",
+   "torOrt": "src/modules/ln/postfachRepository.js:284",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "datum": "2026-12-03",
@@ -17946,6 +18180,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.kwSchliessen (src/modules/ln/postfachRepository.js:177)",
    "tor": "lnPostfachRepository.kwSchliessen",
+   "torOrt": "src/modules/ln/postfachRepository.js:177",
    "eingabe": {
     "kw": "2026-KW49",
     "offen": 0,
@@ -18011,6 +18246,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.prioritaetSetzen (src/modules/ln/postfachRepository.js:431)",
    "tor": "lnPostfachRepository.prioritaetSetzen",
+   "torOrt": "src/modules/ln/postfachRepository.js:431",
    "eingabe": {
     "aufgabeId": "{id d'une tâche de la file}",
     "stufe": "hoch",
@@ -18075,6 +18311,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
    "tor": "lohnKlaerungRepository.anlegen",
+   "torOrt": "src/modules/lohn/klaerung.js:478",
    "eingabe": {
     "name": "Emre Kaya",
     "monat": "2026-11",
@@ -18141,6 +18378,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:541)",
    "tor": "lohnKlaerungRepository.antworten",
+   "torOrt": "src/modules/lohn/klaerung.js:541",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -18212,6 +18450,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:517)",
    "tor": "lohnKlaerungRepository.fragen",
+   "torOrt": "src/modules/lohn/klaerung.js:517",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
     "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
@@ -18283,6 +18522,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:577)",
    "tor": "lohnKlaerungRepository.freigeben",
+   "torOrt": "src/modules/lohn/klaerung.js:577",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Sabine Krug",
@@ -18353,6 +18593,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:561)",
    "tor": "lohnKlaerungRepository.geklaert",
+   "torOrt": "src/modules/lohn/klaerung.js:561",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -18424,6 +18665,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konfigSetzen (src/modules/lohn/repository.js:627)",
    "tor": "lohnRepository.konfigSetzen",
+   "torOrt": "src/modules/lohn/repository.js:627",
    "eingabe": {
     "patch": {
      "ausfallBezahltZuschlaege": true
@@ -18488,6 +18730,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:915)",
    "tor": "lohnRepository.nachweisErzeugt",
+   "torOrt": "src/modules/lohn/repository.js:915",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -18555,6 +18798,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2266)",
    "tor": "materialRepository.bewegungBuchen",
+   "torOrt": "src/modules/material/repository.js:2266",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
@@ -18637,6 +18881,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2292)",
    "tor": "materialRepository.fehlschlagVerbuchen",
+   "torOrt": "src/modules/material/repository.js:2292",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
     "wer": "Tim Reuter",
@@ -18708,6 +18953,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarFeld (src/modules/material/repository.js:2264)",
    "tor": "materialRepository.inventarFeld",
+   "torOrt": "src/modules/material/repository.js:2264",
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
@@ -18773,6 +19019,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarSpeichern (src/modules/material/repository.js:2263)",
    "tor": "materialRepository.inventarSpeichern",
+   "torOrt": "src/modules/material/repository.js:2263",
    "eingabe": {
     "name": "VT2609 Testartikel LAUF 4",
     "kategorie": "werkzeug",
@@ -18850,6 +19097,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2279)",
    "tor": "materialRepository.nichtErhaltenMelden",
+   "torOrt": "src/modules/material/repository.js:2279",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "block": 0,
@@ -18926,6 +19174,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2295)",
    "tor": "materialRepository.qrEinzelKategorieSetzen",
+   "torOrt": "src/modules/material/repository.js:2295",
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
@@ -18997,6 +19246,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEinreichen (src/modules/material/repository.js:2298)",
    "tor": "materialRepository.rueckgabeEinreichen",
+   "torOrt": "src/modules/material/repository.js:2298",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -19075,6 +19325,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2325)",
    "tor": "materialRepository.rueckgabeEntscheiden",
+   "torOrt": "src/modules/material/repository.js:2325",
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
@@ -19148,6 +19399,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2307)",
    "tor": "materialRepository.rueckgabeNeuEntscheiden",
+   "torOrt": "src/modules/material/repository.js:2307",
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
@@ -19220,6 +19472,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2290)",
    "tor": "materialRepository.transferBuchen",
+   "torOrt": "src/modules/material/repository.js:2290",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "vonBaustelle": "VT2609-B03 Karlsruhe",
@@ -19298,6 +19551,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebergabeBestaetigen (src/modules/material/repository.js:2288)",
    "tor": "materialRepository.uebergabeBestaetigen",
+   "torOrt": "src/modules/material/repository.js:2288",
    "eingabe": {
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
@@ -19371,6 +19625,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2284)",
    "tor": "materialRepository.verbrauchsartSetzen",
+   "torOrt": "src/modules/material/repository.js:2284",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -19439,6 +19694,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2320)",
    "tor": "materialRepository.verlustBuchen",
+   "torOrt": "src/modules/material/repository.js:2320",
    "eingabe": {
     "artikelId": "vt2609-art-funk",
     "art": "verlust",
@@ -19518,6 +19774,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2296)",
    "tor": "materialRepository.vorschlagEntscheiden",
+   "torOrt": "src/modules/material/repository.js:2296",
    "eingabe": {
     "vorschlag": {
      "key": "nachbestellen|vt2609-art-atws",
@@ -19597,6 +19854,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.bewertungHinzufuegen (src/modules/notation/repository.js:988)",
    "tor": "notationRepository.bewertungHinzufuegen",
+   "torOrt": "src/modules/notation/repository.js:988",
    "eingabe": {
     "id": "bw-vt2609-m05-ln-verspaetung-2026-11-28",
     "mitarbeiterId": "m05",
@@ -19667,6 +19925,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.ereignisEntscheiden (src/modules/notation/repository.js:1006)",
    "tor": "notationRepository.ereignisEntscheiden",
+   "torOrt": "src/modules/notation/repository.js:1006",
    "eingabe": {
     "id": "{id de la proposition rendue par puenktlichkeitBuchen}",
     "entscheidung": "angenommen",
@@ -19733,6 +19992,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnSpeichern (src/modules/notation/repository.js:985)",
    "tor": "notationRepository.regelnSpeichern",
+   "torOrt": "src/modules/notation/repository.js:985",
    "eingabe": {
     "deltas": {
      "ln_verspaetung": -4
@@ -19798,6 +20058,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.schuldEntscheiden (src/modules/notation/repository.js:1019)",
    "tor": "notationRepository.schuldEntscheiden",
+   "torOrt": "src/modules/notation/repository.js:1019",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m01",
@@ -19871,6 +20132,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeAntworten (src/modules/notation/repository.js:1008)",
    "tor": "notationRepository.stellungnahmeAntworten",
+   "torOrt": "src/modules/notation/repository.js:1008",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "mitarbeiterId": "m02",
@@ -19931,6 +20193,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeSpeichern (src/modules/notation/repository.js:1007)",
    "tor": "notationRepository.stellungnahmeSpeichern",
+   "torOrt": "src/modules/notation/repository.js:1007",
    "eingabe": {
     "id": "st-vt2609-b05-2026-12-04",
     "baustelle": "VT2609-B05 Darmstadt",
@@ -19995,6 +20258,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeStatus (src/modules/notation/repository.js:1014)",
    "tor": "notationRepository.stellungnahmeStatus",
+   "torOrt": "src/modules/notation/repository.js:1014",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "status": "erledigt",
@@ -20059,6 +20323,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1407)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
+   "torOrt": "src/modules/notifications/repository.js:1407",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -20123,6 +20388,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1375)",
    "tor": "notificationsRepository.erinnern",
+   "torOrt": "src/modules/notifications/repository.js:1375",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -20194,6 +20460,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markAlleGelesen (src/modules/notifications/repository.js:1372)",
    "tor": "notificationsRepository.markAlleGelesen",
+   "torOrt": "src/modules/notifications/repository.js:1372",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -20263,6 +20530,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sende (src/modules/notifications/repository.js:1477)",
    "tor": "notificationsRepository.sende",
+   "torOrt": "src/modules/notifications/repository.js:1477",
    "eingabe": {
     "n": {
      "id": "schicht-zuweisung:m03:30.11-06.12.26:2:4",
@@ -20327,6 +20595,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.sendeAlle (src/modules/notifications/repository.js:1508)",
    "tor": "notificationsRepository.sendeAlle",
+   "torOrt": "src/modules/notifications/repository.js:1508",
    "eingabe": {
     "liste": [
      {
@@ -20393,6 +20662,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:139)",
    "tor": "aktenRepository.konsolidieren",
+   "torOrt": "src/modules/projekte/repository.js:139",
    "eingabe": {
     "gruppe": {
      "baustelle": "VT2609-B01 Frankfurt",
@@ -20471,6 +20741,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.setzen (src/modules/projekte/repository.js:116)",
    "tor": "aktenRepository.setzen",
+   "torOrt": "src/modules/projekte/repository.js:116",
    "eingabe": {
     "register": {
      "eintraege": [
@@ -20545,6 +20816,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.aendern (src/modules/projekte/repository.js:225)",
    "tor": "projekteRepository.aendern",
+   "torOrt": "src/modules/projekte/repository.js:225",
    "eingabe": {
     "id": "<id du projet VT2609-B03 Karlsruhe>",
     "patch": {
@@ -20620,6 +20892,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.anlegen (src/modules/projekte/repository.js:176)",
    "tor": "projekteRepository.anlegen",
+   "torOrt": "src/modules/projekte/repository.js:176",
    "eingabe": {
     "felder": {
      "titel": "VT2609-B10 LAUF 4 Essai M2",
@@ -20692,6 +20965,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.katalogSetzen (src/modules/projekte/repository.js:422)",
    "tor": "projekteRepository.katalogSetzen",
+   "torOrt": "src/modules/projekte/repository.js:422",
    "eingabe": {
     "kunde": "AVG Karlsruhe",
     "code": "250",
@@ -20764,6 +21038,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:440)",
    "tor": "projekteRepository.nachtragErfassen",
+   "torOrt": "src/modules/projekte/repository.js:440",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
     "ref": null,
@@ -20843,6 +21118,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragStatus (src/modules/projekte/repository.js:485)",
    "tor": "projekteRepository.nachtragStatus",
+   "torOrt": "src/modules/projekte/repository.js:485",
    "eingabe": {
     "id": "<id du Nachtrag N-001 de VT2609-B03>",
     "status": "eingereicht",
@@ -20922,6 +21198,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteAnnehmen (src/modules/projekte/repository.js:349)",
    "tor": "projekteRepository.varianteAnnehmen",
+   "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
     "varianteId": "<id de la variante enregistrée>",
@@ -21003,6 +21280,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteSpeichern (src/modules/projekte/repository.js:315)",
    "tor": "projekteRepository.varianteSpeichern",
+   "torOrt": "src/modules/projekte/repository.js:315",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
     "felder": {
@@ -21106,6 +21384,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50)",
    "tor": "bilanzRepository.wochenbildVormerken",
+   "torOrt": "src/modules/smart/bilanzRepository.js:50",
    "eingabe": {
     "file": [
      {
@@ -21178,6 +21457,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.abgleichen (src/modules/smart/dossierRepository.js:125)",
    "tor": "dossierRepository.abgleichen",
+   "torOrt": "src/modules/smart/dossierRepository.js:125",
    "eingabe": {
     "welt": "<le monde mesuré de la file au 04.12>",
     "profil": "master",
@@ -21236,6 +21516,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.anlegen (src/modules/smart/dossierRepository.js:108)",
    "tor": "dossierRepository.anlegen",
+   "torOrt": "src/modules/smart/dossierRepository.js:108",
    "eingabe": {
     "fakt": {
      "id": "beleg_fehlt:VT2609-B04",
@@ -21309,6 +21590,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.aufschieben (src/modules/smart/dossierRepository.js:148)",
    "tor": "dossierRepository.aufschieben",
+   "torOrt": "src/modules/smart/dossierRepository.js:148",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -21373,6 +21655,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
    "tor": "dossierRepository.entscheiden",
+   "torOrt": "src/modules/smart/dossierRepository.js:168",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -21437,6 +21720,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.ketteVermerken (src/modules/smart/dossierRepository.js:258)",
    "tor": "dossierRepository.ketteVermerken",
+   "torOrt": "src/modules/smart/dossierRepository.js:258",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -21499,6 +21783,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
    "tor": "dossierRepository.loesungBestaetigen",
+   "torOrt": "src/modules/smart/dossierRepository.js:194",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -21562,6 +21847,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.weitergeben (src/modules/smart/dossierRepository.js:237)",
    "tor": "dossierRepository.weitergeben",
+   "torOrt": "src/modules/smart/dossierRepository.js:237",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -21627,6 +21913,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.annehmen (src/modules/smart/woerterbuchRepository.js:96)",
    "tor": "woerterbuchRepository.annehmen",
+   "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
     "wer": "Wilfrid Nya",
@@ -21688,6 +21975,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.vorschlagen (src/modules/smart/woerterbuchRepository.js:82)",
    "tor": "woerterbuchRepository.vorschlagen",
+   "torOrt": "src/modules/smart/woerterbuchRepository.js:82",
    "eingabe": {
     "wort": "kaiserslauten",
     "bedeutung": {
@@ -21746,6 +22034,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.statusSetzen (src/modules/statistik/entscheidungen.js:110)",
    "tor": "entscheidungRepository.statusSetzen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:110",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Umsetzung",
@@ -21810,6 +22099,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.vorschlagen (src/modules/statistik/entscheidungen.js:60)",
    "tor": "entscheidungRepository.vorschlagen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:60",
    "eingabe": {
     "daten": {
      "baustelle": "VT2609-B04 Saarbrücken",
@@ -21883,6 +22173,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:196)",
    "tor": "entscheidungRepository.wirkungErfassen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:196",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 420,
@@ -21945,6 +22236,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnkostenRepository.hinterlegen (src/modules/statistik/lohnkosten.js:121)",
    "tor": "lohnkostenRepository.hinterlegen",
+   "torOrt": "src/modules/statistik/lohnkosten.js:121",
    "eingabe": {
     "periodeKey": "2026-11",
     "agregat": {
@@ -22004,6 +22296,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:248)",
    "tor": "wirtschaftRegelnRepository.setzen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:248",
    "eingabe": {
     "patch": {
      "margeGruen": 16
@@ -22068,6 +22361,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2040)",
    "tor": "unterkunft.problemMelden",
+   "torOrt": "src/modules/unterkunft/repository.js:2040",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -22133,6 +22427,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRegelnRepository.parameterSetzen (src/modules/unterkunft/repository.js:1909)",
    "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1909",
    "eingabe": {
     "patch": {
      "kandidatAbKm": 350,
@@ -22204,6 +22499,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1616)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1616",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m04",
@@ -22271,6 +22567,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRegelnRepository.setzen (src/modules/unterkunft/repository.js:1520)",
    "tor": "unterkunftRegelnRepository.setzen",
+   "torOrt": "src/modules/unterkunft/repository.js:1520",
    "eingabe": {
     "patch": {
      "warnAuslastung": 0.75
@@ -22343,6 +22640,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129)",
    "tor": "unterkunftRepository.aendern",
+   "torOrt": "src/modules/unterkunft/repository.js:129",
    "eingabe": {
     "id": "vt2609-uk-03",
     "patch": {
@@ -22411,6 +22709,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:93)",
    "tor": "unterkunftRepository.anlegen",
+   "torOrt": "src/modules/unterkunft/repository.js:93",
    "eingabe": {
     "daten": {
      "name": "VT2609-U07 Kaiserslautern",
@@ -22482,6 +22781,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253)",
    "tor": "unterkunftRepository.belegen",
+   "torOrt": "src/modules/unterkunft/repository.js:253",
    "eingabe": {
     "id": "vt2609-uk-02",
     "belegung": {
@@ -22554,6 +22854,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegungAendern (src/modules/unterkunft/repository.js:360)",
    "tor": "unterkunftRepository.belegungAendern",
+   "torOrt": "src/modules/unterkunft/repository.js:360",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id de la Belegung de m09 dans vt2609-uk-01>",
@@ -22621,6 +22922,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:637)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
+   "torOrt": "src/modules/unterkunft/repository.js:637",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -22693,6 +22995,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:428)",
    "tor": "unterkunftRepository.tagSetzen",
+   "torOrt": "src/modules/unterkunft/repository.js:428",
    "eingabe": {
     "maId": null,
     "name": "Tobias Reim",
@@ -22752,6 +23055,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.aendern (src/modules/unterkunft/repository.js:1228)",
    "tor": "unterkunftVertragRepository.aendern",
+   "torOrt": "src/modules/unterkunft/repository.js:1228",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03>",
     "patch": {
@@ -22811,6 +23115,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.anlegen (src/modules/unterkunft/repository.js:1207)",
    "tor": "unterkunftVertragRepository.anlegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1207",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-03",
@@ -22883,6 +23188,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1294)",
    "tor": "unterkunftVertragRepository.beenden",
+   "torOrt": "src/modules/unterkunft/repository.js:1294",
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03>",
     "bis": "2026-12-04",
@@ -22947,6 +23253,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.klaerung (src/modules/unterkunft/repository.js:1420)",
    "tor": "unterkunftZahlungRepository.klaerung",
+   "torOrt": "src/modules/unterkunft/repository.js:1420",
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
     "an": true,
@@ -23008,6 +23315,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.aendern (src/modules/unterkunft/repository.js:1077)",
    "tor": "unterkunftZuordnungRepository.aendern",
+   "torOrt": "src/modules/unterkunft/repository.js:1077",
    "eingabe": {
     "id": "<id de la Zuordnung B02 de vt2609-uk-01>",
     "patch": {
@@ -23067,6 +23375,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.anlegen (src/modules/unterkunft/repository.js:1045)",
    "tor": "unterkunftZuordnungRepository.anlegen",
+   "torOrt": "src/modules/unterkunft/repository.js:1045",
    "eingabe": {
     "daten": {
      "unterkunftId": "vt2609-uk-02",
@@ -23136,6 +23445,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1101)",
    "tor": "unterkunftZuordnungRepository.beenden",
+   "torOrt": "src/modules/unterkunft/repository.js:1101",
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01>",
     "bis": "2026-12-04",
@@ -23200,6 +23510,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#funktionenRepository.funktionenBestaetigen (src/modules/verwaltung/funktionenRepository.js:103)",
    "tor": "funktionenRepository.funktionenBestaetigen",
+   "torOrt": "src/modules/verwaltung/funktionenRepository.js:103",
    "eingabe": {
     "maId": "m05",
     "codes": [
@@ -23268,6 +23579,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3417)",
    "tor": "verwaltung.dokumentRegelSetzen",
+   "torOrt": "src/modules/verwaltung/repository.js:3417",
    "eingabe": {
     "regel": "auch_fehlend",
     "drole": "master",
@@ -23334,6 +23646,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAblaufMelden (src/modules/verwaltung/repository.js:3214)",
    "tor": "verwaltungRepository.dokumentAblaufMelden",
+   "torOrt": "src/modules/verwaltung/repository.js:3214",
    "eingabe": {
     "mitarbeiter": "{les quinze Mitarbeiter des Stammdaten, m01 à m15}",
     "now": "2026-12-04T08:00:00+01:00"
@@ -23395,6 +23708,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3182)",
    "tor": "verwaltungRepository.dokumentAnfordern",
+   "torOrt": "src/modules/verwaltung/repository.js:3182",
    "eingabe": {
     "mitarbeiterId": "m01",
     "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
@@ -23457,6 +23771,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3178)",
    "tor": "verwaltungRepository.dokumentPruefen",
+   "torOrt": "src/modules/verwaltung/repository.js:3178",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
@@ -23521,6 +23836,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3162)",
    "tor": "verwaltungRepository.dokumentSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3162",
    "eingabe": {
     "mitarbeiterId": "m15",
     "typId": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
@@ -23591,6 +23907,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3141)",
    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
+   "torOrt": "src/modules/verwaltung/repository.js:3141",
    "eingabe": {
     "id": "{typ:Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -23661,6 +23978,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3109)",
    "tor": "verwaltungRepository.dokumentTypSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3109",
    "eingabe": {
     "name": "LAUF 4 Essai-Typ C",
     "kategorie": "sonstiges",
@@ -23727,6 +24045,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3207)",
    "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "torOrt": "src/modules/verwaltung/repository.js:3207",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-04}",
     "maId": "m01",
@@ -23799,6 +24118,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.funktionenSetzen (src/modules/verwaltung/repository.js:3236)",
    "tor": "verwaltungRepository.funktionenSetzen",
+   "torOrt": "src/modules/verwaltung/repository.js:3236",
    "eingabe": {
     "maId": "m03",
     "funktionen": [
@@ -23876,6 +24196,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3185)",
    "tor": "verwaltungRepository.medizinischOeffnen",
+   "torOrt": "src/modules/verwaltung/repository.js:3185",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
     "akteur": "Petra Sommer",
@@ -23946,6 +24267,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3239)",
    "tor": "verwaltungRepository.psaArtikelSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3239",
    "eingabe": {
     "id": "vt2609-psa-art-handschuh",
     "name": "VT2609 Handschuhe",
@@ -24012,6 +24334,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallBuchen (src/modules/verwaltung/repository.js:3218)",
    "tor": "verwaltungRepository.uebertragVerfallBuchen",
+   "torOrt": "src/modules/verwaltung/repository.js:3218",
    "eingabe": {
     "jahr": 2026,
     "betroffene": [
@@ -24093,6 +24416,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubJahrUebernehmen (src/modules/verwaltung/repository.js:3202)",
    "tor": "verwaltungRepository.urlaubJahrUebernehmen",
+   "torOrt": "src/modules/verwaltung/repository.js:3202",
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
@@ -24158,6 +24482,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubSpeichern (src/modules/verwaltung/repository.js:3199)",
    "tor": "verwaltungRepository.urlaubSpeichern",
+   "torOrt": "src/modules/verwaltung/repository.js:3199",
    "eingabe": {
     "maId": "m14",
     "konto": {
@@ -24231,6 +24556,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVerbuchen (src/modules/verwaltung/repository.js:3204)",
    "tor": "verwaltungRepository.urlaubVerbuchen",
+   "torOrt": "src/modules/verwaltung/repository.js:3204",
    "eingabe": {
     "maId": "m14",
     "antragId": "vt2609-urlaub-m14-2026-12-07",
@@ -24296,6 +24622,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageSetzen (src/modules/verwaltung/repository.js:3215)",
    "tor": "verwaltungRepository.urlaubVorlageSetzen",
+   "torOrt": "src/modules/verwaltung/repository.js:3215",
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-03",
     "fname": "Urlaubsantrag-Vorlage-2026-v3.pdf",
@@ -24359,6 +24686,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungNachtragen (src/modules/zeitbefund/repository.js:787)",
    "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "torOrt": "src/modules/zeitbefund/repository.js:787",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -24441,6 +24769,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.durchfuehrungSetzen (src/modules/zeitbefund/repository.js:476)",
    "tor": "zeitbefundRepository.durchfuehrungSetzen",
+   "torOrt": "src/modules/zeitbefund/repository.js:476",
    "eingabe": {
     "sid": null,
     "tag": "2026-11-26",
@@ -24517,6 +24846,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrekturAlsGelesen (src/modules/zeitbefund/repository.js:569)",
    "tor": "zeitbefundRepository.korrekturAlsGelesen",
+   "torOrt": "src/modules/zeitbefund/repository.js:569",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "korrekturId": "<id du décompte abrechnungSetzen>",
@@ -24590,6 +24920,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.lesungZuruecknehmen (src/modules/anschlaege/repository.js:227)",
    "tor": "anschlaegeRepository.lesungZuruecknehmen",
+   "torOrt": "src/modules/anschlaege/repository.js:227",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "leserId": "m05",
@@ -24656,6 +24987,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:252)",
    "tor": "anschlaegeRepository.loeschen",
+   "torOrt": "src/modules/anschlaege/repository.js:252",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
     "grund": "LAUF 4, essai M2 : Aushang abgelaufen",
@@ -24721,6 +25053,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragLoeschen (src/modules/antraege/repository.js:1602)",
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
+   "torOrt": "src/modules/antraege/repository.js:1602",
    "eingabe": {
     "id": "vt2609-av-m12-vorschuss",
     "grund": "LAUF 4, essai M2 : suppression après la clôture de novembre"
@@ -24777,6 +25110,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.genehmigungZuruecknehmen (src/modules/antraege/repository.js:1610)",
    "tor": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
+   "torOrt": "src/modules/antraege/repository.js:1610",
    "eingabe": {
     "id": "vt2609-av-m12-vorschuss",
     "grund": "LAUF 4, essai M2 : reprise après la clôture de novembre",
@@ -24835,6 +25169,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1606)",
    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
+   "torOrt": "src/modules/antraege/repository.js:1606",
    "eingabe": {
     "id": "vt2609-av-m13-tausch-0412",
     "grund": "LAUF 4, essai M2 : reprise après la clôture de novembre",
@@ -24893,6 +25228,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.tauschZurueckziehen (src/modules/antraege/repository.js:1614)",
    "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
+   "torOrt": "src/modules/antraege/repository.js:1614",
    "eingabe": {
     "id": "vt2609-av-m13-tausch-0412",
     "akteur": "einsatzleiter",
@@ -24951,6 +25287,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zeileEntfernt (src/modules/bestaetigung/repository.js:436)",
    "tor": "bestaetigungRepository.zeileEntfernt",
+   "torOrt": "src/modules/bestaetigung/repository.js:436",
    "eingabe": {
     "tag": "30.11-06.12.26",
     "bi": 2,
@@ -25012,6 +25349,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:349)",
    "tor": "bestaetigungRepository.zuruecknehmen",
+   "torOrt": "src/modules/bestaetigung/repository.js:349",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "name": "Camille Perrin",
@@ -25075,6 +25413,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:678)",
    "tor": "rueckRepository.verwerfen",
+   "torOrt": "src/modules/bestaetigung/repository.js:678",
    "eingabe": {
     "id": "wr-vt2609-k4-verwerfen-2",
     "entschiedenVon": "Marek Wolf",
@@ -25138,6 +25477,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:575)",
    "tor": "rueckRepository.zuruecknehmen",
+   "torOrt": "src/modules/bestaetigung/repository.js:575",
    "eingabe": {
     "id": "wr-vt2609-k4-erfassen-1",
     "week": {
@@ -25199,6 +25539,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:903)",
    "tor": "chatRepository.lesungZuruecknehmen",
+   "torOrt": "src/modules/chat/repository.js:903",
    "eingabe": {
     "konvId": "b_30-11-06-12-26_b18",
     "michId": "m07"
@@ -25261,6 +25602,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:899)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
+   "torOrt": "src/modules/chat/repository.js:899",
    "eingabe": {
     "konvId": "b_30-11-06-12-26_b18",
     "nachrichtId": "c-lauf4-k4-m07-12",
@@ -25326,6 +25668,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoLoeschen (src/modules/dateien/repository.js:430)",
    "tor": "dateienRepository.fotoLoeschen",
+   "torOrt": "src/modules/dateien/repository.js:430",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
@@ -25385,6 +25728,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusEntfernen (src/modules/dateien/repository.js:200)",
    "tor": "dateienRepository.statusEntfernen",
+   "torOrt": "src/modules/dateien/repository.js:200",
    "eingabe": {
     "dateiIds": [
      "foto:{fileId de la photo du 29.11}",
@@ -25454,6 +25798,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ficheZuruecknehmen (src/modules/datencenter/registerRepository.js:268)",
    "tor": "dokumentregisterRepository.ficheZuruecknehmen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:268",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
     "von": "Wilfrid Nya",
@@ -25511,6 +25856,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:474)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:474",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -25583,6 +25929,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:425)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:425",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -25648,6 +25995,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:319)",
    "tor": "distanzRepository.entfernenWo",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:319",
    "eingabe": {
     "pruefer": "fonction : la clé contient une adresse du semis (saatAdressen)",
     "akteur": "saat-panel",
@@ -25713,6 +26061,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#faelleRepository.entfernenWo (src/modules/einsatzsteuerung/repository.js:185)",
    "tor": "faelleRepository.entfernenWo",
+   "torOrt": "src/modules/einsatzsteuerung/repository.js:185",
    "eingabe": {
     "pruefer": "fonction : la clé du fil contient l'identifiant du semis (P-)",
     "akteur": "saat-panel",
@@ -25778,6 +26127,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fgProblemRepository.wiederOeffnen (src/modules/fahrgemeinschaft/repository.js:1494)",
    "tor": "fgProblemRepository.wiederOeffnen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:1494",
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "Le problème est revenu : Burak Şahin attend toujours au Treffpunkt",
@@ -25849,6 +26199,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.entfernen (src/modules/fahrgemeinschaft/repository.js:688)",
    "tor": "fgVorschlagRepository.entfernen",
+   "torOrt": "src/modules/fahrgemeinschaft/repository.js:688",
    "eingabe": {
     "id": "fgv:2026-11-27:vt2609-b04-saarbrücken:m13",
     "akteur": "Nils Broder",
@@ -25906,6 +26257,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentLoeschen (src/modules/fuhrpark/repository.js:1492)",
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1492",
    "eingabe": {
     "id": "<id d'une pièce du Postfach>",
     "grund": "LAUF 4, essai M2 : mauvais document déposé"
@@ -25968,6 +26320,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.loeschen (src/modules/fuhrpark/repository.js:1448)",
    "tor": "fuhrparkRepository.loeschen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1448",
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
@@ -26031,6 +26384,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.versicherungLoeschen (src/modules/fuhrpark/repository.js:1485)",
    "tor": "fuhrparkRepository.versicherungLoeschen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1485",
    "eingabe": {
     "id": "vt2609-vs-lauf4-m",
     "grund": "LAUF 4, essai M2 : Police saisie par erreur"
@@ -26093,6 +26447,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.zuordnungPeriodeLoeschen (src/modules/fuhrpark/repository.js:1466)",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
+   "torOrt": "src/modules/fuhrpark/repository.js:1466",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
     "grund": "LAUF 4, essai M2 : période saisie par erreur"
@@ -26155,6 +26510,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1770)",
    "tor": "koordinationRepository.berichtAnlageEntfernen",
+   "torOrt": "src/modules/koordination/repository.js:1770",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-02",
     "anlageId": "file-vt2609-lage-b05",
@@ -26228,6 +26584,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1786)",
    "tor": "koordinationRepository.berichtLoeschen",
+   "torOrt": "src/modules/koordination/repository.js:1786",
    "eingabe": {
     "id": "vt2609-bericht-statistiker-01",
     "grund": "LAUF 4, essai : Bericht doppelt eingereicht, das Duplikat wird gelöscht",
@@ -26298,6 +26655,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1760)",
    "tor": "koordinationRepository.berichtWiederherstellen",
+   "torOrt": "src/modules/koordination/repository.js:1760",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "grund": "Bericht ist noch in Bearbeitung",
@@ -26370,6 +26728,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1784)",
    "tor": "koordinationRepository.entscheidungAblehnen",
+   "torOrt": "src/modules/koordination/repository.js:1784",
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
@@ -26436,6 +26795,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1785)",
    "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+   "torOrt": "src/modules/koordination/repository.js:1785",
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
@@ -26504,6 +26864,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1776)",
    "tor": "koordinationRepository.entscheidungZuruecknehmen",
+   "torOrt": "src/modules/koordination/repository.js:1776",
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
@@ -26572,6 +26933,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1751)",
    "tor": "koordinationRepository.todoLoeschen",
+   "torOrt": "src/modules/koordination/repository.js:1751",
    "eingabe": {
     "id": "vt2609-aufg-lohn-01",
     "grund": "LAUF 4, essai : Aufgabe doppelt zugewiesen, die zweite wird gelöscht",
@@ -26642,6 +27004,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748)",
    "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+   "torOrt": "src/modules/koordination/repository.js:1748",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "wer": "chefin",
@@ -26714,6 +27077,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749)",
    "tor": "koordinationRepository.todoPruefungAufheben",
+   "torOrt": "src/modules/koordination/repository.js:1749",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-02",
     "wer": "chefin",
@@ -26786,6 +27150,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1756)",
    "tor": "koordinationRepository.zielLoeschen",
+   "torOrt": "src/modules/koordination/repository.js:1756",
    "eingabe": {
     "id": "vt2609-ziel-fuhrpark-01",
     "grund": "LAUF 4, essai : Ziel für die falsche Woche gesetzt",
@@ -26856,6 +27221,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2417)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
+   "torOrt": "src/modules/kraftstoff/repository.js:2417",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Hakan Öz",
@@ -26927,6 +27293,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2389)",
    "tor": "kraftstoffRepository.tuevAbweisen",
+   "torOrt": "src/modules/kraftstoff/repository.js:2389",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -26991,6 +27358,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1120)",
    "tor": "dokumentAblage.anManagerZurueck",
+   "torOrt": "src/lib/dokument/ablage.js:1120",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -27055,6 +27423,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635)",
    "tor": "dokumentAblage.korrigieren",
+   "torOrt": "src/lib/dokument/ablage.js:635",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -27143,6 +27512,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:961)",
    "tor": "kettenRepository.abbrechen",
+   "torOrt": "src/lib/ketten/repository.js:961",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
@@ -27205,6 +27575,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:891)",
    "tor": "kettenRepository.schrittZurueckziehen",
+   "torOrt": "src/lib/ketten/repository.js:891",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "schritt": "bestaetigung_anfordern",
@@ -27277,6 +27648,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:755)",
    "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:755",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E02",
@@ -27349,6 +27721,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:816)",
    "tor": "lnManagementRepository.dateiLoeschen",
+   "torOrt": "src/modules/ln/managementRepository.js:816",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "rec": {
@@ -27421,6 +27794,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1077)",
    "tor": "lnManagementRepository.tankbelegAufheben",
+   "torOrt": "src/modules/ln/managementRepository.js:1077",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "akteur": "Carla Ihde",
@@ -27486,6 +27860,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:910)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
+   "torOrt": "src/modules/ln/managementRepository.js:910",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "dateiId": "datei-tankbeleg-anfrage-nr-22",
@@ -27550,6 +27925,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungVerwerfen (src/modules/ln/managementRepository.js:983)",
    "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
+   "torOrt": "src/modules/ln/managementRepository.js:983",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "akteur": "Carla Ihde",
@@ -27613,6 +27989,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.ausnahmeZuruecknehmen (src/modules/ln/postfachRepository.js:400)",
    "tor": "lnPostfachRepository.ausnahmeZuruecknehmen",
+   "torOrt": "src/modules/ln/postfachRepository.js:400",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "von": "Carla Ihde",
@@ -27673,6 +28050,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.erwartungZuruecknehmen (src/modules/ln/postfachRepository.js:330)",
    "tor": "lnPostfachRepository.erwartungZuruecknehmen",
+   "torOrt": "src/modules/ln/postfachRepository.js:330",
    "eingabe": {
     "sid": "{sid de la Schicht du 03.12. à VT2609-B01 Frankfurt}",
     "von": "Carla Ihde",
@@ -27736,6 +28114,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.kwOeffnen (src/modules/ln/postfachRepository.js:240)",
    "tor": "lnPostfachRepository.kwOeffnen",
+   "torOrt": "src/modules/ln/postfachRepository.js:240",
    "eingabe": {
     "kw": "2026-KW49",
     "grund": "LAUF 4, essai M2 : Nachreichung",
@@ -27796,6 +28175,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:288)",
    "tor": "lnRepository.entfernen",
+   "torOrt": "src/modules/ln/repository.js:288",
    "eingabe": {
     "key": "30.11-06.12.26|0|2",
     "grund": "LAUF 4, essai : retrait après la clôture de novembre"
@@ -27858,6 +28238,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:249)",
    "tor": "rechnungRepository.aufheben",
+   "torOrt": "src/modules/ln/rechnungRepository.js:249",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "Carla Ihde",
@@ -27930,6 +28311,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2291)",
    "tor": "materialRepository.ausgabeStornieren",
+   "torOrt": "src/modules/material/repository.js:2291",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Tim Reuter",
@@ -28002,6 +28384,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2286)",
    "tor": "materialRepository.bewegungenLeeren",
+   "torOrt": "src/modules/material/repository.js:2286",
    "eingabe": {
     "wer": "Bettina Rau",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
@@ -28073,6 +28456,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2285)",
    "tor": "materialRepository.bewegungLoeschen",
+   "torOrt": "src/modules/material/repository.js:2285",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11}",
     "wer": "Tim Reuter",
@@ -28145,6 +28529,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2294)",
    "tor": "materialRepository.fehlschlagAufheben",
+   "torOrt": "src/modules/material/repository.js:2294",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Tim Reuter",
@@ -28216,6 +28601,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.inventarLoeschen (src/modules/material/repository.js:2265)",
    "tor": "materialRepository.inventarLoeschen",
+   "torOrt": "src/modules/material/repository.js:2265",
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
@@ -28287,6 +28673,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2280)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
+   "torOrt": "src/modules/material/repository.js:2280",
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
@@ -28349,6 +28736,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:986)",
    "tor": "notationRepository.regelnZuruecksetzen",
+   "torOrt": "src/modules/notation/repository.js:986",
    "eingabe": {
     "grund": "LAUF 4, essai : retour au barème standard après l'essai du 28.11",
     "basis": {
@@ -28412,6 +28800,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notationRepository.stellungnahmeLoeschen (src/modules/notation/repository.js:1021)",
    "tor": "notationRepository.stellungnahmeLoeschen",
+   "torOrt": "src/modules/notation/repository.js:1021",
    "eingabe": {
     "id": "st-vt2609-b05-2026-11-28",
     "grund": "Affäre doppelt erfasst, irrtümlich angelegt",
@@ -28476,6 +28865,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.letzteLesemarkierungZuruecknehmen (src/modules/notifications/repository.js:1401)",
    "tor": "notificationsRepository.letzteLesemarkierungZuruecknehmen",
+   "torOrt": "src/modules/notifications/repository.js:1401",
    "eingabe": {
     "who": {
      "art": "dispo",
@@ -28546,6 +28936,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehen (src/modules/notifications/repository.js:1420)",
    "tor": "notificationsRepository.zurueckziehen",
+   "torOrt": "src/modules/notifications/repository.js:1420",
    "eingabe": {
     "id": "schicht-zuweisung:m03:30.11-06.12.26:2:4"
    },
@@ -28597,6 +28988,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.zurueckziehenAlle (src/modules/notifications/repository.js:1438)",
    "tor": "notificationsRepository.zurueckziehenAlle",
+   "torOrt": "src/modules/notifications/repository.js:1438",
    "eingabe": {
     "ids": [
      "schicht-zuweisung:m03:30.11-06.12.26:2:4"
@@ -28650,6 +29042,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.loeschen (src/modules/projekte/repository.js:265)",
    "tor": "projekteRepository.loeschen",
+   "torOrt": "src/modules/projekte/repository.js:265",
    "eingabe": {
     "id": "<id du projet VT2609-B08 LAUF 4 Essai>",
     "akteur": "Ruben Alt",
@@ -28713,6 +29106,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.varianteVerwerfen (src/modules/projekte/repository.js:386)",
    "tor": "projekteRepository.varianteVerwerfen",
+   "torOrt": "src/modules/projekte/repository.js:386",
    "eingabe": {
     "projektId": "<id du projet VT2609-B03 Karlsruhe>",
     "varianteId": "<id de la variante enregistrée>",
@@ -28788,6 +29182,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:211)",
    "tor": "dossierRepository.wiederOeffnen",
+   "torOrt": "src/modules/smart/dossierRepository.js:211",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
     "wer": "Wilfrid Nya",
@@ -28851,6 +29246,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.ablehnen (src/modules/smart/woerterbuchRepository.js:116)",
    "tor": "woerterbuchRepository.ablehnen",
+   "torOrt": "src/modules/smart/woerterbuchRepository.js:116",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
     "wer": "Wilfrid Nya",
@@ -28913,6 +29309,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.korrigieren (src/modules/statistik/entscheidungen.js:150)",
    "tor": "entscheidungRepository.korrigieren",
+   "torOrt": "src/modules/statistik/entscheidungen.js:150",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "felder": {
@@ -28987,6 +29384,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.zuruecksetzen (src/modules/statistik/entscheidungen.js:285)",
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
+   "torOrt": "src/modules/statistik/entscheidungen.js:285",
    "eingabe": {
     "akteur": "Jonas Reuter",
     "grund": "LAUF 4, essai M2 : retour au standard après la clôture de novembre"
@@ -29049,6 +29447,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1663)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
+   "torOrt": "src/modules/unterkunft/repository.js:1663",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
@@ -29114,6 +29513,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.loeschen (src/modules/unterkunft/repository.js:174)",
    "tor": "unterkunftRepository.loeschen",
+   "torOrt": "src/modules/unterkunft/repository.js:174",
    "eingabe": {
     "id": "<id de la fiche VT2609-U05 créée par anlegen>",
     "akteur": "Rita Falk",
@@ -29178,6 +29578,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verlaufRepository.richtigstellen (src/modules/verlauf/repository.js:140)",
    "tor": "verlaufRepository.richtigstellen",
+   "torOrt": "src/modules/verlauf/repository.js:140",
    "eingabe": {
     "original": {
      "id": "{id de la ligne durchfuehrung_durchgefuehrt écrite le 29.11. par alleDurchgefuehrt}",
@@ -29251,6 +29652,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#funktionenRepository.funktionenZuruecknehmen (src/modules/verwaltung/funktionenRepository.js:164)",
    "tor": "funktionenRepository.funktionenZuruecknehmen",
+   "torOrt": "src/modules/verwaltung/funktionenRepository.js:164",
    "eingabe": {
     "maId": "m03",
     "codes": [
@@ -29314,6 +29716,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3172)",
    "tor": "verwaltungRepository.dokumentLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3172",
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
@@ -29386,6 +29789,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3125)",
    "tor": "verwaltungRepository.dokumentTypLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3125",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "akteur": "Petra Sommer",
@@ -29457,6 +29861,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3240)",
    "tor": "verwaltungRepository.psaArtikelLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3240",
    "eingabe": {
     "id": "vt2609-psa-art-handschuh",
     "grund": "LAUF 4, essai M2 : après la clôture de novembre",
@@ -29520,6 +29925,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3205)",
    "tor": "verwaltungRepository.urlaubStornieren",
+   "torOrt": "src/modules/verwaltung/repository.js:3205",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -29592,6 +29998,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3217)",
    "tor": "verwaltungRepository.urlaubVorlageEntfernen",
+   "torOrt": "src/modules/verwaltung/repository.js:3217",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Petra Sommer",
@@ -29655,6 +30062,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungZuruecknehmen (src/modules/zeitbefund/repository.js:719)",
    "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:719",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "abrechnungId": "<même décompte>",
@@ -29720,6 +30128,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#sonstigeAntraegeRepository.antragWiederherstellen (src/modules/antraege/repository.js:1604)",
    "tor": "sonstigeAntraegeRepository.antragWiederherstellen",
+   "torOrt": "src/modules/antraege/repository.js:1604",
    "eingabe": {
     "id": "vt2609-av-m12-vorschuss",
     "grund": "LAUF 4, essai M2 : retour après la clôture de novembre",
@@ -29778,6 +30187,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.fotoWiederherstellen (src/modules/dateien/repository.js:535)",
    "tor": "dateienRepository.fotoWiederherstellen",
+   "torOrt": "src/modules/dateien/repository.js:535",
    "eingabe": {
     "baustelleKey": "23.11-29.11.26|0",
     "fotoId": "foto-{fileId du fichier téléversé}",
@@ -29837,6 +30247,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiWiederherstellen (src/modules/ln/managementRepository.js:848)",
    "tor": "lnManagementRepository.dateiWiederherstellen",
+   "torOrt": "src/modules/ln/managementRepository.js:848",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "rec": {
@@ -29916,6 +30327,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:235)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
+   "torOrt": "src/modules/ln/rechnungRepository.js:235",
    "eingabe": {
     "key": "07.12-13.12.26|2",
     "akteur": "Carla Ihde",
@@ -29979,6 +30391,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypEndgueltigLoeschen (src/modules/verwaltung/repository.js:3135)",
    "tor": "verwaltungRepository.dokumentTypEndgueltigLoeschen",
+   "torOrt": "src/modules/verwaltung/repository.js:3135",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "grund": "LAUF 4, essai : purge du type de test",
@@ -30051,6 +30464,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentTypWiederherstellen (src/modules/verwaltung/repository.js:3130)",
    "tor": "verwaltungRepository.dokumentTypWiederherstellen",
+   "torOrt": "src/modules/verwaltung/repository.js:3130",
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "grund": "LAUF 4, essai : type remis au registre",
@@ -30123,6 +30537,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3241)",
    "tor": "verwaltungRepository.psaArtikelWiederherstellen",
+   "torOrt": "src/modules/verwaltung/repository.js:3241",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
@@ -30195,6 +30610,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:474)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:474",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -30270,6 +30686,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:474)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:474",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -30440,6 +30857,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:474)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:474",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Jonas Reuter",
@@ -30520,6 +30938,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:474)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:474",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Bettina Rau",
@@ -30616,6 +31035,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:425)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:425",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -30677,6 +31097,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:425)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:425",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -30844,6 +31265,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:425)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:425",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Jonas Reuter",
@@ -30917,6 +31339,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:425)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:425",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Bettina Rau",
@@ -31001,6 +31424,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:755)",
    "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:755",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E02",
@@ -31076,6 +31500,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:755)",
    "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:755",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E02",
@@ -31156,6 +31581,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungZurueckziehen (src/lib/audit/nichtkonformitaeten.js:755)",
    "tor": "nichtkonformitaetenRepository.erklaerungZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:755",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E02",
@@ -31251,6 +31677,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.massnahmeZurueckziehen (src/lib/audit/nichtkonformitaeten.js:596)",
    "tor": "nichtkonformitaetenRepository.massnahmeZurueckziehen",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:596",
    "eingabe": {
     "id": "NK-20261202-0001",
     "massnahmeId": "NK-20261202-0001-M02",
@@ -31436,6 +31863,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungZuruecknehmen (src/modules/zeitbefund/repository.js:719)",
    "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:719",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
@@ -31509,6 +31937,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungZuruecknehmen (src/modules/zeitbefund/repository.js:719)",
    "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:719",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
@@ -31677,6 +32106,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungZuruecknehmen (src/modules/zeitbefund/repository.js:719)",
    "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:719",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
@@ -31755,6 +32185,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungZuruecknehmen (src/modules/zeitbefund/repository.js:719)",
    "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+   "torOrt": "src/modules/zeitbefund/repository.js:719",
    "eingabe": {
     "id": "t:2026-11-26|p:jonas-weber",
     "abrechnungId": "<même décompte>",
@@ -31849,6 +32280,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:348)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "torOrt": "src/modules/datencenter/registerRepository.js:348",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Wilfrid Nya",
@@ -31917,6 +32349,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.erklaerungAbgeben (src/lib/audit/nichtkonformitaeten.js:780)",
    "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "torOrt": "src/lib/audit/nichtkonformitaeten.js:780",
    "eingabe": {
     "id": "NK-20261202-0001",
     "erklaerungId": "NK-20261202-0001-E01",
@@ -31995,6 +32428,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#abschlussRepository.oeffnen (src/modules/abschluss/repository.js:302)",
    "tor": "abschlussRepository.oeffnen",
+   "torOrt": "src/modules/abschluss/repository.js:302",
    "eingabe": {
     "monat": "2026-11",
     "grund": "LAUF 4, essai M0 : le verrou se lève par sa propre porte",
@@ -32061,6 +32495,7 @@
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#abschlussRepository.schliessen (src/modules/abschluss/repository.js:197)",
    "tor": "abschlussRepository.schliessen",
+   "torOrt": "src/modules/abschluss/repository.js:197",
    "eingabe": {
     "monat": "2026-11",
     "akteur": "Sabine Krug",

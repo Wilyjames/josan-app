@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:24.489Z"
+  },
   "tag": "2026-12-01",
-  "erzeugt": "2026-12-01T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:24.400Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-01.jsonl",
@@ -856,7 +863,7 @@
       "id": "2026-12-01|mitarbeiter|tankgeld-mehrtaegig|M04#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « unterkunft-entscheidung » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -867,7 +874,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "unterkunft-entscheidung",
+        "anker": "ue-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|mitarbeiter|kraftstoff-anfrage|nr7#v3",
@@ -2222,7 +2235,7 @@
       "id": "2026-12-01|unterkunft|vertrag-lesen|U01-dezember#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « unterkunft-uebersicht » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -2233,7 +2246,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "unterkunft-uebersicht",
+        "anker": "uu-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|k10-unterkunft-assistent#deckung",
@@ -3046,7 +3065,7 @@
       "id": "2026-12-01|master|funktion|nk-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « nk-register » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3057,13 +3076,19 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "nk-register",
+        "anker": "nk-r1",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|qm|funktion|qm-ue-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3074,7 +3099,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r1",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|mitarbeiter|anwesenheit-vorort|M10-B03-1300#v3",
@@ -3120,7 +3151,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3131,13 +3162,19 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r2",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|master|funktion|nk-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « nk-register » est prouvé ouvert (P3-einsatzleiter.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3148,13 +3185,19 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "nk-register",
+        "anker": "nk-r3",
+        "dossier": "P3-einsatzleiter.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|qm|funktion|qm-ue-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3165,7 +3208,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r3",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|master|funktion|nk-r4#v3",
@@ -3187,7 +3236,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3198,7 +3247,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r4",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|master|funktion|nk-r5#v3",
@@ -3220,7 +3275,7 @@
       "id": "2026-12-01|qm|funktion|qm-ue-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3231,13 +3286,19 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r5",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|qm|funktion|qm-ue-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -3248,7 +3309,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r6",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|k10-teamleiter-refus-lohn-export#deckung",
@@ -4419,7 +4486,7 @@
       "id": "2026-12-01|qm|abweichung-empfangen|M08#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « qm-uebersicht » est prouvé ouvert (P3-master.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4430,7 +4497,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r6",
+        "dossier": "P3-master.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|mitarbeiter|tankbeleg-einreichen|nr18#v3",
@@ -4501,7 +4574,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4512,7 +4585,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r1",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r2#v3",
@@ -4534,7 +4613,7 @@
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4545,13 +4624,19 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r3",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4562,13 +4647,19 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r4",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r5#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4579,13 +4670,19 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r5",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|mitarbeiter|funktion|ma-abw-r6#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "motif": "l'écran « ma-abweichung » est prouvé ouvert (P3-portail.json) : il manque la lecture de la valeur à cet écran",
       "banc": {
         "verdict": "PASS",
         "ergebnis": null,
@@ -4596,7 +4693,13 @@
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "ecran",
+      "schirmBeleg": {
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r6",
+        "dossier": "P3-portail.json",
+        "ankerFait": false
+      }
     },
     {
       "id": "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M09-B02-2200#v3",
