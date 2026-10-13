@@ -312,3 +312,49 @@ plus de deux recettes sur quatre, ni rien des 765 restantes.
 
 Rapport : [`RAPPORTS/P3-LECTURES-D-ECRAN.md`](../RAPPORTS/P3-LECTURES-D-ECRAN.md).
 Rien sur `v2-socle` ni `main`.
+
+### Nommée, comme la coordination l'a demandé : le fichier, la ligne, le geste, la valeur relue
+
+La preuve existe, et elle est **au socle**. Vérifiée avec l'instrument de la
+coordination, sur le socle `f9a194715` (train 37), où ma branche est entrée par
+`8db626fe1` :
+
+```
+$ node scripts/v10/lauf4/register-spalten.mjs
+  ecran : 1 fichier(s), 2 ligne(s), 2 geste(s), 0 illisible(s)
+    fonctions : 2 PASS, 0 FAIL, 765 nicht gespielt
+```
+
+**Fichier** : `docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-2026-12-16.jsonl`
+
+**Ligne 1** — `2026-12-16|master|datencenter-nachweis-paket|dcnp-r2`, `be: ["dcnp-r2"]`, PASS.
+**Geste : AUCUN** (lecture à l'arrivée). Valeur relue, mot pour mot :
+
+```json
+{"texte":"Nachweis-Paket vorbereiten","titre":"Zuerst einen Kasten wählen.","desactive":true}
+```
+
+**Ligne 2** — `2026-12-16|master|datencenter-fiche|dcf-r1`, `be: ["dcf-r1"]`, PASS.
+**Geste : un clic sur `datencenter.fiche.oeffnen`.** Valeurs relues :
+
+- les cinq sections, nommées : `datencenter.fiche.herkunft`, `.versionen`, `.zeiger`, `.geschlossen`, `.anforderungen` ;
+- l'adresse : **`http://localhost:5199/datencenter/dc-dok-11okhv8?dev=dispo`** ;
+- après rechargement : **la même adresse**, `fiche=1`.
+
+#### Ce que la coordination a raison de corriger
+
+Une seule de ces deux lignes est une preuve **par geste** : la ligne 2. La
+ligne 1 a **zéro geste** — c'est une lecture à l'arrivée, et son oracle ne
+demande qu'un regard. « Première preuve d'écran » est juste pour la colonne (le
+fichier est le premier `BEWEIS-<jour>.jsonl` d'écran, et elle passe de 0 à
+2 PASS), mais **il ne faut pas lire « deux preuves par geste » : il y en a une.**
+C'est dit ici pour que le chiffre ne voyage pas plus large que lui.
+
+#### Ce qui explique le désaccord, et ce n'est pas la norme
+
+Les trois instruments qui lisaient `{dateien: [], zeilen: 0}` lisaient un socle
+**d'avant `8db626fe1`**. Le fichier n'était alors que sur
+`lauf4-p3-lectures-cloud`. Même piège que les six hash périmés de la nuit, cette
+fois du côté qui mesurait : **celui qui mesure lit la tête, comme celui qui
+agit.** Vérifiable en une commande, sur `f9a194715`, avec l'instrument
+ci-dessus.
