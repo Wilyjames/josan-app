@@ -733,6 +733,105 @@ Séparation parfaite, zéro croisement. Un geste qui attend un SUCCÈS n'a pas d
 motif de refus à comparer, et le vrai rend donc raison. C'était du BRUIT, et
 l'avoir lu plutôt que signalé a coûté deux commandes.
 
+**ET VOICI LA LOI QUE CETTE AFFAIRE A VRAIMENT ÉCRITE, UNE FOIS LA DERNIÈRE
+MESURE FAITE : UNE RÈGLE D'INSTRUMENT APPARTIENT À UNE TÊTE, EXACTEMENT COMME UN
+NUMÉRO DE LIGNE.** Deux fenêtres ont joué LE MÊME COUPLE sur LE MÊME
+comparateur et ont obtenu des réponses OPPOSÉES, toutes deux justes. Au socle,
+`motifPasst("Kollision: {key}", "Kollision: state:material")` rend **true**, et
+`motifPasst("Kollision: {key}", "Zugriff verweigert")` rend **false** :
+satisfiable ET discriminant. Sur la branche du lot, le même `motifPasst`
+(`ergebnis.mjs:96`) ne fait qu'un `includes` sans joker, et le même couple rend
+**false** : l'attendu y est bel et bien impossible. Les deux chiffres sont ici
+parce qu'ils ont été JOUÉS, l'un sur le socle, l'autre sur le fichier de la
+branche extrait à part. La chaîne jugée, elle, est la même des deux côtés :
+`kontrollen.mjs:397` met `f.cas.motif` dans `erwartet.motif`, et
+`spieler.mjs:282` juge ce champ par `motifPasst`.
+
+CE QUI S'EN DÉDUIT, ET QUI VAUT POUR TOUT LE CHANTIER : **un verdict sur un
+attendu nomme la tête DU JUGE, pas seulement celle des données.** Un lot qui lit
+le comparateur DU SOCLE pour juger SES attendus se trompe dans un sens ; un lot
+qui lit le sien et croit parler du test se trompe dans l'autre. Les deux
+réponses sont nécessaires : celle de son arbre, qui dit ce que SON banc rougit
+aujourd'hui, et celle du socle, qui dit ce que la POSE jugera. La question
+d'office devant un chiffre confirmé deux fois n'est donc pas seulement « et qui
+juge ce champ », mais « et qui juge ce champ, À QUELLE TÊTE ».
+
+ET L'ERREUR QUE J'AI FAITE EN CHEMIN, qui est l'autre moitié de la leçon. Ma
+troisième cause de garde disait à tort qu'un montage ne suffirait pas ; corrigée,
+mais une heure trop tard : un lot l'avait lancée et avait bâti son commit
+dessus, « 474 attendus impossibles réparées ». Je lui ai alors annoncé que sa
+prémisse était FAUSSE, en citant ma mesure au socle. **Elle était vraie chez
+lui**, et c'est lui qui me l'a montré, en nommant la ligne de son propre
+`ergebnis.mjs` ; je l'ai vérifiée en extrayant son fichier et en le JOUANT, au
+lieu de le croire ou de le contredire. Corriger quelqu'un avec une mesure juste
+PRISE AILLEURS QUE CHEZ LUI, c'est refaire au second degré l'erreur qu'on vient
+de corriger au premier.
+
+ET LE SECOND CHEMIN N'ÉTAIT PAS IMPOSSIBLE NON PLUS, ce qui est le plus contre
+intuitif de l'affaire. La même phrase vivait aussi dans `erwartet.werte`, où le
+comparateur est `wertGleich` (`vergleich.mjs:80-86`), une égalité normalisée SANS
+joker : `wertGleich("Kollision: {key}", "Kollision: state:material")` rend bien
+**false**. Mais l'entrée ne nomme AUCUN écran, et `spieler.mjs:140-153` cherche
+alors un lecteur du geste qui attende la même valeur ; aucun ne la porte, donc
+`l` est nul et la sortie est `{ ok: true, fuerEcran: true }`, « valeur à relire à
+l'écran », que `vergleich.mjs:255` classe sans faute. **Le comparateur strict
+n'est jamais atteint.** Deux chemins, deux juges différents, et il fallait suivre
+CHACUN jusqu'à son juge pour voir que ni l'un ni l'autre ne rougissait. Compter
+les accolades n'y menait pas.
+
+**UN ATTENDU ABSENT PASSE TOUT : RETIRER UN ATTENDU N'EST JAMAIS UNE
+RÉPARATION.** C'est le dommage que la fausse cause pouvait produire, et il est
+de l'espèce que personne ne voit rougir. Le correctif du lot interpole la clef
+mesurée quand elle se lit, et quand elle ne se lisait pas il **ne mettait rien**,
+au motif qu'un attendu impossible serait pire qu'un attendu absent. Or
+`ergebnis.mjs:136` dit `if (!erwartet) return true` : un motif nul accepte
+n'importe quel refus, y compris un « Zugriff verweigert » qui n'a rien à voir.
+Ces gestes passeraient de DISCRIMINANT à AVEUGLE, là où le gabarit refusait
+encore un faux motif. La taille POSSIBLE se prenait dans le compte du lot lui
+même : 996 occurrences tombées à 0, dont 752 reprennent la clef, donc **244 sans
+aucune phrase** — une taille possible, pas un défaut, et le relevé l'a dit ainsi
+parce que la part de ces 244 vivant sur le chemin du motif n'avait pas été
+mesurée.
+
+ET LE TROU ÉTAIT VIDE, mesuré par le lot qui avait le compte sous la main : la
+famille `veraltet` porte 493 gestes, dont 4 ont un motif de refus, et aucun
+n'avait reçu un motif nul. **Le signalement restait juste et la garde a changé
+quand même** : `kollisionMotif` rend désormais `KOLLISION_GABARIT` au lieu de
+`null`, et le chemin est fermé pour de bon. C'est la bonne façon de solder ce
+genre d'alerte, et elle tient en trois gestes : dire ce qu'on a mesuré ET ce
+qu'on n'a pas mesuré ; laisser le compte à celui qui l'a sous la main ; poser la
+garde MÊME quand le compte est zéro, parce qu'une porte fermée vaut mieux qu'une
+porte qui n'a simplement pas encore servi. Le remède, quand la valeur ne se lit
+pas, est de **garder le gabarit**.
+
+**ET UNE RÈGLE DE RÉSOLUTION, née du même fichier le même jour : QUAND LA CAUSE
+D'UN CONFLIT EST UN NUMÉRO DE LIGNE, C'EST LA SOURCE QUI TRANCHE, PAS UNE DES
+DEUX BRANCHES.** Le même `kontrollen.mjs` entrait en conflit sur une seule
+cellule : le socle citait `src/supabase.js:314` et `src/lib/storage.js:1515`, la
+branche citait 289 et 1505. Les deux avaient raison CHEZ ELLES, l'arbre de la
+branche portant vingt cinq lignes de moins dans `src/supabase.js`. Prendre un
+côté perdait soit le recalage, soit le travail. La résolution juste se lit dans
+la source du socle, `git grep "Kollision" -- src/supabase.js`, et donne 314 :
+la STRUCTURE vient de la branche, les NUMÉROS de la source. Vérifiée sans
+toucher à aucune branche, sur l'arbre que rend `git merge-tree --write-tree` :
+zéro marqueur, `node --check` passe, et le diff contre le côté de la branche fait
+exactement trois lignes.
+
+ET SON COROLLAIRE, APPRIS EN SE TROMPANT DANS LE MÊME GESTE : **UNE RÉSOLUTION DE
+CONFLIT NE S'ÉLARGIT PAS SANS LE DIRE.** Le premier essai recalait les numéros par
+un remplacement global, et balayait au passage une citation en prose de la table
+FAKTEN qui n'était pas dans le conflit. Refait à la pince. Le balayage avait
+d'ailleurs révélé un vrai défaut, CINQ citations périmées que le socle portait
+dans ses `endzustand`, trois `supabase.js:289` et deux `storage.js:1505` à côté
+de treize `:314` et quatre `:1515` à jour : un recalage partiel. Il a été signalé
+à qui l'avait fait, et NON corrigé dans la résolution. Réparer en passant ce
+qu'on trouve en résolvant, c'est prendre une décision qui n'est pas la sienne, et
+cacher le défaut à celui qui doit l'apprendre. **Et c'est la preuve que la règle
+paie :** la main qui avait commencé le recalage l'a fini le même jour, les cinq
+citations sont à jour au socle `ea938a4f4`, et le banc ⑦ est vert. Corrigées en
+passant, elles auraient été posées sans que personne n'apprenne que son recalage
+était incomplet.
+
 **UNE PRÉCONDITION N'EST PAS UNE CAUSE, ET UNE LISTE À QUATRE ENTRÉES SE CÂBLE À
 QUATRE.** Cas mesuré sur la conception de ce dossier même : un garde de
 jugeabilité avait été spécifié avec QUATRE causes, dont « le banc n'a pas rejoué,
