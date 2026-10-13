@@ -999,3 +999,63 @@ pas — `logEreignis` de `src/lib/verlauf.js` et `antrag.auNachreichen`. Même f
 d'artefact du 12.10 : une preuve et un registre qui ne sont pas au même point. À K2, qui tient les
 preuves, et à qui tient le registre si ces portes doivent y entrer. Ce n'est pas une régression
 d'app : 31 537 essais verts, tout le reste du socle est sain.
+
+## 28. Quittance 12 — tête `cfb3b3788` (train 8), 13.10.2026 01:55 : **dix fichiers rouges**
+
+Tête vérifiée exacte avant lancement, `npm ci` exit 0, build fait, `git status` à **0 modif** au
+départ. Un passage, départ 01:55:27, 778,56 s. Un train (le 9) est passé **sous** la course à
+02:05 : cette quittance vaut pour `cfb3b3788` et à cette heure, je ne rattrape pas.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **10 rouges, 2240 verts, 3 sautés** (2253) |
+| Essais | **16 rouges, 31 572 verts, 9 sautés** (31 597) |
+| Durée | 778,56 s |
+
+Mon recompte, périmètre et hash : `src/__tests__/lauf4` sur `cfb3b3788` → **82 fichiers,
+890 essais**, 876 verts, **13 rouges**, 1 sauté. Pente du périmètre : 634 (`c595e71c0`),
+728 (`77c7f4acf`), 853 (`1f287c523`), 890 ici. Aucun compteur figé touché.
+
+### Les seize rouges, par famille
+
+| Famille | Essais | Motif mesuré |
+| --- | --- | --- |
+| **Compteurs : le banc attend l'ancien chiffre** | 4 | `ecran-schirmnamen` ④ `expected 17626 to be 14625` ; ⑤ `expected 3 to be 715` ; `liens` ③ `expected 767 to be 765` ; `liens` ⑦ `expected 766 to be 765` |
+| **Jours contre générateur / schéma** | 6 | `kontrollen` ① le jour 2026-11-26 diffère de ce que rend le générateur ; `konversion-8-14` ② sur les jours 03, 04, 06, 07 et 08.12 (« ids #v3, comptes, portes, contrôles, éléments, monde, nach ») |
+| **Ancres de ligne** | 1 | `woche3` ⑨ « chaque porte nommée existe dans le code, à la ligne dite (torOrt) » |
+| **Écrans : le JSX a changé, le banc attend l'ancien** | 2 | `zweitfunktion` ⑪ le `<select className="k2-in cell">` attendu est absent ; `w5-die-zelle` ① l'ancre `k2-gemeldet` ne se trouve plus |
+| **Littéral d'écrans** | 1 | `ecran-p5` ① `expected 53 to be 52` |
+| **Constats consignés** | 1 | `heritage` ⑤ `BEFUNDE.jsonl` : 112 lignes là où le banc en attend 114 |
+| **Dette connue** | 1 | `gate-sweep` — troisième tête, voir ci-dessous |
+
+### Ce que ces chiffres disent de la pose des compteurs
+
+Les compteurs annoncés comme « recalibrés au recompte indépendant » pour le train 9 — **17 626
+noms** et **fonctions 767** — sont exactement les valeurs que la mesure trouve **côté code** sur
+le train 8, tandis que les bancs attendent encore **14 625** et **765**. Le recalibrage a donc
+atteint les données avant les bancs : même famille que les rouges d'artefact du 12.10, une
+valeur et sa loi qui ne sont pas au même point.
+
+Et la paire **767 / 766** que j'avais signalée comme suspecte (numérateur plus grand que son
+dénominateur) se retrouve ici mesurée des deux côtés : `liens` ③ rend 767 et `liens` ⑦ rend 766,
+tous deux contre 765 attendu. Ce n'était donc pas une coquille d'annonce mais un décalage réel.
+
+### `gate-sweep` : troisième tête
+
+Rouge sur `1f287c523` (§27), sur `cfb3b3788` joué seul, et de nouveau ici en suite complète. Les
+trois entrées tiennent, et **le banc a appris à les distinguer** entre les deux têtes : les deux
+`logEreignis (src/lib/verlauf.js)` sont désormais qualifiées « ce n'est pas un nom de porte (un
+nom s'écrit `repository.methode`) » — une citation mal formée, ce que la coordination avait
+trouvé indépendamment par `PLAN_TAG` — tandis que `antrag.auNachreichen` reste « porte inconnue ».
+Les lignes ont glissé de 315→316 et 605→606, la troisième reste à 78 : les preuves ont été
+rejouées sans que la cause change.
+
+### Lecture
+
+Le train 8 n'est pas vert : 16 essais rouges contre 1 sur le train 5. Aucun n'est une régression
+d'app au sens d'un comportement cassé — ce sont des lois de bancs et des artefacts qui n'ont pas
+suivi une pose de compteurs et de jours. Le train 9 (`b0dacaaae`) était déjà poussé quand cette
+mesure s'est terminée et annonce précisément ces compteurs : la quittance suivante dira lesquels
+il éteint. Je n'impute pas les seize commit par commit avant de le savoir : ce serait du travail
+perdu si le train suivant les a déjà réglés.
