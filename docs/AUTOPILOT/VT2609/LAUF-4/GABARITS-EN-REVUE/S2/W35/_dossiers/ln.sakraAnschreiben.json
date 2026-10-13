@@ -1,0 +1,139 @@
+{
+ "tor": "ln.sakraAnschreiben",
+ "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:769)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "key": 5,
+  "baustelle": 5,
+  "anr": 5,
+  "mitarbeiter": 5,
+  "schicht": 5,
+  "akteur": 5,
+  "text": 5
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lnb|passage|ln.sakraAnschreiben#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "key": "23.11-29.11.26|5",
+   "baustelle": "VT2609-B06 Nürnberg",
+   "anr": "A9001006",
+   "mitarbeiter": "M07",
+   "schicht": "06:00-18:00",
+   "akteur": "Carla Ihde",
+   "text": "Bitte den Leistungsnachweis für Nürnberg vom 29.11 heute noch hochladen."
+  },
+  "erwartet": {
+   "ergebnis": "ok"
+  },
+  "text": "Carla Ihde : le message aux Sakra de l'équipe d'un Kasten sans LN : une Mitteilung par destinataire dans le magasin state:msgs, et une ligne de Verlauf sakra_angeschrieben qui nomme le chantier, les Sakra et les destinataires réels (ln.sakraAnschreiben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lnb|passage|ln.sakraAnschreiben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "baustelle",
+    "anr",
+    "mitarbeiter",
+    "schicht",
+    "akteur",
+    "text"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|ohne-s3|ln.sakraAnschreiben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "baustelle",
+    "anr",
+    "mitarbeiter",
+    "schicht",
+    "akteur",
+    "text"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|ohne-v1|ln.sakraAnschreiben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "baustelle",
+    "anr",
+    "mitarbeiter",
+    "schicht",
+    "akteur",
+    "text"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|ohne-r2|ln.sakraAnschreiben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "baustelle",
+    "anr",
+    "mitarbeiter",
+    "schicht",
+    "akteur",
+    "text"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|ln.sakraAnschreiben#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "baustelle",
+    "anr",
+    "mitarbeiter",
+    "schicht",
+    "akteur",
+    "text"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|lnb|funktion|lnb-sakra-anschreiben#v3",
+   "rezept": {
+    "familie": "be/lnb-2.mjs",
+    "anker": [
+     "lnb-sakra-anschreiben"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Leistungsnachweise › Écrire au Sakra / Relancer tous les manquants"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweise › Écrire au Sakra / Relancer tous les manquants",
+   "input": "Écran → « Sakra anschreiben » (mono-chantier, panneau texte) ou « ⏰ Fehlende anmahnen » (LnManagementView.jsx:949, relance TOUTE la liste ouverte d'u…",
+   "anker": "lnb-sakra-anschreiben",
+   "szenario": "BE|lnb|lnb-sakra-anschreiben"
+  }
+ ]
+}
