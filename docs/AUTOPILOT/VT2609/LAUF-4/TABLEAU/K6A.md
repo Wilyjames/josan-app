@@ -38,3 +38,19 @@ Vérifié dans la porte elle-même (`data/repositories/planung.js:787-791`) et s
 **Verdict de la porte : ATTEIGNABLE**, par le chemin 2 (cascade), sous la réserve nommée sur le contenu de `data.weeks` — je préfère nommer cette réserve que deviner.
 
 Rien décidé ici sur la correction : les deux verdicts et leurs lignes remontent à la coordination, comme demandé. Aucune pose sur `v2-socle`, aucun fichier modifié hors cette page.
+
+## 2026-10-13 — K3-404-REFUS : mes 80 lignes, triées, 2 réparées, 78 recomptées contre la tête du jour
+
+Reçu de l'adjointe 2 : `RAPPORTS/K3-404-REFUS.json` (`lauf4-k3-orakel`, commit `133a70cf4`, déjà fondu sur `v2-socle`) porte 407 lignes « refus attendu, non venu », classées en quatre familles ; 80 touchent mes deux jours — la densité la plus forte de la répartition. Croisé ligne par ligne (`tag` + `id`, famille par famille) :
+
+| Famille | Mes lignes | `#v3` (moi) | `#kontrolle`/`#deckung`/`#stoerung` (autres lots) |
+|---|---|---|---|
+| `gesteVorgelagert` (« le refus juge l'entrée ») | 64 | **2** | 60 kontrolle (K4), 1 deckung (K10/K11), 1 stoerung (K7) |
+| `andereWacheZuerst` (« une autre garde a mordu d'abord ») | 12 | 0 | 12 kontrolle (K4) |
+| `solMot` (« seul le mot diffère ») | 4 | 0 | 3 kontrolle (K4), 1 deckung (K10/K11) |
+
+**Les 2 lignes `#v3` sont réparées et poussées** (commit `279d079e8`) : `lohn-freigeben-klaerung|2026-11` (`eingabe.klaerung`, un champ qui n'existe pas pour `lohnRepository.freigeben`, remplacé par `mitarbeiterId: "m01"` — sans lui la porte refusait sur « Mitarbeiter ist Pflicht » avant d'atteindre `klaerungSperre`, qui est MENSUELLE et indifférente à l'homme choisi, lu dans `repository.js:542-563`) et `t8-5-rechnung-november|RE-VT2609-9001` (`eingabe.nummer` → `eingabe.nr`, le nom réel du paramètre détruit par `rechnungZeitraumSetzen`, `statistik/repository.js:447` — « nummer » n'existait pas, la porte refusait sur « Rechnungsnummer fehlt » avant `monatsWache`, le contrôle de mois clos visé). `geste-schema` : 0 faute après coup.
+
+**Recompte des 78 autres, demandé par l'adjointe 2 avant toute dépêche.** Vérifié que l'hypothèse (mon câblage `ansicht`/`anker` dans `kontrollen.mjs`, fondu chez K4, aurait pu en fermer une part) ne s'applique PAS à cette famille : ce câblage touche `rezept.schirm`/`rezept.anker` (la lisibilité à l'écran), jamais `eingabe` (le contenu que la porte REÇOIT et qui décide laquelle de ses gardes mord). Les deux champs sont disjoints. Vérifié aussi qu'aucun commit n'a bougé entre la mesure de K3 (`133a70cf4`) et la tête actuelle (`cf8ed842e`) sur mes fichiers de jour ni sur `kontrollen.mjs` : `git log 133a70cf4..cf8ed842e -- drehbuch/2026-12-0{3,4}.* scripts/v10/lauf4/kontrollen.mjs` ne rend que deux commits de FUSION, aucun contenu changé. Les 78 `obtenu` de K3 sont donc toujours la mesure exacte de l'état actuel — rien à recompter de plus sans rejouer le banc, ce que je n'ai pas fait. **Conclusion : aucune des 78 n'est fermée par mon câblage ; elles restent 75 `kontrolle` (K4), 2 `deckung` (K10/K11), 1 `stoerung` (K7) — hors de mes deux fichiers, et `kontrolle.json` reste sous le même double verrou que lors de la mobilisation du 03.12 (classeur de permissions sur le générateur, « ne pas éditer à la main » sur le fichier) : je ne peux toujours pas les réparer moi-même.**
+
+Rapport renvoyé par SendMessage à l'adjointe 2 (`bridge:session_01FsaQnjhTkpAYXFsYfspiZC`) — je prends le recomptage mais pas la réparation des 78, puisque les fichiers où elles vivent me restent fermés.
