@@ -56,6 +56,22 @@ describe("LAUF 4 · la garde d'imports pour la porte du push", () => {
     expect(casses.map((c) => c.name)).toEqual(["nomQuiNexistePas"]);
   });
 
+  it("DISTINCTION QUI COMPTE : un espace de noms sondé par typeof n'est PAS un import nommé cassé — le motif à protéger, pas à faire rougir", async () => {
+    // Exactement la forme de kontrollen-motif.test.js après son propre
+    // correctif (13.10, suite au revert du socle sur kontrollen.mjs) :
+    // `import * as GEN`, puis une sonde `typeof GEN.x` à l'exécution, et
+    // les essais concernés qui se déclarent SAUTÉS plutôt que de rougir
+    // chez le livreur ou de se taire chez le destinataire. Un import de
+    // NAMESPACE charge toujours (il n'y a rien à vérifier dedans) ; seul un
+    // import NOMMÉ ({a, b}) engage cette garde.
+    const texte = [
+      `import * as GEN ${"from"} "../../../scripts/v10/lauf4/kontrollen.mjs";`,
+      'const REGEL_DA = typeof GEN.kollisionMotif === "function" && typeof GEN.KOLLISION_GABARIT === "string";',
+      "const kollisionMotif = GEN.kollisionMotif || (() => null);",
+    ].join("\n");
+    expect(await importsCasses(FICHIER_K7, { texte })).toEqual([]);
+  });
+
   it("le balayage réel de scripts/v10/lauf4 et src/__tests__/lauf4 ne porte aucun import nommé cassé aujourd'hui", async () => {
     const tout = await balayer();
     // Sous vitest (Vite derrière), un .jsx atteint même loin dans la chaîne
