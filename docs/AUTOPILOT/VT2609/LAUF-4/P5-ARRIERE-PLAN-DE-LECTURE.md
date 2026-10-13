@@ -445,9 +445,27 @@ seul le hash dit LEQUEL. Le champ `socle_reference` d'une preuve DATE la mesure
 et ne prétend pas la rejouer : il ne se met pas à jour au train suivant, et une
 demande d'actualisation se refuse.
 
-Une ancre de recette se vérifie contre les ancres LITTÉRALES du code,
-`data-anker=` et `data-testid=` dans src/, hors src/diagnose, jamais contre le
+Une ancre de recette se vérifie contre les ancres du code et jamais contre le
 vocabulaire de la fiche de couverture ni contre le `ankerVorschlag` du geste.
+**MAIS LE CODE PORTE LES ANCRES SOUS DEUX FORMES, et un relevé qui n'en voit
+qu'une fabrique des fausses accusations.** Mesuré sur 3f2d84297 dans `src/` :
+**1 960** ancres littérales `data-anker="X"` distinctes, et **131** ancres
+passées en PROP, `anker="X"`, à un composant qui la rend ensuite en `data-anker`
+chez lui.
+
+UN PREMIER RELEVÉ AVAIT ANNONCÉ 2 067 PROP-ANCRES, ET C'ÉTAIT FAUX, pour une
+raison qui mérite d'être écrite parce qu'elle se reproduira : le motif
+`anker="…"` matche aussi l'INTÉRIEUR de `data-anker="…"`, et le filtre
+`grep -v data-anker` s'appliquait à une SORTIE qui avait déjà perdu son préfixe
+`data-`. Il ne filtrait donc rien. Le compte juste exige que le motif refuse le
+préfixe, `(^|[^-a-z])anker="…"`. UN FILTRE QUI S'APPLIQUE APRÈS L'EXTRACTION NE
+VOIT PLUS CE QUI PERMETTAIT DE FILTRER. Un `<NamensWahl anker="k2-gemeldet">` met donc bien cette
+ancre dans le DOM, et un grep sur la seule forme littérale ne la trouve pas.
+Conséquence mesurée sur mon propre relevé : SIX des 216 ancres que j'avais
+signalées existent en réalité sous la forme prop, toutes dans la famille des
+« introuvables partout », qui passe de 84 à 78. Chercher une seule forme fait
+« corriger » des ancres qui fonctionnent, ce qui est pire que de ne rien
+corriger.
 Mesuré sur 439002bca : le code porte 2 040 ancres littérales, les deux fiches
 en portent 2 045, et 132 ancres citées par 241 gestes n'existent que dans la
 fiche, dont 208 gestes qui l'avouent dans leur propre `rezept.quelle`. Les deux
@@ -590,6 +608,33 @@ clic qui change l'adresse est `OUVERT_PAR_LE_PAS`, avec un attribut
 et `OUVERT_PAR_NAVIGATION` est RÉSERVÉ aux portes dont le GESTE est lui même un
 acte de navigation, entrée de menu, onglet, adresse tapée.
 
+**UNE RÈGLE PEUT RÉUSSIR À UNE ÉCHELLE ET ÉCHOUER À UNE AUTRE, ET LA MESURE
+IMPOSE DE LE DIRE.** Cas mesuré et NON posé : la borne d'une preuve d'aval à
+l'unité du lecteur réussit par COUPLE (lien, lecteur) — médiane 1 ancre par
+unité, 533 liens ayant une preuve nette dont le meilleur lecteur ne porte qu'une
+à trois ancres — et ÉCHOUE par LIEN, médiane 85 et maximum 236, parce qu'un lien
+a huit lecteurs d'écran en moyenne et que la somme de leurs unités reproduit le
+bruit de la règle large. Là où la borne ne vaut RIEN, c'est nommé : 23 unités de
+plus de 600 lignes, dont une de 5 129 lignes portant 54 ancres. Dans une unité de
+cette taille, 54 ancres ne prouvent rien d'un lien en particulier, et la borne
+par unité y vaut la borne par vue, c'est à dire rien.
+
+ET LA TROISIÈME VOIE EST LA BONNE, celle que ni le mesureur ni moi n'avions vue :
+UNE RÈGLE HORS DOMAINE NE SE POSE PAS ET NE SE REFUSE PAS, ELLE SE POSE AVEC SON
+DOMAINE. Le mesureur avait refusé de poser, ce qui était le bon réflexe ; la
+coordination l'a posée AVEC ses bornes, utilisable pour les 533 liens à preuve
+nette, les 1 071 hors domaine NOMMÉS hors domaine, et la liste des 23 unités
+géantes jointe. Les deux erreurs possibles sont chiffrées, et c'est ce qui rend
+la décision démontrable : posée sans son domaine, elle aurait fabriqué 1 071
+fausses preuves ; refusée en bloc, elle aurait perdu 533 preuves vraies. Le choix
+n'était donc pas entre poser et refuser.
+
+Celui qui l'a mesurée n'avait PAS posé au registre de lui même : il a rendu la
+mesure, la distinction d'échelle, et la liste des 23 unités où elle ne vaut pas. C'est l'échec annoncé d'avance, et ce qu'il enseigne est précis : la
+lecture statique s'arrête à la TAILLE de l'unité, et le reste se mesurera en
+jouant. UNE RÈGLE QU'ON REND AVEC SON DOMAINE DE VALIDITÉ EST UTILISABLE ; LA
+MÊME RÈGLE POSÉE SANS LUI AURAIT FABRIQUÉ MILLE SOIXANTE-ONZE FAUSSES PREUVES.
+
 **UN CRIBLE QUI RATE DOIT RENDRE UNE LIGNE CORRIGIBLE, JAMAIS UNE VALEUR QU'ON
 CROIRA.** Mise en œuvre à citer : le crible d'onglets est EXPLICITE (`.blick.`,
 `.seg-`, `.reiter`, `ln-volet-`), et s'il rencontre un onglet nommé autrement, il
@@ -621,6 +666,193 @@ se rattrape pas, il s'écrit. Appliqué : une mesure lancée sur un hash donné 
 vérifiée avant le départ, 41 commits d'écart trouvés, et la mesure refaite sur la
 tête du moment après contrôle que le train attendu y était contenu. Le hash a été
 corrigé sans demander, et c'était la bonne conduite.
+
+**UNE CONSIGNE QUI NOMME UN ALIAS QU'UNE SEULE FENÊTRE CONNAÎT N'EST PAS UNE
+CONSIGNE.** Cas mesuré et arrêté avant d'atteindre cinq briefs : une consigne
+disait d'écrire les signaux « à PLAN_TAG ». Or `PLAN_TAG` ne désigne qu'une chose
+dans tout le dépôt, une constante de recette ; c'était en réalité le raccourci
+interne d'une seule fenêtre pour désigner une autre fenêtre, par son titre. Cinq
+destinataires auraient reçu une consigne inexécutable et auraient fait l'une des
+deux mauvaises choses, rien ou quelque chose d'inventé. UN DESTINATAIRE SE NOMME
+PAR CE QUE TOUT LE MONDE PEUT RÉSOUDRE, pas par le raccourci de celui qui écrit.
+Même famille que le nom qui ne dit pas ce que la valeur est : le mot existait, il
+ne désignait pas ce qu'on croyait.
+
+**LE JUGE SE DATE, LA PREUVE SE DATE, ET IL FAUT SAVOIR LEQUEL DES DEUX A BOUGÉ.**
+Trois crans d'un même article, chacun payé par une mesure.
+① LE JUGE SE DATE : vingt-quatre fichiers identiques à l'octet près avaient été
+rendus par un comparateur antérieur de 89 lignes, et rien ne le disait. Le remède
+est un bloc `herkunft` portant `richter: vergleich.mjs:<sha>`, avec sa formule :
+QUAND GIT EST MUET, LE CHAMP LE DIT AU LIEU DE MENTIR.
+② LA PREUVE SE DATE AUSSI : des comparaisons rendues par le juge d'un train
+relisaient des preuves de banc jouées huit trains plus tôt. Deux dates, pas une.
+③ ET IL FAUT SAVOIR SI LE CHANGEMENT TOUCHE CE QUE LE PRODUCTEUR JOUE OU CE QUE
+LE JUGE LIT. Mesuré : le banc joue `tor`, `akteur`, `eingabe` ; le juge lit
+`erwartet`, `kontrollen`, `lesen`. Sur 424 lignes, 352 ont un geste qui a changé,
+mais seules 212 ne sont PAS jugeables : les 129 dont seul l'ATTENDU a bougé
+gardent une preuve valable. Sans ce cran, l'annonce aurait été de 352 et aurait
+fait attendre 140 lignes qui ne le demandaient pas.
+④ LE QUATRIÈME CAS COMPLÈTE LE TABLEAU : un banc qui ne lit pas le CODE mais un
+ARTEFACT. Des rouges portaient sur des artefacts produits par deux commits
+antérieurs, pas sur la tête. La formule à retenir : LE GÉNÉRATEUR EST À JOUR, SA
+SORTIE NON. Un rouge d'artefact n'est pas un rouge de code, et les deux se lisent
+pareil.
+
+**CELUI QUI AGIT LIT LA TÊTE ; CELUI QUI DÉPÊCHE NOMME CE QU'IL VEUT, JAMAIS OÙ
+ÇA SE TROUVE.** C'est la règle qui remplace « relire plus souvent », après qu'un
+quatrième hash périmé a montré que même la granularité du MESSAGE est trop
+grossière : une tête lue à l'instant peut bouger avant que le destinataire ne
+lise. Donc un hash ne se donne plus comme un FAIT mais comme une INDICATION À
+VÉRIFIER, et la vérification appartient à celui qui agit. Les fenêtres qui le
+faisaient déjà avaient raison contre les dépêches qu'elles recevaient.
+
+**UNE PRÉCONDITION N'EST PAS UNE CAUSE, ET UNE LISTE À QUATRE ENTRÉES SE CÂBLE À
+QUATRE.** Cas mesuré sur la conception de ce dossier même : un garde de
+jugeabilité avait été spécifié avec QUATRE causes, dont « le banc n'a pas rejoué,
+la preuve porte une tête antérieure ». Prise pour une cause, elle est vraie de
+352 lignes sur 424, et le garde en aurait déclaré 352 non jugeables là où il n'y
+en a que 212 — les 129 autres n'ayant bougé que sur l'ATTENDU gardent une preuve
+valable. La tête antérieure est le DÉCLENCHEUR du test, pas son verdict. Les
+causes réelles sont donc TROIS : l'entrée a bougé, la sortie n'est pas
+régénérée, l'attendu porte une accolade non interpolée. Une entrée de liste qui
+n'est pas une cause se câble quand même, parce qu'une liste à quatre entrées se
+câble à quatre.
+
+**UN HASH SE RELIT ENTRE DEUX MESSAGES DU MÊME TOUR, PAS SEULEMENT AVANT CHAQUE
+DÉPÊCHE.** Quatrième hash périmé d'une même nuit, et son autrice le requalifie
+elle même de faute de méthode et non d'accident : elle lisait `origin` avant
+chaque dépêche, mais pas entre deux MESSAGES du même tour, et une tête donnée à
+six fenêtres était périmée de 32 commits. La granularité de la relecture est le
+MESSAGE, pas le tour.
+
+**LE FICHIER ET LE SUFFIXE NE COÏNCIDENT QUE LÀ OÙ UN FICHIER A UN PROPRIÉTAIRE.**
+Précision qui sauve le routage : router par le dernier écrivain du FICHIER donne
+le bon propriétaire pour les corpus à un fichier par jour et un propriétaire par
+fichier, et le MAUVAIS pour les corpus ENGENDRÉS, où le dernier écrivain est le
+générateur et non le propriétaire du jour. Le suffixe de l'identifiant, lui, vaut
+dans les deux cas.
+
+**QUAND UN INSTRUMENT S'EST TROMPÉ TROIS FOIS SUR LE MÊME CHAMP, SON QUATRIÈME
+SILENCE EST UN SILENCE D'INSTRUMENT.** La plus utile des règles de ce dossier, et
+elle a été tenue par celui qui aurait eu le plus à gagner à l'ignorer. Trois
+sondes fausses sur un même champ de destinataire : la première le cherchait dans
+le corps de la porte, où il n'est pas ; la deuxième au premier maillon de la
+délégation, qui n'est pas celui qui nomme la cloche ; la troisième ne connaissait
+que la forme longue `an:` et manquait la forme ABRÉGÉE `sende({ an, typ, … })`,
+de loin la plus fréquente, où `an` est une variable posée plus haut. Restaient
+208 liens où le champ n'est pas trouvé. Conclure « l'app n'écrit pas de
+destinataire » aurait été la QUATRIÈME erreur de la même famille, et la plus
+coûteuse, puisqu'elle aurait accusé l'app d'un défaut qui était celui de
+l'instrument. Le reste est donc nommé LIMITE D'INSTRUMENT, avec la suite à faire
+(suivre `an` quand c'est un paramètre de fonction).
+
+**UNE BORNE QUI RÉTRÉCIT SANS RÉSOUDRE EST UN PROGRÈS, À CONDITION DE DIRE CE
+QU'ELLE ÉCARTE.** Même cas : un rôle calculé, `` an: `dispo:${rolle}` ``, ne dit
+pas QUEL rôle, mais il dit que la cloche part à la Disposition et non au
+Mitarbeiter. Garder toute la Disposition reste une borne haute, et pourtant elle
+écarte les écrans du Mitarbeiter, ce que « aucun destinataire » ne faisait pas.
+Résultat mesuré : destinataire relevé 250 vers 336 sur 544, sans destinataire 294
+vers 208, borne haute de ces derniers 1 949 vers 1 368 lecteurs.
+
+**UNE RADIATION CRÉE DEUX SILENCES POSSIBLES, ET IL FAUT UNE GARDE POUR CHACUN.**
+Premier : la radiation doit porter sa DÉCISION, son MOTIF et sa PREUVE, et
+l'identifiant rayé doit avoir QUITTÉ la liste — sinon rouge. Second, plus
+discret : la table POSÉE, qui précède la rayure, nomme encore le lien rayé. Ce
+n'est pas un lien inconnu, c'est un CONSTAT pour les lots qui ont écrit ces
+gestes, donc le banc le compte à part et l'IMPRIME au lieu de rougir. Un silence
+qui vient d'une décision prise doit se lire comme une décision, pas comme un
+trou.
+
+**UN CHAMP QUI DIT « OÙ » DOIT DIRE OÙ LA DÉCISION SE PREND.** Vérifié au socle :
+un rapport donnait une garde à `src/modules/chat/repository.js:782`, et cette
+ligne est un COMMENTAIRE. La décision vit à `src/modules/chat/logic.js:867`,
+`return { ok: false, grund: "fensterAbgelaufen" };`. La fenêtre qui avait lu
+`logic.js` avait donc raison CONTRE le rapport. Un `torOrt` peut nommer
+l'APPELANT au lieu de la GARDE, et la différence n'est pas cosmétique : qui
+corrige à l'adresse du rapport corrige un fichier où il n'y a rien à corriger.
+Avant de suivre un champ d'adresse, lire la ligne qu'il désigne.
+
+**LE PROPRIÉTAIRE D'UNE LIGNE SE LIT DANS LE SUFFIXE DE SON ID, PAS DANS SON
+JOUR.** Mesuré sur 407 lignes de refus : le suffixe après le `#` donne
+`#kontrolle` 332, `#deckung` 35, `#v3` 22, `#stoerung` 10, `#woche3` 7,
+`#regression` 1. Quatre chemins indépendants le confirment. Le coût de l'autre
+lecture est chiffré : cinq fenêtres de conversion tenues pour 266 lignes en
+possèdent 29. Un jour est partagé par toutes les sources ; un suffixe nomme la
+source, donc le producteur, donc le propriétaire.
+
+**IL Y A DES CAS QUI DEMANDENT LES DEUX CORRECTIFS, ET QUI N'EN FAIT QU'UN CROIRA
+SON CORRECTIF FAUX.** Le couple : on n'éteint pas un rouge en réécrivant
+l'ATTENDU, le geste doit porter son objet et ses champs ; MAIS sur 59 lignes dont
+l'attendu porte une accolade NON INTERPOLÉE (`{monat}` 27, `{was}` 23, `{m}` 21,
+`{Rolle}` 4), un montage juste NE SUFFIT PAS, et 43 de ces 59 sont dans la
+famille « entrée ». Celui qui ne fait que le montage verra la ligne RESTER ROUGE
+et en conclura que son correctif était faux, alors qu'il était juste et
+incomplet. LA DIFFÉRENCE NE SE DEVINE PAS, ELLE SE LIT : ouvrir l'attendu et
+regarder s'il porte une accolade non interpolée.
+
+**UNE LOI JUSTE PEUT DÉBORDER DE SON DOMAINE, ET C'EST LA MÊME FAUTE QUE DE LA
+REFUSER.** Cas rattrapé en minutes avant toute action : l'interdiction de
+toucher l'attendu d'une ligne, qui est juste, avait été étendue à quatre fenêtres
+dont les lignes de paie sont dans un autre cas — pour celles là l'état manquant
+est un DESSEIN du monde et non un champ oublié, donc l'attendu n'est pas à
+corriger du tout. Le pendant exact de la règle du domaine : une règle se pose
+avec ses bornes, et une règle JUSTE appliquée hors des siennes fabrique autant de
+faux qu'une règle fausse.
+
+**NÉCESSAIRE N'EST PAS SUFFISANT, ET LE DIRE ÉVITE DE CHERCHER DEUX FOIS.** Cas :
+un PASS resté à zéro était attribué à une plomberie absente ; la plomberie a été
+branchée et le PASS est TOUJOURS à zéro, la vraie cause étant qu'aucune preuve
+d'écran n'existe PAR GESTE. La plomberie était nécessaire et pas suffisante.
+Quand on lève une cause et que le symptôme reste, la cause levée était une
+condition, pas LA cause.
+
+**UN NUMÉRO DE LIGNE S'ENLÈVE PLUTÔT QUE DE SE CORRIGER.** Une ancre se retrouve
+par son NOM, un numéro se périme à chaque train, et il y en a eu dix-neuf en une
+nuit. Quand une citation porte un numéro devenu faux, le réflexe n'est pas de le
+rafraîchir mais de le supprimer et de citer l'ancre seule. Ce qui doit garder un
+numéro le garde AVEC son hash.
+
+**UN DÉNOMINATEUR QUI DIT SA MARGE VAUT MIEUX QU'UN DÉNOMINATEUR RETENU.** Cas
+mesuré : la publication d'un dénominateur était conditionnée à DEUX mesures, et
+une seule a été rendue. Le réflexe serait de retenir le chiffre jusqu'à la
+seconde ; la meilleure conduite est de le publier AVEC sa marge écrite en toutes
+lettres, « jusqu'à 14 liens peuvent y rentrer si un appelant à nom calculé leur
+est trouvé ; non radiés ». Un chiffre retenu laisse chacun travailler sur son
+estimation privée ; un chiffre qui dit sa marge est utilisable tout de suite et
+ne mentira pas quand la marge se refermera.
+
+ET LA SUITE DE CE CAS EST LA MEILLEURE DÉMONSTRATION DE LA RÈGLE : la seconde
+mesure a été rendue au tour suivant et LA MARGE S'EST REFERMÉE À ZÉRO. Aucun des
+quatorze ne rentre, le chiffre est devenu FERME sans avoir eu à être retiré ni
+corrigé, et la phrase de marge s'efface. Un chiffre publié avec sa marge survit
+à sa propre incertitude ; retenu, il aurait fait attendre tout le monde pour
+aboutir au même nombre.
+
+**UN CHIFFRE QUI NE BOUGE PAS EST UN SIGNAL.** Deux bogues de sonde trouvés par
+ce seul moyen, et par leur auteur : une détection d'import lisait un champ `text`
+que ses sources ne portent pas (elles portent `zeilen`), donc elle ne trouvait
+RIEN ; et la suivante refusait le suffixe `.js` dans le chemin, donc elle
+manquait `from "../dokumentation/repository.js"`. Les deux fois, c'est le CHIFFRE
+INCHANGÉ qui a averti, pas le code. Quand on améliore un instrument et que son
+résultat ne bouge pas, le soupçon va à l'instrument avant d'aller à l'absence.
+Même famille que le filtre appliqué après l'extraction, et c'est la troisième
+forme de la même loi.
+
+**UNE ABSENCE D'APPELANT PEUT VOULOIR DIRE « LU AU CHARGEMENT », PAS « MORT ».**
+Sur quatorze liens sans appelant, TREIZE se lisent au niveau MODULE : le fait est
+lu dès que le module est importé, et quatre composants au moins chargent cette
+chaîne. « Aucune unité ne l'appelle » était donc vrai ET trompeur à la fois,
+puisque aucun geste ne la provoque et qu'elle ne se raye pas pour autant. Ces
+treize se classent « à jouer autrement, preuve par le CHARGEMENT », avec leurs
+chargeurs nommés. Le quatorzième, lui, est bien du code mort : son nom n'a
+qu'UNE occurrence dans tout le dépôt, sa propre définition. Avant de rayer une
+lecture sans appelant, chercher si elle s'exécute à l'IMPORT.
+
+ET LA MOITIÉ DE LA RÈGLE QU'ON OUBLIE : UNE CONDITION QUI PORTE DEUX MESURES
+N'EST PAS SATISFAITE PAR UNE. Celui qui a posé la condition est le seul à savoir
+qu'elle en portait deux, et celui qui rend la première croit de bonne foi avoir
+fini. Donc une condition s'énonce avec le COMPTE de ce qu'elle exige, et celui
+qui l'a posée vérifie le compte avant d'acter.
 
 **UN NOM QUI NE DIT PAS CE QUE LA VALEUR EST.** Cas mesuré :
 `src/diagnose/seiten-abdeckung.json` porte 767 lignes avec un champ `szenario`,
@@ -655,6 +887,13 @@ la relit avant de s'en servir. Un cas qui le dit bien : on avait nommé
 `c34193b4b` comme tête d'une branche, la vraie était `b605ece15`, six commits
 plus loin.
 
+**LES BANCS COMPARENT DÉJÀ DES QUANTITÉS DÉRIVÉES SEPT CENT VINGT-HUIT FOIS.**
+C'est la première chose à savoir avant de lire le reste de cette section :
+l'étage ① n'est pas une forme nouvelle qu'on impose, c'est la PRATIQUE DOMINANTE
+du dépôt, et les 149 compteurs en dur sont les endroits qui lui échappent. La
+consigne ne demande donc pas aux fenêtres d'apprendre une forme, elle leur
+demande d'ÉTENDRE la leur.
+
 **LES COMPTEURS ÉCRITS EN DUR, À TRAITER EN TROIS ÉTAGES ET NON EN DEUX.**
 Balayage de `src/__tests__/lauf4/`, méthode dite : lignes portant `toBe(`,
 `toEqual(` ou `toHaveLength(` suivi d'un nombre, dans les `*.test.js`, sur la
@@ -667,6 +906,30 @@ sont presque toutes des LOIS, zéro faute ou exactement un résultat, et les tro
 famille à traiter est donc de 149 et non de 276, et un compte brut aurait envoyé
 cent vingt-sept assertions dans une conversion dont elles n'ont pas besoin.
 
+UNE QUATRIÈME NATURE, et elle corrige la lecture de la carte : une assertion est
+une MESURE du monde, une LOI, ou une IDENTITÉ. L'identité est une valeur CHOISIE
+PAR LE TEST lui même, fixture synthétique en dossier temporaire ou sol figé, et
+relue en sortie du MÊME appel. Deux cas vérifiés :
+`porte6-maigrir.test.js:219`, `expect(neu.summe.gesten).toBe(101)`, et
+`banc-last.test.js:124`, `expect(PLAN.schichten).toHaveLength(16)`. Les
+convertir aurait AFFAIBLI une vérification exacte sans rien gagner, parce
+qu'elles ne mesurent pas le monde : elles vérifient que l'appel rend ce qu'on lui
+a donné.
+
+DONC LA TAILLE DU NOMBRE NE DIT PAS SA NATURE. Un `101` tombe dans
+« dix-et-plus » sans être une mesure. La carte des trois colonnes reste le bon
+OUTIL, et sans elle 276 assertions seraient parties en conversion au lieu de
+149 ; mais elle désigne des CANDIDATES, et seule la LECTURE de l'assertion
+tranche.
+
+**ET C'EST UNE MÉCANIQUE GÉNÉRALE, PAS UN ACCIDENT : UN CRITÈRE DE TRI PROMU EN
+CRITÈRE DE DÉCISION PARCE QU'IL EST PRATIQUE.** Deux fois en une nuit. La taille
+du nombre, bonne pour trier les compteurs et mauvaise pour juger leur nature. Et
+« ni bouton, ni lien, ni champ, donc constat », bon premier tri des ancres qui
+refusait des gestes réels, le test fiable étant le GESTIONNAIRE ou le CURSEUR. Un
+critère bon marché sert à TRIER et ne sert pas à JUGER, et la tentation de le
+promouvoir vient de ce qu'il est commode, jamais de ce qu'il est juste.
+
 Un relevé antérieur annonçait 85 sur 28 fichiers avec un seuil à deux chiffres,
 ce qui était un PLANCHER et le disait. L'ordre de préférence : ① partout
 où c'est possible, comparer un ENSEMBLE et non un compte, ce qui est plus strict
@@ -674,6 +937,120 @@ ET ne périme jamais, puisqu'un ensemble ne change que quand la chose change ;
 ② là où le nombre EST la chose mesurée, le lire dans un fichier de mesure posé
 dans le MÊME geste que les données ; ③ et ne garder un littéral que comme
 PLANCHER, jamais comme égalité, un plancher ne rougissant que si l'on RECULE.
+
+LA FORMULE LA PLUS COURTE DE L'ÉTAGE ①, tirée de trois conversions réelles : on
+ne remplace pas un chiffre par un autre chiffre, on remplace un chiffre par SA
+SOURCE. Les trois cas : quatre fois le même « vingt » recopié, dont un redondant
+retiré parce qu'un test de bijection faisait déjà le travail sans aucun littéral ;
+un `450` qui était un calcul à la main, 480 moins 30, remplacé par un APPEL à la
+fonction SQL qui pose la règle ; et un `22` dérivé des dates déjà affirmées deux
+lignes plus haut. Et l'étage ③ posé dans le même mouvement : un plafond sur le
+VRAI registre, qui ne rougit que si la liste REMONTE, posé à 222 et déjà recalé à
+207 dans le commit qui retirait quinze éléments devenus couverts.
+
+**LA FRONTIÈRE DE MA PROPRE MÉTHODE, nommée parce qu'elle a failli faire croire
+à un trou de répertoire.** Un banc manquait à la carte des compteurs et l'on a
+cherché s'il vivait hors du répertoire balayé. Mesuré : il est DEDANS,
+`src/__tests__/lauf4/heritage.test.js`, 305 lignes, et il porte ZÉRO assertion
+des trois formes relevées. Sa frontière n'est pas le répertoire mais la FORME :
+le balayage ne voit qu'un nombre LITTÉRAL directement dans `toBe(`, `toEqual(` ou
+`toHaveLength(`. Ce banc compare ses quantités autrement,
+`expect(zeilen.length).toBeGreaterThan(0)`, `expect(parId.size).toBe(zeilen.length)`,
+et plusieurs `expect(<expression booléenne avec .length > n>).toBe(true)`. Donc le
+balayage est aveugle à `toBeGreaterThan`, à un `toBe` dont l'attendu est une
+VARIABLE, et à un nombre caché dans une expression. C'est la loi des faux négatifs
+appliquée à l'instrument de cette doctrine même, et la seule parade est de dire la
+forme à côté du chiffre.
+
+Et une conséquence qui va dans le bon sens : `expect(parId.size).toBe(zeilen.length)`
+est DÉJÀ une comparaison d'une quantité dérivée contre une autre, c'est à dire
+l'étage ① bien fait. Un banc absent de la carte peut être absent parce qu'il n'a
+rien à convertir.
+
+LE SECOND BALAYAGE A DONC ÉTÉ FAIT EN CLASSANT ET NON EN COMPTANT, et il ajoute
+ZÉRO conversion. Les trois formes manquées : 133 BORNES littérales
+(`toBeGreaterThan` et ses variantes), qui sont déjà des planchers, c'est à dire
+l'étage ③ ; 728 attendus VARIABLES, qui sont déjà des comparaisons dérivées,
+c'est à dire l'étage ① ; et 21 littéraux CACHÉS dans une expression, dont 20 dans
+un seul fichier. Les vingt et un ont été lus un par un : ce sont tous des seuils
+de longueur minimale sur des champs de texte, `length > 0`, `> 5`, `> 10`, `> 20`,
+`> 40`, et un `akteur === 0`. Des LOIS, pas des mesures. La liste reste donc à
+149, et annoncer « 149 devenus 170 » aurait envoyé onze fenêtres corriger des
+assertions qui sont justes. LA FORME DÉSIGNE OÙ REGARDER, SEULE LA LECTURE
+TRANCHE, et c'est vrai du second balayage comme du premier.
+
+**LES TROIS NATURES D'UNE FERMETURE, et un tableau de verts qui ne les distingue
+pas donne une sécurité qu'il n'a pas.** STRUCTURELLE quand le banc est réancré au
+composant, donc il suivra le code. PAR LE REGISTRE quand la donnée revient mais
+que le banc compare toujours un nombre, donc il tiendra jusqu'au prochain
+mouvement. FRAGILE quand le vert dépend d'une régénération que quelqu'un doit
+refaire à chaque train, donc il tombera dès que ce quelqu'un oubliera. Les trois
+se disent, elles ne se comptent pas ensemble.
+
+LE CRITÈRE QUI LES SÉPARE, et il est opératoire : regarder si le GÉNÉRATEUR a
+changé, ou seulement sa SORTIE. Générateur changé, la fermeture est structurelle ;
+sortie seule, elle est fragile ou par le registre.
+
+ET LA CONSÉQUENCE QUI AGRANDIT LA LISTE AU LIEU DE LA RÉDUIRE : **UN VERT FRAGILE
+EST DU TRAVAIL RESTANT.** Deux cas gardés sur la liste de conversion pour cette
+raison : un banc vert PAR LE REGISTRE, dont les constats manquants sont revenus
+mais qui compare toujours un nombre ; et un banc vert PAR LA RÉGÉNÉRATION à trois
+trains de suite, dont le rouge reviendra au premier train qui l'oublie. Deux
+verts qui ne garantissent rien pour demain, à côté de deux autres réancrés au
+COMPOSANT qui garantissent pour toujours et sortent de la liste. La distinction
+doit donc vivre DANS la carte des bancs et pas seulement dans cette doctrine :
+une colonne qui mélange les quatre annonce une sécurité qu'elle n'a pas.
+
+**ET LE PENDANT POSITIF DE « UN BANC QUI N'A JAMAIS ÉCHOUÉ NE PROUVE RIEN » :
+UN GARDIEN QUI ROUGIT PARCE QUE L'APP A PROGRESSÉ A FAIT SON OFFICE DEUX FOIS.**
+Une fois en chassant le défaut qu'il surveillait, une fois en signalant que sa
+propre loi avait vieilli. Le cas : `gardien-cockpit-jour-semaine` rougit parce
+qu'un lot a remplacé une arithmétique de dates par des jours de Berlin, c'est à
+dire exactement l'amélioration que ce gardien appelait. On met alors la LOI à
+jour chez son propriétaire, on ne rend pas la ligne. Avec le motif qui vaut
+au delà du cas : une loi écrite en arithmétique dérive, une loi écrite en jours
+de Berlin ne dérive plus.
+
+**TROIS FAÇONS D'ATTRIBUER UN BANC, ET LA TROISIÈME TRANCHE.** L'EN-TÊTE dit ce
+que l'auteur a voulu ANNONCER. Le DOMAINE DU LOT dit ce qui est PLAUSIBLE. Le
+COMMIT DE CRÉATION dit ce qui S'EST PASSÉ, par
+`git log --follow --diff-filter=A -- <fichier>`. Les deux premières se
+contredisent parfois, la troisième tranche parce qu'elle est un FAIT et non une
+déclaration, et elle fonctionne même quand l'en-tête est absent.
+
+Mesuré sur les SEPT bancs sans en-tête, dont l'attribution avait été faite au
+domaine faute de mieux : le commit de création confirme les SEPT, `bilan` à K13,
+`banc-vergleich`, `banc-spielen` et `banc-last` à K2, `deckung-plan` à K11,
+`register-tafel` à K12, `heritage` à K8. Donc le domaine avait raison sept fois
+sur sept, et pourtant il fallait le vérifier : une attribution plausible n'est
+pas une attribution sûre, et c'est une attribution fausse qui avait coûté trois
+trains de collisions sur un autre banc. Vérifier a coûté une minute par fichier
+et a transformé sept suppositions justes en sept faits.
+
+**UN EN-TÊTE SE CORRIGE PAR SON PROPRIÉTAIRE, DANS LE MÊME GESTE QU'AUTRE
+CHOSE.** Trois raisons, et la troisième décide. Un en-tête corrigé par quelqu'un
+qui ne touche pas au fichier est une main de plus dans un banc PARTAGÉ, ce qui
+est la collision qu'on cherche à éviter. Le geste est gratuit quand il s'ajoute à
+un travail déjà en cours et coûte un aller-retour quand il voyage seul. Et
+surtout : l'en-tête dit ce que l'AUTEUR a voulu annoncer, donc le propriétaire
+est le SEUL qui puisse l'écrire sans mentir une seconde fois. Un banc qui n'a
+rien d'autre à corriger reçoit sa ligne de son propriétaire, seule.
+
+**S'ARRÊTER AVANT LA FAUTE COÛTE UNE QUESTION, S'ARRÊTER APRÈS COÛTE UNE
+ANALYSE.** Quatre fenêtres l'ont fait dans la même nuit, et le cas le plus net :
+un rapport invoquait deux fois « le cas de référence » par analogie sans jamais
+le NOMMER, et deux listes pouvaient être la bonne. La fenêtre a refusé de
+deviner laquelle avant d'engager son analyse, et a demandé. Une question coûte
+un tour ; une analyse bâtie sur la mauvaise liste coûte l'analyse, plus le temps
+de découvrir qu'elle était fausse, plus la défiance de ceux qui l'avaient lue.
+
+**ET UN TITRE QUI MENT EST UN DÉFAUT, PAS UN DÉTAIL.** Vérifié :
+`gardien-cockpit-jour-semaine.test.js` s'intitule « le jour de semaine du Cockpit
+(App.jsx, …) » alors qu'il lit `src/legacy/App.jsx`. Le fichier a déménagé, le
+banc a suivi, le titre est resté. Un lecteur qui cherche la couverture d'`App.jsx`
+le croira couvert, et c'est un autre fichier qui l'est. Un en-tête de banc est lu
+comme une donnée, donc il se corrige comme une donnée, et c'est aussi lui qui dit
+à qui le banc appartient.
 
 ET LA CONDUITE QUI VA AVEC, qui compte autant que la règle : NE PAS confier les
 vingt-huit fichiers à une seule fenêtre. Ce sont des bancs PARTAGÉS, et une

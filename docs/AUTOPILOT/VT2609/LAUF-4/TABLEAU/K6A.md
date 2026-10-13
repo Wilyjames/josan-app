@@ -38,3 +38,43 @@ Vérifié dans la porte elle-même (`data/repositories/planung.js:787-791`) et s
 **Verdict de la porte : ATTEIGNABLE**, par le chemin 2 (cascade), sous la réserve nommée sur le contenu de `data.weeks` — je préfère nommer cette réserve que deviner.
 
 Rien décidé ici sur la correction : les deux verdicts et leurs lignes remontent à la coordination, comme demandé. Aucune pose sur `v2-socle`, aucun fichier modifié hors cette page.
+
+## 2026-10-13 — K3-404-REFUS : mes 80 lignes, triées, 2 réparées, 78 recomptées contre la tête du jour
+
+Reçu de l'adjointe 2 : `RAPPORTS/K3-404-REFUS.json` (`lauf4-k3-orakel`, commit `133a70cf4`, déjà fondu sur `v2-socle`) porte 407 lignes « refus attendu, non venu », classées en quatre familles ; 80 touchent mes deux jours — la densité la plus forte de la répartition. Croisé ligne par ligne (`tag` + `id`, famille par famille) :
+
+| Famille | Mes lignes | `#v3` (moi) | `#kontrolle`/`#deckung`/`#stoerung` (autres lots) |
+|---|---|---|---|
+| `gesteVorgelagert` (« le refus juge l'entrée ») | 64 | **2** | 60 kontrolle (K4), 1 deckung (K10/K11), 1 stoerung (K7) |
+| `andereWacheZuerst` (« une autre garde a mordu d'abord ») | 12 | 0 | 12 kontrolle (K4) |
+| `solMot` (« seul le mot diffère ») | 4 | 0 | 3 kontrolle (K4), 1 deckung (K10/K11) |
+
+**Les 2 lignes `#v3` sont réparées et poussées** (commit `279d079e8`) : `lohn-freigeben-klaerung|2026-11` (`eingabe.klaerung`, un champ qui n'existe pas pour `lohnRepository.freigeben`, remplacé par `mitarbeiterId: "m01"` — sans lui la porte refusait sur « Mitarbeiter ist Pflicht » avant d'atteindre `klaerungSperre`, qui est MENSUELLE et indifférente à l'homme choisi, lu dans `repository.js:542-563`) et `t8-5-rechnung-november|RE-VT2609-9001` (`eingabe.nummer` → `eingabe.nr`, le nom réel du paramètre détruit par `rechnungZeitraumSetzen`, `statistik/repository.js:447` — « nummer » n'existait pas, la porte refusait sur « Rechnungsnummer fehlt » avant `monatsWache`, le contrôle de mois clos visé). `geste-schema` : 0 faute après coup.
+
+**Recompte des 78 autres, demandé par l'adjointe 2 avant toute dépêche.** Vérifié que l'hypothèse (mon câblage `ansicht`/`anker` dans `kontrollen.mjs`, fondu chez K4, aurait pu en fermer une part) ne s'applique PAS à cette famille : ce câblage touche `rezept.schirm`/`rezept.anker` (la lisibilité à l'écran), jamais `eingabe` (le contenu que la porte REÇOIT et qui décide laquelle de ses gardes mord). Les deux champs sont disjoints. Vérifié aussi qu'aucun commit n'a bougé entre la mesure de K3 (`133a70cf4`) et la tête actuelle (`cf8ed842e`) sur mes fichiers de jour ni sur `kontrollen.mjs` : `git log 133a70cf4..cf8ed842e -- drehbuch/2026-12-0{3,4}.* scripts/v10/lauf4/kontrollen.mjs` ne rend que deux commits de FUSION, aucun contenu changé. Les 78 `obtenu` de K3 sont donc toujours la mesure exacte de l'état actuel — rien à recompter de plus sans rejouer le banc, ce que je n'ai pas fait. **Conclusion : aucune des 78 n'est fermée par mon câblage ; elles restent 75 `kontrolle` (K4), 2 `deckung` (K10/K11), 1 `stoerung` (K7) — hors de mes deux fichiers, et `kontrolle.json` reste sous le même double verrou que lors de la mobilisation du 03.12 (classeur de permissions sur le générateur, « ne pas éditer à la main » sur le fichier) : je ne peux toujours pas les réparer moi-même.**
+
+Rapport renvoyé par SendMessage à l'adjointe 2 (`bridge:session_01FsaQnjhTkpAYXFsYfspiZC`) — je prends le recomptage mais pas la réparation des 78, puisque les fichiers où elles vivent me restent fermés.
+
+## 2026-10-13 — troisième correction de l'adjointe 2 : les 2 lignes du 03.12 sont NON JUGEABLES, la ligne du 04.12 réparée et poussée
+
+Reçu : `lohnRepository.freigeben` (03.12) et `statistikRepository.rechnungZeitraumSetzen` (03.12) sont **NON JUGEABLES** — le banc a joué sur `72fb3858a`, et ces deux gestes ont changé (eingabe) depuis cette preuve : comparer revient à juger une version qui n'est plus écrite. Remède chez K2 (rejeu du banc), hors de toute fenêtre de conversion. **Je n'y ai pas retouché** : j'avais, avant de lire ce message, commencé à corriger l'erwartet de `lohn-freigeben-klaerung` vers « ok » (tracé à la main : `klaerungSperre` est MENSUELLE et aucune Klärung n'ouvre jamais dans la fenêtre, `dokumentSperre` ne bloque pas m01 — seuls m06/m12 ont un document échu —, aucun `lohnRes` n'est passé donc `ohneSatzSperre` se tait, et au 03.12 10:10 novembre est OUVERT depuis le `chefin-monat-oeffnen` du 30.11 jusqu'au `t8-3-lohnmonat-schliessen` du 03.12 14:00 — toutes les gardes passent). **Annulé intégralement** (`git diff` vide sur ce fichier) dès réception du message : un tracé à la main ne vaut pas un rejeu de banc, et l'adjointe nomme précisément cette ligne comme désynchronisée. Je consigne le tracé ici pour qui rejouera le banc, je ne l'impose pas à la place du rejeu.
+
+**04.12 `lohn-freigabe-zuruecknehmen` — réparée et poussée** (`bc0583954`, puis fusion `v2-socle@d930497a0` sans conflit, commit de fusion `bf30662ce`) : en vérifiant la ligne, trouvé que `eingabe.maId` n'est pas un paramètre de la porte (elle attend `mitarbeiterId` — vérifié contre l'appel réel, `LohnBereich.jsx:695`) : corrigé en objet/champ, même famille que le fix `nummer→nr` déjà posé. Erwartet corrigé vers l'état réel transmis par l'adjointe : `{"ergebnis":"refus","motif":"Dieser Lohn ist nicht freigegeben","motifOrt":"repository.js:606"}` (aucune paie n'est jamais libérée dans la fenêtre, donc le statut `FREIGEGEBEN` n'existe jamais pour m01/2026-11 à cette porte, quel que soit le sort de la ligne du 03.12 une fois rejouée) ; le `lesen` qui en dépend corrigé en cohérence (`zustand: "freigegeben"` → `"nicht freigegeben"`). `geste-schema` : 0 faute (7281 gestes, après fusion du socle). Juge : cette ligne reste sans fehler.
+
+**RENDU aujourd'hui** : une ligne, comme annoncé par l'adjointe (« ça ne fait pas un lot »). **EN MAIN** : rien — les deux lignes bloquées ne sont pas à moi tant que le banc n'a pas rejoué. **Je propose** : reprendre la recherche de gabarits katalog additifs sur `2026-12-03.kontrolle.json` (le socle a bougé, `4c83a3bef` → `d930497a0`, de nouveaux gabarits d'autres lots y sont entrés — à vérifier si l'un des deux candidats que j'avais écartés le 12.10, `zeitbefundRepository.abrechnungSetzen` ou `lohnRepository.konditionenZuruecknehmen`, est devenu posable), ou reprendre toute autre ligne qu'on m'assigne. Je prends le premier en l'absence de réponse, et je repasserai aussi par `TABLEAU/K6B.md`/`K6C.md`/`K4.md` avant de m'y mettre, par prudence contre un nouveau routage par jour plutôt que par suffixe.
+
+## 2026-10-13 — `jugeable.mjs` passé sur mes trois lignes (socle `d65053a32`, train 27)
+
+Reçu l'outil, pas pris son mot : `node scripts/v10/lauf4/jugeable.mjs --ligne <id> --preuve 72fb3858a --tete <ma tête>` sur les trois, un à la fois puis `--tous`.
+
+```
+NON 2026-12-03|lohn|lohn-freigeben-klaerung|2026-11#v3                    → ENTREE_BOUGEE (eingabe)
+NON 2026-12-03|statistiker|t8-5-rechnung-november|RE-VT2609-9001#v3       → ENTREE_BOUGEE (eingabe)
+NON 2026-12-04|lohn|lohn-freigabe-zuruecknehmen|M01#v3                    → ENTREE_BOUGEE (eingabe)
+```
+
+Les deux premières : confirme exactement ce que l'adjointe avait dit — c'est mon propre fix `eingabe` d'avant-hier (`279d079e8`, `klaerung→mitarbeiterId` et `nummer→nr`) qui a bougé l'entrée depuis `72fb3858a`. Rien de neuf, rien retouché, comme demandé.
+
+La troisième est une surprise que l'outil découvre à ma place : **j'ai moi-même rendu `lohn-freigabe-zuruecknehmen` NON JUGEABLE dans ce tour**, en corrigeant `eingabe.maId → mitarbeiterId` (poussé `bc0583954`). Vérifié en rejouant l'outil sur ma tête PRÉCÉDENTE (`25ed9219b`, avant ce fix) : `ok … jugeable`. C'est bien mon édit, et lui seul, qui a bougé l'entrée. Je ne l'annule pas : c'est le même genre de correctif objet/champ que `nummer→nr`, vérifié contre l'appel réel (`LohnBereich.jsx:695` passe `mitarbeiterId`, jamais `maId`) — un vrai bug, pas une supposition sur l'état du monde. L'attendu que j'ai posé (« Dieser Lohn ist nicht freigegeben », ta décision) reste mon meilleur raisonnement sur ce que rendra un geste correctement fielded ; mais au sens strict de l'outil, cette ligne rejoint maintenant les deux autres : **aucune de mes trois lignes du tas n'est jugeable tant que le banc n'a pas rejoué sur ma tête `24a4cd301`.** Je le dis moi-même avant que l'outil n'ait à le redire.
+
+**Proposition inchangée** : rien en main sur le tas des refus (les trois attendent le même rejeu) ; je prends le katalog additif sur `2026-12-03.kontrolle.json`, sauf ligne assignée.

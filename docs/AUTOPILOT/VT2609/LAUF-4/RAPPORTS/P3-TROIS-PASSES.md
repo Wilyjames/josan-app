@@ -6,9 +6,23 @@ juge de M3 — qui rend **zéro DIVERGENT et zéro NON_VÉRIFIABLE** sur les tro
 | passe | prouvés | formes | reste |
 |---|---|---|---|
 | `einsatzleiter` | **7 sur 20** | 4 par le pas · 3 à l'arrivée | 1 abstention · 12 non prouvés |
-| `master` | **11 sur 16** | 3 par le pas · 3 par navigation · 5 à l'arrivée | 5 non prouvés |
+| `master` | **11 sur 16** | 4 par le pas · 2 par navigation · 5 à l'arrivée | 5 non prouvés |
 | portail du salarié | **3 sur 6** | 3 à l'arrivée | 3 non prouvés |
-| **total** | **21 sur 42** | **7 par le pas · 3 par navigation · 11 à l'arrivée** | 1 abstention · 20 non prouvés |
+| **total** | **21 sur 42** | **8 par le pas · 2 par navigation · 11 à l'arrivée** | 1 abstention · 20 non prouvés |
+
+> **Les formes sont celles de la règle du train 14** : *la forme compte le
+> GESTE, jamais son effet.* `OUVERT_PAR_NAVIGATION` est réservé aux portes dont
+> le geste **est** un acte de navigation — entrée de menu, onglet, adresse
+> tapée — et un clic ordinaire qui change l'adresse reste `OUVERT_PAR_LE_PAS`,
+> le changement étant porté par l'attribut `adresse_changee`.
+>
+> Une seule de mes lignes a été reclassée sous cette règle, **sans remesurer** :
+> l'observation ne change pas, seule l'étiquette change. `datencenter-fiche`
+> passe de navigation à **pas**, parce que son geste est le bouton « Details »
+> et non un onglet ; `datencenter-zu-klaeren` et `datencenter-dossiers` tiennent
+> leur forme, parce que leur geste **est** un onglet (`BlickTab` porte
+> `role="tab"`). Les trois portent `adresse_changee: true`. Le juge officiel
+> accepte le dossier reclassé à l'identique.
 
 Le mot et le dénominateur, comme la coordination l'a tranché : ces 21 sont
 **JOUÉS à l'écran** sur les 42 du registre. « JOUABLE » dirait tenu au banc
@@ -83,12 +97,15 @@ Trois remarques sur ces 21 :
 
 - **`bilanz-listen` tombe bien en `OUVERTE_A_L_ARRIVEE`**, la forme que le
   brief annonçait, et sous master — le profil qui porte `BILANZ_PROFILE`.
-- **`datencenter-fiche` est un PAS**, pas une navigation… sauf qu'ici l'adresse
-  a changé aussi, donc mon instrument l'a classé `OUVERT_PAR_NAVIGATION`. M3
-  avait corrigé sa propre forme en « un PAS, non une navigation » : les deux
-  lectures sont vraies à la fois — le geste est un clic **et** l'adresse change
-  (`/datencenter/dc-dok-<id>`). La forme devrait trancher ce que l'on compte :
-  le geste, ou son effet sur l'adresse.
+- **`datencenter-fiche` est un PAS**, et la question que cette mesure avait
+  posée est tranchée. Mon instrument l'avait d'abord classé
+  `OUVERT_PAR_NAVIGATION` parce que l'adresse change
+  (`/datencenter/dc-dok-<id>`), alors que M3 avait corrigé sa propre forme en
+  « un PAS, non une navigation » : les deux lectures étaient vraies à la fois,
+  et deux fenêtres honnêtes rendaient donc deux formes pour une même
+  observation. La coordination a tranché au train 14 — **la forme compte le
+  geste, jamais son effet**, parce que le geste est reproductible et l'adresse
+  en découle. La ligne est reclassée en **pas**, avec `adresse_changee`.
 - **`datencenter-blicke-suche` est prouvé par la chaîne corrigée**, et par elle
   seule : `datencenter.suche.stand` naît du bascule
   `datencenter.suche.volltext`. La correction de la coordination était juste.
@@ -145,3 +162,89 @@ Quatre constats, tous mesurés, qui valent plus que les 21 verdicts :
 Aucun de ces quatre n'est un défaut de l'app. Ce sont des écarts entre **ce que
 le registre décrit** et **ce que l'écran offre** — exactement ce qu'une passe
 d'écran est censée trouver.
+
+---
+
+# LE REJEU AU TRAIN 15 — 22 prouvés sur 42
+
+Arbre **JOUÉ `beee16b74`** (ma fusion du socle `c0029a2b4`, train 15). Sol daté
+avant chaque passe, `ok: true`, **codes lus sans redirection** : `--selbsttest`
+onze cas → 0, garde de provenance → 0. 52 ancres vivantes, 0 morte. Marqueurs
+barre ① : 2 · 3 · 3 · 2. Zéro faute de page sur les trois passes.
+
+| passe | prouvés | formes |
+|---|---|---|
+| `einsatzleiter` | **8 sur 19** | 5 par le pas · 3 à l'arrivée · 1 abstention |
+| `master` | **11 sur 17** | 3 par le pas · 3 par navigation · 5 à l'arrivée |
+| portail | **3 sur 6** | 3 à l'arrivée |
+| **total** | **22 sur 42** | **8 pas · 3 navigation · 11 arrivée** |
+
+**Jugés par `p5-juger-les-mesures.mjs` : zéro DIVERGENT, zéro NON_VÉRIFIABLE
+sur les trois.** Le portail ne rend aucun constat. Les A_LIRE restants disent
+le retard du registre, pas une faute de mesure.
+
+## Trois choses que ce rejeu a corrigées chez moi
+
+**① Mon critère de départ a rendu un FAUX ROUGE.** Il lisait `portes[].anker`
+et ne regardait `anker` que si `portes` était vide. Or la correction de
+`datencenter-blicke-suche` a été posée **dans `anker`** tandis que `portes`
+gardait l'ancienne chaîne : j'ai donc conclu « correction absente » sur un
+registre qui la portait, et j'ai failli dire à la coordination que son train
+était vide. C'est le miroir exact des deux faux verts que j'avais attrapés plus
+tôt, et la même faute de fond — **tester une forme possible de la correction au
+lieu de la chercher là où elle peut être.** Le critère lit désormais les deux,
+plus les blocs de provenance.
+
+**② Ma règle de forme testait le NOM de l'ancre, quand la doctrine dit de
+tester l'ÉLÉMENT.** Mon crible comptait `.seg-` et `.reiter` comme des onglets.
+Mesuré sur l'élément, comme la doctrine le demande (`role=tab`, `data-view`,
+`a[href]`, la coque) : **seuls trois gestes sur onze sont des actes de
+navigation** — `datencenter.blick.situationen`, `datencenter.blick.dossiers` et
+`kraftstoff.reiter-verbrauch`, tous `role="tab"`. `unterkunft.seg-uebersicht`,
+`unterkunft.seg-haeuser` et `assistent.reiter-heute` sont de simples `<button>`
+sans rôle. Quatre lignes ont été reclassées depuis la mesure, et mes
+navigations étaient gonflées de trois.
+
+> Au passage, un petit constat d'interface : **la barre d'onglets de
+> l'assistant ne porte pas `role="tab"`** sur ses boutons, contrairement aux
+> `BlickTab` du Datencenter et au réglet du carburant. Ce n'est pas un écart de
+> mesure, c'est une sémantique manquante.
+
+**③ Le juge a trouvé un vrai défaut dans ma mesure, et j'ai mesuré plutôt que
+relabelliser.** Il a rendu `PREUVE_VIDE` sur `wochenplan-zelle-zusatz` : ma
+ligne disait « par le pas » sans nommer d'ancre née, parce que je relevais
+l'état **après** le préalable. Mesuré à part, sur l'arrivée nue de l'hôte :
+`wochenplan.zelle.zusatz.leer` vaut **0 à l'arrivée et 1 après le préalable**.
+L'ancre naît donc du geste, la forme est juste, et la ligne porte maintenant la
+mesure. Le défaut était le mien, pas celui de la forme.
+
+## L'état réel des cinq corrections, mesuré
+
+**2 posées structurellement sur 5**, et je le dis parce que le compte annoncé
+était de cinq :
+
+| correction | état au train 15 |
+|---|---|
+| `datencenter-blicke-suche` | ✔ `anker` porte `datencenter.suche.volltext` — mais `portes[].anker` garde l'ancienne chaîne : **le registre est incohérent avec lui-même** |
+| famille `plan` | ✔ bloc `prealable` posé, nommant `div.wm-card[data-anker="wochenplan.karte"]`, avec ma mesure pour provenance |
+| `buero-kalender` | ✘ `hote` vaut toujours `kalender` |
+| `erfahrung-karte` | ✘ `hote` vaut toujours `ln`, sans mention de profil |
+| `assistent-befehl` | ✘ **décrite, pas portée** : le bloc dit « la porte se dit en mots » et porte lui-même la mention « à porter au registre » ; la chaîne reste `assistent.faden` |
+
+Et **`src/diagnose/schirme-nach-abbildung.json`, la table que le JUGE lit, n'a
+pas bougé d'une ligne.** C'est pourquoi les A_LIRE sur `wochenplan.karte` et
+`datencenter.suche.volltext` subsistent : ils mesurent l'écart entre le registre
+de docs et la table de l'app, et non une ancre devinée.
+
+Les deux hôtes non corrigés ont été joués **sur la décision de la coordination**
+(`erfahrung-karte` sous master, `buero-kalender` sous `lohnmonat`), et chaque
+ligne porte la mention que le registre est en retard.
+
+## Et un gain net sur la cause dominante
+
+Le préalable nommé a ouvert la famille des cases : `wochenplan-zelle-zusatz`
+passe de non prouvé à **prouvé**. Mais la mesure dit aussi où s'arrête ce gain —
+après l'ouverture de la case, `wochenplan.material.zeile`, `nw`, `nw-kasten`,
+`schicht-detail` et `checkliste.schirm` valent encore **0** : ces panneaux
+demandent **un pas de plus à l'intérieur de la case**, que leur chaîne ne nomme
+pas non plus. Le préalable était la première marche, pas la seule.

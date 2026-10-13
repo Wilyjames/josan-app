@@ -1,5 +1,225 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — vérifié moi-même avec `jugeable.mjs`, sans croire l'Adjointe : mes 5 confirmées `ok`, l'homonyme de K6A confirmé `NON`
+
+Fusion à `d65053a32` (train 27), vérifiée par `fetch` avant de fusionner —
+propre, aucun conflit sur mes fichiers. Outil `scripts/v10/lauf4/jugeable.mjs`
+exécuté par moi-même, pas pris sur parole :
+
+```
+node scripts/v10/lauf4/jugeable.mjs --ligne "<id>" --preuve 72fb3858a
+```
+
+Les cinq lignes du 06.12 (`korrektur-buero-november|M01`,
+`korrektur-rechnung-zeitraum|RE-VT2609-9002`,
+`korrektur-zahlung-november|U02`, `anfrage-ablehnen|nr31`,
+`korrektur-lohnabzug-november|M03`) rendent chacune **`ok`** — « ce que le
+BANC joue n'a pas changé depuis la preuve » — exit 0 à chaque appel.
+
+L'homonyme de K6A (`statistikRepository.rechnungZeitraumSetzen` au 03.12,
+id `2026-12-03|statistiker|t8-5-rechnung-november|RE-VT2609-9001#v3`) rend
+**`NON`** — « ce que le BANC joue a changé (`eingabe`) depuis la preuve »,
+remède hors de toute fenêtre de conversion, chez K2 — exit 1. Même porte,
+deux jours, deux verdicts opposés, et l'outil dit lui-même pourquoi :
+l'état du GESTE de ce jour-là au moment où le banc l'a joué, pas une
+contradiction entre fenêtres. Rien à changer à mes verdicts précédents (les
+cinq causes lues restent telles qu'écrites ci-dessous, 0 attendu touché) :
+cette vérification les CONFIRME, elle ne les remplace pas.
+
+## 2026-10-13 (suite) — accusé : mes 5 lignes confirmées jugeables par K3 ; fusion à `d930497a0` (train 25)
+
+Confirmation reçue : K3 a mesuré que mes cinq lignes du 06.12 travaillent sur
+des preuves valables (le banc a joué sur le bon geste), contrairement à
+l'homonyme de K6A (`statistikRepository.rechnungZeitraumSetzen` au 03.12,
+preuve produite pour un geste qui a changé depuis — remède chez K2, pas une
+conversion). Rien à refaire côté verdicts du cas précédent : les cinq causes
+lues restent telles qu'écrites ci-dessous, 0 attendu touché.
+
+Fusionné `v2-socle` à `d930497a0` (train 25) — les deux hash donnés dans la
+nuit précédente étaient bien périmés, vérifié par `fetch` avant de fusionner,
+comme demandé. Fusion propre, aucun conflit sur mes fichiers. Repars sur le
+gisement (163 fichiers, priorité écriture).
+
+## 2026-10-13 (suite) — les 5 lignes « geste en amont / autre garde d'abord » du 06.12 : cause lue pour chacune, AUCUN attendu touché
+
+**Mandat reçu** : 5 lignes du tas des 407 refus m'appartiennent, toutes au
+06.12, toutes `#v3`. La loi : elles ne se ferment pas en réécrivant
+`erwartet` — le geste doit porter son objet et ses champs pour que SA PROPRE
+garde (celle que `motifOrt` cite) morde la première. Une correction reçue en
+cours de route restreint l'exception « paie » à `bueroRepository.bearbeiten`
+SEULEMENT, et seulement si sa cause réelle est un état de paie — à vérifier,
+pas à supposer. Mesuré sur `39aa52051` (fusion de `v2-socle` à `77f29813f`,
+train 22, fusion propre, aucun conflit sur mes fichiers).
+
+Méthode appliquée aux cinq : lire la VRAIE fonction citée par `tor`/`torOrt`,
+établir l'ORDRE RÉEL de ses gardes, et comparer à ce que `eingabe` fournit
+réellement — jamais en supposant que l'exécuteur comble les champs
+manquants.
+
+### A. `bueroRepository.bearbeiten` (`korrektur-buero-november`, M01) — PAS un état de paie, verdict : geste en amont, attendu INTACT
+- **Porte réelle** : `src/modules/lohn/buero.js:317-339` (`6469dbf6f`).
+  Ordre des gardes : ① `rolle` nommé (:319) ② `darfSchreiben` (:320) ③
+  `grund` non vide (:322) ④ **`alt.find((x) => x.id === id && !x.geloescht)`,
+  sinon `"Eintrag nicht gefunden"` (:323-325)** ⑤ `wennOffen` — « Büro-Monat
+  … ist geschlossen » (:330, buero.js:165, le `motifOrt` cité par le geste).
+- **L'`eingabe` du geste** : `{ maId, datum, von, bis, grund }` — **aucun
+  `id`**. La porte cherche son entrée par `id`, jamais par `maId`+`datum` :
+  sans lui, ④ renvoie `undefined` et lève « Eintrag nicht gefunden » AVANT
+  d'atteindre ⑤, le seul motif que `erwartet` nomme.
+- **Vérification de l'exception paie, comme demandé, et elle ne s'applique
+  pas ici** : la cause réelle n'est PAS un état de paie (Freigabe/mois non
+  libéré) — c'est une référence d'objet absente. Rien dans ce geste ne bute
+  sur `lohnRepository.freigabeSperre` (jamais atteint, la garde ④ arrête
+  tout avant) ni sur le dessein du monde jetable que K3 a mesuré. Le défaut
+  à corriger, si la coordination le veut, est du côté du Drehbuch : nommer
+  l'`id` réel de l'écriture Büro de M01 du 30.11 (ou faire porter ce geste
+  par une recette d'écran comme le fait sa sœur `korrektur-quelle|M01`, qui,
+  elle, clique la ligne et n'a pas besoin d'un `id` nommé à la main).
+- **Attendu non touché.**
+
+### B. `statistikRepository.rechnungZeitraumSetzen` — nom de champ faux dans le geste, verdict : geste en amont, attendu INTACT — **cause commune avec K6A au 03.12**
+- **Porte réelle** : `src/modules/statistik/repository.js:447-488`
+  (`d6f3f4e9b`), façade à `:894`. Ordre : ① `rollenWacheGeregelt(drole)`
+  (:448) ② **`if (!clean(nr)) throw "Rechnungsnummer fehlt"`** (:449) ③
+  `monatsWache(von)`/`monatsWache(bis)` (:452, repository.js:132, le
+  `motifOrt` cité).
+- **L'`eingabe` du geste** : `{ nummer, baustelle, von, bis, grund }` — le
+  paramètre réel se nomme **`nr`**, pas `nummer` ; `baustelle` n'est même
+  pas un paramètre de cette porte. Avec `nr` absent, ② lève « Rechnungsnummer
+  fehlt » avant d'atteindre ③.
+- **Pour K6A** (même porte, 03.12) : la cause est la même faute de nom de
+  champ dans le geste (`nummer` au lieu de `nr`) — elle paie donc les deux
+  fenêtres, comme annoncé.
+- **Attendu non touché.**
+
+### C. `unterkunftZahlungRepository.korrigieren` — même famille, `id` positionnel absent, verdict : geste en amont, attendu INTACT
+- **Porte réelle** : `src/modules/unterkunft/repository.js:1448-1477`
+  (`fffb270f0`), signature **positionnelle** `korrigieren(id, patch, grund,
+  akteur)`. Ordre : ① `alt.find((x) => x.id === id)`, sinon **`"Zahlung
+  nicht gefunden."`** (:1450-1451) ② `grund` non vide (:1452) ③ validation du
+  montant (:1454-1457) ④ `monatSperrePruefen(z.monat, …)` (:1465,
+  repository.js:65, le `motifOrt` cité).
+- **L'`eingabe` du geste** : `{ unterkunft, monat, betrag, grund }`, un
+  objet PLAT — aucun `id` de Zahlung, et la porte n'accepte de toute façon
+  pas un objet unique (elle est à quatre arguments positionnels, pas à
+  `eingabe` nommé). Sans `id` réel désignant la Zahlung de VT2609-U02 à
+  corriger, ① échoue avant ④.
+- **Attendu non touché.**
+
+### D. `kraftstoffRepository.ablehnen` (`anfrage-ablehnen`, nr 31) — dépend de son geste amont déclaré, verdict : geste en amont, attendu INTACT (c'est le seul des cinq dont l'`erwartet` est déjà « ok », pas « refus »)
+- Ce geste-ci EST joué par une vraie recette d'écran (`rezept.familie:
+  "rz-ks-ablehnen"`, clics réels sur le Leitstand) — il n'appelle pas la
+  porte à la main avec un `eingabe` mal nommé comme les trois précédents.
+  Sa seule dépendance nommée est explicite : `"nach":
+  ["2026-12-06|mitarbeiter|kraftstoff-anfrage|nr31#v3"]` — le geste qui FAIT
+  naître l'Anfrage nr 31 de M03. Si cette Anfrage n'existe pas sous ce
+  numéro au moment où ce geste-ci joue (numérotation qui dépend de l'ordre
+  réel de toute la campagne, pas seulement de ce jour), aucune garde
+  applicative n'est en cause : l'écran n'offre tout simplement pas la ligne
+  à cliquer, avant même d'atteindre `kraftstoffRepository.ablehnen`
+  (`repository.js:1340-1376`, `154aac967`).
+- **Je n'ai pas rejoué la campagne réelle** (hors mandat), donc je ne peux
+  pas certifier que la numérotation a dérivé — seulement que c'est la seule
+  explication structurelle disponible, et qu'elle est, par construction, un
+  « geste en amont » exactement comme les trois précédents : l'identité de
+  l'objet visé dépend d'un geste déclaré ailleurs. **Attendu non touché.**
+
+### E. `kraftstoffRepository.lohnabzugVorschlagen` — autre garde d'abord, confirmé : `betrag` est un champ MORT, la vraie garde dépend d'une dette jamais posée
+- **Porte réelle** : `src/modules/kraftstoff/repository.js:1602-1628`
+  (`154aac967`). Ordre : ① `maId` nommé (:1604) ② **`schuld =
+  schuldVon(S.bewegungen, maId); if (!(schuld > 0)) throw "Keine offene
+  Differenz — nichts abzuziehen"`** (:1605-1606) ③ pas de proposition déjà
+  en cours (:1607-1608) ④ `monatsTor(abzugMonat, …)` (:1617,
+  repository.js:331, le `motifOrt` cité).
+- **L'`eingabe` du geste** : `{ maId, monat, betrag: 50 }`. **`betrag` n'est
+  PAS un paramètre de cette porte** — elle calcule elle-même `schuld` depuis
+  le grand livre réel des mouvements Kraftstoff de M03 ; rien ne le lui
+  passe en entrée. Son unique dépendance déclarée (`nach`) ne pose que la
+  clôture du mois, jamais une dette Kraftstoff pour M03 : sans un
+  mouvement antérieur qui lui construit un `schuld > 0`, ② lève « Keine
+  offene Differenz » avant ④ — exactement « autre garde d'abord ».
+- **Attendu non touché.**
+
+**Bilan** : 5/5 causes lues dans la source réelle, 0/5 attendu modifié. Deux
+causes structurelles distinctes : un champ mal nommé dans le geste (B, nom
+`nummer`/`nr`), un objet jamais désigné par son `id` réel (A, C), et une
+dépendance d'identité/état non construite par un geste amont (D, E). Aucune
+des cinq ne relève du dessein paie-jetable de K3 — je l'ai vérifié plutôt
+que supposé, y compris pour A qui touchait le Büro.
+
+## 2026-10-13 (suite) — compteurs en dur : LOT FERMÉ à zéro conversion, intentions de K9 reçues et lues ; gisement, 1 verdict de plus (CORRIGÉ)
+
+**Compteurs en dur — clôture.** `RAPPORTS/K9-INTENTIONS-ASSERTIONS.md` est arrivé
+(fusionné avec `v2-socle` à `cf8ed842e`, train 21). Lu en entier. Résultat :
+**zéro conversion à faire, de ma main, sur les treize fichiers.**
+- Sur ses douze fichiers `ecran-*` : K9 avait DÉJÀ fait les trois seules
+  conversions réelles sur sa propre branche avant d'écrire le document
+  (`fef1f43fd`, `6a50585ad`, `c23899593` — vérifiés ancêtres de ce HEAD par
+  `git merge-base --is-ancestor`, tous trois `yes`). Pour chaque assertion
+  restante, l'intention écrite est **RESTE** (loi, ou mesure de cohérence
+  interne d'un gabarit figé dans le banc) — la carte comptait une version
+  antérieure de ses bancs et surcomptait donc 41 assertions qui n'existent
+  plus comme littéraux à convertir.
+- `j0-plan` (9 assertions) : K9 refuse explicitement d'y toucher (pas son
+  fichier, mot de la coordination jamais vu) et RECOMMANDE de tout laisser
+  (8 mesures de cohérence d'un artefact daté + 1 loi), mais dit lui-même
+  que la décision n'est pas la sienne. Je fais pareil, pour la même raison :
+  je ne touche pas un fichier dont la propriété est contestée, et je ne
+  convertis rien sur sa seule recommandation sans qu'elle me soit adressée
+  explicitement. **Reste ouvert pour la coordination : qui tranche
+  `j0-plan`.**
+- Donc : lot pris en main, intentions lues, zéro conversion faite ET zéro
+  conversion restant à faire sur les 12 fichiers qui m'étaient clairement
+  attribués. Clos de mon côté, sous réserve de `j0-plan`.
+
+**Gisement — 1 verdict de plus, CORRIGÉ** (le balayage continue en
+parallèle, comme annoncé). Sur ce même HEAD.
+
+### 10. Titre de cloche identique pour « Ausfall bezahlt » et « Storniert » (s17-ausfall-storno-defizit.schirm.mjs)
+- **Nommé par la sonde** : message conditionnel au verdict mesuré,
+  `s17-ausfall-storno-defizit.schirm.mjs:268-270` — si les deux titres de
+  notification (après bascule « Ausfallschicht bezahlt » puis « Storniert »
+  sur le même jour) sont identiques, le message dit explicitement « defaut
+  non corrige, ou non mesure ».
+- **Ancre src/ réelle** : `src/modules/notifications/ereignisse.js:181-225`
+  (`baustelleStorniertNotif`) et `:36-39` (`stornoLabel`, via
+  `statusWirkung`, `src/lib/lohn.js:66-71`).
+- **Verdict : CORRIGÉ**, et solidement. Preuve : ligne 217,
+  `titel: ausfall ? label : "Baustelle storniert"` — pour un statut
+  `Ausfallschicht*`, `label` vient de `statusWirkung` qui rend pour
+  `"Ausfallschicht bezahlt"` le libellé `"Ausfall · bezahlt"`
+  (`lohn.js:69`), distinct de `"Baustelle storniert"` utilisé pour le seul
+  statut `"Storniert"`. Les deux titres mesurés par la sonde NE PEUVENT PAS
+  être identiques avec ce code. Le fichier `ereignisse.js` documente
+  lui-même ce correctif en détail (commentaire daté, lignes 139-211)
+  comme la réparation d'un défaut réel mesuré en production (deux hommes,
+  même Baustelle, « 2× Baustelle storniert » dans la cloche groupée).
+- **Banc** : `src/modules/notifications/__tests__/agenten-szenario-s17-zwei-glocken-zwei-wahrheiten.test.js`
+  — banc dédié, **11/11 verts** sur ce HEAD (`npx vitest run` exécuté ce
+  jour). Deux écritures réelles en séquence y sont jouées (bezahlt, puis
+  storniert) — satisfait mon critère « deux écritures en vol ».
+
+**Bilan cumulé du gisement : 10 cas mesurés** (9 défauts/verdicts +
+`KontrolleVorbereiten`), reste 162 fichiers hors `be/` + huit fichiers
+`be/*.mjs` entamés mais pas finis dans leur sweep complet de corps
+(fuhrpark-2, gf-2, material-4, mitarbeiter-3/4/5, statistiker-1/3,
+verwaltung-3 : en-têtes lus, corps non entièrement lu — rendement
+décroissant observé sur les en-têtes, voir note ci-dessous).
+
+**Note honnête sur le rendement** : ce tour de balayage (gf-2 en-tête, `be/
+_ks-beleg.mjs`, et une quinzaine de fichiers `sXX-*.schirm.mjs` grepés par
+mots-clés) n'a produit qu'UN verdict exploitable (le n°10 ci-dessus, et il
+est CORRIGÉ, pas NON CORRIGÉ). Les autres accroches trouvées par mot-clé
+(« defaut », « non corrige », « subsiste », etc.) se sont révélées être,
+systématiquement : (a) des auto-corrections de la SONDE elle-même décrites
+au passé (gf-2, six puis quatre « defauts » tous déjà réparés côté
+instrument, aucun côté src/), ou (b) des faux positifs linguistiques
+(« défaut » = absence/manque, comme `beleg_mangel` dans `_ks-beleg.mjs`,
+pas « bug »). Je continue, mais le gisement semble s'épuiser sur ce
+registre de recherche par mot-clé ; les prochaines trouvailles utiles à M7
+viendront probablement plus vite d'une lecture complète des corps des
+`be/*.mjs` restants (profil écriture) que d'un grep supplémentaire.
+
 ## 2026-10-13 (suite) — nouveau lot reçu (compteurs en dur, 13 fichiers de K9) : pris en main, AUCUNE conversion faite — bloqué sur les intentions de K9
 
 **Reçu de l'Adjointe 2** : convertir jusqu'à 54 assertions à chiffre en dur

@@ -53,7 +53,17 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
   [ko.todos, stunden]);
 
   useEffect(() => {
-    if (ko.laedt) return;
+    // 13.10.2026 (M7, constat de Quittance B.2) — LA GARDE ÉTAIT SUR LE
+    // CHAMP QUI NE LE DISAIT PAS. `ko.laedt` (q.isLoading) retombe à `false`
+    // aussi bien après une lecture réussie qu'après une lecture EN ERREUR :
+    // sur une erreur, `ko.todos` retombe sur `[]` (le repli `LEER`), `notifs`
+    // est donc vide, l'émission est sautée, mais `raeumeAuf({ sollIds: [] })`
+    // partait quand même — retirant TOUTES les escalades en cours pour un
+    // fait qui n'a pas changé, juste parce que la porte n'a rien rendu.
+    // `ko.gelesen` (hooks.js:53, déjà écrit pour exactement cet usage, et déjà
+    // le bon champ chez `koSchale` dans App.jsx:4538/4564) distingue « lu, et
+    // vide » de « rien n'est revenu » ; lui seul protège contre ce cas.
+    if (!ko.gelesen) return;
     const signatur = notifs.map((n) => n.id + "|" + n.text).join(";");
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
@@ -65,7 +75,7 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
       await notificationsRepository.raeumeAuf({ praefix: AUFGABE_ESKALATION_PRAEFIX,
         typen: [AUFGABE_ESKALATION_TYP], sollIds: notifs.map((n) => n.id) });
     })().catch((e) => console.warn("[koordination] waechter", e));
-  }, [notifs, ko.laedt]);
+  }, [notifs, ko.gelesen]);
 
   return null;
 }

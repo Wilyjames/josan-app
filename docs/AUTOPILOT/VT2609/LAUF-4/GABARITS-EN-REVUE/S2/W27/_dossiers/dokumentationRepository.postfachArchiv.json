@@ -1,0 +1,116 @@
+{
+ "tor": "dokumentationRepository.postfachArchiv",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.postfachArchiv (src/modules/dokumentation/repository.js:1329)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "art": 5,
+  "titel": 5,
+  "stuecke": 5,
+  "akteur": 5,
+  "drole": 5
+ },
+ "schirmHints": [
+  "teamleiter: postfach",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "mitarbeiter: postfach",
+  "einsatzleiter: postfach"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "art": "baustelle",
+   "titel": "VT2609-B01 Frankfurt",
+   "stuecke": [
+    {
+     "dateiId": "file-ln-001",
+     "datei": "LN_VT2609-B01_KW49.pdf",
+     "art": "ln",
+     "datum": "2026-12-06",
+     "wer": "Marco Lenz",
+     "notiz": ""
+    }
+   ],
+   "akteur": "Marco Lenz",
+   "drole": "teamleiter"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : une archive ZIP du Baustellen-Postfach (ou Fahrzeug-Postfach) : tous les documents du dossier en une pièce, avec son inventaire PDF (dokumentationRepository.postfachArchiv), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-06|teamleiter|passage|dokumentationRepository.postfachArchiv#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "art",
+    "titel",
+    "stuecke",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.postfachArchiv#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "art",
+    "titel",
+    "stuecke",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|teamleiter|ohne-s3|dokumentationRepository.postfachArchiv#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "art",
+    "titel",
+    "stuecke",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.postfachArchiv#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "art",
+    "titel",
+    "stuecke",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|teamleiter|ohne-m2|dokumentationRepository.postfachArchiv#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "art",
+    "titel",
+    "stuecke",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -3084,7 +3084,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "délai de 30 minutes dépassé : la modification est refusée et le dit"
+    "motif": "fensterAbgelaufen"
    },
    "lesen": [
     {
@@ -4746,9 +4746,11 @@
    "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:608",
    "eingabe": {
     "sitzung": "A",
-    "unterkunft": "VT2609-U01 Mannheim",
-    "feld": "notiz",
-    "wert": "VT2609-CAS-A"
+    "id": "vt2609-uk-01",
+    "patch": {
+     "notiz": "VT2609-CAS-A"
+    },
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4799,9 +4801,11 @@
    "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:608",
    "eingabe": {
     "sitzung": "B, lue avant l'écriture de A",
-    "unterkunft": "VT2609-U01 Mannheim",
-    "feld": "notiz",
-    "wert": "VT2609-CAS-B"
+    "id": "vt2609-uk-01",
+    "patch": {
+     "notiz": "VT2609-CAS-B"
+    },
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",

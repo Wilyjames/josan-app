@@ -228,6 +228,41 @@ describe("LAUF 4 · exécuteurs · les portes fautives", () => {
     expect(nein.k.motif).toMatch(/refuse : Essai : dieser Rückweg ist nicht vorgesehen/);
   });
 
+  // ------------------------------------------------------------
+  //  UN CONTRÔLE NE CONCLUT PAS D'UN REFUS QUI PARLE D'AUTRE CHOSE (13.10.2026)
+  // ------------------------------------------------------------
+  //  La même règle que pour GOOD ACTOR, étendue aux trois contrôles qui posent
+  //  une situation puis attendent un refus. Mesuré sur les 28 jours avant
+  //  correctif : STALE VERSION/CAS 218 échecs sur 218 étaient « la première
+  //  écriture est refusée », pas un seul défaut de collision ; CLOSED MONTH
+  //  231 échecs dont 21 seulement sur un geste accepté ; MISSING REASON 157
+  //  dont 32 ont un refus qui PARLE du motif (vrais désaccords registre/code,
+  //  un par porte) et 122 un refus qui dit « Antrag nicht gefunden ». Soit 51
+  //  constats réels contre 546 situations qu'on n'a pas pu éprouver.
+  //
+  //  Ces trois témoins tiennent le SILENCE, et les trois d'avant (④, ⑤, ⑩)
+  //  tiennent la PAROLE : un contrôle qui ne sait que se taire ne vaut pas
+  //  mieux qu'un contrôle qui ne sait que crier.
+  it("⑦b STALE VERSION/CAS : sans première écriture, il n'y a pas de collision à éprouver", async () => {
+    const { k } = await essai("stale-refus", "laxRepository.refusChamp", "STALE VERSION/CAS");
+    expect(k.verdict).toBe("NICHT_SPIELBAR");
+    expect(k.motif).toMatch(/la première écriture est refusée \(Titel ist Pflicht\)/);
+    expect(k.motif).toMatch(/pas de collision à éprouver/);
+  });
+
+  it("⑦c CLOSED MONTH : un refus qui ne parle pas du mois n'éprouve pas le verrou", async () => {
+    const { k } = await essai("mois-refus", "laxRepository.refusChamp", "CLOSED MONTH");
+    expect(k.verdict).toBe("NICHT_SPIELBAR");
+    expect(k.motif).toMatch(/ne parle pas du mois clos \(Titel ist Pflicht\)/);
+  });
+
+  it("⑦d MISSING REASON : un refus qui ne parle pas du motif n'éprouve pas la règle du motif", async () => {
+    const { k } = await essai("grund-refus", "laxRepository.refusChamp", "MISSING REASON");
+    expect(k.verdict).toBe("NICHT_SPIELBAR");
+    // Le motif dit CE QUE la porte a répondu, pour qu'on remonte à l'entrée.
+    expect(k.motif).toMatch(/Titel ist Pflicht/);
+  });
+
   it("⑩ STALE VERSION/CAS : une porte qui PORTE la collision la fait voir", async () => {
     const { k } = await essai("stale", "kollisionRepository.schreiben", "STALE VERSION/CAS");
     expect(k.verdict).toBe("PASS");

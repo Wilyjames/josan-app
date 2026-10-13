@@ -22,7 +22,8 @@ import { fileURLToPath } from "node:url";
 import {
   SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, schritteAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, zitiertePfade,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
-import { rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
+import { rezeptFuerGeste, fehlendeWerte } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
+import { pruefeGesteAmSchirm } from "../../../scripts/v10/lauf4/ecran/pruefen.mjs";
 import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
@@ -287,6 +288,39 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(pruefeSchritte([{ klick: "a-${eingabe.absent}" }], {})).toEqual(["pas 0 : klick cite ${eingabe.absent}, que le geste ne porte pas"]);
     expect(pruefeSchritte([{ klick: "a-${eingabe.id}" }], e)).toEqual([]);
     expect(pruefeSchritte([{ klick: "a-${eingabe.absent}" }])).toEqual([]);     // sans eingabe, rien n'est cité
+
+    // LES DEUX FORMES, et c'est un défaut mesuré par CET le 13.10 : seule la
+    // forme accoladée était vérifiée, et la forme ENTIÈRE passait, donc un
+    // geste sans la clef était compté JOUABLE par le juge puis levait
+    // « valeur introuvable » AU JEU. Un faux vert est pire qu'un rouge :
+    // personne ne va vérifier un vert, et le thermomètre comptait un jouable
+    // qui ne l'était pas.
+    expect(pruefeSchritte([{ klick: "$eingabe.absent" }], { x: 1 }))
+      .toEqual(["pas 0 : klick cite $eingabe.absent, que le geste ne porte pas"]);
+    expect(pruefeSchritte([{ klick: "$eingabe.x" }], { x: "a" })).toEqual([]);
+    // le périmètre et non la ligne : les DEUX appelants de `zitiertePfade`
+    // sont réparés par la même définition, celui-ci et `fehlendeWerte`
+    expect(zitiertePfade("$eingabe.a.b")).toEqual(["a.b"]);
+    expect(zitiertePfade("x-${eingabe.id}-${eingabe.n}")).toEqual(["id", "n"]);
+    expect(zitiertePfade("plan")).toEqual([]);
+    // `fehlendeWerte` prend le GESTE, pas son `eingabe` : c'est le second
+    // appelant de `zitiertePfade`, et il est réparé par la même définition.
+    expect(fehlendeWerte({ schritte: [{ klick: "$eingabe.zielOrt" }] }, { eingabe: {} })).toEqual(["zielOrt"]);
+    expect(fehlendeWerte({ schritte: [{ klick: "$eingabe.zielOrt" }] }, { eingabe: { zielOrt: "x" } })).toEqual([]);
+
+    // ET LA MOITIÉ INVISIBLE DU MÊME DÉFAUT, trouvée en lisant le périmètre :
+    // le juge appelait `pruefeSchritte(schritte)` SANS `eingabe`, donc la
+    // vérification des chemins cités ne tournait pas du tout de son côté,
+    // pendant que le joueur la faisait. Le banc tient la ligne dans la source.
+    const juge = readFileSync(join(ECRAN, "pruefen.mjs"), "utf8");
+    expect(juge).toMatch(/pruefeSchritte\(schritte, g\.eingabe \|\| \{\}\)/);
+    const g = {
+      id: "2026-11-26|x", tag: "2026-11-26", uhr: "2026-11-26T06:00", quelle: "v3",
+      akteur: { profil: "gf", konto: "p-rolle-chefin" }, tor: "x.y", erwartet: { ergebnis: "ok" },
+      deckt: [], text: "t", eingabe: { autre: 1 },
+      rezept: { schirm: "todos", schritte: [{ klick: "$eingabe.zielOrt" }] },
+    };
+    expect(pruefeGesteAmSchirm(g, {}).join(" | ")).toMatch(/klick cite \$eingabe\.zielOrt, que le geste ne porte pas/);
   });
 
   it("⑫ `zustand` se résout aussi : un seul gabarit pour le retrait et pour la rendue", () => {

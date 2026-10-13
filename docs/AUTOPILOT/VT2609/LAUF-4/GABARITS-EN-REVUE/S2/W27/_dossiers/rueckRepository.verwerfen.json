@@ -1,0 +1,157 @@
+{
+ "tor": "rueckRepository.verwerfen",
+ "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.verwerfen (src/modules/bestaetigung/repository.js:678)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "entschiedenVon": 7,
+  "grund": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: unbest",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "lohn: unbest",
+  "gf: unbest"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|rueckRepository.verwerfen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "wr-vt2609-k4-verwerfen-1",
+   "entschiedenVon": "Marek Wolf",
+   "grund": "LAUF 4, essai : la parole du Mitarbeiter n'est pas retenue",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:warueck"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : un retour de la file écarté (st verworfen) avec son motif, rien n'est appliqué (rueckRepository.verwerfen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.verwerfen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-g5|rueckRepository.verwerfen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|passage|rueckRepository.verwerfen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|falscher-akteur|rueckRepository.verwerfen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|rueckRepository.verwerfen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-r2|rueckRepository.erfassen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.verwerfen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "entschiedenVon",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-unbest-verwerfen#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-2.mjs",
+    "anker": [
+     "einsatzleiter-unbest-verwerfen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)",
+   "input": "« ✕ Verwerfen » → frage() exige un motif, précise « la parole du Mitarbeiter n'est pas retenue — irréversible, la réponse devra être ressaisie » ( Un…",
+   "anker": "einsatzleiter-unbest-verwerfen",
+   "szenario": "BE|einsatzleiter|einsatzleiter-unbest-verwerfen"
+  }
+ ]
+}

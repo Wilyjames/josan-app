@@ -104,6 +104,18 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
 
   it("② chaque lien cite une écriture et des lectures dont les lignes existent et portent le geste", () => {
     expect(pruefeLiens(erste).slice(0, 20)).toEqual([]);
+    // AUCUN LIEN SANS ÉCRAN NE RESTE MUET (pièce « c » du 13.10) : il est nommé
+    // dans `liensSansEcran`, avec son lecteur, l'unité qui lit, le nombre
+    // d'appelants, le motif et l'hypothèse que la mesure soutient. Sans cela,
+    // une fenêtre qui joue les liens dépense son temps sur des impossibles
+    // sans savoir que c'était impossible.
+    const sansEcran = new Set((erste.liensSansEcran || []).map((x) => x.id));
+    const muets = erste.liens.filter((l) => !l.lecteurs.some((r) => r.ecran) && !sansEcran.has(l.id)).map((l) => l.id);
+    expect(muets.slice(0, 10), "des liens qu'aucun écran ne lit ne sont pas rendus dans liensSansEcran").toEqual([]);
+    const sansMotif = (erste.liensSansEcran || []).filter((x) => !x.motif || !x.hypothese || !x.lecteurs.length).map((x) => x.id);
+    expect(sansMotif.slice(0, 10), "un lien sans écran doit porter son lecteur, son motif et son hypothèse").toEqual([]);
+    expect(erste.summe.liensSansEcran).toBe((erste.liensSansEcran || []).length);
+    console.log(`② liens qu'aucun écran ne lit : ${erste.summe.liensSansEcran} sur ${erste.liens.length}, par hypothèse ${Object.entries(erste.summe.liensSansEcranParHypothese || {}).map(([h, n]) => `${h} ${n}`).join(" ; ")}.`);
   });
 
   it("③ chacune des fonctions de la Seitenabdeckung a sa ligne, et un motif quand elle est vide", () => {
@@ -178,32 +190,55 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     }
     const c = erste.quellen.documents;
     expect(c.eintraege).toBe(c.bestaetigt + c.gestrichen + c.ohneLien);
+    // UNE RADIATION SIGNÉE PORTE SA DÉCISION. Un lien rayé sort du registre,
+    // mais sa décision, son motif et sa preuve restent lisibles : sans quoi la
+    // rayure se relirait comme un oubli, et quelqu'un redemanderait pourquoi.
+    const ids = new Set(erste.liens.map((l) => l.id));
+    for (const r of erste.rayesSignes || []) {
+      expect(r.decision, `${r.id} : radiation sans décision citée`).toBeTruthy();
+      expect(r.motif, `${r.id} : radiation sans motif`).toBeTruthy();
+      expect(r.preuve && r.preuve.length, `${r.id} : radiation sans preuve`).toBeGreaterThan(0);
+      if (r.etat === "rayé du registre") expect(ids.has(r.id), `${r.id} : rayé mais encore dans liens`).toBe(false);
+    }
+    expect(erste.summe.rayesSignes).toBe((erste.rayesSignes || []).filter((r) => r.etat === "rayé du registre").length);
   });
 
   it("⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent", () => {
     expect(plan, "le registre doit être écrit avant la table").not.toBeNull();
     const ids = new Set(erste.liens.map((l) => l.id));
+    // UN LIEN RAYÉ N'EST PAS UN LIEN INCONNU. La table posée nomme encore le
+    // lien que la coordination a signé rayé, puisqu'elle précède la rayure :
+    // c'est un constat pour les lots qui ont écrit ces gestes, pas une table
+    // qui invente. On les compte à part et on les nomme, au lieu de rougir.
+    const rayes = new Set((erste.rayesSignes || []).filter((r) => r.etat === "rayé du registre").map((r) => r.id));
+    const surRaye = new Set();
+    const connu = (x) => ids.has(x) || (rayes.has(x) && (surRaye.add(x), true));
     const gestenIds = new Set(drehbuchLesen(RACINE).flatMap((t) => t.gesten.map((g) => g && g.id)));
     const fehler = [];
     const geoeffnet = new Set();
+    const gestesSurRaye = new Set();
     for (const [tag, j] of Object.entries(plan.parJour)) {
       for (const g of j.gesten) {
         if (!gestenIds.has(g.id)) fehler.push(`${tag} : geste inconnu ${g.id}`);
         if (!g.id.startsWith(tag + "|")) fehler.push(`${tag} : le geste ${g.id} n'est pas de ce jour`);
         for (const d of [...(g.deckt || []), ...(g.relit || [])]) {
           if (!d.startsWith("lien:")) fehler.push(`${g.id} : « ${d} » n'est pas au format lien:<id>`);
-          else if (!ids.has(d.slice(5))) fehler.push(`${g.id} : lien inconnu ${d}`);
+          else if (!connu(d.slice(5))) fehler.push(`${g.id} : lien inconnu ${d}`);
+          else if (rayes.has(d.slice(5))) gestesSurRaye.add(g.id);
         }
         for (const d of g.deckt || []) geoeffnet.add(d.slice(5));
       }
-      for (const id of j.liens) if (!ids.has(id)) fehler.push(`${tag} : lien inconnu ${id}`);
+      for (const id of j.liens) if (!connu(id)) fehler.push(`${tag} : lien inconnu ${id}`);
     }
+    if (surRaye.size) console.log(`⑧ la table posée nomme ${surRaye.size} lien(s) rayé(s) par décision signée, cité(s) par ${gestesSurRaye.size} geste(s) : ${[...surRaye].join(", ")}. À reprendre par les lots qui ont écrit ces gestes ; la table se refera à la prochaine course de la chaîne.`);
     // chaque lien du registre est ouvert par un geste, ou rendu dans sansGeste avec sa porte
     const offen = new Set(plan.sansGeste.flatMap((p) => p.liens));
     for (const l of erste.liens) if (!geoeffnet.has(l.id) && !offen.has(l.id)) fehler.push(`${l.id} : ni ouvert par un geste ni rendu dans sansGeste`);
+    // la table posée compte les liens du registre POSÉ, rayures comprises : on
+    // la mesure contre lui et non contre mon relevé d'ici
+    expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(registre.liens.length);
     for (const p of plan.sansGeste) if (!erste.portes[p.porte]) fehler.push(`sansGeste : porte inconnue ${p.porte}`);
     expect(fehler.slice(0, 20)).toEqual([]);
-    expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(erste.liens.length);
   });
 
   it("⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch", () => {
@@ -229,9 +264,20 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
     // recalcul, sans quoi la garde ne garderait plus rien. Mesuré le 13.10 sur
     // le socle 1f287c523, relevé et fichiers du socle : l'identité y est
     // verte, donc cette exemption ne relâche rien là où la chaîne tourne.
-    for (const k of ["summe", "parJour", "parChaine", "sansGeste"]) {
+    // Les champs de DIAGNOSTIC, seuls excusables : les deux dictionnaires que
+    // la coordination a nommés, et leurs compteurs dans `summe`. Le compteur
+    // d'un champ de diagnostic est lui-même du diagnostic ; tout le reste de
+    // `summe` porte la couverture et doit être identique, champ par champ et
+    // non en bloc, pour qu'un écart dise lequel.
+    const DIAGNOSTIC = new Set(["ancresIntrouvables", "portesCiteesInconnues"]);
+    for (const k of ["parJour", "parChaine", "sansGeste"]) {
       expect(JSON.stringify(planGeschrieben[k]) === JSON.stringify(plan[k]),
         `⑨ la table posée et le recalcul diffèrent sur « ${k} », qui porte la couverture : un relevé plus récent n'excuse qu'un écart de diagnostic (quellen, portesCiteesInconnues, ancresIntrouvables). Relancer la chaîne chez le poseur.`).toBe(true);
+    }
+    for (const k of new Set([...Object.keys(planGeschrieben.summe), ...Object.keys(plan.summe)])) {
+      if (DIAGNOSTIC.has(k)) continue;
+      expect(JSON.stringify(planGeschrieben.summe[k]) === JSON.stringify(plan.summe[k]),
+        `⑨ summe.${k} diffère : ${JSON.stringify(planGeschrieben.summe[k])} posé contre ${JSON.stringify(plan.summe[k])} ici, et ce champ porte la couverture. Relancer la chaîne chez le poseur.`).toBe(true);
     }
     // Reste exigible : sa cohérence avec le registre qu'elle accompagne, et
     // l'écart se mesure au lieu de se taire.

@@ -2573,28 +2573,28 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "boîte, plan",
+      "was": "boite, plan",
       "wert": "0 geplante Schicht(en) betroffen"
      },
      {
-      "was": "boîte, promesses",
-      "wert": "Schichten nicht bestätigt, Lohn vorläufig : au plus 2 (01.10 et 02.10, U310 Baustelle Muster A), la ligne dite même à zéro"
+      "was": "boite, promesses",
+      "wert": "Schichten nicht bestaetigt, Lohn vorlaeufig : au plus 2 (01.10 et 02.10, U310 Baustelle Muster A), la ligne dite meme a zero"
+     },
+     {
+      "was": "Stammdaten, liste des Mitarbeiter",
+      "wert": "120 fiches puis 119 : la porte retire la fiche de la liste (src/lib/stammdaten.js:229, alt.filter). Les 120 du staging sont le semis : trois fiches d essai et 102 fiches FIT ELBA avec les quinze du lauf (src/__tests__/vt2609/welt/generieren.mjs:349 et :375)"
      },
      {
       "was": "registre austritte",
-      "wert": "u310-b, datum 2026-12-15, personalnr P-U310-B, satz conservé"
+      "wert": "une entree de plus, u310-b : datum 2026-12-15, personalnr P-U310-B, steuerklasse, vertrag et satz conserves (src/lib/stammdaten.js:255). Le taux quitte loehne et vit la (:238)"
      },
      {
       "was": "Verlauf",
       "wert": "mitarbeiter_entfernt (details.austritt 2026-12-15)"
      },
      {
-      "was": "cascade verwaltungRepository.mitarbeiterEntfernt",
-      "wert": "grund « Austritt » ; Nachweis u310-q2 (U310 Sakra-Schein) archivé ; 0 lit, 0 véhicule, 0 FG, 0 Material"
-     },
-     {
       "was": "M15",
-      "wert": "aucune ligne touchée"
+      "wert": "aucune ligne touchee"
      }
     ]
    },
@@ -2638,10 +2638,6 @@
    "deckt": [
     "funktion:BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
     "funktion:BE|master|master-mitarbeiter-crud · H2|master|master-mitarbeiter-crud",
-    "tor:verwaltungRepository.mitarbeiterEntfernt",
-    "tor:materialRepository.mitarbeiterEntfernt",
-    "tor:fuhrparkRepository.mitarbeiterEntfernt",
-    "tor:unterkunftRepository.mitarbeiterEntfernt",
     "ansicht:stamm",
     "kette:T17",
     "kette:T17|6"
@@ -2661,7 +2657,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Austritt de « U310 Person B » (u310-b) au 15.12 : la boîte nomme ce qui part (0 Schicht future, les Schichten gardées sans confirmation), le mot LÖSCHEN est retapé ; la cascade archive son Nachweis, tient le Verlauf, ne touche ni lit, ni véhicule, ni M15",
+   "text": "Austritt de « U310 Person B » (u310-b) au 15.12, premier acte : la boite nomme ce qui part (0 Schicht future, les Schichten gardees sans confirmation), le mot LOESCHEN est retape, et la porte des Stammdaten retire la fiche de la liste en la gardant au registre des sorties avec son taux",
    "kette": "T17",
    "glied": 6,
    "maillon": "austritt",
@@ -2682,7 +2678,107 @@
     ]
    },
    "torImSweep": false,
-   "torSchreiber": "App.mutiereStammdaten"
+   "torSchreiber": "App.mutiereStammdaten",
+   "torHinweis": "torOrt montre l ECRIVAIN REEL, selon la regle du registre signe le 12.10 (TORE-AUSSER-REGISTER.json, namen_signiert : stammdaten.mitarbeiterEntfernen a pour schreiber App.mutiereStammdaten) : App.jsx:2416 porte bien mutiereStammdaten. La fonction pure est a src/lib/stammdaten.js:225, appelee par l ecran a App.jsx:18307."
+  },
+  {
+   "id": "2026-12-14|verwaltung|austritt-kaskade|U310-B#woche3",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T10:01",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3",
+   "modul": "verwaltung",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "torOrt": "src/modules/verwaltung/repository.js:3157",
+   "eingabe": {
+    "mitarbeiterId": "u310-b",
+    "mitarbeiterName": "U310 Person B",
+    "grund": "Austritt",
+    "weg": "appelee par l ecran juste apres l ecriture des Stammdaten, sans await (src/legacy/App.jsx:18376)"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Stammdaten, liste des Mitarbeiter",
+      "wert": "inchangee par CETTE porte : la cascade ne retire personne de la liste, elle reste a 119 telle que la porte des Stammdaten l a laissee"
+     },
+     {
+      "was": "Nachweis u310-q2",
+      "wert": "U310 Sakra-Schein archive, grund « Austritt »"
+     },
+     {
+      "was": "lit, vehicule, fahrgemeinschaft, materiel",
+      "wert": "0 lit, 0 vehicule, 0 FG, 0 Material : les quatre cascades voisines n ont rien a defaire pour cette personne"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "les lignes de la cascade portent la cause « Austritt »"
+     },
+     {
+      "was": "M15",
+      "wert": "aucune ligne touchee"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "datencenter › datencenter-dossiers",
+     "anker": "datencenter.dossiers",
+     "zustand": "U310 Sakra-Schein archiviert"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "verwaltung-radare-dokumente",
+     "zustand": "U310 Person B absente"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "les lignes de la cascade, cause Austritt"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:verwaltungRepository.mitarbeiterEntfernt",
+    "tor:materialRepository.mitarbeiterEntfernt",
+    "tor:fuhrparkRepository.mitarbeiterEntfernt",
+    "tor:unterkunftRepository.mitarbeiterEntfernt",
+    "ansicht:dokumente",
+    "kette:T17"
+   ],
+   "nach": [
+    "2026-12-14|verwaltung|austritt|U310-B#woche3"
+   ],
+   "liens": [
+    "stammdaten › datencenter",
+    "stammdaten › verlauf"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "aucun bouton propre : la cascade part du MEME clic que l acte des Stammdaten (src/legacy/App.jsx:18376, appelee sans await juste apres mitarbeiterSchreiben a :18306). A l ecran elle se joue donc DANS le geste 2026-12-14|verwaltung|austritt|U310-B#woche3, et ce qu elle fait s y relit ; separee, elle n a rien a cliquer. Au banc elle se joue par sa porte, et c est pour cela qu elle est un geste a part."
+   },
+   "text": "Austritt de U310 Person B, second acte : la cascade de la Verwaltung archive son Nachweis et tient le Verlauf avec la cause, sans retirer personne de la liste (ce que la porte des Stammdaten a deja fait) ; ni lit, ni vehicule, ni fahrgemeinschaft, ni materiel a defaire, et M15 reste entier",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "verwaltung-stamm-mitarbeiter-entfernen"
+    ],
+    "quelle": "aucun bouton propre : la cascade part du MEME clic que l acte des Stammdaten (src/legacy/App.jsx:18376, appelee sans await juste apres)"
+   }
   },
   {
    "id": "2026-12-14|lohn|austritt-refus|U310-A#woche3",
@@ -2768,7 +2864,8 @@
      "verwaltung-stamm-mitarbeiter-entfernen"
     ],
     "ankerQuelle": "inventaire BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
-   }
+   },
+   "offen": "constat de classe I deja signe le 12.10 : la porte « lohnsaetze.stammdatenSchreiben » N EXISTE PAS au code, l ecran ecrit par un setter brut, et le registre docs/AUTOPILOT/VT2609/LAUF-4/TORE-AUSSER-REGISTER.json (tore, klasse « domaene-fehlt ») nomme ce fichier comme l un de ses deux seuls appelants. La fonction de bibliotheque src/lib/lohnsaetze.js:460 prend (sd, { schreiben, drole }) et son champ « schreiben » est une FONCTION que l ecran injecte : un geste ne peut pas la porter, et le banc rend donc une exception JavaScript (« Cannot destructure property 'schreiben' of 'undefined' ») et non un refus. Cette ligne ne se tranche ni par l attendu, ni par la passe de droits : completer la table FAKTEN avec cette porte serait inventer une porte. Elle se ferme quand la maison cree la porte de domaine, apres le test. Aucun etat de paie n est en cause."
   },
   {
    "id": "2026-12-14|projektmanager|rentabilitaet|B03#woche3",

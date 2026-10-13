@@ -1,10 +1,10 @@
 {
  "porte_3": {
-  "hash_joue": "ae71918fa",
+  "hash_joue": "beee16b74",
   "profil": "einsatzleiter",
   "paquet_servi": {
    "serveur_lance_comment": "Vite par URL dans mon arbre : node node_modules/vite/bin/vite.js --port 5199 --strictPort ; jamais preview_start par nom",
-   "hash_joue": "ae71918fa",
+   "hash_joue": "beee16b74",
    "marqueurs_releves_avant_la_mesure": {
     "vus": [
      "josan:wochenplan:dichte",
@@ -104,8 +104,8 @@
         "present": true,
         "balise": "div",
         "fait": true,
-        "prealable": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre",
-        "pourquoi_hors_registre": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre"
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
        },
        {
         "anker": "phasec.anr-wahl",
@@ -237,8 +237,8 @@
         "present": true,
         "balise": "div",
         "fait": true,
-        "prealable": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre",
-        "pourquoi_hors_registre": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre"
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
        },
        {
         "anker": "plan.schicht-detail",
@@ -293,6 +293,26 @@
      "laisse": "plan.schicht-detail",
      "pourquoi": "voile portant une ancre-panneau : laisse tel quel, son fond est la preuve"
     },
+    "nature_des_gestes": [
+     {
+      "geste": "wochenplan.karte",
+      "balise": "div",
+      "role": "button",
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     },
+     {
+      "geste": "wochenplan.zelle.zusatz.detail",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
     "porte_qui_ouvre": 1
    }
   },
@@ -312,8 +332,8 @@
         "present": true,
         "balise": "div",
         "fait": true,
-        "prealable": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre",
-        "pourquoi_hors_registre": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre"
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
        },
        {
         "anker": "sd-nachweis",
@@ -365,7 +385,7 @@
     "hote": "plan",
     "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
     "mesuree_a_l_ecran": true,
-    "forme": "OUVERTE_A_L_ARRIVEE",
+    "forme": "OUVERT_PAR_LE_PAS",
     "preuve": [
      {
       "porte": 1,
@@ -375,15 +395,15 @@
         "present": true,
         "balise": "div",
         "fait": true,
-        "prealable": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre",
-        "pourquoi_hors_registre": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre"
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
        }
       ],
-      "forme": "OUVERTE_A_L_ARRIVEE",
-      "nouvelles": [],
-      "ancres_propres_avant": [
+      "forme": "OUVERT_PAR_LE_PAS",
+      "nouvelles": [
        "wochenplan.zelle.zusatz.leer"
       ],
+      "ancres_propres_avant": [],
       "ancres_propres_apres": [
        "wochenplan.zelle.zusatz.leer"
       ]
@@ -409,9 +429,30 @@
     "ancres_apres": {
      "wochenplan.zelle.zusatz.leer": 1
     },
-    "nouvelles": [],
-    "prealable_joue": true,
-    "note_forme": "l ancre propre etait la SANS jouer la chaine, mais APRES un prealable hors registre (ouvrir une case). Le signalement ARRIVEE_AVEC_DES_PAS du juge est donc juste : le pas joue est le prealable, pas un maillon de la chaine.",
+    "nouvelles": [
+     "wochenplan.zelle.zusatz.leer"
+    ],
+    "nature_des_gestes": [
+     {
+      "geste": "wochenplan.karte",
+      "balise": "div",
+      "role": "button",
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "note_forme": "forme mesuree SUR L ELEMENT (role, data-view, lien, coque) et non sur le NOM de l ancre, comme la doctrine le demande. Mon crible par le nom comptait .seg- et .reiter comme des onglets : mesure faite, ils ne portent pas role=tab.",
+    "ancres_avant_le_prealable": {
+     "wochenplan.zelle.zusatz.leer": 0,
+     "wochenplan.material.zeile": 0,
+     "nw": 0,
+     "nw-kasten": 0,
+     "schicht-detail": 0,
+     "checkliste.schirm": 0
+    },
+    "mesure_du_prealable": "mesure a part, sur l arrivee NUE de l hote plan : wochenplan.zelle.zusatz.leer vaut 0 a l arrivee et 1 apres le prealable wochenplan.karte. L ancre NAIT donc du geste, et la forme OUVERT_PAR_LE_PAS est juste. Mon instrument prenait l etat APRES le prealable, d ou une ligne qui disait « par le pas » sans pouvoir nommer l ancre nee : le juge l a vu, et c etait un defaut de ma mesure, pas de la forme.",
     "porte_qui_ouvre": 1
    }
   },
@@ -431,8 +472,8 @@
         "present": true,
         "balise": "div",
         "fait": true,
-        "prealable": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre",
-        "pourquoi_hors_registre": "la chaine du registre commence DANS une case ouverte ; ce geste prealable n est pas au registre"
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
        },
        {
         "anker": "wochenplan.material",
@@ -734,20 +775,63 @@
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "unterkunft.seg-uebersicht",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "note_forme": "forme mesuree SUR L ELEMENT (role, data-view, lien, coque) et non sur le NOM de l ancre, comme la doctrine le demande. Mon crible par le nom comptait .seg- et .reiter comme des onglets : mesure faite, ils ne portent pas role=tab.",
     "porte_qui_ouvre": 1
    }
   },
   {
    "id": "ln-postfach",
    "ouverture": {
-    "hote": "ln",
+    "hote": "postfach",
     "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
-    "mesuree_a_l_ecran": false,
-    "forme": null,
-    "preuve": [],
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [],
+      "forme": "OUVERTE_A_L_ARRIVEE",
+      "nouvelles": [],
+      "ancres_propres_avant": [
+       "ln-postfach"
+      ],
+      "ancres_propres_apres": [
+       "ln-postfach"
+      ]
+     }
+    ],
     "note": "hote ln ABSENT du menu einsatzleiter (mesure) ; le brief donne dateien en seconde porte",
     "base_attendue": null,
-    "cause_si_echec": "l hote « ln » n est pas au menu de einsatzleiter (35 entrees mesurees)",
+    "etat_avant": {
+     "url": "http://localhost:5199/postfach?dev=dispo",
+     "voiles": 0,
+     "ancres": 147,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "ln-postfach": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/postfach?dev=dispo",
+     "voiles": 0,
+     "ancres": 147,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "ln-postfach": 1
+    },
+    "nouvelles": [],
     "porte_qui_ouvre": 1
    }
   },
@@ -797,20 +881,6 @@
      "nk.kopf": 1
     },
     "nouvelles": [],
-    "porte_qui_ouvre": 1
-   }
-  },
-  {
-   "id": "erfahrung-karte",
-   "ouverture": {
-    "hote": "ln",
-    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
-    "mesuree_a_l_ecran": false,
-    "forme": null,
-    "preuve": [],
-    "note": "hote ln ABSENT du menu einsatzleiter (mesure)",
-    "base_attendue": null,
-    "cause_si_echec": "l hote « ln » n est pas au menu de einsatzleiter (35 entrees mesurees)",
     "porte_qui_ouvre": 1
    }
   },
@@ -869,6 +939,17 @@
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "josan-knopf",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
     "porte_qui_ouvre": 1
    }
   },
@@ -927,6 +1008,18 @@
     "voiles_sortie": {
      "restants": 0
     },
+    "nature_des_gestes": [
+     {
+      "geste": "assistent.reiter-heute",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "note_forme": "forme mesuree SUR L ELEMENT (role, data-view, lien, coque) et non sur le NOM de l ancre, comme la doctrine le demande. Mon crible par le nom comptait .seg- et .reiter comme des onglets : mesure faite, ils ne portent pas role=tab.",
     "porte_qui_ouvre": 1
    }
   },
@@ -1034,6 +1127,7 @@
      "dispo.falte": 0
     },
     "nouvelles": [],
+    "adresse_changee": true,
     "cause_si_echec": "A_NAVIGUE_SANS_LUI : l adresse a change, l arrivee ne porte aucune ancre propre",
     "voiles_sortie": {
      "restants": 0

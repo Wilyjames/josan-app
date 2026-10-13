@@ -3603,13 +3603,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Nur die Unterkunft darf eine Belegung nachfassen.",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Unterkunft“ nicht schreiben",
     "werte": [
      {
       "was": "Relance de la Belegung",
       "wert": "inchangée"
      }
-    ]
+    ],
+    "motifQuelle": "la garde du domaine, src/lib/torwache.js:80, avec le libelle du domaine unterkunft de src/lib/roles.js ; la porte n a pas de phrase propre, mesure du banc sur la tete v2-socle 77f29813f"
    },
    "lesen": [
     {

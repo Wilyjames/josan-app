@@ -1,6 +1,13 @@
 {
+  "herkunft": {
+    "kopf": "638ef90962e25ae96f3a3dbf58f15b2296555a2a",
+    "kopfKurz": "638ef9096",
+    "sauber": false,
+    "richter": "vergleich.mjs:cf13efe17645",
+    "geschrieben": "2026-10-13T04:38:30.205Z"
+  },
   "tag": "2026-12-26",
-  "erzeugt": "2026-12-26T22:59:00.000Z",
+  "erzeugt": "2026-10-13T04:38:30.134Z",
   "quellen": {
     "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-26.jsonl",
@@ -31,11 +38,11 @@
       "id": "2026-12-26|lohn|feiertage-weihnachten|2026-12#regression",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » (états vus : kraftstoff, vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "7 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » (états vus : kraftstoff, vorschuss-genehmigt) ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
+        "motif": "0 ligne(s) au registre des Abzüge, aucune ne porte « décembre ouvert, Feiertage 25.12 et 26.12 comptés » ; 5 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même Feiertag, la même catégorie » (états vus : erfasst)"
       },
       "ecran": null,
       "orakel": {
