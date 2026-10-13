@@ -62,3 +62,9 @@ Il porte `clean(b.titles[d])`, c'est à dire le TITRE du chantier CE JOUR (`src/
 ## Les trois interdictions nouvelles, notées pour ce périmètre
 
 Trois des six ancres-panneaux sont dans le Wochenplan (`plan.import-vorschau`, `plan.schicht-detail`, et les bogen du Wochenplan) : elles n'ont ni croix ni Échap, donc le clic sur leur FOND est la seule sortie neutre, et l'ancre à constater est aussi la poignée de sortie. Aucune ancre que je pose ne vit dans ces panneaux. `KontrolleVorbereiten` écrit au montage, sans clic : je n'y poserai rien et je n'ouvrirai pas cet écran depuis une Schicht dont l'Akte porte déjà un Kontrollbogen. `aufgabe-panel-starten` et `aufgabe-panel-pruefen` écrivent au clic sans champ : hors de mon périmètre, et notés pour ne pas les toucher par ricochet.
+
+## Trois écrans que ce schéma touche, et le troisième dit de n'y rien poser
+
+1. `wochenplan-zelle-zusatz` devient PROUVABLE par ce schéma, et c'est l'argument le plus fort pour le vérifier avant la pose : mesuré par M3, sa seule ancre de preuve est le texte du cas VIDE, aucun geste ne fait naître quoi que ce soit sur lui, et il est donc hors de ce qu'une passe peut prouver tant que la grille n'a pas d'ancre stable par champ. L'ancre qui lui manque est exactement celle de ce schéma. Un écran entier est derrière ce feu vert.
+2. `wochenplan-material` et `stammdaten-kombinationen` : RIEN À POSER, et j'y veillerai. Leurs ancres de preuve sont des morceaux du panneau conditionnés aux données, le panneau est monté sans geste, et « ouverte à l'arrivée » est pour eux un verdict VRAI. Leur ajouter une ancre pour les faire ressembler aux autres serait une prise inutile.
+3. `kasten-uhrzeit` (App.jsx:9991) attend toujours : c'est le troisième champ de la cellule, et il porte en plus une limite d'exécuteur (un seul champ « von-bis » que `wertAufloesen` ne sait pas composer à partir de deux valeurs). La pose seule ne le rendra pas jouable.
