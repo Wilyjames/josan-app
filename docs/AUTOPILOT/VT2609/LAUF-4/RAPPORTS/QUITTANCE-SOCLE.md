@@ -1282,3 +1282,65 @@ définitivement hors d'atteinte.
 `gate-sweep` (**quatrième tête**), `ecran-p5` ①, `kontrollen` ①, `konversion-8-14` ② sur les
 jours 03, 04, 06, 07 et 08.12, `woche3` ⑨. Les trois dernières sont la famille « artefact en
 retard » dont les propriétaires sont dépêchés sur le traitement par ensembles.
+
+## 33. Quittance 15 — tête `c0029a2b4` (train 15) : verdict identique, causes enfin nommées
+
+Hash nommé **et** tête réelle cette fois (`rev-list --count` → 0). `EXIT_CI=0`, `EXIT_BUILD=0`
+lus sur la commande. Arbre à 0 modif. Départ 02:56:49, 794,11 s.
+
+| Mesure | Train 12 (`d4f38cb86`) | Train 15 (`c0029a2b4`) |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 6 | **6** |
+| Essais rouges | 11 | **11** |
+| Essais verts | 31 607 | **31 607** (9 sautés, 31 627) |
+| `src/__tests__/lauf4` | 908 essais, 10 rouges | **908 essais, 10 rouges** |
+
+Le `diff` des libellés rouges entre les deux têtes est **vide** : mêmes 11 essais. Les
+**48 commits** du train 13 au 15 — cinq corrections de registre d'écran, doctrine, K13, K2, S2,
+paquet 10 — n'ont touché aucun de ces rouges. Ce n'est pas un reproche : ils visaient ailleurs.
+
+### Ce que cette mesure apporte : les deux causes, au caractère près
+
+**`kontrollen` ① — le correctif de K4 est posé à moitié, exactement comme le K15 de la §20.**
+Le générateur **a** été mergé dans la plage (`0ff03f334`, « le merge réel du générateur de K4 »,
+plus `b8eebde62` et `f72feee14`). Et le rouge tient, parce que l'écart est entre le **fichier de
+jour committé** et ce que le générateur **rend maintenant** :
+
+```
+rendu par le générateur : "src/modules/lohn/components/LohnBereich.jsx:963"
+écrit dans le jour 26.11 : "src\\modules\\lohn\\components\\LohnBereich.jsx:963"
+```
+
+C'est bien la cause annoncée — des chemins Windows à antislash dans un fichier engendré — et le
+générateur semble désormais rendre des barres obliques. **Il reste donc à régénérer les jours
+avec le générateur corrigé.** La moitié structurelle est faite, la moitié « sortie » ne l'est
+pas : à K4, et c'est une fermeture qui sera structurelle quand les deux moitiés seront là.
+
+**Les cinq `konversion-8-14` ② sont des ancres de ligne, décalées de six lignes.** Le motif n'est
+pas le schéma mais `torOrt` :
+
+```
+2026-12-03#78 [2026-12-03|lohn|buero-pruefen|M01#v3] :
+  torOrt src/modules/lohn/buero.js:373 au lieu de src/modules/lohn/buero.js:379
+```
+
+Même famille que `woche3` ⑨, donc six rouges sur onze relèvent d'un seul motif : **une ancre de
+ligne qui a glissé dans `src/modules/lohn/buero.js`**. C'est la cinquième fois que ce motif
+revient dans ce relevé, et c'est l'argument le plus net pour le traitement par ensembles : une
+loi qui cite un numéro de ligne dérive à chaque ligne ajoutée au-dessus.
+
+### `gate-sweep`, cinquième tête
+
+Les trois entrées sont inchangées, aux mêmes lignes (316, 78, 606) : deux citations mal formées
+`logEreignis (src/lib/verlauf.js)` et la porte inconnue `antrag.auNachreichen`. La validation de
+forme attendue dans le générateur n'est pas arrivée, ou n'a pas touché ces citations.
+
+### Lecture
+
+Deux têtes, verdict identique au caractère près : le socle est **stable** à 11 essais rouges sur
+31 627. Aucun n'est un comportement d'app cassé. Et le gisement se réduit à trois causes :
+une régénération de jours à faire avec le générateur déjà corrigé (`kontrollen` ①), une ancre de
+ligne dans `buero.js` qui touche six essais (`konversion-8-14` ② et `woche3` ⑨), et deux
+décisions en attente (`gate-sweep` pour `antrag.auNachreichen`, le gardien ④ du Cockpit pour sa
+loi périmée).
