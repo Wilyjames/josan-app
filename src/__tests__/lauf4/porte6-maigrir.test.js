@@ -262,9 +262,9 @@ describe("porte6-maigrir · le VRAI registre signé ne remonte jamais sans qu'on
   it("summe.elemente suit elemente.length, et reste sous le plafond du dernier --ecrire légitime", () => {
     const liste = JSON.parse(readFileSync(PFAD_REEL, "utf8"));
     expect(liste.elemente.length, "le compte écrit suit le tableau réel").toBe(liste.summe.elemente);
-    // 13.10, train 10 (M7) : 222. À RECALER VERS LE BAS dans le même commit
-    // qu'un prochain --ecrire qui retire encore ; jamais vers le haut sans
-    // en parler d'abord à la coordination.
-    expect(liste.summe.elemente, "la liste a grandi sans passer par porte6-maigrir --ecrire").toBeLessThanOrEqual(222);
+    // 13.10, train 13 (M7) : 207 (222 au train 10). À RECALER VERS LE BAS
+    // dans le même commit qu'un prochain --ecrire qui retire encore ;
+    // jamais vers le haut sans en parler d'abord à la coordination.
+    expect(liste.summe.elemente, "la liste a grandi sans passer par porte6-maigrir --ecrire").toBeLessThanOrEqual(207);
   });
 });
