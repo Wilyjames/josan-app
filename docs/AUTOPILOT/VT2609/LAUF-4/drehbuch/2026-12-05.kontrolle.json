@@ -253,7 +253,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -288,7 +288,7 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "le fil figure une seule fois dans state:chatindex (écriture du premier onglet) et une seule ligne chatindex_repariert ; l'écriture d'index du second onglet, refusée en Kollision, est avalée par chatIndexEintragen (l.129-132) et la porte rend quand même sa liste, car les candidats se calculent sans l'index ; le passage suivant répare ce qui manquerait encore"
@@ -603,7 +603,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -638,7 +638,7 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "le fil est archivé une seule fois, par Sabine Krug (archiviertVon et archivGrund du premier onglet) ; la reprise du second onglet relit le fil frais, voit archiviertAm et rend { schon: true } sans écraser ; une seule ligne faden_archiviert"
@@ -945,7 +945,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -982,7 +982,7 @@
      "quelle": "src/lib/audit/nichtkonformitaeten.js:106",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "le registre ne porte qu'une déclaration (celle du premier onglet) ; le rejeu du second après la collision trouve gemeldetAm déjà posé et refuse"
@@ -1019,7 +1019,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nachrichten",
@@ -1769,7 +1769,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:18005 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "nachrichten",
@@ -2420,7 +2420,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -2455,7 +2455,7 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "le fil est rouvert une seule fois, par Sabine Krug ; la réouverture automatique du second onglet (l'homme réécrit) relit le fil frais, ne trouve plus archiviertAm et rend { schon: true } ; son message n'est pas perdu, une seule ligne faden_wieder_geoeffnet"
@@ -2665,7 +2665,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -2702,7 +2702,7 @@
      "quelle": "src/lib/audit/nichtkonformitaeten.js:97",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
+      "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1505"
      },
      "endzustand": "la mesure n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse"
