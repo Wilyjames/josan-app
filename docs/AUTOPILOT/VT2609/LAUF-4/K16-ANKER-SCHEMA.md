@@ -32,14 +32,16 @@ Il lit la SOURCE, et il le dit dans son en-tête : la maison n'a ni jsdom ni hap
 
 ## Le schéma ÉCRIT, et vérifiable contre les ancres littérales du code
 
-Les quatre ancres de la grille, telles qu'elles sont ÉCRITES dans `src/legacy/App.jsx` (relevé le 13.10, à vérifier contre le source et non contre ce tableau) :
+Les quatre ancres de la grille, telles qu'elles sont ÉCRITES dans `src/legacy/App.jsx`. LES NUMÉROS DE LIGNE SONT RETIRÉS, sur la recommandation de PLAN_TAG et parce qu'elle a eu raison : ma première version citait la ligne 10540 pour `k2-funktion`, et sur la tête `3f2d84297` cette ligne porte un commentaire, pas l'ancre. Un numéro appartient à un arbre et se périme à chaque train, il y en a eu dix-neuf en une nuit ; une ancre se retrouve par son nom.
 
-| ligne | écriture littérale | identité posée |
+| écriture littérale | forme | identité posée |
 |---|---|---|
-| 10540 | `data-anker="k2-funktion"` | `data-tag`, `data-kasten`, `data-zeile`, `data-ma`, `data-baustelle` |
-| 10579 | `anker="k2-gemeldet"` | les mêmes, par `kennung` |
-| 10589 | `anker="k2-abgerechnet"` | les mêmes, par `kennung` |
-| 9991 | `ankerName="kasten-uhrzeit"` | AUCUNE : pas encore posée, elle attend ce feu vert |
+| `data-anker="k2-funktion"` | attribut, sur le `select` de la cellule | `data-tag`, `data-kasten`, `data-zeile`, `data-ma`, `data-baustelle` |
+| `anker="k2-gemeldet"` | PROP d'un composant (`NamensWahl`), qui la rend ensuite en `data-anker` | les mêmes, par `kennung` |
+| `anker="k2-abgerechnet"` | PROP, comme ci-dessus | les mêmes, par `kennung` |
+| `ankerName="kasten-uhrzeit"` | PROP (`GeduldigesFeld`) | AUCUNE : pas encore posée, elle attend le feu vert |
+
+DEUX DE CES ANCRES NE SE TROUVENT PAS PAR `data-anker=` : elles passent en PROP à un composant qui les rend. PLAN_TAG l'a mesuré en vérifiant ce schéma (le code porte 2 040 ancres littérales et 2 067 en prop), et c'est à savoir pour tout instrument qui cherche une ancre par son écriture littérale seule.
 
 La forme du sélecteur, écrite une fois pour toutes :
 
@@ -68,3 +70,7 @@ Trois des six ancres-panneaux sont dans le Wochenplan (`plan.import-vorschau`, `
 1. `wochenplan-zelle-zusatz` devient PROUVABLE par ce schéma, et c'est l'argument le plus fort pour le vérifier avant la pose : mesuré par M3, sa seule ancre de preuve est le texte du cas VIDE, aucun geste ne fait naître quoi que ce soit sur lui, et il est donc hors de ce qu'une passe peut prouver tant que la grille n'a pas d'ancre stable par champ. L'ancre qui lui manque est exactement celle de ce schéma. Un écran entier est derrière ce feu vert.
 2. `wochenplan-material` et `stammdaten-kombinationen` : RIEN À POSER, et j'y veillerai. Leurs ancres de preuve sont des morceaux du panneau conditionnés aux données, le panneau est monté sans geste, et « ouverte à l'arrivée » est pour eux un verdict VRAI. Leur ajouter une ancre pour les faire ressembler aux autres serait une prise inutile.
 3. `kasten-uhrzeit` (App.jsx:9991) attend toujours : c'est le troisième champ de la cellule, et il porte en plus une limite d'exécuteur (un seul champ « von-bis » que `wertAufloesen` ne sait pas composer à partir de deux valeurs). La pose seule ne le rendra pas jouable.
+
+## Les trois panneaux du Wochenplan, cités et non recopiés
+
+`wochenplan.soll-bogen`, `wochenplan.schichten-bogen` et `wochenplan.duplizieren-bogen` sont des PANNEAUX et non des gestes : ils se constatent, ne se cliquent pas, et aucun ne porte de croix ni d'Échap, si bien que le clic sur leur fond est la seule sortie neutre. Tout est écrit à la section D de `docs/AUTOPILOT/VT2609/LAUF-4/P5-ARRIERE-PLAN-DE-LECTURE.md`, que ce document CITE au lieu de le recopier : une copie se périmerait sans prévenir. Aucune ancre de ce schéma ne vit dans ces trois panneaux.
