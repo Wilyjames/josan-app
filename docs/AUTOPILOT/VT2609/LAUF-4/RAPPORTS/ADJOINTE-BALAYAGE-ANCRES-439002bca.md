@@ -1173,3 +1173,28 @@ Gestes qui AVOUENT la fiche dans leur propre `rezept.quelle` : 208.
 2026-12-16|teamleiter|aufgabe-pruefen|M16#woche3
 2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3
 ```
+
+---
+
+## CORRECTION du 13.10 : mon balayage ne voyait qu'UNE des deux formes d'ancre
+
+Le code porte les ancres sous DEUX formes, et le balayage ci-dessus n'en voyait
+qu'une. Mesuré sur la tête 3f2d84297, hors bancs : **2 040** ancres littérales
+`data-anker="X"`, et **2 067** ancres passées en PROP `anker="X"` à un composant,
+qui la rend ensuite en `data-anker` chez lui. Un `<NamensWahl anker="k2-gemeldet">`
+met donc bien cette ancre dans le DOM, et mon grep ne la trouvait pas.
+
+**SIX de mes 216 ancres signalées existent en réalité, sous la forme prop**, et
+toutes les six sont de la famille B, celle que j'avais dite introuvable partout :
+`aufgabe-panel-pruefen`, `nk.geste.bewerten`, `nk.geste.massnahme`,
+`nk.geste.schliessen`, `nk.geste.sofort`, `nk.geste.wirksamkeit`.
+
+**La famille B passe donc de 84 à 78 ancres.** La famille A, celle des ancres
+présentes dans la fiche, n'est pas touchée : aucune des six n'y était.
+
+CONSÉQUENCE POUR QUI REQUALIFIE : vérifier une ancre contre le code demande de
+chercher les DEUX formes, `data-anker="X"` ET `anker="X"`. Chercher la première
+seule fait « corriger » des ancres qui fonctionnent, ce qui est pire que de ne
+rien corriger.
+
+C'est la loi des faux négatifs par absence de forme, appliquée à ce rapport même.
