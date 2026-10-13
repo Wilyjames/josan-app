@@ -1,0 +1,10 @@
+{
+  "familie": "tor-rueckRepository-erinnern",
+  "schirm": "unbest",
+  "braucht": [],
+  "toren": ["rueckRepository.erinnern"],
+  "schritte": [
+    { "klick": "button:has-text(\"Alle erinnern\")" }
+  ],
+  "anmerkung": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:450-452 (.btn-dark, sans ancre propre, texte \"⏰ Alle erinnern (N)\", rendu seulement si darf && zuErinnern.length>0) → alleErinnern() (:238-268) → rueckRepository.erinnern(week.tag, erreichbar.map(({z})=>z.name)) (:265) où erreichbar = zuErinnern filtré par la présence d'un Mitarbeiter au Stammdaten (maByName). `namen` n'est PAS un champ saisi par l'écran : c'est la liste COURANTE des non-confirmés joignables, calculée par l'app — eingabe.namen (ex. [\"Emre Kaya\",\"Kamil Nowak\"]) décrit ce que CE clic produit dans le monde VT2609 mesuré, il ne se règle pas par un pas (braucht vide). `tag` n'est pas non plus réglé par un pas : c'est week.tag, la semaine déjà affichée par défaut sur l'écran unbest dans le monde mesuré (aucune navigation de semaine testée dans ce lot). Distinct du lien WhatsApp par ligne (:548, rueckRepository.erinnern(week.tag,[z.name]) — un seul nom, bouton <a> par Mitarbeiter) : les 5 variantes du dossier portent TOUJOURS plusieurs noms (sauf gf/veraltet, 1 nom), cohérent avec le bouton groupé plutôt que le lien individuel."
+}
