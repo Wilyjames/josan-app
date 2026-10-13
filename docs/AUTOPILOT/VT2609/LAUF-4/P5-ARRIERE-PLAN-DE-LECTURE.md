@@ -667,6 +667,30 @@ sont presque toutes des LOIS, zéro faute ou exactement un résultat, et les tro
 famille à traiter est donc de 149 et non de 276, et un compte brut aurait envoyé
 cent vingt-sept assertions dans une conversion dont elles n'ont pas besoin.
 
+UNE QUATRIÈME NATURE, et elle corrige la lecture de la carte : une assertion est
+une MESURE du monde, une LOI, ou une IDENTITÉ. L'identité est une valeur CHOISIE
+PAR LE TEST lui même, fixture synthétique en dossier temporaire ou sol figé, et
+relue en sortie du MÊME appel. Deux cas vérifiés :
+`porte6-maigrir.test.js:219`, `expect(neu.summe.gesten).toBe(101)`, et
+`banc-last.test.js:124`, `expect(PLAN.schichten).toHaveLength(16)`. Les
+convertir aurait AFFAIBLI une vérification exacte sans rien gagner, parce
+qu'elles ne mesurent pas le monde : elles vérifient que l'appel rend ce qu'on lui
+a donné.
+
+DONC LA TAILLE DU NOMBRE NE DIT PAS SA NATURE. Un `101` tombe dans
+« dix-et-plus » sans être une mesure. La carte des trois colonnes reste le bon
+OUTIL, et sans elle 276 assertions seraient parties en conversion au lieu de
+149 ; mais elle désigne des CANDIDATES, et seule la LECTURE de l'assertion
+tranche.
+
+**ET C'EST UNE MÉCANIQUE GÉNÉRALE, PAS UN ACCIDENT : UN CRITÈRE DE TRI PROMU EN
+CRITÈRE DE DÉCISION PARCE QU'IL EST PRATIQUE.** Deux fois en une nuit. La taille
+du nombre, bonne pour trier les compteurs et mauvaise pour juger leur nature. Et
+« ni bouton, ni lien, ni champ, donc constat », bon premier tri des ancres qui
+refusait des gestes réels, le test fiable étant le GESTIONNAIRE ou le CURSEUR. Un
+critère bon marché sert à TRIER et ne sert pas à JUGER, et la tentation de le
+promouvoir vient de ce qu'il est commode, jamais de ce qu'il est juste.
+
 Un relevé antérieur annonçait 85 sur 28 fichiers avec un seuil à deux chiffres,
 ce qui était un PLANCHER et le disait. L'ordre de préférence : ① partout
 où c'est possible, comparer un ENSEMBLE et non un compte, ce qui est plus strict
@@ -674,6 +698,32 @@ ET ne périme jamais, puisqu'un ensemble ne change que quand la chose change ;
 ② là où le nombre EST la chose mesurée, le lire dans un fichier de mesure posé
 dans le MÊME geste que les données ; ③ et ne garder un littéral que comme
 PLANCHER, jamais comme égalité, un plancher ne rougissant que si l'on RECULE.
+
+LA FORMULE LA PLUS COURTE DE L'ÉTAGE ①, tirée de trois conversions réelles : on
+ne remplace pas un chiffre par un autre chiffre, on remplace un chiffre par SA
+SOURCE. Les trois cas : quatre fois le même « vingt » recopié, dont un redondant
+retiré parce qu'un test de bijection faisait déjà le travail sans aucun littéral ;
+un `450` qui était un calcul à la main, 480 moins 30, remplacé par un APPEL à la
+fonction SQL qui pose la règle ; et un `22` dérivé des dates déjà affirmées deux
+lignes plus haut. Et l'étage ③ posé dans le même mouvement : un plafond sur le
+VRAI registre, qui ne rougit que si la liste REMONTE, posé à 222 et déjà recalé à
+207 dans le commit qui retirait quinze éléments devenus couverts.
+
+**LES TROIS NATURES D'UNE FERMETURE, et un tableau de verts qui ne les distingue
+pas donne une sécurité qu'il n'a pas.** STRUCTURELLE quand le banc est réancré au
+composant, donc il suivra le code. PAR LE REGISTRE quand la donnée revient mais
+que le banc compare toujours un nombre, donc il tiendra jusqu'au prochain
+mouvement. FRAGILE quand le vert dépend d'une régénération que quelqu'un doit
+refaire à chaque train, donc il tombera dès que ce quelqu'un oubliera. Les trois
+se disent, elles ne se comptent pas ensemble.
+
+**ET UN TITRE QUI MENT EST UN DÉFAUT, PAS UN DÉTAIL.** Vérifié :
+`gardien-cockpit-jour-semaine.test.js` s'intitule « le jour de semaine du Cockpit
+(App.jsx, …) » alors qu'il lit `src/legacy/App.jsx`. Le fichier a déménagé, le
+banc a suivi, le titre est resté. Un lecteur qui cherche la couverture d'`App.jsx`
+le croira couvert, et c'est un autre fichier qui l'est. Un en-tête de banc est lu
+comme une donnée, donc il se corrige comme une donnée, et c'est aussi lui qui dit
+à qui le banc appartient.
 
 ET LA CONDUITE QUI VA AVEC, qui compte autant que la règle : NE PAS confier les
 vingt-huit fichiers à une seule fenêtre. Ce sont des bancs PARTAGÉS, et une
