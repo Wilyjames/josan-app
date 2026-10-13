@@ -1,0 +1,143 @@
+{
+ "tor": "chatRepository.alsGelesen",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:884)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "konvId": 5,
+  "michId": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:chat",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "lohn: ma:chat"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|chatRepository.alsGelesen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m07"
+  },
+  "eingabe": {
+   "konvId": "b_23-11-29-11-26_b7",
+   "michId": "m07",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.chat:konv:*"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : la marque de lecture (gelesenVon) du lecteur sur les messages d'autrui du fil, et le retrait de sa propre cloche chat de ce fil (chatRepository.alsGelesen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|passage|chatRepository.alsGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|chatRepository.alsGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "michId",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-mitarbeiter-refus-chat-chatrepository-alsgelesen#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-chat-dispo"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.alsGelesen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "michId"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.alsGelesen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "michId",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
+   "rezept": {
+    "familie": "chat-antwort-lesen",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-dispo"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-dispo de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-dispo"
+    ]
+   },
+   "eingabe": {
+    "onglet": "Chat › Schichten",
+    "fil": "Einsatzleitung"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Chat › Disposition-Chat (par thème)",
+   "input": "Sélecteur de thème + textarea → ➤ → sendDispo() (l.12888-12891) écrit dans state:msgs , from:\"ma\" , rm:true .",
+   "anker": "mitarbeiter-chat-dispo",
+   "szenario": "BE|mitarbeiter|mitarbeiter-chat-dispo"
+  }
+ ]
+}

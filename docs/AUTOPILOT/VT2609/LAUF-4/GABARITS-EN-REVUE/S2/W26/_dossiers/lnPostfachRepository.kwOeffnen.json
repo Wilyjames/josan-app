@@ -1,0 +1,137 @@
+{
+ "tor": "lnPostfachRepository.kwOeffnen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.kwOeffnen (src/modules/ln/postfachRepository.js:240)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "kw": 6,
+  "grund": 6,
+  "von": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen",
+  "master: verlauf",
+  "master: glocke",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "lnb: glocke",
+  "qm: glocke",
+  "qm: Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen",
+  "gf: Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "kw": "2026-KW48",
+   "grund": "LAUF 4, essai : Leistungsnachweis nachgereicht, Woche neu prüfen",
+   "von": "Carla Ihde"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la réouverture d'une Kalenderwoche close : la clôture reste inscrite et porte wiedereroeffnetAm, wiedereroeffnetVon et wiedereroeffnetGrund (lnPostfachRepository.kwOeffnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwOeffnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kw",
+    "grund",
+    "von"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kw",
+    "grund",
+    "von"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.kwOeffnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kw",
+    "grund",
+    "von"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lnPostfachRepository.kwOeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kw",
+    "grund",
+    "von",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.kwOeffnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kw",
+    "grund",
+    "von"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.kwOeffnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kw",
+    "grund",
+    "von"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lnb|ln-kw-oeffnen|abschnitt1#v3",
+   "rezept": {
+    "familie": "u-ln-postfach.schirm.mjs",
+    "anker": [
+     "lnp-r7"
+    ]
+   },
+   "eingabe": {
+    "abschnitt": 1,
+    "von": "2026-11-26",
+    "bis": "2026-11-30",
+    "slots": [
+     "B01",
+     "B02",
+     "B03",
+     "B04",
+     "B05",
+     "B06",
+     "B07"
+    ]
+   }
+  }
+ ],
+ "registre": []
+}

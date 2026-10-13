@@ -22,7 +22,7 @@
     "C": 0,
     "I": 6,
     "M": 39,
-    "OFFEN": 40
+    "OFFEN": 42
   },
   "offen": 75,
   "ohneGeste": [],
@@ -617,11 +617,11 @@
       "id": "2026-12-15|master|verlauf-lesen|U310-B-M16#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 480 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 480 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "480 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 480 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "494 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 494 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -710,11 +710,11 @@
       "id": "2026-12-15|kraftstoff|leitstand|KW51#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Beleg offen » ; 2 ligne(s) au registre des Abzüge, aucune ne porte « kein Abzug vorgeschlagen » (états vus : kraftstoff)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Beleg offen » ; 7 ligne(s) au registre des Abzüge, aucune ne porte « kein Abzug vorgeschlagen » (états vus : kraftstoff, vorschuss-genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Beleg offen » ; 2 ligne(s) au registre des Abzüge, aucune ne porte « kein Abzug vorgeschlagen » (états vus : kraftstoff)"
+        "motif": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 Anfrage für B08 » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Beleg offen » ; 7 ligne(s) au registre des Abzüge, aucune ne porte « kein Abzug vorgeschlagen » (états vus : kraftstoff, vorschuss-genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -975,11 +975,11 @@
       "id": "2026-12-15|lohn|lohnmonat-dezember|2026-12#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 2 ligne(s) au registre des Abzüge, aucune ne porte « Dezember offen » (états vus : kraftstoff) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « gleiche Zeilen ohne Satz » (états vus : kraftstoff) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « noch nicht freigegeben » (états vus : kraftstoff)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au registre des Abzüge, aucune ne porte « Dezember offen » (états vus : kraftstoff, vorschuss-genehmigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « gleiche Zeilen ohne Satz » (états vus : kraftstoff, vorschuss-genehmigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « noch nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "2 ligne(s) au registre des Abzüge, aucune ne porte « Dezember offen » (états vus : kraftstoff) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « gleiche Zeilen ohne Satz » (états vus : kraftstoff) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « noch nicht freigegeben » (états vus : kraftstoff)"
+        "motif": "7 ligne(s) au registre des Abzüge, aucune ne porte « Dezember offen » (états vus : kraftstoff, vorschuss-genehmigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « gleiche Zeilen ohne Satz » (états vus : kraftstoff, vorschuss-genehmigt) ; 7 ligne(s) au registre des Abzüge, aucune ne porte « noch nicht freigegeben » (états vus : kraftstoff, vorschuss-genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -1248,11 +1248,11 @@
       "id": "2026-12-15|verwaltung|akte-lesen|U310-B#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 2 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » (états vus : kraftstoff) ; 481 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 7 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » (états vus : kraftstoff, vorschuss-genehmigt) ; 495 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 2 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » (états vus : kraftstoff) ; 481 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 7 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 15.12.2026 » (états vus : kraftstoff, vorschuss-genehmigt) ; 495 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
       },
       "ecran": null,
       "orakel": {
@@ -1702,11 +1702,11 @@
       "id": "2026-12-15|projektmanager|aushang|B08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg)",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · )",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":\"2026-12-04\",\"text\":\"Liebe Kolleg)"
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal) ; DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:anschlaege.items : [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 ·  → [{\"dateiId\":null,\"dateiName\":null,\"gueltigBis\":null,\"text\":\"\",\"titel\":\"VT2609 · )"
       },
       "ecran": null,
       "orakel": {
@@ -2004,6 +2004,23 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-15|k10-lnb-nichtgetragen-lnw-vorbereitung-r2#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-15|einsatzleiter|sofortmassnahme|B03#woche3",
       "klasse": "A",
       "stand": "A",
@@ -2192,11 +2209,11 @@
       "id": "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € genehmigt » (états vus : genehmigt, beantragt) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen » (états vus : kraftstoff)",
+      "motif": "le monde ne porte pas l'objet du geste : 7 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen » (états vus : kraftstoff, vorschuss-genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "3 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € genehmigt » (états vus : genehmigt, beantragt) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen » (états vus : kraftstoff)"
+        "motif": "7 ligne(s) au registre des Abzüge, aucune ne porte « zum 15. abzuziehen » (états vus : kraftstoff, vorschuss-genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -2221,6 +2238,23 @@
     },
     {
       "id": "2026-12-15|k10-fuhrpark-lage#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-15|k10-qm-nichtgetragen-cloches#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -2428,11 +2462,11 @@
       "id": "2026-12-15|kraftstoff|fuhrpark-lesen|KA-VT2603#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 26 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges) ; 26 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)",
+      "motif": "le monde ne porte pas l'objet du geste : 26 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €) ; 26 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "26 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges) ; 26 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)"
+        "motif": "26 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €) ; 26 ligne(s) au registre des coûts du parc, aucune ne porte « 180,00 € B08 » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
       },
       "ecran": null,
       "orakel": {
@@ -2500,11 +2534,11 @@
       "id": "2026-12-15|gf|urlaub-entscheiden|M12#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff))"
+        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
       },
       "ecran": null,
       "orakel": {
@@ -2538,11 +2572,11 @@
       "id": "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (2 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff))"
+        "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (7 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember » (états vus : kraftstoff, vorschuss-genehmigt))"
       },
       "ecran": null,
       "orakel": {

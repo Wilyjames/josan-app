@@ -1074,7 +1074,7 @@ export function ankerIn(q, datei, e) {
   const raus = new Set();
   const von = e.methodeVon || e.von, bis = e.methodeBis || e.bis;
   for (let z = von - 1; z < bis && z < d.zeilen.length; z++)
-    for (const m of String(d.zeilen[z]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) raus.add(m[1]);
+    for (const m of String(d.zeilen[z]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (istAnkerLiteral(m[1])) raus.add(m[1]);
   return [...raus].sort();
 }
 
@@ -1238,7 +1238,7 @@ export function notOrte(erg, ankerId) {
     const anker = new Map(), ident = new Map(), klasse = new Map();
     for (const [rel, d] of erg.q) for (let i = 0; i < d.zeilen.length; i++) {
       const roh = d.zeilen[i] || "";
-      for (const m of roh.matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (!anker.has(m[1])) anker.set(m[1], { datei: rel, zeile: i + 1 });
+      for (const m of roh.matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (istAnkerLiteral(m[1]) && !anker.has(m[1])) anker.set(m[1], { datei: rel, zeile: i + 1 });
       const dm = /^\s*(?:export\s+)?(?:async\s+)?(?:function|const|let)\s+([A-Za-z_$][\w$]*)/.exec(d.nz[i] || "");
       if (dm) { if (!ident.has(dm[1])) ident.set(dm[1], []); ident.get(dm[1]).push({ datei: rel, zeile: i + 1 }); }
       if (/\.jsx$/.test(rel)) for (const m of roh.matchAll(/className="([^"]+)"/g))
@@ -1278,6 +1278,15 @@ export function fonctionsVon(erg, deps) {
   const expose = hookPorten(erg.q, erg.tore);
   const raus = {};
   for (const z of abdeckung.zeilen) {
+    // UNE LIGNE SANS IDENTIFIANT N'EST PAS UNE FONCTION. Le Seitenabdeckung du
+    // train 8 porte deux lignes dont le `szenario` est la chaîne vide
+    // (src/diagnose/seiten-abdeckung.json:505 et :506, ancres be-r1 et be-r2,
+    // source « schirme-nach-abbildung »). Les prendre fabriquait une entrée de
+    // clef vide, où les deux lignes se fondaient : un lot n'aurait jamais pu
+    // nommer cette fonction, ni la jouer. On les écarte et on les rend dans
+    // `quellen.seitenAbdeckung.lignesSansId`, pour que leur producteur les
+    // voie, puisque ce fichier n'est pas le mien.
+    if (!z.szenario) continue;
     let o = orte.get(z.szenario) || { orte: [], motif: "fonction absente de l'ancrage" };
     if (!o.orte.length) {
       const not = notOrte(erg, z.anker);
@@ -6004,7 +6013,13 @@ export async function liensBerechnen(racine = RACINE) {
       relevé: "scripts/v10/lauf4/liens.mjs",
       code: "src/ (hors __tests__), lu le jour du relevé ; seule source qui crée un lien (clause 546)",
       gateSweep: { datei: "src/diagnose/gate-sweep.json", portesEcriture: Object.keys(erg.portes).length, decoupage: "balayen et korpusVon de scripts/v10/gardes/gate-sweep.mjs" },
-      seitenAbdeckung: { datei: "src/diagnose/seiten-abdeckung.json", fonctions: fl.length, usage: "colonnes upstream et downstream confrontées aux modules des liens (indice, jamais source)" },
+      seitenAbdeckung: {
+        datei: "src/diagnose/seiten-abdeckung.json",
+        lignes: ((abd0) => abd0.length)(abdeckungZeilen(RACINE)),
+        fonctions: fl.length,
+        lignesSansId: lignesSansId(RACINE),
+        usage: "colonnes upstream et downstream confrontées aux modules des liens (indice, jamais source) ; une ligne sans `szenario` n'est pas une fonction et n'entre pas dans `fonctions`, elle est rendue dans `lignesSansId` pour son producteur",
+      },
       documents: { ...dok.zaehler, cartes: ["docs/TEST-ULTIME/DATA-LINEAGE.md", "docs/TEST-ULTIME/IMPACT-GRAPH.md", "docs/TEST-ULTIME/EVENT-EFFECT.md"] },
       rpcTabellen: Object.fromEntries([...new Set((sk.aufrufe || []).filter((a) => a.art === "rpc").map((a) => a.name))].sort()
         .map((fn) => [fn, (({ schreibt, liest }) => ({ schreibt, liest }))(server.tabellenVonRpc(fn))])),
@@ -6068,8 +6083,18 @@ async function main(argv) {
         : "même arbre et même relevé, et pourtant un écart : la table est périmée";
       console.log(ecart.identique
         ? `LAUF 4 · table de jeu : la table écrite est celle du code d'aujourd'hui (${s.gestes} gestes, ${s.liensOuverts} liens ouverts). Rien à relancer.`
-        : `LAUF 4 · table de jeu, écart avec le code d'ici. Cause : ${cause}. Gestes nommés qui n'existent plus : ${ecart.gestesDisparus} ; gestes d'ici qui lui manquent : ${ecart.gestesNouveaux}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. À relancer par le poseur, avec toute la chaîne : node scripts/v10/lauf4/liens.mjs && node scripts/v10/lauf4/liens.mjs --plan`);
-      process.exitCode = ecart.identique ? 0 : 1;
+        : `LAUF 4 · table de jeu, écart avec le code d'ici (code ${(!ecart.memeDrehbuch || ecart.memeReleve || ecart.releveInconnu) ? "1, relancer la chaîne ou fusionner une tête" : "2, l'arbre est bon et le relevé s'est corrigé depuis la pose"}). Cause : ${cause}. Gestes nommés qui n'existent plus : ${ecart.gestesDisparus} ; gestes d'ici qui lui manquent : ${ecart.gestesNouveaux}. Chiffres qui bougent : ${ecart.champsDifferents.join(" ; ") || "aucun"}. Champs en écart : ${ecart.champsEnEcartTexte || "aucun"}. Un relevé plus récent que la table s'excuse dans une branche, jamais à la pose : ce contrôle ne rend 0 que sur l'identité. À relancer par le poseur, avec toute la chaîne : node scripts/v10/lauf4/liens.mjs && node scripts/v10/lauf4/liens.mjs --plan`);
+      // DEUX CODES POUR DEUX CAUSES, demande de la coordination du 13.10 : un
+      // contrôle qui rend le même chiffre pour deux causes force à lire son
+      // texte, et un jour quelqu'un lira le chiffre seul.
+      //   0 : la table posée est celle du code d'ici.
+      //   1 : il faut relancer la chaîne ou fusionner une tête. L'arbre a
+      //       bougé, ou bien c'est le même relevé et la table est périmée, ou
+      //       bien la table ne porte pas d'empreinte et sa provenance ne se
+      //       prouve pas (on la tient alors pour périmée, par prudence).
+      //   2 : l'arbre est le bon et le relevé s'est corrigé depuis la pose.
+      //       La chaîne doit tourner avec CE relevé ; rien n'est à fusionner.
+      process.exitCode = ecart.identique ? 0 : (!ecart.memeDrehbuch || ecart.memeReleve || ecart.releveInconnu) ? 1 : 2;
       return;
     }
     writeFileSync(join(RACINE, PLAN_REL), JSON.stringify(plan, null, 1) + "\n");
@@ -6499,11 +6524,37 @@ export function setzerBereich(racine, name) {
   return raus;
 }
 
+/** Les lignes du Seitenabdeckung, et celles qui n'ont pas d'identifiant. Une
+ *  ligne sans `szenario` ne nomme aucune fonction : personne ne peut la jouer
+ *  ni la citer dans un geste. Elles sont rendues avec leur ligne de fichier,
+ *  pour leur producteur. */
+export function abdeckungZeilen(racine = RACINE) {
+  try { return JSON.parse(readFileSync(join(racine, "src", "diagnose", "seiten-abdeckung.json"), "utf8")).zeilen || []; }
+  catch { return []; }
+}
+
+export function lignesSansId(racine = RACINE) {
+  const rel = "src/diagnose/seiten-abdeckung.json";
+  let texte = [];
+  try { texte = readFileSync(join(racine, rel), "utf8").split("\n"); } catch { /* illisible : on rend la forme sans la ligne */ }
+  return abdeckungZeilen(racine).filter((z) => !z.szenario).map((z) => {
+    const i = texte.findIndex((l) => z.anker && l.includes('"anker":"' + z.anker + '"'));
+    return { ...(i >= 0 ? { lieu: rel + ":" + (i + 1) } : { lieu: rel }), anker: z.anker || null, profil: z.profil || null, quelle: z.quelle || null, schirm: z.schirm || null };
+  });
+}
+
+/** Une ancre littérale, et non un morceau d'interpolation. Le Tutorial écrit
+ *  du balisage dans des chaînes (`data-anker="' + anker + '"`), et le motif
+ *  d'extraction y attrapait l'expression elle-même : quatre fausses ancres
+ *  relevées le 13.10, toutes dans src/modules/tutorial. Une ancre ne porte que
+ *  des lettres, des chiffres et les séparateurs du vocabulaire des ancres. */
+export const istAnkerLiteral = (x) => typeof x === "string" && /^[A-Za-z0-9_.:#*-]+$/.test(x);
+
 /** Les ancres que le code porte aujourd'hui : Set des valeurs de `data-anker`. */
 export function ankerImCode(racine = RACINE) {
   const raus = new Set();
   for (const [, d] of quelleLesen(racine)) for (const zeile of d.zeilen)
-    for (const m of String(zeile).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) raus.add(m[1]);
+    for (const m of String(zeile).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (istAnkerLiteral(m[1])) raus.add(m[1]);
   return raus;
 }
 
@@ -6804,6 +6855,16 @@ export function planEcart(ecrite, neuve) {
   const a = gestenVon(ecrite), b = gestenVon(neuve);
   const disparus = [...a].filter((x) => !b.has(x)).sort();
   const nouveaux = [...b].filter((x) => !a.has(x)).sort();
+  // les champs du premier étage qui diffèrent, avec leur taille des deux
+  // côtés : un vert qui ne dit pas ce qu'il a excusé devient un vert qu'on
+  // cite plus tard comme une identité (condition de la coordination, 13.10)
+  const champsEnEcart = [];
+  for (const k of new Set([...Object.keys(ecrite), ...Object.keys(neuve)])) {
+    if (k === "erzeugtAm") continue;
+    const x = JSON.stringify(ecrite[k]), y = JSON.stringify(neuve[k]);
+    if (x !== y) champsEnEcart.push({ clef: k, octetsTablePosee: (x || "").length, octetsRecalcul: (y || "").length });
+  }
+  champsEnEcart.sort((a, b) => (a.clef < b.clef ? -1 : a.clef > b.clef ? 1 : 0));
   // les chiffres qui bougent, nommés un par un : « en retard » sans dire en
   // quoi ne guide aucune reprise
   const champs = [];
@@ -6829,6 +6890,8 @@ export function planEcart(ecrite, neuve) {
     exemplesDisparus: disparus.slice(0, 5),
     exemplesNouveaux: nouveaux.slice(0, 5),
     champsDifferents: champs.sort(),
+    champsEnEcart,
+    champsEnEcartTexte: champsEnEcart.map((c) => c.clef + " (" + c.octetsTablePosee + " octets posés contre " + c.octetsRecalcul + ")").join(" ; "),
     liensEcrits: (ecrite.summe || {}).liens ?? null,
     liensAujourdhui: (neuve.summe || {}).liens ?? null,
   };
@@ -6992,6 +7055,7 @@ export function ancresParVue(racine, karte) {
     if (!/\.jsx$/.test(rel)) continue;
     for (let i = 0; i < d.zeilen.length; i++)
       for (const m of String(d.zeilen[i]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) {
+        if (!istAnkerLiteral(m[1])) continue;   // un morceau d'interpolation n'est pas une ancre
         if (!orte.has(m[1])) orte.set(m[1], { datei: rel, zeile: i + 1 });
         for (const v of karte.ansichtenVon(rel, i + 1)) {
           if (!parVue.has(v)) parVue.set(v, new Set());

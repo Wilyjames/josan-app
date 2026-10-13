@@ -225,6 +225,46 @@ async function wocheLesen(tag, basis = false) {
 }
 
 /** L'Einsatz d'un homme, à un chantier, un jour (et à une heure si elle est dite). */
+// ------------------------------------------------------------
+//  L'INDEX DU PLAN, LU TOLÉRAMMENT, ET POURQUOI IL FALLAIT L'ÊTRE (13.10.2026)
+// ------------------------------------------------------------
+//  150 des 252 rouges d'OUTIL des 28 jours étaient UN SEUL défaut, le mien, et
+//  il empoisonnait la famille la plus importante du Drehbuch : « l'eingabe ne
+//  se construit pas : index.includes is not a function », sur les
+//  `schicht-setzen` de tous les jours à partir du 27.11.
+//
+//  LA CHAÎNE DE CAUSES, mesurée dans l'instantané du 26.11. La clef
+//  `plan:index` y portait un OBJET et non la liste de semaines attendue :
+//  `{ tags: [...], akteur: "VT2609 Einsatzleitung · Marek Wolf", drole:
+//  "einsatzleiter", rolle: ..., schreibRechte: ... }`. Ces quatre derniers
+//  champs sont les MIENS : c'est `mitSitzung` qui les ajoute. Les gestes de
+//  contrôle de `planungRepository.writeIndex` portent une eingabe
+//  `{ tags: [...] }`, exactement le nom du paramètre de `writeIndex(tags)`,
+//  mais la porte passe par `mitWache` et ma lecture de signature déclinait :
+//  le geste tombait donc dans le passage par OBJET, qui a écrit
+//  `{ tags, akteur, … }` à la place de la liste. Mon banc a donc corrompu le
+//  monde de tous les jours suivants, puis a buté sur sa propre corruption.
+//
+//  DEUX CORRECTIFS, et le second est celui qui compte. Les trois portes
+//  positionnelles du plan ont leur adaptateur (ci-dessous), donc l'index ne
+//  se corrompt plus. Et cette lecture-ci est TOLÉRANTE : elle accepte la liste
+//  comme l'objet `{ tags }`, parce qu'un lecteur qui tombe sur la forme qu'il
+//  n'attendait pas doit le dire, pas s'écrouler.
+//
+//  LE DÉFAUT DE L'APP, CONSIGNÉ ET NON CORRIGÉ : `writeIndex`
+//  (src/data/repositories/planung.js:124) écrit dans `plan:index` ce qu'on lui
+//  donne, sans regarder si c'est une liste de semaines. Un seul appelant fautif
+//  empoisonne donc tous les lecteurs du plan. Même famille à la ligne 652,
+//  `praesenzSetzen`, qui bâtit sa clef par concaténation : l'instantané porte
+//  « plan:praesenz:[object Object] », une clef née d'un objet passé où un jour
+//  était attendu.
+async function planIndexLesen() {
+  const brut = await planungRepository.listWeeks();
+  if (Array.isArray(brut)) return brut;
+  if (brut && typeof brut === "object" && Array.isArray(brut.tags)) return brut.tags;
+  return [];
+}
+
 export async function einsatzFinden({ maId, baustelle, datum, schicht = null }) {
   const ma = maVon(maId);
   // Un id absent se NOMME comme absent : « undefined » imprimé tel quel a
@@ -456,7 +496,7 @@ async function schichtSetzen(eingabe, ctx) {
   const frisch = wochenBauen([s]);
   const tag = frisch.index[0];
   const neu = frisch.wochen.get(tag);
-  const index = (await planungRepository.listWeeks()) || [];
+  const index = await planIndexLesen();
   const bName = baustelleName(s.baustelle);
   const d = (D(datum).getDay() + 6) % 7;
   // UNE SEMAINE NEUVE NAÎT COMME À L'ÉCRAN : `addWeek` (src/legacy/App.jsx:2561)
@@ -1054,6 +1094,34 @@ export const AUFRUFER = {
       abgleich: eingabe.abgleich || null, planNetto: eingabe.planNetto ?? null,
       akteur: ctx.akteur.name, rolle: ctx.akteur.drole, kanal: eingabe.kanal || "einsatzleiter" }],
       objekt: { sid: r.e.id, person: ma.name } };
+  },
+
+  // LES TROIS PORTES POSITIONNELLES DU PLAN (13.10.2026). `writeIndex(tags)`,
+  // `praesenzSetzen(tag, kasten)` et `praesenzVerlassen(tag)` prennent leurs
+  // arguments UN PAR UN (src/data/repositories/planung.js:124, :931, :967) et
+  // passent par `mitWache`, donc ma lecture de signature déclinait et le geste
+  // tombait dans le passage par OBJET. Conséquence mesurée : `plan:index` a
+  // reçu `{ tags, akteur, drole, rolle, schreibRechte }` au lieu de la liste
+  // des semaines, mon banc a corrompu le monde de tous les jours suivants, et
+  // 150 gestes `schicht-setzen` ont buté sur cette corruption.
+  "planungRepository.writeIndex": async (eingabe) => {
+    const tags = Array.isArray(eingabe.tags) ? eingabe.tags
+      : Array.isArray(eingabe.wochen) ? eingabe.wochen : null;
+    // Le geste qui ne nomme PAS la liste ne dit pas quel index écrire : c'est
+    // à lui qu'elle manque, et l'inventer écrirait un plan que personne n'a
+    // demandé. On garde l'index tel qu'il est et on le dit.
+    if (!tags) return { unspielbar: `le geste ne nomme pas la liste des semaines (attendu « tags »), et l'index du plan ne s'invente pas : ${Object.keys(eingabe).join(", ") || "aucun champ"}` };
+    return { args: [tags], objekt: { wochen: tags.length } };
+  },
+  "planungRepository.praesenzSetzen": async (eingabe, ctx) => {
+    const tag = eingabe.tag || eingabe.woche || wocheVon(ctx.tag);
+    if (typeof tag !== "string") return { unspielbar: "le geste ne nomme pas la semaine par son libellé (« 23.11-29.11.26 »)" };
+    return { args: [tag, eingabe.kasten ?? ""], objekt: { tag, kasten: eingabe.kasten ?? "" } };
+  },
+  "planungRepository.praesenzVerlassen": async (eingabe, ctx) => {
+    const tag = eingabe.tag || eingabe.woche || wocheVon(ctx.tag);
+    if (typeof tag !== "string") return { unspielbar: "le geste ne nomme pas la semaine par son libellé (« 23.11-29.11.26 »)" };
+    return { args: [tag], objekt: { tag } };
   },
 
   "sonstigeAntraegeRepository.antragStellen": async (eingabe, ctx) => {

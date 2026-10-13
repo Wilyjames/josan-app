@@ -1,35 +1,31 @@
 {
   "tag": "2026-12-13",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-13T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-12.json",
   "banc": {
-    "gesamt": 72,
-    "spielbar": 72,
+    "gesamt": 74,
+    "spielbar": 74,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 58,
+    "spielbar": 73,
     "ausgeschlossen": 1,
-    "fehlerhaft": 13,
-    "ursachen": {
-      "essai interdit sans ancre": 13,
-      "basis fautif": 13,
-      "WRONG ACTOR sans basis": 13
-    }
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
-  "gespielt": 72,
+  "gespielt": 74,
   "summe": {
     "MONDE": 26,
     "FAIL": 11,
-    "PASS": 34,
+    "PASS": 36,
     "NICHT_SPIELBAR": 1
   },
   "dauer": {
-    "aufbau_ms": 361,
-    "gesten_ms": 24784,
-    "gesamt_ms": 25145
+    "aufbau_ms": 468,
+    "gesten_ms": 28370,
+    "gesamt_ms": 28839
   },
   "klassen": {
     "MONDE": 26,
@@ -56,14 +52,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "71 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
+      "zitat": "76 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "71 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
+      "zitat": "76 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-13|gf|digest|KW01-2027#woche3",
@@ -196,7 +192,7 @@
       "tor": "rueckRepository.erinnern",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (461 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))"
+      "zitat": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (475 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))"
     },
     {
       "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
@@ -301,7 +297,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "462 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 462 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+      "zitat": "476 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 476 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
     }
   ],
   "injouables": {
@@ -315,6 +311,6 @@
     "C": 0,
     "I": 0,
     "M": 26,
-    "OFFEN": 35
+    "OFFEN": 37
   }
 }

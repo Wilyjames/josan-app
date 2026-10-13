@@ -294,7 +294,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -331,8 +331,8 @@
      "quelle": "src/modules/abschluss/repository.js:204",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "novembre est clos une seule fois, par la première écriture (Sabine Krug, non forcé) ; la seconde, rejouée sur l'état frais après la collision, voit le mois déjà clos"
     }
@@ -629,7 +629,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -664,8 +664,8 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux questions (E01 du premier onglet à Camille Perrin, E02 du second à Oliver Grant) survivent toutes les deux après le rejeu sur l'état frais, la porte accumule, elle ne refuse ni ne fusionne"
     }
@@ -980,7 +980,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -1015,8 +1015,8 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le second onglet remplace l'analyse du premier sans refus (une seule ursache à la fois) et fait retomber vollstaendig à false (une seule ligne, moins de cinq warum)"
     }
@@ -1310,7 +1310,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -1345,8 +1345,8 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux versions (m03 à 48,00 et m08 à 44,40) sont là : la porte relit la liste fraîche avant d'écrire, rien de perdu"
     }
@@ -1758,7 +1758,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -1793,8 +1793,8 @@
      "ergebnis": "ok",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux onglets posent chacun leur décompte ; après la collision et la reprise sur l'état frais, LES DEUX versions survivent dans korrekturen (append-only), c'est la DERNIÈRE rejouée (version la plus haute) qui commande la paie"
     }
@@ -11179,7 +11179,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
-    "quelle": "src/legacy/App.jsx:7527"
+    "quelle": "src/legacy/App.jsx:7534"
    },
    "lesen": [
     {
@@ -11200,7 +11200,7 @@
      "bedeutung": "Kaskade oder Systemtor: das Monatsschloss gehört dem Tor, das sie ruft — dort wird es gefragt, hier wäre es ein zweites Nein auf dieselbe Frage",
      "ergebnis": "refus",
      "motif": "Monat abgeschlossen: keine Änderung mehr möglich.",
-     "quelle": "src/legacy/App.jsx:7527",
+     "quelle": "src/legacy/App.jsx:7534",
      "erwartung": "M3 : après la clôture de novembre (03.12), annuler à l'écran une Schicht du 28.11 est refusé par l'appelante, setDay (verrou monatSperrt) ; la cascade ne part pas et la Fahrgemeinschaft du 28.11 reste Bestätigt"
     }
    ],
@@ -16359,7 +16359,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -16396,8 +16396,8 @@
      "quelle": "src/modules/abschluss/repository.js:307",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le mois est rouvert une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le mois déjà ouvert"
     }
@@ -17097,7 +17097,7 @@
      {
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
-      "quelle": "src/supabase.js:289"
+      "quelle": "src/supabase.js:314"
      },
      {
       "was": "état final",
@@ -17134,8 +17134,8 @@
      "quelle": "src/modules/lohn/repository.js:849",
      "kollision": {
       "motif": "Kollision: {key}",
-      "quelle": "src/supabase.js:289",
-      "reprise": "src/lib/storage.js:1505"
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la version est reprise une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit la version déjà reprise"
     }
