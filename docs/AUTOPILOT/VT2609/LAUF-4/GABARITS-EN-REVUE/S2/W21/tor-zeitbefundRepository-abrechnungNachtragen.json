@@ -1,0 +1,18 @@
+{
+  "familie": "tor-zeitbefundRepository-abrechnungNachtragen",
+  "schirm": "lohnmonat",
+  "braucht": ["person", "minuten", "kategorie", "text", "grund"],
+  "toren": ["zeitbefundRepository.abrechnungNachtragen"],
+  "schritte": [
+    { "klick": "lm-volet-zeit", "nav": true },
+    { "warte": "ze-schirm" },
+    { "waehle": "ze-filter-person", "wert": "$eingabe.person.name" },
+    { "klick": "ze-abr-nachtrag" },
+    { "fuelle": "ze-abr-eingabe-minuten", "wert": "$eingabe.minuten" },
+    { "waehle": "ze-abr-eingabe-kategorie", "wert": "$eingabe.kategorie" },
+    { "fuelle": "ze-abr-eingabe-text", "wert": "$eingabe.text" },
+    { "fuelle": "ze-abr-eingabe-nachtrag-grund", "wert": "$eingabe.grund" },
+    { "klick": "ze-abr-speichern" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:16354 (data-anker=\"lm-volet-zeit\") et :16600 (<Zeiterfassung wochen={zeitWochen} monat={mk} sicht=\"lohn\" .../>) sous view===\"lohnmonat\" (:5843). src/modules/zeitbefund/components/Zeiterfassung.jsx:787-790 (ze-filter-person, value=nom affiché). AbrechnungZelle (:1249+) : bouton data-anker=\"ze-abr-nachtrag\" (:1498-1502, visible si nachtragZeigen = mois clos (zu===true) ET nachtrag.darf, indépendant de l'existence d'un décompte) ouvre le formulaire (:1424) : ze-abr-eingabe-minuten (GeduldigesFeld ankerName, :1432 → data-anker confirmé dans src/components/GeduldigesFeld.jsx:114), ze-abr-eingabe-kategorie (JosanWahl, :1442), ze-abr-eingabe-text (:1451), ze-abr-eingabe-nachtrag-grund (:1459, seulement visible si offen===\"nachtrag\"), ze-abr-speichern (:1482) → speichern() (:1304-1320) appelle nachtrag.onNachtrag(z,{minuten,kategorie,text,grund,beleg}) → nachtragen (:380-391) → zeitbefundRepository.abrechnungNachtragen. Champ Beleg (ze-abr-eingabe-beleg) non rempli : facultatif (eingabe.beleg peut être null), et une référence à un document précis dans la liste ne serait pas interpolable sans deviner (règle 4) — laissé sur \"Ohne Beleg\". braucht ne porte pas 'beleg' (jamais lu par un pas)."
+}

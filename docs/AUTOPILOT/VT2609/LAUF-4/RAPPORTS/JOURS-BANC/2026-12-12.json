@@ -1,36 +1,32 @@
 {
   "tag": "2026-12-12",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-12T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-11.json",
   "banc": {
-    "gesamt": 78,
-    "spielbar": 78,
+    "gesamt": 80,
+    "spielbar": 80,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 63,
+    "spielbar": 79,
     "ausgeschlossen": 1,
-    "fehlerhaft": 14,
-    "ursachen": {
-      "essai interdit sans ancre": 14,
-      "basis fautif": 14,
-      "WRONG ACTOR sans basis": 14
-    }
+    "fehlerhaft": 0,
+    "ursachen": {}
   },
-  "gespielt": 78,
+  "gespielt": 80,
   "summe": {
     "MONDE": 18,
     "FAIL": 22,
-    "PASS": 32,
+    "PASS": 34,
     "NICHT_SPIELBAR": 4,
     "FEHLER": 2
   },
   "dauer": {
-    "aufbau_ms": 357,
-    "gesten_ms": 49035,
-    "gesamt_ms": 49391
+    "aufbau_ms": 441,
+    "gesten_ms": 54728,
+    "gesamt_ms": 55169
   },
   "klassen": {
     "MONDE": 18,
@@ -72,14 +68,14 @@
       "tor": "planungRepository.praesenzSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (470 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : plan_kasten_uebernommen, zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert))"
+      "zitat": "relecture en échec : plan (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (484 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 04.01-10.01.27 » (états vus : plan_kasten_uebernommen, zugriff_verweigert, bericht_erstellt, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert))"
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 2 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 » (états vus : kraftstoff)"
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan ; 7 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 en 2026 » (états vus : kraftstoff, vorschuss-genehmigt)"
     },
     {
       "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
@@ -205,7 +201,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 800,00 €, 750,00 €, 6,00 €, 700,00 €) ; 4 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (montants vus : 8,00 €, 0,00 €, 800,00 €, 750,00 €, 6,00 €, 700,00 €) ; 4 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
     },
     {
       "id": "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
@@ -282,7 +278,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "16 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (états vus : neu, offen)"
+      "zitat": "16 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (aucun montant sur ces lignes)"
     },
     {
       "id": "2026-12-12|fahrgemeinschaft|fg-b08-lesen|B08#stoerung",
@@ -352,14 +348,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "71 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen) ; 53 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 11 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : ungelesen, gelesen)"
+      "zitat": "76 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen) ; 53 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 11 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "495 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 495 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 495 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+      "zitat": "459 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 459 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 459 ligne(s) au journal, aucune ne porte « même journal » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
     }
   ],
   "injouables": {
@@ -373,6 +369,6 @@
     "C": 0,
     "I": 2,
     "M": 18,
-    "OFFEN": 36
+    "OFFEN": 38
   }
 }

@@ -302,7 +302,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la porte relit les Zeiger après la collision et confirme le second : les deux Zeiger sont confirmés, rien de perdu"
     }
@@ -680,7 +680,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le Zeiger est clos une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -1030,7 +1030,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la porte relit les Zeiger après la collision et ajoute le second : deux Zeiger proposés, deux cloches distinctes, rien de perdu"
     }
@@ -1384,7 +1384,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le dossier ne porte qu'une réponse (celle du premier onglet) ; le rejeu du second après la collision trouve antwortAm déjà posé et refuse"
     }
@@ -1730,7 +1730,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "sSeriell rejoue l'écriture du second onglet sur le registre relu : comme la porte ACCUMULE, les deux mesures (M01 du premier onglet, M02 du second) survivent toutes les deux, mais rien n'empêcherait non plus un doublon si les deux onglets proposaient la même mesure"
     }
@@ -2182,7 +2182,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux onglets posent chacun leur Nachtrag ; après la collision et la reprise sur l'état frais, LES DEUX versions survivent (append-only), la DERNIÈRE rejouée commande la paie, le mois reste clos et sa photo ne bouge pas"
     }
@@ -2510,7 +2510,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "les deux onglets marquent la même korrektur comme vue par teamleiter ; après la collision et la reprise sur l'état frais, seule la DERNIÈRE marque (ts, kommentar) reste sous gesehenVon.teamleiter, les deux autres rôles restent inchangés"
     }
@@ -25004,7 +25004,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src\\legacy\\App.jsx:10587 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src\\legacy\\App.jsx:10594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    }
   },
   {
@@ -30581,7 +30581,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le Zeiger reste clos une seule fois avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -30972,7 +30972,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le Zeiger est rouvert une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà ouvert et ne change rien"
     }
@@ -31219,7 +31219,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "la question n'est retirée qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve zurueckgezogenAm déjà posé et refuse"
     }
@@ -31817,7 +31817,7 @@
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:314",
-      "reprise": "src/lib/storage.js:1505"
+      "reprise": "src/lib/storage.js:1515"
      },
      "endzustand": "le premier onglet marque le décompte zurueckgenommen ; le second, rejoué sur l'état frais après la collision, ne retrouve plus de cible non reprise et échoue, le décompte n'est repris qu'une seule fois"
     }

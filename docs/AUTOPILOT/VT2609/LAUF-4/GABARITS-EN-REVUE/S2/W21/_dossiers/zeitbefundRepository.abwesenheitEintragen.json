@@ -1,0 +1,161 @@
+{
+ "tor": "zeitbefundRepository.abwesenheitEintragen",
+ "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abwesenheitEintragen (src/modules/zeitbefund/repository.js:420)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "person": 5,
+  "von": 5,
+  "bis": 5,
+  "art": 5,
+  "grund": 5,
+  "akteur": 5,
+  "rolle": 5,
+  "kanal": 5,
+  "maId": 5,
+  "basis": 2,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Abwesenheiten",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Abwesenheiten",
+  "gf: Abwesenheiten"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "person": {
+    "name": "Emre Kaya"
+   },
+   "von": "2026-12-01",
+   "bis": "2026-12-03",
+   "art": "krank",
+   "grund": "Krankmeldung telefonisch erfasst, AU wird nachgereicht",
+   "akteur": "Marek Wolf",
+   "rolle": "einsatzleiter",
+   "kanal": "einsatzleiter",
+   "maId": "m02"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une absence déjà décidée ou saisie au téléphone (Urlaub/Krank), enregistrée sur une période dans state:antraege (quelle: \"buero\") (zeitbefundRepository.abwesenheitEintragen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "person",
+    "von",
+    "bis",
+    "art",
+    "grund",
+    "akteur",
+    "rolle",
+    "kanal",
+    "maId"
+   ],
+   "rezeptAnker": [
+    "ze-abwesenheit"
+   ]
+  },
+  {
+   "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "person",
+    "von",
+    "bis",
+    "art",
+    "grund",
+    "akteur",
+    "rolle",
+    "kanal",
+    "maId",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abwesenheit"
+   ]
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "person",
+    "von",
+    "bis",
+    "art",
+    "grund",
+    "akteur",
+    "rolle",
+    "kanal",
+    "maId",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "ze-abwesenheit"
+   ]
+  },
+  {
+   "id": "2026-12-03|einsatzleiter|monat-zu|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "person",
+    "von",
+    "bis",
+    "art",
+    "grund",
+    "akteur",
+    "rolle",
+    "kanal",
+    "maId"
+   ],
+   "rezeptAnker": [
+    "ze-abwesenheit"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abwesenheitEintragen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "person",
+    "von",
+    "bis",
+    "art",
+    "grund",
+    "akteur",
+    "rolle",
+    "kanal",
+    "maId",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abwesenheit"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

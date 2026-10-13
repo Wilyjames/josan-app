@@ -22,7 +22,7 @@
     "C": 0,
     "I": 0,
     "M": 26,
-    "OFFEN": 35
+    "OFFEN": 37
   },
   "offen": 37,
   "ohneGeste": [],
@@ -131,11 +131,11 @@
       "id": "2026-12-13|gf|lage-kompass|KW01-2027#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 71 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 76 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "71 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
+        "motif": "76 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -169,11 +169,11 @@
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 71 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 76 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "71 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 71 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
+        "motif": "76 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 76 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -1107,6 +1107,23 @@
       "fehlt": "ecran"
     },
     {
+      "id": "2026-12-13|k10-unterkunft-nichtgetragen-ue-r2#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
       "id": "2026-12-13|k10-statistiker-lage#deckung",
       "klasse": null,
       "stand": "OFFEN",
@@ -1193,6 +1210,23 @@
     },
     {
       "id": "2026-12-13|k10-material-tache-material-monat-dokumentation#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-13|k10-qm-nichtgetragen-qmfreigaberepository-freigabeerteilen#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -1532,11 +1566,11 @@
       "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (461 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (475 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (461 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))"
+        "motif": "relecture en échec : ma:chat (3 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; unbest (la semaine 07.12-13.12.26 n'existe pas au plan) ; verlauf (475 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt))"
       },
       "ecran": null,
       "orakel": {
@@ -2141,11 +2175,11 @@
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 462 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 462 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
+      "motif": "le monde ne porte pas l'objet du geste : 476 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 476 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "462 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 462 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
+        "motif": "476 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt) ; 476 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, bericht_erstellt)"
       },
       "ecran": null,
       "orakel": {

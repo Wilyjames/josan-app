@@ -164,7 +164,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // null pour les 42 écrans » ; ce motif est PÉRIMÉ (p5.mjs ouvre par la table de
     // l'app, src/diagnose/schirme-nach-abbildung.json, et les 60 y ont une porte).
     // Rouverts, ils sont jouables, et le compte monte d'exactement soixante.
-    expect(r.spielbar).toBe(3001); // 13.10 train 8 : K9 requalifie les retenus P5, +250 au même recompte que joubar
+    expect(r.spielbar).toBe(3183); // 13.10 train 11 : K16 (ancres posees), K9, CET -- au recompte
     expect(r.nurTrocken).toBe(288); // 13.10 train 8 : les requalifiés de K9 attendent leur recette d'écran — à blanc en attendant
   });
 });

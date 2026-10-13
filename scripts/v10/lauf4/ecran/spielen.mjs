@@ -45,7 +45,7 @@ import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
 } from "./seite.mjs";
-import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt, blindeLast } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
@@ -380,10 +380,36 @@ export class Spieler {
       const v = await voletOeffnen(e.page, leser, { timeoutMs: this.timeoutMs, voletAnker: adr.voletAnker });
       if (!v.ok) { const x = { ...leser, konto, ok: false, ursache: "schicht", grund: v.grund }; gelesen.push(x); erste = erste || x; continue; }
       const volet = adr.volet || null;
+      // À BLANC, ON NE PROUVE QUE LA PRÉSENCE DES ANCRES. Un lecteur d'absence
+      // n'en a pas à prouver : son ancre est justement censée manquer. On
+      // prouve donc son TÉMOIN quand il en nomme un, et sinon on rend non
+      // concluant en le disant, plutôt que d'exiger l'inverse de ce qu'il
+      // demande (sans quoi 362 lectures d'absence rougiraient à blanc).
+      const absence = leser.ohne !== undefined;
       const w = this.trocken
-        ? await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs })
+        ? (absence
+          ? (leser.zeuge
+            ? await lesenPruefen(e.page, { anker: leser.zeuge }, { timeoutMs: this.timeoutMs })
+            : { ok: null, sel: null, grund: "lecture d'absence sans témoin : rien à prouver à blanc" })
+          : await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs }))
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
       const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}) };
+      if (absence) {
+        // LA RAISON EST DÉJÀ NOMMÉE par `ohnePruefen`, et elle dit laquelle
+        // des deux choses a manqué : le témoin, ou l'absence elle-même.
+        x.erwartet = { ohne: leser.ohne, ...(leser.zeuge ? { zeuge: leser.zeuge } : {}) };
+        x.grund = w.grund || null;
+        // `ok: null` est neutre à blanc (il n'y avait rien à prouver) et ROUGE
+        // au jeu réel : on nous a demandé de prouver une absence et le sol
+        // n'était pas là. Un vert sur un écran vide ne prouve rien.
+        if (w.ok === false || (w.ok === null && !this.trocken)) {
+          x.ursache = w.ok === null ? "schicht" : "wert";
+          x.grund = `${leser.anker} : ${w.grund || "absence non prouvée"}`;
+          erste = erste || x;
+        }
+        gelesen.push(x);
+        continue;
+      }
       if (!w.ok) {
         const u = await this.ursache(e.page, { anker: leser.anker });
         x.ursache = this.trocken && u.ursache === "wert" ? "objekt" : u.ursache;
@@ -533,7 +559,26 @@ export class Spieler {
       statut, grund: aktionsFehler ? aktionsFehler.grund : "", ursache: aktionsFehler ? aktionsFehler.ursache : null,
       klasse: aktionsFehler ? (aktionsFehler.klasse || klasseVon(aktionsFehler.ursache)) : null,
       lu, assertions, gelesen, verbot, schreibungen, trace, spieler: konto,
+      ...this.blindErklaeren(g),
     });
+  }
+
+  /**
+   * CE QUE LE GESTE FAIT D'UNE COMMANDE SANS QUESTION, ÉCRIT AU BEWEIS. L'app
+   * déclare par `braucht` nul qu'un clic écrit tout de suite, sans champ ni
+   * « Bestätigen » (befehle.mjs), et rien à l'écran ne distingue ces
+   * commandes de leurs sœurs. Deux cas, et le second est le vrai sujet : un
+   * essai interdit qui vise une telle commande écrit POUR DE BON si l'app le
+   * laisse passer, et il n'y a pas de dialogue à annuler. Le BEWEIS le dit,
+   * pour que la ligne se relise sans rouvrir l'app.
+   */
+  blindErklaeren(g) {
+    const bl = blindeLast(g, this.katalog, rezeptFuerGeste);
+    if (!bl.gespielt.length && !bl.versucht) return {};
+    const sagen = [];
+    for (const b of bl.gespielt) sagen.push(`${b.anker} (« ${b.befehl.id} ») est joué : écriture au premier clic, sans confirmation`);
+    if (bl.versucht) sagen.push(`${bl.versucht.anker} (« ${bl.versucht.befehl.id} ») est VISÉ par un essai interdit : si l'app laisse passer, l'écriture part au premier clic, sans confirmation à annuler`);
+    return { blindeBefehle: { anker: [...bl.gespielt.map((b) => b.anker), ...(bl.versucht ? [bl.versucht.anker] : [])], erklaerung: sagen.join(" ; ") } };
   }
 
   /** Les écritures vues vers la base pendant le geste, tous contextes confondus (méthode et chemin seulement). */

@@ -75,8 +75,21 @@ describe("① le fil : les deux cellules de noms demandent la liste DE LEUR FONC
     // que cette ligne demande. Deux cellules, deux appels, la même fonction.
     const appels = APP.match(/eintraege=\{maEintraegeFuer\(pd\.funktion\)\}/g) || [];
     expect(appels.length, "les deux cellules de noms du Wochenplan").toBe(2);
-    expect(APP).toMatch(/anker="k2-gemeldet"[\s\S]{0,120}maEintraegeFuer\(pd\.funktion\)/);
-    expect(APP).toMatch(/anker="k2-abgerechnet"[\s\S]{0,120}maEintraegeFuer\(pd\.funktion\)/);
+    // 13.10.2026 · K16 : la DISTANCE entre l'ancre et le prop ne prouve rien.
+    //  Ces deux lignes exigeaient `maEintraegeFuer(pd.funktion)` à moins de 120
+    //  caractères de l'ancre. Le jour où ces deux cellules ont reçu l'identité
+    //  qui dit QUELLE cellule elles sont (`kennung`, posée pour les gestes du
+    //  Drehbuch qui ne pouvaient en désigner aucune), la fenêtre a été dépassée
+    //  et le banc a rougi pour une distance, pas pour son sujet. Il lit donc la
+    //  BALISE du composant, d'un `<NamensWahl` à son `/>`, et y cherche le prop.
+    for (const col of ["k2-gemeldet", "k2-abgerechnet"]) {
+      const i = APP.indexOf(`anker="${col}"`);
+      expect(i, `la colonne ${col} a disparu`).toBeGreaterThan(0);
+      const debut = APP.lastIndexOf("<NamensWahl", i);
+      const balise = APP.slice(debut, APP.indexOf("/>", i) + 2);
+      expect(balise, `${col} ne reçoit plus la fonction de SA ligne`)
+        .toContain("eintraege={maEintraegeFuer(pd.funktion)}");
+    }
   });
 
   it("AUCUNE cellule ne reçoit plus la liste aveugle d'avant", () => {

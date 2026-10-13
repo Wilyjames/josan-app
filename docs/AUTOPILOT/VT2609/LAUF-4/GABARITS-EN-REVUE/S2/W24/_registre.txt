@@ -22,8 +22,10 @@
     "note": "braucht=[\"kasten\"] rétabli (CET, K9 a964b4128 : '' n'est plus compté manquant) : le gabarit ouvre maintenant le Kasten visé par $eingabe.kasten via le filtre .fsearch."
   },
   "planungRepository.writeIndex": {
-    "etat": "ecrit",
-    "note": "La variante import-kw49 (datei/woche/zeilen/quelle) n'est pas rejouée fidèlement par ce gabarit (pas de pas d'upload dans schritte.mjs) ; le juge statique ne le détecte pas (sans navigateur ni base, pruefen.mjs:9). Risque métier non structurel : « Zielwoche existiert bereits » (App.jsx:2646) selon la fenêtre déjà chargée — non vérifiable statiquement."
+    "etat": "non",
+    "cause": "iii",
+    "note": "REFUSÉ par CET (relecture du 13.10) : rejoue la variante import-kw49 (datei/woche/zeilen/quelle) comme une « copie de semaine » — une écriture différente de celle que ce geste nomme, ce que j'avais moi-même signalé comme doute avant la pose. Gabarit retiré.",
+    "recette": "pour les variantes « copie de semaine » (tags) seulement : {\"geh\":\"plan\"},{\"klick\":\"button.btn-ghost:has-text(\\\"Woche kopieren → +7 Tage\\\")\"} (App.jsx:10873, 2641-2690, 2259-2266). Pour la variante import-kw49, le chemin réel est l'import Excel/Dispo (App.jsx:2779 ou 2895), sans pas d'upload dans schritte.mjs."
   },
   "planungRepository.praesenzVerlassen": {
     "etat": "ecrit",
