@@ -1278,6 +1278,15 @@ export function fonctionsVon(erg, deps) {
   const expose = hookPorten(erg.q, erg.tore);
   const raus = {};
   for (const z of abdeckung.zeilen) {
+    // UNE LIGNE SANS IDENTIFIANT N'EST PAS UNE FONCTION. Le Seitenabdeckung du
+    // train 8 porte deux lignes dont le `szenario` est la chaîne vide
+    // (src/diagnose/seiten-abdeckung.json:505 et :506, ancres be-r1 et be-r2,
+    // source « schirme-nach-abbildung »). Les prendre fabriquait une entrée de
+    // clef vide, où les deux lignes se fondaient : un lot n'aurait jamais pu
+    // nommer cette fonction, ni la jouer. On les écarte et on les rend dans
+    // `quellen.seitenAbdeckung.lignesSansId`, pour que leur producteur les
+    // voie, puisque ce fichier n'est pas le mien.
+    if (!z.szenario) continue;
     let o = orte.get(z.szenario) || { orte: [], motif: "fonction absente de l'ancrage" };
     if (!o.orte.length) {
       const not = notOrte(erg, z.anker);
@@ -6004,7 +6013,13 @@ export async function liensBerechnen(racine = RACINE) {
       relevé: "scripts/v10/lauf4/liens.mjs",
       code: "src/ (hors __tests__), lu le jour du relevé ; seule source qui crée un lien (clause 546)",
       gateSweep: { datei: "src/diagnose/gate-sweep.json", portesEcriture: Object.keys(erg.portes).length, decoupage: "balayen et korpusVon de scripts/v10/gardes/gate-sweep.mjs" },
-      seitenAbdeckung: { datei: "src/diagnose/seiten-abdeckung.json", fonctions: fl.length, usage: "colonnes upstream et downstream confrontées aux modules des liens (indice, jamais source)" },
+      seitenAbdeckung: {
+        datei: "src/diagnose/seiten-abdeckung.json",
+        lignes: ((abd0) => abd0.length)(abdeckungZeilen(RACINE)),
+        fonctions: fl.length,
+        lignesSansId: lignesSansId(RACINE),
+        usage: "colonnes upstream et downstream confrontées aux modules des liens (indice, jamais source) ; une ligne sans `szenario` n'est pas une fonction et n'entre pas dans `fonctions`, elle est rendue dans `lignesSansId` pour son producteur",
+      },
       documents: { ...dok.zaehler, cartes: ["docs/TEST-ULTIME/DATA-LINEAGE.md", "docs/TEST-ULTIME/IMPACT-GRAPH.md", "docs/TEST-ULTIME/EVENT-EFFECT.md"] },
       rpcTabellen: Object.fromEntries([...new Set((sk.aufrufe || []).filter((a) => a.art === "rpc").map((a) => a.name))].sort()
         .map((fn) => [fn, (({ schreibt, liest }) => ({ schreibt, liest }))(server.tabellenVonRpc(fn))])),
@@ -6497,6 +6512,25 @@ export function setzerBereich(racine, name) {
     if (raus.length > 3) return [];
   }
   return raus;
+}
+
+/** Les lignes du Seitenabdeckung, et celles qui n'ont pas d'identifiant. Une
+ *  ligne sans `szenario` ne nomme aucune fonction : personne ne peut la jouer
+ *  ni la citer dans un geste. Elles sont rendues avec leur ligne de fichier,
+ *  pour leur producteur. */
+export function abdeckungZeilen(racine = RACINE) {
+  try { return JSON.parse(readFileSync(join(racine, "src", "diagnose", "seiten-abdeckung.json"), "utf8")).zeilen || []; }
+  catch { return []; }
+}
+
+export function lignesSansId(racine = RACINE) {
+  const rel = "src/diagnose/seiten-abdeckung.json";
+  let texte = [];
+  try { texte = readFileSync(join(racine, rel), "utf8").split("\n"); } catch { /* illisible : on rend la forme sans la ligne */ }
+  return abdeckungZeilen(racine).filter((z) => !z.szenario).map((z) => {
+    const i = texte.findIndex((l) => z.anker && l.includes('"anker":"' + z.anker + '"'));
+    return { ...(i >= 0 ? { lieu: rel + ":" + (i + 1) } : { lieu: rel }), anker: z.anker || null, profil: z.profil || null, quelle: z.quelle || null, schirm: z.schirm || null };
+  });
 }
 
 /** Une ancre littérale, et non un morceau d'interpolation. Le Tutorial écrit
