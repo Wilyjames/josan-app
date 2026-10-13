@@ -492,6 +492,20 @@ de socle nommée `lot10-socle`. Une table de fusion balaie TOUTES les branches,
 même si c'est plus lent. Même famille que le relevé dont les filtres excluaient
 le SQL : un motif ne dit jamais ce qu'il a écarté.
 
+**ET LA SYMÉTRIQUE, QUI COÛTE PLUS CHER QUE LA PREMIÈRE PARCE QU'ELLE FAIT DÉFAIRE
+DU TRAVAIL JUSTE : QUAND UNE FENÊTRE VOUS DIT « TA CORRECTION N'EST PAS POSÉE »,
+REDATER AVANT DE CORRIGER QUOI QUE CE SOIT.** Une fenêtre voisine l'a subie TROIS
+FOIS le 13.10 : trois fois sa correction était posée et c'était le relevé de
+l'accusateur qui était vieux. Et la même fenêtre avait elle-même annoncé « pas
+encore fondu » sur un `origin/v2-socle` vieux de plusieurs trains, ses deux
+commits étant déjà au socle : `origin/v2-socle` est une référence LOCALE qui ne
+bouge qu'au `fetch`, quand le dépôt bouge dès qu'une des trente fenêtres pousse.
+D'où la forme obligatoire des deux côtés : **refetcher, et CITER LE HASH MESURÉ
+DANS L'ANNONCE**. Sans le hash, l'annonce n'est pas vérifiable et le destinataire
+ne peut pas voir qu'elle est périmée. La version active de cette règle, payée le
+même jour dans l'autre sens : annoncer à un lot que sa prémisse était fausse avec
+une mesure prise CHEZ SOI, voir « une règle d'instrument appartient à une tête ».
+
 Un relevé se fait contre un SHA ÉPINGLÉ, nommé en tête du relevé. Le dépôt est
 partagé entre tous les worktrees : `origin/v2-socle` bouge dès qu'une autre
 fenêtre fetche, sans qu'on ait rien fait, et deux lignes d'une même table
