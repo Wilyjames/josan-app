@@ -61,10 +61,22 @@ export const WACHE_QUELLE = "src/lib/torwache.js:80";
 export const wacheMotif = (drole, label) =>
   `Keine Berechtigung: Rolle „${ROLLEN.DROLE_LABEL[drole] || drole}“ darf im Bereich „${label}“ nicht schreiben`;
 
-/** La collision du magasin et sa reprise sur l'état frais. */
+/** La collision du magasin et sa reprise sur l'état frais.
+ *
+ *  13.10.2026, K7 — UN GABARIT RECOPIE N'EST PAS UNE PHRASE. Ce motif portait
+ *  « Kollision: {key} », le gabarit de la source copié tel quel. La source
+ *  écrit `new Error("Kollision: " + k)` où `k` est LA CLEF du magasin
+ *  (src/supabase.js:289) : l'accolade n'est donc jamais interpolée, et un
+ *  attendu qui la porte ne peut être satisfait quoi que fasse la porte.
+ *  Mesure du garde de jugeabilité : 472 des 646 lignes à accolade de ce lot
+ *  sont celle-ci. La clef se lit maintenant dans la source, porte par porte
+ *  (basis-tabelle.mjs), et quand elle ne se lit pas on NE MET PAS d'attendu :
+ *  on dit la lacune. */
+export const KOLLISION_QUELLE = "src/supabase.js:289";
+export const KOLLISION_REPRISE = "src/lib/storage.js:1505"; // mitWiederholung : la mutation entière est rejouée sur l'état relu
+export const kollisionMotif = (clef) => (clef ? `Kollision: ${clef}` : null);
 export const KOLLISION = Object.freeze({
-  motif: "Kollision: {key}", quelle: "src/supabase.js:289",
-  reprise: "src/lib/storage.js:1505", // mitWiederholung : la mutation entière est rejouée sur l'état relu
+  quelle: KOLLISION_QUELLE, reprise: KOLLISION_REPRISE,
 });
 
 /** Le geste de la Rechte-Matrix (Stammdaten › Schreibrechte › cocher/décocher une case). */
@@ -567,14 +579,26 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     if (K["STALE VERSION/CAS"].stand === "gruen") {
       const B = bereichDer(f);
       const zweiter = a === "mitarbeiter" ? a : ((B && B.standard.find((p) => p !== a && p !== "master")) || a);
-      const c = f.cas;
+      // La clef du magasin que la porte écrit, lue dans la source : c'est elle
+      // que la phrase de collision nomme, et la fiche n'en porte que le
+      // gabarit. Sans clef lisible, pas de phrase : on dit la lacune.
+      const kb = basisFuer(t.porte, { datei: t.datei });
+      const kClef = kb.basis ? String(kb.basis.filter[Object.keys(kb.basis.filter)[0]]).replace(/^eq\./, "") : null;
+      const kMotif = kollisionMotif(kClef);
+      const istGabarit = (m) => /^Kollision:\s*\{key\}$/.test(String(m || ""));
+      const c = istGabarit(f.cas && f.cas.motif) ? { ...f.cas, motif: kMotif } : f.cas;
       const erw = c.ergebnis === "refus" ? refus(c, `${t.porte}#STALE`) : { ergebnis: "ok" };
-      erw.werte = [{ was: "collision du magasin", wert: KOLLISION.motif, quelle: KOLLISION.quelle }, { was: "état final", wert: glatt(c.endzustand) }];
+      erw.werte = [
+        kMotif
+          ? { was: "collision du magasin", wert: kMotif, quelle: KOLLISION.quelle, clefQuelle: kb.basis.quelle }
+          : { was: "collision du magasin", wert: "la phrase nomme la clef du magasin que la porte écrit ; cette clef ne se lit pas sans ambiguïté dans la source", quelle: KOLLISION.quelle, lacune: kb.grund },
+        { was: "état final", wert: glatt(c.endzustand) },
+      ];
       ablage(eigenTag, ph, geste({
         tag: eigenTag, profil: zweiter, k: zweiter === "mitarbeiter" ? ak : undefined, familie: "veraltet", t, tor: t.porte,
         eingabe: { ...mitAkteur(c.zweite, a, zweiter), _zweitesOnglet: { gelesenVor: pass.id } }, erwartet: erw,
         lesen: [objektLesen(f, a), objektLesen(f, zweiter)],
-        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: KOLLISION, endzustand: glatt(c.endzustand) })],
+        pruefungen: [pruefung(t, "STALE VERSION/CAS", { ergebnis: erw.ergebnis, ...(c.ergebnis === "refus" ? motifVon(c) : {}), kollision: { ...KOLLISION, ...(kMotif ? { motif: kMotif, clefQuelle: kb.basis.quelle } : { lacune: kb.grund }) }, endzustand: glatt(c.endzustand) })],
         nach: [pass.id],
         text: `${NAMEN[zweiter] || zweiter}, second onglet ouvert avant le passage, écrit ${t.porte} depuis sa lecture périmée : collision, reprise sur l'état frais`,
         extra: { funktion: f.funktion },
