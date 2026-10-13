@@ -6556,7 +6556,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -6649,7 +6649,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -6757,7 +6757,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -9031,7 +9031,7 @@
     "anker": [
      "fg.vorschlaege"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\fahrgemeinschaft\\components\\FgVorschlaege.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
    }
   },
   {
@@ -9118,7 +9118,7 @@
     "anker": [
      "fg.vorschlaege"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\fahrgemeinschaft\\components\\FgVorschlaege.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
    },
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle"
@@ -9219,7 +9219,7 @@
     "anker": [
      "fg.vorschlaege"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\fahrgemeinschaft\\components\\FgVorschlaege.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:216 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftenRepository.aktualitaetPruefen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Vorschläge (ouverture du jour) »"
    },
    "nach": [
     "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.aktualitaetPruefen#kontrolle"
@@ -11581,7 +11581,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\koordination\\components\\BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -11658,7 +11658,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\koordination\\components\\BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -11750,7 +11750,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\koordination\\components\\BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -11906,7 +11906,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\koordination\\components\\BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -11983,7 +11983,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\koordination\\components\\BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -12075,7 +12075,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\koordination\\components\\BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -16989,7 +16989,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    }
   },
   {
@@ -17129,7 +17129,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-26|lnb|ohne-g0|lnDossierRepository.phaseSetzen#kontrolle"
@@ -17207,7 +17207,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle"
@@ -17297,7 +17297,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle"
@@ -20207,7 +20207,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:1197 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1197 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -20286,7 +20286,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:1197 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1197 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -20384,7 +20384,7 @@
     "anker": [
      "lohn-freigeben"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:1197 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1197 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigeben : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigeben",
@@ -21290,7 +21290,7 @@
     "anker": [
      "sakra-mappe-material-nicht-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src\\components\\SakraMappe.jsx:465 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.nichtErhaltenMelden : ansicht « ma », chemin « Mitarbeiter-App › Heute › Sakra-Mappe › Material › Nicht erhalten »"
+    "quelle": "ancre relevée dans le code : src/components/SakraMappe.jsx:465 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.nichtErhaltenMelden : ansicht « ma », chemin « Mitarbeiter-App › Heute › Sakra-Mappe › Material › Nicht erhalten »"
    }
   },
   {
@@ -21371,7 +21371,7 @@
     "anker": [
      "sakra-mappe-material-nicht-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src\\components\\SakraMappe.jsx:465 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.nichtErhaltenMelden : ansicht « ma », chemin « Mitarbeiter-App › Heute › Sakra-Mappe › Material › Nicht erhalten »"
+    "quelle": "ancre relevée dans le code : src/components/SakraMappe.jsx:465 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.nichtErhaltenMelden : ansicht « ma », chemin « Mitarbeiter-App › Heute › Sakra-Mappe › Material › Nicht erhalten »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
@@ -21467,7 +21467,7 @@
     "anker": [
      "sakra-mappe-material-nicht-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src\\components\\SakraMappe.jsx:465 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.nichtErhaltenMelden : ansicht « ma », chemin « Mitarbeiter-App › Heute › Sakra-Mappe › Material › Nicht erhalten »"
+    "quelle": "ancre relevée dans le code : src/components/SakraMappe.jsx:465 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.nichtErhaltenMelden : ansicht « ma », chemin « Mitarbeiter-App › Heute › Sakra-Mappe › Material › Nicht erhalten »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|materialRepository.nichtErhaltenMelden#kontrolle"
@@ -23339,7 +23339,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    }
   },
   {
@@ -23416,7 +23416,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle"
@@ -23511,7 +23511,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.erinnern : ansicht « aucune », chemin « Glocke (en-tête) › ⏰ Erinnerung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle"
@@ -23662,7 +23662,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    }
   },
   {
@@ -23737,7 +23737,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.markAlleGelesen#kontrolle"
@@ -23826,7 +23826,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.markAlleGelesen : ansicht « aucune », chemin « Glocke (en-tête) › Alle als gelesen markieren »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.markAlleGelesen#kontrolle"
@@ -25525,7 +25525,7 @@
     "anker": [
      "bilanz.tor"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
    },
    "funktion": [
     "U|bilanz|bilanz-r1"
@@ -25610,7 +25610,7 @@
     "anker": [
      "bilanz.tor"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
    },
    "funktion": [
     "U|bilanz|bilanz-r1"
@@ -25714,7 +25714,7 @@
     "anker": [
      "bilanz.tor"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
    },
    "funktion": [
     "U|bilanz|bilanz-r1"
@@ -25801,7 +25801,7 @@
     "anker": [
      "bilanz.tor"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
    },
    "funktion": [
     "U|bilanz|bilanz-r1"
@@ -31883,7 +31883,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -31967,7 +31967,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -32074,7 +32074,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -32233,7 +32233,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1024 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1024 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -32315,7 +32315,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1024 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1024 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -32420,7 +32420,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1024 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1024 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -32580,7 +32580,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    }
   },
   {
@@ -32661,7 +32661,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
@@ -32765,7 +32765,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.melden : ansicht « ma », chemin « Mappe (App Mitarbeiter) › Zeiterfassung, mein Team »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle"
@@ -32846,7 +32846,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -32988,7 +32988,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|ohne-g0|zeitbefundRepository.qualifizieren#kontrolle"
@@ -33070,7 +33070,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -33172,7 +33172,7 @@
     "anker": [
      "ze-praesenz-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1081 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -33506,7 +33506,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "abwesenheit",
@@ -33643,7 +33643,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "abwesenheit",
@@ -33695,7 +33695,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "anschlaege",
@@ -33980,7 +33980,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "anschlaege",
@@ -34034,7 +34034,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "buero",
@@ -34965,7 +34965,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "buero",
@@ -35099,7 +35099,7 @@
     "anker": [
      "bilanz.tor"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
    },
    "funktion": [
     "U|bilanz|bilanz-r1"
@@ -35269,7 +35269,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "entscheidung_vorschlag",
@@ -35489,7 +35489,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "entscheidung_vorschlag",
@@ -35542,7 +35542,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "lohn_export",
@@ -35665,7 +35665,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -35687,7 +35687,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "lohn_export",
@@ -35739,7 +35739,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "sakra",
@@ -36029,7 +36029,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:18012 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "sakra",
@@ -37984,7 +37984,7 @@
     "anker": [
      "kasten.person-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src\\legacy\\App.jsx:10594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
+    "quelle": "ancre relevée dans le code : src/legacy/App.jsx:10594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bestaetigungRepository.zeileEntfernt : ansicht « plan », chemin « Wochenplan › Kasten › Personenzeile löschen (🗑) »"
    },
    "nach": [
     "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle"
@@ -42482,7 +42482,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    }
   },
   {
@@ -42626,7 +42626,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle",
@@ -42704,7 +42704,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle"
@@ -42797,7 +42797,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle"
@@ -45341,7 +45341,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -45512,7 +45512,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -45594,7 +45594,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -45692,7 +45692,7 @@
     "anker": [
      "lohn-freigabe-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:1204 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnRepository.freigabeZuruecknehmen : ansicht « lohnauto », chemin « Lohn (automatisch) › Lohn-Monat »"
    },
    "funktion": [
     "BE|lohn|lohn-freigabe-zurueck",
@@ -48515,7 +48515,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    }
   },
   {
@@ -48679,7 +48679,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|ohne-grund|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle"
@@ -48757,7 +48757,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle"
@@ -48851,7 +48851,7 @@
     "anker": [
      "schale-glocke-panel"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\notifications\\components\\NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/notifications/components/NotificationBell.jsx:279 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.letzteLesemarkierungZuruecknehmen : ansicht « aucune », chemin « Glocke (en-tête) › Alle-gelesen zurücknehmen »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle"
@@ -53262,7 +53262,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -53423,7 +53423,7 @@
     "anker": [
      "ze-ruecknahme"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.qualifizierungZuruecknehmen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.qualifizieren#kontrolle"
@@ -58707,7 +58707,7 @@
     "anker": [
      "lohn-export-datev"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\lohn\\components\\LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
+    "quelle": "ancre relevée dans le code : src/modules/lohn/components/LohnBereich.jsx:963 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lohnExportRepository.hinterlegen : ansicht « lohnmonat », chemin « Lohn-Monat › Export DATEV »"
    },
    "funktion": [
     "BE|lohn|lohn-export-datev",
@@ -59762,7 +59762,7 @@
     "anker": [
      "lnd-phase-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:519 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseSetzen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase setzen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseSetzen#kontrolle"
@@ -60463,7 +60463,7 @@
     "anker": [
      "bilanz.tor"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\smart\\components\\BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
+    "quelle": "ancre relevée dans le code : src/modules/smart/components/BilanzWoche.jsx:38 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche bilanzRepository.wochenbildVormerken : ansicht « lage », chemin « Lage › Was hat Josan verhindert? (photo de la semaine à la première ouverture) »"
    },
    "funktion": [
     "U|bilanz|bilanz-r1"
@@ -61032,7 +61032,7 @@
     "anker": [
      "ze-durch-wahl"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.durchfuehrungSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.durchfuehrungSetzen#kontrolle"
@@ -61110,7 +61110,7 @@
     "anker": [
      "ze-ist-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\zeitbefund\\components\\Zeiterfassung.jsx:1024 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1024 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.istSetzen : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|einsatzleiter|passage|zeitbefundRepository.istSetzen#kontrolle"
@@ -61470,7 +61470,7 @@
     "anker": [
      "lnd-phase-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\ln\\components\\LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnDossier.jsx:522 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnDossierRepository.phaseZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › LN-Dossier › Phase zurücknehmen »"
    },
    "nach": [
     "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle"
@@ -62258,7 +62258,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\koordination\\components\\BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtAlsGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
@@ -62326,7 +62326,7 @@
     "anker": [
      "bericht-leser"
     ],
-    "quelle": "ancre relevée dans le code : src\\modules\\koordination\\components\\BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
+    "quelle": "ancre relevée dans le code : src/modules/koordination/components/BerichtLeser.jsx:183 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.berichtGelesen : ansicht « koord », chemin « Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli) »"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-berichte-lesen",
