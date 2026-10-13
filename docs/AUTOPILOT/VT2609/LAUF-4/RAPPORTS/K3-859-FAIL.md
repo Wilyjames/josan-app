@@ -47,19 +47,25 @@ Par stand du registre : `gruen` 459, sans stand 400.
 
 Par famille de cause, lue dans le motif que le BANC a écrit :
 
-| Famille | Nombre | Instrument qui la tranche |
-|---|---|---|
-| une autre garde a mordu d'abord | 311 | l'ordre des gardes, chez le décideur d'ordre |
-| objet absent | 189 | le montage du geste, chez le lot qui tient le corpus |
-| témoin manquant | 100 | une lecture du journal et de la cloche |
-| double appel et idempotence | 71 | une lecture du compteur d'effets |
-| à nommer à la main | 54 | une lecture à la main, et 51 d'entre elles sont 5 gestes (section 4 bis) |
-| refus attendu, « ok » obtenu | 46 | la contre épreuve de la section 3 |
-| le verrou du mois jamais atteint, l'entrée refuse d'abord | 37 | aucun instrument neuf, voir section 4 bis |
-| relecture d'écran en échec | 22 | l'écran nommé par l'ancre |
-| le bon acteur n'est pas le bon | 14 | aucun instrument neuf, voir section 4 bis |
-| le retour ne rend pas l'état d'avant | 11 | le diff que la ligne porte déjà |
-| le témoin a parlé quand il ne devait pas | 4 | une lecture du journal et de la cloche |
+| Famille | Sur le motif de la PREUVE | Sur le motif du REGISTRE | Instrument qui la tranche |
+|---|---|---|---|
+| une autre garde a mordu d'abord | 296 | 311 | l'ordre des gardes, chez le décideur d'ordre |
+| objet absent | 188 | 189 | le montage du geste, chez le lot qui tient le corpus |
+| témoin manquant | 99 | 100 | une lecture du journal et de la cloche |
+| à nommer à la main | 74 | 54 | une lecture à la main, voir section 4 bis |
+| double appel et idempotence | 69 | 71 | une lecture du compteur d'effets |
+| refus attendu, « ok » obtenu | 46 | 46 | la contre épreuve de la section 3 |
+| le verrou du mois jamais atteint, l'entrée refuse d'abord | 36 | 37 | aucun instrument neuf, voir section 4 bis |
+| relecture d'écran en échec | 22 | 22 | l'écran nommé par l'ancre |
+| le bon acteur n'est pas le bon | 14 | 14 | aucun instrument neuf, voir section 4 bis |
+| le retour ne rend pas l'état d'avant | 11 | 11 | le diff que la ligne porte déjà |
+| le témoin a parlé quand il ne devait pas | 4 | 4 | une lecture du journal et de la cloche |
+
+**DEUX COLONNES, ET C'EST LA SECONDE QUI ÉTAIT PUBLIÉE CE MATIN.** La section 4 ter dit pourquoi :
+le registre et les preuves du dépôt sont de DEUX GÉNÉRATIONS, et classer sur le motif du registre
+range 20 lignes d'après un symptôme périmé. Les chiffres qui comptent sont ceux de la colonne
+« preuve ». La famille « refus attendu, « ok » obtenu » vaut 46 dans les deux, donc la correction de
+la section 3 ne dépend pas de ce choix.
 
 Les cinq dernières ont été ajoutées au second passage (section 4 bis) ; les six premières sont celles
 du premier. **Et les 859 lignes portent 730 gestes distincts** : une ligne est une case porte plus
@@ -252,6 +258,64 @@ Un recoupement utile : `datencenterRepository.bearbStatusSetzen` est l'une des d
 rapport des 55 droits avait signalées comme ABSENTES de `FAKTEN` dans l'instrument de K4. La même
 porte revient ici par un autre chemin.
 
+## 4 ter. LE REGISTRE ET LES PREUVES SONT DE DEUX GÉNÉRATIONS
+
+Trouvé en vérifiant une anomalie mineure, et c'est le fait qui encadre tous les autres.
+
+Le registre range chaque ligne avec un pointeur `datei:zeile` vers la preuve du banc et une copie du
+motif de cette preuve. Le POINTEUR EST JUSTE, et c'est mesuré et non supposé : sur les 859 lignes,
+l'`id` de la ligne pointée est exactement le geste que le registre nomme, 859 sur 859, zéro
+désalignement. Ce n'était pas acquis, et la vérification valait d'être faite avant toute autre.
+
+Mais le CONTENU de ces lignes a changé depuis que le registre a été bâti. Mesuré ligne par ligne, en
+comparant le motif que le registre a copié à celui que la preuve porte aujourd'hui :
+
+| Le registre contre la preuve qu'il désigne | Nombre |
+|---|---|
+| le registre et la preuve disent la même chose | 704 |
+| motif DIFFÉRENT, les deux disant FAIL | 136 |
+| la preuve dit PASS | 15 |
+| la preuve dit MONDE | 2 |
+| la preuve dit FEHLER | 1 |
+| la preuve dit NICHT_SPIELBAR | 1 |
+
+**155 lignes sur 859 portent dans le registre un motif que la preuve ne dit plus, et 19 d'entre
+elles ne sont plus un échec du tout.** Le registre annonce 859 FAIL ; les preuves du dépôt en
+confirment 840.
+
+Les 19 ont trois formes, et aucune n'est un défaut d'app :
+
+1. **15 où le banc PASSE.** Treize portent le code `M2` au registre et leur motif est la branche
+   PASS de la sonde (`scripts/v10/lauf4/banc/pruefer.mjs:303`) : « M2 : la porte n'écrit ni date ni
+   montant, elle écrit encore après la clôture ». Pour un port déclaré M2, écrire après la clôture
+   EST le comportement attendu, et le banc l'approuve. Deux autres portent `G0` sur MISSING REASON,
+   même logique. Elles touchent `nichtkonformitaetenRepository` (9), `notationRepository` (4) et
+   `koordinationRepository` (2).
+2. **2 où le banc dit MONDE** (`bestaetigungRepository.antwort`, DOUBLE CLICK et IDEMPOTENCE) :
+   « la semaine 07.12-13.12.26 n'existe pas au plan ». C'est une absence du monde, pas un échec de
+   garde.
+3. **1 où le banc dit FEHLER** (`planungRepository.writeWeekZusammengefuehrt`, AUDIT) :
+   « l'eingabe ne se construit pas : index.includes is not a function ». Un plantage au montage de
+   l'entrée, avant toute garde.
+
+**CE QUE CELA CHANGE À CE RAPPORT, ET JE LE DIS AU LIEU DE LE CORRIGER EN SILENCE.** Ce même
+instrument classait ce matin les familles sur le motif du REGISTRE. Il lit désormais celui de la
+PREUVE, le registre étant gardé à côté dans chaque ligne (`motifRegistre`,
+`familleSelonRegistre`) pour que l'écart reste visible. Vingt assignations de famille changent, et
+la section 1 porte maintenant les deux colonnes. Le déplacement est modeste parce que la plupart des
+136 écarts gardent la même forme de motif en changeant un compte ou un nom d'objet.
+
+**LA CORRECTION DE LA SECTION 3 NE DÉPEND PAS DE CE CHOIX**, et c'est la première chose que j'ai
+vérifiée : la famille « refus attendu, « ok » obtenu » vaut 46 sur les deux motifs, et la contre
+épreuve rend exactement les mêmes 34 plus 10 plus 2. La conclusion sur « garde absente » tient donc
+aux deux générations.
+
+**CE QUE CELA CHANGE POUR QUI TRAVAILLE LE TAS.** Un chiffre tiré du registre décrit l'état du banc
+au moment où le registre a été bâti, pas celui des preuves qui sont dans le dépôt. Les deux ne sont
+pas interchangeables, et joindre l'un à l'autre, ce que fait cet instrument, mélange deux
+générations : il faut donc dire laquelle on lit. Ce rapport lit le registre pour SÉLECTIONNER les
+lignes et les preuves pour les JUGER, et c'est dit ici plutôt que laissé à deviner.
+
 ## 5. Ce que ce rapport ne dit pas
 
 La distinction entre une ligne GARÉE et une ligne IMPOSSIBLE n'est pas exprimable sur ce registre :
@@ -273,8 +337,9 @@ faux nom.
 ## 7. En une phrase
 
 Sur les 859 FAIL du banc au registre du Gate Sweep à la tête `981c50234`, mesurés par
-`_859-klassieren.mjs` à la tête `d543c5783`, 15 portent une écriture mesurée et les 859 lignes
-portent 730 gestes distincts ; la famille annoncée « garde absente : 46 » est fausse, et après contre
+`_859-klassieren.mjs` à la tête `d543c5783`, les preuves du dépôt n'en confirment que 840 (155
+lignes portent au registre un motif que la preuve ne dit plus, dont 19 qui ne sont plus un échec),
+15 portent une écriture mesurée et les 859 lignes portent 730 gestes distincts ; la famille annoncée « garde absente : 46 » est fausse, et après contre
 épreuve à la main par `_46-gegenprobe.mjs` elle vaut 34 lignes sans aucune écriture, 10 lignes où
 l'oracle éprouve un droit que la garde ne lit pas, et 2 lignes à trancher par un banc témoin ; les
 142 lignes sans famille sont tombées à 54, dont 51 ne sont que 5 gestes, et 7 gestes en tout portent
