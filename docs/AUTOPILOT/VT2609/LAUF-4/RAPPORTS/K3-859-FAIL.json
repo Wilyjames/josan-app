@@ -44,9 +44,173 @@
   "objet absent": 189,
   "témoin manquant": 100,
   "double appel et idempotence": 71,
-  "à nommer à la main": 142,
-  "refus attendu, « ok » obtenu": 46
+  "relecture d'écran en échec": 22,
+  "refus attendu, « ok » obtenu": 46,
+  "à nommer à la main": 54,
+  "le bon acteur n'est pas le bon : la porte lit un droit plus étroit": 14,
+  "le verrou du mois jamais atteint : l'entrée refuse d'abord": 37,
+  "le témoin a parlé quand il ne devait pas": 4,
+  "le retour ne rend pas l'état d'avant": 11
  },
+ "gesteUndZeilen": {
+  "zeilen": 859,
+  "gesten": 730,
+  "verteilung": {
+   "1": 669,
+   "2": 45,
+   "3": 9,
+   "10": 4,
+   "11": 3
+  },
+  "ohneKontrolleInDerProbe": 93,
+  "davonAufDenGrossen": 73,
+  "diePaarGrossen": [
+   {
+    "geste": "2026-12-16|gf|urlaub-entscheiden|M04#woche3",
+    "zeilen": 11,
+    "porte": "abwesenheitTor.entscheiden",
+    "quelle": "src/modules/abwesenheit/repository.js:132",
+    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
+    "kontrollen": [
+     "GOOD ACTOR",
+     "WRONG ACTOR",
+     "LIVE RIGHT REMOVED",
+     "CLOSED MONTH",
+     "MISSING REASON",
+     "STALE VERSION/CAS",
+     "DOUBLE CLICK",
+     "IDEMPOTENCE",
+     "AUDIT",
+     "NOTIFICATION",
+     "RÜCKWEG"
+    ],
+    "alleOhneKontrolleInDerProbe": true
+   },
+   {
+    "geste": "2026-12-16|mitarbeiter|urlaub-antrag|M14#woche3",
+    "zeilen": 11,
+    "porte": "abwesenheitTor.erfassen",
+    "quelle": "src/modules/abwesenheit/repository.js:97",
+    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
+    "kontrollen": [
+     "GOOD ACTOR",
+     "WRONG ACTOR",
+     "LIVE RIGHT REMOVED",
+     "CLOSED MONTH",
+     "MISSING REASON",
+     "STALE VERSION/CAS",
+     "DOUBLE CLICK",
+     "IDEMPOTENCE",
+     "AUDIT",
+     "NOTIFICATION",
+     "RÜCKWEG"
+    ],
+    "alleOhneKontrolleInDerProbe": true
+   },
+   {
+    "geste": "2026-12-16|lohn|chat-antwort|M01#woche3",
+    "zeilen": 11,
+    "porte": "chatRepository.dispoSenden",
+    "quelle": "src/modules/chat/repository.js:784",
+    "motif": "l'oracle attend « ok », le banc obtient « refus » : keinRecht",
+    "kontrollen": [
+     "GOOD ACTOR",
+     "WRONG ACTOR",
+     "LIVE RIGHT REMOVED",
+     "CLOSED MONTH",
+     "MISSING REASON",
+     "STALE VERSION/CAS",
+     "DOUBLE CLICK",
+     "IDEMPOTENCE",
+     "AUDIT",
+     "NOTIFICATION",
+     "RÜCKWEG"
+    ],
+    "alleOhneKontrolleInDerProbe": true
+   },
+   {
+    "geste": "2026-12-12|k10-material-refus-datencenter-datencenterrepository-bearbstatussetzen#deckung",
+    "zeilen": 10,
+    "porte": "datencenterRepository.bearbStatusSetzen",
+    "quelle": "src/modules/datencenter/repository.js:284",
+    "motif": "refus attendu pour « Menu déroulant « Stand » de chaque ligne (src/modules/datencenter/components/DatencenterView.jsx:597-603, standSetzen 316-337) :…",
+    "kontrollen": [
+     "GOOD ACTOR",
+     "LIVE RIGHT REMOVED",
+     "CLOSED MONTH",
+     "MISSING REASON",
+     "STALE VERSION/CAS",
+     "DOUBLE CLICK",
+     "IDEMPOTENCE",
+     "AUDIT",
+     "NOTIFICATION",
+     "RÜCKWEG"
+    ],
+    "alleOhneKontrolleInDerProbe": true
+   },
+   {
+    "geste": "2026-12-11|k10-material-refus-datencenter-datencenterrepository-dokumentsetzen#deckung",
+    "zeilen": 10,
+    "porte": "datencenterRepository.dokumentSetzen",
+    "quelle": "src/modules/datencenter/repository.js:135",
+    "motif": "refus attendu pour « Retirer/restaurer/renommer une pièce (couche document) (boutons ✎ et 🗑, src/modules/datencenter/components/DatencenterView.jsx:6…",
+    "kontrollen": [
+     "GOOD ACTOR",
+     "LIVE RIGHT REMOVED",
+     "CLOSED MONTH",
+     "MISSING REASON",
+     "STALE VERSION/CAS",
+     "DOUBLE CLICK",
+     "IDEMPOTENCE",
+     "AUDIT",
+     "NOTIFICATION",
+     "RÜCKWEG"
+    ],
+    "alleOhneKontrolleInDerProbe": true
+   },
+   {
+    "geste": "2026-11-28|mitarbeiter|rueckweg|materialRepository.uebergabeBestaetigen#kontrolle",
+    "zeilen": 10,
+    "porte": "materialRepository.annahmeKorrigieren",
+    "quelle": "src/modules/material/repository.js:2317",
+    "motif": "l'oracle attend « ok », le banc obtient « refus » : Nur die Materialverwaltung darf eine Buchung korrigieren",
+    "kontrollen": [
+     "GOOD ACTOR",
+     "WRONG ACTOR",
+     "LIVE RIGHT REMOVED",
+     "CLOSED MONTH",
+     "MISSING REASON",
+     "STALE VERSION/CAS",
+     "DOUBLE CLICK",
+     "IDEMPOTENCE",
+     "AUDIT",
+     "NOTIFICATION"
+    ],
+    "alleOhneKontrolleInDerProbe": true
+   },
+   {
+    "geste": "2026-12-06|k10-mitarbeiter-refus-profil-notificationsrepository-savepushsubscrip#deckung",
+    "zeilen": 10,
+    "porte": "notificationsRepository.savePushSubscription",
+    "quelle": "src/modules/notifications/repository.js:1469",
+    "motif": "l'oracle attend « refus », le banc obtient « ok »",
+    "kontrollen": [
+     "GOOD ACTOR",
+     "LIVE RIGHT REMOVED",
+     "CLOSED MONTH",
+     "MISSING REASON",
+     "STALE VERSION/CAS",
+     "DOUBLE CLICK",
+     "IDEMPOTENCE",
+     "AUDIT",
+     "NOTIFICATION",
+     "RÜCKWEG"
+    ],
+    "alleOhneKontrolleInDerProbe": true
+   }
+  ]
+ },
+ "ordreBewiesen": "aucune des 5 familles ajoutées n'a pris une ligne que les 5 familles d'origine nommaient : vérifié ligne par ligne à cette exécution, pas supposé",
  "parEcriture": {
   "sans champ mesure": 162,
   "champ `geschrieben` absent": 358,
@@ -97,6 +261,31 @@
    "nom": "double appel et idempotence",
    "quoi": "deux appels en vol n'égalent pas un appel, ou un geste rejoué écrit deux fois",
    "instrument": "une lecture du compteur d'effets, puis le correctif de la porte"
+  },
+  {
+   "nom": "le verrou du mois jamais atteint : l'entrée refuse d'abord",
+   "quoi": "la sonde du mois clos obtient un refus, mais pour un champ obligatoire ou un objet absent : le geste ne porte pas sa matière, donc le verrou n'a jamais été interrogé",
+   "instrument": "le montage du geste, chez le lot qui tient le corpus — AUCUN instrument neuf, c'est la famille « le refus juge l'entrée » des 407"
+  },
+  {
+   "nom": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit",
+   "quoi": "l'acteur que la sonde tient pour légitime est refusé. DEUX mécanismes distincts, même propriétaire et même correctif (l'attendu de la sonde) : soit la porte exige un rôle NOMMÉ plus étroit que le domaine (« Nur die Materialverwaltung darf… »), soit la sonde a déduit le MAUVAIS domaine (`distanzRepository.setzen` est dans « Einsatztabelle », pas dans « Unterkunft »). Ce qui dit « (ohne Rolle) » n'est PAS ici : c'est un argument manquant, donc la famille de l'entrée",
+   "instrument": "la carte `je` de `torWache` et les contrôles de rôle en corps de fonction — AUCUN instrument neuf, c'est la cause des dix lignes de `_46-gegenprobe.mjs`"
+  },
+  {
+   "nom": "le retour ne rend pas l'état d'avant",
+   "quoi": "le geste de retour (@rueckweg) laisse l'état différent de ce qu'il était avant l'aller. DEUX PRÉCISIONS VÉRIFIÉES À LA MAIN : la preuve est dans le MOTIF, qui porte le diff clef par clef, et non dans `geschrieben`, que ce contrôle ne remplit pas ; et la porte de la LIGNE est l'ALLER tandis que la porte nommée dans le motif est le RETOUR, donc le correctif ne se pose pas forcément sur la fonction que la ligne nomme",
+   "instrument": "une lecture du diff d'état que la ligne porte déjà, puis le correctif du RÜCKWEG de la porte"
+  },
+  {
+   "nom": "relecture d'écran en échec",
+   "quoi": "la valeur attendue n'est pas retrouvée à la relecture de l'écran : aucune garde n'est en cause, c'est la moitié lecture du banc",
+   "instrument": "l'écran nommé par l'ancre, chez le lot qui tient l'écran"
+  },
+  {
+   "nom": "le témoin a parlé quand il ne devait pas",
+   "quoi": "un refus a tout de même fait partir un avis, ou le motif attendu n'est pas celui que le journal porte",
+   "instrument": "une lecture du journal et de la cloche, puis le correctif de la trace"
   }
  ],
  "je": [
@@ -250,7 +439,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -269,7 +458,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -288,7 +477,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -307,7 +496,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -326,7 +515,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -345,7 +534,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -364,7 +553,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -383,7 +572,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -402,7 +591,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -421,7 +610,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.entscheiden",
@@ -440,7 +629,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « 9 ») ; abwesenheiten (25 ligne(s) au écran des absences, aucune n…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -459,7 +648,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -478,7 +667,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -497,7 +686,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -516,7 +705,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -535,7 +724,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -554,7 +743,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -573,7 +762,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -592,7 +781,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -611,7 +800,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -630,7 +819,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "abwesenheitTor.erfassen",
@@ -649,7 +838,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "relecture en échec : ma:antr (2 ligne(s) au écran des Anträge, aucune ne porte « offen » (états vus : beantragt)) ; antr (2 ligne(s) au écran des Ant…",
-   "famille": "à nommer à la main"
+   "famille": "relecture d'écran en échec"
   },
   {
    "porte": "anschlaegeRepository.alsGelesen",
@@ -3137,7 +3326,7 @@
    "suffixeId": "v3",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (unterkunft) : Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Einsatztabelle“ nicht schreiben",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "distanzRepository.setzen",
@@ -3308,7 +3497,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund der Ablehnung ist Pflicht.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "fahrgemeinschaftenRepository.ablehnen",
@@ -3346,7 +3535,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht — eine Ablehnung wird nie stumm gelöscht.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "fahrgemeinschaftenRepository.ablehnungAufheben",
@@ -3460,7 +3649,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht — eine Bestätigung wird nie stumm zurückgenommen.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "fahrgemeinschaftenRepository.bestaetigungAufheben",
@@ -3574,7 +3763,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht — eine Zusage wird nie stumm zurückgezogen.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "fahrgemeinschaftenRepository.empfangZurueckziehen",
@@ -3631,7 +3820,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht — eine Absage wird nie stumm ausgesprochen.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
@@ -3669,7 +3858,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Unbekannter Status.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "fahrgemeinschaftenRepository.statusSetzen",
@@ -3783,7 +3972,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
@@ -3821,7 +4010,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "fgProblemRepository.geklaert",
@@ -4011,7 +4200,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "le motif « LAUF 4, essai : Ereignis saisi par erreur » n'est pas au journal",
-   "famille": "à nommer à la main"
+   "famille": "le témoin a parlé quand il ne devait pas"
   },
   {
    "porte": "fuhrparkRepository.ereignisSpeichern",
@@ -4258,7 +4447,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "le motif « LAUF 4, essai : Position saisie par erreur » n'est pas au journal",
-   "famille": "à nommer à la main"
+   "famille": "le témoin a parlé quand il ne devait pas"
   },
   {
    "porte": "fuhrparkRepository.kfzKostenSpeichern",
@@ -4488,7 +4677,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (fuhrpark) : Nur der Fuhrpark darf ein unterschriebenes Protokoll widerrufen",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "fuhrparkRepository.protokollWiderrufen",
@@ -4507,7 +4696,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Nur der Fuhrpark darf ein unterschriebenes Protokoll widerrufen",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "fuhrparkRepository.protokollWiderrufen",
@@ -4545,7 +4734,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "le motif « LAUF 4, essai : Police saisie par erreur » n'est pas au journal",
-   "famille": "à nommer à la main"
+   "famille": "le témoin a parlé quand il ne devait pas"
   },
   {
    "porte": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
@@ -5723,7 +5912,7 @@
    "suffixeId": "v3",
    "quelleStimmt": true,
    "motif": "un refus a fait partir un avis",
-   "famille": "à nommer à la main"
+   "famille": "le témoin a parlé quand il ne devait pas"
   },
   {
    "porte": "kraftstoffRepository.freigabeKorrigieren",
@@ -5761,7 +5950,7 @@
    "suffixeId": "v3",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Keine offene Differenz — nichts abzuziehen",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "kraftstoffRepository.lohnabzugVorschlagen",
@@ -7380,7 +7569,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lehrenRepository.lehreWiederoeffnen ne remet pas l'état d'avant : state:lehren[1].ereignisse : [{\"am\":\"<zeit>\",\"art\":\"geschlossen\",\"grund\":\"LAUF 4, e…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lehrenRepository.lehreSchreiben",
@@ -7456,7 +7645,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lehrenRepository.lehreWiederoeffnen ne remet pas l'état d'avant : state:lehren[1].ereignisse : [{\"am\":\"<zeit>\",\"art\":\"geschlossen\",\"grund\":\"LAUF 4, e…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "nichtkonformitaetenRepository.bewerten",
@@ -7874,7 +8063,7 @@
    "suffixeId": "v3",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (qm) : Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformitä…",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "nichtkonformitaetenRepository.schliessen",
@@ -7950,7 +8139,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (einsatzleiter) : Keine Berechtigung für diesen Schritt. · Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonf…",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "nichtkonformitaetenRepository.sofortmassnahme",
@@ -8159,7 +8348,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (lnb) : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "kanalRepository.senden",
@@ -8216,7 +8405,7 @@
    "suffixeId": "v3",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (lnb) : Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Durchführung“ nicht schreiben",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "klaerungRepository.antworten",
@@ -8391,7 +8580,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnAnfrageRepository.erledigen ne remet pas l'état d'avant : state:lnanfragen : [{\"anr\":\"A9001007\",\"bi\":6,\"bis\":\"2026-11-29\",\"empfaenger\":[{\"name\":\"Lu…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnAnfrageRepository.erledigen",
@@ -8450,7 +8639,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnAnfrageRepository.erledigen ne remet pas l'état d'avant : state:lnanfragen : [{\"anr\":\"A9001007\",\"bi\":6,\"bis\":\"2026-11-29\",\"empfaenger\":[{\"name\":\"Lu…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnDossierRepository.phaseSetzen",
@@ -8602,7 +8791,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnManagementRepository.akzeptanzZuruecknehmen ne remet pas l'état d'avant : state:ln.23.11-29.11.26|4|4.entkoppelt : {\"grund\":\"second onglet, autre L…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnManagementRepository.akzeptieren",
@@ -8640,7 +8829,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnManagementRepository.akzeptanzZuruecknehmen ne remet pas l'état d'avant : state:ln.23.11-29.11.26|5|4.entkoppelt : {\"grund\":\"LAUF 4, essai : le cha…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnManagementRepository.alsErhalten",
@@ -8756,7 +8945,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnManagementRepository.boxZuordnungAufheben ne remet pas l'état d'avant : state:ln.23.11-29.11.26|1|box.bis : \"2026-11-28\" → null ; state:ln.23.11-29…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnManagementRepository.boxNeuZuordnen",
@@ -8832,7 +9021,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnManagementRepository.boxZuordnungAufheben ne remet pas l'état d'avant : state:ln.23.11-29.11.26|1|box.bis : \"2026-11-28\" → null ; state:ln.23.11-29…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnManagementRepository.dateiLoeschen",
@@ -8912,7 +9101,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnManagementRepository.dateiLoeschen ne remet pas l'état d'avant : state:ln.23.11-29.11.26|4|3.dateiPapierkorb : null → {\"fileId\":\"<id>\",\"fname\":\"LN_…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnManagementRepository.dateiWiederherstellen",
@@ -9007,7 +9196,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnManagementRepository.akzeptanzZuruecknehmen ne remet pas l'état d'avant : state:ln.23.11-29.11.26|5|4.entkoppelt : {\"grund\":\"LAUF 4, essai : le cha…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnManagementRepository.lnHochladen",
@@ -9123,7 +9312,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "lnManagementRepository.dateiLoeschen ne remet pas l'état d'avant : state:ln.23.11-29.11.26|4|3.dateiPapierkorb : null → {\"fileId\":\"<id>\",\"fname\":\"LN_…",
-   "famille": "à nommer à la main"
+   "famille": "le retour ne rend pas l'état d'avant"
   },
   {
    "porte": "lnManagementRepository.neuZuordnen",
@@ -9925,7 +10114,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "bueroRepository.konditionSetzen",
@@ -9984,7 +10173,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "bueroRepository.monatOeffnen",
@@ -10117,7 +10306,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "lohnKlaerungRepository.fallVerwerfen",
@@ -10212,7 +10401,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
@@ -10364,7 +10553,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
@@ -10402,7 +10591,7 @@
    "suffixeId": "v3",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Dieser Lohn ist nicht freigegeben",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "lohnRepository.freigeben",
@@ -10440,7 +10629,7 @@
    "suffixeId": "stoerung",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Mitarbeiter ist Pflicht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "lohnRepository.konditionenZuruecknehmen",
@@ -10801,7 +10990,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (material) : Nur die Materialverwaltung darf eine Buchung korrigieren",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "materialRepository.bewegungMengeKorrigieren",
@@ -10820,7 +11009,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Nur die Materialverwaltung darf eine Buchung korrigieren",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "materialRepository.bewegungMengeKorrigieren",
@@ -11219,7 +11408,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (material) : Nur die Materialverwaltung darf eine Buchung korrigieren",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "materialRepository.stornoAufheben",
@@ -11238,7 +11427,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Nur die Materialverwaltung darf eine Buchung korrigieren",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "materialRepository.stornoAufheben",
@@ -11409,7 +11598,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (material) : Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "materialRepository.verbrauchsartSetzen",
@@ -11466,7 +11655,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (material) : Nur die Materialverwaltung darf einen Verbrauch bestätigen",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "materialRepository.verbrauchZuruecknehmen",
@@ -11485,7 +11674,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Nur die Materialverwaltung darf einen Verbrauch bestätigen",
-   "famille": "à nommer à la main"
+   "famille": "le bon acteur n'est pas le bon : la porte lit un droit plus étroit"
   },
   {
    "porte": "materialRepository.verbrauchZuruecknehmen",
@@ -12226,7 +12415,7 @@
    "suffixeId": "v3",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (einsatzleiter) : Keine Berechtigung: das Anlegen einer Akte ist für dieses Profil nicht freigegeben (ohne Rolle)",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "aktenRepository.konsolidieren",
@@ -12302,7 +12491,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (projektmanager) : Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle)",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "aktenRepository.setzen",
@@ -12435,7 +12624,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "refusé au bon acteur (chefin) : Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle)",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "qmFreigabeRepository.freigabeErteilen",
@@ -12967,7 +13156,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Titel ist Pflicht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "befundRepository.befundAnlegen",
@@ -13157,7 +13346,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Diese Position liegt nicht im Papierkorb.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "statistikRepository.eigeneKostenWiederherstellen",
@@ -13271,7 +13460,7 @@
    "suffixeId": "v3",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Rechnungsnummer fehlt",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "statistikRepository.rechnungZeitraumSetzen",
@@ -13518,7 +13707,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Baustelle ist Pflicht.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "unterkunftEntscheidungRepository.entscheidungFesthalten",
@@ -14069,7 +14258,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Cannot destructure property 'monat' of 'undefined' as it is undefined.",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "unterkunftRepository.zahlungErfassen",
@@ -14335,7 +14524,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Betrag (Soll) muss positiv sein",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "unterkunftZahlungRepository.planen",
@@ -14772,7 +14961,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Erst entfernen, dann endgültig löschen — das Dokument liegt noch in der Akte",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.dokumentEndgueltigLoeschen",
@@ -15038,7 +15227,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Dokument ist nicht entfernt — nichts wiederherzustellen",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.dokumentWiederherstellen",
@@ -15211,7 +15400,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.kostenLoeschen",
@@ -15306,7 +15495,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Kostenposition nicht im Papierkorb",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.kostenWiederherstellen",
@@ -15553,7 +15742,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.psaBestellungWiederherstellen",
@@ -15572,7 +15761,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Bestellung nicht im Papierkorb",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.psaBestellungWiederherstellen",
@@ -15629,7 +15818,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.schulungLoeschen",
@@ -15667,7 +15856,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Schulung nicht im Papierkorb",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.schulungWiederherstellen",
@@ -15724,7 +15913,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Für dieses Jahr ist kein Verfall gebucht",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "verwaltungRepository.uebertragVerfallAufheben",
@@ -15971,7 +16160,7 @@
    "suffixeId": "woche3",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "zeitbefundRepository.abrechnungNachtragen",
@@ -16218,7 +16407,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "zeitbefundRepository.istSetzen",
@@ -16408,7 +16597,7 @@
    "suffixeId": "kontrolle",
    "quelleStimmt": true,
    "motif": "refus, mais pas pour le mois clos : Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
-   "famille": "à nommer à la main"
+   "famille": "le verrou du mois jamais atteint : l'entrée refuse d'abord"
   },
   {
    "porte": "zeitbefundRepository.qualifizieren",
