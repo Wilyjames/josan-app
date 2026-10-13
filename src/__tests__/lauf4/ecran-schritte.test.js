@@ -475,8 +475,14 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect((await klicken(knopf, "df-volet-zeit", { timeoutMs: 300 })).ok).toBe(true);
 
     // LES VERBES QUI AGISSENT, liste déclarée et jamais devinée
-    expect(AKT_VERBEN).toContain("ausfuehren");
-    expect(AKT_VERBEN).toHaveLength(18);
+    // L'ENSEMBLE, PAS LE COMPTE : la liste est DÉCLARÉE (transmise par la
+    // coordination le 13.10), donc la comparer entière est plus strict qu'un
+    // nombre, qui laisserait passer un verbe échangé contre un autre.
+    expect([...AKT_VERBEN].sort()).toEqual([
+      "abrechnen", "abschliessen", "absenden", "anlegen", "ausfuehren", "bestaetigen", "buchen",
+      "erfassen", "freigeben", "ja", "loeschen", "melden", "nein", "senden", "speichern",
+      "starten", "uebertragen", "zuordnen",
+    ]);
     expect(istAktAnker("bestaetigung.ja")).toBe(true);
     expect(istAktAnker("lohn.speichern")).toBe(true);
     expect(istAktAnker("mat-ausfuehren")).toBe(true);

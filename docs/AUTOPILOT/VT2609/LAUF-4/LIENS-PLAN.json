@@ -1,16 +1,16 @@
 {
- "erzeugtAm": "2026-10-13T00:29:06.433Z",
+ "erzeugtAm": "2026-10-13T00:59:26.928Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
    "fichier": "scripts/v10/lauf4/liens.mjs",
-   "empreinte": "5a9066f1ae26"
+   "empreinte": "9986510f4f2b"
   },
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7279
+   "gestes": 7280
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 1670,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7279,
-  "gestesPorteurs": 5378,
+  "gestes": 7280,
+  "gestesPorteurs": 5379,
   "liensOuverts": 1670,
   "liensFermes": 0,
   "liensSansGeste": 0,
@@ -36,8 +36,8 @@
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13584,
-  "ancresIntrouvables": 779
+  "lectures": 13587,
+  "ancresIntrouvables": 778
  },
  "parJour": {
   "2026-11-26": {
@@ -64897,6 +64897,16 @@
    "quelle": "kontrolle",
    "gesten": [
     {
+     "id": "2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle",
+     "tor": "dateienRepository.baustelleArchivieren",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:dateienRepository.baustelleArchivieren>kv:state:dateien_archiv",
+      "lien:dateienRepository.baustelleArchivieren>kv:state:dateien_status",
+      "lien:dateienRepository.baustelleArchivieren>kv:state:eventlog"
+     ]
+    },
+    {
      "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
      "tor": "materialRepository.bewegungenLeeren",
      "akteur": "gf",
@@ -65193,6 +65203,9 @@
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:schichten",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:tankbelege",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:zuweisungen",
+    "dateienRepository.baustelleArchivieren>kv:state:dateien_archiv",
+    "dateienRepository.baustelleArchivieren>kv:state:dateien_status",
+    "dateienRepository.baustelleArchivieren>kv:state:eventlog",
     "fahrgemeinschaftRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "fahrgemeinschaftRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft",
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>kv:state:eventlog",
@@ -69771,14 +69784,6 @@
    "2026-11-30|material|passage|materialRepository.inventarSpeichern#kontrolle",
    "2026-11-30|material|recht-entzogen|materialRepository.inventarSpeichern#kontrolle",
    "2026-11-30|qm|falscher-akteur|materialRepository.inventarSpeichern#kontrolle"
-  ],
-  "material-artikel-modifier": [
-   "2026-11-30|gf|veraltet|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|gf|veraltet|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|material|ohne-r2|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|material|passage|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|material|recht-entzogen|materialRepository.inventarFeld#kontrolle",
-   "2026-11-30|qm|falscher-akteur|materialRepository.inventarFeld#kontrolle"
   ],
   "material-artikel-supprimer": [
    "2026-11-30|gf|veraltet|materialRepository.inventarLoeschen#kontrolle",

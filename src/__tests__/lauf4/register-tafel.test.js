@@ -23,7 +23,7 @@ import process from "node:process";
 import GateSweepTafel, { GateSweep, SeitenAbdeckung } from "../../modules/diagnose/components/GateSweepTafel.jsx";
 import {
   codeZustand, gespieltZustand, folgeZustand, torZustand, toreFiltern, funktionenFiltern, zaehleTore,
-  zaehleFunktionen, staendeFuer, beweisLang,
+  zaehleFunktionen, staendeFuer, beweisLang, FOLGEN_REIHE,
 } from "../../modules/diagnose/registerSpalten.js";
 import GATE from "../../diagnose/gate-sweep.json";
 import ABDECKUNG from "../../diagnose/seiten-abdeckung.json";
@@ -138,7 +138,10 @@ describe("LAUF 4 · l'écran Diagnose montre les colonnes du Gate Sweep (Wortlau
     const h = html(createElement(GateSweep, { gate: BEISPIEL_GATE, start: { spalte: "banc" } }));
     const a = zeilenVon(h).find((z) => z.includes(A));
     const zellen = a.match(/<td data-stand="[a-z]+" title="[^"]*">[^<]*<\/td>/g);
-    expect(zellen.length).toBe(11);
+    // 13.10 — ON COMPARE À LA CHOSE, PAS À UN LITTÉRAL : une cellule par
+    // contrôle, et les contrôles sont ceux du registre. Si le cahier en ajoute
+    // un douzième, ce banc suit au lieu de rougir pour un chiffre en retard.
+    expect(zellen.length).toBe(K.length);
     expect(zellen[0]).toMatch(/data-stand="gruen"/);
     expect(zellen[0]).toContain(`${G1} · BEWEIS-BANC-2026-11-26.jsonl:1`);
     expect(zellen[0]).toContain("🟢");
@@ -188,7 +191,7 @@ describe("LAUF 4 · l'écran Diagnose montre les colonnes du Gate Sweep (Wortlau
   it("⑧ le détail d'une porte : pour chaque contrôle, le code, le banc et l'écran, et la preuve de chaque vert", () => {
     const h = html(createElement(GateSweep, { gate: BEISPIEL_GATE, start: { detail: A } }));
     const d = (h.match(/<div class="kf-item" data-tor="[^"]+">([\s\S]*?)<div class="tbl-wrap"/) || ["", ""])[1];
-    expect((d.match(/data-kontrolle=/g) || []).length).toBe(11);
+    expect((d.match(/data-kontrolle=/g) || []).length).toBe(K.length);
     expect(d).toContain(`${G1} · BEWEIS-BANC-2026-11-26.jsonl:1`);
     expect(d).toContain("BLOCKED · session perdue");
     expect(d).toContain("grün ohne Beweis, als rot gezeigt");
@@ -252,7 +255,7 @@ describe("LAUF 4 · l'écran Diagnose montre les colonnes de la Seitenabdeckung 
     expect(d).toContain(A);
     expect(d).toContain(`${A} · AUDIT · ${G1} · BEWEIS-BANC-2026-11-26.jsonl:1`);
     expect(d).toContain(`fehlt: ${A}`);
-    expect((d.match(/data-folge=/g) || []).length).toBe(4);
+    expect((d.match(/data-folge=/g) || []).length).toBe(FOLGEN_REIHE.length);
   });
 });
 

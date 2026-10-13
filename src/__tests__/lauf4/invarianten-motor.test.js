@@ -13,7 +13,7 @@
 //  machine (l'horloge de la maison est déplacée de quatre ans sous lui).
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { invariantenPruefen } from "../../../scripts/v10/lauf4/invarianten/index.mjs";
+import { invariantenPruefen, invariantenLesen } from "../../../scripts/v10/lauf4/invarianten/index.mjs";
 import { beispielWelt, beispielWeltMitTabellen, beispielOrte, TAG, WOCHE_TAG }
   from "../../../scripts/v10/lauf4/invarianten/beispielwelt.mjs";
 import { weltAusSchnappschuss } from "../../../scripts/v10/lauf4/invarianten/welt.mjs";
@@ -21,6 +21,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { weekToRows } from "../../data/repositories/planung.js";
 
 const ORTE = beispielOrte();
+// PLAN_TAG (13.10) : « vingt » ne se recopie plus en littéral — l'ENSEMBLE
+// des ids du registre est la seule vérité, relue ici une fois.
+const TOUS_LES_IDS = invariantenLesen().invarianten.map((i) => i.id).sort();
 
 /** Un monde neuf, puis la main du farceur dessus. */
 const mit = (hand) => { const w = beispielWelt(); hand(w, w.kv); return w; };
@@ -58,7 +61,10 @@ describe("LAUF 4 · le monde juste, et ce que le moteur promet", () => {
     const b = invariantenPruefen(w, { gesetze: { weekToRows } });
     expect(b.rot, b.text).toEqual([]);
     expect(b.zusammen.ohne_gegenstand, JSON.stringify(b.ergebnisse.filter((r) => r.urteil === "ohne_gegenstand").map((r) => r.id))).toBe(0);
-    expect(b.zusammen.gruen).toBe(20);
+    // ENSEMBLE, pas un compte : avec rot=[] et ohne_gegenstand=0 ci-dessus,
+    // TOUS les ids du registre doivent se retrouver verts — comparer les
+    // deux listes d'ids le dit sans jamais recopier leur nombre.
+    expect(b.ergebnisse.filter((r) => r.urteil === "gruen").map((r) => r.id).sort()).toEqual(TOUS_LES_IDS);
   });
 
   it("le moteur ne touche pas le monde qu'on lui donne", () => {
@@ -86,7 +92,9 @@ describe("LAUF 4 · le monde juste, et ce que le moteur promet", () => {
     const b = invariantenPruefen({ tag: TAG, uhr: `${TAG}T20:00:00.000Z`, kv: {} });
     expect(b.zusammen.gruen).toBe(0);
     expect(b.zusammen.rot).toBe(0);
-    expect(b.zusammen.ohne_gegenstand).toBe(20);
+    // ENSEMBLE : un monde vide ne porte AUCUN invariant vert ni rouge, donc
+    // ce qui reste est forcément TOUS les ids du registre, sans objet.
+    expect(b.ergebnisse.filter((r) => r.urteil === "ohne_gegenstand").map((r) => r.id).sort()).toEqual(TOUS_LES_IDS);
     for (const r of b.ergebnisse) expect(String(r.grund || "").length, r.id).toBeGreaterThan(5);
   });
 
@@ -430,7 +438,8 @@ describe("LAUF 4 · le monde que le joueur écrit vraiment", () => {
     // ce banc garde, c'est que le moteur le LIT — vingt verdicts valides, pas
     // une panne, et le monde intact.
     expect(b.weltFehler).toEqual([]);
-    expect(b.ergebnisse.length).toBe(20);
+    // ENSEMBLE : un verdict pour CHAQUE id du registre, ni manquant ni en trop.
+    expect(b.ergebnisse.map((r) => r.id).sort()).toEqual(TOUS_LES_IDS);
     for (const r of b.ergebnisse) {
       expect(["gruen", "rot", "ohne_gegenstand"]).toContain(r.urteil);
       if (r.urteil === "ohne_gegenstand") expect(String(r.grund || "")).not.toMatch(/gescheitert/);

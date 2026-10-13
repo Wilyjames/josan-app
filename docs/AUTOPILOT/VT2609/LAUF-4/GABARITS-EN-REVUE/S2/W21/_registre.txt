@@ -1,6 +1,7 @@
 {
   "zeitbefundRepository.abrechnungNachtragen": {
-    "etat": "ecrit"
+    "etat": "ecrit",
+    "note": "REPRIS après renvoi de CET (ze-abr-nachtrag ne bornait pas le jour) : resserré par le Kasten du jour via .ze-kasten-tag:has-text(\"${eingabe.ort.d}.\"), braucht += ort."
   },
   "zeitbefundRepository.abrechnungZuruecknehmen": {
     "etat": "non",

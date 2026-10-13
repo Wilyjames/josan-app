@@ -741,10 +741,17 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const { gesten, banc, ecran } = jour();
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
     expect(v.summe).toEqual({ PASS: 2, A: 1, B: 1, C: 1, I: 1, M: 1, OFFEN: 3 });
-    expect(v.offen).toBe(5);
+    // L'ENSEMBLE des états attendus, écrit UNE fois, et tous les comptes en
+    // découlent : un ensemble ne périme que quand la chose change, là où un
+    // littéral « 5 » périme dès que la fixture grandit, et il NOMME ce qui a
+    // bougé au lieu de dire « 5 attendu, 6 obtenu ».
+    const STAENDE = ["PASS", "PASS", "A", "B", "C", "I", "M", "OFFEN", "OFFEN", "OFFEN"];
+    expect(v.gesten.map((z) => z.stand)).toEqual(STAENDE);
+    const klassiert = STAENDE.filter((x) => x !== "PASS" && x !== OFFEN);
+    expect(v.offen).toBe(klassiert.length);
     expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
     expect(Object.values(v.summe).reduce((a, b) => a + b, 0)).toBe(v.gesten.length);
-    expect(v.gesten.map((z) => z.stand)).toEqual(["PASS", "PASS", "A", "B", "C", "I", "M", "OFFEN", "OFFEN", "OFFEN"]);
+    expect(v.gesten.length).toBe(STAENDE.length);
     for (const z of v.gesten) expect(z.motif.length, z.id).toBeGreaterThan(0);
     expect(v.tag).toBe(TAG);
     expect(v.klassen).toEqual(KLASSEN);
@@ -768,9 +775,10 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const autre = { ...kurz(1), id: "2026-11-27|lohn|essai|01", tag: "2026-11-27", uhr: "2026-11-27T09:00" };
     const { gesten, banc, ecran } = jour();
     const v = vergleicheTag({ tag: TAG, gesten: [autre, ...gesten, null], banc, ecran, orakel: null });
-    expect(v.gesten).toHaveLength(10);
+    // L'ensemble exact des gestes du jour, et non leur nombre.
+    expect(v.gesten.map((z) => z.id)).toEqual(gesten.map((g) => g.id));
     expect(v.gesten.map((z) => z.id)).not.toContain(autre.id);
-    expect(v.summe.A + v.summe.PASS + v.summe.OFFEN + v.summe.B + v.summe.C + v.summe.I + v.summe.M).toBe(10);
+    expect(Object.values(v.summe).reduce((a, b) => a + b, 0)).toBe(v.gesten.length);
     // Témoin contraire : le même appel pour le 27.11 ne classe que le geste du 27.11.
     const v27 = vergleicheTag({ tag: "2026-11-27", gesten: [autre, ...gesten], banc, ecran, orakel: null });
     expect(v27.gesten.map((z) => z.id)).toEqual([autre.id]);
@@ -789,8 +797,12 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
     const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
     expect(v.ohneGeste).toEqual([fremd2, fremd1]);
     // Ces lignes ne comptent dans aucune classe.
-    expect(v.gesten).toHaveLength(10);
-    expect(v.summe.PASS).toBe(2);
+    // Les lignes étrangères ne changent NI l'ensemble des gestes classés, ni
+    // celui des verts : c'est ce qu'on dit, et non deux nombres. Les deux
+    // premiers gestes de la fixture sont les verts, par construction.
+    expect(v.gesten.map((z) => z.id)).toEqual(gesten.map((g) => g.id));
+    expect(v.gesten.filter((z) => z.stand === "PASS").map((z) => z.id))
+      .toEqual(gesten.slice(0, 2).map((g) => g.id));
     // Témoin contraire : sans ligne étrangère, rien.
     const j = jour();
     expect(vergleicheTag({ tag: TAG, gesten: j.gesten, banc: j.banc, ecran: j.ecran, orakel: null }).ohneGeste).toEqual([]);
@@ -808,7 +820,7 @@ describe("LAUF 4 · comparateur · vergleicheTag", () => {
       ecran: new Map([[ID, ecranZeile()]]), orakel: ORAKEL, quellen });
     expect(v.quellen).toEqual(quellen);
     expect(v.gesten[0].stand).toBe("A");
-    expect(v.offen).toBe(1);
+    expect(v.gesten.filter((z) => z.klasse).map((z) => z.id)).toEqual([ID]);
   });
 });
 
@@ -827,14 +839,15 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
   it("① un fichier absent rend fehlt true, sans erreur ni ligne (un fichier vide n'est pas absent)", () => {
     const absent = liesJsonl(join(TMP, "jsonl", "nulle-part.jsonl"));
     expect(absent.fehlt).toBe(true);
-    expect(absent.zeilen.size).toBe(0);
+    // Les CLEFS lues, et non leur nombre : si une ligne fuit, le rouge la nomme.
+    expect([...absent.zeilen.keys()]).toEqual([]);
     expect(absent.fehler).toEqual([]);
     expect(liesJsonl(undefined).fehlt).toBe(true);
     expect(liesJsonl("").fehlt).toBe(true);
     // Témoin contraire.
     const vide = liesJsonl(jsonlDatei("leer.jsonl", ""));
     expect(vide.fehlt).toBe(false);
-    expect(vide.zeilen.size).toBe(0);
+    expect([...vide.zeilen.keys()]).toEqual([]);
     expect(vide.fehler).toEqual([]);
   });
 
@@ -855,11 +868,12 @@ describe("LAUF 4 · comparateur · liesJsonl", () => {
     const sansId = liesJsonl(jsonlDatei("ohne-id.jsonl", `${JSON.stringify({ statut: "PASS" })}\n${JSON.stringify({ id: "c" })}\n`));
     expect(sansId.fehler).toHaveLength(1);
     expect(sansId.fehler[0]).toMatch(/:1 : ligne sans id/);
-    expect(sansId.zeilen.size).toBe(1);
+    // La ligne qui SURVIT est nommée : c'est « c », celle qui portait un id.
+    expect([...sansId.zeilen.keys()]).toEqual(["c"]);
     // Témoin contraire : un fichier sain n'a aucune faute (fins de ligne Windows comprises).
     const sain = liesJsonl(jsonlDatei("sain.jsonl", `${JSON.stringify({ id: "a" })}\r\n${JSON.stringify({ id: "b" })}\r\n`));
     expect(sain.fehler).toEqual([]);
-    expect(sain.zeilen.size).toBe(2);
+    expect([...sain.zeilen.keys()]).toEqual(["a", "b"]);
   });
 
   it("③ la dernière ligne d'un même id gagne (un jour rejoué réécrit son geste), les autres ids restent", () => {

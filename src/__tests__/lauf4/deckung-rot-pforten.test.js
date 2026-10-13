@@ -13,6 +13,11 @@
 //  prouve que l'app PORTE la règle, et c'est ce qui sépare un défaut d'app
 //  d'un défaut d'instrument. Les volets de source (U-ZE-02, U-ZE-10, bl-r2,
 //  bl-r3) le disent en toutes lettres : ils lisent le fichier, pas le pixel.
+//
+//  REPRIS PAR K11 (13.10, lot M6 clos, note de passation :
+//  RAPPORTS/M6-DECKUNG-ROT.md) : un seul changement, « CHACUN des cinq
+//  montages la passe » (U-ZE-10) — voir son commentaire local pour
+//  l'intention gardée et pourquoi un littéral figé la trahissait.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -144,7 +149,14 @@ describe("U-ZE-10 · les cinq hôtes passent leurs Klärungen à la Zeiterfassun
     expect(src).toContain('data-anker="ze-klaerung-ungemessen"');
   });
 
-  it("CHACUN des cinq montages la passe", () => {
+  it("CHACUN des montages la passe (cinq le 12.10, pas moins)", () => {
+    // L'intention gardée par M6 (note de passation, RAPPORTS/M6-DECKUNG-ROT.md §⓵) : qu'un
+    // montage NEUF qui oublierait la prop fasse rougir ce banc — pas que leur nombre reste
+    // figé à cinq pour toujours. `toBe(5)` aurait fait rougir un SIXIÈME montage CORRECT (qui
+    // passe bien klaerungen=) autant qu'un oubli, pour la mauvaise raison. Ni ensemble ni
+    // fichier de mesure séparé n'existent pour ce compte (c'est une analyse statique directe
+    // du code, pas un registre posé ailleurs) : un plancher, jamais une égalité (règle de la
+    // coordination, 13.10) — chaque montage trouvé reste vérifié un par un, ci-dessous.
     const hotes = ["src/legacy/App.jsx", "src/modules/ln/components/LnManagementView.jsx"];
     let montages = 0;
     for (const h of hotes) {
@@ -155,7 +167,7 @@ describe("U-ZE-10 · les cinq hôtes passent leurs Klärungen à la Zeiterfassun
           .toMatch(/\bklaerungen=/);
       }
     }
-    expect(montages).toBe(5);
+    expect(montages).toBeGreaterThanOrEqual(5);
   });
 
   it("tous lisent la MÊME file, et une lecture non faite descend en `null`", () => {

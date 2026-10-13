@@ -1,5 +1,48 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — nouveau lot reçu (compteurs en dur, 13 fichiers de K9) : pris en main, AUCUNE conversion faite — bloqué sur les intentions de K9
+
+**Reçu de l'Adjointe 2** : convertir jusqu'à 54 assertions à chiffre en dur
+dans 13 bancs de K9 (`ecran-befehle`, `j0-plan`, `ecran-schirmnamen`,
+`ecran-schritte`, `ecran-tagesplan`, `ecran-kopie`, `ecran-pruefen`,
+`ecran-p5`, + 4 fichiers à une unité), contre une liste d'intentions que SEUL
+K9 écrit, livrées par paquets. Règle absolue répétée ici pour mémoire : AUCUNE
+conversion sans intention écrite — une assertion sans intention reste en
+place et se remonte.
+
+**Ce qui a été fait, sur `c0029a2b4` (fast-forward confirmé : mon
+`465ab31a5` est déjà ancêtre de ce socle, donc déjà intégré)** :
+- Lu `RAPPORTS/ADJOINTE-COMPTEURS-EN-DUR-877cbd7c1.md` (la carte, 59 fichiers,
+  90 à ≥10, 59 de deux-à-neuf, 127 de lois à zéro-ou-un).
+- Lu l'implémentation de référence du palier ①, `src/__tests__/lauf4/liens.test.js`,
+  tests ③ et ④ : le motif exact est `expect(X.size).toBeGreaterThanOrEqual(N)`
+  (le littéral n'est qu'un PLANCHER) PUIS, séparément,
+  `expect(new Set(Object.keys(...))).toEqual(ensembleLuDansLaSource)` — une
+  égalité d'ENSEMBLE contre une source lue, jamais un compte contre un
+  littéral. C'est ce motif que j'appliquerai dès qu'une intention me
+  l'ordonne pour une assertion donnée.
+- **Écart chiffré à signaler** : en additionnant les 8 comptes nommés
+  (13+9+7+6+4+4+4+2 = 49) + « quatre fichiers à une unité » (+4) = **53**, pas
+  54. Sur la carte, j'ai trouvé CINQ fichiers à somme 1 (`konversion-8-14`,
+  `ecran-konten`, `woche3`, `konversion-1-7`, `invarianten-register`), pas
+  quatre — un des cinq n'appartient probablement pas au lot de K9
+  (`invarianten-register` sent moins « écran » que les autres). Je ne
+  devine pas lequel : à confirmer par qui a la liste exacte des 13 noms.
+- **Recherché et NON trouvé** : aucun fichier d'intentions déposé nulle part
+  dans `docs/AUTOPILOT/VT2609/LAUF-4/` à ce jour (grep `intention`, vide).
+  Donc, conformément à la règle absolue : **zéro assertion convertie**, et
+  c'est le résultat correct de cette étape, pas un retard.
+
+**Les deux lots, et la question posée en retour** : pas besoin de mettre l'un
+en pause pour l'instant — le lot compteurs-en-dur est bloqué chez K9 (rien à
+frapper avant son premier paquet), donc je continue le balayage des 163
+fichiers en l'attendant. Si les paquets arrivent en rafale et se chevauchent
+avec une mesure en cours du balayage, je le dirai alors, geste par geste.
+
+**KontrolleVorbereiten (rappel)** : déjà livré, verdict **ATTENDU**, avec les
+trois appelants nommés — voir la section du 2026-10-13 ci-dessous (« 9e
+cas »), poussée sur `aaad0cc5a`/`465ab31a5`, donc déjà dans ce socle.
+
 ## 2026-10-13 — lot 4 (1 cas, verdict CORRIGÉ rendu contre le libellé de la sonde elle-même), reprise du balayage write-gates
 
 Reprise du balayage général après le 9e cas, tranche `be/*.mjs` suivante

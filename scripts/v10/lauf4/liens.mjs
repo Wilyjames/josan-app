@@ -6015,7 +6015,7 @@ export async function liensBerechnen(racine = RACINE) {
       gateSweep: { datei: "src/diagnose/gate-sweep.json", portesEcriture: Object.keys(erg.portes).length, decoupage: "balayen et korpusVon de scripts/v10/gardes/gate-sweep.mjs" },
       seitenAbdeckung: {
         datei: "src/diagnose/seiten-abdeckung.json",
-        lignes: ((abd0) => abd0.length)(abdeckungZeilen(RACINE)),
+        couple: abdeckungCouple(RACINE),
         fonctions: fl.length,
         lignesSansId: lignesSansId(RACINE),
         usage: "colonnes upstream et downstream confrontées aux modules des liens (indice, jamais source) ; une ligne sans `szenario` n'est pas une fonction et n'entre pas dans `fonctions`, elle est rendue dans `lignesSansId` pour son producteur",
@@ -6531,6 +6531,31 @@ export function setzerBereich(racine, name) {
 export function abdeckungZeilen(racine = RACINE) {
   try { return JSON.parse(readFileSync(join(racine, "src", "diagnose", "seiten-abdeckung.json"), "utf8")).zeilen || []; }
   catch { return []; }
+}
+
+/** LE COUPLE, et non un compte. Le champ `szenario` du Seitenabdeckung n'est
+ *  pas un identifiant : c'est la liste des gestes qui couvrent la ligne
+ *  (src/__tests__/seiten-abdeckung.test.js:323 et :395), vide quand aucun
+ *  geste ne cite l'ancre. Un compte de lignes dit donc autre chose à chaque
+ *  train sans que personne n'ait rien cassé, tandis que le couple « couvertes
+ *  par au moins un geste » et « sans geste » garde son sens : déclarer un
+ *  écran déplace un nombre d'une colonne à l'autre. Les lignes dont le champ
+ *  nomme plusieurs gestes sont comptées à part, puisqu'elles se lisent mal
+ *  quand on prend ce champ pour une clef. */
+export function abdeckungCouple(racine = RACINE) {
+  const z = abdeckungZeilen(racine);
+  const couvertes = z.filter((x) => x.szenario);
+  return {
+    lignes: z.length,
+    couvertesParUnGeste: couvertes.length,
+    sansGeste: z.length - couvertes.length,
+    aGestesJoints: couvertes.filter((x) => String(x.szenario).includes(" · ")).length,
+    parSource: Object.fromEntries([...new Set(z.map((x) => x.quelle || "(fiche)"))].sort().map((q) => {
+      const l = z.filter((x) => (x.quelle || "(fiche)") === q);
+      return [q, { lignes: l.length, couvertes: l.filter((x) => x.szenario).length, sansGeste: l.filter((x) => !x.szenario).length }];
+    })),
+    regle: "le champ szenario nomme les gestes qui couvrent la ligne, et non une clef : vide veut dire « aucun geste ne cite cette ancre », et ce vide est produit par construction, pas par accident",
+  };
 }
 
 export function lignesSansId(racine = RACINE) {

@@ -1,18 +1,16 @@
 {
   "titel": "PORTE 6 · les éléments que seuls des gestes morts couvrent — liste à signer par Wilfrid",
   "regel": "concept §12 décision 4 et §2 précision 3 : une exclusion n'existe que signée, ligne par ligne avec son motif ; l'autre chemin est de rendre un geste jouable à ces éléments",
-  "gemessen": "2026-10-13T00:06",
+  "gemessen": "2026-10-13T00:49",
   "quelle": "liesDrehbuch sur la tête courante ; mort = banc.spielbar ET ecran.spielbar faux",
   "summe": {
     "gesten": 7279,
-    "gestenMorts": 376,
-    "elemente": 222,
+    "gestenMorts": 369,
+    "elemente": 207,
     "sorten": {
-      "ansicht": 1,
       "funktion": 187,
-      "klausel": 15,
+      "klausel": 2,
       "kontrolle": 16,
-      "schirm-p5": 1,
       "tor": 2
     }
   },
@@ -22,14 +20,6 @@
     "rahmen": "Délégation donnée par Wilfrid après présentation de la liste (226 éléments, chacun avec son motif) dans le rapport du soir ; la coordination signe selon sa recommandation : les éléments restent exclus TANT QU AUCUN geste vivant ne les couvre, chaque ligne garde son motif, et une ligne SORT de la liste sans nouvelle signature dès qu un lot rend un geste jouable qui la couvre (le chemin préféré du plan F1 reste la conversion)."
   },
   "elemente": [
-    {
-      "element": "ansicht:navigation",
-      "gesten": [
-        "2026-11-28|einsatzleiter|link-kopieren|kasten#v3",
-        "2026-11-28|mitarbeiter|link-fremd-oeffnen|kasten#v3"
-      ],
-      "motif": "le presse-papiers est un geste du navigateur"
-    },
     {
       "element": "funktion:BE|einsatzleiter|einsatzleiter-antr-telephonique",
       "gesten": [
@@ -1347,102 +1337,11 @@
       "motif": "l'écran de connexion se rend en balisage, mais la bascule de profil et la langue sont des gestes du navigateur"
     },
     {
-      "element": "klausel:294",
-      "gesten": [
-        "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
-      ],
-      "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:305",
-      "gesten": [
-        "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
-      ],
-      "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:357",
-      "gesten": [
-        "2026-11-29|master|tutorial-telefon|375px#v3"
-      ],
-      "motif": "mise en page au téléphone (375 px) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:360",
-      "gesten": [
-        "2026-11-29|master|tutorial-telefon|375px#v3"
-      ],
-      "motif": "mise en page au téléphone (375 px) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:361",
-      "gesten": [
-        "2026-11-29|master|tutorial-telefon|375px#v3"
-      ],
-      "motif": "mise en page au téléphone (375 px) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:363",
-      "gesten": [
-        "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
-      ],
-      "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:364",
-      "gesten": [
-        "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
-      ],
-      "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:373",
-      "gesten": [
-        "2026-11-29|master|tutorial-start|alle-profile#v3"
-      ],
-      "motif": "la page d'accueil du Tutorial est une feuille du navigateur ; le banc tient le registre des chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
-    },
-    {
       "element": "klausel:395",
       "gesten": [
         "2026-12-09|master|session-25-minutes|wache#v3"
       ],
       "motif": "temps réel hors de l'horloge de test, seule sur le pool : le banc n'est pas un navigateur"
-    },
-    {
-      "element": "klausel:407",
-      "gesten": [
-        "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
-      ],
-      "motif": "le rechargement de la page et l'adresse sont des gestes du navigateur"
-    },
-    {
-      "element": "klausel:417",
-      "gesten": [
-        "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
-      ],
-      "motif": "le rechargement de la page et l'adresse sont des gestes du navigateur"
-    },
-    {
-      "element": "klausel:476",
-      "gesten": [
-        "2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
-      ],
-      "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:494",
-      "gesten": [
-        "2026-11-29|mitarbeiter|mobbar|375px#v3"
-      ],
-      "motif": "mise en page sous 430 px (barre du bas) : seul l'écran la juge"
-    },
-    {
-      "element": "klausel:507",
-      "gesten": [
-        "2026-11-27|mitarbeiter|telefon-scroll|M04#v3"
-      ],
-      "motif": "le défilement du doigt et l'overscroll sont des gestes du navigateur sur téléphone"
     },
     {
       "element": "kontrolle:baustelleCascade.verwaisteBaustellendatenBereinigen|LIVE RIGHT REMOVED",
@@ -1557,13 +1456,6 @@
       "motif": "la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer"
     },
     {
-      "element": "schirm-p5:navigation",
-      "gesten": [
-        "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
-      ],
-      "motif": "le rechargement de la page et l'adresse sont des gestes du navigateur"
-    },
-    {
       "element": "tor:fahrgemeinschaftenRepository.fahrerWechseln",
       "gesten": [
         "2026-11-30|fahrgemeinschaft|funktion|fg-fahrer-wechseln#v3"
@@ -1601,6 +1493,86 @@
           "element": "klausel:322",
           "motif": "le Wächter tourne en arrière-plan du navigateur ; le banc appelle sa règle, pas sa minuterie",
           "preuve_sortie": "couvert par un geste vivant : 2026-12-01|unterkunft|waechter-lesen|entscheidung#v3"
+        }
+      ]
+    },
+    {
+      "quand": "2026-10-13",
+      "elements": [
+        {
+          "element": "ansicht:navigation",
+          "motif": "le presse-papiers est un geste du navigateur",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-28|einsatzleiter|link-kopieren|kasten#v3"
+        },
+        {
+          "element": "klausel:294",
+          "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "element": "klausel:305",
+          "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "element": "klausel:357",
+          "motif": "mise en page au téléphone (375 px) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|master|tutorial-telefon|375px#v3"
+        },
+        {
+          "element": "klausel:360",
+          "motif": "mise en page au téléphone (375 px) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|master|tutorial-telefon|375px#v3"
+        },
+        {
+          "element": "klausel:361",
+          "motif": "mise en page au téléphone (375 px) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|master|tutorial-telefon|375px#v3"
+        },
+        {
+          "element": "klausel:363",
+          "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "element": "klausel:364",
+          "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "element": "klausel:373",
+          "motif": "la page d'accueil du Tutorial est une feuille du navigateur ; le banc tient le registre des chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|master|tutorial-start|alle-profile#v3"
+        },
+        {
+          "element": "klausel:407",
+          "motif": "le rechargement de la page et l'adresse sont des gestes du navigateur",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
+        },
+        {
+          "element": "klausel:417",
+          "motif": "le rechargement de la page et l'adresse sont des gestes du navigateur",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
+        },
+        {
+          "element": "klausel:476",
+          "motif": "mise en page sous 430 px (pastilles, respiration, libellés) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|mitarbeiter|menue-tiroir|375px#v3"
+        },
+        {
+          "element": "klausel:494",
+          "motif": "mise en page sous 430 px (barre du bas) : seul l'écran la juge",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-29|mitarbeiter|mobbar|375px#v3"
+        },
+        {
+          "element": "klausel:507",
+          "motif": "le défilement du doigt et l'overscroll sont des gestes du navigateur sur téléphone",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-27|mitarbeiter|telefon-scroll|M04#v3"
+        },
+        {
+          "element": "schirm-p5:navigation",
+          "motif": "le rechargement de la page et l'adresse sont des gestes du navigateur",
+          "preuve_sortie": "couvert par un geste vivant : 2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3"
         }
       ]
     }
