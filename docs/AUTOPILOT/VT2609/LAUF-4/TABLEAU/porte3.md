@@ -268,3 +268,47 @@ Mitarbeiter-Datensatz ». Le vide venait de mon attente, pas de l'app.
 
 Rien n'est posé sur `v2-socle` ni `main`. Aucun jeton accepté, aucun secret dans
 mes sorties.
+
+---
+
+## 13.10 — LA PREMIÈRE PREUVE D'ÉCRAN : la colonne passe de 0 à 2 PASS
+
+Tête mesurée : **`d3e1828ec`** (train 35), lue sur `origin/v2-socle` par celui
+qui agit. Paquet servi : Vite-dev, `/src/legacy/App.jsx` transformé, sur
+`http://localhost:5199` — pas de `dist`, donc pas d'`index-<empreinte>.js`.
+Arbre réellement servi vérifié par `/proc/697/cwd -> /t35`.
+
+Son zéro est exact, vérifié avant d'y toucher :
+
+```
+SANS   ecran : 0 fichier, 0 ligne   →  fonctions : 0 PASS, 767 nicht gespielt
+AVEC   ecran : 1 fichier, 2 lignes  →  fonctions : 2 PASS, 765 nicht gespielt
+```
+
+Zéro orphelin, zéro illisible, `register-spalten.mjs` en code 0.
+
+**Les deux prouvées, contre l'oracle écrit du registre (`rezepte[].lesen[]`) :**
+`dcnp-r2` (zéro geste — le bouton grisé et son `title` « Zuerst einen Kasten
+wählen. », 2/2 clauses) et `dcf-r1` (un geste — les cinq sections, l'adresse
+`/datencenter/dc-dok-…`, le rechargement qui rouvre la même fiche, 3/3).
+
+**Et trois faux rouges que je n'ai PAS écrits.** `nk-r1` lisait « Offen 0 » là
+où son oracle exige « nicht gemessen » — la loi de la nuit, en apparence. C'était
+un faux rouge **de mesure** : son geste est « ouvrir AVANT que la lecture ait
+répondu », et j'avais lu 3 s trop tard, là où le zéro est VRAI. Fenêtre courue à
+40 ms : non attrapée, la source étant locale et synchrone
+(`NkRegister.jsx:130`). Le code implémente la loi **juste** —
+`gelesen = frage.data !== undefined` (`:138`), exactement le critère dont
+l'absence était le défaut de `KoordinationWaechter`. **GARÉ**, témoin déjà en
+test unitaire, et aucune ligne de preuve posée : ni le faux vert, ni le faux rouge.
+
+`datencenter-zu-klaeren` et `assistent-befehl` sont **NON JOUABLES PAR DESSEIN** :
+leurs oracles exigent un effet sur le monde partagé (« Zuordnung bestätigt » au
+Verlauf ; l'ordre « durchgeführt » avec la cloche « Aus Schicht entfernt » chez la
+personne). Rien d'IMPOSSIBLE, rien de GESTE SANS PORTE.
+
+**Ce que ça ne prouve pas** : ni que les 22 joignabilités sont des lectures, ni
+plus de deux recettes sur quatre, ni rien des 765 restantes.
+
+Rapport : [`RAPPORTS/P3-LECTURES-D-ECRAN.md`](../RAPPORTS/P3-LECTURES-D-ECRAN.md).
+Rien sur `v2-socle` ni `main`.
