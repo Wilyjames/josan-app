@@ -9,6 +9,13 @@ ancre » sur la fenêtre, au juge, à la mesure du relevé.
 
 Portes relevées : 411 ; gabarit écrit : 48 ; non jouables par dessein : 14 ; sans gabarit, à combler : 349.
 
+**L'UNITÉ DE CE FICHIER EST LA PORTE, ET ELLE NE SE COMPARE PAS AU COMPTEUR DU TABLEAU.** Ici, des PORTES :
+411 relevées sur les 516 de la fenêtre (`portes-fenetre.json`), dont 349 restent à combler. Le compteur
+des « 288 à couvrir » de `TABLEAU/CET.md` compte des GESTES : ceux que le juge dit jouables à blanc seulement,
+recette à écrire (`nurTrocken`, `pruefen.mjs`), sur les 7 281 gestes de la fenêtre. Une porte porte plusieurs
+gestes, et tout geste n'est pas de ce compte-là (un refus n'y entre jamais) : un seul gabarit décompte donc
+plusieurs gestes, les deux nombres baissent à des rythmes différents, et aucun n'est le reste de l'autre.
+
 **Deux colonnes qui ne disent pas la même chose.** « Non jouable par dessein » : le jeu de la porte clôt ou détruit un état partagé, ou
 écrit autre chose que son geste ; elle n'est PAS un trou à combler (section du même nom, en fin de fichier). « Sans gabarit » : il manque
 un instrument (ancre, clef, interpolation, appelant) ; c'est là que se comble le travail.
