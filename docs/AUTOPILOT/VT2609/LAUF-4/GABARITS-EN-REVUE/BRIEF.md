@@ -113,6 +113,19 @@ La table des vues de l'app : `src/lib/navigation/adresse.js` et `docs/AUTOPILOT/
    Depuis K9 a964b4128, le juge n'exige plus `braucht` d'un essai interdit (refus) et ne compte plus `""`
    comme absent : les refus #deckung (eingabe = basis seule) ne régressent plus, le rangement `retenu-k9/`
    n'a plus lieu d'être. La règle demeure : AUCUN geste jouable avant ne devient fautif après (regress.mjs).
+5 ter. **NON JOUABLE PAR DESSEIN (règle de CET, 13.10).** Un gabarit se juge à ce que son clic ferait, pas
+   à la porte qu'il touche : si le seul chemin d'écran vers une porte entraîne une écriture que le geste ne
+   demande pas, ou clôt ou détruit un état partagé (un mois, une Baustelle, un homme), la porte est non
+   jouable par dessein — retenue pour la séance finale ou écartée, avec ce motif au registre — et non un
+   trou à combler. Exemple : `dokumentationRepository.monatArchivieren`, dont le seul appelant est la
+   cascade de « Monat schließen » : le jouer clôturerait un mois. Au registre : `"dessein": "<motif>"`, en
+   plus de la cause ; le gabarit, s'il existe, va dans `destructeur/` de ton lot, jamais à côté des autres.
+5 quater. **L'état de l'écran se règle sur le geste.** Une date, un mois, une période (« tag » / « woche » /
+   « monat »), une Abteilung choisis par l'écran ont un DÉFAUT (aujourd'hui, le mois courant, le premier
+   de la liste) : si la porte les reçoit, le gabarit les règle d'abord sur `${eingabe.…}`, sinon le geste
+   écrit pour un autre jour que le sien. Cinq gabarits ont été renvoyés pour ce seul motif (W22, W23, W27).
+   Écris les citations sous la forme `${eingabe.x}` : depuis le train 33 le juge vérifie les deux formes,
+   mais celle-ci se lit sans ambiguïté.
 6. Un champ obligatoire de l'interface (motif « Grund », etc.) doit être rempli par un pas, avec la valeur
    du geste (`$eingabe.grund`…) : sinon le bouton reste désactivé.
 7. Tu n'écris QUE dans ton dossier de travail `docs/AUTOPILOT/VT2609/LAUF-4/GABARITS-EN-REVUE/<lot>/`.
