@@ -1059,3 +1059,226 @@ suivi une pose de compteurs et de jours. Le train 9 (`b0dacaaae`) était déjà 
 mesure s'est terminée et annonce précisément ces compteurs : la quittance suivante dira lesquels
 il éteint. Je n'impute pas les seize commit par commit avant de le savoir : ce serait du travail
 perdu si le train suivant les a déjà réglés.
+
+## 29. Quittance 13 — tête `b0dacaaae` (train 9) : la famille des compteurs est fermée
+
+Tête vérifiée exacte avant lancement (`rev-list --count` → 0). `EXIT_CI=0` et `EXIT_BUILD=0`
+**lus sur la commande, sans redirection ni tube** — règle d'atelier de la coordination, après
+trois pièges de tube dans la journée chez d'autres fenêtres et un chez moi. Arbre à 0 modif au
+départ, un passage, 787,03 s.
+
+| Mesure | Train 8 (`cfb3b3788`) | Train 9 (`b0dacaaae`) |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 10 | **9** |
+| Essais rouges | 16 | **13** |
+| Essais verts | 31 572 | **31 575** (9 sautés, 31 597 au total) |
+| `src/__tests__/lauf4` | 890 essais, 13 rouges | **890 essais, 10 rouges** |
+
+### Quatre éteints, un nouveau — le détail nominatif
+
+**Éteints par le train 9 (4), et c'est exactement la famille des compteurs** :
+`ecran-schirmnamen` ④ et ⑤, `liens` ③ et ⑦. Vérifié aussi hors suite : `ecran-schirmnamen`
+rend 5/5 et `liens` 9/9 sur cette tête. La prédiction de la coordination se confirme, et le
+fait de procédé de la §28 tient : au train 8 les données portaient déjà 17 626 et 767 quand les
+bancs attendaient 14 625 et 765 ; au train 9 les deux sont au même point.
+
+**Tiennent (8)** : `gate-sweep` (4e tête), `zweitfunktion` ⑪, `ecran-p5` ①, `heritage` ⑤,
+`kontrollen` ①, `konversion-8-14` ② sur les jours 03, 04, 06, 07 et 08.12, `woche3` ⑨,
+`w5-die-zelle` ①.
+
+**Nouveau (1)** — `lauf4/joubar.test.js` ④ « le fichier écrit est le relevé du jour (le tableau
+se régénère, il ne se fige pas) » :
+
+- **Motif** : « tableau en retard sur le Drehbuch ou sur le code : relancer
+  `node scripts/v10/lauf4/joubar.mjs` » — le banc nomme son remède, comme `liens.mjs` à la §16.
+- **Reproduction** : rouge joué seul sur arbre propre, 1 sur 6.
+- **Imputation, et sa limite dite** : vert au train 8 (6 essais, 0 rouge, rapport JSON), donc
+  entré dans les **18 commits** de `cfb3b3788..b0dacaaae`. Fait mesuré qui oriente : **aucun de
+  ces 18 commits ne touche `JOUBAR-TABELLE.json` ni `joubar.mjs`**. Ce n'est donc pas la table
+  qui a bougé, c'est le Drehbuch ou le code **sous** elle. Je ne nomme pas un commit sans
+  l'avoir mesuré — la faute de la §24 — et je peux bisecter les 18 si la coordination veut le
+  nom ; le remède, lui, ne dépend pas du nom.
+- **Cinquième occurrence du motif** « artefact non régénéré dans le même geste », après le
+  registre des liens, le Gate Sweep, le jour 26.11 et les jours v3. La règle adoptée après la
+  §18 devrait couvrir `JOUBAR-TABELLE` aussi.
+
+### Lecture
+
+Le train 9 va dans le bon sens : 16 → 13 essais rouges, et la seule famille qu'il visait est
+éteinte. Aucun des 13 n'est un comportement d'app cassé : ce sont des lois de bancs et des
+artefacts en retard. Deux ne se fermeront pas d'eux-mêmes et sont au tableau de la coordination
+(`heritage` ⑤, deux constats manquants au registre ; les deux rouges d'écran, qui rebougeront à
+chaque pose d'ancres de K16 tant que ces bancs s'ancrent à un texte recopié et non au composant).
+
+## 30. Seconde mesure, distincte de la suite — le plan de couverture sur `b0dacaaae`
+
+**Ce ne sont pas des chiffres de ma suite de tests.** Instrument :
+`scripts/v10/lauf4/deckung-plan.mjs`, joué sur `b0dacaaae`. Chaque chiffre porte son mot et son
+dénominateur, selon le vocabulaire tranché : **JOUÉ** = le banc a joué le geste ; **JOUABLE** =
+jouable au banc ET à l'écran.
+
+- **Gestes lus : 7 279**, répartis en `deckung` 822, `kontrolle` 3 172, `v3` 2 675, `woche3` 423,
+  `stoerung` 177, `regression` 10.
+- **JOUABLE (banc ET écran) : 5 590 sur 7 279 gestes.** Le reste : 1 193 gestes jouables au banc
+  seulement, 120 à l'écran seulement, 376 d'aucun côté.
+- Sur les **éléments** à couvrir, dénominateur différent et qu'il ne faut pas mélanger aux
+  gestes : **11 151 éléments à couvrir**, dont **7 510 JOUABLES** (banc et écran), **8 201 JOUÉS
+  au banc**, 7 578 à l'écran, et **3 416 trous**. Les trous se concentrent sur `lien`
+  (1 670 sur 1 670, aucun couvert), `kontrolle` (759 sur 5 643), `klausel` (171 sur 260),
+  `funktion` (175 sur 765) et `komponente` (156 sur 277).
+- Hors couverture mais relevé par l'outil : 225 exclusions signées, 1 sans effet ;
+  1 592 renvois de gestes vers un élément inconnu ; 38 portes nommées par des gestes et absentes
+  du Gate Sweep, dans 417 gestes — que l'outil qualifie lui-même de « constat pour le registre,
+  pas un trou ».
+
+### Deux avertissements de méthode sur cet instrument
+
+1. **Il écrit, même sans `--rapport`.** Sa propre documentation (l. 106) présente `--rapport`
+   comme le mode qui « écrit le plan » ; en fait l'exécution nue a modifié
+   `docs/AUTOPILOT/VT2609/LAUF-4/DECKUNG-PLAN-LAUF-4.json`. J'ai restauré l'arbre aussitôt
+   (`git status` revérifié à 0). La seule différence de `--rapport` est le **code de sortie**. Il
+   n'existe donc pas de « lecture seule » avec cet outil tel quel : qui le joue doit restaurer.
+2. **Son code de sortie 1 n'est pas un échec.** L'outil l'écrit lui-même (l. 812) : « 1 tant que
+   le plan est ouvert, sauf en `--rapport` », et sa dernière ligne le répète. Lu sans savoir
+   cela, c'est un faux négatif — la famille du faux 1 que la coordination a rencontré à son
+   contrôle d'après-pose.
+
+### Ce que cette mesure ne dit pas
+
+Elle **ne reproduit pas** le thermomètre « 2 857 sur 7 278 ». Le dénominateur concorde à une
+unité près (7 279 gestes lus ici), mais aucun numérateur de cet instrument ne vaut 2 857 : le
+JOUABLE des gestes est 5 590. Le 2 857 vient vraisemblablement du tableau CET, qui compte les
+gestes rendus jouables par ses gabarits (sa ligne du 13.10 annonce 2 732 après son paquet 4), et
+non du plan de couverture. **Deux instruments, deux numérateurs : je donne celui que j'ai mesuré
+et je ne reprends pas l'autre.**
+
+Observation à vérifier par qui tient les comptes, donnée comme hypothèse et non comme fait : le
+plan rend **`deckung` 822** comme l'une de ses six catégories de gestes. Le « 822 » qui circulait
+comme un nombre de **tests** pourrait être ce compte de **gestes** — mon recompte de tests sur le
+périmètre `src/__tests__/lauf4` est 890 essais sur cette tête, et 853 sur `1f287c523`.
+
+## 31. La carte des instruments et de leurs numérateurs
+
+Deux chiffres justes qui portent le même nom sont pires qu'un chiffre faux, parce que personne
+ne les corrige. Voici donc, instrument par instrument, ce que chacun compte — et la distinction
+qui fait la valeur de cette carte : **ce que j'ai mesuré moi-même**, ce que j'ai seulement **lu**,
+et ce que je **n'ai pas joué**.
+
+### A. Ce que j'ai mesuré
+
+| | `npx vitest run` | `scripts/v10/lauf4/deckung-plan.mjs` |
+| --- | --- | --- |
+| **Compte exactement** | des **essais de test** (`it`/`test`), fichier par fichier | des **gestes** du Drehbuch, et séparément des **éléments** à couvrir |
+| **Dénominateur** | les essais collectés : **31 597** sur `b0dacaaae` | **deux**, à ne jamais mélanger : **7 279 gestes lus** et **11 151 éléments à couvrir** |
+| **Numérateur (tête nommée)** | 31 575 verts, 13 rouges, 9 sautés sur `b0dacaaae` | gestes **JOUABLES 5 590 / 7 279** ; éléments **JOUABLES 7 510 / 11 151**, **JOUÉS au banc 8 201 / 11 151**, trous **3 416** |
+| **Ne compte pas** | la couverture, les gestes, les écrans, les gabarits | les tests, et les gabarits posés par une fenêtre |
+| **Écrit-il ?** | **OUI** — réécrit des instantanés versionnés : `src/diagnose/seiten-abdeckung.json`, `gate-sweep.json`, `flex-zeilen.json`, `docs/.../WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`, `k3-datencenter-messung.json` | **OUI, même sans `--rapport`** : réécrit `docs/.../DECKUNG-PLAN-LAUF-4.json`, contrairement à sa documentation (l. 106) |
+| **Code de sortie fiable ?** | **Oui** : 0 tout vert, 1 au moindre rouge | **NON tel qu'on le croit** : **1 = « plan ouvert »**, pas un échec (l. 812). `--rapport` ne change que le code, pas l'écriture |
+| **Piège mesuré** | ses propres écritures changent le verdict de `gate-sweep` et `kontrollen` au passage suivant : d'où l'arbre vérifié à 0 modif avant chaque mesure (§16, §18) | qui le joue doit restaurer l'arbre derrière lui |
+
+**Mon recompte par périmètre** n'est pas un troisième instrument : c'est le rapport JSON de
+vitest (`--reporter=json`) agrégé par chemin. Sur `src/__tests__/lauf4` : 634 essais
+(`c595e71c0`), 728 (`77c7f4acf`), 853 (`1f287c523`), 890 (`cfb3b3788` et `b0dacaaae`).
+
+### B. Ce que j'ai lu sans le jouer
+
+- `docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/CET.md` — relevé d'une fenêtre, pas un exécutable. Sa
+  ligne du 13.10 annonce **2 732 gestes jouables** après son paquet 4 (2 688 avant le paquet 1),
+  et 304 portes relevées sur 516. Ce numérateur compte les gestes rendus jouables **par les
+  gabarits de cette fenêtre** : ce n'est ni le JOUABLE du plan, ni un compte de tests.
+- `docs/AUTOPILOT/VT2609/LAUF-4/TABLEAU/K11.md` — relevé d'une autre fenêtre : **7 278 gestes**
+  au plan rejoué, à une unité du dénominateur que j'ai mesuré (7 279).
+
+### C. Ce que je n'ai pas joué, et que je ne chiffre donc pas
+
+- `scripts/v10/lauf4/joubar.mjs` — nommé par son propre banc comme le remède de `joubar` ④
+  (« relancer »), régénère `JOUBAR-TABELLE.json`. Non joué : je ne pose pas.
+- `scripts/v10/lauf4/liens.mjs` — nommé de même par `liens` à la §16. Non joué.
+- **Le thermomètre « 3 360 sur 7 279 »** : son instrument est **`joubar.mjs`**, et sa phrase de
+  sortie porte le hash — « jouables 3360/7279, socle `02f4b52a9` ». Aucun de mes deux instruments
+  ne rend cette valeur (ni 5 590, ni 7 510, ni 8 201, ni 3 416), parce que `joubar` n'en fait pas
+  partie : je l'ai classé « pas joué », l'outil écrivant sa table et moi ne posant pas.
+  **Correction d'une formulation trop large de ma part** : « non rejoué par la vérification »
+  n'est pas « sans instrument ». Ce chiffre a un instrument, un dénominateur et un hash ; ce qui
+  lui manquait est un **rejeu par un non-poseur**, dépêché à F2 dans un arbre séparé. Et j'ai
+  depuis mesuré une deuxième valeur du même instrument, citée par `2363c56cb` : « 3153/7279,
+  socle `b0dacaaae` ». Le thermomètre de `joubar` monte donc de 3 153 à 3 360 entre ces deux
+  têtes : deux valeurs datées, pas une contradiction.
+
+### D. Les trois numérateurs qui portent le même nom
+
+| Numérateur | Dénominateur | Instrument | Ce qu'il veut dire |
+| --- | --- | --- | --- |
+| **5 590** | 7 279 gestes | `deckung-plan.mjs`, mesuré par moi sur `b0dacaaae` | gestes **JOUABLES** : au banc ET à l'écran |
+| **2 732** | — (sa fenêtre) | `TABLEAU/CET.md`, lu | gestes rendus jouables **par les gabarits de CET** |
+| **3 360** | 7 279 | `joubar.mjs`, **non rejoué par moi** (il écrit sa table) | gestes **JOUABLES** selon `joubar`, sur `02f4b52a9` ; 3 153 sur `b0dacaaae` |
+
+Les trois lignes ont donc un instrument, et la consigne de le nommer **dans la phrase** du
+thermomètre, comme on nomme un hash, suffit à lever la confusion : trois instruments comptent
+trois choses différentes sous le même mot. Ce qui reste à faire pour la troisième n'est pas de la
+nommer mais de la **rejouer hors du poseur**, parce qu'un chiffre publié par qui le produit n'a
+pas la même valeur qu'un chiffre vérifié par qui ne le produit pas.
+
+**Un fait de méthode qui vaut pour toute cette carte** : un instrument qui modifie ce qu'il
+mesure n'est pas neutre. Deux de mes trois instruments salissent l'arbre qu'ils mesurent —
+`vitest` par ses six instantanés, `deckung-plan` par sa table même sans `--rapport` — et aucun
+des deux ne le dit dans sa documentation. C'est la raison profonde de la règle de l'arbre
+vérifié à zéro modification, et non une précaution de confort.
+
+## 32. Quittance 14 — tête `d4f38cb86` (train 12) : quatre fermetures, trois natures
+
+**La tête nommée au signal n'était plus la tête.** `02f4b52a9` (train 11) avait 41 commits
+derrière lui quand j'ai vérifié ; j'ai donc mesuré `d4f38cb86` (train 12, 02:34:20), vérifié tête
+exacte (`rev-list --count` → 0) et contenant le train 11
+(`merge-base --is-ancestor 02f4b52a9 HEAD`). Un train passé **avant** le départ se corrige en
+changeant de hash ; un train passé **pendant** la course se date et ne se rattrape pas.
+
+`EXIT_CI=0`, `EXIT_BUILD=0` lus sur la commande sans tube. Arbre à 0 modif. Départ 02:36:49,
+795,92 s.
+
+| Mesure | Train 9 | Train 12 |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 9 | **6** |
+| Essais rouges | 13 | **11** |
+| Essais verts | 31 575 | **31 607** (9 sautés, 31 627 au total) |
+| `src/__tests__/lauf4` | 890 essais, 10 rouges | **908 essais** (83 fichiers), 10 rouges |
+
+### Quatre éteints — et la nature de chaque fermeture, parce qu'elles ne valent pas pareil
+
+| Rouge éteint | Comment | Ce que ça garantit |
+| --- | --- | --- |
+| `zweitfunktion` ⑪ et `w5-die-zelle` ① | `d8f50c603` — « K16 : les deux bancs rougis par ma pose, **réancrés au composant** » | **Fermeture structurelle.** Ces deux bancs sortent de la famille : ils ne rougiront plus à chaque pose d'ancres, exactement le remède recommandé |
+| `heritage` ⑤ | `39f43e249` a touché `BEFUNDE.jsonl` | **Fermeture par le registre** : les constats manquants y sont. Le banc, lui, compare toujours un nombre |
+| `joubar` ④ | banc aligné par `2363c56cb` (vocabulaire jouable/joué) **et** table régénérée aux trains 10, 11 et 12 | **Fermeture fragile.** Ce n'est **pas** la conversion aux ensembles : la table est régénérée à chaque train, donc le rouge revient si un train l'oublie |
+
+C'est la distinction promise : trois fermetures, trois valeurs. Seule la première met son banc
+définitivement hors d'atteinte.
+
+### Le rouge nouveau est un gardien qui a fait son office — et c'est une décision, pas un défaut
+
+`lauf4/gardien-cockpit-jour-semaine.test.js`, deux essais : « forme non reconnue » et
+« `expected 'function Cockpit({data,…' not to match /berlinTag/` ».
+
+- **Motif** : le gardien ④ énonce la loi d'**une** ligne de `src/legacy/App.jsx` (l. 6196) —
+  `now − revDate(week.monday)`, sans plancher, divisé par un jour — et interdit `berlinTag` dans
+  cette fonction. La ligne vaut aujourd'hui `berlinTageDiff(week.monday, now)`.
+- **Reproduction** : 2 rouges sur 8, joué seul, arbre vérifié propre.
+- **Introducteur mesuré** : `069a8fb63` — « Lot 10 : la semaine du jour en jours de Berlin, et le
+  magasin qu'on ne remplace plus ». Le gardien rend **8/8 vert sur `069a8fb63^`** (= `cfb3b3788`)
+  et **2 rouges sur `069a8fb63`**.
+- **Lecture** : le changement est une **amélioration** — compter les jours en fuseau de Berlin
+  plutôt que soustraire deux horodatages, ce qui est précisément la famille de défauts que ce test
+  a chassée toute la nuit (S29, R17). Le gardien n'a pas trouvé une régression : il a trouvé que
+  sa propre loi est périmée. La question appartient donc à qui a posé le gardien (M5) et au lot 10 :
+  **mettre à jour la loi du gardien, ou rendre la ligne**. Je ne tranche pas, comme pour le geste
+  d'argent de K7 : ce n'est pas une mesure, c'est une décision.
+- Note qui a coûté une vérification : le gardien s'intitule « App.jsx » et lit en réalité
+  `src/legacy/App.jsx` — le fichier a déménagé et le banc a suivi, mais son titre ne le dit pas.
+
+### Les cinq qui tiennent
+
+`gate-sweep` (**quatrième tête**), `ecran-p5` ①, `kontrollen` ①, `konversion-8-14` ② sur les
+jours 03, 04, 06, 07 et 08.12, `woche3` ⑨. Les trois dernières sont la famille « artefact en
+retard » dont les propriétaires sont dépêchés sur le traitement par ensembles.

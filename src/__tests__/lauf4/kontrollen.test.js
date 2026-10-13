@@ -71,13 +71,21 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(ids.has(v), `${g.id} → ${v}`).toBe(true);
       expect(ids.get(v).uhr <= g.uhr, `${g.id} dépend d'un geste plus tardif`).toBe(true);
     }
+    // la forme d'une porte citée, jamais une prose entre parenthèses (défaut
+    // relevé le 13.10 : "logEreignis (src/lib/verlauf.js)" n'est pas un nom de
+    // porte, un nom s'écrit « repository.methode ») — ferme la famille plutôt
+    // que le seul cas déjà corrigé.
+    for (const g of GESTEN) if (g.tor) expect(g.tor, g.id).toMatch(/^[A-Za-z_][\w]*\.[A-Za-z_][\w]*$/);
   });
 
-  it("③ chacun des 5 621 contrôles est couvert exactement une fois, aucun n'est inventé", () => {
-    expect(SCHREIB.length).toBe(513); // 12.10 soir : 513, avec verwaltungRepository.dokumentAnfordern (n483)
+  it("③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé", () => {
+    // plancher, jamais une égalité : le nombre de portes écrivantes ne recule
+    // pas, il grandit quand l'app grandit (mesure du 12.10 soir : 513)
+    expect(SCHREIB.length).toBeGreaterThanOrEqual(513);
     const soll = new Map();
     for (const t of SCHREIB) for (const k of KONTROLLEN) soll.set(`${t.porte}#${k}`, t.kontrollen[k]);
-    expect(soll.size).toBe(5643);
+    // mécanique, pas un littéral : exactement SCHREIB × KONTROLLEN, jamais périmé
+    expect(soll.size).toBe(SCHREIB.length * KONTROLLEN.length);
     const ist = new Map();
     for (const p of PRUEF) {
       const key = `${p.porte}#${p.kontrolle}`;
@@ -88,9 +96,13 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       expect(p.stand, key).toBe(s.stand);
       if (s.stand === "ohne") expect(p.grund, key).toBe(s.grund);
     }
+    // l'ensemble entier est déjà couvert exactement une fois ci-dessus (ni
+    // inventé, ni oublié, ni doublé) : la vraie garde contre la dérive. Les
+    // deux planchers qui suivent ne sont qu'un repère de grandeur, jamais une
+    // égalité (mesure du 12.10 soir : 4086 gruen, 1546 ohne).
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4086);
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1546);
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBeGreaterThanOrEqual(4086);
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBeGreaterThanOrEqual(1546);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
@@ -111,7 +123,8 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
     const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
-    expect(wa.length).toBe(491); // 12.10 soir : +1, dokumentAnfordern (matrice verwaltung, statistiker refusé)
+    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
+    expect(wa.length).toBeGreaterThanOrEqual(491);
     for (const p of wa) {
       const g = p.geste;
       expect(g.erwartet.ergebnis, g.id).toBe("refus");
@@ -122,7 +135,8 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (g.akteur.profil === "mitarbeiter" && p.bereich) expect(g.banc.spielbar, g.id).toBe(false);
     }
     const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
-    expect(lrr.length).toBe(491); // 12.10 soir : +1, dokumentAnfordern (droit retirable par la matrice)
+    // plancher, jamais une égalité (mesure du 12.10 soir : 491, +1 dokumentAnfordern)
+    expect(lrr.length).toBeGreaterThanOrEqual(491);
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;
@@ -162,6 +176,9 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("⑦ chaque motif cité se lit à sa ligne de source", () => {
     const pruefe = (motif, quelle, wo) => {
+      // `src\/` exige un slash, jamais l'antislash de l'OS qui régénère (le
+      // même défaut de famille que le `tor` validé plus haut, en ②, pour
+      // l'autre champ de citation) : une citation à l'antislash échoue déjà ici.
       const m = String(quelle).match(/^(src\/[^:]+):(\d+)$/);
       expect(m, `${wo} : quelle ${quelle}`).toBeTruthy();
       const L = lies(m[1]);

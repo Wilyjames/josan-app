@@ -138,7 +138,9 @@ function clefenSuchen(datei, name, tiefe = 0) {
   if (!imp) return { treffer, dynamisch, rpcs, delegiert };
   const ziel = pfadAuf(dirname(datei.startsWith("/") ? datei : pfadAuf(RACINE, datei)), imp[1]);
   if (!existsSync(ziel)) return { treffer, dynamisch, rpcs, delegiert };
-  const kurz = ziel.startsWith(RACINE) ? ziel.slice(RACINE.length + 1) : ziel;
+  // toujours des slashes (voir code-anker.mjs:51) : `pfadAuf` (path.resolve)
+  // hérite le séparateur de l'OS qui régénère, jamais le citer tel quel.
+  const kurz = (ziel.startsWith(RACINE) ? ziel.slice(RACINE.length + 1) : ziel).split("\\").join("/");
   return clefenSuchen(kurz, name, tiefe + 1);
 }
 

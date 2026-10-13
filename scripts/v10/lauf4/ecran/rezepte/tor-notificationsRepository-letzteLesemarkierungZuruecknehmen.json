@@ -1,0 +1,14 @@
+{
+  "familie": "tor-notificationsRepository-letzteLesemarkierungZuruecknehmen",
+  "schirm": "plan",
+  "braucht": ["grund"],
+  "toren": ["notificationsRepository.letzteLesemarkierungZuruecknehmen"],
+  "schritte": [
+    { "klick": "schale-glocke-knopf", "nav": true },
+    { "warte": "schale-glocke-panel" },
+    { "klick": ".nc-alle-zurueck" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/notifications/components/NotificationBell.jsx:213-222 (lesemarkierungZurueck, défini seulement si quittiert) : ouvre frage({titel:\"Alle-gelesen zurücknehmen\", eingabe:{label:\"Grund\",pflicht:true}}) puis appelle letzteLesemarkierungZuruecknehmen(a.text) → hooks.js:112-113 → notificationsRepository.letzteLesemarkierungZuruecknehmen(who,{grund}). Bouton src/modules/notifications/components/NotificationCenter.jsx:364-367 (<button className=\"nc-alle nc-alle-zurueck\" onClick={onLesemarkierungZurueck}>↩ Alle-gelesen zurücknehmen</button> — même panneau que notificationsRepository.markAlleGelesen (déjà au catalogue), même ancres schale-glocke-knopf/panel (NotificationBell.jsx:238,279). Champ frage non mehrzeilig → .frage-box .frage-voll (même forme que tor-fuhrparkRepository-panneMelden.json du catalogue)."
+}

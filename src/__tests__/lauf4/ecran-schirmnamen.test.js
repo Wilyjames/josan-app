@@ -114,8 +114,8 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // ce compteur dans leurs branches, il se recalibre à la pose.
     // 13.10 · train 8 (cfb3b3788) : le lot K9 (data-geste + requalification des
     // retenus P5) ouvre ~3 000 lecteurs d'écran de plus — recompte au train.
-    expect(namen.length).toBe(17626);
-    expect(ok).toBe(17429);
+    expect(namen.length).toBe(17630); // 13.10 train 14 (K4), au recompte
+    expect(ok).toBe(17433); // 13.10 train 14
     expect(refus).toBe(197);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :

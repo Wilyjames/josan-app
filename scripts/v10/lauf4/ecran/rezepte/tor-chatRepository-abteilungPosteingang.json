@@ -1,0 +1,10 @@
+{
+  "familie": "tor-chatRepository-abteilungPosteingang",
+  "schirm": "msgs",
+  "braucht": [],
+  "toren": ["chatRepository.abteilungPosteingang"],
+  "schritte": [
+    { "warte": ".chat-abt-h:has-text(\"Posteingang der Mitarbeiter\")" }
+  ],
+  "anmerkung": "src/modules/chat/hooks.js:106-112 : useAbteilungPosteingang(drole, michId) appelle chatRepository.abteilungPosteingang({drole, michId}) dans son queryFn, enabled:!!drole — se déclenche automatiquement à l'ouverture de l'écran, sans clic. src/legacy/App.jsx:5784 : {view===\"msgs\"&&<DispoPosteingang data={data} drole={drole} .../>}. src/modules/chat/components/DispoPosteingang.jsx:92-93 : <div className=\"chatwrap\"><div className=\"chat-abt-h\"><b>{tt(\"Posteingang der Mitarbeiter\")}</b> — aucun data-anker dans ce fichier (vérifié par grep), d'où le sélecteur par texte rendu (allemand, langue source), permis par la règle 1 quand l'élément n'a pas d'ancre. braucht vide : aucun pas ne lit $eingabe."
+}

@@ -1,0 +1,58 @@
+{
+  "fahrgemeinschaftRepository.aussteigen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord} » — valeur de remplacement (règle 4), pas un id réel. Écran fahrgemeinschaft (FahrgemeinschaftBereich.jsx), la Fahrt listée n'a pas été vérifiée pour une ancre par id."
+  },
+  "fahrgemeinschaftRepository.fahrerZurueck": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/durchfuehrung/repository.js:105-108 (fahrerWiederDa), même cascade que fahrgemeinschaftRepository.fahrerAusgefallen (lot W22) : constat « Schicht durchgeführt » sur l'écran Durchführung, eingabe.maId est un id interne sans nom lisible pour viser la bonne ligne."
+  },
+  "fahrgemeinschaftRepository.loeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29} » — valeur de remplacement."
+  },
+  "fahrgemeinschaftRepository.wiederherstellen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « {id de la Fahrt manuelle ..., au Papierkorb} » — valeur de remplacement."
+  },
+  "fahrgemeinschaftRepository.anlegen": {
+    "etat": "ecrit",
+    "note": "REPRIS après renvoi de CET (datum ne se réglait pas) : ajouté fuelle sur le DatumFeld \"Tag\" avec wert=$eingabe.datum en premier pas, braucht += datum."
+  },
+  "fahrgemeinschaftRepository.einsteigen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)} » — valeur de remplacement."
+  },
+  "fahrgemeinschaftRepository.mitarbeiterEntfernt": {
+    "etat": "non-touche",
+    "note": "NE PAS ÉCRIRE (consigne du brief, section « À ne pas toucher » et clause de la coordination) : Austritt complet et irréversible des Stammdaten. Non généré en dossier, non investigué."
+  },
+  "notificationsRepository.sende": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "Au moins CINQ chemins RÜCKWEG mesurés dans son propre dossier : des variantes ok dont l'id nomme verwaltungRepository.dokumentAblaufMelden, datencenterRepository.unterlageAnfordern, lohnRepository.nachweisErzeugt, kraftstoffRepository.tuevAbweisen (chacune appelant sende comme effet de bord, eingabeKeys totalement différents de \"n\"), plus le chemin « antworten » du relais Josan dans la cloche (src/modules/notifications/components/NotificationBell.jsx:176-192 : aktion.kind===\"antworten\" → frage() → notificationsRepository.sende(antwort) puis .zurueckziehen(n.id)). Un gabarit fixé sur un seul de ces chemins cliquerait au mauvais endroit pour tous les autres."
+  },
+  "notificationsRepository.letzteLesemarkierungZuruecknehmen": {
+    "etat": "ecrit"
+  },
+  "notificationsRepository.zurueckziehen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "schirmHints du dossier : « aucun écran : la porte est appelée par les modules émetteurs (Wochenplan, Durchführung, Fahrgemeinschaft…) quand le fait est réglé ». Appelée aussi comme effet de bord du relais « antworten » (NotificationBell.jsx:191, juste après sende) — jamais une action autonome avec son propre bouton."
+  },
+  "notificationsRepository.ablehnungGrundKorrigieren": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/notifications/components/NotificationBell.jsx:199-211 (korrigieren, art===\"ablehnungGrund\") : panneau de correction dans la cloche, mais eingabe.id (« schicht-zuweisung:m03:30.11-06.12.26:2:0 ») est un id de notification sans texte affiché correspondant dans eingabe pour viser la bonne entrée du panneau sans deviner."
+  },
+  "notificationsRepository.erinnern": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "NotificationBell.jsx:166 (aktion.kind===\"snooze\" → erinnern(n.id, aktion.stunden||3)). eingabe.id est un id composite de notification (« chat:b_23-11-29-11-26_b7:c-lauf4-k4-m07-01:dispo:einsatzleiter ») sans texte affiché correspondant pour viser la bonne cloche."
+  }
+}

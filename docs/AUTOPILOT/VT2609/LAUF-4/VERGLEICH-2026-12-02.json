@@ -17,24 +17,25 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 65,
+    "A": 83,
     "B": 0,
     "C": 0,
-    "I": 6,
-    "M": 38,
-    "OFFEN": 97
+    "I": 0,
+    "M": 22,
+    "OFFEN": 101
   },
-  "offen": 109,
+  "offen": 105,
   "ohneGeste": [],
   "gesten": [
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : index.includes is not a function",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "l'eingabe ne se construit pas : index.includes is not a function"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -52,12 +53,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : index.includes is not a function",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "l'eingabe ne se construit pas : index.includes is not a function"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -75,12 +77,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : index.includes is not a function",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "l'eingabe ne se construit pas : index.includes is not a function"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -98,12 +101,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M07-B07-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : index.includes is not a function",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "l'eingabe ne se construit pas : index.includes is not a function"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -121,12 +125,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|schicht-setzen|M10-B03-0600#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : index.includes is not a function",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune entrée au journal)",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "l'eingabe ne se construit pas : index.includes is not a function"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
       },
       "ecran": null,
       "orakel": {
@@ -172,12 +177,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 676 → 677 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 676 → 677 avis)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 676 → 677 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 676 → 677 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -195,12 +201,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M04-B07-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 678 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 678 avis)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 677 → 678 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 677 → 678 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -218,12 +225,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 679 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 679 avis)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 678 → 679 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 678 → 679 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -241,12 +249,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M07-B07-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 679 → 680 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 679 → 680 avis)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 679 → 680 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 679 → 680 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -264,12 +273,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|schicht-bestaetigen|M10-B03-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 680 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 680 → 681 avis)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 680 → 681 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 680 → 681 avis)"
       },
       "ecran": null,
       "orakel": {
@@ -742,11 +752,11 @@
       "id": "2026-12-02|einsatzleiter|lage-lesen|material-nicht-bereit#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 86 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 15 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 162 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 17 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "86 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 15 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)"
+        "motif": "162 ligne(s) au cloche, aucune ne porte « Material nicht bereit » (états vus : ungelesen, gelesen) ; 17 ligne(s) au cloche, aucune ne porte « Befund » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -808,12 +818,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M09-B02-2200#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -833,11 +844,11 @@
       "id": "2026-12-02|mitarbeiter|kraftstoff-anfrage|nr28#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : fuel (5 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
+        "motif": "relecture en échec : fuel (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht, beleg_erhalten))"
       },
       "ecran": null,
       "orakel": {
@@ -904,11 +915,11 @@
       "id": "2026-12-02|material|glocke-zurueck-lesen|nicht-erhalten-B07#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 15 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 17 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "15 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : ungelesen, gelesen)"
+        "motif": "17 ligne(s) au cloche, aucune ne porte « Meldung „Material nicht erhalten“ zurückgezogen » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -928,11 +939,11 @@
       "id": "2026-12-02|einsatzleiter|lage-zurueck-lesen|material-nicht-bereit#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 86 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)",
+      "motif": "le monde ne porte pas l'objet du geste : 162 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "86 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)"
+        "motif": "162 ligne(s) au cloche, aucune ne porte « ohne Material-Meldung B07 » (états vus : ungelesen, gelesen)"
       },
       "ecran": null,
       "orakel": {
@@ -952,11 +963,11 @@
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 10 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe, verlust, schaden, rueckgabe)",
+      "motif": "le monde ne porte pas l'objet du geste : 11 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "10 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe, verlust, schaden, rueckgabe)"
+        "motif": "11 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 » (états vus : ausgabe)"
       },
       "ecran": null,
       "orakel": {
@@ -974,42 +985,47 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-gruppe|M03-B01#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-antwort|M03-B01#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-privat|M03-B01#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
       },
       "ecran": null,
       "orakel": {
@@ -1019,12 +1035,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-bearbeiten|M03-B01#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Nachricht » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1038,16 +1055,21 @@
             "soll": "bearbeitet"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Nachricht"
+      ]
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-loeschen|M03-B01#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc n'a rien à chiffrer pour « Nachricht » : ces valeurs se relisent à l'écran",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "PASS",
+        "ergebnis": "ok",
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1061,17 +1083,21 @@
             "soll": "zurückgenommen"
           }
         ]
-      }
+      },
+      "fehlt": "ecran",
+      "fuerEcran": [
+        "Nachricht"
+      ]
     },
     {
       "id": "2026-12-02|verwaltung|schulung-speichern|M01#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (aucune Schicht de Jonas Weber le 2026-12-02 au plan)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (aucune Schicht de Jonas Weber le 2026-12-02 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -1115,11 +1141,11 @@
       "id": "2026-12-02|verwaltung|dokument-abgelaufen-lesen|M06#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -1131,11 +1157,11 @@
       "id": "2026-12-02|verwaltung|schulung-speichern|M06#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (aucune Schicht de Andrei Popescu le 2026-12-02 au plan)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (aucune Schicht de Andrei Popescu le 2026-12-02 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -1155,11 +1181,11 @@
       "id": "2026-12-02|verwaltung|schulung-speichern|M11#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (aucune Schicht de Sarah Collins le 2026-12-02 au plan)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (aucune Schicht de Sarah Collins le 2026-12-02 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -1179,11 +1205,11 @@
       "id": "2026-12-02|verwaltung|schulung-speichern|M13#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (aucune Schicht de Piotr Zieliński le 2026-12-02 au plan)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (aucune Schicht de Piotr Zieliński le 2026-12-02 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -1203,11 +1229,11 @@
       "id": "2026-12-02|verwaltung|schulung-speichern|M14#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (aucune Schicht de Stefan Huber le 2026-12-02 au plan)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (aucune Schicht de Stefan Huber le 2026-12-02 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -1227,11 +1253,11 @@
       "id": "2026-12-02|verwaltung|schulung-speichern|M15#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (aucune Schicht de Burak Şahin le 2026-12-02 au plan)",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (aucune Schicht de Burak Şahin le 2026-12-02 au plan)"
       },
       "ecran": null,
       "orakel": {
@@ -1251,11 +1277,11 @@
       "id": "2026-12-02|verwaltung|dokument-regel-lesen|M06#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)",
+      "motif": "le monde ne porte pas l'objet du geste : 5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : offen) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan ; 6 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
+        "motif": "5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » (états vus : offen) ; 2 ligne(s) au registre des Abzüge, aucune ne porte « blockiert » (états vus : kraftstoff, vorschuss-genehmigt)"
       },
       "ecran": null,
       "orakel": {
@@ -1278,12 +1304,13 @@
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « délai de 30 minutes dépassé : la modification est refusée et le dit », obtenu « fensterAbgelaufen »",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « délai de 30 minutes dépassé : la modification est refusée et le dit », obtenu « fensterAbgelaufen »"
       },
       "ecran": null,
       "orakel": {
@@ -1375,13 +1402,12 @@
     },
     {
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M02#v3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucune demande de Emre Kaya au registre des absences (12 en tout)",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "verdict": "MONDE",
+        "motif": "aucune demande de Emre Kaya au registre des absences (12 en tout)"
       },
       "ecran": null,
       "orakel": {
@@ -1417,11 +1443,11 @@
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M08#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -1441,11 +1467,11 @@
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M09#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -1465,11 +1491,11 @@
       "id": "2026-12-02|gf|abwesenheit-entscheiden|krank-M12#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : ma-tab:plan (la semaine 30.11-06.12.26 n'existe pas au plan)"
+        "motif": "relecture en échec : ma-tab:plan (5 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « krank » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -1689,12 +1715,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|zelle-dokument-refus|M06#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : l'eingabe ne se construit pas : index.includes is not a function",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
       "banc": {
-        "verdict": "FEHLER",
-        "motif": "l'eingabe ne se construit pas : index.includes is not a function"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
       },
       "ecran": null,
       "orakel": {
@@ -2147,11 +2174,11 @@
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M01#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Jonas Weber le 2026-12-02 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Jonas Weber le 2026-12-02 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -2171,11 +2198,11 @@
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M06#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Andrei Popescu le 2026-12-02 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Andrei Popescu le 2026-12-02 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -2195,11 +2222,11 @@
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M11#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Sarah Collins le 2026-12-02 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Sarah Collins le 2026-12-02 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -2219,11 +2246,11 @@
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M13#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Piotr Zieliński le 2026-12-02 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Piotr Zieliński le 2026-12-02 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -2243,11 +2270,11 @@
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M14#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Stefan Huber le 2026-12-02 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Stefan Huber le 2026-12-02 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -2267,11 +2294,11 @@
       "id": "2026-12-02|mitarbeiter|unterweisung-lesen|M15#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Burak Şahin le 2026-12-02 au plan",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "motif": "aucune Schicht de Burak Şahin le 2026-12-02 au plan"
       },
       "ecran": null,
       "orakel": {
@@ -2476,11 +2503,11 @@
       "id": "2026-12-02|lohn|buero-monat-pruefen|november#v3",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff, vorschuss-genehmigt))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : vorschuss-genehmigt))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : lohnauto (9 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : kraftstoff, vorschuss-genehmigt))"
+        "motif": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « geprüft » (états vus : vorschuss-genehmigt))"
       },
       "ecran": null,
       "orakel": {
@@ -3205,11 +3232,11 @@
       "id": "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (86 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : glocke (164 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "ok",
-        "motif": "relecture en échec : glocke (86 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
+        "motif": "relecture en échec : glocke (164 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : ungelesen, gelesen))"
       },
       "ecran": null,
       "orakel": {
@@ -3318,12 +3345,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3341,12 +3369,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M04-B07-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3364,12 +3393,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M05-B01-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3387,12 +3417,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M07-B07-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
@@ -3868,12 +3899,13 @@
     },
     {
       "id": "2026-12-02|einsatzleiter|durchfuehrung-feststellen|M10-B03-0600#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : la semaine 30.11-06.12.26 n'existe pas au plan",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)",
       "banc": {
-        "verdict": "MONDE",
-        "motif": "la semaine 30.11-06.12.26 n'existe pas au plan"
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : durchfuehrung (statut lu « offen », attendu « durchgeführt »)"
       },
       "ecran": null,
       "orakel": {
