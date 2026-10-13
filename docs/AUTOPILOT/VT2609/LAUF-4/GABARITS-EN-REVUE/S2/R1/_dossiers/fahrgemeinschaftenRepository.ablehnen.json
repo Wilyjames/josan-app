@@ -1,0 +1,246 @@
+{
+ "tor": "fahrgemeinschaftenRepository.ablehnen",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.ablehnen (src/modules/fahrgemeinschaft/repository.js:777)",
+ "gestenSansRecette": 13,
+ "eingabeKeysFrequence": {
+  "basis": 9,
+  "daten": 6,
+  "grund": 6,
+  "akteur": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: fahrgemeinschaft",
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "master: verlauf",
+  "fahrgemeinschaft: glocke",
+  "einsatzleiter: glocke",
+  "lnb: lage",
+  "qm: fahrgemeinschaft",
+  "gf: fahrgemeinschaft",
+  "teamleiter: fahrgemeinschaft",
+  "verwaltung: lage",
+  "statistiker: lage",
+  "projektmanager: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+  "akteur": {
+   "profil": "fahrgemeinschaft",
+   "konto": "p-rolle-fahrgemeinschaft"
+  },
+  "eingabe": {
+   "daten": {
+    "id": "fgv:2026-11-30:vt2609-b03-karlsruhe:m11",
+    "datum": "2026-11-30",
+    "baustelle": "VT2609-B03 Karlsruhe",
+    "uhrzeit": "06:00",
+    "fahrer": {
+     "maId": "m11",
+     "name": "Sarah Collins",
+     "start": "Bahnhofplatz 1a, 76137 Karlsruhe",
+     "startQuelle": "wohnort"
+    },
+    "fahrzeugId": "vt2609-fz-03",
+    "fahrzeugArt": "dienst",
+    "kennzeichen": "KA-VT 2603",
+    "plaetze": 4,
+    "mitfahrer": [
+     {
+      "maId": "m08",
+      "name": "Léa Martin",
+      "start": "Kaiserstr. 100, 76137 Karlsruhe",
+      "startQuelle": "wohnort"
+     }
+    ],
+    "simulation": false
+   },
+   "grund": "LAUF 4, essai : combinaison refusée, les deux personnes ne veulent pas partager la voiture",
+   "akteur": "Nils Broder"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Nils Broder : une Fahrgemeinschaft de statut Abgelehnt (pièce neuve avec ablehnGrund, issue d'un Vorschlag) ; le Vorschlag source quitte la file (fahrgemeinschaftenRepository.ablehnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|k10-unterkunft-refus-fahrgemeinschaft#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "fg-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-11-26|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|k10-lnb-refus-fahrgemeinschaft#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "fg-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|ohne-grund|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-teamleiter-refus-fahrgemeinschaft#deckung",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "fg-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-verwaltung-refus-fahrgemeinschaft#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "fg-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftenRepository.ablehnen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|k10-statistiker-refus-fahrgemeinschaft#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "fg-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-qm-refus-fahrgemeinschaft#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "fg-ablehnen"
+   ]
+  },
+  {
+   "id": "2026-12-13|k10-projektmanager-refus-fahrgemeinschaft#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "fg-ablehnen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|fahrgemeinschaft|funktion|fg-ablehnen#v3",
+   "rezept": {
+    "familie": "be/fahrgemeinschaft-1.mjs",
+    "anker": [
+     "fg-ablehnen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "mitarbeiter": "M10",
+    "baustelle": "VT2609-B02 Mannheim",
+    "anr": "A9001002",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Vorschläge › ✗ Ablehnen"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "fahrgemeinschaft",
+   "funktion": "Vorschläge › ✗ Ablehnen",
+   "input": "Écran Vorschläge, ✗ Ablehnen — boîte frage() , titre exact « Grund der Ablehnung? (Pflicht — bleibt dokumentiert) » ( FgVorschlaege.jsx:156 ). Comman…",
+   "anker": "fg-ablehnen",
+   "szenario": "BE|fahrgemeinschaft|fg-ablehnen"
+  }
+ ]
+}
