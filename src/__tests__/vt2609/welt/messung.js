@@ -512,6 +512,51 @@ function wochenBeginn(woche) {
  *  complète, pas porte par porte (il a déjà choisi de ne rien resserrer avant le test).
  *
  *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
+/** 13.10.2026 · LAUF 4 — LE JALON DES SEPT JOURS D'HIVER, dérivé d'avance (ordre de la deuxième
+ *  adjointe du 13.10). La porte 5 §4 dit que ces jours se jugent par le comparateur et leur
+ *  `erwartet` seuls tant que K13 (le bilan) et K11 (la couverture) n'ont pas étendu leur fenêtre.
+ *  Le jour où l'extension est décidée, il leur faudra ce jalon ; une dérivation ne périme pas
+ *  comme une mesure, elle se recalcule, donc elle peut attendre dans l'oracle sans coûter.
+ *
+ *  Un monde neuf par jour, pour la même raison que le jalon quotidien : dix-sept des dix-neuf
+ *  compteurs lisent le dépôt entier et ne valent que sur un monde rejoué jusqu'à ce jour-là. Le
+ *  16.12 est mesuré aussi, comme référence : sans lui, « rien ne bouge » n'aurait rien à quoi se
+ *  comparer. Lecture seule : le calendrier ne porte aucun geste après le 16.12. */
+export async function winterJalonMessen() {
+  const tage = DATENSATZ.woche3.winterTage.map((t) => t.datum);
+  const bezug = DATENSATZ.periode.bis;
+  const out = { _: "Les dix-neuf compteurs du monde à chacun des sept jours d'hiver, plus le dernier jour du lauf comme référence. Dérivé d'avance pour K13 et K11 : le calendrier ne joue rien après le 16.12, mais les Schichten PLANIFIÉES de 2027 entrent dans le compte à mesure que leurs dates passent, sans qu'un euro bouge.",
+    bezugstag: bezug, tage: {}, bewegt: {} };
+  out.tage[bezug] = await weltZaehlerMessen(await mondeJusqua(bezug), bezug);
+  for (const iso of tage) out.tage[iso] = await weltZaehlerMessen(await mondeJusqua(iso), iso);
+
+  const plat = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
+    (v && typeof v === "object" && !Array.isArray(v)) ? plat(v, `${p}${k}.`) : [[`${p}${k}`, v]]);
+  const ref = Object.fromEntries(plat(out.tage[bezug]));
+  out.zaehler = Object.keys(ref);
+  for (const iso of tage) {
+    const c = Object.fromEntries(plat(out.tage[iso]));
+    const diff = out.zaehler.filter((k) => c[k] !== ref[k])
+      .map((k) => ({ zaehler: k, amLetztenTag: ref[k], anDiesemTag: c[k] }));
+    out.bewegt[iso] = diff;
+  }
+  out.unveraendert = tage.filter((iso) => out.bewegt[iso].length === 0);
+  out.veraendert = tage.filter((iso) => out.bewegt[iso].length > 0);
+  // Ce qui ne doit JAMAIS bouger sur ces jours : l'argent. Le calendrier ne joue rien après le
+  // 16.12, donc un euro qui bougerait serait un geste que personne n'a écrit.
+  const geldZaehler = ["kraftstoffFreigegeben", "kraftstoffBelege", "lohnabzuege.summe",
+    "rechnungen", "rechnungenSumme", "kfzKosten"];
+  out.geldUnberuehrt = geldZaehler.every((k) => tage.every((iso) =>
+    !out.bewegt[iso].some((d) => d.zaehler === k)));
+  // Et la paire qui compte pour le bilan : le nombre de Schichten croît, celui des Schichten
+  // CONSTATÉES ne bouge pas. Un bilan qui lirait l'un pour l'autre compterait du travail jamais fait.
+  out.geplantGegenDurchgefuehrt = Object.fromEntries(tage.map((iso) => {
+    const c = Object.fromEntries(plat(out.tage[iso]));
+    return [iso, { schichten: c.schichten, durchgefuehrt: c.schichtenDurchgefuehrt }];
+  }));
+  return out;
+}
+
 /** 13.10.2026 · LAUF 4 — LES GESTES DÉCRITS MAIS NON JOUÉS DE LA TROISIÈME SEMAINE (étage 2 de
  *  l'ordre du 13.10). Quatre faits du sol portent `spielt: false` : les sept Abnahmen, la
  *  Schlussrechnung, l'Austritt du 15.12 et l'embauche du 10.12. Le sol dit par quelle porte ils

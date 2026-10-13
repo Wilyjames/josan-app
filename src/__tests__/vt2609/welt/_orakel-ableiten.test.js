@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen, beschriebeneGestenMessen, winterJalonMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,29 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 13.10.2026 · LAUF 4 — LE JALON DES SEPT JOURS D'HIVER, dérivé d'avance pour K13 et K11.
+    o.winterJalon = await winterJalonMessen();
+    const wj = o.winterJalon;
+    expect(Object.keys(wj.tage).length, "les sept jours d'hiver et le dernier jour du lauf").toBe(8);
+    // ① Les quatre jours de décembre ne bougent RIEN : le calendrier ne joue rien après le 16.12.
+    expect(wj.unveraendert, "les quatre jours de décembre sont identiques au dernier jour du lauf")
+      .toEqual(["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31"]);
+    // ② LES TROIS JOURS DE JANVIER BOUGENT, et d'un seul compteur : les Schichten PLANIFIÉES de
+    //    2027 entrent dans le compte à mesure que leurs dates passent. Un bilan qui lirait 162 au
+    //    04.01 se tromperait, et c'est exactement ce que K13 et K11 ont besoin de savoir.
+    expect(wj.veraendert, "les trois jours de janvier bougent").toEqual(["2027-01-04", "2027-01-06", "2027-01-07"]);
+    for (const iso of wj.veraendert)
+      expect(wj.bewegt[iso].map((d) => d.zaehler), `${iso} : un seul compteur bouge, celui des Schichten`)
+        .toEqual(["schichten"]);
+    expect(wj.veraendert.map((iso) => wj.bewegt[iso][0].anDiesemTag),
+      "quatre Schichten de plus par jour ouvré de la semaine de 2027").toEqual([166, 174, 178]);
+    // ③ L'argent ne bouge sur aucun des sept jours : rien n'est joué après le 16.12.
+    expect(wj.geldUnberuehrt, "aucun compteur d'argent ne bouge sur les sept jours").toBe(true);
+    // ④ Et la paire qui compte : le planifié croît, le CONSTATÉ ne bouge pas.
+    for (const [iso, x] of Object.entries(wj.geplantGegenDurchgefuehrt))
+      expect(x.durchgefuehrt, `${iso} : aucune Schicht de 2027 n'est constatée`)
+        .toBe(o.jalons[DATENSATZ.periode.bis].welt.schichtenDurchgefuehrt);
 
     // 13.10.2026 · LAUF 4 — LES QUATRE GESTES DÉCRITS MAIS NON JOUÉS (étage 2). Monde JETABLE :
     // les Abnahmen, la relecture du Leistungszeitraum et l'Austritt écrivent. Le sol affirmait
